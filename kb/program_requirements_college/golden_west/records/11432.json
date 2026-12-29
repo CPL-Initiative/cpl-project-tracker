@@ -205,7 +205,7 @@
   "handoff": {
    "branch": "claude/missing-records-3-s880",
    "folder": "kb/college_reads",
-   "reads": "college-page-read runs 52430618297 and 52431504240 (Golden West)",
+   "reads": "college-page-read runs 52430618297 and 52431504240 (Golden West); 52430618297 (Los Angeles Southwest)",
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },

@@ -5,15 +5,15 @@
  "handoff": {
   "branch": "claude/missing-records-3-s880",
   "folder": "kb/college_reads",
-  "reads": "college-page-read runs 52430618297 and 52431504240 (Golden West)",
+  "reads": "college-page-read runs 52430618297 and 52431504240 (Golden West); 52430618297 (Los Angeles Southwest)",
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 5,
- "public": 2,
+ "records": 44,
+ "public": 41,
  "not_public": 3,
  "refused": [],
- "with_outcomes": 4,
+ "with_outcomes": 43,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_3';",
  "replaces": {
   "golden_west": [
@@ -230,7 +230,7 @@
      ],
      "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-chassis-drivetrain-specialist-aa/",
      "outcomes": 4,
-     "sha256": "4927835026fcf1755a70f12c0e37ff7222cd59678e5c6f86733b187774481c56"
+     "sha256": "eb1b4fb5251019d938ed77e443baec33e3cedbdffb9ede23fa52a7221a5a2889"
     },
     {
      "control_number": "18418",
@@ -244,7 +244,7 @@
      ],
      "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
      "outcomes": 9,
-     "sha256": "c86674777294ce372b0c062aa79e93c861206ad0abc8389c164b35436b07562a"
+     "sha256": "35519d5178e95110084343c85e9cc069aaecbdd43a8d21a1325e821ca3e67f13"
     },
     {
      "control_number": "19384",
@@ -260,7 +260,7 @@
      ],
      "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/law-enforcement-cert-achieve/",
      "outcomes": 7,
-     "sha256": "eee0afedd4c54eb1591ce7fcd58d19784b5fb2bb2940f9b530ad3ff52719e4ac"
+     "sha256": "0ca0f1b455c0ce66b2a4031f9f68267940e5c22299f0581a26e84e5f75a7a0e2"
     },
     {
      "control_number": "19437",
@@ -273,7 +273,7 @@
      ],
      "source_url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-math-aa/",
      "outcomes": 6,
-     "sha256": "7d54c5588622b39d39e6c32d94c48faeba25b184c169c7c7f19557e066019335"
+     "sha256": "d91434b0067a8b12c56d7f91903b772280d9c86b5eb7428dec07188ddfe0102b"
     },
     {
      "control_number": "45476",
@@ -288,12 +288,487 @@
      ],
      "source_url": "https://catalog.cccd.edu/golden-west/general-education/igetc/",
      "outcomes": 0,
-     "sha256": "8620b6a5a68a0457d6c41db99cfe44a1a95357e528b619b21a1e156b8d60b0d7"
+     "sha256": "1b0acb12d3ceae5a2eabded5cd5d74fb2163ce5065d08be41fa210db28b4ea0e"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Golden West College\" -f only=11432,18418,19384,19437,45476"
+  },
+  "los_angeles_southwest": {
+   "college": "Los Angeles Southwest College",
+   "records": [
+    {
+     "control_number": "02865",
+     "title": "Journalism",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=145",
+     "outcomes": 3,
+     "sha256": "ac332d9f0c91ad1623da4218b39e855b13448e10200d524b43ed7248cec97269"
+    },
+    {
+     "control_number": "02876",
+     "title": "Spanish",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=159",
+     "outcomes": 3,
+     "sha256": "64274a753805ea5c14229a6f83ad5087b444bcfefde2ad1b39d95b1d72ace013"
+    },
+    {
+     "control_number": "08450",
+     "title": "Mathematics: Computer Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=149",
+     "outcomes": 5,
+     "sha256": "4a321b1c872f280888b3c4a9440bc14748bed2764b4717470fde47ac9338447e"
+    },
+    {
+     "control_number": "18795",
+     "title": "Interdisciplinary Studies: Arts & Humanities",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=143",
+     "outcomes": 2,
+     "sha256": "b9d7819e256dcd841c5015e2cc7f6ab767862cbeb595f6994c46490f3e57eb2b"
+    },
+    {
+     "control_number": "18798",
+     "title": "Interdisciplinary Studies: Social And Behavioral Science",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=144",
+     "outcomes": 3,
+     "sha256": "734cf764d2087cd9a2beb84595bf077ac2d77b1a845a152ec345dc1f85f49fc7"
+    },
+    {
+     "control_number": "19063",
+     "title": "Liberal Arts: Child Development",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+     "outcomes": 6,
+     "sha256": "527d3cf3e9f9cdddd1be647b3fe80f7be7287900153cf6630f3d9a5f438b180d"
+    },
+    {
+     "control_number": "19065",
+     "title": "Liberal Arts: Administration of Justice",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+     "outcomes": 4,
+     "sha256": "bd77ebaa4532132248c67ebbb2a2a7e8368d01aae84a6f972f31748650cd6795"
+    },
+    {
+     "control_number": "19066",
+     "title": "Liberal Arts: Psychology of Substance Abuse",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=148",
+     "outcomes": 5,
+     "sha256": "9756e22d9c36ac985d16537b161475e5b88cd33fb34fada00bca8a3afc666157"
+    },
+    {
+     "control_number": "19067",
+     "title": "Liberal Arts: Real Estate",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=148",
+     "outcomes": 6,
+     "sha256": "16e6589bdcc26f9dc395d617dafd9939cdf4a2f82ad0546800b215277da892bd"
+    },
+    {
+     "control_number": "19071",
+     "title": "Liberal Arts: English",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+     "outcomes": 3,
+     "sha256": "847ecb0ff29fa01926b131a2586365f30bd15414b832bb56644dd8e64426d5e5"
+    },
+    {
+     "control_number": "24039",
+     "title": "English Literacy and Civics",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+     "outcomes": 3,
+     "sha256": "f7ec7c4a54be180059f36ba06422d368804d9a68deeee19adb13af873b566edd"
+    },
+    {
+     "control_number": "24186",
+     "title": "Vocational ESL",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=168",
+     "outcomes": 3,
+     "sha256": "f79d399cc3a93b845641f406d74573cc99027bfef0db91372f19e1e2d4a9d851"
+    },
+    {
+     "control_number": "33638",
+     "title": "Psychology",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=155",
+     "outcomes": 1,
+     "sha256": "43641686ebd7fb64b2900ea8e363ef79d4b59f2dc6b1afdcbc818000599f5e30"
+    },
+    {
+     "control_number": "37822",
+     "title": "Introduction to Building and Construction Trades",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+     "outcomes": 4,
+     "sha256": "b99df300c48e6f6427c06840eb8126a3e22e91d05fad84a3f8f4bc9bca3b1132"
+    },
+    {
+     "control_number": "37823",
+     "title": "ESL Transition",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+     "outcomes": 3,
+     "sha256": "86d012ad3afcf8e69d455bab07650849be0495550d95950c180a996a7c042ab6"
+    },
+    {
+     "control_number": "38279",
+     "title": "Phlebotomy Technician I",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "outcomes": 4,
+     "sha256": "e68a26e918e9fb54c5d2c385ef287d8dcc545e5d0489324e05c158d7c6619fff"
+    },
+    {
+     "control_number": "38683",
+     "title": "ESL Life Skills",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+     "outcomes": 4,
+     "sha256": "546960a4eb8843019458e760dcd247b420f7257a8345efd1ba95011239f2f1a1"
+    },
+    {
+     "control_number": "39630",
+     "title": "ESL for Citizenship",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+     "outcomes": 3,
+     "sha256": "e06114700a8228b4dd957a34a599e9ab909e9922272550ef7b809cf7d3996e8c"
+    },
+    {
+     "control_number": "39631",
+     "title": "Advanced ESL",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+     "outcomes": 3,
+     "sha256": "5aac7c33ad60f88e7d73108d9ffd2492af0cb7d7c82450d4f494449db9e7456e"
+    },
+    {
+     "control_number": "39633",
+     "title": "High School Equiv Test Preparation",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=164",
+     "outcomes": 5,
+     "sha256": "250bb2c4347a8d385ac87eab1637e5423cd5b66c4c0719df6ac6abf08b9e42b9"
+    },
+    {
+     "control_number": "39635",
+     "title": "College and Career Success",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+     "outcomes": 5,
+     "sha256": "2f31f3295b0a847115ddd22dbe0f32f413ea933fc9bddffbef99b2b4cc360e58"
+    },
+    {
+     "control_number": "40233",
+     "title": "Beginning Low ESL",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+     "outcomes": 4,
+     "sha256": "621a74f5d60f7c7d162f1980069de0f72b44392f76e1aa7fa9ae5e30ed88965e"
+    },
+    {
+     "control_number": "40234",
+     "title": "Intermediate Low ESL",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+     "outcomes": 4,
+     "sha256": "077681b50077979007d70010a4a96fdff5061c0f042f9c8cc67fd333b795695a"
+    },
+    {
+     "control_number": "40235",
+     "title": "Intermediate High ESL",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+     "outcomes": 4,
+     "sha256": "4ce55b10c2e3ea54df8260bc07c16df68076848ca03c7adb29ec76b32fb52345"
+    },
+    {
+     "control_number": "40236",
+     "title": "Beginning High ESL",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+     "outcomes": 4,
+     "sha256": "492eb2e504b3b3647bdde617c52a64839bff8a343ea8988a47a0f55c90685bc9"
+    },
+    {
+     "control_number": "41108",
+     "title": "New World of Work I",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+     "outcomes": 3,
+     "sha256": "3d50c7edc41706484fb1b902032ff56b302e5a65ef4d3ba621862fa5cfeb74f1"
+    },
+    {
+     "control_number": "41162",
+     "title": "OSHA for the Construction Industry",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "outcomes": 3,
+     "sha256": "d6f3bfc31fe9c56b75e36264cc7fcea464ab5f367c2d7e1266eb5d4852e3f4cd"
+    },
+    {
+     "control_number": "41163",
+     "title": "OSHA for General Industry",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "outcomes": 3,
+     "sha256": "3c714b549990e33f6183b602f179429d407f8074905de3159a1b6b4dfeaf6801"
+    },
+    {
+     "control_number": "41455",
+     "title": "Introduction to Hospitality",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+     "outcomes": 3,
+     "sha256": "38dfce17b422f7aceeb7323fd07e2d19424e5c560d2b37187467bd25547b0db7"
+    },
+    {
+     "control_number": "41456",
+     "title": "EMT Preparation",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+     "outcomes": 4,
+     "sha256": "f0b9af119e7a9e39062ab26d2807ebdc2f1b1009f7a269082db88f6c4682294f"
+    },
+    {
+     "control_number": "41459",
+     "title": "New World of Work IV",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "outcomes": 3,
+     "sha256": "9efa03899cf3660bc40e9904acfee701fe077b2858117cc778615f037c5b454e"
+    },
+    {
+     "control_number": "41460",
+     "title": "New World of Work III",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "outcomes": 3,
+     "sha256": "633e0cd5db94cbcaa6e1d4ed7fef33fae60846f02223bf6ca634b32b68521e79"
+    },
+    {
+     "control_number": "41461",
+     "title": "New World of Work II",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+     "outcomes": 3,
+     "sha256": "330af26897884ad47108c856d76ef43c0fc172da9f9a799d62eaff0a0b596c21"
+    },
+    {
+     "control_number": "41590",
+     "title": "Forklift Safety",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=164",
+     "outcomes": 2,
+     "sha256": "9f6efcdc2d52d95f804a9bc650e8a06c219826f663dea6170e49a348f8b4a5cf"
+    },
+    {
+     "control_number": "42123",
+     "title": "Workplace Safety III",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=169",
+     "outcomes": 3,
+     "sha256": "2489f594bf2aca078a5e27052e878460b5cce7a1b72cc5836eecaecfe80a088d"
+    },
+    {
+     "control_number": "42124",
+     "title": "Workplace Safety IV",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=169",
+     "outcomes": 3,
+     "sha256": "31e4be1f9ea156e8260b4506fa50d1bee4ffcc4a9e953bf326f597949cd5e712"
+    },
+    {
+     "control_number": "42618",
+     "title": "ESL Literacy",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+     "outcomes": 3,
+     "sha256": "d56b7a792db73aa68d56292eaf5a54a698e7ce031773b6e8c740000e898cb193"
+    },
+    {
+     "control_number": "42619",
+     "title": "Workplace Safety II",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=168",
+     "outcomes": 3,
+     "sha256": "db10b26b606166a82eb9fab2b5fe3068bff201cda1fff763d1e61bcb2a5565b2"
+    },
+    {
+     "control_number": "45576",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=138",
+     "outcomes": 3,
+     "sha256": "a904d11fb1941ade74036ae63900cfd6bf3d6983952b80a827ee944aff46c74b"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Angeles Southwest College\" -f only=02865,02876,08450,18795,18798,19063,19065,19066,19067,19071,24039,24186,33638,37822,37823,38279,38683,39630,39631,39633,39635,40233,40234,40235,40236,41108,41162,41163,41455,41456,41459,41460,41461,41590,42123,42124,42618,42619,45576"
   }
  },
- "at_or_over_public_line": 2,
+ "at_or_over_public_line": 41,
  "held_from_public_by_flag": 0
 }

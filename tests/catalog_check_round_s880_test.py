@@ -5,7 +5,7 @@ Sam, 2026-12-26: "I would like to make another run at the missing pieces of our 
 has one verdict from its college's 2026-27 catalog, and each one the catalog prints has a record ready to load:
   kb/reference/programs/catalog_check_round_s880_2026-12-28.json    City College of San Francisco (92) and Skyline (50)
   kb/reference/programs/catalog_check_round_s880b_2026-12-28.json   Ohlone (48) and Mt. San Antonio (45)
-  kb/reference/programs/catalog_check_round_s880c_2026-12-29.json   Golden West (41)
+  kb/reference/programs/catalog_check_round_s880c_2026-12-29.json   Golden West and Los Angeles Southwest (41 each)
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -61,6 +61,7 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "ohlone": re.compile(r"\b[Pp]p?\.\d"),
     "mt_san_antonio": re.compile(r"list of 351 credit programs|115 noncredit pages|its own number|under another title"),
     "golden_west": re.compile(r"list of 134 programs|on its Cal-GETC page|its own number|under another title"),
+    "los_angeles_southwest": re.compile(r"table of programs"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -176,9 +177,9 @@ PINS = {
         "freed": ["18233", "36115", "36873", "36874", "43777", "43999"], "own_gap": [("ohlone", "15545")],
         "renames": ["24173", "24248", "24370", "24400", "31598"], "batch": HF.MISSING_2, "records": 8, "public": 7, "replaced": []},
     "catalog_check_round_s880c_2026-12-29.json": {
-        "colleges": {"Golden West College": 41}, "answers": {"a": 5, "b": 3, "c": 33},
-        "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_3, "records": 5, "public": 2,
-        "replaced": [("golden_west", "18418")]},
+        "colleges": {"Golden West College": 41, "Los Angeles Southwest College": 41},
+        "answers": {"a": 44, "b": 4, "c": 34}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_3,
+        "records": 44, "public": 41, "replaced": [("golden_west", "18418")]},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -393,7 +394,7 @@ check(pinned and not wrong,
 # ── 6. every word of the later batches' records stands in the text the reader printed ──
 WORDS = {   # the round, its printed lines, and how many courses, outcomes and careers its records hold
     "catalog_check_round_s880b_2026-12-28.json": ("missing_records_s880b_pages.json", {"courses": 585, "outcomes": 36, "careers": 3}),
-    "catalog_check_round_s880c_2026-12-29.json": ("missing_records_s880c_pages.json", {"courses": 302, "outcomes": 26, "careers": 6}),
+    "catalog_check_round_s880c_2026-12-29.json": ("missing_records_s880c_pages.json", {"courses": 680, "outcomes": 162, "careers": 23}),
 }
 COURSE = re.compile(r"^(or )?((?:VOC|BS) [A-Z0-9]+|[A-Z][A-Z\-]{1,4} [A-Z]?\d+[A-Z]*)(?:\t[^\t]*(?:\t(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?)?)?$")
 OPENS = ("Program Learning Outcomes ---", "Program Learning Outcomes", "students will be prepared to:",
@@ -403,6 +404,7 @@ CLOSES = ("Review Student Learning Outcomes (SLOs) for this program.", "CAL-GETC
 TOTALS = (   # the lines that print a program's figures, and the field each one is
     (re.compile(r"^Total (?:Required )?Units:?\s+([\d.\-]+)$"), "total_units"), (re.compile(r"^Major Total\t([\d.\-]+)$"), "total_units"),
     (re.compile(r"a minimum of (\d+) units of Cal-GETC requirements"), "total_units"),
+    (re.compile(r"A minimum of (\d+) semester or \d+ quarter units required for Cal-GETC"), "total_units"),
     (re.compile(r"^GE Pattern \([^)]+\)\t([\d.\-]+)$"), "ge_units"))
 FIGURE = re.compile(r"\t(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)$|^(?:One|Two) courses?, .*?(\d+(?:-\d+)?) semester units")   # a list's own
 
@@ -498,6 +500,100 @@ def by_area(rec, page):
     return out
 
 
+PDF_ROW = re.compile(r"^((?:[A-Z]{2,8} ){1,2}C?\d{3,4}[A-Z]*(?: CE)?)\s+(?:[-–] )?\S.*?(?:[ .]*[ .]\.[ .]*(\d+))?$")
+PDF_ASKS = (   # what a list's own opening line asks for, and the count where the words and not a figure give it; else all of it
+    (re.compile(r"complete (\d+) (?:additional )?units", re.I), "choose_units", None), (re.compile(r"\bone\b", re.I), "choose_courses", 1),
+    (re.compile(r"^(?:Optional )?Recommended "), "recommended", None))
+
+
+def opening(line):
+    """A list's opening line without its dots, its colon and the word that heads the units column."""
+    return re.sub(r"[\s.:]*(?:Units)?$", "", re.sub(r"\s+", " ", line))
+
+
+def by_section(rec, lines):
+    """A PDF catalog's section: each list's opening line and what it asks for, its rows, an OR between two that stand for each other,
+    and its total."""
+    out, starts, at, blocks, totals = [], [], 0, rec["blocks"], []
+    for b in blocks:
+        at = next((i for i in range(at, len(lines)) if opening(lines[i]) == b["name"]), None)
+        if at is None:
+            return ["no line opens the list %r" % b["name"]]
+        starts.append(at)
+        at += 1
+    for n, (b, i, j) in enumerate(zip(blocks, starts, starts[1:] + [len(lines)])):
+        groups, total = [], []
+        for before, x in zip(lines[i:j], lines[i + 1:j]):
+            m, t = PDF_ROW.match(x), re.match(r"^TOTAL UNITS[\s.]*(\d+)$", x)
+            if m:
+                row = (m.group(1), float(m.group(2)) if m.group(2) else None, None)
+                groups = groups[:-1] + [groups[-1] + [row]] if before == "OR" else groups + [[row]]
+            elif t:
+                total.append(ends(t.group(1)))
+            elif x != "OR":
+                out.append("a line under %r the record does not hold: %r" % (b["name"], x))
+        if groups != [[(e["code"], e["units"], e["units_max"]) for e in [c] + c["alternatives"]] for c in b["courses"]]:
+            out.append("the courses under %r are not the record's" % b["name"])
+        rule, least = next(((r, count if r != "choose_units" else int(m.group(1)))
+                            for p, r, count in PDF_ASKS for m in [p.search(b["name"])] if m), ("all", None))
+        if (b["rule"], b["minimum"]) != (rule, least) or stated(b["stated"]) != (ends(str(least)) if rule == "choose_units" else None):
+            out.append("%r does not ask for %r" % (b["name"], (b["rule"], b["minimum"], b["stated"])))
+        if any(k["rule"] != "recommended" for k in blocks[n + 1:]):     # a total before another required list is this list's own
+            out += [] if total in ([], [stated(b["stated"])]) else ["the total under %r: %r" % (b["name"], total)]
+        else:
+            totals += total
+    return out + ([] if totals == [x for x in [stated(rec["program"]["total_units"])] if x] else ["the total units %r" % totals])
+
+
+PDF_NUMBER = re.compile(r"(?:\b([A-Z])[A-Za-z]*(?: (?:[A-Z][a-z]+|of))* )?\b(C?\d{3,4}[A-Z]?)\b")      # 'Art History 126, 130': A 126, then 130
+
+
+def by_number(rec, lines):
+    """A Cal-GETC pattern that prints a subject once and each course by its number: an area's numbers in their order, each under a
+    code of the same first letter, then the courses whose own descriptions name the area. A course's units are its description's; where
+    the catalog prints no description, it has none."""
+    out, areas, own, at, code = [], collections.defaultdict(list), {}, None, None
+    first, stop, last = (next((i for i, x in enumerate(lines) if x.startswith(w)), 0)
+                         for w in ("AREA ", "(OPTIONAL)", "* Courses listed in multiple areas"))
+    for x in lines[first:stop]:
+        m = re.match(r"^(?:AREA )?(\d[A-C]?)(?: |$)", x)
+        at = m.group(1) if m else at
+        areas[at].append(x)
+    for x in lines[last + 1:]:
+        m, u = re.match(r"^((?:[A-Z]+ )+C?\d{3,4}[A-Z]*) ", x), re.search(r"\((\d+)\)", x)
+        a = re.match(r"^Cal-GETC Area (.*)$", x)
+        code = m.group(1) if m else code
+        entry = own.setdefault(code, {"units": None, "areas": []})
+        entry["areas"] += a.group(1).split(", ") if a else []
+        entry["units"] = float(u.group(1)) if u else entry["units"]
+    text = re.sub(r"[\W_]", "", " ".join(lines[:last])).lower()
+    for b in rec["blocks"]:
+        k, figure = re.match(r"^Area (\d[A-C]?) ", b["name"]), re.search(r"(\d+) sem", b["name"])
+        k, want, codes = k and k.group(1), [], [c["code"] for c in b["courses"]]
+        for letter, number in PDF_NUMBER.findall(" ".join(areas.get(k) or [])):
+            want.append((letter or want[-1][0], number))
+        name = re.sub(r"[\W_]", "", b["name"][5:]).lower()
+        if not k or not figure or name not in text or ends(figure.group(1)) != stated(b["stated"]):
+            out.append("%r and its figure do not print together" % b["name"])
+        if not want or [(c[0], c.split()[-1]) for c in codes[:len(want)]] != want \
+                or [c for c in codes[len(want):] if c not in own or k not in own[c]["areas"]]:
+            out.append("the courses of %r are not the pattern's numbers, then those whose descriptions name the area" % b["name"])
+        out += ["%s: its own description does not print %r units" % (c["code"], c["units"]) for c in b["courses"]
+                if c["alternatives"] or c["units_max"] is not None or (own.get(c["code"]) or {"units": None})["units"] != c["units"]]
+    return out
+
+
+def numbered(lines):
+    """A PDF section's outcomes: each number's line and the lines that carry it on, up to its first list."""
+    at, out = next((i for i, x in enumerate(lines) if x == "Upon completion of this program, students will be able to:"), len(lines)), []
+    for x in lines[at + 1:]:
+        m = re.match(r"^(\d+)\. (.*)$", x)
+        if x.startswith(("Required Courses", "For required courses")):
+            break
+        out = out + [m.group(2)] if m and int(m.group(1)) == len(out) + 1 else out[:-1] + ["%s %s" % (out[-1], x)]
+    return out
+
+
 def figures(p, lines):
     """The program's own figures: its courses' total and, where the page prints them, general education's and the degree's."""
     seen, major = collections.defaultdict(list), any(x.startswith("Major Total") for x in lines)
@@ -518,19 +614,27 @@ def career_list(lines):
 
 def unread(filed, page):
     """Every heading, course, figure, outcome and career of a filed record that the printed lines do not hold, in either way."""
-    rec, text = filed["record"], flat(page["lines"])
+    rec, text, lines = filed["record"], flat(page["lines"]), page["lines"]
     p, out = rec["program"], []
-    out += ["the heading %r" % h for h in p["section_heading"].split(" / ") if h not in page["lines"]]
-    out += figures(p, page["lines"])
+    pdf, pattern = ".pdf#" in filed["source_url"] and "pattern" not in page, any(x.startswith("Cal-GETC Area ") for x in lines)
+    printed = set(lines) | {" ".join(lines[:n]) for n in (2, 3, 4)}      # a PDF's heading runs over two or three lines
+    out += ["the heading %r" % h for h in p["section_heading"].split(" / ") if h not in printed]
+    out += [] if pdf and not pattern else figures(p, lines)
     said = " ".join(re.sub(r"\s+", " ", x) for x in p["outcomes"])
-    if p["outcomes"] and not any("%s %s %s" % (a, said, b) in text for a in OPENS for b in CLOSES):
+    if pdf:      # one by one, whatever spaces the PDF's text puts inside a word; 'without the stray words' is the record's own note
+        stray = "(Complete18units)" if any("without the stray words" in n for n in rec["notes"]) else None
+        if [re.sub(r"\s", "", x).replace(stray or "\n", "") for x in numbered(lines)] != [re.sub(r"\s", "", x) for x in p["outcomes"]]:
+            out.append("the outcomes, one by one and in their printed order")
+    elif p["outcomes"] and not any("%s %s %s" % (a, said, b) in text for a in OPENS for b in CLOSES):
         out.append("the outcomes, whole and in their printed order")
-    if not p["outcomes"] and any(a in text for a in OPENS):
+    if not p["outcomes"] and not pdf and any(a in text for a in OPENS):
         out.append("outcomes the record leaves out")
     out += ["the career %r" % c for c in p["careers"] if c not in text]
     if career_list(page["lines"]) not in (None, p["careers"]):
         out.append("the careers, whole and in their printed order")
-    return out + (by_area(rec, page) if "pattern" in page else by_list(rec, page["lines"]))
+    if "pattern" in page:
+        return out + by_area(rec, page)
+    return out + (by_list if not pdf else by_number if pattern else by_section)(rec, lines)
 
 
 SPOILS = {   # what a copy loses or gains, and the records it can be tried on

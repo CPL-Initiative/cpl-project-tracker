@@ -2,7 +2,7 @@
  "round": "catalog-check-s880c-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Golden West College (41) that held no catalog record on 2026-12-29 (the database's list, read at 02:00 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Golden West College and Los Angeles Southwest College (41 each) that held no catalog record on 2026-12-29 (the database's list, read at 02:00 UTC), from the college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,13 +19,19 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "The batch's own load closes no tracked row. Golden West's verdicts answer its 15 programs on hunt-programs-item1-other-college-page (none is in the college's own catalog but the title of 11417, as a certificate), 03911, 11432 and 19385 on hunt-programs-i1read-pins-not-tried-s773n, and 18418 and 18419 on hunt-programs-filed-not-live-places-none: 18418 has a record of its own page now, and 18419 is not in the catalog.",
+ "when_loaded": "The batch's own load closes no tracked row. Golden West's verdicts answer its 15 programs on hunt-programs-item1-other-college-page (none is in the college's own catalog but the title of 11417, as a certificate), 03911, 11432 and 19385 on hunt-programs-i1read-pins-not-tried-s773n, and 18418 and 18419 on hunt-programs-filed-not-live-places-none: 18418 has a record of its own page now, and 18419 is not in the catalog. Los Angeles Southwest's verdicts answer the one program of hunt-programs-item1-los-angeles-southwest, 18798: its record is filed here.",
  "colleges": {
   "Golden West College": {
    "slug": "golden_west",
    "programs": 41,
    "catalog": "https://catalog.cccd.edu/golden-west/",
    "index_read": "the catalog's list of programs, 133 from A to Z and one more by department (https://catalog.cccd.edu/golden-west/programs/); the own page of each of the 134, 133 of which print the state's control number; its General Education, Cal-GETC, certificates and adult education pages and its addendum"
+  },
+  "Los Angeles Southwest College": {
+   "slug": "los_angeles_southwest",
+   "programs": 41,
+   "catalog": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+   "index_read": "the catalog's table of programs (PDF pp.19-21), 153 rows, 136 of which carry a state control number in their code; its program sections (PDF pp.122-169), its Cal-GETC pattern (p.109) and its course descriptions (pp.170-231)"
   }
  },
  "reads": [
@@ -50,27 +56,38 @@
    "sha256": "342ec44cda043fad",
    "pages": 138,
    "how": "138 pages: the list of programs, every program page not opened before, the General Education, Cal-GETC and certificates pages and the catalog's addendum. The addresses the addendum's two new solar certificates were looked for at answered 404."
+  },
+  {
+   "run": "52430618297",
+   "plan": [
+    "kb/college_reads/los_angeles_southwest_missing_programs_s880.json"
+   ],
+   "college": "Los Angeles Southwest College",
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+   "sha256": "ff7e12deda15517d",
+   "pages": 250,
+   "how": "The catalog's PDF, printed whole."
   }
  ],
  "totals": {
-  "programs": 41,
+  "programs": 82,
   "answers": {
-   "a": 5,
-   "b": 3,
-   "c": 33
+   "a": 44,
+   "b": 4,
+   "c": 34
   },
   "verdicts": {
    "CLOSE": 3,
-   "EXACT": 2,
-   "NOT LISTED": 35,
+   "EXACT": 41,
+   "NOT LISTED": 37,
    "RETIRED": 1
   },
   "letters": {
-   "D": 35,
+   "D": 37,
    "R": 3,
-   "none": 3
+   "none": 42
   },
-  "records_filed": 5,
+  "records_filed": 44,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -93,6 +110,25 @@
      "none": 3
     },
     "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Los Angeles Southwest College": {
+    "programs": 41,
+    "answers": {
+     "a": 39,
+     "b": 1,
+     "c": 1
+    },
+    "verdicts": {
+     "EXACT": 39,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "none": 39
+    },
+    "records_filed": 39,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -1512,6 +1548,1294 @@
    "record": {
     "batch": "hand_filed_20261229_missing_3",
     "file": "kb/program_requirements_college/golden_west/records/45476.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "02865",
+   "title": "Journalism",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    145
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=145",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF p.145). It prints both of the courses the state lists. Its table of programs gives it the code S002865C, which carries the state's own number (p.20).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "JOURNALISM",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/02865.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "02876",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    159
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=159",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF p.159). The state lists no course to compare. Its table of programs gives it the code S002876C, which carries the state's own number (p.20).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "SPANISH",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/02876.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "08450",
+   "title": "Mathematics: Computer Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    149
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=149",
+   "evidence": "The catalog prints the program under its own title and award, A.S. (PDF p.149). The state lists no course to compare. Its table of programs gives it the code S008450C, which carries the state's own number (p.20).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "MATHEMATICS: COMPUTER SCIENCE",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/08450.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "08455",
+   "title": "Interdisciplinary Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    20,
+    21,
+    143,
+    144
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=143",
+   "evidence": "None of the 153 rows of the catalog's table of programs (PDF pp.19-21) carries the state's number 08455, and no page prints it. 'Interdisciplinary Studies' prints as a department's name and opens the headings of three other A.A. degrees: Arts & Humanities (18795), Arts & Humanities II (18796) and Social and Behavioral Science (18798). Each holds a record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "18795",
+   "title": "Interdisciplinary Studies: Arts & Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    143,
+    144
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=143",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF pp.143-144). The state lists no course to compare. Its table of programs calls it 'Arts & Humanities' and gives it the code S018795C, which carries the state's own number (p.19). The lists add to 24 units and the page prints a total of 18.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "INTERDISCIPLINARY STUDIES: ARTS & HUMANITIES",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/18795.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "18797",
+   "title": "Interdisc. Studies (Opt. 1): Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    20,
+    21,
+    144,
+    145
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=144",
+   "evidence": "None of the 153 rows of the catalog's table of programs (PDF pp.19-21) carries the state's number 18797, and no page prints it. The catalog prints one Interdisciplinary Studies degree in social and behavioral science (pp.144-145), and its code carries 18798, which holds a record. No 'Option 1' prints. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "printed_under": [
+    {
+     "cn": "18798",
+     "title": "Interdisciplinary Studies: Social And Behavioral Science",
+     "award": "A.A. Degree",
+     "page": 144
+    }
+   ]
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "18798",
+   "title": "Interdisciplinary Studies: Social And Behavioral Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    144,
+    145
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=144",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF pp.144-145). It prints 31 of the 32 courses the state lists. Its table of programs calls it 'Social & Behavioral Science' and gives it the code S018798C, which carries the state's own number (p.20). The page prints a total for its first list alone.",
+   "state_courses": {
+    "listed": 32,
+    "active": 30
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "INTERDISCIPLINARY STUDIES: SOCIAL AND BEHAVIORAL SCIENCE",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/18798.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "19063",
+   "title": "Liberal Arts: Child Development",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    147
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF p.147). The state lists no course to compare. Its table of programs gives it the code S019063C, which carries the state's own number (p.19).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "LIBERAL ARTS: CHILD DEVELOPMENT",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/19063.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "19065",
+   "title": "Liberal Arts: Administration of Justice",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    147
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF p.147). The state lists no course to compare. Its table of programs gives it the code S019065C, which carries the state's own number (p.19).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "LIBERAL ARTS: ADMINISTRATION OF JUSTICE",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/19065.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "19066",
+   "title": "Liberal Arts: Psychology of Substance Abuse",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    148
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=148",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF p.148). The state lists no course to compare. Its table of programs gives it the code S019066C, which carries the state's own number (p.20).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "LIBERAL ARTS: PSYCHOLOGY OF SUBSTANCE ABUSE",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/19066.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "19067",
+   "title": "Liberal Arts: Real Estate",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    148
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=148",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF p.148). The state lists no course to compare. Its table of programs gives it the code S019067C, which carries the state's own number (p.20).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "LIBERAL ARTS: REAL ESTATE",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/19067.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "19071",
+   "title": "Liberal Arts: English",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    147
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+   "evidence": "The catalog prints the program under its own title and award, A.A. (PDF p.147). The state lists no course to compare. Its table of programs gives it the code S019071C, which carries the state's own number (p.19).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "LIBERAL ARTS: ENGLISH",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/19071.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "24039",
+   "title": "English Literacy and Civics",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    162
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.162). It prints both of the courses the state lists. Its table of programs gives it the code S024039F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "ENGLISH LITERACY AND CIVICS",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/24039.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "24186",
+   "title": "Vocational ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    168
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=168",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.168). It prints both of the courses the state lists. Its table of programs gives it the code S024186F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "VOCATIONAL ESL",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/24186.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "33638",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    155,
+    156
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=155",
+   "evidence": "The catalog prints the program under its own title and award, A.A.-T (PDF pp.155-156). The state lists no course to compare. Its table of programs gives it the code S033638G, which carries the state's own number (p.20).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "PSYCHOLOGY",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/33638.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "37822",
+   "title": "Introduction to Building and Construction Trades",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    165
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.165). It prints all 3 courses the state lists. Its table of programs gives it the code S037822E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "INTRODUCTION TO BUILDING AND CONSTRUCTION TRADES",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/37822.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "37823",
+   "title": "ESL Transition",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    163,
+    164
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF pp.163-164). It prints both of the courses the state lists. Its table of programs gives it the code S037823F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "ESL TRANSITION",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/37823.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "38279",
+   "title": "Phlebotomy Technician I",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    167,
+    168
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF pp.167-168). It prints both of the courses the state lists. Its table of programs gives it the code S038279E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "PHLEBOTOMY TECHNICIAN I",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/38279.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "38683",
+   "title": "ESL Life Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    163
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.163). It prints all 3 courses the state lists. Its table of programs calls it 'ESL for Life Skills' and gives it the code S038683F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "ESL LIFE SKILLS",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/38683.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "39630",
+   "title": "ESL for Citizenship",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    163
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.163). It prints both of the courses the state lists. Its table of programs gives it the code S039630F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "ESL FOR CITIZENSHIP",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/39630.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "39631",
+   "title": "Advanced ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    161
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.161). It prints both of the courses the state lists. Its table of programs gives it the code S039631F, which carries the state's own number (p.20).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "ADVANCED ESL",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/39631.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "39633",
+   "title": "High School Equiv Test Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    164
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=164",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.164). It prints both of the courses the state lists; the state's file cuts their codes at 12 characters. Its table of programs calls it 'High School Equivalency Test Preparation' and gives it the code S039633F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "HIGH SCHOOL EQUIV TEST PREPARATION",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/39633.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "39635",
+   "title": "College and Career Success",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    161,
+    162
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF pp.161-162). The state lists no course to compare. Its table of programs gives it the code S039635F, which carries the state's own number (p.21).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "COLLEGE AND CAREER SUCCESS",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/39635.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "40233",
+   "title": "Beginning Low ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    161
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.161). It prints both of the courses the state lists. Its table of programs gives it the code S040233F, which carries the state's own number (p.20).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "BEGINNING LOW ESL",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/40233.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "40234",
+   "title": "Intermediate Low ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    165
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.165). It prints both of the courses the state lists. Its table of programs gives it the code S040234F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "INTERMEDIATE LOW ESL",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/40234.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "40235",
+   "title": "Intermediate High ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    165
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.165). It prints both of the courses the state lists. Its table of programs gives it the code S040235F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "INTERMEDIATE HIGH ESL",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/40235.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "40236",
+   "title": "Beginning High ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    20,
+    161
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.161). It prints both of the courses the state lists. Its table of programs gives it the code S040236F, which carries the state's own number (p.20).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "BEGINNING HIGH ESL",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/40236.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41108",
+   "title": "New World of Work I",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    166
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.166). It prints both of the courses the state lists. Its table of programs gives it the code S041108E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "NEW WORLD OF WORK I",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41108.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41162",
+   "title": "OSHA for the Construction Industry",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    167
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.167). It prints all 4 courses the state lists. Its table of programs calls it 'OSHA for Construction Industry' and gives it the code S041162E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "OSHA FOR THE CONSTRUCTION INDUSTRY",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41162.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41163",
+   "title": "OSHA for General Industry",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    167
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.167). It prints all 4 courses the state lists. Its table of programs gives it the code S041163E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "OSHA FOR GENERAL INDUSTRY",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41163.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41455",
+   "title": "Introduction to Hospitality",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    166
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.166). It prints all 3 courses the state lists. Its table of programs gives it the code S041455E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "INTRODUCTION TO HOSPITALITY",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41455.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41456",
+   "title": "EMT Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    162
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.162). It prints both of the courses the state lists. Its table of programs gives it the code S041456E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "EMT PREPARATION",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41456.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41459",
+   "title": "New World of Work IV",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    167
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.167). It prints both of the courses the state lists. Its table of programs gives it the code S041459E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "NEW WORLD OF WORK IV",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41459.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41460",
+   "title": "New World of Work III",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    167
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.167). It prints all 3 courses the state lists. Its table of programs gives it the code S041460E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "NEW WORLD OF WORK III",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41460.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41461",
+   "title": "New World of Work II",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    166,
+    167
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF pp.166-167). It prints all 3 courses the state lists. Its table of programs gives it the code S041461E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "NEW WORLD OF WORK II",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41461.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "41590",
+   "title": "Forklift Safety",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    164
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=164",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.164). It prints all 3 courses the state lists. Its table of programs gives it the code S041590E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "FORKLIFT SAFETY",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/41590.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "42123",
+   "title": "Workplace Safety III",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    169
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=169",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.169). It prints all 3 courses the state lists. Its table of programs gives it the code S042123E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "WORKPLACE SAFETY III",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/42123.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "42124",
+   "title": "Workplace Safety IV",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    169
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=169",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.169). It prints all 3 courses the state lists. Its table of programs gives it the code S042124E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "WORKPLACE SAFETY IV",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/42124.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "42618",
+   "title": "ESL Literacy",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    163
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Competency (PDF p.163). It prints both of the courses the state lists. Its table of programs gives it the code S042618F, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "ESL LITERACY",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/42618.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "42619",
+   "title": "Workplace Safety II",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    21,
+    168
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=168",
+   "evidence": "The catalog prints the program under its own title and award, Certificate of Completion (PDF p.168). It prints both of the courses the state lists. Its table of programs gives it the code S042619E, which carries the state's own number (p.21).",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "WORKPLACE SAFETY II",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/42619.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "45576",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    109,
+    138
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=138",
+   "evidence": "The catalog prints the certificate under its own title and award (PDF p.138) and sends its reader to the Cal-GETC pattern for the courses. The pattern stands on PDF p.109, under a heading that says 2025-2026. The pattern and the courses' own descriptions print 118 of the 120 courses the state lists. The table of programs calls it 'California General Education Transfer Curriculum (Cal-GETC)' and gives it the code S045576D, which carries the state's own number (p.19).",
+   "state_courses": {
+    "listed": 120,
+    "active": 114
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "CAL-GETC",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/los_angeles_southwest/records/45576.json",
     "confidence": 80
    }
   }

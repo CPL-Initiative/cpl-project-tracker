@@ -607,6 +607,1868 @@
     "Completion of a minimum of 34 units of Cal-GETC requirements. Students who complete this pattern are also eligible to receive the Cal-GETC Certificate of Achievement.",
     "The California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement is approved by the CCC Chancellor's Office and along with a Major or Area of Emphasis meet the requirement for an AA/AS Degree with the purpose of preparing the student for transfer to a four-year institution. Students may also elect to complete the University Core Certificate of Achievement which includes requirements for those not transferring to a UC or CSU. An application must be filed for graduation to be recognized at the graduation ceremony."
    ]
+  },
+  "02865": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=145",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS IN",
+    "JOURNALISM",
+    "The journalism curriculum is an open-ended course of study that is",
+    "structured to prepare the student to work in the field, or to transfer to a four-",
+    "year college or university after additional study. Students acquire skills that",
+    "will allow them to work in print, broadcast, or social media in converged",
+    "newsrooms. The program is designed for the student who intends to work as",
+    "a reporter, writer, editor, designer, or cartoonist at a print or online",
+    "newspaper or magazine. The program also prepares students to work in",
+    "broadcast settings in TV news, radio, or mobile journalism.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Research, write, and edit clear, accurate, and ethically responsible",
+    "news articles that adhere to journalistic standards, and incorporate",
+    "diverse perspectives across various platforms, including social media,",
+    "online, and broadcast news writing.",
+    "2. Evaluate news content critically, identifying bias, misinformation, and",
+    "source credibility to foster informed news consumption and civic",
+    "engagement.",
+    "3. Apply ethical principles in journalism, making responsible editorial",
+    "decisions and ensuring fair representation while emphasizing",
+    "professional collaboration.",
+    "Required Courses:",
+    "ENGLISH C1001 Composition and Critical Thinking  ....................................  3",
+    "ENGLISH 111 Writing for New Media  ...........................................................  3",
+    "ENGLISH 223 Creative Nonfiction  ................................................................  3",
+    "JOURN 101 Collecting and Writing News  .....................................................  3",
+    "JOURN 105 Mass Communications  ..............................................................  3",
+    "JOURN 123 Convergent Journalism  .............................................................  3",
+    "TOTAL UNITS  .............................................................................................  18"
+   ]
+  },
+  "02876": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=159",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS",
+    "SPANISH",
+    "The AA in Spanish is for students who want to develop and understanding and",
+    "appreciation of the Spanish language and culture, and open the door to",
+    "communicating with the Spanish-speaking world.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate Speaking and listening skills in the Spanish language",
+    "consistent with beginning, intermediate, and advanced levels (as defined",
+    "by the American Council on the Teaching of Foreign Language) that meet",
+    "a range of professional, educational, and personal objectives",
+    "2. Analyze and interpret complex materials, through reading and writing, to",
+    "demonstrate an accurate understanding of linguistic concepts related to",
+    "the Spanish language.",
+    "3. Demonstrate an awareness of key similarities and differences between",
+    "one’s own cultural practices and those of the Spanish-speaking world.",
+    "Required Courses: ................................................................................  Units",
+    "SPANISH 001 Elementary Spanish I .............................................................  5",
+    "SPANISH 002 Elementary Spanish II ............................................................  5",
+    "SPANISH 003 Intermediate Spanish I  ...........................................................  5",
+    "SPANISH 004 Intermediate Spanish II  ..........................................................  5",
+    "TOTAL UNITS  .............................................................................................  20",
+    "Recommended Electives: Units",
+    "ARTH C1100 Survey of Art from Prehistory to the Medieval Era ...................  3",
+    "ARTH C1200 Survey of Art from the Renaissance to the Contemporary ......  3",
+    "FRENCH 001 Elementary French I  ...............................................................  5",
+    "FRENCH 002 Elementary French II  ..............................................................  5",
+    "HISTORY 001 Introduction to Western Civilization I  .....................................  3",
+    "HISTORY 002 Introduction to Western Civilization II  ....................................  3",
+    "HISTORY 005 History of the Americas I  .......................................................  3",
+    "PHILOS 001 Introduction to Philosophy  ........................................................  3"
+   ]
+  },
+  "08450": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=149",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN SCIENCE",
+    "MATHEMATICS: COMPUTER SCIENCE",
+    "The Associate in Science in Mathematics: Computer Science provides",
+    "students with a strong foundation in mathematics and programming. The",
+    "program emphasizes problem-solving through algebra, calculus,",
+    "trigonometry, and linear systems, alongside hands-on experience with",
+    "object-oriented programming in Visual Basic. Students also develop skills in",
+    "graphing functions, evaluating derivatives, and analyzing linear dependence,",
+    "preparing them for opportunities in computer science, mathematics, and",
+    "related fields.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Write a program on an object-oriented interface in Visual Basic (with",
+    "at least 65% success rate).",
+    "2. Solve systems of linear equations by graphing, and algebraic",
+    "methods (with at least 65% success rate).",
+    "3. Graph a linear, quadratic, polynomial, rational, exponential, log, and",
+    "trigonometric functions (with at least 65% success rate).",
+    "4. Evaluate the first and second derivatives of a given function (with at",
+    "least 65% success rate).",
+    "5. Determine whether a pair of functions are linearly independent or",
+    "dependent on the real numbers (with at least 65% success rate).",
+    "Required Courses:  ................................................................................  Units",
+    "CS 111 Programming in Visual Basic  ............................................................ 3",
+    "MATH 265 Calculus with Analytic Geometry I ................................................ 5",
+    "MATH 266 Calculus with Analytic Geometry II ............................................... 5",
+    "MATH 267 Calculus with Analytic Geometry III  ............................................. 5",
+    "MATH 270 Linear Algebra  .............................................................................. 3",
+    "TOTAL UNITS  .............................................................................................  21",
+    "Recommended Electives",
+    "CHEM 101 General Chemistry I  ..................................................................... 5",
+    "CS 136 Introduction to Data Structures .......................................................... 3",
+    "CS 114 Programming in C  ............................................................................. 3",
+    "STAT C1000 Introduction to Statistics  ..........................................................  4",
+    "MATH 275 Ordinary Differential Equations  .................................................... 3",
+    "PHYSICS 037 Physics for Engineers and Scientists I  ................................... 5",
+    "PHYSICS 038 Physics for Engineers and Scientists II  .................................. 5",
+    "PHYSICS 039 Physics for Engineers and Scientists III  ................................. 5"
+   ]
+  },
+  "18795": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=143",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=144",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS",
+    "INTERDISCIPLINARY STUDIES: ARTS & HUMANITIES",
+    "The Arts & Humanities AA degree is an interdisciplinary studies sequence",
+    "that brings together the arts, literature, philosophy, and foreign language",
+    "classes in a structured program that enhances students' writing and critical",
+    "thinking skills, encourages creativity, and develops a broader understanding",
+    "of the world around us. It provides a strong foundation for a wide range of",
+    "undergraduate majors, including humanities, the arts, literature, history, and",
+    "world cultures. A minimum of 18 units Arts and Humanities degree.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Identify art, music, and literature from pre-history to the early modern",
+    "world.",
+    "2. Compare and contrast various presentation styles in art, music, and",
+    "theater.",
+    "Required Courses: .................................................................................  Units",
+    "ARTH C1100 Survey of Art from Prehistory to the Medieval Era .................... 3",
+    "OR",
+    "ART 103 Art Appreciation I  ............................................................................. 3",
+    "MUSIC 101 Fundamentals of Music  ............................................................... 3",
+    "OR",
+    "MUSIC 111 Music Appreciation I  .................................................................... 3",
+    "HUMAN 001 Cultural Patterns of Western Civilization  ................................... 3",
+    "THEATER 110 History of the World Theater  .................................................. 3",
+    "THEATER 270 Beginning Acting  .................................................................... 3",
+    "Additional Requirements: (Choose and complete 9 additional units)",
+    "ASL 001 American Sign Language I  .............................................................. 3",
+    "ARTH C1100 Survey of Art from Prehistory to the Medieval Era .................... 3",
+    "ARTH C1200 Survey of Art from the Renaissance to the Contemporary ....... 3",
+    "ART 103 Art Appreciation I  ............................................................................. 3",
+    "ART 201 Drawing I  ......................................................................................... 3",
+    "ART 300 Introduction to Painting  .................................................................... 3",
+    "ART 501 Beginning Two-Dimensional Design  ............................................... 3",
+    "ENGLISH 127 Creative Writing  ...................................................................... 3",
+    "ENGLISH 211 Fiction  ..................................................................................... 3",
+    "ENGLISH 212 Poetry  ..................................................................................... 3",
+    "ENGLISH 213 Dramatic Literature  ................................................................. 3",
+    "ENGLISH 218 Children’s Literature  ................................................................ 3",
+    "ENGLISH 234 African-American Literature I  .................................................. 3",
+    "ENGLISH 239 Women in Literature  ............................................................... 3",
+    "HUMAN 001 Cultural Patterns of Western Civilization  ................................... 3",
+    "HUMAN 006 Great People, Great Ages  ......................................................... 3",
+    "MUSIC 101 Fundamentals of Music  ............................................................... 3",
+    "MUSIC 111 Music Appreciation I  .................................................................... 3",
+    "PHILOS 001 Introduction to Philosophy I  ....................................................... 3",
+    "SPANISH 001 Elementary Spanish I .............................................................. 5",
+    "THEATER 100 Introduction to the Theater ..................................................... 3",
+    "THEATER 270 Beginning Acting  .................................................................... 3",
+    "TOTAL UNITS ............................................................................................. 18"
+   ]
+  },
+  "18798": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=144",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=145",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS",
+    "INTERDISCIPLINARY STUDIES: SOCIAL AND BEHAVIORAL",
+    "SCIENCE",
+    "The Interdisciplinary Studies degree is designed for students who seek a",
+    "greater understanding of disciplines within the social and behavioral",
+    "sciences. This program is a good choice for students planning on transferring",
+    "to the California State University or the University of California. The student",
+    "will be able to satisfy general education requirements and focus on",
+    "transferable course work that relates to a specific major and/or individual",
+    "interest.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Evaluate how societies and social groups operate.",
+    "2. Demonstrate an understanding of the theories and methods",
+    "employed in the social and behavioral sciences.",
+    "3. Apply critical thinking skills in evaluating sociological, historical, and",
+    "psychological phenomena.",
+    "Required Courses:  (Choose and complete 9 units) ........................... Units",
+    "HIST C1001 United States History to 1877 ..................................................... 3",
+    "OR",
+    "HIST C1002 United States History since 1865 ............................................... 3",
+    "OR",
+    "HISTORY 041 The African-American in the History of the United States I  ...  3",
+    "OR",
+    "HISTORY 042 The African-American in the History of the United States II  ... 3",
+    "OR",
+    "HISTORY 043 The Mexican-American in the History of the United States  .... 3",
+    "POLS C1000 American Government and Politics ........................................... 3",
+    "PSYC C1000 Introduction to Psychology  ....................................................... 3",
+    "SOCI C1000 Introduction to Sociology  ........................................................... 3",
+    "TOTAL UNITS  ................................................................................................ 9",
+    "Additional Requirements: (Choose and complete 9 additional units)",
+    "ADM JUS 001 Introduction to Administration of Justice  ................................. 3",
+    "ANTHRO 102 Human Ways of Life: Cultural Anthropology  ........................... 3",
+    "ANTHRO 133 Peoples and Culture of Africa .................................................. 3",
+    "BUS 001 Introduction to Business  .................................................................. 3",
+    "BUS 005 Business Law I  ................................................................................ 3",
+    "BUS 006 Business Law II  ............................................................................... 3",
+    "CH DEV 001 Child Growth and Development  ................................................ 3",
+    "ECON C2001 Principles of Economics I  ........................................................ 3",
+    "ECON C2002 Principles of Economics II  ....................................................... 3",
+    "GEOG 002 Cultural Elements of Geography  ................................................. 3",
+    "HISTORY 001 Introduction to Western Civilization I  ...................................... 3",
+    "HISTORY 002 Introduction to Western Civilization II  ..................................... 3",
+    "HISTORY 003 History of England and Great Britain I  .................................... 3",
+    "HISTORY 005 History of the Americas I  ........................................................ 3",
+    "HIST C1001 United States History to 1877  .................................................... 3",
+    "HIST C1002 United States History since 1865 ............................................... 3",
+    "HISTORY 037 History of African Civilization  .................................................. 3",
+    "HISTORY 041 The African-American in the History of the United States I  .... 3",
+    "HISTORY 042 The African-American in the History of the United States II  ... 3",
+    "HISTORY 043 The Mexican-American in the History of the United States I  .. 3",
+    "HISTORY 052 The Role of Women in the History of the United States  ........  3",
+    "LAW 003 Civil Rights and the Law  ................................................................. 3",
+    "STAT C1000 Introduction to Statistics............................................................. 4",
+    "POLS C1000 American Government and Politics ........................................... 3",
+    "POL SCI 002 Introduction to Comparative Politics .......................................... 3",
+    "POL SCI 007 Introduction to International Relations ....................................... 3",
+    "POL SCI 009 Governments and Politics in Africa  .........................................  3",
+    "PSYC C1000 Introduction to Psychology .......................................................  3",
+    "PSYCH 011 Child Psychology  .......................................................................  3",
+    "PSYCH 014 Abnormal Psychology  ...............................................................  3",
+    "PSYCH 041 Life-Span Psychology: From Infancy to Old Age  ......................  3",
+    "SOCI C1000 Introduction to Sociology  ..........................................................  3",
+    "SOC 002 American Social Problems  .............................................................  3",
+    "SOC 011 Race and Ethnic Relations .............................................................  3",
+    "SOC 012 Marriage and Family Life  ...............................................................  3"
+   ]
+  },
+  "19063": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS",
+    "LIBERAL ARTS: CHILD DEVELOPMENT",
+    "The Associate in Arts in Liberal Arts: Child Development (AA) pathway",
+    "includes Child Development core courses that prepare students to implement",
+    "quality practices, educate and nurture young children, work with families, and",
+    "provide services to the community in various early childhood careers. The",
+    "program is designed to meet your entry-level educational and vocational",
+    "training needs to prepare you for employment. In collaboration with the LASC",
+    "Child Development Lab School, you will have opportunities to gain practical",
+    "experience observing and facilitating developmentally appropriate",
+    "experiences with children. The program prepares you for employment or",
+    "enhances your skillset if you are already employed in early childhood",
+    "programs.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Integrate understanding of the needs, the characteristics and multiple",
+    "influences on the development of children from birth to age eight as it",
+    "relates to optimum growth and development.",
+    "2. Create developmentally appropriate strategies, techniques, and",
+    "curriculum incorporating domains of learning, health, safety, nutrition,",
+    "as well as anti-bias and adaptation principles for working with typical",
+    "and atypical developing children.",
+    "3. Evaluate and utilize various observation and assessment methods for",
+    "measuring and recording children’s developmental progress.",
+    "4. Compare and contrast the basic theories in child development, family",
+    "studies, as well as historical perspectives of ECE programs.",
+    "5. Demonstrate strategies and techniques for building sensitive and",
+    "(Complete 18 units)",
+    "6. Develop critical thinking and problem-solving skills for learning and",
+    "promoting learning in young children.",
+    "Required Courses:  (Choose and complete 18 units)  ........................ Units",
+    "CH DEV 001 Child Growth and Development  ...............................................  3",
+    "CH DEV 002 Early Childhood: Principles and Practices ................................. 3",
+    "CH DEV 007 Introduction to Early Childhood Curriculum  .............................  3",
+    "CH DEV 010 Health, Safety, and Nutrition .....................................................  3",
+    "CH DEV 011 Child, Family and Community ...................................................  3",
+    "CH DEV 042 Teaching in a Diverse Society  .................................................  3",
+    "TOTAL UNITS  .............................................................................................  18"
+   ]
+  },
+  "19065": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS",
+    "LIBERAL ARTS: ADMINISTRATION OF JUSTICE",
+    "The Associate in Arts in Liberal Arts: Administration of Justice is structured to",
+    "provide students with a comprehensive foundation in the principles,",
+    "practices, and critical perspectives of the criminal justice system. The",
+    "program emphasizes the development of applied knowledge, technical",
+    "competencies, and effective communication skills essential for success in",
+    "law enforcement, the courts, and corrections. Upon completion, students will",
+    "be prepared to pursue or advance in a broad spectrum of professional",
+    "opportunities, including law enforcement, criminological research, crime",
+    "analysis, court administration, adult and juvenile justice, corrections, and",
+    "positions within allied law enforcement agencies.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Analyze the interrelationships between the courts, law enforcement,",
+    "and corrections.",
+    "2. Demonstrate the sequence of events necessary in determining",
+    "admissibility or suppression of evidence.",
+    "3. Analyze basic legal definitions of criminal justice law.",
+    "4. Compare and contrast information obtained to maintain a balanced",
+    "perception of law enforcement.",
+    "Required Courses (Complete 12 units): ..............................................  Units",
+    "ADM JUS 001 Introduction to Administration of Justice  ................................  3",
+    "ADM JUS 002 Concepts of Criminal Law  ......................................................  3",
+    "ADM JUS 003 Legal Aspects of Evidence  ....................................................  3",
+    "ADM JUS 005 Criminal Investigation  ............................................................  3",
+    "Additional Requirements (Choose and complete 6 additional units):",
+    "ADM JUS 004 Principles and Procedures of the Justice System  .................  3",
+    "ADM JUS 006 Patrol Procedures  ..................................................................  3",
+    "ADM JUS 014 Report Writing for Peace Officers  ..........................................  3",
+    "ADM JUS 062 Fingerprint Classification  .......................................................  3",
+    "ADM JUS 067 Community Relations I  ...........................................................  3",
+    "ADM JUS 073 Law & Minority Groups  ..........................................................  3",
+    "ADM JUS 075 Introduction to Corrections .....................................................  3",
+    "TOTAL UNITS  .............................................................................................  18"
+   ]
+  },
+  "19066": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=148",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS",
+    "LIBERAL ARTS: PSYCHOLOGY OF SUBSTANCE ABUSE",
+    "The Associate in Arts in Liberal Arts: Psychology of Substance Abuse",
+    "provides students with a strong foundation in the scientific study of behavior,",
+    "cognition, and emotion, with a particular emphasis on the psychological and",
+    "clinical aspects of substance abuse. The program introduces students to the",
+    "goals of psychology as a science, major theoretical perspectives, and",
+    "essential research methodologies. Students also gain applied knowledge of",
+    "the intake and initial interviewing process, as well as treatment planning",
+    "practices used in clinical settings. Completion of this program prepares",
+    "students for further study in psychology, counseling, or related fields, and",
+    "supports entry-level opportunities in human services, community agencies,",
+    "and allied health organizations that address substance use and recovery.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Describe the goals of psychology as a science.",
+    "2. List, describe, and explain the major theoretical viewpoints in",
+    "psychology.",
+    "3. List and describe major research methods utilized in psychology.",
+    "4. Discuss and describe the intake/initial interviewing process in a",
+    "clinical setting.",
+    "5. Discuss and describe the treatment planning process in a clinical",
+    "setting.",
+    "Required Courses (Choose and complete 18 units): ..........................  Units",
+    "PSYC C1000 Introduction to Psychology ........................................................ 3",
+    "PSYCH 014 Abnormal Psychology ................ .................................................3",
+    "PSYCH 043 Principles of Group DynamicsI................ ....................................3",
+    "PSYCH 063 Alcohol/Drug Studies: Prevention and Education ............ ...........3",
+    "PSYCH 064 Introduction to Drug and Alcohol Abuse ..................... ................3",
+    "PSYCH 065 Chemical Dependency: Intervention, Treatment and Recovery . 3",
+    "PSYCH 067 Counseling Techniques for the Chemically Addicted .............. .. 3",
+    "TOTAL UNITS ................................................... .......................... ............... 18"
+   ]
+  },
+  "19067": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=148",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS",
+    "LIBERAL ARTS: REAL ESTATE",
+    "The Associate in Arts in Real Estate degree prepares students for careers in",
+    "the real estate industry and provides a strong academic foundation for those",
+    "pursuing professional licensure or transfer opportunities. Students gain",
+    "knowledge and practical skills in real estate principles, practices, finance,",
+    "appraisal, property management, and legal aspects of real estate",
+    "transactions.",
+    "This program is designed to equip students with the competencies needed",
+    "for employment in areas such as residential and commercial sales, property",
+    "management, mortgage lending, appraisal, and real estate investment.",
+    "Completion of this degree also satisfies many of the educational",
+    "requirements for California real estate licensure examinations.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Apply real estate principles and practices to residential and",
+    "commercial transactions.",
+    "2. Interpret and evaluate legal and ethical issues affecting real estate",
+    "ownership, transfer, and use.",
+    "3. Analyze financing methods and investment strategies used in real",
+    "estate markets.",
+    "4. Conduct real estate appraisals using standard valuation techniques",
+    "and practices.",
+    "5. Demonstrate effective property management skills, including tenant",
+    "relations, operations, and regulatory compliance.",
+    "6. Communicate professionally and ethically in real estate business",
+    "contexts.",
+    "Required Courses:  (Choose and complete 18 units)  ........................ Units",
+    "REAL ES 001 Real Estate Principles  ............................................................  3",
+    "REAL ES 003 Real Estate Practices ..............................................................  3",
+    "REAL ES 005 Legal Aspects of Real Estate I  ...............................................  3",
+    "REAL ES 007 Real Estate Finance I  .............................................................  3",
+    "REAL ES 009 Real Estate Appraisal I ............................................................  3",
+    "REAL ES 010 Real Estate Appraisal II  ..........................................................  3",
+    "REAL ES 014 Property Management .............................................................  3",
+    "TOTAL UNITS  .............................................................................................  18"
+   ]
+  },
+  "19071": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=147",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS",
+    "LIBERAL ARTS: ENGLISH",
+    "The Associate in Arts (AA) in Liberal Arts (English) is designed for students",
+    "who want a broad education focused on reading and writing but do not plan",
+    "to transfer to a four-year institution to pursue an English major. The program",
+    "strengthens critical thinking, reading, and communication skills, preparing",
+    "graduates for a wide range of jobs or for personal enrichment",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Read accurately, critically, broadly and reflectively, demonstrating the",
+    "ability to consider contrastive or opposing perspectives and non-",
+    "insular openness to diverse ideas and intellectual traditions.",
+    "2. Produce college-level academic English prose to communicate clear",
+    "yet nuanced viewpoints on complex subjects and ideas,",
+    "demonstrating a sound understanding of audience and purpose.",
+    "3. Utilize research skills to produce essays that meet a range of",
+    "educational, professional, and personal objectives, and that integrate",
+    "sources effectively, use appropriate and accurate documentation",
+    "methods, and incorporate relevant and sufficient support.",
+    "Required Courses (Choose and complete 18 units):  ........................  Units",
+    "ENGL C1000 Academic Reading and Writing  ..............................................  3",
+    "ENGLISH 102 College Reading and Composition II  .....................................  3",
+    "ENGL C1001 Critical Thinking and Writing  ...................................................  3",
+    "ENGLISH 127 Creative Writing  .....................................................................  3",
+    "ENGLISH 211 Fiction  ....................................................................................  3",
+    "ENGLISH 212 Poetry  ....................................................................................  3",
+    "ENGLISH 213 Dramatic Literature  ................................................................  3",
+    "ENGLISH 234 African-American Literature  ...................................................  3",
+    "ENGLISH 239 Women in Literature  ..............................................................  3",
+    "TOTAL UNITS  .............................................................................................  18"
+   ]
+  },
+  "24039": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "ENGLISH LITERACY AND CIVICS",
+    "This series of courses prepares students with limited English language skills to",
+    "understand and navigate a governmental, educational, workplace system or",
+    "institutions, such as banking, school or health care at the basic level.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Identify a limited range of simple words drawn from learned material.",
+    "2. Relate personal information and basic survival needs in oral or written",
+    "forms",
+    "3. Identify and write isolated words, phrases, and high-frequency",
+    "expressions from learned material.",
+    "Required Courses:",
+    "ESL NC 005 CE English as a Second Language",
+    "ESL NC 006 CE English as a Second Language"
+   ]
+  },
+  "24186": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=168",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "VOCATIONAL ESL",
+    "The Vocational ESL Certificate of Competency is a content based integrated",
+    "skills program for ESL students to learn and practice the language skills in a",
+    "workplace context. Students completing this program will be positioned for",
+    "greater success in an English-speaking workplace.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate essential workplace communication skills .",
+    "2. Recognize, define, and apply vocational vocabulary",
+    "3. Follow procedures for job safety or basic job duties.",
+    "Required Courses:",
+    "ESL NC 011CE Vocational English as a Second Language - I",
+    "ESL NC 012CE Vocational English as a Second Language - II"
+   ]
+  },
+  "33638": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=155",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=156",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "ASSOCIATE IN ARTS FOR TRANSFER",
+    "PSYCHOLOGY",
+    "The Associate in Arts in Psychology for Transfer Degree is intended for students",
+    "who are planning to transfer to a California State University (CSU) institution into",
+    "the Psychology Bachelors program. The student is guaranteed admission to a",
+    "CSU upon completion of this program. The Transfer Degree is designed to",
+    "provide students with a Transfer Model Curriculum to provide skills in",
+    "Psychology, Biology, Sociology, statistics, research, multidisciplinary studies,",
+    "child and adult development and most other social science disciplines.",
+    "The intent of the Associate in Arts in Psychology for Transfer Degree is to assist",
+    "students in seamlessly transferring to CSU.",
+    "Senate Bill (SB) 1440 and the California Education Code (CEC) section 66746",
+    "require students seeking an Associate in Arts in Psychology for Transfer Degree",
+    "to:",
+    "1. Complete 60 semester units of 90-quarter units that are eligible for",
+    "transfer to the California State University, including both of the following:",
+    "a. The California General Education Transfer curriculum (Cal-",
+    "GETC) Requirements",
+    "b.  A minimum of 18 semester units or 27 quarter units in a major",
+    "or area of emphasis, as determined by the community college",
+    "district.",
+    "c. Minimum 18 units in the major",
+    "2. Obtainment of a minimum grade point average of 2.0.",
+    "ADTs also require that students must earn a C or better in all courses required",
+    "for the major area of emphasis. A “P” (Pass) grade is not an acceptable grade for",
+    "courses in the major. Students should meet with a counselor to determine the",
+    "necessary course work to complete the general education requirements.",
+    "Program Learning Outcome:",
+    "Upon completion of this program, students will be able to:",
+    "1. Provide skills in psychology, biology, sociology, statistics, research,",
+    "multidisciplinary studies, child and adult development and most other",
+    "social science disciplines.",
+    "Required Courses: ................................................................................  Units",
+    "PSYC C1000 Introduction to Psychology .......................................................  3",
+    "PSYCH 002 Biological Psychology  ...............................................................  3",
+    "PSYCH 041 Life-Span Psychology: From Infancy to Old Age  ......................  3",
+    "PSYCH 092 Psychological Research Methods  .............................................  5",
+    "PSYCH 003 Personality and Social Development  ........................................  3",
+    "OR",
+    "PSYCH 011 Child Psychology ........................................................................  3",
+    "STAT C1000 Introduction to Statistics ...........................................................  4",
+    "OR",
+    "PSYCH 091 Statistics for Psychology  ...........................................................  4",
+    "TOTAL UNITS  .............................................................................................  21"
+   ]
+  },
+  "37822": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "INTRODUCTION TO BUILDING AND CONSTRUCTION TRADES",
+    "The Introduction to Building and Construction Trades Certificate of Completion",
+    "will prepare students to meet the application requirements for entry into",
+    "construction-related apprenticeship programs and entry level construction",
+    "positions in the public and private sector.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Describe a variety of jobs in the building and construction trades",
+    "2. Demonstrate an understanding of safety in the workplace",
+    "3. Effectively use correct terminology to explain tasks, materials, and",
+    "standards in the industry.",
+    "4. Identify professional workplace skills required to be successful in a new",
+    "job.",
+    "Required Courses:",
+    "VOC ED 252CE Exploration of Construction and Maintenance Careers",
+    "And one of these:",
+    "VOC ED 096CE Blueprint for Workplace Success",
+    "ESL NC 012CE Vocational English as a Second Language – II"
+   ]
+  },
+  "37823": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=164",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "ESL TRANSITION",
+    "The ESL Transition Certificate of Competency will prepare students to achieve",
+    "the advanced level English language competencies needed to function",
+    "independently in a variety of vocational, community and academic situations.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate reading and writing skills needed to communicate",
+    "information and ideas in personal, academic and vocational settings.",
+    "2. Apply word analysis and vocabulary development skills to determine the",
+    "meaning of written text.",
+    "3. Identify main ideas and supporting details in multi-paragraph reading",
+    "passages at the advanced level.",
+    "Required Courses:",
+    "ESL NC 054CE Writing Summaries and Paragraphs: Academic Bridge",
+    "ESL NC 055CE Reading and Vocabulary: Academic Bridge"
+   ]
+  },
+  "38279": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=168",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "PHLEBOTOMY TECHNICIAN I",
+    "The Phlebotomy Technician I Certificate of Completion curriculum will prepare",
+    "students to meet the licensure requirements for entry-level Phlebotomy",
+    "Technician positions in the public and private sector.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Perform the required blood draws, under supervision, according to",
+    "professional standards.",
+    "2. Demonstrate an understanding of safety and sanitation while working in",
+    "the medical field",
+    "3. Effectively use correct terminology to explain tasks, materials, and",
+    "standards in the industry.",
+    "4. Identify professional workplace skills required to be successful in a new",
+    "job.",
+    "Required Courses:",
+    "VOC ED 381CE - Phlebotomy Technician I",
+    "VOC ED 382CE - Phlebotomy Technician I Practicum"
+   ]
+  },
+  "38683": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "ESL LIFE SKILLS",
+    "The ESL Life Skills Certificate of Competency will prepare students with little or",
+    "no English language skills to develop basic language skills to prepare them for",
+    "community participation, further study, entry-level employment or preparation for",
+    "vocational training.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Relate personal information in oral and written forms",
+    "2. Request very basic services within the context of the life skills topics",
+    "covered",
+    "3. Pronounce and spell the names of objects, people, places, and activities",
+    "within the context of the life skills topic covered.",
+    "4. Mak e simple present and present continuous affirmative and negative",
+    "oral and written statements within the context of the life skills topics",
+    "covered.",
+    "Required Courses:",
+    "ESL NC 007CE English as a Second Language – I",
+    "ESL NC 008CE English as a Second Language – II",
+    "Recommended Course – dependent on placement",
+    "ESL NC 006CE English as a Second Language – 0"
+   ]
+  },
+  "39630": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "ESL FOR CITIZENSHIP",
+    "The ESL for Citizenship Certificate of Competency will prepare students with the",
+    "communication skills and understanding and use of the English language to",
+    "successfully pass the US Citizenship oral and written exams.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Write dictated sentences legibly demonstrating knowledge of English",
+    "sentence structure, grammar, capitalization and spelling.",
+    "2. Comprehend and verbally respond to questions regarding personal",
+    "information and the naturalization process.",
+    "3. Demonstrate knowledge of US History, geography, culture, governmental",
+    "structure and the rights and responsibilities of US Citizens in oral and",
+    "written forms",
+    "Required Courses:",
+    "ESL NC 104CE English as a Second Language for Citizenship – 1",
+    "ESL NC 105CE English as a Second Language for Citizenship - 2"
+   ]
+  },
+  "39631": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "ADVANCED ESL",
+    "The Advanced ESL Certificate of Competency will prepare students to achieve",
+    "the advanced level English language competencies needed to function",
+    "independently in a variety of vocational, community and academic situations.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Apply reading strategies, comprehend texts suitable for credit college",
+    "courses and acquire vocabulary from context.",
+    "2. Write multi-paragraph essays using standard English that communicate a",
+    "main idea with support.",
+    "3. Orally produce a complex variety of English words or phrases to conduct",
+    "presentations and participate in group discussions based on readings",
+    "and writing assignments",
+    "Required Courses:",
+    "ESL NC 025CE ESL Reading and Vocabulary II",
+    "ESL NC 052CE  Writing and Grammar IV"
+   ]
+  },
+  "39633": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=164",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "HIGH SCHOOL EQUIV TEST PREPARATION",
+    "The High School Equivalency Test Preparation Certificate of Completion is",
+    "designed to provide the necessary instruction in adult basic and secondary",
+    "education needed to pass a High School Equivalency test and be successful in",
+    "vocational and academic college programs.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Read, understand and use information in the context of the five basic",
+    "social studies content areas.",
+    "2. Solve multi-step computational and words problems included in the HSE",
+    "Math content areas",
+    "3. Read and develop an understanding of science, the study of living things",
+    "related to an official HSE science exam",
+    "4. Examine critical thinking techniques, improve reading comprehension,",
+    "and interpret poetry, drama, plays and non-fiction",
+    "5. Demonstrate comprehension of high school level materials through",
+    "discussion and written responses or essays.",
+    "Required Courses:",
+    "BSICSKL 034ACE - High School Equivalency Test Preparation - A",
+    "BSICSKL 034BCE - High School Equivalency Test Preparation – B"
+   ]
+  },
+  "39635": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "COLLEGE AND CAREER SUCCESS",
+    "The College and Career Success Certificate of Completion is designed to",
+    "provide the necessary instruction in contextualized math, reading and writing to",
+    "prepare students for successful transition to college, CTE programs, and",
+    "employment.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Identify the main ideas, details, and vocabulary in a text related to a",
+    "specific academic area or CTE field",
+    "2. Summarize the important points in a text",
+    "3. Construct a paragraph demonstrating mastery of standard English writing",
+    "skills",
+    "4. Solve contextualized fraction, decimal, proportion and percent",
+    "calculations",
+    "5. Define academic area or CTE field specific vocabulary needed to solve",
+    "mathematical problems",
+    "Required Courses:",
+    "BSICSKL 044CE Math for College and Career Readiness",
+    "BSICSKL 098CE Reading and Writing for College and Career Readiness"
+   ]
+  },
+  "40233": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "BEGINNING LOW ESL",
+    "The Beginning Low ESL Certificate of Competency will prepare students to",
+    "achieve the beginning low level English language competencies needed to",
+    "function independently in a variety of vocational, community and academic",
+    "situations.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Listen for specific information in context of familiar,",
+    "2. Employ simple learned phrases and sentences to engage in basic social",
+    "conversations",
+    "3. Construct general meaning from simplified reading materials on familiar",
+    "topics",
+    "4. Write simple words and sentences based on previously learned",
+    "vocabulary and structures.",
+    "Required Courses:",
+    "ESL NC 100CE English as a Second Language 1A",
+    "ESL NC 101CE English as a Second Language 1B"
+   ]
+  },
+  "40234": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "INTERMEDIATE LOW ESL",
+    "The Intermediate Low ESL Certificate of Competency will prepare students to",
+    "achieve the intermediate low level English language competencies needed to",
+    "function independently in a variety of vocational, community and academic",
+    "situations.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Listen and identify specific information in contexts containing some",
+    "unfamiliar language",
+    "2. Ask for and give clarification",
+    "3. Make simple inferences from charts, tables, and short readings.",
+    "4. Use appropriate capitalization, end punctuation and commas in simple",
+    "sentences",
+    "Required Courses:",
+    "ESL 106 ESL NC 3 Part 1",
+    "ESL 107 ESL NC 3 Part 2"
+   ]
+  },
+  "40235": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=165",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "INTERMEDIATE HIGH ESL",
+    "The Intermediate High ESL Certificate of Competency will prepare students to",
+    "achieve the intermediate high level English language competencies needed to",
+    "function independently in a variety of vocational, community and academic",
+    "situations.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Follow spoken directions to complete a task, reach a destination, or take",
+    "a message.",
+    "2. Participate in original conversations, allowing for errors, in workplace and",
+    "academic situations.",
+    "3. Scan a passage for details and skills a passage for main ideas.",
+    "4. Organize, write, revise and edit a simple paragraph with a specific focus.",
+    "Required Courses:",
+    "ESL 108 ESL NC 4 Part 1",
+    "ESL 109 ESL NC 4 Part 2"
+   ]
+  },
+  "40236": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=161",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "BEGINNING HIGH ESL",
+    "The Beginning High ESL Certificate of Competency will prepare students to",
+    "achieve the beginning high level English language competencies needed to",
+    "function independently in a variety of vocational, community and academic",
+    "situations.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Listen and identify specific information in the context of previously",
+    "learned language",
+    "2. Give simple commands, warnings and directions",
+    "3. Make simple inferences from brief narratives, charts and schedules",
+    "4. Complete forms and simple applications",
+    "Required Courses:",
+    "ESL NC 102CE English as a Second Language 2A",
+    "ESL NC 103CE English as a Second Language 2B"
+   ]
+  },
+  "41108": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "NEW WORLD OF WORK I",
+    "This is the first certificate of a series of New World of Work certificates. These",
+    "first courses provide information to students on the fundamental principles of",
+    "workplace communication, identifying and utilizing technological tools to build a",
+    "professional online presence and to collaborate with others online and in person.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate the fundamental principles of workplace communication,",
+    "including effective listening",
+    "2. Identify and utilize technological tools to build a professional online",
+    "presence and",
+    "3. Collaborate with others online and in person.",
+    "Required Courses:",
+    "BSICSKL 116CE 21st Century Employability Skills: Communication",
+    "BSICSKL 117CE 21st Century Employability Skills: Digital Fluency"
+   ]
+  },
+  "41162": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "OSHA FOR THE CONSTRUCTION INDUSTRY",
+    "The content of this program covers information on employee rights, employer",
+    "responsibilities, and construction site hazards. The series of courses provides",
+    "the required training for entry-level OSHA 10-hour and supervisor-level OSHA",
+    "30-hour Construction Industry Standard certification which includes all required",
+    "topics for either certification. In addition, students will complete First Aid and",
+    "CPR basics and Sexual Harassment Prevention Training.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate the federally mandated knowledge and skills for the OSHA-",
+    "10 or OSHA-30 for Construction certification",
+    "2. Demonstrate First Aid and CPR basics",
+    "3. Complete the Sexual Harassment Prevention training requirement of",
+    "California Senate Bill 39.",
+    "Required Courses:",
+    "VOC ED 353CE – First Aid and CPR Basics",
+    "VOC ED 611CE – Sexual Harassment Prevention Training",
+    "And one of these:",
+    "VOC ED 085CE Workplace Safety OSHA 10 for Preparation",
+    "VOC ED 168CE OSHA 30 for the Construction Industry"
+   ]
+  },
+  "41163": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "OSHA FOR GENERAL INDUSTRY",
+    "The content of this program covers information on employee rights, employer",
+    "responsibilities, and general industry hazards. The series of courses provides the",
+    "required training for entry-level OSHA 10-hour and supervisor-level OSHA 30-",
+    "hour General Industry Standard certification which includes all required topics for",
+    "either certification. In addition, students will complete First Aid and CPR basics",
+    "and Sexual Harassment Prevention Training.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate the federally mandated knowledge and skills for the OSHA-",
+    "10 or OSHA-30 for General Industry certification",
+    "2. Demonstrate First Aid and CPR basics",
+    "3. Complete the Sexual Harassment Prevention training requirement of",
+    "California Senate Bill 39.",
+    "Required Courses:",
+    "VOC ED 353CE – First Aid and CPR Basics",
+    "VOC ED 611CE – Sexual Harassment Prevention Training",
+    "And one of these:",
+    "VOC ED 610CE OSHA 10 for General Industry",
+    "VOC ED 617CE OSHA 30 for General Industry"
+   ]
+  },
+  "41455": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "INTRODUCTION TO HOSPITALITY",
+    "The Introduction to Hospitality Certificate of Completion courses provide",
+    "preparation and training to students interested in working in the hospitality",
+    "industry. This three-course program covers hospitality, restaurant service and",
+    "safe food handling.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Explain customer service standards and their importance in the",
+    "hospitality industry.",
+    "2. Describe a variety of jobs and opportunities in the hospitality and",
+    "restaurant industries.",
+    "3. Demonstrate the proper ways to clean and sanitize all parts of a food",
+    "service area.",
+    "Required Courses:",
+    "VOC ED 157 CE Introduction to Restaurant Services",
+    "VOC ED 539 CE Culinary: Food Handlers Card",
+    "VOC ED 552 CE Introduction to Hospitality"
+   ]
+  },
+  "41456": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=162",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "EMT PREPARATION",
+    "The EMT Preparation courses provide students with the necessary knowledge,",
+    "skills and abilities required to successfully complete 180 hours of instruction and",
+    "qualify to take the National Registry EMT certification examination.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Describe the attributes that Emergency Medical Services (EMS)",
+    "providers are expected to maintain.",
+    "2. Show competency in topics related to assisting in medical emergency",
+    "situations in accidents and emergencies",
+    "3. Describe the guidelines for effective communication with patients.",
+    "4. Demonstrate ability to provide patients when preparing them for transport",
+    "to the hospital including stabilizing, controlling bleeding and protecting",
+    "them from infection or exposure to toxic substances.",
+    "Required Courses:",
+    "VOC ED 547CE Emergency Medical Technician Prep Course I",
+    "VOC ED 548CE Emergency Medical Technician Prep Course II"
+   ]
+  },
+  "41459": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "NEW WORLD OF WORK IV",
+    "This is the fourth certificate of a series of New World of Work certificates. These",
+    "courses help students apply develop successful collaboration techniques and to",
+    "become aware of the value of an analysis/solution mindset in the workplace.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Identify the key elements of collaboration",
+    "2. Describe successful techniques of team building",
+    "3. Examine information and data to develop multiple solutions and test and",
+    "determine effectiveness",
+    "Required Courses:",
+    "BSICSKL 109CE 21st Century Employability Skills: Analysis/Solution Mindset",
+    "BSICSKL 113CE 21st Century Employability Skills: Collaboration"
+   ]
+  },
+  "41460": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "NEW WORLD OF WORK III",
+    "This is the third certificate of a series of New World of Work certificates. These",
+    "courses help students apply effective strategies for becoming more adaptable,",
+    "increasing empathy, and identifying the distinct advantages to having diversity in",
+    "the workplace.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate effective strategies for becoming more adaptable",
+    "2. Demonstrate empathetic strategies and listening skills",
+    "3. Identify the necessary skills to build connections with customers, clients",
+    "and co-workers from diverse backgrounds with differing points of view.",
+    "Required Courses:",
+    "BSICSKL 110CE 21st Century Employability Skills: Empathy",
+    "BSICSKL 111CE 21st Century Employability Skills: Adaptability",
+    "BSICSKL 112CE 21st Century Employability Skills: Diversity Awareness"
+   ]
+  },
+  "41461": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=166",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=167",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "NEW WORLD OF WORK II",
+    "This is the second certificate of a series of New World of Work certificates. These",
+    "courses help students apply effective strategies for embracing an entrepreneurial",
+    "mindset and increasing self-awareness and resilience in the workplace.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Apply effective strategies for embracing an entrepreneurial mindset in the",
+    "workplace.",
+    "2. Increase self-awareness and resilience in the workplace",
+    "3. Reflect on mistakes and take corrective action to remain competitive in",
+    "the workplace",
+    "Required Courses:",
+    "BSICSKL 108CE 21st Century Employability Skills: Entrepreneurial Mindset",
+    "BSICSKL 114CE 21st Century Employability Skills: Self-Awareness",
+    "BSICSKL 115CE 21st Century Employability Skills: Resilience"
+   ]
+  },
+  "41590": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=164",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "FORKLIFT SAFETY",
+    "Courses in the Forklift Safety Certificate of Completion will provide basic safety",
+    "and operation of the forklift, including lifting principles, and operation techniques.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Demonstrate the ability to operate a forklift so that the overall operation is",
+    "within OSHA (Occupational Safety Health Administration) standards.",
+    "2. Demonstrate the ability to perform an industrial forklift inspection.",
+    "Required Courses:",
+    "VOC ED 630CE Forklift Safety and Operation",
+    "And one of these:",
+    "VOC ED 085CE Workplace Safety: OSHA 10 Preparation",
+    "VOC ED 610CE OSHA 10 for General Industry"
+   ]
+  },
+  "42123": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=169",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "WORKPLACE SAFETY III",
+    "This is the third certificate of a series of Workplace Safety certificates. These",
+    "third courses provide information to students on workplace safety in regard to the",
+    "spread of viruses and pathogens, confined space considerations and respiratory",
+    "protection.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Describe how viruses and pathogens are spread",
+    "2. Identify two general types of respiratory protection",
+    "3. Identify two safety measures to reduce the hazards while working in",
+    "confined spaces.",
+    "Required Courses:",
+    "VOC ED 169CE Workplace Safety: Respiratory Protection",
+    "VOC ED 615CE Workplace Safety: Confined Space Awareness",
+    "VOC ED 631CE Workplace Safety: Hygiene and Contagious Agent Awareness"
+   ]
+  },
+  "42124": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=169",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "WORKPLACE SAFETY IV",
+    "This is the fourth certificate of a series of Workplace Safety certificates. This",
+    "fourth set of courses provide information to students on fall protection, basic",
+    "ergonomic principles and the importance of fitness to mitigate injuries in the",
+    "workplace in the workplace.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Select and inspect proper fall protection equipment",
+    "2. Describe basic ergonomic principles",
+    "3. Demonstrate techniques necessary to mitigate injuries in the workplace",
+    "Required Courses:",
+    "VOC ED 614CE Workplace Safety: Fall Protection",
+    "VOC ED 632CE Workplace Safety: Ergonomics",
+    "Optional Recommended Course:",
+    "VOC ED 313CE Workplace Fitness and Conditioning"
+   ]
+  },
+  "42618": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=163",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPETENCY",
+    "ESL LITERACY",
+    "The Certificate of Competency in ESL Literacy prepares students with little",
+    "academic background in their first language with the preliminary English",
+    "language and literacy skills needed to function at a basic level in everyday",
+    "situations at work, school and in the community.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Read everyday signs and warnings",
+    "2. Communicate basic personal information and follow simple directions",
+    "3. Write basic information and fill out simple forms",
+    "Required Courses:",
+    "ESL NC 070CE ESL Literacy – Part A",
+    "ESL NC 071CE ESL Literacy – Part B"
+   ]
+  },
+  "42619": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=168",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF COMPLETION",
+    "WORKPLACE SAFETY II",
+    "This is the second certificate of a series of Workplace Safety certificates. These",
+    "second courses provide information to students on safe use and operation of",
+    "scaffold systems and portable ladders in the workplace.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Identify types and components of a scaffold system",
+    "2. Identify types and uses of different types of portable ladders",
+    "3. Identify and address hazards associated with scaffold systems and",
+    "portable ladders",
+    "Required Courses:",
+    "VOC ED 616CE Workplace Safety: Scaffold Systems",
+    "VOC ED 633CE Workplace Safety: Portable Ladder"
+   ]
+  },
+  "45576": {
+   "slug": "los_angeles_southwest",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=138",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=109",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=172",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=173",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=174",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=175",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=177",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=178",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=179",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=183",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=193",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=194",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=196",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=197",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=199",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=200",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=201",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=202",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=203",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=204",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=211",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=212",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=213",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=216",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=217",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=218",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=219",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=221",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=222",
+     "sha256": "ff7e12deda15517d"
+    },
+    {
+     "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=223",
+     "sha256": "ff7e12deda15517d"
+    }
+   ],
+   "lines": [
+    "CERTIFICATE OF ACHIEVEMENT",
+    "CAL-GETC",
+    "The Certificate of Achievement in the California General Education Transfer",
+    "Curriculum (Cal-GETC) is designed for students who intend to complete the",
+    "lower division general education requirements at the University of California",
+    "(UC) and/or California State University (CSU) system. In order to earn this",
+    "certificate, a student must complete all Cal-GETC requirements listed on page",
+    "110 of the current catalog**. Enrollment in some courses may be limited by the",
+    "English and math placement and/or prerequisite coursework. A grade of \"C\" or",
+    "better is required in all courses used to satisfy the requirements for this",
+    "certificate, and courses may not be used to satisfy more than one Cal-GETC",
+    "requirement, unless otherwise noted in the program requirements.",
+    "*Though completion of this certificate constitutes eligibility for transfer, general",
+    "education certification by the Admissions and Records Office is required in order",
+    "for this eligibility to appear on the transcript prior to submission to the transfer",
+    "institution. Furthermore, additional major course preparation may be required for",
+    "admission to the student's intended major program.",
+    "**Because these requirements are approved for a specific academic year only,",
+    "catalog rights are only valid for courses currently approved at the time this",
+    "certificate is awarded. The most up-to-date list of approved courses can be",
+    "found at the website assist.org. Updates to the requirements listed in the printed",
+    "catalog will be reflected in the online edition of the catalog as soon as it is",
+    "practical to publish them. Students are advised to consult a counselor to ensure",
+    "that they enroll in courses that will satisfy these requirements.",
+    "Program Learning Outcomes:",
+    "Upon completion of this program, students will be able to:",
+    "1. Apply foundational skills in written communication, oral communication,",
+    "critical thinking, and quantitative reasoning across a range of academic",
+    "disciplines.",
+    "2. Analyze and synthesize ideas from the natural sciences, social sciences,",
+    "arts, and humanities to demonstrate breadth of understanding and",
+    "academic versatility.",
+    "3. Complete the lower-division general education requirements for transfer",
+    "to the University of California and/or California State University system,",
+    "demonstrating preparation for upper-division coursework.",
+    "For required courses and additional information,",
+    "please see pages 110-111.",
+    "108 | Page",
+    "Los Angeles Southwest College",
+    "California General Education Transfer Curriculum",
+    "Cal-GETC",
+    "2025-2026",
+    "The Cal-GETC curriculum is recommended for transfer to a UC or CSU. A minimum of 34 semester or 45 quarter units required for Cal-GETC certification.",
+    "A minimum of “C” grade is required in each college course for Cal-GETC. A “C” is defined as a minimum of 2.0 grade points on a 4.0 scale.",
+    "Legend: C=Completed, IP=In Progress",
+    "AREA 1 - ENGLISH COMMUNICATION",
+    "(3 courses- 9 sem. or 12 qtr. units)",
+    "AP/IB",
+    "Or",
+    "Other College",
+    "Course(s)",
+    "C IP",
+    "1A",
+    "English Composition (one course - 3 sem. units)",
+    "English C1000",
+    "1B",
+    "Critical Thinking and English Composition (one course - 3 sem. units)",
+    "English C1001,102",
+    "1C Oral Communication (one course - 3 sem. units) Communication Studies C1000",
+    "AREA 2 - MATHEMATICAL CONCEPTS & QUANTITATIVE REASONING",
+    "(1 courses - 3 sem. or 4 qtr. units minimum)",
+    "2 Mathematics 227S, 228B, 230, 235◊, 236◊, 245, 260, 265, 266, 267, 270, 275; Statistics C1000",
+    "AREA 3 - ARTS AND HUMANITIES",
+    "(2 courses - 6 sem. or 8 qtr. units)",
+    "3A",
+    "Arts (one course - 3 sem. or 4 qtr. units)",
+    "Art 101, 102, 103, 104; Art History 126, 130; Music 111, 116, 141; Theater 100, 110",
+    "3B",
+    "Humanities (one course - 3 sem. or 4 qtr. units)",
+    "American Sign Language 003; Anthropology 104; English 102, 207, 211, 212, 213, 215, 234; French 002; History 001, 002,",
+    "005, 011, 012; Humanities 001, 031; Philosophy 001; Spanish 002, 003, 004",
+    "AREA 4 - SOCIAL AND BEHAVIORAL SCIENCES",
+    "(2 courses from at least 2 academic disciplines- 6 sem. or 8 qtr. units minimum)",
+    "4",
+    "Administration of Justice 063; African American Studies 002, 007; Anthropology 102, 103, 104, 133; Chicano Studies",
+    "002, 004; Economics 001, 002; Environmental Studies 101; Geography 002, 007, 014; Health 021; History 001, 002,",
+    "005*, 011*, 012*, 041*, 042*, 043*, 052; Political Science C1000, 002, 005, 007, 019, 020, 030, 050, 060; Psychology C1000,",
+    "041; Sociology 001, 002, 004, 011, 045",
+    "AREA 5 - PHYSICAL AND BIOLOGICAL SCIENCES",
+    "(2 courses, one Physical Science course and one Biological Science course; at least one of the two must include a laboratory-7 sem. or 9 qtr. units minimum.)",
+    "*Underlined classes are classes that have include a laboratory requirement-no separate laboratory is needed",
+    "5A Physical Science (one course - 3 sem. or 4 qtr. units) Astronomy 001; Chemistry 051, 101, 102, 211, 212; Earth 001, Environmental Science 001; Geography 001; Geology 001,",
+    "002, 004; Physical Science 001; Physics 006, 007, 037, 038, 039;",
+    "5B",
+    "Biological Science (one course - 3 sem. or 4 qtr. units)",
+    "Anatomy 001; Anthropology 101; Biology 003, 005, 006, 007, 020; Environmental Science 002; Microbiology 001, 020;",
+    "Physiology 001; Psychology 002",
+    "5C",
+    "Science Laboratory (1 semester or 1 quarter unit)",
+    "Anthropology 111; Astronomy 005; Geography 015; Geology 006, 007; Earth 002, Physical Science 014",
+    "*This requirement may also be satisfied by completion of any lecture with lab course listed in Area 5A or 5B above that is underlined",
+    "AREA 6 – ETHNIC STUDIES",
+    "(1 course-3 sem. or 4 qtr. units)",
+    "6 Chicano 004",
+    "(OPTIONAL) UC GRADUATION REQUIREMENT: LANGUAGE OTHER THAN ENGLISH (Not part of Cal-GETC; may be completed prior to transfer)",
+    "(Proficiency equivalent to two years of high school study in the same language with a minimum grade of “C” or better)",
+    "7 American Sign Language 001, 002, 003; French 001, 002; Spanish 001, 002, 003, 004",
+    "(OPTIONAL) CSU GRADUATION REQUIREMENT IN U.S. HISTORY, CONSTITUTION & AMERICAN IDEALS",
+    "(Not part of Cal-GETC; may be completed prior to transfer - 6 sem. or 8 qtr. units)",
+    "Group",
+    "1",
+    "Historical Development of American Institutions and Ideals:",
+    "History 005, 011, 012, 041, 042, 043",
+    "Group",
+    "2",
+    "US Constitution & Government/California State & Local Government:",
+    "Political Science C1000",
+    "* Courses listed in multiple areas shall not be certified in more than one area except for courses in “optional UC/CSU graduation requirements”",
+    "ENGL C1000 Academic Reading and Writing (3) UC: CSU",
+    "Cal-GETC Area 1A",
+    "ENGL C1001 Critical Thinking and Writing (3) UC: CSU",
+    "Cal-GETC Area 1B",
+    "ENGLISH 102 College Reading and Composition II (3)",
+    "Cal-GETC Area 1B, 3B",
+    "COMM C1000 Introduction to Public Speaking (3) UC:CSU",
+    "Cal-GETC Area 1C",
+    "MATH 228B Statistics Pathway Part II (5) UC:CSU",
+    "MATH 230 Mathematics for Liberal Arts Students (3)",
+    "Cal-GETC Area 2",
+    "MATH 235 Finite Mathematics (5) UC:CSU",
+    "Cal-GETC Area 2",
+    "MATH 236 Calculus for Business and Social Science (5)",
+    "Cal-GETC Area 2",
+    "MATH 245 College Algebra (3) UC:CSU",
+    "Cal-GETC Area 2",
+    "MATH 260 Pre-Calculus (5) UC:CSU",
+    "Cal-GETC Area 2",
+    "MATH 265 Calculus with Analytic Geometry I (5) UC:CSU",
+    "Cal-GETC Area 2",
+    "MATH 266 Calculus with Analytic Geometry II (5) UC:CSU",
+    "Cal-GETC Area 2",
+    "MATH 267 Calculus with Analytic Geometry III (5) UC:CSU",
+    "Cal-GETC Area 2",
+    "MATH 270 Linear Algebra (3) UC:CSU",
+    "Cal-GETC Area 2",
+    "MATH 275 Ordinary Differential Equations (3) UC:CSU",
+    "Cal-GETC Area 2",
+    "STAT C1000 Introduction to Statistics (4) UC:CSU",
+    "Cal-GETC Area 2",
+    "ART 103 Art Appreciation I (3) UC:CSU",
+    "Cal-GETC Area 3A",
+    "ART 104 Art Appreciation II (3) UC:CSU",
+    "Cal-GETC Area 3A",
+    "ARTHIST 126 Introduction to Modern Art (3) UC:CSU",
+    "Cal-GETC Area 3A",
+    "ARTHIST 130 Survey of Asian Art History (3) CSU",
+    "Cal-GETC Area 3A",
+    "MUSIC 111 Music Appreciation I (3) UC:CSU",
+    "Cal-GETC Area 3A",
+    "MUSIC 141 Jazz Appreciation (3) UC:CSU",
+    "Cal-GETC Area 3A",
+    "THEATER 100 Introduction to the Theater (3)",
+    "Cal-GETC Area 3A",
+    "THEATER 110 History of the World Theater (3) UC:CSU",
+    "Cal-GETC Area 3A",
+    "ARTH C1100 Survey of Art from Prehistory to the Medieval",
+    "Era (3) UC:CSU",
+    "Cal-GETC Area 3A",
+    "ARTH C1200 Survey of Art from the Renaissance to",
+    "Contemporary (3) UC:CSU",
+    "Cal-GETC Area 3A",
+    "ARTHIST 140 Survey of Arts of Africa, Oceania, and",
+    "Ancient America (3) CSU",
+    "Cal-GETC Area 3A",
+    "A S L 003 American Sign Language III (4) UC:CSU",
+    "Cal-GETC Area 3B",
+    "ANTHRO 104 Human Language and Communication (3)",
+    "Cal-GETC Area 3B, 4",
+    "ENGLISH 207 American Literature I (3) UC: CSU",
+    "Cal-GETC Area 3B",
+    "ENGLISH 211 Fiction (3) UC:CSU",
+    "Cal-GETC Area 3B",
+    "ENGLISH 212 Poetry (3) UC:CSU",
+    "Cal-GETC Area 3B",
+    "ENGLISH 213 Dramatic Literature (3) UC:CSU",
+    "Cal-GETC Area 3B",
+    "ENGLISH 215 Shakespeare I (3) UC:CSU",
+    "Cal-GETC Area 3B",
+    "ENGLISH 234 African-American Literature I (3) UC:CSU",
+    "Cal-GETC Area 3B",
+    "FRENCH 002 Elementary French II (5) UC:CSU",
+    "HISTORY 001 Introduction to Western Civilization I (3)",
+    "Cal-GETC Area 3B, 4",
+    "HISTORY 002 Introduction to Western Civilization II (3)",
+    "Cal-GETC Area 3B, 4",
+    "HISTORY 005 History of the Americas I (3) UC:CSU",
+    "Cal-GETC Area 3B,4",
+    "HUMAN 001 Cultural Patterns of Western Civilization (3)",
+    "Cal-GETC Area 3B",
+    "HUMAN 031 People in Contemporary Society (3) UC:CSU",
+    "Cal-GETC Area 3B",
+    "PHILOS 001 Introduction to Philosophy (3) UC:CSU",
+    "Cal-GETC Area 3B",
+    "SPANISH 002 Elementary Spanish II (5) UC:CSU",
+    "Cal-GETC Area 3B",
+    "SPANISH 003 Intermediate Spanish I (5) UC:CSU",
+    "Cal-GETC Area 3B",
+    "SPANISH 004 Intermediate Spanish II (5) UC:CSU",
+    "Cal-GETC Area 3B",
+    "HIST C1001 United States History to 1877 (3) UC:CSU",
+    "Cal-GETC Area 3B, 4",
+    "HIST C1002 United States History since 1865 (3) UC:CSU",
+    "Cal-GETC Area 3B, 4",
+    "ADM JUS 063 Introduction to Criminology (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "AFRO AM 002 The African American in Contemporary",
+    "Urban Society (3) UC: CSU",
+    "Cal-GETC Area 4",
+    "AFRO AM 007 Black Americans and the Political System",
+    "(3) UC: CSU",
+    "Cal-GETC Area 4",
+    "ANTHRO 102 Human Ways of Life: Cultural Anthropology",
+    "(3) UC:CSU",
+    "Cal-GETC Area 4",
+    "ANTHRO 103 Archeology: Reconstructing the Human Past",
+    "(3) UC: CSU",
+    "Cal-GETC Area 4",
+    "ANTHRO 133 Peoples and Cultures of Africa (3) UC: CSU",
+    "Cal-GETC Area 4",
+    "CHICANO 002 The Mexican American in Contemporary",
+    "Society (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "CHICANO 004 Introduction to Chicana/o Studies (3) UC:",
+    "Cal-GETC Area 4, 6",
+    "ENVSTDS 101 Introduction to Environmental Studies (3)",
+    "Cal-GETC Area 4",
+    "GEOG 002 Cultural Elements of Geography (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "GEOG 007 World Regional Geography (3) CSU",
+    "Cal-GETC Area 4",
+    "GEOG 014 Geography of California (3) CSU",
+    "Cal-GETC Area 4",
+    "HEALTH 021 Human Sexuality (3) UC: CSU",
+    "Cal-GETC Area 4",
+    "HISTORY 041 The African-American in the History of the",
+    "United States I (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "HISTORY 042 The African-American in the History of the",
+    "United States II (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "HISTORY 043 The Mexican-American in the History of the",
+    "United States I (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "HISTORY 052 The Role of Women in the History of the",
+    "United States (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "POLS C1000 American Government and Politics (3)",
+    "Cal-GETC Area 4",
+    "POL SCI 002 Introduction to Comparative Politics (3)",
+    "Cal-GETC Area 4",
+    "POL SCI 005 The History of Western Political Thought (3)",
+    "Cal-GETC Area 4",
+    "POL SCI 007 Introduction to International Relations (3)",
+    "Cal-GETC Area 4",
+    "POL SCI 019 Women in Politics (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "POL SCI 020 Race and Ethnicity in Politics (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "POL SCI 030 The Political Process (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "POL SCI 050 Introduction to Research in Political Science",
+    "(3) UC:CSU",
+    "Cal-GETC Area 4",
+    "POL SCI 060 Introduction to Globalization (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "PSYC C1000 Introduction to Psychology (3) UC: CSU",
+    "Cal-GETC Area 4",
+    "PSYCH 041 Life-Span Psychology: From Infancy to Old",
+    "Age (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "SOC 002 American Social Problems (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "SOC 004 Sociological Analysis (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "SOC 011 Race and Ethnic Relations (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "SOC 045 Sociology of Media and Popular Culture:",
+    "Examining Hip Hop (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "ECON C2001 Principles of Microeconomics (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "ECON C2002 Principles of Macroeconomics (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "SOCI C1000 Introduction to Sociology (3) UC:CSU",
+    "Cal-GETC Area 4",
+    "ASTRON 001 Elementary Astronomy (3) UC: CSU",
+    "Cal-GETC Area 5A",
+    "CHEM 051 Fundamentals of Chemistry I (5) UC:CSU",
+    "Cal-GETC Area 5A, 5C",
+    "CHEM 101 General Chemistry I (5) UC:CSU",
+    "Cal-GETC Area 5A, 5C",
+    "CHEM 102 General Chemistry II (5) UC:CSU",
+    "Cal-GETC Area 5A, 5C",
+    "CHEM 211 Organic Chemistry for Science Majors I (5)",
+    "Cal-GETC Area 5A, 5C",
+    "CHEM 212 Organic Chemistry for Science Majors II (5)",
+    "Cal-GETC Area 5A, 5C",
+    "EARTH 001 Earth Science (3)",
+    "Cal-GETC Area 5A",
+    "ENV SCI 001 Introduction to Environmental Science (3)",
+    "Cal-GETC Area 5A",
+    "GEOG 001 Physical Geography (3) UC:CSU",
+    "Cal-GETC Area 5A",
+    "GEOLOGY 001 Physical Geology (3) UC:CSU",
+    "Cal-GETC Area 5A",
+    "GEOLOGY 002 Earth History (3) UC: CSU",
+    "Cal-GETC Area 5A",
+    "GEOLOGY 004 Physical Geology and Laboratory (4)",
+    "Cal-GETC Area 5A, 5C",
+    "PHYS SC 001 Physical Science I (3) UC:CSU",
+    "Cal-GETC Area 5A",
+    "PHYSICS 006 General Physics I (4) UC:CSU",
+    "Cal-GETC Area 5A, 5C",
+    "PHYSICS 007 General Physics II (4) UC:CSU",
+    "Cal-GETC Area 5A, 5C",
+    "PHYSICS 037 Physics for Engineers and Scientists I (5)",
+    "Cal-GETC Area 5A, 5C",
+    "PHYSICS 038 Physics for Engineers and Scientists II (5)",
+    "Cal-GETC Area 5A, 5C",
+    "PHYSICS 039 Physics for Engineers and Scientists III (5)",
+    "Cal-GETC Area 5A, 5C",
+    "ANATOMY 001 Introduction to Human Anatomy (4)",
+    "Cal-GETC Area 5B, 5C",
+    "BIOLOGY 005 Introduction to Human Biology (4) UC:CSU",
+    "Cal-GETC Area 5B, 5C",
+    "BIOLOGY 006 General Biology I (5) UC:CSU",
+    "Cal-GETC Area 5B, 5C",
+    "BIOLOGY 007 General Biology II (5) UC:CSU",
+    "Cal-GETC Area 5B, 5C",
+    "BIOLOGY 020 Human Anatomy and Physiology (8)",
+    "Cal-GETC Area 5B, 5C",
+    "ENV SCI 002 The Human Environment: Biological",
+    "Processes (3) UC:CSU",
+    "Cal-GETC Area 5B",
+    "MICRO 001 Introductory Microbiology (5) UC:CSU",
+    "Cal-GETC Area 5B, 5C",
+    "MICRO 020 General Microbiology (4) UC:CSU",
+    "Cal-GETC Area 5B, 5C",
+    "PHYSIOL 001 Introduction to Human Physiology (4)",
+    "Cal-GETC Area 5B, 5C",
+    "PSYCH 002 Biological Psychology (3) UC:CSU",
+    "Cal-GETC Area 5B",
+    "ANTH C1001 Introduction to Biological Anthropology (3)",
+    "Cal-GETC Area 5B",
+    "BIOL C1000 Introduction to Biology with Lab (4) UC:CSU",
+    "Cal-GETC Area 5B, 5C",
+    "ASTRON 005 Fundamentals of Astronomy Laboratory (1)",
+    "Cal-GETC Area 5C",
+    "GEOG 015 Physical Geography Laboratory (2) UC: CSU",
+    "Cal-GETC Area 5C",
+    "GEOLOGY 006 Physical Geology Laboratory (1) UC:CSU",
+    "Cal-GETC Area 5C",
+    "GEOLOGY 007 Earth History Laboratory (2) UC: CSU",
+    "Cal-GETC Area 5C",
+    "EARTH 002 Earth Science Laboratory (2) UC:CSU",
+    "Cal-GETC Area 5A",
+    "PHYS SC 014 Physical Science Laboratory (1) UC:CSU",
+    "Cal-GETC Area 5C",
+    "ANTH C1001L Biological Anthropology Lab (1) CSU",
+    "Cal-GETC Area 5C"
+   ]
   }
  }
 }
