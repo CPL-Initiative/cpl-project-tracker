@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 419 (Dec 29, 10:54Z): THE 37 RECORDS ARE LIVE; THE PROGRAM PAGES FOR ALL 113 ARE IN #5743
+
+- **37 records live, read back 10:53Z:** College of the Desert 12, Orange Coast 7, Saddleback 2, Santa Barbara City 16; 32 hold outcomes (none printed for Orange Coast 04035, Santa Barbara 36970, 36971, 38315, 45037), every one holds courses, none checked, confidence 65 to 90. Runs 52504916770, 52504913032, 52504909786, 52504907012 (receipts on `main`). **20,227 rows in all; 1,646 active programs without a record.** Undo: the batch line with `hand_filed_20261229_missing_5`.
+- **[#5743](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5743)**, the program pages for all 113 (low risk, 27 tests pass, head `c3c3a11cc`): a background watch waits for its merge and then runs the display step. **Then:** a look at one of the 113 on the site, one line to Sam, the recount (`harvest-gap-census.yml`), then the checkpoint (commits since #5736: #5738, #5731, #5739, #5740, #5741, #5730, soon #5742 and #5743 = 8, above 6).
+
 ## NEWEST STATE, 418 (Dec 29, 10:52Z): #5730 MERGED; ITS 37 RECORDS ARE LOADING; THE PROGRAM PAGES' BRANCH IS READY TO TEST
 
 - **#5730 merged 10:51Z** (COBIx: no blockers; its tidy for later: `program_requirements_hand_filed_s811_test.py` names each `MISSING_n` batch by hand though the manifests already prove the list). **Loads:** four runs asked for by `load76.sh load37.json` (background task `box0j13kw`; prints runs and receipts). Then one live SELECT by batch `hand_filed_20261229_missing_5`: 37 rows, 32 with outcomes, none checked.
