@@ -1,0 +1,133 @@
+{
+ "batch": "hand_filed_20261229_missing_12",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-12-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52607990633 and 52609631746",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 5,
+ "public": 5,
+ "not_public": 0,
+ "refused": [],
+ "with_outcomes": 5,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_12';",
+ "replaces": {
+  "santa_rosa_junior": [
+   "37016"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "santa_rosa_junior",
+   "control_number": "37016",
+   "why": "an empty read (run 39006464249): no course list, no outcome and no career",
+   "before_sha256": "6862dd27c7a90d14e3191fda62f53a751f80b02c6b1c5b4173c4b83efec2c9b4",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "877eb881c3f1813db6d1b7028d9217a8ce9eb266976a6a89bab32e03d7095e17",
+   "before": {
+    "college": "Santa Rosa Junior College",
+    "control_number": "37016",
+    "shape": "certificate",
+    "title": "SRJC Local GE",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=94",
+    "record_shape": 6,
+    "stop_reason": "max_tokens",
+    "usage": {
+     "input_tokens": 76315,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "output_tokens": 35632
+    },
+    "cost_usd": 1.0179,
+    "ms": 109105,
+    "seconds": 109.9,
+    "parts": 3,
+    "error": "part 1 of 3: the record ran past max_tokens",
+    "score": null,
+    "record": null,
+    "extracted_run": "39006464249"
+   }
+  }
+ ],
+ "colleges": {
+  "santa_rosa_junior": {
+   "college": "Santa Rosa Junior College",
+   "records": [
+    {
+     "control_number": "13898",
+     "title": "CS Computer Science",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=132",
+     "outcomes": 3,
+     "sha256": "2f4309c2fbd5d7fad7e35e55cb9230243f3d8581b04e8ffac038b31aac29257c"
+    },
+    {
+     "control_number": "35878",
+     "title": "Kines: Sports Medicine Prep",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=164",
+     "outcomes": 3,
+     "sha256": "9d1d6c845af03d91b686c02471765e3ecc1e3d3af574a6b4dfb8f5a75b1a6f9b"
+    },
+    {
+     "control_number": "36080",
+     "title": "AE: Starting a Small Business",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=231",
+     "outcomes": 2,
+     "sha256": "05f5a1f790b4824c4bc55955e845e26339c133af1c99824b6855fb6ae9bb2f93"
+    },
+    {
+     "control_number": "37014",
+     "title": "Cal-GETC GE Pattern",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=272",
+     "outcomes": 3,
+     "sha256": "877910939686f25a6f670e084d96c04d7d08dcb25e7e22c2f829e5455483d8ca"
+    },
+    {
+     "control_number": "37016",
+     "title": "SRJC Local GE",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=359",
+     "outcomes": 3,
+     "sha256": "820e83938198ab6e994b297f99c55fe3d6e76eb60ff50a6ba3994377b6067489"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Santa Rosa Junior College\" -f only=13898,35878,36080,37014,37016"
+  }
+ },
+ "at_or_over_public_line": 5,
+ "held_from_public_by_flag": 0
+}

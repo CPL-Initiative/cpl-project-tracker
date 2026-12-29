@@ -139,7 +139,7 @@ NAMED = {
     "ohlone": {"37693": "catalog_award_differs"},
     "san_diego_city": {"22333": "credit_not_in_catalog"},
     "san_diego_of_continuing_education": {"40532": "catalog_list_differs"},
-    "santa_rosa_junior": {"37016": "ge_pattern_certificate"},
+    "santa_rosa_junior": {},     # its one, 37016, has a record since S880 (hand_filed_20261229_missing_12.json)
     "sierra": {},     # its two, 21524 and 21526, have records since S880 (hand_filed_20261229_missing_11.json)
     "skyline": {"32964": "credit_not_in_catalog"},
     "taft": {"38661": "successor_printed", "38662": "successor_printed"},

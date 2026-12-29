@@ -1,0 +1,917 @@
+{
+ "round": "catalog-check-s880l-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Santa Rosa Junior College (25) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or a general education certificate retired for Cal-GETC (bar 0)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Santa Rosa's verdicts and the load of its records close no tracked row.",
+ "colleges": {
+  "Santa Rosa Junior College": {
+   "slug": "santa_rosa_junior",
+   "programs": 25,
+   "catalog": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+   "index_read": "the catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218), and the sections of the 5 programs it prints, in the college's catalog PDF of 571 pages"
+  }
+ },
+ "reads": [
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/santa_rosa_junior_missing_programs_s880.json"
+   ],
+   "college": "Santa Rosa Junior College",
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+   "sha256": "5e3da0efa983f892",
+   "pages": 571,
+   "how": "The whole 2026-27 catalog as one PDF, 571 pages, from the college's own catalog site. The joined letters the file prints (one sign for fi or fl) are written as two."
+  }
+ ],
+ "totals": {
+  "programs": 25,
+  "answers": {
+   "a": 5,
+   "b": 2,
+   "c": 18
+  },
+  "verdicts": {
+   "EXACT": 5,
+   "NOT LISTED": 19,
+   "RETIRED": 1
+  },
+  "letters": {
+   "D": 19,
+   "none": 6
+  },
+  "records_filed": 5,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Santa Rosa Junior College": {
+    "programs": 25,
+    "answers": {
+     "a": 5,
+     "b": 2,
+     "c": 18
+    },
+    "verdicts": {
+     "EXACT": 5,
+     "NOT LISTED": 19,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 19,
+     "none": 6
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "06583",
+   "title": "Automotive Technology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    118
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=118",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Automotive Technology' as an A.A. degree. They print the title once, as an A.S. degree (PDF p.118), which is 44294 and holds its own record. Of the 19 courses the state lists for this program, 12 are inactive, every AUTO course among them; the catalog's courses carry ATL.",
+   "state_courses": {
+    "listed": 19,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "printed_under": [
+    {
+     "cn": "44294",
+     "title": "Automotive Technology",
+     "award": "A.S. Degree",
+     "page": 119
+    }
+   ]
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "06623",
+   "title": "Corrections",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    280
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=280",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Corrections' as a Certificate of Achievement. The word prints in 'Corrections Officer Core', a Skills Certificate (PDF p.280), which is an academy course and another program. The nearest printed program is the transfer degree in Administration of Justice (31462), which prints 10 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "31462",
+    "title": "Administration of Justice",
+    "award": "A.S.-T",
+    "page": 101,
+    "shared_courses": 10,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "11250",
+   "title": "Apprenticeship: Roofing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    98,
+    216,
+    244,
+    245
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=244",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Apprenticeship: Roofing' as a Certificate of Achievement. They print the title once, as a Skills Certificate of ten apprentice courses and 4.75 units (PDF pp.244-245), an award the college gives with 'only local Board approval' (PDF p.98). The state's award asks for 18 units or more. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "13898",
+   "title": "CS Computer Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    132
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=132",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'CS Computer Science (AS)'. Its section (PDF p.132) prints 10 courses, 34 units and 3 outcomes. The state's list places 3 of its 8 active courses there.",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/13898.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "19287",
+   "title": "Dietetic Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    217,
+    303,
+    304,
+    461
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=303",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Dietetic Technician'. The words 'Dietetic Technician' print only in the titles and descriptions of four courses, DIET 107, 107L, 108 and 108L (PDF pp.304 and 461). The nearest printed program is Dietary Manager, a Certificate of Achievement (06610), which prints 12 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "06610",
+    "title": "Dietary Manager",
+    "award": "Certificate of Achievement",
+    "page": 304,
+    "shared_courses": 12,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "19328",
+   "title": "Geospatial Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    128,
+    208,
+    217,
+    276,
+    359,
+    360,
+    431,
+    470,
+    548
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=360",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Geospatial Technology'. The words 'Geospatial Technology' print only as a subject, in the descriptions of the surveying and civil engineering programs and of courses (PDF pp.128, 208, 276, 359, 431, 470 and 548). The nearest printed program is Surveying Technology (21727), which prints 4 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "21727",
+    "title": "Surveying Technology",
+    "award": "Certificate of Achievement",
+    "page": 360,
+    "shared_courses": 4,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "19329",
+   "title": "Geospatial Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    102,
+    128,
+    208,
+    276,
+    359,
+    431,
+    470,
+    548
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=208",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Geospatial Technology'. The words 'Geospatial Technology' print only as a subject, in the descriptions of the surveying and civil engineering programs and of courses (PDF pp.128, 208, 276, 359, 431, 470 and 548). The nearest printed program is Surveying Technology (15494), which prints 5 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "15494",
+    "title": "Surveying Technology",
+    "award": "A.S. Degree",
+    "page": 208,
+    "shared_courses": 5,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "21709",
+   "title": "AGWS: Wine Hosp & Marketing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    110,
+    216,
+    242
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=242",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'AGWS: Wine Hosp & Marketing'. The one wine marketing certificate they print is 'AGWS: Wine Marketing and Sales' (PDF p.242); its 16 courses are the 16 the state lists for 21708, AGWS: Wine Marketing, which holds a record. It prints 9 of the 21 courses the state lists for this program. The words 'Wine Hospitality and Direct Marketing' print once, as an area of emphasis in the description of the Enology degree (PDF p.110).",
+   "state_courses": {
+    "listed": 21,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "21708",
+    "title": "AGWS: Wine Marketing",
+    "award": "Certificate of Achievement",
+    "page": 111,
+    "shared_courses": 9,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "21722",
+   "title": "Diesel Equipment Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    217,
+    339
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=339",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Diesel Equipment Technology'. The words 'Diesel Equipment' print together on none of the 571 pages. The college's program in the field is 'Medium Heavy Truck Technology', a certificate (PDF p.339) that holds its own record (44203). Of the 11 courses the state lists for this one, 10 are inactive, every DET course among them.",
+   "state_courses": {
+    "listed": 11,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "44203",
+    "title": "Medium Heavy Truck Technology",
+    "award": "Certificate of Achievement",
+    "page": 175
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "21723",
+   "title": "Automotive Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    118
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=118",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Automotive Technology' as a Certificate of Achievement. They print the title once, as an A.S. degree (PDF p.118), which is 44294 and holds its own record. The five automotive certificates they print have other titles (Brakes and Chassis, Diagnostic Tech, Fundamental, MLR Tech, Transmission) and records of their own. Of the 18 courses the state lists for this program, 11 are inactive, every AUTO course among them; the catalog's courses carry ATL.",
+   "state_courses": {
+    "listed": 18,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "printed_under": [
+    {
+     "cn": "44294",
+     "title": "Automotive Technology",
+     "award": "A.S. Degree",
+     "page": 119
+    }
+   ]
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "31378",
+   "title": "Solar Photovoltaics: System Installation, Design & Sales",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    543
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Solar Photovoltaics: System Installation, Design & Sales'. The words 'Solar Photovoltaics' print together on none of the 571 pages. The 6 solar courses the state lists for it print as courses alone (PDF p.543).",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "35249",
+   "title": "Pest Control Adviser",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Pest Control Adviser'. The words 'Pest Control Adviser' print together on none of the 571 pages.",
+   "state_courses": {
+    "listed": 59,
+    "active": 58
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "35878",
+   "title": "Kines: Sports Medicine Prep",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    164,
+    165
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=164",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'Kines: Sports Medicine Prep (AA)'. Its section (PDF pp.164-165) prints 11 courses, 32 units and 3 outcomes. The state's list places 11 of its 11 active courses there.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/35878.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "36080",
+   "title": "AE: Starting a Small Business",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    231,
+    232
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=231",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'AE: Starting a Small Business (Certificate of Completion)'. Its section (PDF pp.231-232) prints 11 courses, 96 hours and 2 outcomes. The state's list places 11 of its 11 active courses there.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/36080.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "36810",
+   "title": "Adult Ed: Teaching and Learning",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    14,
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Adult Ed: Teaching and Learning'. The words 'Teaching and Learning' print only in the college's statement of its mission and values (PDF p.14). The state lists 12 courses for the program, all inactive.",
+   "state_courses": {
+    "listed": 12,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37014",
+   "title": "Cal-GETC GE Pattern",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    87,
+    88,
+    89,
+    90,
+    216,
+    272,
+    273
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=272",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'Cal-GETC GE Pattern (Certificate of Achievement)'. Its section (PDF pp.272-273) asks for 34 units, prints 3 outcomes and sends its reader to a worksheet for the courses. The same catalog prints the pattern, 11 lists with 247 courses, on PDF pp.87-90. The state's list places 225 of its 235 active courses there.",
+   "state_courses": {
+    "listed": 240,
+    "active": 235
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/37014.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37015",
+   "title": "CSU GE Pattern",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    80,
+    84,
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=80",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'CSU GE Pattern'. They print two general education certificates, the college's own pattern and Cal-GETC (37014, which has its record here). The catalog says 'Effective Fall 2025, Cal-GETC is the singular general education pathway for California Community College (CCC) students to fulfill lower-division general education requirements for transfer' (PDF p.80), and lets students with catalog rights of 2024-2025 and before follow 'the CSU or IGETC Patterns' of earlier years (PDF p.84). It prints no CSU pattern.",
+   "state_courses": {
+    "listed": 286,
+    "active": 278
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37016",
+   "title": "SRJC Local GE",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    217,
+    359
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=359",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) print 'SRJC Local GE (AA/AS) Pattern (Certificate of Achievement)'. Its section (PDF p.359) asks for 23 units, prints 3 outcomes and sends its reader to a worksheet for the courses. The same catalog prints the pattern, 9 lists with 523 courses, on PDF pp.91-97. The state's list places 429 of its 440 active courses there. The state's title is the same without '(AA/AS) Pattern'. An earlier paid read of this program ran past its limit and filed no record.",
+   "state_courses": {
+    "listed": 453,
+    "active": 440
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "record": {
+    "batch": "hand_filed_20261229_missing_12",
+    "file": "kb/program_requirements_college/santa_rosa_junior/records/37016.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37207",
+   "title": "THAR: Rep. Theatre",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=218",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'THAR: Rep. Theatre'. Neither 'Rep. Theatre' nor 'Repertory Theatre' prints on any of the 571 pages. The state lists six courses for it, all inactive and all under the prefix SRT, which the catalog prints nowhere.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "37254",
+   "title": "Adult Ed: Student Success Worker",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    223
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Adult Ed: Student Success Worker'. The words 'Student Success Worker' print together on none of the 571 pages. The nearest printed program is AE: Basic Computer Ops (36075), which prints 2 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "36075",
+    "title": "AE: Basic Computer Ops",
+    "award": "Noncredit program",
+    "page": 223,
+    "shared_courses": 2,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "39939",
+   "title": "AGWS: Wine Cellar Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    241
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'AGWS: Wine Cellar Worker'. The words 'Wine Cellar Worker' print together on none of the 571 pages. The nearest printed program is AGWS: Enology (21706), which prints 7 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "21706",
+    "title": "AGWS: Enology",
+    "award": "Certificate of Achievement",
+    "page": 241,
+    "shared_courses": 7,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "39940",
+   "title": "AGWS: Wine Cellar Worker",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    102,
+    110
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=101",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'AGWS: Wine Cellar Worker'. The words 'Wine Cellar Worker' print together on none of the 571 pages. The nearest printed program is AGWS: Enology (16696), which prints 7 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "16696",
+    "title": "AGWS: Enology",
+    "award": "A.S. Degree",
+    "page": 110,
+    "shared_courses": 7,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "39941",
+   "title": "Solar Photovoltaics: System Design & Sales",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    543
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Solar Photovoltaics: System Design & Sales'. The words 'Solar Photovoltaics' print together on none of the 571 pages. The 5 solar courses the state lists for it print as courses alone (PDF p.543).",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "39942",
+   "title": "Solar Photovoltaics: System Installation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218,
+    543
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=216",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'Solar Photovoltaics: System Installation'. The words 'Solar Photovoltaics' print together on none of the 571 pages. The 5 solar courses the state lists for it print as courses alone (PDF p.543).",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "41906",
+   "title": "THAR: Adv. Rep. Theatre",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    216,
+    217,
+    218
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=218",
+   "evidence": "The catalog's lists of 115 majors (PDF pp.101-102) and 174 certificates (PDF pp.216-218) have no 'THAR: Adv. Rep. Theatre'. Neither 'Rep. Theatre' nor 'Repertory Theatre' prints on any of the 571 pages. The state lists six courses for it, all inactive and all under the prefix SRT, which the catalog prints nowhere.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52607990633"
+  }
+ ]
+}
