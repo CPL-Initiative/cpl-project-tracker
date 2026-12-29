@@ -84,6 +84,8 @@ census = _load("program_source_census", "_program_source_census.py")
 index_mod = _load("course_outline_index", "_course_outline_index.py")
 identity = _load("college_identity_latest", "_college_identity_latest.py")
 norm_code = index_mod.norm_code
+# The heading rule every outcomes reader shares (S880): a line that is only a section heading leaves the lists.
+settle_headings = _load("course_outcomes_headings", "_course_outcomes_headings.py").settle_headings
 
 # Each tenant of the district, and the college's program records folder (kb/program_requirements_college/<slug>).
 TENANTS = {"elac": "east_los_angeles", "lacc": "los_angeles_city", "lahc": "los_angeles_harbor",
@@ -518,6 +520,8 @@ def row_of(item: dict, colleges: dict, active: dict, coci: dict) -> dict:
            "fingerprint": fingerprint(slos) if slos else None, "maps_to": None,
            "objectives": objs, "objectives_heading": "Course Objectives" if objs else None, "objectives_lead": None,
            "objectives_fingerprint": fingerprint(objs) if objs else None}
+    row = settle_headings(row)
+    slos, objs = row["outcomes"], row["objectives"]
     flags = [f for f, gone in (("missing_slos", not slos), ("missing_objectives", not objs)) if gone]
     why = None
     if not info:
@@ -958,6 +962,8 @@ def guest_row_of(course: dict, tenant: str, college: dict, active: dict, coci: d
            "fingerprint": fingerprint(slos) if slos else None, "maps_to": None,
            "objectives": objs, "objectives_heading": "Course Objectives" if objs else None, "objectives_lead": None,
            "objectives_fingerprint": fingerprint(objs) if objs else None}
+    row = settle_headings(row)
+    slos, objs = row["outcomes"], row["objectives"]
     flags = [f for f, gone in (("missing_slos", not slos), ("missing_objectives", not objs),
                                (SLO_POINTER_FLAG, bool(pointers))) if gone]
     why = None
