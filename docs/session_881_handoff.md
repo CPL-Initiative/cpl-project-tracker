@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 332 (Dec 29, 02:23Z): AFTER THE 34TH COMPACT; THE SUREST 291 GROUPS ARE BEING READ
+
+- Re-grounded; the line to COBIx is posted (#3358, comment 8171642712). No pull request open, no blocker. Sam was told that the program pages carry the moves.
+- **91 to 120 read against the descriptions: they hold**, with three to settle: 113 (one course may be a second course in poetry writing), 117 (a course named like the card leaves it), 103 with 301 (one home for the credit and noncredit version).
+- **In hand:** 291 groups (832 courses) stand at 90 or over and wait for Sam: numbers 91 to 134 or so, 560, and 565 to 810. I read all of them in short form (`scratchpad/twocourse/`), settle the unsound ones, then ask Sam for one yes to the ones that hold. Groups under 90 follow thirty at a time. Nothing moves before Sam's yes.
+
 ## NEWEST STATE, 331 (Dec 29, 02:22Z): THE PROGRAM PAGES CARRY THE MOVES; ONE QUESTION WITH SAM
 
 - **Display run 52431518966 ended with success 02:22Z.** Read back: 20,031 records on build `140a55451d35`, 18 older, 8 with none (as before); West Los Angeles 37839 shows the California Real Estate Salesperson License on REAL ES 014. Told to Sam in this turn.
