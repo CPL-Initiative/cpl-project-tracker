@@ -75,7 +75,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     check("(b) and the trail names that list", trail() === "CPL Pathways, " + { [COUNTS]: "Programs where credit counts", [ALL]: "Every program", colleges: "Every college" }[label], trail());
     if (label === "colleges") {   // the spreadsheet named each college twice (2026-12-29)
       const files = []; p.w.URL.createObjectURL = (b) => { files.push(b); return "blob:x"; }; p.w.URL.revokeObjectURL = () => {};
-      await p.press(/as a spreadsheet$/);
+      await p.press(/^Download CSV \(/);
       const sheet = files.length ? await new Promise((yes) => { const r = new p.w.FileReader(); r.onload = () => yes(r.result); r.readAsText(files[0]); }) : "";
       check("(b) and its spreadsheet names each college once", /^College,Programs,CPL here,/.test(sheet) && sheet.trim().split("\r\n").length === n + 1, sheet.slice(0, 160));
     }

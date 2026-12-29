@@ -568,13 +568,12 @@
       var region = el("div", { cls: P + "wrap", role: "region", "aria-label": N.region, tabindex: "0" }, [
         el("table", { cls: P + "table" + (L.wrap ? "" : " " + P + "nowrap"),
           style: "--" + P + "minw:" + minPx + "px" + (L.widths ? ";width:" + (L.widths.reduce(function (a, w) { return a + w; }, 0) + boxW) + "px" : "") }, [cols, thead, body])]);
-      var dl = word("Download these " + fmt(rows.length) + " as a spreadsheet", function () { listDownload(rows); });
+      var dl = word("Download CSV (" + fmt(rows.length) + ")", function () { listDownload(rows); });
       // Wrap text (Sam, 2026-11-01: "a toggle to wrap or unwrap all fields and set it to default unwrapped ... that tight
       // scrollable, scannable view I need"). Unwrapped, each cell keeps one line and shows the rest on hover.
       var wrapBtn = word("Wrap text", function () { L.wrap = !L.wrap; redrawList(); var b = document.getElementById(P + "wrap"); if (b) b.focus(); },
         { id: P + "wrap", "aria-pressed": L.wrap ? "true" : "false" });
-      var countWords = el("span", { cls: CL.muted + " " + CL.small, id: P + "countline", text: fmt(rows.length) + " " + N.many +
-        (rows.length > shown.length ? ", the first " + fmt(shown.length) + " shown" : "") });
+      var countWords = el("span", { cls: CL.muted + " " + CL.small, id: P + "countline", text: (rows.length > shown.length ? "First " + fmt(shown.length) + " of " : "") + fmt(rows.length) + " " + N.many });
       // quiet (the Library, Sam's mock of 2026-12-02): the count alone above the table, no row of tool words.
       var out = S.quiet ? el("div", null, [el("div", { cls: P + "count" }, [countWords]),
         splitRow(region)])
@@ -583,14 +582,14 @@
         el("span", { cls: CL.muted + " " + CL.small, id: P + "sortline",
           text: (bi ? "In bands by " + (S.bands.by || "group") + "; inside each, sorted by " : "Sorted by ") + sortLevels(L).map(function (x) {
           var c = listCols()[x.col]; return c.h + ((c.n || c.sortBy) ? (x.dir > 0 ? ", low to high" : ", high to low") : (x.dir > 0 ? ", A to Z" : ", Z to A")); }).join(", then ")
-          + ". Shift and press a header to add a level." }),
+          + "." }),
         S.bands ? word(S.bands.label || "Bands", function () {
           L.bands = !bandsOn(); L.limit = LIST_LIMIT; redrawList(); var b = document.getElementById(P + "bands"); if (b) b.focus();
         }, { id: P + "bands", "aria-pressed": bandsOn() ? "true" : "false" }) : null,
-        sortLevels(L).length > 1 || sortLevels(L)[0].col !== 0 || sortLevels(L)[0].dir !== 1 ? word("Clear the sort", function () { L.sort = [{ col: 0, dir: 1 }]; L.sortMine = true; redrawList(); }) : null,
+        sortLevels(L).length > 1 || sortLevels(L)[0].col !== 0 || sortLevels(L)[0].dir !== 1 ? word("Clear sort", function () { L.sort = [{ col: 0, dir: 1 }]; L.sortMine = true; redrawList(); }) : null,
         // Offered once a row is ticked (listCountSel shows it then); its press leaves the keyboard on its neighbor. An inline
         // style, since a view's own "all: unset" on its words would show a hidden one.
-        word("Clear the selection", function () { L.sel = {}; redrawList(); var b = document.getElementById(P + "wrap"); if (b) b.focus(); },
+        word("Clear selection", function () { L.sel = {}; redrawList(); var b = document.getElementById(P + "wrap"); if (b) b.focus(); },
           { id: P + "selclear", style: listSelWords() ? null : "display:none" }), wrapBtn, dl]),
         splitRow(region)]);
       if (rows.length > shown.length) out.appendChild(word("Show " + fmt(Math.min(LIST_LIMIT, rows.length - shown.length)) + " more",

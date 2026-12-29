@@ -23,7 +23,7 @@ function strings(x, into) {
   else if (x && typeof x === "object") Object.values(x).forEach((y) => strings(y, into));
   return into;
 }
-const elsewhere = (b) => !!b.closest(".cpladp-form") || /^Download these [\d,]+ as a spreadsheet$/.test(txt(b));   // Request Adopt's own form and the shared table's Download, which other tabs share
+const elsewhere = (b) => !!b.closest(".cpladp-form");   // Request Adopt's own form, which other tabs share (adopt_panel.js)
 const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.test(f) && !/_data\.js$/.test(f));
 
 (async () => {

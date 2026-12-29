@@ -136,7 +136,7 @@ function input(w, node, v) { node.value = v; node.dispatchEvent(new w.Event("inp
   d.querySelectorAll("." + P + "sort")[colOf(d, "Units")].click();
   check("a header press sorts inside the bands (Units, low to high)", titles(d).slice(1, 4).join("|") === "Composition and Reading|College Composition|Freshman Composition"
     && bodyRows(d).filter((tr) => tr.classList.contains(P + "band")).length === 4);
-  word(d, /^Clear the sort$/).click();
+  word(d, /^Clear sort$/).click();
   const bw = d.getElementById(P + "bands");
   check("the bands word is pressed while they show", !!bw && txt(bw) === "Bands by M-ID" && bw.getAttribute("aria-pressed") === "true");
   bw.click();

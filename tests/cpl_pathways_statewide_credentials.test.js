@@ -91,7 +91,7 @@ function load(opts) {
   check("Credentials: the Catalog's columns, statewide", credHead.some((h) => /^Credential\b/.test(h)) && credHead.indexOf("Recommended") >= 0 && credHead.indexOf("Median units") >= 0, credHead.join(" | "));
   // The spreadsheet named each credential twice, in a column of its own and as the title (2026-12-29).
   const files = []; t.w.URL.createObjectURL = (b) => { files.push(b); return "blob:x"; }; t.w.URL.revokeObjectURL = () => {};
-  [...root.querySelectorAll("button")].find((b) => /as a spreadsheet$/.test(b.textContent)).click(); await settle();
+  [...root.querySelectorAll("button")].find((b) => /^Download CSV \(/.test(b.textContent)).click(); await settle();
   const sheet = files.length ? await new Promise((yes) => { const r = new t.w.FileReader(); r.onload = () => yes(r.result); r.readAsText(files[0]); }) : "";
   check("the spreadsheet names each credential once", /^Credential,Issuer,Field,Recommended,/.test(sheet) && sheet.trim().split("\r\n").length === 9, sheet.slice(0, 200));
   check("and the switch says which is shown", root.querySelector('.cplpw-lens button[aria-pressed="true"]') && /^Credentials/.test(txt(root.querySelector('.cplpw-lens button[aria-pressed="true"]'))));
