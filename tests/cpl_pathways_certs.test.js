@@ -175,7 +175,7 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   check("⭐ (e) and Adopt, on a card with no such word of its own, at what the course could adopt, its details still open", !!panel(p) && p.w.document.activeElement === panel(p).querySelector("section.could h4"), txt(p.w.document.activeElement));
   h = panel(p);
   await click(p, word(h.querySelector("section.request"), "Request it"));
-  check("⭐ (c) a course's request opens its own card in the Catalog", src(p) === "library/adopt/?credential=Certified%20EKG%20Technician&issuer=National%20Healthcareer%20Association%20(NHA)&college=El%20Camino%20College", src(p));
+  check("⭐ (c) a course's request opens its own card in the Catalog, for that course", src(p) === "library/adopt/?credential=Certified%20EKG%20Technician&issuer=National%20Healthcareer%20Association%20(NHA)&college=El%20Camino%20College&course=MA%2011", src(p));
   await click(p, word(h.querySelector("section.request"), "See its review"));
   check("(c) one already being reviewed opens its review, with no request offered", txt(bar(p).querySelector("h3")) === "In the Credential Catalog" && !/Request this/.test(txt(bar(p))) && /credential=Registered%20Dental%20Assistant/.test(src(p)), src(p));
   p.w.close();
@@ -202,7 +202,7 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
     && txt(panel(p)).includes("CPL-AI rated it against these courses, by the skill areas they share. Faculty decide.")
     && [...panel(p).querySelectorAll("li")].map(txt).join(" | ") === "MA 12, Medical TerminologyStrong evidence: 6 of the course’s 8 skill areas matchedRequest Adopt | MA 13, Writing for WorkStrong evidence: 9 of the course’s 10 skill areas matchedRequest Adopt", panel(p) && txt(panel(p)));
   await click(p, word(panel(p), "Request Adopt"));
-  check("⭐ (h) and Request Adopt opens the Credential Catalog on it, never as a request to evaluate", src(p) === "library/adopt/?credential=CompTIA%20Security%2B&issuer=CompTIA&college=El%20Camino%20College" && txt(bar(p).querySelector("h3")) === "Request Adopt" && !/Request this/.test(txt(bar(p))), [src(p), txt(bar(p))]);
+  check("⭐ (h) and Request Adopt opens the Credential Catalog on it, never as a request to evaluate", src(p) === "library/adopt/?credential=CompTIA%20Security%2B&issuer=CompTIA&college=El%20Camino%20College&course=MA%2012" && txt(bar(p).querySelector("h3")) === "Request Adopt" && !/Request this/.test(txt(bar(p))), [src(p), txt(bar(p))]);
   await click(p, chip(head(p), "Certified Medical Scribe"));
   check("(h) one the college's course could adopt, and another course teaches, is one chip: its panel says which course CPL-AI rated", panel(p).querySelectorAll("li").length === 2 && /CPL-AI rated it against MA 13, by/.test(txt(panel(p))) && !/evidence/.test(txt(panel(p).querySelector("li"))), txt(panel(p)));
   await click(p, word(onCard(p, "MA 13"), /more$/));

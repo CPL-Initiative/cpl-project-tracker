@@ -406,9 +406,10 @@
   }
 
   /* ── Its place ── */
-  // The Credential Catalog's own request, in the bar below the page. A card already being reviewed takes none, so it opens.
+  // The Credential Catalog's own request, in the bar below the page, for the course where a course asks: its form shows the
+  // college that course's evidence. A card already being reviewed takes none, so it opens.
   function ask(t, it, opener) {
-    var q = [["credential", it.card], ["issuer", it.issuer], ["college", t.rec.college]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+    var q = [["credential", it.card], ["issuer", it.issuer], ["college", t.rec.college], ["course", it.course]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
     t.P.bar({ college: t.rec.college, what: it.name, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: it.see ? "In the Credential Catalog" : it.kind === "adopt" ? "Request Adopt" : "Request this certification",
       via: it.see ? "A review of it is under way." : it.kind === "adopt" ? "The Credential Catalog lists the colleges that credit it. Faculty decide." : "The Credential Catalog’s own form. A college’s faculty decide.", frameTitle: "The Credential Catalog on " + it.name });
   }
