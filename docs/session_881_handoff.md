@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 385 (Dec 29, 09:01Z): THE OUTCOMES REPAIR IS CLEARED AND READ; ONE FOLLOW-UP FOUND
+
+- **#5732** (headings out of the outcome lists): green at `bc63d1feb84779dc25fd4d3302cd444037311fce`, COBIx: no blockers on that head. I read three rows beside the live table (Golden West `ART G159` row 7477, Redwoods `BIOL 3` 26212, Siskiyous `ENGL 2043` 36815): right. **Next:** wait for the helper's report, mark it ready (it then merges), then my own `.apply` pull request. Right before it, check again (COBIx's point 3) the 13 Golden West rows that stay when their doubles go and the 76 SLO rows whose lines leave objective lists; if the loader ran in between, the file refuses whole and is written again.
+- **Follow-up, briefed to the same helper** (`claude/outcome-page-words-s880`): page words filed as outcomes, live read 09:01Z: *Toggle* in 693 Mission College rows, 121 lines at the Siskiyous, 49 at the Redwoods, 5 at Contra Costa; *Back to top* in 35 Orange Coast rows; *N/A* in about 20 rows. Rule and tests now; its migration only after #5732 is applied (tell the helper).
+- **#5733** (the spreadsheet) merged 08:59Z; the live check is `scratchpad/press/sheet_wait.sh` (background `b9gl8s7b0`). **#5734** (title case) in tests.
+
 ## NEWEST STATE, 384 (Dec 29, 08:47Z): TWO SMALL CPL PATHWAYS FIXES WHILE THE HELPERS READ
 
 - **[#5733](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5733)** (ready, low risk, merges by itself): the program list's spreadsheet opens on the state's control number instead of the list's own key; credentials and colleges name each row once. After it merges: one look at the live download.
