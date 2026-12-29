@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records with broken letters in an outcome: 41563 Guided Pathways Milestone for Multilingual Speakers: Pathway to Early Childhood Education. The first read (run 52629540480) ended on the page before its section. The section, line for line, from the copy filed by hand (kb/hand_filed_catalogs/american_river.json). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "American River College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pdf_span": [
+  567,
+  571
+ ],
+ "pdf_page_cap": 80,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+   "why": "41563: its section, pages 568 and 569",
+   "hand_filed": true
+  }
+ ]
+}
