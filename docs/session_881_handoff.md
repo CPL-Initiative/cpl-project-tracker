@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 461 (Dec 29, 14:50Z)
+
+- **SAM IS ASKED (14:50Z): put the sister-college outcomes live on CPL Pathways for the 132 courses?** Buttons *Put them live* / *Change it first*; the Madera picture is sent. On a yes: the steps of block 460, then the PR (low-risk unless it touches a workflow).
+- **#5759** (Siskiyous reader): COBIx no blockers on `486d991ac7`; main merged once for the one conflicting file (`kb/reference/area_hunt_seeds.json`, main's rows with my Lake Tahoe note kept), new head `b815cf48c9`; a background script posts the Ready line when `test` is green; the clear carries over. After the merge: Siskiyous's full reread, `kind=slo` load, its 119 objective rows compared.
+- Helpers' drafts: **#5757** Mt. San Antonio (555 more ...), **#5760** Santa Rosa (465 courses the December read never asked for). Both unsubscribed until their reports.
+
 ## NEWEST STATE, 460 (Dec 29, 14:49Z)
 
 - **THE SISTER COLLEGE PAGE IS BUILT, NOT LIVE** (branch `claude/sister-college-outcomes-s880`, worktree `verify`, no PR yet): `kb/_sister_outcomes.py` writes `kb/sister_outcomes.json` (132 courses at 5 colleges: Madera 50, Moreno Valley 33, Reedley 28, Clovis 13, Fresno City 8; shown only where at least 50 of 100 shared courses carry the same outcomes); CPL Pathways' course details show the sister's outcomes under the sister's name with the measure as the confidence; the college's own always win. 14 of Madera's 20 are in it (12 from Reedley, LING 10 and 11 from Clovis). Also there: the outline link in the course details lost its underline; Madera's 20 on the tracked list (`hunt-courses-madera-20-outlines-print-form-words-s880`).
