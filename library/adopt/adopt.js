@@ -43,8 +43,9 @@
   // A form that has taken its limit for the day answers 429 (rows_in_a_day in the database).
   function dayFull(e) { return !!e && e.message === "429"; }
   var VERIFIED_URL = SUPABASE_URL + "/rest/v1/rpc/credential_submissions_verified";
-  var KINDS = [["license", "A license"], ["certification", "A certification"], ["badge", "A badge"]];
-  var ASK = "Ask us to prioritize this credential";
+  var KINDS = [["license", "License"], ["certification", "Certification"], ["badge", "Badge"]];
+  // Labels alone on the page (Sam, 2026-12-29: "Stop overexplaining in COBI's UI"); a button's spoken name adds what it acts on.
+  var ASK = "Request review", QUICK = "Request Quick Adopt from", WAIT = "Loading\u2026", UNREAD = "Not loaded. Reload the page.";
   var PAGE = 72;       // cards or rows drawn at a time
   var CHIPS = 6;       // Request Quick Adopt chips before "and N more"
   var ROW_H = 44;      // the matrix row height, px (CSS .mx tbody tr)
@@ -53,7 +54,7 @@
 
   // Credit status, in the public's words. The Commons keeps the curation words: awarded = Awarded somewhere,
   // inmap = In MAP, no articulation yet, held = Held for title review, harvested = Harvested, no exhibit yet.
-  var STD = { awarded: "Earns credit at a college", here: "Earns credit here", open: "Earns credit elsewhere, could be added here",
+  var STD = { awarded: "Earns credit", here: "Earns credit here", open: "Earns credit elsewhere",
     inmap: "Known to a college, no credit yet", held: "Being reviewed", harvested: "Not yet evaluated" };
   var STD_ORDER = ["awarded", "inmap", "held", "harvested"];
   var STD_ORDER_SCOPED = ["here", "open", "inmap", "held", "harvested"];
@@ -85,11 +86,12 @@
      when it was checked and no link (2026-12-02). cls names the link's class, if any. */
   function issuerPage(x, cls) {
     if (!x || !x.u) return "";
-    if (x.lk === "broken") return '<span class="lk-broken">The issuer’s page (not found when checked on ' + esc(x.lc || "") + ")</span>";
-    return "<a" + (cls ? ' class="' + cls + '"' : "") + ' href="' + esc(x.u) + '" target="_blank" rel="noopener">The issuer’s page</a>';
+    if (x.lk === "broken") return '<span class="lk-broken">Issuer’s page not found' + (x.lc ? " on " + esc(x.lc) : "") + "</span>";
+    return "<a" + (cls ? ' class="' + cls + '"' : "") + ' href="' + esc(x.u) + '" target="_blank" rel="noopener">Issuer’s page</a>';
   }
   function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
   function units(u) { u = Number(u || 0); return (Math.round(u * 10) / 10).toString(); }
+  function unitWords(u) { u = units(u); return u + (u === "1" ? " unit" : " units"); }
   function plural(n, one, many) { return fmt(n) + " " + (n === 1 ? one : many); }
   function mapUrl(id) { return MAP_PAGE + "?Exhibit=" + encodeURIComponent(id) + MAP_VIEW; }
   function keys(o) { return Object.keys(o || {}).filter(function (k) { return o[k]; }); }
@@ -181,7 +183,7 @@
     return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   }
   function csvList(data, list) {
-    var lines = [["Credential", "Issuer", "How credit is given", "Field", "Credit status", "Colleges awarding", "Median units",
+    var lines = [["Credential", "Issuer", "Type", "Field", "Credit status", "Colleges awarding", "Median units",
       "Colleges and units", "Already teach a matching course", "Request Quick Adopt"].map(csvCell).join(",")];
     list.forEach(function (c) {
       lines.push([
@@ -269,7 +271,7 @@
       host.innerHTML = '<span class="lab" id="' + id + '-lab">' + esc(label) + '</span>'
         + '<button type="button" class="pick-btn" aria-haspopup="true" aria-expanded="' + open + '" aria-labelledby="' + id + '-lab ' + id + '-sum">'
         + '<span class="sum" id="' + id + '-sum">' + esc(s[0]) + '</span>' + (s[1] ? '<span class="n">' + s[1] + '</span>' : "") + "</button>"
-        + '<div class="pick-pop" ' + (open ? "" : "hidden") + '><div class="pp-top"><input type="search" placeholder="Type to narrow" aria-label="Narrow the '
+        + '<div class="pick-pop" ' + (open ? "" : "hidden") + '><div class="pp-top"><input type="search" placeholder="Search" aria-label="Search the '
         + esc(label) + ' list" value="' + esc(qs) + '"></div><div class="pp-list"></div><div class="pp-foot"><button type="button" class="word pp-clear">Clear</button>'
         + '<button type="button" class="word pp-done">Done</button></div></div>';
       var list = host.querySelector(".pp-list"), q = qs.toLowerCase(), html = "";
@@ -285,7 +287,7 @@
           html += "</div>";
         } else items.forEach(function (it) { html += row(it, false); });
       });
-      list.innerHTML = html || '<p class="empty">Nothing matches.</p>';
+      list.innerHTML = html || '<p class="empty">No matches</p>';
       host.querySelector(".pick-btn").addEventListener("click", function () { open = !open; draw(); if (open) host.querySelector(".pp-top input").focus(); });
       host.querySelector(".pp-top input").addEventListener("input", function (e) {
         qs = e.target.value; var pos = e.target.selectionStart; draw();
@@ -344,8 +346,8 @@
     pickers.sector = picker("pk-sector", "Field", [{ head: null, items: state.order.keys.map(function (k) { return { key: k, label: groupLabel(D, k), count: state.order.n[k] }; }) }],
       function () { return f.sectors; }, function (v) { f.sectors = v; }, "Every field");
     var tn = {}; D.credentials.forEach(function (c) { (c.y || []).forEach(function (y) { tn[y] = (tn[y] || 0) + 1; }); });
-    pickers.type = picker("pk-type", "How credit is given", [{ head: null, items: D.types.map(function (t, i) { return { key: String(i), label: t, count: tn[i] || 0 }; }) }],
-      function () { return f.types; }, function (v) { f.types = v; }, "Every way");
+    pickers.type = picker("pk-type", "Type", [{ head: null, items: D.types.map(function (t, i) { return { key: String(i), label: t, count: tn[i] || 0 }; }) }],
+      function () { return f.types; }, function (v) { f.types = v; }, "Every type");
     buildStanding();
   }
   function buildStanding() {
@@ -359,24 +361,24 @@
 
   function drawSel() {
     var out = [];
-    keys(f.colleges).forEach(function (i) { out.push(["College", D.colleges[Number(i)][1], function () { delete f.colleges[i]; }]); });
-    keys(f.regions).forEach(function (r) { out.push(["Region", r, function () { delete f.regions[r]; }]); });
-    keys(f.areas).forEach(function (a) { out.push(["ASCCC", "Area " + a, function () { delete f.areas[a]; }]); });
-    keys(f.sectors).forEach(function (s) { out.push(["Field", groupLabel(D, s), function () { delete f.sectors[s]; }]); });
-    keys(f.types).forEach(function (y) { out.push(["How credit is given", D.types[Number(y)], function () { delete f.types[y]; }]); });
-    keys(f.standing).forEach(function (s) { out.push(["Credit status", STD[s], function () { delete f.standing[s]; }]); });
+    keys(f.colleges).forEach(function (i) { out.push([D.colleges[Number(i)][1], function () { delete f.colleges[i]; }]); });
+    keys(f.regions).forEach(function (r) { out.push([r, function () { delete f.regions[r]; }]); });
+    keys(f.areas).forEach(function (a) { out.push(["ASCCC Area " + a, function () { delete f.areas[a]; }]); });
+    keys(f.sectors).forEach(function (s) { out.push([groupLabel(D, s), function () { delete f.sectors[s]; }]); });
+    keys(f.types).forEach(function (y) { out.push([D.types[Number(y)], function () { delete f.types[y]; }]); });
+    keys(f.standing).forEach(function (s) { out.push([STD[s], function () { delete f.standing[s]; }]); });
     var host = $("ad-sel");
     host.innerHTML = out.map(function (o, i) {
-      return '<span class="ch"><b>' + esc(o[0]) + "</b> " + esc(o[1]) + '<button type="button" data-i="' + i + '" aria-label="Remove ' + esc(o[1]) + '">✕</button></span>';
+      return '<span class="ch">' + esc(o[0]) + '<button type="button" data-i="' + i + '" aria-label="Remove ' + esc(o[0]) + '">✕</button></span>';
     }).join("");
     Array.prototype.forEach.call(host.querySelectorAll("button"), function (b) {
-      b.addEventListener("click", function () { out[Number(b.getAttribute("data-i"))][2](); redrawPickers(); redraw(true); });
+      b.addEventListener("click", function () { out[Number(b.getAttribute("data-i"))][1](); redrawPickers(); redraw(true); });
     });
   }
 
   /* ── Cards ──────────────────────────────────────────────────────────────────────── */
 
-  function quickAdopt(c, sc) {
+  function quickAdopt(c, sc, from) {
     var ms = (c.m || []).slice();
     if (!ms.length) return "";
     var seen = {}, chips = [];
@@ -390,20 +392,25 @@
     });
     if (!chips.length) return "";
     var more = chips.length - CHIPS;
-    return '<div class="chips"><span class="lbl">Ask to add it (Request Quick Adopt) from</span>' + chips.slice(0, CHIPS).join("")
-      + (more > 0 ? '<span class="more">and ' + plural(more, "more college", "more colleges") + "</span>" : "") + "</div>";
+    return '<div class="chips"><span class="lbl">' + (from || QUICK) + "</span>" + chips.slice(0, CHIPS).join("")
+      + (more > 0 ? '<span class="more">and ' + fmt(more) + " more</span>" : "") + "</div>";
   }
 
-  function evidence(c) {
-    var e = [];
-    if (c.k) e.push(c.k);
+  // A card says what changes a choice: the kind, new or retired, and the colleges behind a name still being confirmed. Where
+  // the record comes from waits in the panel, whose line under the name already holds the kind, and on the List row's hover.
+  function evidence(c, full) {
+    var e = [], src = c.src || [];
+    if (c.k && !full) e.push(c.k);
     if (c.st) e.push(c.st === "new" ? "new this year" : c.st);
-    if (c.ct) e.push("Credential Engine CTID");
-    if (c.sk) e.push(plural(c.sk, "issuer skill area", "issuer skill areas"));
-    if ((c.src || []).indexOf("ca") >= 0) e.push("California license");
-    if ((c.src || []).indexOf("iss") >= 0) e.push("read from the issuer");
-    if ((c.src || []).indexOf("public") >= 0) e.push("added by a member of the public and checked by the team");
-    if (c.std === "held") e.push(c.n ? plural(c.n, "college has it on file", "colleges have it on file") : "on a college’s books");
+    if (c.std === "held" && c.n) e.push(plural(c.n, "college awards", "colleges award") + " credit under this name");
+    if (full) {
+      if (c.std === "held") e.push("name being confirmed");
+      if (c.ct) e.push("in the Credential Engine Registry");
+      if (c.sk) e.push(plural(c.sk, "issuer skill area", "issuer skill areas"));
+      if (src.indexOf("ca") >= 0) e.push("California license");
+      if (src.indexOf("iss") >= 0) e.push("read from the issuer’s page");
+      if (src.indexOf("public") >= 0) e.push("added by the public, checked by the team");
+    }
     return e.join(" · ");
   }
 
@@ -413,41 +420,35 @@
   function needsFirst(c) { return (c.gl ? "Likely needs " : "Needs ") + needs(c) + " first"; }
   function needsBlock(c) {
     return '<h3 id="pn-req">Needed before this certification</h3><div class="req"><p class="rt">The issuer '
-      + (c.gl ? "likely asks for " + needs(c) + " first; its page is still to be read." : "asks for " + needs(c) + " first.")
-      + " Requests here are for certifications a community college course can lead to.</p></div>";
+      + (c.gl ? "likely asks for " : "asks for ") + needs(c) + " first. Requests are for certifications a community college course can lead to.</p></div>";
   }
-  function reqWord(c) { return c.gr ? '<div class="chips"><span class="lbl">' + needsFirst(c) + "</span></div>" : '<div class="chips"><button type="button" class="word" data-open="' + c._i + '" data-req="1">' + ASK + '</button>' + askedWord(c) + "</div>"; }
+  function reqWord(c) { return c.gr ? '<div class="chips"><span class="lbl">' + needsFirst(c) + "</span></div>" : '<div class="chips"><button type="button" class="word" data-open="' + c._i + '" data-req="1" aria-label="' + ASK + " of " + esc(c.t) + '">' + ASK + '</button>' + askedWord(c) + "</div>"; }
   // How many have asked us to prioritize a credential: the signal, shown wherever the credential is (Sam, Sheet 162).
-  /* Ask us to prioritize goes only where no college has articulated the credential (Sam, 2026-11-06: "only the ones that
+  /* Request review goes only where no college has articulated the credential (Sam, 2026-11-06: "only the ones that
      have NOT been articulated by at least one college need the link"); an articulated one offers Request Quick Adopt. Being
      reviewed counts as articulated: a college awards credit for it under a title being confirmed. */
   function articulated(c) { return (c.a || []).length > 0 || c.std === "held"; }
   function asked(c) { return state.asks[String(c.t || "").toLowerCase()] || 0; }
-  function askedWord(c) { var n = asked(c); return n ? ' <span class="askn">' + plural(n, "person has", "people have") + " asked</span>" : ""; }
-  function askedCell(c) { var n = asked(c); return n ? '<span class="askn">' + n + " asked</span>" : ""; }
+  function askedWord(c) { var n = asked(c); return n ? ' <span class="askn">' + fmt(n) + " asked</span>" : ""; }
 
   /* A not-yet-evaluated credential CPL-AI already rated by folded title (#3405, Sam 2026-11-16): one named course, the
      scoped college's strongest when it has one, as a suggestion for faculty review; the college decides. */
-  var AI_CAVEAT = "A suggestion for faculty review. These recommendations support local review; the college decides.";
+  var AI_CAVEAT = "A suggestion for faculty review; the college decides.";
   function aiChip(c) {
     if (!c.ax || c.std !== "harvested") return "";
     var sc = state.sc, pick = null;
     if (sc && c.ab) Object.keys(sc).forEach(function (k) { var x = c.ab[k]; if (x && (!pick || x[2] < pick[3])) pick = [Number(k), x[0], x[1], x[2]]; });
     var x = pick || c.ax, col = typeof x[0] === "number" && D.colleges[x[0]] ? D.colleges[x[0]][1] : String(x[0]);
     var others = pick ? 0 : Math.max(0, (c.ax[4] || 1) - 1);
-    return '<div class="chips aichip"><button type="button" class="chip" data-open="' + c._i + '" data-sec="pn-ai" title="' + esc(AI_CAVEAT) + '">CPL-AI course match: '
+    return '<div class="chips aichip"><button type="button" class="chip" data-open="' + c._i + '" data-sec="pn-ai">CPL-AI course match: '
       + esc(col + " " + x[1] + " " + x[2]) + "</button>"
-      + '<span class="more">' + esc(TIER[x[3]] || "") + (others ? ", and " + plural(others, "other college", "other colleges") + " with a match" : "") + "</span></div>"
+      + '<span class="more">' + esc(TIER[x[3]] || "") + (others ? ", " + plural(others, "more college matches", "more colleges match") : "") + "</span></div>"
       + '<p class="meta aicav">' + esc(AI_CAVEAT) + "</p>";
   }
   function otherCard(c) {
-    var says = c.gr ? "No college has evaluated it for credit."
-      : c.std === "harvested" ? "No college has evaluated it for credit yet. You can ask for that below."
-      : c.std === "inmap" ? "A college has it on file and has not set credit for it yet."
-      : "A college awards credit for a credential by this name; the Credit for Prior Learning Initiative is confirming it is the same one.";
     return '<article class="cred"><h3><button type="button" data-open="' + c._i + '">' + esc(c.t) + "</button></h3>"
       + (c.i ? '<p class="meta">' + esc(c.i) + "</p>" : "") + '<div class="pills"><span class="pill ' + (c.std === "harvested" ? "harv" : "std") + '">' + esc(STD[c.std]) + "</span>" + badgeBtns(c, false) + "</div>"
-      + aiChip(c) + '<p class="says">' + says + "</p>" + (evidence(c) ? '<p class="ev">' + esc(evidence(c)) + "</p>" : "") + (articulated(c) ? "" : reqWord(c)) + "</article>";
+      + aiChip(c) + (evidence(c) ? '<p class="ev">' + esc(evidence(c)) + "</p>" : "") + (articulated(c) ? "" : reqWord(c)) + "</article>";
   }
 
   /* Its credential family (Sam, 2026-11-11: each ASE bundle stays its own title and carries the family), a quiet line:
@@ -455,24 +456,29 @@
   function famLine(c) {
     if (!c.fam) return "";
     var n = (D.families || {})[c.fam] || 0;
-    return '<p class="meta fam">One of ' + plural(n, "title", "titles") + " in the family " + esc(c.fam) + ". "
-      + '<button type="button" class="word dd" data-q="' + esc(c.fam) + '">Show the family</button></p>';
+    return '<p class="meta fam">' + esc(c.fam) + ", " + plural(n, "title", "titles") + ". "
+      + '<button type="button" class="word dd" data-q="' + esc(c.fam) + '" aria-label="Show all in ' + esc(c.fam) + '">Show all</button></p>';
   }
+
+  // How many colleges award credit, and their units: one college's own, or the median of several.
+  function creditLine(c) {
+    var n = c.a.length, u = n === 1 ? c.a[0][1] : c.p;
+    return n ? plural(n, "college", "colleges") + (u ? ", " + (n > 1 ? "median " : "") + unitWords(u) : "") : "No college awards credit yet";
+  }
+  function matching(names) { return "Matching course" + (/[,;]/.test(names) ? "s" : "") + ": "; }
 
   function card(c, sc) {
     if (c.std !== "awarded") return otherCard(c);
     var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", ");
     var meta = [c.i, types].filter(Boolean).join(" · ");
     var n = c.a.length;
-    var says = n ? plural(n, "college awards", "colleges award") + " credit for it" + (c.p != null ? ", " + units(c.p) + " units at the median college." : ".")
-      : "No college awards credit for it yet.";
-    var mine = sc ? (c.c || []).filter(function (x) { return sc[x[0]]; }) : [];
+    var mine = sc ? (c.c || []).filter(function (x) { return sc[x[0]]; }).map(function (x) { return D.colleges[x[0]][1] + (x[1] ? " " + x[1] : ""); }).join("; ") : "";
     var here = sc ? c.a.filter(function (a) { return sc[a[0]]; }) : [];
     var pills = "";
     if (here.length) pills += '<span class="pill here">Earns credit here: ' + esc(here.map(function (a) { return D.colleges[a[0]][1] + " (" + units(a[1]) + ")"; }).join(", ")) + "</span>";
-    if (mine.length) pills += '<span class="pill could">Already teaches a matching course: ' + esc(mine.map(function (x) { return D.colleges[x[0]][1] + (x[1] ? ": " + x[1] : ""); }).join("; ")) + "</span>";
+    if (mine) pills += '<span class="pill could">' + matching(mine) + esc(mine) + "</span>";
     return '<article class="cred"><h3><button type="button" data-open="' + c._i + '">' + esc(c.t) + "</button></h3>"
-      + (meta ? '<p class="meta">' + esc(meta) + "</p>" : "") + famLine(c) + badges(c, false) + '<p class="says">' + esc(says) + "</p>"
+      + (meta ? '<p class="meta">' + esc(meta) + "</p>" : "") + famLine(c) + badges(c, false) + '<p class="says">' + creditLine(c) + "</p>"
       + (pills ? '<div class="pills">' + pills + "</div>" : "") + (here.length ? "" : quickAdopt(c, sc)) + (n ? "" : reqWord(c)) + "</article>";
   }
 
@@ -487,12 +493,12 @@
       html += '<div class="list" id="' + gid + '"' + (shut ? " hidden" : "") + ">" + slice.map(function (c) { return card(c, sc); }).join("") + "</div>";
       if (g.label) html += "</section>";
     });
-    if (drawn < total) html += '<p class="sentinel" id="ad-list-sentinel">Loading ' + fmt(Math.min(PAGE, total - drawn)) + " more of " + fmt(total - drawn) + "…</p>";
+    if (drawn < total) html += '<p class="sentinel" id="ad-list-sentinel">Loading more…</p>';
     $("ad-list").innerHTML = html;
     $("ad-empty").hidden = total > 0;
     var more = $("ad-more");
     more.hidden = lazy.ok || drawn >= total;
-    more.textContent = "Show more (" + fmt(total - drawn) + " more)";
+    more.textContent = "Show " + fmt(total - drawn) + " more";
     lazy.watch("list");
   }
 
@@ -503,8 +509,8 @@
      evidence for faculty review. Each badge is a word that opens its section of the panel. */
   function badgeBtns(c, compact) {
     var out = "";
-    if (c.sw) out += '<button type="button" class="badge sw" data-open="' + c._i + '" data-sec="pn-sw" title="A statewide credit recommendation recorded in MAP">' + (compact ? "Statewide" : "Statewide recommendation") + "</button>";
-    if (c.ai) out += '<button type="button" class="badge ai" data-open="' + c._i + '" data-sec="pn-ai" title="Courses CPL-AI rated against this certification, for faculty review">' + (compact ? "CPL-AI" : "CPL-AI course match") + "</button>";
+    if (c.sw) out += '<button type="button" class="badge sw" data-open="' + c._i + '" data-sec="pn-sw" title="Statewide credit recommendation">' + (compact ? "Statewide" : "Statewide recommendation") + "</button>";
+    if (c.ai) out += '<button type="button" class="badge ai" data-open="' + c._i + '" data-sec="pn-ai" title="CPL-AI course match, for faculty review">' + (compact ? "CPL-AI" : "CPL-AI course match") + "</button>";
     return out;
   }
   function badges(c, compact) { var b = badgeBtns(c, compact); return b ? '<div class="badges">' + b + "</div>" : ""; }
@@ -514,7 +520,7 @@
     if (!sw || !ai || !D) return;
     var n = D.counts || {}, ns = n.statewide || 0, na = n.cplai || 0;  // the header figures since #3405; a press still filters
     sw.querySelector("b").textContent = fmt(ns);
-    sw.querySelector("span").textContent = ns === 1 ? "statewide recommendation" : "statewide recommendations";
+    sw.querySelector("span").textContent = ns === 1 ? "Statewide recommendation" : "Statewide recommendations";
     ai.querySelector("b").textContent = fmt(na);
     ai.querySelector("span").textContent = na === 1 ? "CPL-AI course match" : "CPL-AI course matches";
     sw.setAttribute("aria-pressed", String(!!f.rec.sw)); ai.setAttribute("aria-pressed", String(!!f.rec.ai));
@@ -566,19 +572,17 @@
     });
   }
   function adoptCard(x, k, sc) {
-    var c = x.c, who = D.colleges[k][1], lines = [];
-    x.mine.forEach(function (m) { lines.push("<li><b>" + esc(m[1] || "A course") + "</b>: mapped to this credential in MAP</li>"); });
+    var c = x.c, lines = [];
+    x.mine.forEach(function (m) { lines.push("<li><b>" + esc(m[1] || "A course") + "</b>: mapped to this credential</li>"); });
     x.ai.forEach(function (p) {
       var r = p[1];
-      lines.push("<li><b>" + esc(r[0] + " " + r[1]) + "</b>: CPL-AI rated it " + esc(TIER[r[2]]) + ", " + r[3] + " of " + r[4]
+      lines.push("<li><b>" + esc(r[0] + " " + r[1]) + "</b>: " + esc(TIER[r[2]]) + " (CPL-AI), " + r[3] + " of " + r[4]
         + ' skill areas. <button type="button" class="word" data-rep="' + esc(p[0].code + "_" + r[5]) + '" data-code="' + esc(p[0].code) + '" data-from="' + c._i + '">Show the recommendation</button></li>');
     });
     var qa = quickAdopt(c, sc);
-    var n = (c.a || []).length;
     return '<article class="cred"><h3><button type="button" data-open="' + c._i + '">' + esc(c.t) + "</button></h3>"
       + (c.i ? '<p class="meta">' + esc(c.i) + "</p>" : "") + badges(c, false)
-      + '<p class="says">' + (n ? esc(plural(n, "college awards", "colleges award") + " credit for it; " + who + " does not yet.") : esc("No college awards credit for it yet.")) + "</p>"
-      + '<p class="lines">' + esc(who) + "’s aligned courses</p><ul class=\"aligned\">" + lines.join("") + "</ul>"
+      + '<p class="says">' + creditLine(c) + '</p><p class="lines">Aligned courses</p><ul class="aligned">' + lines.join("") + "</ul>"
       + (qa || (articulated(c) ? "" : reqWord(c))) + "</article>";
   }
   function drawAdoptable() {
@@ -590,10 +594,9 @@
     if (state.adoptFor !== k) { state.adoptFor = k; state.adoptAll = false; }
     var list = adoptable(D, R, k, f);
     sec.hidden = false;
-    $("ad-adopt-h").textContent = "Recommended credentials " + D.colleges[k][0] + " could adopt";
+    $("ad-adopt-h").textContent = "Recommended for " + D.colleges[k][0];
     var cap = state.adoptAll ? list.length : Math.min(list.length, 12);
-    $("ad-adopt-state").textContent = list.length ? plural(list.length, "credential", "credentials") + " with a statewide recommendation or a CPL-AI course match, and a course here that aligns"
-      : (AI || state.aiFailed ? "None yet: no credential with a statewide recommendation or a CPL-AI course match aligns with a course here that the college does not already award." : "Reading CPL-AI's course ratings…");
+    $("ad-adopt-state").textContent = list.length ? plural(list.length, "credential", "credentials") : AI || state.aiFailed ? "None yet. See the credentials below." : WAIT;
     $("ad-adopt").innerHTML = list.slice(0, cap).map(function (x) { return adoptCard(x, k, sc); }).join("");
     var more = $("ad-adopt-more");
     more.hidden = cap >= list.length;
@@ -604,8 +607,8 @@
     if (!c.sw || !c.sw.length) return "";
     var total = 0, exact = true;
     c.sw.forEach(function (x) { var u = parseFloat(x.u); if (isNaN(u) || /[–-]/.test(String(x.u))) exact = false; else total += u; });
-    return '<h3 id="pn-sw">Statewide credit recommendation</h3><p class="lines">Recorded in MAP for every college: ' + plural(c.sw.length, "course", "courses")
-      + (exact ? ", " + units(total) + " units" : "") + ". Each college decides whether to adopt it, through MAP.</p>"
+    return '<h3 id="pn-sw">Statewide credit recommendation</h3><p class="lines">' + plural(c.sw.length, "course", "courses")
+      + (exact ? ", " + unitWords(total) : "") + ". Each college decides.</p>"
       + '<table><thead><tr><th scope="col">Course</th><th scope="col" class="u">Units</th><th scope="col">C-ID</th><th scope="col">Exhibit</th></tr></thead><tbody>'
       + c.sw.map(function (x) { return "<tr><td>" + esc(x.t) + '</td><td class="u">' + esc(x.u) + "</td><td>" + esc(x.cid || "") + "</td><td>" + (x.id ? '<a href="' + esc(mapUrl(x.id)) + '" target="_blank" rel="noopener">' + esc(x.id) + "</a>" : "") + "</td></tr>"; }).join("")
       + "</tbody></table>";
@@ -620,15 +623,15 @@
     var m = (c.m || []).filter(function (x) { return x[1] !== at; })[0];
     if (!m) return "";
     var from = m[1] >= 0 ? D.colleges[m[1]][1] : (m[2] || "MAP");
-    return ' <a class="word" href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener" title="Opens ' + esc(from)
-      + "'s exhibit in MAP; no sign-in is needed\">Request Quick Adopt<span class=\"sr-only\"> for " + esc(D.colleges[at][1] + " " + code)
+    return ' <a class="word" href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener" title="' + esc(from)
+      + "’s exhibit, no sign-in needed\">Request Quick Adopt<span class=\"sr-only\"> for " + esc(D.colleges[at][1] + " " + code)
       + ", from " + esc(from) + "</span></a>";
   }
   function collegeName(key) { var n = Number(key); return String(n) === String(key) && D.colleges[n] ? D.colleges[n][0] : String(key); }
   function aiBlock(c) {
     if (!c.ai) return "";
-    var html = '<h3 id="pn-ai">Courses CPL-AI rated for faculty review</h3>';
-    if (!AI) return html + '<p class="lines" id="pn-ai-wait">' + (state.aiFailed ? "CPL-AI's ratings could not be read just now." : "Reading CPL-AI's ratings…") + "</p>";
+    var html = '<h3 id="pn-ai">CPL-AI course matches</h3>';
+    if (!AI) return html + '<p class="lines" id="pn-ai-wait">' + (state.aiFailed ? UNREAD : WAIT) + "</p>";
     var one = keys(f.colleges).length === 1 ? keys(f.colleges)[0] : null;
     aiCerts(c).forEach(function (cert, j) {
       var t = cert.by_tier || {}, byc = cert.by_college || {}, ks = Object.keys(byc);
@@ -639,18 +642,18 @@
       var aw = String(kNum) === pickKey && awardsAt(c, kNum);
       if (aiCerts(c).length > 1) html += '<p class="lines"><b>' + esc(cert.title) + "</b></p>";
       if (cert.d && j === 0) html += '<p class="lines">' + esc(cert.d) + (cert.d.length >= 420 ? "…" : "") + "</p>";
-      html += '<p class="lines">CPL-AI rated courses at ' + plural(cert.colleges, "college", "colleges") + ": " + fmt(t["1"]) + " strong evidence, "
+      html += '<p class="lines">Courses at ' + plural(cert.colleges, "college", "colleges") + ": " + fmt(t["1"]) + " strong evidence, "
         + fmt(t["2"]) + " faculty interpretation, " + fmt(t["3"]) + " limited evidence.</p>"
         + '<div class="aipick"><label for="pn-aic-' + j + '">College</label><select id="pn-aic-' + j + '" data-aipick="1">'
         + ks.map(function (key) { return '<option value="' + esc(key) + '"' + (key === pickKey ? " selected" : "") + ">" + esc(collegeName(key)) + "</option>"; }).join("") + "</select></div>"
         + '<ul class="aligned">' + mine.map(function (r) {
           return "<li><b>" + esc(r[0] + " " + r[1]) + '</b>: <span class="tier">' + esc(TIER[r[2]]) + "</span>, " + r[3] + " of " + r[4]
-            + ' skill areas matched. <button type="button" class="word" data-rep="' + esc(cert.code + "_" + r[5]) + '" data-code="' + esc(cert.code) + '">Show the recommendation</button>'
+            + ' skill areas. <button type="button" class="word" data-rep="' + esc(cert.code + "_" + r[5]) + '" data-code="' + esc(cert.code) + '">Show the recommendation</button>'
             + (r[2] === 1 && !aw ? adoptBeside(c, kNum, r[0]) : "") + "</li>";
         }).join("") + "</ul>"
-        + '<p class="lines">' + esc(collegeName(pickKey)) + (aw ? " awards credit for it in MAP." : " does not award credit for it yet; a course rated above is the evidence its faculty would review.") + "</p>";
+        + '<p class="lines">' + esc(collegeName(pickKey)) + (aw ? " awards credit." : " does not award credit yet.") + "</p>";
       var leads = ks.filter(function (key) { return String(Number(key)) === key && strongOf(key) && !awardsAt(c, Number(key)); });
-      if (leads.length) html += "<details><summary>The " + plural(leads.length, "college", "colleges") + " with a Strong evidence course that do not award it yet</summary><ul>"
+      if (leads.length) html += "<details><summary>" + plural(leads.length, "college", "colleges") + " with strong evidence, no credit yet</summary><ul>"
         + leads.map(function (key) {
           return "<li>" + esc(D.colleges[Number(key)][1]) + ": " + byc[key].filter(function (r) { return r[2] === 1; }).map(function (r) {
             return '<button type="button" class="word" data-rep="' + esc(cert.code + "_" + r[5]) + '" data-code="' + esc(cert.code) + '" aria-label="Show the recommendation for ' + esc(D.colleges[Number(key)][1] + " " + r[0]) + '">' + esc(r[0]) + "</button>";
@@ -683,31 +686,31 @@
     var from = state.open ? R[state.open[0]] : null, p = $("ad-panel");
     var back = from ? '<p><button type="button" class="word" id="pn-back">Back to ' + esc(from.t) + "</button></p>" : "";
     $("pn-kicker").textContent = "CPL-AI recommendation";
-    $("pn-body").innerHTML = back + '<p class="lines" role="status">Reading the recommendation…</p>';
+    $("pn-body").innerHTML = back + '<p class="lines" role="status">' + WAIT + "</p>";
     p.classList.add("open"); p.setAttribute("aria-hidden", "false"); document.body.classList.add("panel-open");
     shard(code).then(function (sh) {
       var pr = (sh.pairs || []).filter(function (x) { return x.id === pid; })[0];
       if (!pr) throw new Error("not in the file");
-      var co = (sh.courses || {})[pr.course] || {}, pct = Math.round((pr.ratio || 0) * 100);
+      var co = (sh.courses || {})[pr.course] || {};
       var rel = String(pr.relevance || "");
       var html = back + "<h2>" + esc([co.college, (co.code || "") + " " + (co.title || "")].filter(Boolean).join(", ")) + '</h2><p class="meta">' + esc((sh.credential || {}).title || "") + "</p>"
-        + '<div class="conf-box"><p><b>' + esc(TIER[pr.tier] || "") + "</b>: " + bar(pr.ratio || 0) + " alignment (" + pct + "% of the skill areas), similarity " + esc(String(pr.cosine)) + "</p>"
-        + '<p class="lines">The evidence level is CPL-AI’s confidence: the share of the certification’s skill areas the course outline covers, and how closely their wording matches.</p></div>'
-        + '<dl class="rep"><dt>Skill areas matched</dt><dd>' + pr.matched_n + " of " + pr.domains_n + "</dd><dt>Relevance</dt><dd>" + esc(rel.charAt(0) + rel.slice(1).toLowerCase()) + "</dd>"
+        + '<div class="conf-box"><p><b>' + esc(TIER[pr.tier] || "") + "</b>: " + bar(pr.ratio || 0) + " alignment, similarity " + esc(String(pr.cosine)) + "</p>"
+        + '<p class="lines">Alignment: the share of skill areas covered. Similarity: how closely the wording matches.</p></div>'
+        + '<dl class="rep"><dt>Skill areas</dt><dd>' + pr.matched_n + " of " + pr.domains_n + "</dd><dt>Relevance</dt><dd>" + esc(rel.charAt(0) + rel.slice(1).toLowerCase()) + "</dd>"
         + "<dt>Units</dt><dd>" + esc((co.units && co.units.display) || "") + "</dd><dt>Discipline</dt><dd>" + esc(co.discipline || "") + "</dd></dl>"
         + (pr.snapshot && pr.snapshot.length ? liList(pr.snapshot) : "")
-        + (pr.domains && pr.domains.length ? '<h3>The evidence, skill area by skill area</h3><div class="tblx" role="region" aria-label="Skill area evidence" tabindex="0"><table class="dom"><thead><tr><th scope="col">Skill area</th><th scope="col">Course</th><th scope="col">Certification</th><th scope="col">Course evidence</th><th scope="col">Certification evidence</th></tr></thead><tbody>'
+        + (pr.domains && pr.domains.length ? '<h3>Evidence by skill area</h3><div class="tblx" role="region" aria-label="Skill area evidence" tabindex="0"><table class="dom"><thead><tr><th scope="col">Skill area</th><th scope="col">Course</th><th scope="col">Certification</th><th scope="col">Course evidence</th><th scope="col">Certification evidence</th></tr></thead><tbody>'
           + pr.domains.map(function (dm) { return '<tr><th scope="row">' + esc(dm.name) + "</th><td>" + (dm.courseCovered ? "Covered" : "Not covered") + "</td><td>" + (dm.credentialCovered ? "Covered" : "Not covered") + "</td><td>" + liList(dm.courseEvidence) + "</td><td>" + liList(dm.credentialEvidence) + "</td></tr>"; }).join("")
           + "</tbody></table></div>" : "")
         + (pr.scope_note ? '<p class="lines">' + esc(pr.scope_note) + "</p>" : "")
-        + (co.description ? "<details><summary>The course outline</summary><p class=\"lines\">" + esc(co.description) + "</p>" + (co.outcomes && co.outcomes.length ? "<p class=\"lines\"><b>Outcomes</b></p>" + liList(co.outcomes) : "") + "</details>" : "")
+        + (co.description ? "<details><summary>Course outline</summary><p class=\"lines\">" + esc(co.description) + "</p>" + (co.outcomes && co.outcomes.length ? "<p class=\"lines\"><b>Outcomes</b></p>" + liList(co.outcomes) : "") + "</details>" : "")
         + '<p class="lines">' + esc(pr.disclaimer || "AI-supported evidence summary for faculty review; not a CPL determination.") + " " + esc((AI && AI.credit) || "") + " " + esc((AI && AI.caveat) || "") + "</p>"
-        + '<p class="lines"><a href="' + esc(reportUrl(pid)) + '" target="_blank" rel="noopener">The same recommendation on the CPL-AI page</a></p>';
+        + '<p class="lines"><a href="' + esc(reportUrl(pid)) + '" target="_blank" rel="noopener">Open on CPL-AI</a></p>';
       $("pn-body").innerHTML = html;
       p.scrollTop = 0;
       var b = $("pn-back"); if (b) b.focus(); else $("pn-close").focus();
     }).catch(function (e) {
-      $("pn-body").innerHTML = back + '<p class="lines">The recommendation could not be read (' + esc(e.message) + ').</p><p class="lines"><a href="' + esc(reportUrl(pid)) + '" target="_blank" rel="noopener">Open it on the CPL-AI page</a></p>';
+      $("pn-body").innerHTML = back + '<p class="lines">Not loaded (' + esc(e.message) + ').</p><p class="lines"><a href="' + esc(reportUrl(pid)) + '" target="_blank" rel="noopener">Open on CPL-AI</a></p>';
     });
   }
 
@@ -725,27 +728,27 @@
       if (g.label) html += '<tr class="band"><th scope="rowgroup" colspan="' + TBL_COLS + '">' + esc(g.label) + '<span class="cnt">' + plural(g.items.length, "credential", "credentials") + "</span></th></tr>";
       html += slice.map(function (c) {
         var n = c.a.length, field = groupLabel(D, groupKey(c));
-        var status = STD[stdOf(c, sc)] || "", ev = c.std !== "awarded" ? evidence(c) : "";
+        var status = STD[stdOf(c, sc)] || "", ev = c.std !== "awarded" ? evidence(c, true) : "";
         var types = (c.y || []).map(function (i) { return D.types[i]; });
-        var typeCells = (c.y || []).map(function (i) { return '<button type="button" class="word dd" data-type="' + i + '" title="Filter to this way of giving credit">' + esc(D.types[i]) + "</button>"; }).join(", ") || esc(c.k || "");
-        var ask = c.gr && !n ? '<span class="askn" title="' + needsFirst(c) + '">' + (c.gl ? "Likely graduate" : "Graduate level") + "</span>" : (n ? "" : '<button type="button" class="word req-w" data-open="' + c._i + '" data-req="1" title="' + esc(ASK) + '">Ask</button> ') + askedCell(c);
+        var typeCells = (c.y || []).map(function (i) { return '<button type="button" class="word dd" data-type="' + i + '" title="Filter to this type">' + esc(D.types[i]) + "</button>"; }).join(", ") || esc(c.k || "");
+        var ask = c.gr && !n ? '<span class="askn" title="' + needsFirst(c) + '">' + (c.gl ? "Likely graduate" : "Graduate level") + "</span>" : (n ? "" : '<button type="button" class="word req-w" data-open="' + c._i + '" data-req="1" title="' + ASK + '" aria-label="' + ASK + " of " + esc(c.t) + '">Request</button>') + askedWord(c);
         return '<tr><td title="' + esc(c.t) + '"><button type="button" class="word" data-open="' + c._i + '">' + esc(c.t) + "</button></td>"
           + '<td title="' + esc(c.i || "") + '">' + (c.i ? '<button type="button" class="word dd" data-q="' + esc(c.i) + '" title="Search this issuer">' + esc(c.i) + "</button>" : "") + "</td>"
           + '<td title="' + esc(field) + '"><button type="button" class="word dd" data-sector="' + esc(groupKey(c)) + '" title="Filter to this field">' + esc(field) + "</button></td>"
           + '<td title="' + esc(types.join(", ") || c.k || "") + '">' + typeCells + "</td>"
           + '<td class="st" title="' + esc([status, ev].filter(Boolean).join(" · ")) + '">' + esc(status) + "</td>"
           + '<td class="rec">' + badges(c, true) + "</td>"
-          + '<td class="num">' + (n ? '<button type="button" class="word" data-open="' + c._i + '" data-sec="pn-awards" title="The colleges and their units">' + fmt(n) + "</button>" : "0") + "</td>"
+          + '<td class="num">' + (n ? '<button type="button" class="word" data-open="' + c._i + '" data-sec="pn-awards" title="Colleges and units">' + fmt(n) + "</button>" : "0") + "</td>"
           + '<td class="num">' + (n && c.p != null ? '<button type="button" class="word" data-open="' + c._i + '" data-sec="pn-awards">' + esc(units(c.p)) + "</button>" : "") + "</td>"
           + '<td class="ask">' + ask + "</td></tr>";
       }).join("");
     });
-    if (drawn < total) html += '<tr class="sentinel" id="ad-tbl-sentinel"><td colspan="' + TBL_COLS + '">Loading ' + fmt(Math.min(PAGE, total - drawn)) + " more of " + fmt(total - drawn) + "…</td></tr>";
+    if (drawn < total) html += '<tr class="sentinel" id="ad-tbl-sentinel"><td colspan="' + TBL_COLS + '">Loading more…</td></tr>';
     $("ad-tbl-body").innerHTML = html;
     $("ad-tbl-empty").hidden = total > 0;
     var more = $("ad-more-t");
     more.hidden = lazy.ok || drawn >= total;
-    more.textContent = "Show more (" + fmt(total - drawn) + " more)";
+    more.textContent = "Show " + fmt(total - drawn) + " more";
     lazy.watch("table");
   }
 
@@ -784,7 +787,7 @@
   function buildMatrix() {
     var wrap = $("ad-mx-wrap"), cs = state.cols;
     var head = '<tr><th class="corner" scope="col">Credential</th>' + cs.map(function (i) {
-      return '<th class="ch" scope="col"><button type="button" data-col="' + i + '" title="' + esc(D.colleges[i][0]) + ': pick this college">' + esc(D.colleges[i][1]) + "</button></th>";
+      return '<th class="ch" scope="col"><button type="button" data-col="' + i + '" title="Filter to ' + esc(D.colleges[i][0]) + '">' + esc(D.colleges[i][1]) + "</button></th>";
     }).join("") + "</tr>";
     wrap.innerHTML = '<table class="mx" style="width:max(100%, calc(clamp(180px,22vw,320px) + ' + (cs.length * 34) + 'px))"><colgroup><col style="width:clamp(180px,22vw,320px)">'
       + cs.map(function () { return "<col>"; }).join("") + "</colgroup><thead>" + head + '</thead><tbody id="ad-mx-body"></tbody></table>';
@@ -812,15 +815,15 @@
         var sel = state.sel && state.sel[0] === c._i && state.sel[1] === cs[k] ? " sel" : "";
         if (!cell) { html += "<td" + (sel ? ' class="sel"' : "") + '><span class="sr-only">none</span></td>'; continue; }
         if (cell.kind === "art") {
-          html += '<td class="art' + sel + '"><button type="button" data-open="' + c._i + '" data-at="' + cs[k] + '" aria-label="' + esc(D.colleges[cs[k]][0]) + ", " + esc(units(cell.a[1])) + ' units">' + esc(units(cell.a[1])) + "</button></td>";
+          html += '<td class="art' + sel + '"><button type="button" data-open="' + c._i + '" data-at="' + cs[k] + '" aria-label="' + esc(D.colleges[cs[k]][0]) + ", " + unitWords(cell.a[1]) + '">' + esc(units(cell.a[1])) + "</button></td>";
         } else {
-          html += '<td class="could' + sel + '"><button type="button" data-open="' + c._i + '" data-at="' + cs[k] + '" aria-label="' + esc(D.colleges[cs[k]][0]) + ' could adopt: it already teaches a matching course">A</button></td>';
+          html += '<td class="could' + sel + '"><button type="button" data-open="' + c._i + '" data-at="' + cs[k] + '" aria-label="' + esc(D.colleges[cs[k]][0]) + ' could adopt, teaches a matching course">A</button></td>';
         }
       }
       html += "</tr>";
     }
     if (last < n) html += '<tr class="spacer" style="height:' + ((n - last) * ROW_H) + 'px"><td colspan="' + span + '"></td></tr>';
-    if (!n) html = '<tr><td colspan="' + span + '" class="empty">No credential matches these filters.</td></tr>';
+    if (!n) html = '<tr><td colspan="' + span + '" class="empty">No matches. Change or clear the filters.</td></tr>';
     body.innerHTML = html;
   }
 
@@ -829,18 +832,14 @@
   function requestBlock(c) {
     var picked = keys(f.colleges), pre = picked.length === 1 ? Number(picked[0]) : -1;
     var college = pre >= 0 ? D.colleges[pre][0] : "";
-    var n = asked(c);
-    return '<h3 id="pn-req">' + ASK + (n ? ' <span class="askn">' + plural(n, "person has", "people have") + " asked</span>" : "") + '</h3><div class="req">'
-      + '<p class="rtsub">Hold this credential, or teach for it? Two ways to ask. The analysis below is there for the faculty who look at it.</p>'
-      + '<p class="rt"><b>At your college.</b> ' + (college
-        ? 'Reach the person at ' + esc(college) + ' who handles credit for prior learning through <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>, and name this credential.'
-        : 'Pick your college above, or reach its credit for prior learning contact through <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>, and name this credential.')
-      + ' A student can also add it to their record and request credit at <a href="' + PORTAL + '" target="_blank" rel="noopener">Credit for Being You</a>.</p>'
-      + '<p class="rt"><b>Statewide.</b> Ask the Credit for Prior Learning Initiative and the Academic Senate (ASCCC) to prioritize this credential for review. Each request raises it in the order the Initiative works through with colleges. Whether a college evaluates it rests with that college&#x27;s faculty, and the Initiative sends no reply.</p>'
+    return '<h3 id="pn-req">' + ASK + askedWord(c) + '</h3><div class="req">'
+      + '<p class="rt"><b>At ' + (college ? esc(college) : "your college") + '.</b> Ask its contact, listed on <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>.'
+      + ' Students can request credit at <a href="' + PORTAL + '" target="_blank" rel="noopener">Credit for Being You</a>.</p>'
+      + '<p class="rt"><b>Statewide.</b> Ask the Credit for Prior Learning Initiative and the Academic Senate (ASCCC) to prioritize this credential for review. Each college’s faculty decide.</p>'
       + '<form id="pn-ask-form" class="ask-form" data-cred="' + esc(c.t) + '" data-issuer="' + esc(c.i || "") + '">'
       + '<label for="pn-ask-college">Your college <span class="opt">(optional)</span></label><input id="pn-ask-college" name="college" type="text" maxlength="120" autocomplete="organization" value="' + esc(college) + '">'
-      + '<label for="pn-ask-email">Email <span class="opt">(optional; for the Initiative&#x27;s records, no reply is sent)</span></label><input id="pn-ask-email" name="email" type="email" maxlength="200" autocomplete="email">'
-      + '<div class="ask-row"><button type="submit" class="word">Ask us to prioritize it</button></div>'
+      + '<label for="pn-ask-email">Email <span class="opt">(optional; for the Initiative’s records, no reply)</span></label><input id="pn-ask-email" name="email" type="email" maxlength="200" autocomplete="email">'
+      + '<div class="ask-row"><button type="submit" class="word" aria-label="' + ASK + " of " + esc(c.t) + '">' + ASK + '</button></div>'
       + '</form><p class="lines" id="pn-ask-msg" aria-live="polite"></p>'
       + "</div>";
   }
@@ -860,13 +859,13 @@
         n = Number(n) || (state.asks[key] || 0) + 1;
         state.asks[key] = n;
         form.hidden = true;
-        if (msg) msg.textContent = "Asked. " + plural(n, "person has", "people have") + " asked us to prioritize this credential so far.";
-        var h = $("pn-req"); if (h) h.innerHTML = ASK + ' <span class="askn">' + plural(n, "person has", "people have") + " asked</span>";
+        if (msg) msg.textContent = "Request sent. " + fmt(n) + " asked so far.";
+        var h = $("pn-req"); if (h) h.innerHTML = ASK + ' <span class="askn">' + fmt(n) + " asked</span>";
         if (state.view === "table") drawTable();
       })
       .catch(function (e) {
         if (btn) btn.disabled = false;
-        if (msg) msg.textContent = dayFull(e) ? "Today's requests are full. Send it again tomorrow, or ask through your college above." : "The request could not be sent. Try again in a moment, or ask through your college above.";
+        if (msg) msg.textContent = dayFull(e) ? "Today's requests are full. Send it again tomorrow, or ask your college." : "Not sent. Try again, or ask your college.";
       });
   }
   function loadAsks() {
@@ -887,32 +886,29 @@
 
   function analysisBlock(c) {
     var html = '<h3>Analysis for faculty</h3>';
-    if (!A) return html + '<p class="lines" id="pn-align-wait">' + (state.alignFailed ? "The analysis is not available right now." : "Reading the analysis…") + "</p>";
-    var a = A.align && A.align[c.t], cover = A.cover || {};
-    if (!a) {
-      return html + '<p class="lines">' + (c.sk ? "The issuer’s " + plural(c.sk, "skill area is", "skill areas are") + " harvested; the course outcomes of the colleges that could carry it are next."
-        : "The issuer’s skills are not harvested for this credential yet; the nightly watch adds a batch each run. Course outcomes are harvested for " + plural(cover.colleges || 0, "college", "colleges") + ", " + plural(cover.courses || 0, "course", "courses") + ", so far.") + "</p>";
-    }
+    if (!A) return html + '<p class="lines" id="pn-align-wait">' + (state.alignFailed ? UNREAD : WAIT) + "</p>";
+    var a = A.align && A.align[c.t];
+    if (!a) return html + '<p class="lines">None yet.</p>';
     var se = SK && SK[skillsKey(c)];
     var dup = !!(se && (se.t === "A" || se.t === "B"));
-    if (!dup) html += '<p class="lines">Skills the issuer publishes (' + esc(a.issuer_skills_kind || "skill areas") + (a.source ? ', <a href="' + esc(a.source) + '" target="_blank" rel="noopener">source</a>' : "") + ')</p><ul class="skl">'
+    if (!dup) html += '<p class="lines">Skills (' + esc(a.issuer_skills_kind || "skill areas") + (a.source ? ', <a href="' + esc(a.source) + '" target="_blank" rel="noopener">source</a>' : "") + ')</p><ul class="skl">'
       + a.skills.map(function (s) { return "<li>" + esc(s.domain) + (s.weight ? ' <span class="w">' + esc(String(s.weight)) + (/%/.test(String(s.weight)) ? "" : "%") + "</span>" : "") + "</li>"; }).join("") + "</ul>";
     if (!a.courses.length) {
-      return html + '<p class="lines">Course outcomes are not harvested yet for the colleges that award it (the harvest covers ' + plural(cover.colleges || 0, "college", "colleges") + ", " + plural(cover.courses || 0, "course", "courses") + ").</p>";
+      return html + '<p class="lines">No course outcomes yet from the colleges that award it.</p>';
     }
     var rws = [];
     a.courses.forEach(function (co) { co.slos.forEach(function (s) { if (s.score >= 0.2) rws.push({ co: co, s: s }); }); });
     rws.sort(function (x, y) { return y.s.score - x.s.score; });
     var shortOf = function (name) { var c = D.colleges.filter(function (x) { return x[0] === name; })[0]; return c ? c[1] : name; };
-    html += '<p class="lines">Harvested course outcomes that align, strongest first</p><table class="al"><thead><tr><th scope="col">Course</th><th scope="col">Outcome</th><th scope="col">Skill area</th><th scope="col">Confidence</th></tr></thead><tbody>'
+    html += '<p class="lines">Aligned course outcomes</p><table class="al"><thead><tr><th scope="col">Course</th><th scope="col">Outcome</th><th scope="col">Skill area</th><th scope="col">Confidence</th></tr></thead><tbody>'
       + rws.slice(0, 10).map(function (r) {
         return "<tr><td>" + esc(shortOf(r.co.college)) + " " + esc(r.co.code) + '</td><td class="o">' + esc(r.s.text) + '</td><td class="o">' + esc(r.s.skill) + '</td><td class="sc">' + bar(r.s.score) + "</td></tr>";
       }).join("") + "</tbody></table>";
     var best = a.courses[0], ustr = "";
-    c.a.forEach(function (x) { if (D.colleges[x[0]][0] === best.college) ustr = units(x[1]) + " units"; });
-    html += '<div class="verdict"><b>Recommendation to adopt or adapt:</b> ' + esc(best.college) + "’s " + esc(best.code) + (best.title ? " (" + esc(best.title) + ")" : "") + " articulation pattern"
+    c.a.forEach(function (x) { if (D.colleges[x[0]][0] === best.college) ustr = unitWords(x[1]); });
+    html += '<div class="verdict"><b>Recommendation to adopt or adapt:</b> ' + esc(best.college) + "’s " + esc(best.code) + (best.title ? " (" + esc(best.title) + ")" : "")
       + (ustr ? ", " + ustr : "") + ". Outcomes cover " + a.covered + " of " + a.of + " skill areas; confidence " + bar(a.confidence || 0)
-      + '.<div class="lines">Illustrative: a word-overlap score on the harvested outcomes and the issuer’s skill areas. The Foundation and ASCCC skills-to-outcomes method replaces it, and faculty verify every alignment before it counts.</div></div>';
+      + '.<div class="lines">Illustrative: a word-overlap score, until the Foundation and ASCCC skills-to-outcomes method replaces it. Faculty verify every alignment before it counts.</div></div>';
     return html;
   }
 
@@ -943,7 +939,7 @@
       });
   }
   function isPdf(u) { return /\.pdf(\?|#|$)/i.test(String(u || "")); }
-  function sourceLabel(u) { return (isPdf(u) ? "the issuer\u2019s document (PDF) on " : "the issuer\u2019s page on ") + sourceHost(u); }
+  function sourceLabel(u) { return "issuer\u2019s " + (isPdf(u) ? "document (PDF)" : "page"); }
   function sourceHost(u) { var m = String(u || "").match(/^https?:\/\/([^/]+)/); return m ? m[1].replace(/^www\./, "") : ""; }
   function skillItems(list) {
     return list.map(function (x) {
@@ -952,29 +948,24 @@
   }
   function skillsBlock(c) {
     var key = skillsKey(c);
-    var html = '<section class="sk-sec" id="pn-skills" aria-labelledby="pn-skills-h"><h3 id="pn-skills-h">Skills the issuer publishes</h3>';
+    var html = '<section class="sk-sec" id="pn-skills" aria-labelledby="pn-skills-h"><h3 id="pn-skills-h">Skills</h3>';
     if (!SK) {
-      return html + '<p class="lines" id="pn-skills-wait">' + (state.skillsFailed
-        ? "The list of skills the issuer publishes could not be read right now."
-        : "Reading the skills the issuer publishes\u2026") + "</p></section>";
+      return html + '<p class="lines" id="pn-skills-wait">' + (state.skillsFailed ? UNREAD : WAIT) + "</p></section>";
     }
     var e = SK[key];
     if (!e || (e.t !== "A" && e.t !== "B" && e.t !== "C")) {
-      return html + '<p class="lines">No skills from the issuer have been found for this credential yet.</p></section>';
+      return html + '<p class="lines">None from the issuer yet.</p></section>';
     }
     if (e.t === "C") {
       var f = e.f || [];
-      return html + '<p class="lines">No skills from the issuer have been found for this credential yet. A competency model for this field, written by the U.S. Department of Labor, is linked below. The issuer does not link it.</p>'
+      return html + '<p class="lines">None from the issuer yet. The U.S. Department of Labor has a competency model for this field; the issuer does not link it.</p>'
         + '<p class="sk-src"><button type="button" class="word sk-open" data-sk-src="' + esc(f[1]) + '">' + esc(f[0]) + "</button></p></section>";
     }
     var lines = e.s || [], stmts = lines.filter(function (x) { return x[1] === "statement"; }), doms = lines.filter(function (x) { return x[1] !== "statement"; });
-    var lead = stmts.length && doms.length ? "The issuer describes what a holder can do, and names the areas the exam covers."
-      : stmts.length ? "The issuer describes what a holder can do."
-      : "The issuer names the areas or topics this credential covers.";
-    html += '<p class="lines">' + lead + " Every line is quoted in the issuer\u2019s own words.</p>";
+    html += '<p class="lines">Quoted from the issuer.</p>';
     var open = !!state.skillsOpen[key];
     var shown = 0;
-    [["What a holder can do", stmts], ["Areas the exam or credential covers", doms]].forEach(function (g) {
+    [["Abilities", stmts], ["Areas covered", doms]].forEach(function (g) {
       if (!g[1].length) return;
       if (stmts.length && doms.length) html += '<p class="sk-sub">' + g[0] + "</p>";
       var room = open ? g[1].length : Math.max(0, SK_SHOW - shown);
@@ -984,14 +975,13 @@
     });
     if (lines.length > SK_SHOW) {
       html += '<p class="sk-more"><button type="button" class="word" data-sk-more="' + esc(key) + '" aria-expanded="' + (open ? "true" : "false") + '">'
-        + (open ? "Show fewer" : "Show all " + lines.length + " lines") + "</button></p>";
+        + (open ? "Show fewer" : "Show all " + lines.length) + "</button></p>";
     }
     if (e.u) {
-      html += '<p class="sk-src">Source: <button type="button" class="word sk-open" data-sk-src="' + esc(e.u) + '">' + esc(sourceLabel(e.u)) + "</button>"
-        + '<span class="sk-note">Opens in a bar at the bottom of this page, so your place here stays.</span></p>';
+      html += '<p class="sk-src">Source: <button type="button" class="word sk-open" data-sk-src="' + esc(e.u) + '" aria-label="' + esc(sourceLabel(e.u) + " on " + sourceHost(e.u)) + '">' + esc(sourceLabel(e.u)) + "</button></p>";
     }
     if (e.v === "some" || e.v === "unchecked") {
-      html += '<p class="sk-note">Some lines could not be matched word for word on the issuer\u2019s page at the last check (December 15, 2026); they come from the saved copy of the issuer\u2019s text.</p>';
+      html += '<p class="sk-note">Some lines come from a saved copy. They did not match the issuer\u2019s page on December 15, 2026.</p>';
     }
     return html + "</section>";
   }
@@ -1009,16 +999,16 @@
     bar.innerHTML = '<div class="sk-bar-top"><span class="sk-bar-title">Source: ' + esc(sourceHost(u)) + '</span>'
       + '<span class="sk-bar-url">' + esc(u) + '</span>'
       + '<button type="button" class="word" id="sk-copy">Copy link</button><span class="sk-copied" id="sk-copied" role="status" aria-live="polite"></span>'
-      + '<a href="' + esc(u) + '" target="_blank" rel="noopener">Open in a new tab</a>'
+      + '<a href="' + esc(u) + '" target="_blank" rel="noopener">Open in new tab</a>'
       + '<button type="button" class="word" id="sk-bar-close">Close</button></div>'
-      + (isPdf(u) ? '<p class="sk-bar-pdf">This source is a PDF file, which many browsers will not show inside another page. Use Open in a new tab to read it, or Copy link to keep the address.</p>'
+      + (isPdf(u) ? '<p class="sk-bar-pdf">This is a PDF. Open it in a new tab.</p>'
         : '<iframe class="sk-bar-frame" title="Source page on ' + esc(sourceHost(u)) + '" src="' + esc(u) + '" referrerpolicy="no-referrer"></iframe>'
-        + '<p class="sk-note sk-bar-foot">If the issuer\u2019s page does not appear here, the issuer does not allow it to show inside another site. Use Open in a new tab.</p>');
+        + '<p class="sk-note sk-bar-foot">If the page is blank, open it in a new tab.</p>');
     bar.classList.add("open"); document.body.classList.add("sk-bar-open");
     $("sk-copy").onclick = function () {
-      var done = function () { $("sk-copied").textContent = "Link copied to clipboard"; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { $("sk-copied").textContent = "Copy did not work; select the address above."; });
-      else $("sk-copied").textContent = "Copy did not work; select the address above.";
+      var done = function () { $("sk-copied").textContent = "Link copied"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { $("sk-copied").textContent = "Not copied. Select the address."; });
+      else $("sk-copied").textContent = "Not copied. Select the address.";
     };
     $("sk-bar-close").onclick = closeSourceBar;
     $("sk-bar-close").focus();
@@ -1051,18 +1041,18 @@
     var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", ");
     var html = "<h2>" + esc(c.t) + '</h2><p class="meta">' + esc([c.i, types || c.k, groupLabel(D, groupKey(c))].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill ' + (c.std === "harvested" ? "harv" : c.std === "awarded" ? "here" : "std") + '">' + esc(STD[stdOf(c, sc)]) + "</span>" + badgeBtns(c, false) + "</div>"
-      + (c.std !== "awarded" && evidence(c) ? '<p class="ev">' + esc(evidence(c)) + "</p>" : "")
+      + (c.std !== "awarded" && evidence(c, true) ? '<p class="ev">' + esc(evidence(c, true)) + "</p>" : "")
       + (c.u ? '<p class="lines">' + issuerPage(c) + "</p>" : "");
     html += skillsBlock(c);
     if (at != null) {
       var cell = cellOf(c, at), who = D.colleges[at][0];
-      if (cell && cell.kind === "art") html += '<div class="focus"><b>' + esc(who) + "</b> awards <b>" + esc(units(cell.a[1])) + " units</b> for it." + (cell.a[2] ? '<div class="lines">' + esc(cell.a[2]) + "</div>" : "") + "</div>";
-      else if (cell) html += '<div class="focus could"><b>' + esc(who) + "</b> has not adopted it yet and already teaches a matching course" + (cell.c[1] ? ": <b>" + esc(cell.c[1]) + "</b>" : "") + ". " + quickAdoptFor(c, at) + "</div>";
+      if (cell && cell.kind === "art") html += '<div class="focus"><b>' + esc(who) + "</b> awards <b>" + unitWords(cell.a[1]) + "</b>." + (cell.a[2] ? '<div class="lines">' + esc(cell.a[2]) + "</div>" : "") + "</div>";
+      else if (cell) html += '<div class="focus could"><b>' + esc(who) + "</b> could adopt it" + (cell.c[1] ? ". " + matching(cell.c[1]) + "<b>" + esc(cell.c[1]) + "</b>" : ", and teaches a matching course") + ". " + quickAdoptFor(c, at) + "</div>";
     }
     html += swBlock(c);
     var n = c.a.length;
     if (c.std === "awarded" || n) {
-      html += '<h3 id="pn-awards">' + (n ? plural(n, "college awards", "colleges award") + " credit for it" + (c.p != null ? " (" + units(c.p) + " units at the median college)" : "") : "No college awards credit for it yet") + "</h3>";
+      html += '<h3 id="pn-awards">' + (n ? "Credit at " : "") + creditLine(c) + "</h3>";
       if (n) {
         var a = c.a.slice().sort(function (x, y) { return y[1] - x[1] || D.colleges[x[0]][0].localeCompare(D.colleges[y[0]][0]); });
         html += '<table><thead><tr><th scope="col">College</th><th scope="col" class="u">Units</th><th scope="col">Credit lines</th></tr></thead><tbody>'
@@ -1070,10 +1060,10 @@
       }
     }
     var could = (c.c || []).filter(function (x) { return !sc || sc[x[0]]; });
-    if (could.length) html += "<h3>Already teach a matching course and could adopt</h3><ul>" + could.map(function (x) { return "<li>" + esc(D.colleges[x[0]][1]) + (x[1] ? ": " + esc(x[1]) : "") + "</li>"; }).join("") + "</ul>";
-    var qa = quickAdopt(c, sc);
-    if (qa) html += '<h3 id="pn-qa">Ask a college to add it</h3>' + qa + '<p class="lines">Request Quick Adopt opens the Mapping Articulated Pathways (MAP) platform, where colleges record this credit; no sign-in is needed. It asks the college that set the credit to open an adoption.</p>';
-    if (c.m && c.m.length) html += "<h3>The colleges’ records behind this credential (MAP exhibits)</h3><ul>" + c.m.map(function (m) {
+    if (could.length) html += "<h3>Could adopt, with a matching course</h3><ul>" + could.map(function (x) { return "<li>" + esc(D.colleges[x[0]][1]) + (x[1] ? ": " + esc(x[1]) : "") + "</li>"; }).join("") + "</ul>";
+    var qa = quickAdopt(c, sc, "From");
+    if (qa) html += '<h3 id="pn-qa">Request Quick Adopt</h3>' + qa + '<p class="lines">Opens the college’s exhibit in the Mapping Articulated Pathways (MAP) platform. No sign-in needed.</p>';
+    if (c.m && c.m.length) html += "<h3>College records (MAP exhibits)</h3><ul>" + c.m.map(function (m) {
       return '<li><a href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener">' + esc(m[0]) + "</a>" + (m[1] >= 0 ? " · " + esc(D.colleges[m[1]][1]) : m[2] ? " · " + esc(m[2]) : "") + "</li>";
     }).join("") + "</ul>";
     html += aiBlock(c) + (articulated(c) ? "" : c.gr ? needsBlock(c) : requestBlock(c)) + analysisBlock(c);
@@ -1099,7 +1089,7 @@
     if (!ms.length) return "";
     var seen = {}, chips = [];
     ms.forEach(function (m) { var who = m[1] >= 0 ? D.colleges[m[1]][1] : (m[2] || "MAP"); if (seen[who]) return; seen[who] = true; chips.push('<a class="chip" href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener">' + esc(who) + "</a>"); });
-    return '<div class="chips"><span class="lbl">Ask to add it (Request Quick Adopt) from</span>' + chips.slice(0, CHIPS).join("") + "</div>";
+    return '<div class="chips"><span class="lbl">' + QUICK + "</span>" + chips.slice(0, CHIPS).join("") + "</div>";
   }
   function closePanel() {
     var p = $("ad-panel");
@@ -1122,8 +1112,8 @@
   }
 
   /* ── A credential named in the address ──
-     ?credential=<title>&issuer=<issuer>[&college=<name>] opens that credential on its request: Ask us to prioritize it, or,
-     where a college already credits it, Ask a college to add it. The credentials arrive in three reads. The first opens
+     ?credential=<title>&issuer=<issuer>[&college=<name>] opens that credential on its request: Request review, or,
+     where a college already credits it, Request Quick Adopt. The credentials arrive in three reads. The first opens
      only the same title from the same issuer; once the Catalog's own two files are in, the one credential of that title
      will do; and one it does not hold, when every read is in, opens Add a credential with its name filled in. The address
      keeps it while its panel stands. A reader who closes it, or opens another, has moved on. In another page's frame (the
@@ -1218,12 +1208,12 @@
     if (r.i) html += '<p class="meta">' + esc(r.i) + "</p>";
     html += '<div class="rv-more" id="' + id + '"' + (open ? "" : " hidden") + ">";
     if (tags.length) html += '<dl class="tags">' + tags.map(function (t) { return "<dt>" + esc(t[0]) + "</dt><dd>" + esc(t[1]) + "</dd>"; }).join("") + "</dl>";
-    if (r.r) html += '<p class="says">A related credential from the same issuer already earns credit: ' + esc(r.r) + ".</p>";
+    if (r.r) html += '<p class="says">Related credential with credit: ' + esc(r.r) + "</p>";
     var links = [];
     if (r.u) links.push(r.lk === "broken" ? '<span class="chip">' + issuerPage(r) + "</span>" : issuerPage(r, "chip"));
-    links.push('<a class="chip" href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Its Credential Engine Registry record</a>');
+    links.push('<a class="chip" href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Credential Engine Registry</a>');
     return html + '<div class="chips">' + links.join("") + "</div>"
-      + (r._k != null ? '<div class="chips"><button type="button" class="word" data-review="' + r._k + '">' + ASK + "</button>" + askedWord(r) + "</div>" : "") + "</div></article>";
+      + (r._k != null ? '<div class="chips"><button type="button" class="word" data-review="' + r._k + '" aria-label="' + ASK + " of " + esc(r.t) + '">' + ASK + "</button>" + askedWord(r) + "</div>" : "") + "</div></article>";
   }
   /* A Worth a faculty review credential has no college articulating it, so its panel carries the request (Sam, 2026-11-06). */
   function openReview(k) {
@@ -1233,7 +1223,7 @@
     state.sel = null;
     var html = "<h2>" + esc(r.t) + '</h2><p class="meta">' + esc([r.i, r.f].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill harv">Worth a faculty review</span></div>'
-      + '<p class="lines">No California community college has set credit for it yet. <a href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Its Credential Engine Registry record</a>'
+      + '<p class="lines">No college awards credit yet. <a href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Credential Engine Registry</a>'
       + (r.u ? " · " + issuerPage(r) : "") + "</p>"
       + requestBlock({ t: r.t, i: r.i });
     $("pn-kicker").textContent = "Credential";
@@ -1273,20 +1263,17 @@
     compute();
     drawSel();
     var name = scopeName(), n = state.rows.length, ks = keys(f.standing);
-    var what = name && ks.length === 1 && ks[0] === "open" ? " earning credit elsewhere that " + name + " could add"
-      : name && ks.length === 1 && ks[0] === "here" ? " earning credit at " + name : "";
-    $("ad-state").textContent = plural(n, "credential", "credentials") + what + (grouped(f) ? " in " + plural(state.groups.length, "field", "fields") : "");
-    $("ad-note").textContent = name
-      ? (f.standing.open && !f.standing.here ? "Each one earns credit at another college. Those whose course this college already teaches come first within a field." : "")
-      : "Showing " + fmt(D.credentials.length) + " credentials a person or a rule has reviewed; more join as the review finishes.";
+    var what = name && ks.length === 1 && ks[0] === "open" ? " " + name + " could add"
+      : name && ks.length === 1 && ks[0] === "here" ? " with credit at " + name : "";
+    $("ad-state").textContent = plural(n, "credential", "credentials") + what + (n && grouped(f) ? " in " + plural(state.groups.length, "field", "fields") : "");
     var oth = Object.keys(state.other), o = $("ad-other");
     o.hidden = !oth.length;
     if (oth.length) {
-      o.innerHTML = "Also matching with another credit status: " + oth.map(function (k) { return '<button type="button" class="word" data-std="' + k + '">' + fmt(state.other[k]) + " " + esc(STD[k].toLowerCase()) + "</button>"; }).join(", ") + ".";
+      o.innerHTML = "Also found: " + oth.map(function (k) { return '<button type="button" class="word" data-std="' + k + '">' + fmt(state.other[k]) + " " + esc(STD[k].toLowerCase().replace(/^earns/, state.other[k] === 1 ? "earns" : "earn")) + "</button>"; }).join(", ");
       Array.prototype.forEach.call(o.querySelectorAll("[data-std]"), function (b) { b.addEventListener("click", function () { f.standing[b.getAttribute("data-std")] = true; redrawPickers(); redraw(true); }); });
     }
     var hiddenRows = state.flat.length - state.mxRows.length;
-    $("ad-mx-note").textContent = hiddenRows > 0 ? "The matrix draws the credentials a college awards or already teaches; " + plural(hiddenRows, "credential with another credit status is", "credentials with other credit statuses are") + " in the Credentials and List views." : "";
+    $("ad-mx-note").textContent = hiddenRows > 0 ? fmt(hiddenRows) + " not shown here. See List." : "";
     var picked = keys(f.colleges), h = $("ad-handout");
     h.hidden = picked.length !== 1;
     if (picked.length === 1) h.href = HANDOUT + encodeURIComponent(D.colleges[Number(picked[0])][0]);
@@ -1364,7 +1351,6 @@
     var hero = document.querySelector(".hero"), ib = document.querySelector('[data-fold="intro"]');
     if (ib) {
       ib.setAttribute("aria-expanded", String(folds.intro));
-      ib.textContent = folds.intro ? "Hide the introduction" : "Show the introduction";
       $("ad-intro").hidden = !folds.intro; $("ad-hero").hidden = !folds.intro;
       if (hero) hero.classList.toggle("intro-closed", !folds.intro);
     }
@@ -1421,11 +1407,10 @@
     if (!D) return;
     var n = tileCounts(), sc = state.sc;
     $("kpi-awarded").querySelector("b").textContent = fmt(n.awarded);
-    $("kpi-awarded").querySelector("span").textContent = sc ? (n.awarded === 1 ? "credential earns" : "credentials earn") + " credit at the colleges picked" : (n.awarded === 1 ? "credential earns" : "credentials earn") + " credit at a college";
+    $("kpi-awarded").querySelector("span").textContent = (n.awarded === 1 ? "Credential" : "Credentials") + " with credit" + (sc ? " here" : "");
     $("kpi-colleges").querySelector("b").textContent = fmt(n.colleges);
-    $("kpi-colleges").querySelector("span").textContent = (n.colleges === 1 ? "college awards" : "colleges award") + " that credit";
+    $("kpi-colleges").querySelector("span").textContent = n.colleges === 1 ? "College" : "Colleges";
     $("kpi-harvested").querySelector("b").textContent = fmt(n.harvested);
-    $("kpi-harvested").querySelector("span").textContent = (n.harvested === 1 ? "credential" : "credentials") + " not yet evaluated";
     $("kpi-harvested").hidden = !state.hasHarvested;
     $("kpi-scope").hidden = !filtered();
     $("ad-clear-top").hidden = atDefault();
@@ -1507,23 +1492,20 @@
     var show = n === 0 && !otherN && q.length >= 2;
     box.hidden = !show;
     if (!show) { box.innerHTML = ""; return; }
-    box.innerHTML = "<p>The Catalog holds no credential matching <b>" + esc(q) + "</b>. Hold a license, certification or badge it is missing? "
-      + '<button type="button" class="word" data-add="1">Add it</button></p>'
-      + '<p class="lines">The team checks it against the link you give before it shows here, as Not yet evaluated.</p>';
+    box.innerHTML = "<p><b>" + esc(q) + '</b> is not listed. <button type="button" class="word" data-add="1" aria-label="Add it, ' + esc(q) + '">Add it</button></p>';
   }
   function addForm(q, issuer) {
     var picked = keys(f.colleges), college = picked.length === 1 ? D.colleges[Number(picked[0])][0] : "";
     return '<h2 id="pn-add">Add a credential</h2>'
-      + '<p class="lines">Name a license, certification or badge the Catalog does not hold. The team checks it against its link; once checked it shows here as Not yet evaluated, '
-      + 'and each request to prioritize it counts. Whether a college evaluates it rests with that college&#x27;s faculty, and the Initiative sends no reply.</p>'
+      + '<p class="lines">The team checks it before it shows here. Each college’s faculty decide on credit.</p>'
       + '<form id="pn-add-form" class="ask-form">'
-      + '<label for="pn-add-name">The credential&#x27;s name</label><input id="pn-add-name" name="name" type="text" required minlength="2" maxlength="200" value="' + esc(q || "") + '">'
-      + '<label for="pn-add-issuer">Who issues it</label><input id="pn-add-issuer" name="issuer" type="text" required minlength="2" maxlength="160" autocomplete="off" value="' + esc(issuer || "") + '">'
-      + '<fieldset class="add-kind"><legend>What it is</legend>' + KINDS.map(function (k, i) {
+      + '<label for="pn-add-name">Credential</label><input id="pn-add-name" name="name" type="text" required minlength="2" maxlength="200" value="' + esc(q || "") + '">'
+      + '<label for="pn-add-issuer">Issuer</label><input id="pn-add-issuer" name="issuer" type="text" required minlength="2" maxlength="160" autocomplete="off" value="' + esc(issuer || "") + '">'
+      + '<fieldset class="add-kind"><legend>Type</legend>' + KINDS.map(function (k, i) {
         return '<label><input type="radio" name="kind" value="' + k[0] + '"' + (i === 1 ? " checked" : "") + "> " + k[1] + "</label>"; }).join("") + "</fieldset>"
-      + '<label for="pn-add-link">A link to it <span class="opt">(the issuer&#x27;s page, a license lookup or the badge)</span></label><input id="pn-add-link" name="link" type="url" required maxlength="500" placeholder="https://">'
+      + '<label for="pn-add-link">Link <span class="opt">(issuer’s page, license lookup or badge)</span></label><input id="pn-add-link" name="link" type="url" required maxlength="500" placeholder="https://">'
       + '<label for="pn-add-college">Your college <span class="opt">(optional)</span></label><input id="pn-add-college" name="college" type="text" maxlength="120" autocomplete="organization" value="' + esc(college) + '">'
-      + '<label for="pn-add-email">Email <span class="opt">(optional; for the Initiative&#x27;s records, never shown, no reply is sent)</span></label><input id="pn-add-email" name="email" type="email" maxlength="200" autocomplete="email">'
+      + '<label for="pn-add-email">Email <span class="opt">(optional; for the Initiative’s records, never shown, no reply)</span></label><input id="pn-add-email" name="email" type="email" maxlength="200" autocomplete="email">'
       + '<div class="ask-row"><button type="submit" class="word">Add it</button></div>'
       + '</form><p class="lines" id="pn-add-msg" aria-live="polite"></p>';
   }
@@ -1531,7 +1513,7 @@
     var p = $("ad-panel");
     if (state.link && state.link.on !== "add") unlink();
     state.open = null; state.sel = null;
-    $("pn-kicker").textContent = "Add a credential";
+    $("pn-kicker").textContent = "Credential";
     $("pn-body").innerHTML = addForm(q, issuer);
     p.classList.add("open"); p.setAttribute("aria-hidden", "false"); document.body.classList.add("panel-open");
     p.scrollTop = 0;
@@ -1544,8 +1526,8 @@
     var kindEl = form.querySelector("[name=kind]:checked");
     var body = { p_name: val(form, "name"), p_issuer: val(form, "issuer"), p_kind: kindEl ? kindEl.value : "", p_link: val(form, "link"),
       p_college: val(form, "college") || null, p_email: val(form, "email") || null, p_note: null };
-    var wrong = body.p_name.length < 2 ? "Name the credential." : body.p_issuer.length < 2 ? "Name who issues it."
-      : !/^https?:\/\/\S+$/i.test(body.p_link) ? "Give a link that starts with https://." : !body.p_kind ? "Say what it is." : "";
+    var wrong = body.p_name.length < 2 ? "Name the credential." : body.p_issuer.length < 2 ? "Name the issuer."
+      : !/^https?:\/\/\S+$/i.test(body.p_link) ? "Give a link that starts with https://." : !body.p_kind ? "Pick a type." : "";
     if (wrong) { if (msg) msg.textContent = wrong; return; }
     if (btn) btn.disabled = true;
     if (msg) msg.textContent = "Sending\u2026";
@@ -1558,14 +1540,14 @@
           // Already waiting or already in: the visitor's word counts as a request to prioritize it instead.
           return fetch(ASK_URL, { method: "POST", headers: hdr, body: JSON.stringify({ p_credential: body.p_name, p_issuer: body.p_issuer, p_college: body.p_college,
             p_email: body.p_email, p_note: null, p_source: "catalog" }) }).catch(function () { return null; }).then(function () {
-            if (msg) msg.textContent = "Someone has already added this credential, so your word counts as a request to prioritize it. The team checks it before it shows here.";
+            if (msg) msg.textContent = "It was already added, so yours counts as a request for review. It shows here once the team checks it.";
           });
         }
-        if (msg) msg.textContent = "Received. The team checks it against its link; once checked it shows here as Not yet evaluated.";
+        if (msg) msg.textContent = "Received. It shows here once the team checks it.";
       })
       .catch(function (e) {
         if (btn) btn.disabled = false;
-        if (msg) msg.textContent = dayFull(e) ? "Today's additions are full. Send it again tomorrow." : "It could not be sent. Try again in a moment.";
+        if (msg) msg.textContent = dayFull(e) ? "Today's additions are full. Send it again tomorrow." : "Not sent. Try again.";
       });
   }
   // Verified submissions join the Catalog as Not yet evaluated, with their asks counted. One already held is skipped.
@@ -1633,5 +1615,5 @@
   fetch(DATA_URL, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
-    .catch(function () { $("ad-state").textContent = "The credentials could not be read. Try again in a moment."; });
+    .catch(function () { $("ad-state").textContent = "Credentials not loaded. Reload the page."; });
 })();

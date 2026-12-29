@@ -145,7 +145,7 @@ function storageKeys(w) {
     await m.M.activate(); await tick();
     click(m.w, word(m, "n1"));
     await until(() => /Failed:/.test(said(m, "n1")));
-    check("C a 401 says only a signed-in reviewer can start it", /^Failed: only a signed-in reviewer can start the publish run[\s\S]*next scheduled run/.test(said(m, "n1")), said(m, "n1"));
+    check("C a 401 says it is for reviewers, and to sign in again", /^Failed: reviewers only\. Sign in again\.[\s\S]*next scheduled run/.test(said(m, "n1")), said(m, "n1"));
   }
   {
     const m = loadModule({ fn: function () { return response(429, { ok: false, reason: "too_soon", retry_after_s: 70 }); } });

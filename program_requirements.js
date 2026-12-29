@@ -2168,7 +2168,7 @@
       var SI = window.CPL_REVIEWER_SIGNIN;
       if (SI && typeof SI.mountInto === "function") {
         SI.mountInto(mount, { title: "Sign in to read records",
-          blurb: "A reviewer signed in with the magic link sees Confirm and Needs a fix at the foot of each record. Everyone else sees the flags and the drafts.",
+          blurb: "Adds Confirm and Needs a fix to each record. Reviewers only.",
           returnTab: "program-requirements" });
       } else {
         mount.appendChild(el("p", { cls: "prh-small", text: "The sign-in box did not load here; sign in from the Admin tab, then come back." }));
