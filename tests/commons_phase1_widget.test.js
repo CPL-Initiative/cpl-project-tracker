@@ -192,7 +192,7 @@ async function drawn(P) {
   const chart = (d, i) => d.querySelectorAll(".ccol-phase-fig")[i], dashed = (d, i) => !!chart(d, i).querySelector("line.ccol-phase-need");
   const doc2 = await drawn(m.P), sheet = Array.from(doc.querySelectorAll("style")).map((x) => x.textContent).join("\n");
   check("(11) ⭐ with work left, each chart draws the dashed line of the pace its date needs; a met target draws none",
-    [q.line("programs"), ql].every((l, i) => l.need > 0 && dashed(doc, i) && txt(chart(doc, i)).indexOf("Dashed: the " + fmt(l.need) + " a day the date needs.") > 0)
+    [q.line("programs"), ql].every((l, i) => l.need > 0 && dashed(doc, i) && txt(chart(doc, i)).indexOf("Dashed: " + fmt(l.need) + " a day needed.") > 0)
       && /\.ccol-phase-need\{[^}]*stroke-dasharray:/.test(sheet) && !dashed(doc2, 0) && !/Dashed/.test(txt(chart(doc2, 0))), [txt(chart(doc, 0)), txt(chart(doc, 1)), txt(chart(doc2, 0))]);
   check("(11) the charts scale to the width, with no fixed pixel width", /\.ccol-phase-plot\{[^}]*width:100%/.test(sheet) && !/\.ccol-phase-(plot|chart)\{[^}]*[;{]width:\d+px/.test(sheet) && !chart(doc, 0).querySelector("svg[width]"));
 

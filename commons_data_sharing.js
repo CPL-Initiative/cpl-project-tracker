@@ -37,22 +37,23 @@
   }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
   function classWord(D, k) { return ((D.classes || {})[k] || {}).word || k; }
-  /* The class word inside a sentence: its first letter lowered, so "Aggregate, not PII" keeps its PII. */
-  function classLower(D, k) { var w = classWord(D, k); return w.charAt(0).toLowerCase() + w.slice(1); }
+  /* Words inside a sentence: the first letter lowered, so "Aggregate, not PII" keeps its PII; an acronym (COMIS, C-ID) keeps its capitals. */
+  function lower(s) { s = String(s || ""); return /^[A-Z]-?[A-Z]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+  function classLower(D, k) { return lower(classWord(D, k)); }
   function classDef(D, k) { return ((D.classes || {})[k] || {}).definition || ""; }
   /* The join keys whose other side is not public: the ones where a public record meets one that is not. */
   function notPublicKeys(D) { return (D.join_keys || []).filter(function (j) { return j.other_class !== "public"; }); }
   function byClass(rows, k) { return (rows || []).filter(function (r) { return r.class === k; }); }
   function keyOf(D, id) { return (D.join_keys || []).filter(function (j) { return j.id === id; })[0] || null; }
   function unread(node) {
-    node.appendChild(el("p", { cls: "cdd-of", text: "The data dictionary could not be read" + (ST.error ? " (" + ST.error + ")" : "") + ". Reload the tab to try again." }));
+    node.appendChild(el("p", { cls: "cdd-of", text: "The data dictionary could not be read. Reload to try again." }));
     return node;
   }
   /* The agreements in one line: how many at each status, in the builder's order, skipping a status none holds. */
   function agreementLine(D) {
     var n = (D.counts || {}).agreements || {};
     var parts = (D.agreement_status || []).filter(function (s) { return n[s]; }).map(function (s) { return n[s] + " " + s; });
-    return parts.length ? "Agreements: " + parts.join(", ") + ". Status only, never an agreement's text." : "Agreements: none recorded.";
+    return parts.length ? "Agreements: " + parts.join(", ") + ". Status only." : "Agreements: none recorded.";
   }
   function viewWord(host, text, from) {
     var b = el("button", { type: "button", cls: "cmn-word cdc-sw-open", "data-view": VIEW_KEY, "data-from": from, text: text });
@@ -66,7 +67,7 @@
       [el("h3", { id: "cdc-sw-h", text: TITLE })]);
     var D = ST.data;
     if (!D) return [unread(sec)];
-    sec.appendChild(el("p", { cls: "cdd-of", text: "Each field on this panel for " + c.name + ", by who may see it. The same definitions hold for every college." }));
+    sec.appendChild(el("p", { cls: "cdd-of", text: "The fields here, by who may see them." }));
     ORDER.forEach(function (k) {
       var rows = byClass(D.elements, k);
       if (!rows.length) return;
@@ -88,11 +89,11 @@
       var rows = byClass(notShown, k);
       if (!rows.length) return;
       var roles = roleList(rows), note = null;
-      if (k === "public" && roles.length) note = el("p", { cls: "cdd-of", text: "The " + joinWords(roles) + " contacts are public: every college landing page routes a student to them." });
-      if (k === "restricted") note = el("p", { cls: "cdd-of", "data-held-roles": String(roles.length), text: "The public site never serves these: signed-in reviewers or the service role read them where they live, and they never go in an outside share." +
-        (roles.length ? " Among them are the contacts for " + plural(roles.length, "other staff role", "other staff roles") + " (" + joinWords(roles) + ")." : "") });
+      if (k === "public" && roles.length) note = el("p", { cls: "cdd-of", text: "The " + joinWords(roles) + " contacts are public on each college's landing page." });
+      if (k === "restricted") note = el("p", { cls: "cdd-of", "data-held-roles": String(roles.length), text: "Never on the public site, never in an outside share." +
+        (roles.length ? " Includes the contacts for " + plural(roles.length, "other staff role", "other staff roles") + " (" + joinWords(roles) + ")." : "") });
       sec.appendChild(el("div", { cls: "cdc-sw-class", "data-class": k + "-not-shown" }, [
-        el("h4", { text: classWord(D, k) + " and not shown on this page (" + rows.length + ")" }),
+        el("h4", { text: classWord(D, k) + " and not shown (" + rows.length + ")" }),
         el("p", { cls: "cdc-sw-names", text: names(rows) }), note]));
     });
     var joins = (D.elements || []).filter(function (e) { return e.join_key; });
@@ -100,14 +101,13 @@
     var used = [];
     joins.forEach(function (e) { if (used.indexOf(e.join_key) < 0 && open.indexOf(e.join_key) >= 0) used.push(e.join_key); });
     if (used.length) sec.appendChild(el("div", { cls: "cdc-sw-class", "data-class": "joins" }, [
-      el("h4", { text: "Fields that meet data that is not public" }),
+      el("h4", { text: "Links to data that is not public" }),
       el("ul", { cls: "cdc-sw-joins" }, used.map(function (id) {
         var j = keyOf(D, id);
-        return j ? el("li", { "data-join": id, text: j.name + ": joins " + j.public_side.charAt(0).toLowerCase() + j.public_side.slice(1) + " to " +
-          j.other_side.charAt(0).toLowerCase() + j.other_side.slice(1) + " (" + classLower(D, j.other_class) + ")." }) : null;
+        return j ? el("li", { "data-join": id, text: j.name + ": joins " + lower(j.public_side) + " to " + lower(j.other_side) + " (" + classLower(D, j.other_class) + ")." }) : null;
       }))]));
     sec.appendChild(el("p", { cls: "cdd-of", "data-agreements": "true", text: agreementLine(D) }));
-    sec.appendChild(el("p", { cls: "cdd-of" }, [viewWord(host, "Every field's definition, source and class, and the agreements", "panel")]));
+    sec.appendChild(el("p", { cls: "cdd-of" }, [viewWord(host, "See every field", "panel")]));
     return [sec];
   }
 
@@ -145,14 +145,12 @@
     var D = ST.data;
     if (!D) return unread(sec);
     var n = (D.counts || {}).elements || {};
-    sec.appendChild(el("p", { cls: "cdd-src", text: "Built by " + D.builder + " from " + D.source + " alone; the same definitions draw the card on each college's panel and the doc " + D.doc + ". A COMIS element is filled only where the repo's own reference files record it." }));
-
     sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-sw-classes", text: "The five classes" }));
     sec.appendChild(el("ul", { cls: "cdc-sw-deflist" }, ORDER.map(function (k) {
       return el("li", { "data-class": k }, [el("strong", { text: classWord(D, k) + " (" + plural(n[k] || 0, "field", "fields") + "). " }), classDef(D, k)]);
     })));
 
-    sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-sw-fields", text: "The fields each college's page shows" }));
+    sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-sw-fields", text: "Fields shown" }));
     sec.appendChild(table("cdc-sw-fields-table", "Each field a college's page shows: its definition, source system, COMIS element, class and join key",
       ["cdc-c-name", "cdc-c-def", "cdc-c-sys", "cdc-c-comis", "cdc-c-class", "cdc-c-key"],
       ["Field", "Definition", "System", "COMIS element", "Class", "Join key"],
@@ -164,7 +162,6 @@
       })));
 
     sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-sw-held", text: "Held and not shown" }));
-    sec.appendChild(el("p", { cls: "cdd-of", text: "What COBI or MAP holds that no page shows, and whether an outside share would include it." }));
     sec.appendChild(table("cdc-sw-held-table", "Held and not shown: its definition, class, where it is held and whether an outside share includes it",
       ["cdc-c-name", "cdc-c-def", "cdc-c-class", "cdc-c-where", "cdc-c-share"],
       ["Item", "Definition", "Class", "Held in", "Outside share"],
@@ -174,7 +171,6 @@
       })));
 
     sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-sw-joins", text: "The join keys" }));
-    sec.appendChild(el("p", { cls: "cdd-of", text: "Each key that joins a public record to another record, and the other record's class." }));
     sec.appendChild(table("cdc-sw-joins-table", "Each key that joins a public record to another record, and the other record's class",
       ["cdc-c-name", "cdc-c-def", "cdc-c-side", "cdc-c-side", "cdc-c-comis"],
       ["Join key", "Definition", "Public side", "Other side", "COMIS element"],
@@ -185,7 +181,7 @@
       })));
 
     sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-sw-agreements", text: "Agreements" }));
-    sec.appendChild(el("p", { cls: "cdd-of", text: agreementLine(D) + " A status the repo does not record reads not recorded." }));
+    sec.appendChild(el("p", { cls: "cdd-of", text: agreementLine(D) }));
     sec.appendChild(table("cdc-sw-agreements-table", "Each agreement: its parties, its status, what it covers",
       ["cdc-c-name", "cdc-c-parties", "cdc-c-status", "cdc-c-covers", "cdc-c-note"],
       ["Agreement", "Parties", "Status", "Covers", "Note"],

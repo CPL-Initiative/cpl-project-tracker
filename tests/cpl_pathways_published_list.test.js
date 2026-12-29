@@ -76,7 +76,7 @@ async function open(file, changes) {
   check("(f) a record that is not low shows its standing alone", plain.textContent === "Beta draft" && !plain.querySelector(".cplpwl-low"), plain.outerHTML);
   check("(f) the total is a college's own read: its table has the column, the statewide one leaves it out", heads().includes("Total") && everywhere.some((h) => /^College/.test(h)) && !everywhere.includes("Total"), [everywhere, heads()]);
   t.w.URL.createObjectURL = (blob) => { files.push(blob); return "blob:x"; }; t.w.URL.revokeObjectURL = () => {};
-  [...t.root.querySelectorAll("button")].find((n) => /as a spreadsheet$/.test(n.textContent)).click(); await settle();
+  [...t.root.querySelectorAll("button")].find((n) => /^Download CSV \(/.test(n.textContent)).click(); await settle();
   const csv = files.length ? await new Promise((yes) => { const r = new t.w.FileReader(); r.onload = () => yes(r.result); r.readAsText(files[0]); }) : "";
   check("⭐ (f) the spreadsheet carries it in words", /Field Ironworkers.*"Beta draft, confidence 70 of 100"/.test(csv) && /Welding.*,Beta draft\r?\n/.test(csv), csv.slice(0, 400));
   // Its first column printed the list's own key, roep:Cerritos College|42158 (seen 2026-12-29).

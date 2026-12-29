@@ -152,7 +152,7 @@ other = {"code": "ACCT 1", "status": 200, "report": "https://example.edu/x", "ou
 check("(3) a page of another host comes back untouched", S.settle(dict(other), page()) == other)
 
 # (4) The courses asked for beside the records'.
-listed, left = index["listed"], index["listed_left"]
+listed = index["listed"]
 named = {S.key(c) for c in urls}
 keys = [S.key(c["code"]) for c in listed]
 check("(4) each State-listed course is asked for once, and none is a course a program record names",
@@ -161,14 +161,18 @@ check("(4) each names the college and its control number, and no program record"
       all(c["college"] == "Santa Rosa Junior College" and c["college_from_file"] and c["named_by"] == []
           and re.match(r"CCC\d{9}$", c["control_number"]) for c in listed))
 state = S.state.state_courses(S.MIS)
+# The local general education pattern filed on 2026-12-29 (S880, 37016) names both courses of the next check and of the last
+# one, so those two read the list as it stands when no record names them.
+beside, left = S.listed_courses([c for c in urls if S.key(c) not in ("HUMAN28", "KFIT62")], urls.get)
 check("(4) the college's list gives a course its point, never another subject: HUMAN28 stays the State's",
-      all(S.key(c["code"]).replace(".", "") == S.key(state[c["control_number"]][0]) for c in listed)
-      and "HUMAN28" in keys, [c["code"] for c in listed if S.key(c["code"]).replace(".", "") != S.key(state[c["control_number"]][0])])
+      all(S.key(c["code"]).replace(".", "") == S.key(state[c["control_number"]][0]) for c in listed + beside)
+      and "HUMAN28" in [S.key(c["code"]) for c in beside],
+      [c["code"] for c in listed + beside if S.key(c["code"]).replace(".", "") != S.key(state[c["control_number"]][0])])
 twins = [c for c in listed if c.get("asked_as")]
 check("(4) a pointless State code asks for its decimal twin's outline, and only where a record names the twin",
       twins and all(S.key(c["asked_as"]) in named and S.key(c["asked_as"]).replace(".", "") == S.key(c["code"])
                     and c["report"].endswith("ck=" + S.key(c["asked_as"])) for c in twins), twins[:2])
-fit = [c for c in listed if S.key(c["code"]) == "KFIT62"]
+fit = [c for c in beside if S.key(c["code"]) == "KFIT62"]
 check("(4) two State courses spelled KFIT62: the one whose title the college's list prints takes the code, and the "
       "other is named with its reason",
       len(fit) == 1 and fit[0]["title"] == "Personal Fitness Technique"

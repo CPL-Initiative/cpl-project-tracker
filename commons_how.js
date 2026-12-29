@@ -286,7 +286,7 @@
   }
   var STORED = "Postgres on Supabase, with common courses versioned in Git.";
   var CHATBOX = "Tables named chatbox began with the CPL chatbox on map.rccd.edu, now Sierra. College Collections reads them too.";   /* Sam, 2026-12-27: "is chatbox referring to sierra ai?" */
-  var TITLE = "College Collections procedures", SUB = "College records collected, aligned and published as one shared statewide collection. Select a step for its procedures.";
+  var TITLE = "College Collections procedures", SUB = "College records collected, aligned and published as one shared statewide collection.";
   var live = null;   /* the drawing that is open, if one is */
   function open(opts) {
     opts = opts || {}; css();

@@ -1,0 +1,28 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Santa Rosa Junior College's 25 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The catalog is one PDF of 571 pages, the file every record of the college was read from. This read prints every page of it, line for line, so a title that prints nowhere is looked for in the whole catalog. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Rosa Junior College",
+ "questions": {
+  "index": "Every program the current catalog names, with its award, and the catalog's year.",
+  "own_page": "Each program's own requirements, outcomes and careers as the page prints them, or that the page prints no such program."
+ },
+ "keywords": [
+  "\\S"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  571
+ ],
+ "pdf_page_cap": 1000,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+   "why": "the whole 2026-2027 catalog: its lists of degrees and certificates and each program's own section"
+  }
+ ]
+}

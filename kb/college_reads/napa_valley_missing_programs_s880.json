@@ -1,0 +1,238 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Napa Valley College's 19 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The catalog is a CourseLeaf site: one page lists every degree and certificate with its award, each area of study links its programs, and each program has a page of its own. This read prints the list, the areas that could print one of the 19, the pages on degrees, general education and transfer, and the program pages the repository already knows. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Napa Valley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its award, and the catalog's year.",
+  "own_page": "Each program's own requirements, outcomes and careers as the page prints them, or that the page prints no such program."
+ },
+ "keywords": [
+  "20\\d\\d\\s*[-/]\\s*(?:20)?\\d\\d",
+  "[Cc]ertificate",
+  "A\\.?\\s?[AS]\\.?[ ,-]",
+  "[Tt]otal [Uu]nits",
+  "[Oo]utcomes"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.napavalley.edu/",
+   "why": "the catalog's opening page: its year, and whether it offers itself as one PDF",
+   "capture_view": true,
+   "links": "\\.pdf|/pdf/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.napavalley.edu/degrees-and-certificates/",
+   "why": "the list of every degree and certificate, with its award and department",
+   "capture_view": true,
+   "links": "areas-of-study/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/",
+   "why": "911 Dispatcher (31158) and Law Enforcement (12909)",
+   "capture_view": true,
+   "links": "areas-of-study/administration-of-justice/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/arts/",
+   "why": "Studio Arts-Painting and Drawing Emphasis A.A. (19126)",
+   "capture_view": true,
+   "links": "areas-of-study/arts/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/",
+   "why": "Elementary Teacher Education A.A.-T (35806)",
+   "capture_view": true,
+   "links": "areas-of-study/child-and-family-studies-and-education/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/",
+   "why": "CalGETC, IGETC, CSU General Education, General Studies and University Preparation (45286, 18383, 18382, 11494, 11495)",
+   "capture_view": true,
+   "links": "areas-of-study/counseling/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/dance/",
+   "why": "Dance A.A. (36528)",
+   "capture_view": true,
+   "links": "areas-of-study/dance/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/digital-design-graphics-technology/",
+   "why": "the drafting certificates (19942, 37927, 37928)",
+   "capture_view": true,
+   "links": "areas-of-study/digital-design-graphics-technology/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/",
+   "why": "Machine Tool Technology certificate and A.S. (19943, 03686)",
+   "capture_view": true,
+   "links": "areas-of-study/machine-tool-technology/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/nursing/",
+   "why": "Vocational Nursing certificate and A.S. (19946, 03696)",
+   "capture_view": true,
+   "links": "areas-of-study/nursing/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/health-occupations/",
+   "why": "Vocational Nursing: the state lists a course of this subject",
+   "capture_view": true,
+   "links": "areas-of-study/health-occupations/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/",
+   "why": "Psychiatric Technician certificate and A.S. (19947, 03698)",
+   "capture_view": true,
+   "links": "areas-of-study/psychiatric-technician/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/non-credit/",
+   "why": "the noncredit programs, for 911 Dispatcher",
+   "capture_view": true,
+   "links": "areas-of-study/non-credit/|\\.pdf",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.napavalley.edu/getting-your-degree/",
+   "why": "the degrees the college grants",
+   "capture_view": true,
+   "links": "getting-your-degree|areas-of-study/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/getting-your-degree/general-education/",
+   "why": "the general education patterns: the college's own, Cal-GETC, CSU GE and IGETC",
+   "capture_view": true,
+   "links": "\\.pdf|getting-your-degree|areas-of-study/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/getting-your-degree/transfer/",
+   "why": "Cal-GETC, CSU GE and IGETC for transfer",
+   "capture_view": true,
+   "links": "\\.pdf|getting-your-degree|areas-of-study/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+   "why": "University Preparation for a Specific Major A.A. (11495)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+   "why": "Elementary Teacher Education A.A.-T (35806)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
+   "why": "Law Enforcement-Administration of Justice certificate (12909)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+   "why": "Psychiatric Technician-Three Semester A.S. (03698)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-fast-track-certificate-of-achievement/",
+   "why": "Psychiatric Technician-Fast Track certificate (19947)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/arts/studio-arts-aa/",
+   "why": "Studio Arts A.A.: whether it still prints a painting and drawing emphasis (19126)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/machine-tool-technology/machine-tool-technology-one-year-coa/",
+   "why": "Machine Tool Technology-One Year certificate, the page nearest to 19943",
+   "capture_view": true
+  }
+ ]
+}

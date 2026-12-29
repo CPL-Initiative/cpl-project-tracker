@@ -148,7 +148,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   }
   check("(1) ⭐ every still-taught course opens at its own control number", COURSES.length === 12 && !wrong.length, wrong.join("; "));
   check("(1) ⭐ each course's panel opens its college's own College Data Collection panel at the hand-over", !strays.length, strays.join("; "));
-  check("(1) the other route stays, word for word", txt(shown(x).querySelector(".cho-other")) === "The other route stays open: Send the PDF to COBI in your Grok Bot chat.");
+  check("(1) the other route stays, word for word", txt(shown(x).querySelector(".cho-other")) === "Or: Send the PDF to COBI in your Grok Bot chat.");
   x.d.dispatchEvent(new x.w.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true })); await settle();
   check("(2) Escape closes the panel", !shown(x) && x.w.location.hash === "#commons/lists", x.w.location.hash);
   /* Back is an address change the page did not write. */
@@ -164,7 +164,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   panel = x.d.querySelector("#cho-panel");
   check("(3) ⭐ signed out, the box offers the sign-in and no drop box",
     panel.querySelector(".cho-signin") && !panel.querySelector(".cho-drop") && !panel.querySelector("input[type=file]") && !panel.querySelector("form"), txt(panel.querySelector(".cho-box")));
-  check("(3) it says the name goes on the hand-over", /Sign in as a reviewer/.test(txt(panel)) && /Your name goes on what you hand over/.test(txt(panel)));
+  check("(3) it says the name goes on the hand-over", /Sign in as a reviewer/.test(txt(panel)) && /Your name goes on it\./.test(txt(panel)));
   check("(3) ⭐ signed out, nothing is written", x.writes().length === 0, JSON.stringify(x.writes().map((c) => c.url)));
 
   // ── (4) a file: the private store with the reviewer's own token, then one row; never the person's name ──
@@ -188,7 +188,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   check("(4) ⭐ the page never sends who handed it over", addCall && !/handed_by|reviewer@example\.org/.test(addCall.body), addCall && addCall.body);
   check("(4) the row follows the upload, never the other way", x.writes().indexOf(up) < x.writes().indexOf(addCall));
   check("(4) the box says where the file went and what happens next",
-    /Sent: HLTH 167 outline \(final\)\.pdf\. It is in the private store under your name\. Our reader opens it at its next run/.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
+    /Sent: HLTH 167 outline \(final\)\.pdf\. Stored privately, under your name\. Our reader's answer shows here after its next run\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
   check("(4) the message is a live status", panel.querySelector(".cho-msg").getAttribute("role") === "status" && panel.querySelector(".cho-msg").getAttribute("aria-live") === "polite");
 
   // a dropped file takes the same path
@@ -227,7 +227,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   check("(6) then asks the reader to look at that row now, as the reviewer",
     tried && JSON.parse(tried.body).id === "11111111-2222-3333-4444-555555555555" && tried.headers.Authorization === "Bearer reviewer-token" && w0.indexOf(linkAdd) < w0.indexOf(tried), tried && tried.body);
   check("(6) ⭐ the reader's answer is read back in plain words",
-    /Our reader read this address with no challenge\. It found 4 outcomes and 7 objectives on the page\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
+    /Our reader found 4 outcomes and 7 objectives on the page\. The address is on file for the next collection run\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
 
   // a bot check
   x = await open(at(COURSES[0]), { signedIn: true, answers: Object.assign({}, ADDED, {
@@ -237,14 +237,14 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   panel = x.d.querySelector("#cho-panel"); lf = panel.querySelectorAll("form")[0];
   lf.querySelector("input[type=url]").value = "https://blocked.example.edu/outlines"; submit(x.w, lf); await settle(60);
   check("(6) a bot check reads as one: the reader stopped, and a file is the way through",
-    /answered our reader with a bot check, so the reader stopped\..*A file dropped here is the way through\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
+    /The site stopped our reader with a bot check\. .*Drop the file here instead\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
 
   // the reader is unreachable (the function answers 503): the link waits for the nightly run
   x = await open(at(COURSES[0]), { signedIn: true, answers: Object.assign({}, ADDED, { "functions/v1/handover-try-link": () => ({ status: 503, body: { ok: false, reason: "not_configured" } }) }) });
   panel = x.d.querySelector("#cho-panel"); lf = panel.querySelectorAll("form")[0];
   lf.querySelector("input[type=url]").value = "https://outlines.example.edu/hlth167"; submit(x.w, lf); await settle(60);
   check("(6) ⭐ with the reader not started the link waits for the nightly run, the page says why, and nothing says it was read",
-    /Saved under your name\. The reader was not started now: the service that starts it has no GitHub token set \(not_configured\)\. Ask whoever keeps the project's Edge Function secrets to set HANDOVER_DISPATCH_TOKEN\. Our reader tries this address at its nightly run/.test(txt(panel.querySelector(".cho-msg"))) && !/with no challenge/.test(txt(panel.querySelector(".cho-msg")))
+    /Saved under your name\. Our reader did not start: its GitHub token is not set\. The keeper of the project's secrets can set HANDOVER_DISPATCH_TOKEN\. The nightly run tries it, and the answer shows here\./.test(txt(panel.querySelector(".cho-msg"))) && !/Our reader (found|opened)/.test(txt(panel.querySelector(".cho-msg")))
       && !x.writes().some((c) => /rest\/v1\/commons_handover\?id=/.test(c.url)), txt(panel.querySelector(".cho-msg")));
 
   // ── (7) pasted data ──
@@ -264,7 +264,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
       && pasted.pasted.source_url === "https://catalog.example.edu/hlth/" && !("description" in pasted.pasted), JSON.stringify(pasted));
   panel = x.d.querySelector("#cho-panel");
   check("(7) in the panel a save steps to the next course and carries the saved words",
-    txt(panel.querySelector("#cho-panel-h")).indexOf(COURSES[1].course) === 0 && /Saved HLTH 167 under your name\. A person's entry wins over a later machine read\./.test(txt(panel.querySelector("[data-carried]"))),
+    txt(panel.querySelector("#cho-panel-h")).indexOf(COURSES[1].course) === 0 && /Saved HLTH 167 under your name\./.test(txt(panel.querySelector("[data-carried]"))),
     txt(panel.querySelector("#cho-panel-h")) + " | " + txt(panel.querySelector("[data-carried]")));
 
   // ── (14) a note (Sam, 2026-11-20: "they are not in the catalog, but there is no place for me to note that") ──
@@ -272,7 +272,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   panel = x.d.querySelector("#cho-panel"); lf = panel.querySelectorAll("form")[0];
   lf.querySelector("input[type=url]").value = "https://outlines.example.edu/hlth167"; submit(x.w, lf); await settle(60);
   check("(6) a token GitHub refused is named as that, with who renews it",
-    /Saved under your name\. The reader was not started now: GitHub refused the service's token \(token_refused\).*renew HANDOVER_DISPATCH_TOKEN\. Our reader tries this address at its nightly run/.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
+    /Saved under your name\. Our reader did not start: GitHub refused its token\..*renew HANDOVER_DISPATCH_TOKEN\. The nightly run tries it, and the answer shows here\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
   let noteBox = panel.querySelector("details.cho-note"), noteForm = noteBox && noteBox.querySelector("form"), gone = noteForm && noteForm.querySelector("input[type=checkbox]");
   check("(14) ⭐ a course's box has a place to leave a note, with a box for not in the catalog",
     !!noteForm && /^Or leave a note/.test(txt(noteBox.querySelector("summary"))) && !!gone && txt(noteForm.querySelector("label[for='" + gone.id + "']")) === "This course is not in the current catalog",
@@ -286,7 +286,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   check("(2) ⭐ a return to the tab keeps the open course and what a person typed", shown(x) === panel && panel.contains(noteForm) && noteForm.querySelector("textarea").value === "Looked in chapter 7.",
     panel.contains(noteForm) ? noteForm.querySelector("textarea").value : "drawn again");
   submit(x.w, noteForm); await settle();
-  check("(14) a place that is no web address sends nothing", x.writes().length === before && /Give the place you looked as a full web address, or leave it empty\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
+  check("(14) a place that is no web address sends nothing", x.writes().length === before && /Give the page as a full web address, or leave it empty\./.test(txt(panel.querySelector(".cho-msg"))), txt(panel.querySelector(".cho-msg")));
   noteForm.querySelector("textarea").value = "  Not printed in chapter 7 of the 2026-2027 catalog.  ";
   noteForm.querySelector("input[type=url]").value = "https://www.example.edu/catalog/chapter_7.pdf"; gone.checked = true;
   submit(x.w, noteForm); await settle();
@@ -298,7 +298,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   check("(14) a note starts no reader", !x.writes().slice(before).some((c) => /handover-try-link/.test(c.url)));
   panel = x.d.querySelector("#cho-panel");
   check("(14) in the panel a saved note steps to the next course and carries the saved words",
-    txt(panel.querySelector("#cho-panel-h")).indexOf(COURSES[1].course) === 0 && new RegExp("Saved your note on " + COURSES[0].course + " under your name\\. A session reads it and answers here\\.").test(txt(panel.querySelector("[data-carried]"))),
+    txt(panel.querySelector("#cho-panel-h")).indexOf(COURSES[1].course) === 0 && new RegExp("Saved your note on " + COURSES[0].course + " under your name\\. The answer shows here\\.").test(txt(panel.querySelector("[data-carried]"))),
     txt(panel.querySelector("#cho-panel-h")) + " | " + txt(panel.querySelector("[data-carried]")));
   noteForm = panel.querySelector("details.cho-note form"); before = x.writes().length;
   noteForm.querySelector("input[type=checkbox]").checked = true;
@@ -316,7 +316,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
       { dataset: "course_outlines", subject_kind: "course", college: "Ohlone College", course_code: "BRDC 127A", kind: "note", status: "filed", n: 2 }],
       { subject_kind: "course", college: "Ohlone College", course_code: "BRDC 127A" }).join("; ") === "1 note to be read; 2 notes filed");
   x = await open(at(COURSES[0]));
-  check("(14) signed out, no note can be written", !x.d.querySelector("#cho-panel details.cho-note") && /or to leave a note/.test(txt(x.d.querySelector("#cho-panel .cho-signin"))));
+  check("(14) signed out, no note can be written", !x.d.querySelector("#cho-panel details.cho-note") && /Sign in as a reviewer to hand over .*a note\./.test(txt(x.d.querySelector("#cho-panel .cho-signin"))));
 
   // ── (15) what was handed over, each one named (Sam, 2026-11-20: "it doesn't show them all listed") ──
   const DROPPED = [
@@ -378,15 +378,15 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
   check("(16) an answered course still opens its own panel at its address", !!shown(x) && txt(x.d.querySelector("#cho-panel-h")).indexOf(pastedCourse.course) === 0, x.w.location.hash);
   panel = x.d.querySelector("#cho-panel");
   check("(16) ⭐ an answered course's panel says it is answered and when (never by whom), and that its outcomes are still missing",
-    txt(panel.querySelector(".cho-eyebrow")) === "Answered by a person" && /Answered ?Catalog description and units or hours filed \(Nov 20, 2026\)\. It is off the to-do\./.test(txt(panel.querySelector("#cho-have-wrap"))) && !/A Person/.test(txt(panel.querySelector("#cho-have-wrap")))
-      && /Outcomes ?Still missing\..*An outline dropped here adds them\./.test(txt(panel.querySelector("#cho-have-wrap"))) && !/Nothing is needed from you/.test(txt(panel.querySelector("#cho-have-wrap"))),
+    txt(panel.querySelector(".cho-eyebrow")) === "Answered by a person" && /Answered ?Catalog description and units or hours filed \(Nov 20, 2026\)\./.test(txt(panel.querySelector("#cho-have-wrap"))) && !/A Person/.test(txt(panel.querySelector("#cho-have-wrap")))
+      && /Outcomes ?Still missing\..*Drop it here to add them\./.test(txt(panel.querySelector("#cho-have-wrap"))) && !/Nothing is needed from you/.test(txt(panel.querySelector("#cho-have-wrap"))),
     txt(panel.querySelector("#cho-have-wrap")));
   check("(16) the answered course's panel still takes a hand-over, and the panel steps through all 12 courses",
     !!panel.querySelector(".cho-drop") && !!panel.querySelector("details.cho-note") && /^Course \d+ of 12$/.test(txt(panel.querySelector("#cho-pos"))), txt(panel.querySelector("#cho-pos")));
   await go(x, at(aOhl.answered[0]));
   panel = x.d.querySelector("#cho-panel");
   check("(16) a course answered with a note says no data is filed for it",
-    /Answered ?Noted as not in the 2026-2027 catalog \(Nov 20, 2026\)/.test(txt(panel.querySelector("#cho-have-wrap"))) && /Description and hours ?None is filed: the course was noted, with no data\./.test(txt(panel.querySelector("#cho-have-wrap"))),
+    /Answered ?Noted as not in the 2026-2027 catalog \(Nov 20, 2026\)/.test(txt(panel.querySelector("#cho-have-wrap"))) && /Description and hours ?None filed\./.test(txt(panel.querySelector("#cho-have-wrap"))),
     txt(panel.querySelector("#cho-have-wrap")));
   // the committed block, whatever it holds today: only open courses wait, and the answered ones count as handed over
   p = await B.loadPage({});
@@ -449,7 +449,7 @@ function jobOf(p, key) { return p.F.jobItems(p.M, p.F.needsModel(p.M), p.M._opts
     apiBoxes.length === 2 && /^Catalog API: none yet$/.test(txt(apiBoxes[0].querySelector("summary"))) && /^Course outline API: none yet$/.test(txt(apiBoxes[1].querySelector("summary"))),
     apiBoxes.map((b) => txt(b.querySelector("summary"))).join(" | "));
   check("(8) ⭐ no field in the box takes a key", !cdd.querySelector("input[type=password]") && !Array.from(cdd.querySelectorAll("label")).some((l) => /\b(key|token|password|secret)\b/i.test(txt(l)))
-    && /A key, when one is needed, is kept in the secure store and never typed here\./.test(txt(cdd)));
+    && /Never type a key here: keys go in the secure store\./.test(txt(cdd)));
   before = x.writes().length;
   const cat = apiBoxes[0], saveBtn = Array.from(cat.querySelectorAll("button")).filter((b) => txt(b) === "Save the procedure")[0], testBtn = Array.from(cat.querySelectorAll("button")).filter((b) => txt(b) === "Test the API")[0];
   press(x.w, saveBtn); await settle();

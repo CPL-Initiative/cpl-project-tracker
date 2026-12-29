@@ -1,4 +1,4 @@
-{"schema":1,"college":"Taft College","slug":"taft","basis":"live","census_at":"2026-12-29 20:32Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Taft College","slug":"taft","basis":"live","census_at":"2026-12-29 23:04Z","correction_rules":true,"programs":[
 {"cn":"30013","title":"Liberal Arts Health and Physical Education","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"30011","title":"Liberal Arts: Business and Technology","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
 {"cn":"46197","title":"Environmental Health and Safety","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

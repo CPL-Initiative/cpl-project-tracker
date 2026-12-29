@@ -52,13 +52,12 @@
     var sec = el("section", { cls: "cdd-view cdc-in-view", id: "cdc-in-view", "data-cdc-ext": "integrations", "aria-labelledby": "cdd-h" });
     var D = ST.data;
     if (!D) {
-      sec.appendChild(el("p", { cls: "cdd-of", text: "The integrations registry could not be read" + (ST.error ? " (" + ST.error + ")" : "") + ". Reload the tab to try again." }));
+      sec.appendChild(el("p", { cls: "cdd-of", text: "The integrations could not be read. Reload to try again." }));
       return sec;
     }
     var L = (D.integrations || []).slice().sort(function (a, b) { return rank(a) - rank(b); });
     var n = D.counts || {};
-    sec.appendChild(el("p", { cls: "cdd-stamp", id: "cdc-in-sum" }, [el("strong", { text: ORDER.map(function (s) { return (n[s] || 0) + " " + s; }).join(", ") + ". " }),
-      "Built by " + D.builder + " from " + D.source + ". A status moves only with a record in the repo, named under each integration. Owners are named by role."]));
+    sec.appendChild(el("p", { cls: "cdd-stamp", id: "cdc-in-sum" }, [el("strong", { text: ORDER.map(function (s) { return (n[s] || 0) + " " + s; }).join(", ") + "." })]));
     sec.appendChild(el("ul", { cls: "cdc-in-defs" }, ORDER.map(function (s) {
       return el("li", { "data-status": s }, [el("strong", { text: cap(s) + ". " }), (D.statuses || {})[s] || ""]);
     })));
@@ -72,7 +71,7 @@
       return el("tr", { "data-integration": x.id, "data-status": x.status, "data-scope": x.scope }, [
         el("th", { scope: "row", "data-label": "Integration" }, [x.name,
           el("span", { cls: "cdd-of", text: (x.scope === "per_college" ? "Per college. " : x.scope === "district" ? (x.district ? x.district + ", " + x.colleges + " colleges. " : "District. ") : "Statewide. ") + (x.cadence ? x.cadence + ". " : "") + (x.note || "") }),
-          el("span", { cls: "cdd-of cdc-in-ev", text: x.evidence && x.evidence.length ? "In the repo: " + x.evidence.join(", ") : "No record in the repo yet." })]),
+          x.evidence && x.evidence.length ? null : el("span", { cls: "cdd-of cdc-in-ev", text: "No record yet." })]),
         el("td", { "data-label": "Status", text: cap(x.status) }),
         el("td", { "data-label": "Would replace", text: x.replaces }),
         el("td", { "data-label": "Owner", text: x.owner_role }),
@@ -86,8 +85,7 @@
     var def = (D.per_college || {}).default || [];
     var named = Object.keys((D.per_college || {}).colleges || {}).length;
     sec.appendChild(el("h3", { cls: "cdd-h3", id: "cdc-in-per", text: "Each college's SIS and curriculum system" }));
-    sec.appendChild(el("p", { cls: "cdd-of", id: "cdc-in-per-line", text: (named ? named + (named === 1 ? " college has" : " colleges have") + " its own rows in the registry; every other college reads: "
-      : "No college has its own rows in the registry yet, so every college reads: ") +
+    sec.appendChild(el("p", { cls: "cdd-of", id: "cdc-in-per-line", text: (named ? named + (named === 1 ? " college has its" : " colleges have their") + " own rows. Every other college: " : "Every college: ") +
       def.map(function (r) { var x = (D.integrations || []).filter(function (i) { return i.id === r.integration; })[0]; return (x ? x.name : r.integration) + ", " + r.state; }).join("; ") + "." }));
     return sec;
   }

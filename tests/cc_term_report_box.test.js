@@ -64,7 +64,7 @@ function mount(opts) {
   check("with nothing handed over the line stays away", e.hand().querySelector("[data-standing]").hidden && !txt(e.hand().querySelector("[data-standing]")));
 
   const x = mount({ signedIn: true, broken: true }); await x.go("courses/job/terms");
-  check("a box that cannot load says so", /The hand-over box could not be loaded\. Reload the page to try again\./.test(txt(x.hand())), txt(x.hand()));
+  check("a box that cannot load says so", /The hand-over box could not be loaded\. Reload to try again\./.test(txt(x.hand())), txt(x.hand()));
   x.mend(); await x.go("courses/job/terms");
   check("and is asked for again at the next look", !!x.box());
 
