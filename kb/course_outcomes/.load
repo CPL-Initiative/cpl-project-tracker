@@ -1,4 +1,3 @@
-host=laspositas
-slugs=las_positas
-kind=slo
-run=2026-12-29T14:06Z S880 Las Positas College: the outcomes of read 43816095571 that its objectives-only load held back (insert-only; 245 courses with no SLO row)
+host=sbcc
+slugs=santa_barbara_city
+run=2026-12-29T15:35Z S880 Santa Barbara City College: the 77 courses with no outcomes read again in run 52522827033 (insert-only; both kinds)
