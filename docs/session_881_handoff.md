@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 465 (Dec 29, 15:24Z)
+
+- **Twelfth checkpoint:** all 58 tests pass; #5764 waits on its checks and merges by itself. The vault note is merged (1136), so nothing of the save is left but #5764.
+- **FIVE HELPERS NOW (the most allowed; spawn no more).** Two new ones since 15:25Z, on the 161 active programs with no record at seven colleges: `a3239e76c7b77443a` (worktree `synth`, branch `claude/missing-records-10-s880`, round `s880j`, batch `_missing_10`: Mt. San Jacinto 25 and the wrong courses on 08688, Victor Valley 23, College of San Mateo 23, Los Angeles Mission 23) and `a849999900398e7da` (worktree `official`, branch `claude/missing-records-11-s880`, round `s880k`, batch `_missing_11`: Sierra 23 and the wrong courses on 37742, Sacramento City 22, San Joaquin Delta 22). Briefs `$S/briefs/missing_records_10.md` and `_11.md`. The three earlier ones stand as in block 460.
+- **On each report:** three records beside their pages, ready, the Ready line, COBIx, merge, one add-only load per college (`load76.sh` with a new list), a live SELECT, the display step, one line to Sam. Santa Rosa's 25 come after its outline portal is free.
+
 ## NEWEST STATE, 464 (Dec 29, 15:22Z)
 
 - **52nd compact:** re-grounded; line on #3358 is comment 8190116268. **Twelfth checkpoint: #5764** (docs and status only, low risk, merges by itself when `test` is green), worktree `plan`; 57 of its 58 tests pass, the last (`tests/course_outcomes_objectives_standing_test.py`) still running at 15:22Z (`$S/cp12_left.log`). Two memory rows filed (`f-sister-colleges-share-descriptions-not-always-outcomes-s880`, `p-one-kind-outcome-load-holds-the-other-kind-back-s880`). **Left of it:** the vault note (branch from the vault's main: the S880 session note, one line on sister colleges in `wiki/concepts/shared-memory.md`), then its merge.
