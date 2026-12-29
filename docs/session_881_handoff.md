@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 301 (Dec 29, 00:21Z): #5700 IS IN; THE FIRST LOAD RUNS
+
+- **#5700 merged 00:20Z.** Mt. San Antonio's load dispatched (7 records). When it has finished, dispatch Ohlone's: the same workflow, `college=Ohlone College`, `step=load`, `only=45900`. Then a live SELECT for the eight (batch `hand_filed_20261228_missing_2`), the display (block 290), one line to Sam.
+
 ## NEWEST STATE, 300 (Dec 29, 00:19Z): COBIX CLEARED #5700
 
 - **#5700:** *No blockers on cfcdc5f633f212ec1c57a19f18e534c505cdd44a* (00:19Z); it merges on the sweep. Then load both colleges (block 290), the display, a live read, one line to Sam. Optional tidies for a later change: readers glob the round files; the batch list reads each manifest's `handoff`.
