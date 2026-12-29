@@ -334,28 +334,42 @@ def titles(root: str = HERE) -> dict[str, str]:
     return {key(code): title for code, title in subject_list(root).values() if title}
 
 
-def listed_courses(record_codes, url_of, root: str = HERE) -> list[dict]:
-    """The Active-program courses of the State's file that no loaded program record names, each as a course the read
-    asks for. url_of(code) gives a code's outline address. named_by stays empty, so the load files each for the
-    college the State's file names, under its not_in_program_records flag."""
+def listed_courses(record_codes, url_of, root: str = HERE) -> tuple[list[dict], list[dict]]:
+    """(courses, left): the Active-program courses of the State's file that no loaded program record names, each as a
+    course the read asks for, and the ones left out with their reason. url_of(code) gives a code's outline address.
+    named_by stays empty, so the load files each for the college the State's file names, under its
+    not_in_program_records flag.
+
+    The Subjects list gives a course its decimal point, never another subject (HUM 28 for the State's HUMAN28) and
+    never another course's number: its KFIT 62, Personal Fitness Technique, carries the control number of the State's
+    Intermediate Yoga, which is KFIT 6.2. So the list's spelling counts only when its title is the State's title, and
+    of two State courses that share one pointless code the one whose title the list prints takes the code."""
     named = {key(c) for c in record_codes}
     twins = {k.replace(".", ""): c for c in record_codes for k in [key(c)] if "." in k}
     spelled = subject_list(root)
-    out, seen = [], set()
-    for control, (state_code, title) in sorted(state_courses(root).items(), key=lambda x: (x[1][0], x[0])):
-        code = spelled[control][0] if control in spelled else state_code
-        if key(code).replace(".", "") != key(state_code):
-            code = state_code        # the list gives the point, never another subject (HUM 28 for the State's HUMAN28)
+    list_title = {key(code): title for code, title in spelled.values()}
+    rows = []
+    for control, (state_code, title) in state_courses(root).items():
+        code, listed = spelled.get(control) or (state_code, title)
+        if key(code).replace(".", "") != key(state_code) or same_title(listed, title) is False:
+            code = state_code
+        rows.append((same_title(list_title.get(key(code)), title) is False, state_code, control, code, title))
+    out, left, taken = [], [], {}
+    for _, state_code, control, code, title in sorted(rows):
         k = key(code)
-        if not k or k in named or k in seen:
+        if not k or k in named:
             continue
-        seen.add(k)
+        if k in taken:
+            left.append({"code": code, "control_number": control, "title": title or None,
+                         "why": "%s is asked for as %s; this one shares its code in the State's file" % (code, taken[k])})
+            continue
+        taken[k] = title
         c = {"code": code, "title": title or None, "course_id": None, "control_number": control, "report": url_of(code),
              "named_by": [], "college_from_file": True, "college": COLLEGE}
-        if control not in spelled and k in twins:
+        if code == state_code and k in twins and k not in list_title:
             c.update(asked_as=twins[k], report=url_of(twins[k]))
         out.append(c)
-    return out
+    return out, left
 
 
 # ---- the gate -------------------------------------------------------------------------------------------------------

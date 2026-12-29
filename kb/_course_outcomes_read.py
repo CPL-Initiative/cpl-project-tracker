@@ -733,7 +733,7 @@ def route_index(slug: str, route: dict) -> dict:
         index[code] = [entry]
     out = {"url": route["url"].split("{")[0], "host": route["folder"], index_mod.DECIMAL_MARK: True, "index": index}
     if ours:
-        out["listed"] = srweb.listed_courses(codes, lambda c: routes_mod.course_url(route["url"], c), HERE)
+        out["listed"], out["listed_left"] = srweb.listed_courses(codes, lambda c: routes_mod.course_url(route["url"], c), HERE)
     return out
 
 
@@ -3728,7 +3728,9 @@ def main(argv=None) -> int:
             # And the codes left unread because one index code holds two courses (folded_unread, S852).
             # And the old codes of courses the catalog serves under a new code the records also name (S878n).
             "not_read": (shared_code_unread(index, [s for s in a.slugs.split(",") if s])
-                         + folded_unread(index, [s for s in a.slugs.split(",") if s]) + renamed_unread(index))}
+                         + folded_unread(index, [s for s in a.slugs.split(",") if s]) + renamed_unread(index)
+                         # And the State's courses that share one pointless code with a course asked for (S880).
+                         + (index.get("listed_left") or []))}
     if skipped:
         # A reread that asked only for the courses no filed read holds SLOs for; "wanted" above counts those asked.
         head["new_only"] = skipped

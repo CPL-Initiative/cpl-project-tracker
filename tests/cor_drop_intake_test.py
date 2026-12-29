@@ -154,6 +154,35 @@ def _():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+@check("a decimal course is a course of its own: a filed KFIT 11 never refuses a drop's KFIT 1.1 as already filed (S880)")
+def _():
+    assert intake.code_key("KFIT 1.1") == intake.code_key("kfit1.1") == "KFIT1.1", intake.code_key("KFIT 1.1")
+    assert intake.code_key("KFIT 1.1") != intake.code_key("KFIT 11")
+    assert intake.code_key("ACCTG 200.") == intake.code_key("ACCTG-200") == "ACCTG200", intake.code_key("ACCTG 200.")
+    tmp = tempfile.mkdtemp(prefix="cor_decimal_")
+    try:
+        drops, root = stage(tmp)
+        # The college's filed read holds BIO 11 with SLOs, and its records name BIO 1.1; the drop's BIO 2 row becomes
+        # BIO 1.1. With the point dropped, the two read as one course and the wave was refused.
+        for folder in glob.glob(os.path.join(drops, "w0", "grok_alpha_college")):
+            shutil.copytree(folder, os.path.join(root, "kb", "course_outcomes", os.path.basename(folder)))
+        filed = os.path.join(root, "kb", "course_outcomes", "grok_alpha_college", "read_20261130120501_p1of1.json")
+        doc = json.load(open(filed))
+        for r in doc["rows"]:
+            r["code"] = "BIO 11" if r["code"] == "BIO 2" else "ZZZ %s" % r["code"].split()[-1]
+        json.dump(doc, open(filed.replace("20261130120501", "20261129090001"), "w"), indent=1)
+        os.remove(filed)
+        drop = os.path.join(drops, "w0", "grok_alpha_college", "read_20261130120501_p1of1.json")
+        doc = json.load(open(drop))
+        for r in doc["rows"]:
+            r["code"] = "BIO 1.1" if r["code"] == "BIO 2" else r["code"]
+        json.dump(doc, open(drop, "w"), indent=1)
+        code, text = run(drops, "w0", root)
+        assert "already filed" not in text, text
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 REFUSALS = sorted(glob.glob(os.path.join(FIX, "refusals", "*.json")))
 
 

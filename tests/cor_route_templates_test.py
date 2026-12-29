@@ -3,8 +3,9 @@
 approved at 4:34 AM PT, 2026-12-02: a route a person recorded in kb/cor_routes.json outranks a census skip).
 
 WHAT THIS GUARDS:
-  (1) a route whose text holds a host and a {code} or {CODE} path is read; one with no template is left alone;
-  (2) a code fills the template in CourseLeaf's spelling (hyphens, case by the placeholder);
+  (1) a route whose text holds a host and a {code}, {CODE} or {KEY} path is read; one with no template is left alone;
+  (2) a code fills the template in CourseLeaf's spelling (hyphens, case by the placeholder) or joined ({KEY}), and a
+      decimal number keeps its point in each (S880);
   (3) the scheduler offers a recorded-route college a 12-page trial over its census skip, and a route recorded after
       a queue.json verdict outranks that verdict; an older verdict still holds;
   (4) on the committed files, Foothill and Long Beach City read as loaded (each receipt on file), and the reader's index for them uses
@@ -45,12 +46,15 @@ ROUTES = {"groups": [{"id": "cor_found", "colleges": [
      "on": "2026-11-28"},
     {"college": "Route L", "cor_system": "courseleaf", "route": "CourseLeaf public CORs, ru-public.courseleaf.com/courses/{code}/",
      "on": "2026-11-28"},
+    {"college": "Route K", "cor_system": "srweb", "route": "Outlines, portal.ru.edu/Outlines.aspx?ck={KEY}; the point stays",
+     "on": "2026-12-29"},
     {"college": "Pdf Only", "cor_system": "pdf_archive", "route": "A public PDF archive under /_web-items/pdf/", "on": "2026-11-28"}]}]}
 
 with tempfile.TemporaryDirectory() as t:
     write(t, "cor_routes.json", ROUTES)
     got = T.templates(os.path.join(t, "cor_routes.json"))
-    check("(1) the two template routes are read, the PDF archive is not", sorted(got) == ["Route L", "Route U"], sorted(got))
+    check("(1) the three template routes are read, the PDF archive is not", sorted(got) == ["Route K", "Route L", "Route U"],
+          sorted(got))
     check("(1) the URL gains its scheme and the host folder names the host",
           got["Route U"]["url"] == "https://catalog.ru.edu/course-outlines/{CODE}/" and got["Route U"]["folder"] == "ru"
           and got["Route L"]["folder"] == "ru_public", got)
@@ -58,6 +62,22 @@ with tempfile.TemporaryDirectory() as t:
           == "https://catalog.ru.edu/course-outlines/C-S-1A/")
     check("(2) {code} fills lower case, punctuation dropped", T.course_url(got["Route L"]["url"], "ACCTG 200.")
           == "https://ru-public.courseleaf.com/courses/acctg-200/")
+    # The decimal point inside a number stays (S880): Santa Rosa's December read asked for ADED7311 and KFIT11.
+    check("(2) a decimal number keeps its point in every spelling, so KFIT 1.1 never reads as KFIT 11",
+          T.course_url(got["Route U"]["url"], "ADED 731.1") == "https://catalog.ru.edu/course-outlines/ADED-731.1/"
+          and T.course_url(got["Route L"]["url"], "KFIT 1.1") == "https://ru-public.courseleaf.com/courses/kfit-1.1/"
+          and T.course_url(got["Route L"]["url"], "KFIT 1.1") != T.course_url(got["Route L"]["url"], "KFIT 11")
+          and T.course_url(got["Route K"]["url"], "CS 50.13A") == "https://portal.ru.edu/Outlines.aspx?ck=CS50.13A",
+          [T.course_url(got[r]["url"], "CS 50.13A") for r in ("Route U", "Route L", "Route K")])
+    check("(2) {KEY} joins the subject and the number with nothing between, other punctuation dropped",
+          T.course_url(got["Route K"]["url"], "C S 1A") == "https://portal.ru.edu/Outlines.aspx?ck=CS1A"
+          and T.course_url(got["Route K"]["url"], "ACCTG 200.") == "https://portal.ru.edu/Outlines.aspx?ck=ACCTG200"
+          and got["Route K"]["folder"] == "ru", got["Route K"])
+    check("(2) an alternate spelling keeps the point too: a padded decimal drops its zeros alone",
+          T.course_url_alternates(got["Route U"]["url"], "DANC 010.2")
+          == ["https://catalog.ru.edu/course-outlines/DANC-10.2/"]
+          and T.course_url_alternates(got["Route U"]["url"], "DANC 10.2") == [],
+          T.course_url_alternates(got["Route U"]["url"], "DANC 010.2"))
 
     # (3) The scheduler on a small fixture: three colleges the census skips, two with a recorded route.
     names = ["Route U", "Route L", "Plain"]
