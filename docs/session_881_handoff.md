@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 523 (Dec 29, 18:08Z)
+
+- **`paths` branch, all pushed:** 107 of 107 page tests, course 81/81, student 27/27, say 31/31. The floating *Ask Sierra* steps aside where her line is on the page. All 41 accessibility views (`cpl-pathways-…` by day and by night) run in the background, log `$S/stud/a11y_all.log`. **Then the pull request for Sam's five points** (low risk), and the reply with pictures (desktop and phone, scale 2).
+- **#5773 (El Camino) is ready:** I read ANTH 3, CTEC 504 and FILM 234 beside their outlines and set all 4,565 lines beside their own pages: none is off its page. It merges by the workflow; then load `host=el_camino` (802 rows).
+
 ## NEWEST STATE, 522 (Dec 29, 18:06Z)
 
 - **#5777 merged.** `main` with its fix is in #5775 (labels), new head `57076bf08593a9048da59b953fcf045fe597fcc6`; `bpno08cin` posts its Ready line when `test` is green. **#5779 is open:** one certificate, one name (low risk, merges by itself); then the display step for every record (`$S/missing4/display57.sh`) and Chaffey 20737 looked at live.
