@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 360 (Dec 29, 05:48Z): #5724 MENDED AND IN TESTS AGAIN
+
+- **#5724** failed `library_check_footer.test.js`: any edit to `library/adopt/index.html` needs `python3 scripts/library_a11y_line.py adopt` (12 seconds), which runs the accessibility check and stamps the page. Done; new head `e97c0b7b8`.
+- **#5722** has its second push (`8e7bbd973`, San Diego's 13), in tests; the helper `aa5c75bce6cee58ac` hands back after them. The redraft helper has all four pages written and is mending. The next check-in is at 06:35Z (`trig_01RdDua39fjh2h7jXhdEypq2`).
+
 ## NEWEST STATE, 359 (Dec 29, 05:37Z): 78 DRAFTED DESCRIPTIONS ARE BEING WRITTEN AGAIN; THE TOOLS NOW FIND STALE ONES
 
 - **Measured:** of 2,510 drafts, 66 no longer fit the courses on their card, 1 card is gone (ITIS M1209), 8 have texts from fewer than five colleges, 12 cards have no draft yet. LEGL M1030 (*Real Property Law*) read intellectual property, ASTR M1004 read physics.
