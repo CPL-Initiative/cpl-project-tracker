@@ -1,0 +1,429 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Jose City College, second read. The first read (run 52466978463) found a page for each of the 33 programs in the catalog's own lists, most under a title with its certificate level. This one reads those pages whole, the eight departments they stand in, the page on certificate levels, and, for one question of the run, the college's page on credit for prior learning and two subjects' course descriptions. 46 loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Jose City College",
+ "questions": {
+  "own_page": "The page's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "Certificate|Degree|Credit for Prior Learning"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/real-estate-associate-science/",
+   "why": "06188, Real Estate",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/air-conditioning-refrigeration-technology-certificate-achievement-level-2/",
+   "why": "06200, Air Conditioning & Refrigeration",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-associate-science/",
+   "why": "08855, CIS Programming 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/alcohol-drug-studies/alcohol-and-drug-studies-associate-in-science/",
+   "why": "08863, Alcohol & Drug Studies",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-general-networking-associate-science/",
+   "why": "10595, General Networking 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-2/",
+   "why": "10834, CIS Programming 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/entry-level-machinist-certificate-achievement-level-2/",
+   "why": "10837, Entry Level Machinist",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-machine-operator-day-accelerated-program-certificate-achievement-level-2/",
+   "why": "10838, CNC Machine Operator",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-associate-science/",
+   "why": "11679, Web Developer 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-2/",
+   "why": "11849, Web Developer 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-associate-science/",
+   "why": "13661, Business Management 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-2/",
+   "why": "13662, Business Management 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-associate-in-science/",
+   "why": "13664, Entrepreneurship 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-2/",
+   "why": "13665, Entrepreneurship 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-associate-science/",
+   "why": "13667, Marketing 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-2/",
+   "why": "13668, Marketing 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcse-associate-science/",
+   "why": "14892, Microsoft Networks MCSE 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcsa-certificate-achievement-level-2/",
+   "why": "14893, MCSA Level 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-associate-science/",
+   "why": "14894, UNIX Networks 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-cisco-networks-ccna-certificate-achievement-level-2/",
+   "why": "14895, CISCO Networks CCNA 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-associate-science/",
+   "why": "15113, Facilities Maintenance Technology",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
+   "why": "18738, Residential Carpentry Technology",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/air-conditioning-refrigeration-technology-associate-science/",
+   "why": "18920, Air Conditioning & Refrigeration",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/cosmetology/esthetics-certificate-achievement-level-2/",
+   "why": "18985, Esthetics 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-3/",
+   "why": "22221, Business Management 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-3/",
+   "why": "22222, Entrepreneurship 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-3/",
+   "why": "22223, Marketing 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-3/",
+   "why": "22228, CIS Programming 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-certificate-achievement-level-1/",
+   "why": "22233, UNIX Networks",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcse-certificate-achievement-level-2/",
+   "why": "22234, Microsoft Networks MCSE 2",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-3/",
+   "why": "22235, Web Developer 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-certificate-achievement-level-3/",
+   "why": "22236, Facilities Maintenance Technology",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-cad-cam-machinist-certificate-achievement-level-3/",
+   "why": "22238, Machine Technology",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/machine-technology-associate-science/",
+   "why": "22238: the degree of the same name",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/",
+   "why": "10837, 10838 and 22238: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/",
+   "why": "06200 and 18920: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/alcohol-drug-studies/",
+   "why": "08863: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/",
+   "why": "06188, 13661 to 13668 and 22221 to 22223: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/",
+   "why": "the 14 Computer Information Systems programs: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/",
+   "why": "18738: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/cosmetology/",
+   "why": "18985: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/",
+   "why": "15113 and 22236: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/graduation-certificate-general-education-requirements/certificates-achievement/",
+   "why": "what the college says of its certificate levels 1, 2 and 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/course-descriptions-information/credit-for-prior-learning/",
+   "why": "the college's credit for prior learning page",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/course-descriptions-information/course-descriptions/mach/",
+   "why": "a subject's course descriptions: whether they print the course's credit for prior learning standing",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sjcc.edu/course-descriptions-information/course-descriptions/acctg/",
+   "why": "a second subject's course descriptions, for the same question",
+   "capture_view": true,
+   "rows": "."
+  }
+ ]
+}
