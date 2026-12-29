@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 353 (Dec 29, 05:17Z): THE NINTH CHECKPOINT IS UP
+
+- The checkpoint's pull request is open and ready (`claude/checkpoint-9-s880`, low-risk). **Left of it:** three `cpl_memory` rows (the short run's guards need their base; graduate-degree certifications off *Request*; 96 of 164 programs at four colleges are not in the current catalog), then the vault's note. The Pipeline tab, `README.md` and `kb/README.md` are skipped with their reasons in the PR.
+- The next colleges with no catalog record, not read yet: Santa Barbara 38, Orange Coast 37, Saddleback 37, College of the Desert 36, Pasadena 33, San Jose City 33.
+- Job `bl20ovobb` waits on site build 52451655335 (started 04:49Z). Suite (3) of `main`'s run 52448701224 sat on *setup-node* since 04:27Z; its limit is 60 minutes (05:27Z).
+
 ## NEWEST STATE, 352 (Dec 29, 05:14Z): THE NINTH CHECKPOINT, HALF WRITTEN
 
 - After the 37th compact: re-read what Rule 9a lists, the line on #3358 is comment 8175159284.
