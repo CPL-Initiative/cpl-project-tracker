@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 292 (Dec 29, 00:02Z): COBIX CLEARED #5704; THE SITE IS STILL UPDATING
+
+- **#5704** (the daily job's one line): COBIx, 23:59Z, *No blockers on cbd3752fc6c2e908dda49619baa64e65932d6aae*. It merges by itself once `test` is green; no Ready line needed.
+- **#5700** is ready and clean; it merges by itself.
+- **The site's run** for the switch sits in *Checkout* since 23:59Z (GitHub is slow today). The background job (`b1pwqbhtw`) waits for it and takes the pictures; when it reports: look at `scratchpad/live22/now_day.png`, `now_night.png`, `now_phone.png`, then tell Sam in one line that the front page is on for everyone, and ask again, once, whether the helper may make the slow-connection fix in `cobi_front.js` with the file editor.
+- **Owed:** the line on #3358 for the 31st compact; a light checkpoint once #5700 and #5704 are in (human merges since #5695: #5697, #5698, #5696, #5699, #5702, #5703, #5701, so the count is past 6).
+
 ## NEWEST STATE, 291 (Dec 29, 00:02Z): THE SITE UPDATES SLOWLY; TWO BUILDS UNDER WAY
 
 - **The live site** still served the old front at 00:01Z: the Pages run for `64cc742e3` (52412156511) sat five minutes in *Set up job*. Sam asked when it is live and wrote *"perfect! no rush"*. A background job waits for `var ON = true`, then runs `scratchpad/live22/live4.js` (day, night, phone; pictures `now_day.png`, `now_night.png`, `now_phone.png`). If the run dies, dispatch a fresh `pages.yml`, never a re-run of failed jobs.
