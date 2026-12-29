@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 357 (Dec 29, 05:30Z): THE CATALOG'S LAST COLUMN IS MENDED (#5724); THE C-ID FOLDS COME NEXT
+
+- **#5724** (`claude/catalog-narrow-panel-s880`, head `8fab8e805`, ready, low-risk, not subscribed): the last column takes 12% from 9%, so *Graduate level* and *Likely graduate* are whole at every width (all 53 were cut under 1,300 pixels, not only on phones). It also corrects the handoff's item 7 and the Library lane. After it is live: `scratchpad/live22/lastcol.js <base>`. Port 8822's server is stopped.
+- **In hand:** the C-ID pattern folds of `goes_stale` (`python3 kb/_build_cid_pattern_folds.py --refresh`), then the ten descriptions (`python3 kb/_card_descriptions.py --refill "THE CARDS" --apply`), on a new branch in worktree `fold`.
+- The helper `aa5c75bce6cee58ac` is on San Diego's 13 (#5722). Its next colleges: Santa Barbara, Orange Coast, Saddleback, College of the Desert.
+
 ## NEWEST STATE, 356 (Dec 29, 05:27Z): THE NINTH CHECKPOINT IS IN (#5723); THE CATALOG CHANGE IS LIVE AND TOLD TO SAM
 
 - **#5723 merged 05:27Z**, before the night firing of 06:12Z. Rule 9's count starts again from it.
