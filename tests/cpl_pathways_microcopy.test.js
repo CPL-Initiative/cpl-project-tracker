@@ -8,7 +8,8 @@
 //   (b) a short label whose spoken name says something else: the name holds the words the control shows;
 //   (c) a cut sentence that comes back in the page's files;
 //   (d) a short name typed in small letters that titles its page as a word: POST, never Post, once the credentials that
-//       carry it are read, and never in a word of another meaning (Post tensioning).
+//       carry it are read, and never in a word of another meaning (Post tensioning);
+//   (e) a heading the catalog ends in a colon, read with a comma after it.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_microcopy.test.js`).
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -116,6 +117,14 @@ const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.t
     check("(d) " + typed + " reads " + title, p.title() === title && !p.errors.length, [p.title(), p.errors]);
     p.w.close();
   }
+
+  // (e) a heading the catalog ends in a colon, inside a sentence of ours
+  const CA = V.record("Cerritos College", "41002", "Fire Technology", "Certificate of Achievement", [V.all("Requirements for the Certificate of Achievement (CA):", [V.course("FIRETEC 1", 3)])], { "FIRETEC 1": {} });
+  p = await V.open({ hash: CERR + "/record/41002/course/FIRETEC%201/public", records: { "Cerritos College|41002": CA } });
+  await p.settle();
+  const said = txt(p.root.querySelector(".grp"));
+  check("(e) a heading that ends in a colon keeps it out of the course's line", said === "Requirements for the Certificate of Achievement (CA), all of these", said);
+  p.w.close();
 
   let bad = 0;
   for (const [n, ok, why] of results) { if (!ok) bad++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 1800) : "")); }

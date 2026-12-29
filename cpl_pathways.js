@@ -3356,7 +3356,7 @@
     var eq = m === "hours" && c.units != null ? (info.equivalent_units || [])[0] : null;
     if (u && eq) u += " (about " + roepAmt(eq, (info.equivalent_units || [])[1], "units") + ", estimated equivalent)";
     var r = b ? roepRoe(b, m) : null;
-    return { short: short, units: u, group: b ? (b.name || r.label) + ", " + r.rule.charAt(0).toLowerCase() + r.rule.slice(1) : "" };
+    return { short: short, units: u, group: b ? (b.name || r.label).replace(/[\s:;,.]+$/, "") + ", " + r.rule.charAt(0).toLowerCase() + r.rule.slice(1) : "" };
   }
   // The course's name on the page. One the state's file has no title for takes its shared course's.
   function roepTitle(info) { return info.title || ((info.ids || []).filter(function (x) { return x && x.title; })[0] || {}).title || ""; }
