@@ -1,0 +1,321 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth round: Santa Barbara City College's 38 active programs with no catalog record, second read. The first (run 52465509799) named the catalog's 548 pages. This one prints its lists of programs, A to Z and by type; its pages on degrees, certificates and transfer; the departments that hold the honors certificates, high school completion and credit English as a second language; and the own page of each of the 38 the lists may print, with the page of the program nearest to it. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Barbara City College",
+ "questions": {
+  "index": "Every program the current catalog names, and whether one of the 38 is among them.",
+  "own_page": "What the program's own page prints: its title and award, its courses, its figures and its outcomes."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/programs/a-z/",
+   "why": "the list of programs, A to Z",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/programs/programtype/",
+   "why": "the list of programs by award",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/programs/",
+   "why": "what the catalog says of its programs",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/degrees-certificates-awards/",
+   "why": "18380, 18381, 30730 and 45037: the general education certificates; the degree and certificate rules",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/transfer-curricula/",
+   "why": "18380, 18381, 30730 and 45037: the Cal-GETC pattern and its courses",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/career-technical-education-programs/",
+   "why": "the career education programs the catalog names",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/educational-programs-departments-student-support-services/",
+   "why": "the departments and programs the catalog names",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/honors/",
+   "why": "19794 and 19795: the honors department",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/honors/honors-certificate-achievement/",
+   "why": "19794 and 19795: the one honors certificate page",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/adult-high-school-ged/",
+   "why": "24266, 24270, 24271, 24272, 24300, 36970, 36971 and 38315: high school completion",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/english-second-language/",
+   "why": "30368, 30380 and 30381: credit English as a second language",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/liberal-studies/",
+   "why": "32342: the teacher preparation programs",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/education/",
+   "why": "32342: the education department",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/liberal-studies/elementary-teacher-education-integrated-programs-aat/",
+   "why": "32342, Elementary Teacher Education A.A.-T: the nearest page",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/engineering/engineering-aa/",
+   "why": "05914, Engineering A.S.: the page of the A.A. or A.S.",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/physics/physics-aa/",
+   "why": "05931, Physics A.S.: the page of the A.A. or A.S.",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-as-law-enforcement-emphasis/",
+   "why": "05935, Administration of Justice: Law Enforcement A.S.: the page of the A.A. or A.S.",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-criminology-emphasis/",
+   "why": "19677, Administration of Justice: Criminology Emphasis, certificate",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/accounting-education/as/",
+   "why": "07093, Accounting A.S.",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/biological-sciences/biology-as-t/",
+   "why": "35241, Biology A.S.-T",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/biological-sciences/biological-sciences-as-t/",
+   "why": "35241, Biology A.S.-T: the other page of the name",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-media-studies-c/",
+   "why": "35643, Film and Media Studies, certificate",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/screenwriting-c/",
+   "why": "38145, Screenwriting, certificate",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/screenwriting-sca/",
+   "why": "38145, Screenwriting: the shorter award of the name",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/political-science-economics/middle-east-studies-c/",
+   "why": "38147, Middle East Studies, certificate",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-essential-bilingual-certificate-completion/",
+   "why": "36395, Office Computer Applications Essentials (Bilingual)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/medical-assistant-training-program-certificate-completion/",
+   "why": "24154, Medical Assistant Training Program",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/computer-hardware-fundamentals-certificate-completion/",
+   "why": "31493, Computer Hardware Fundamentals",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/microsoft-office-skills-level-1-certificate-of-completion/",
+   "why": "31417, Basic Office Software Skills: the nearest page",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level1-certificate-competency/",
+   "why": "32407, ESL Beginning Low: the nearest page",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/",
+   "why": "32757, ESL Beginning High: the nearest page",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/",
+   "why": "32517, Intermediate Low ESL: the nearest page",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/",
+   "why": "32513, ESL 4 Intermediate High: the nearest page",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/sel/health-safety/",
+   "why": "24392, Health Care Interpreter Training Program: the health courses of the School of Extended Learning",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.sbcc.edu/general-information/",
+   "why": "the college and its programs",
+   "capture_view": true
+  }
+ ]
+}
