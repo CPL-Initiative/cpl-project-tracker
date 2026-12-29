@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 320 (Dec 29, 01:54Z): #5710 IS READ; ONE EDIT, THEN IT GOES IN
+
+- **#5710's handoff reads right.** One edit on its branch (worktree `scratchpad/fold`) after the live look, in one push: item 4 (#5709 merged 01:11Z, live, 1.0 second on a slow phone line), items 1 to 3 (the daily run ended 01:51Z), item 6 (built, pictures with Sam, one question open), the open pull requests line. Then mark ready.
+- **Its three memory rows** are being filed now; the third names only what our own daily counts show (state 120,272 to 153,003 on Dec 20; Pierce 37,028 now) and supersedes `august-2026-transcribed-drop-pierce-s651`, a session's own row.
+- **Open with Sam:** *Should I put the adult ed and noncredit credentials live on CPL Pathways?* Nothing else.
+- Helpers at work: `a25d2bb85b202377f` (request with its evidence), `a96a5ab767606f879` (two-course list).
+
 ## NEWEST STATE, 319 (Dec 29, 01:53Z): 33RD COMPACT; THE LIVE LOOK IS UNDER WAY
 
 - Re-grounded; the 33rd compact's line is on issue 3358. No blocker of COBIx's is open; the one open pull request is #5710.
