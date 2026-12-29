@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 596 (Dec 29, 22:18Z)
+
+- **#5804 is open** (https://github.com/CPL-Initiative/cpl-project-tracker/pull/5804, low-risk, head `c5d7058ca5`): a proposed title keeps its own number, and the CPL type chip is 24 pixels tall to press. All 55 page tests that read the lists pass; five accessibility views pass. It merges by itself once `test` is green.
+- **A second small mend is on its branch, no pull request yet:** worktree `paths`, branch `claude/pathways-search-words-s880`, head `91d10cac21`: a search for *constructor* stopped CPL Pathways (a plain object answers to that word); `cpl_pathways_frame.js` and `cpl_pathways_say.js` mended, two tests. The 155 page tests are running (`$S/words/constructor_tests.log`, sum in `constructor_sum.txt`); the text is `$S/posts/pr_constructor.md` (put the count in place of TESTS).
+- **Broken letters in ten program records** (found by script, 22:14Z): Cosumnes River 07315, 33571, 37285, 07314, 12260; American River 12189, 41563, 04555, 31052; Sacramento City 04688: one outcome or two each reads *childrenâ€™s*. To mend: the record files, then `step=reread` for the three colleges; and `letters_mended()` in the record checker so that no new record carries one. Small; give it to the next free helper.
+
 ## NEWEST STATE, 595 (Dec 29, 22:13Z)
 
 - **69th compact; re-grounded;** the one line stands on #3358 (8201556368).
