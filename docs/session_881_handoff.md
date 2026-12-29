@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 537 (Dec 29, 19:30Z)
+
+- **The microcopy pass, who does which page** (brief `$S/briefs/microcopy.md`; the standard's copy for helpers `$S/words/standard/`): the Credential Catalog by helper `a90ded02c827fdc21` (worktree `ladders`, branch `claude/microcopy-catalog-s880`, folder `$S/words/catalog`); College Collections by helper `a10e240f087371856` (worktree `front`, branch `claude/microcopy-collections-s880`, folder `$S/words/collections`). Each opens a draft; I read `changes.tsv` before it leaves draft. CPL Pathways is mine after #5780.
+- **The front page is mine: worktree `verify`, branch `claude/microcopy-front-s880`, NOT COMMITTED YET:** `cobi_front.js`, `cobi_brand.js` (the alpha note, 23 words), `cobi_identity.js`, with `tests/cobi_front.test.js`, `cobi_brand.test.js`, `cobi_identity.test.js`. Tests run as `bq0jq4iig` (log `$S/words/front/js_run.log`), accessibility as `bwf2haw8z`. Edits stand in `$S/words/front/edit1.py` to `edit4.py`; pictures by `$S/words/front/shots.js <base> <prefix> <scale>` (before: `live_*`, after: `new_*`; a server on port 8931, its id in `srv.pid`). Then commit, push, one low-risk pull request.
+- **Next, its own pull request, high-risk (COBIx reviews):** `reviewer_signin.js` (lines 357, 376, 747), `team_phrase.js` (294, 320 and the locked sentence), `team_phrase_header.js` (174). Picks: *For Admin and Team Phrases. Reviewers only.* · *Email a link* · *Government Relations and Finance have their own.* · *Team only. Unlock with the team phrase.* · the *same box is at the top right* line goes · *Magic link* and *Send me a link* stand twice: keep one.
+- #5768's Ready line is posted (its tests are green).
+
 ## NEWEST STATE, 536 (Dec 29, 19:22Z)
 
 - **Steps 1 and 2 of the microcopy ask are up as #5782** (low risk, head `540d24915`, worktree `verify`; merges by itself; `check_generated.sh` exit 0). Told Sam. **Step 3 next:** a branch off `main` per page, College Collections and the Credential Catalog first, then the front page, then CPL Pathways after #5780.
