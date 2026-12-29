@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 341 (Dec 29, 03:55Z): #5719 AND #5716 MET A CONFLICT WITH THE DAILY BUILD
+
+- **#5719:** `scratchpad/layout2/remerge.sh` takes `main`'s side for the map's files, builds again on top and runs the 55 tests, in the background. **Then, by hand:** read its end, `git add prototype/ccr_*.json`, commit the merge, push once, check the figures in its text (4 added, 5 leave, 133 moved).
+- **#5716:** its helper merges `main` in with its next push.
+- Helper `a1ccf2339222e123e` handed back: nothing pushed; told to Sam. Job `bh4k3mshb` looks at Vocational Nursing's live page.
+
 ## NEWEST STATE, 340 (Dec 29, 03:54Z): SKYVIEW'S MAP IS UP (#5719); THE ISSUERS' PAGES STAY UNREAD
 
 - **#5719** (`24a5d7e94523f40b761d7f3b1fcc5e8f705174da`, low-risk, ready, worktree `fold`): SkyView's map after the 278 moves: 4 points added, 5 leave, 133 beside a new parent, 49,731 where they were; 55 test files pass. The steps for next time: `scratchpad/layout2/run.sh` (it now rebuilds the C-ID list too) and `layout2/tests.sh`.
