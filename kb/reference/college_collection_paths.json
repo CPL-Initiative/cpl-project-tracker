@@ -17153,7 +17153,7 @@
    "trace": "retraced",
    "missing": null,
    "needed": 1458,
-   "collected": 917,
+   "collected": 1165,
    "refresh_steps": [
     "Push kb/course_outcomes/.run with catalog=mt_san_antonio, parts=3 and new_only=1 on a claude/ branch. The reader asks for each course no filed read holds SLOs for, at the page the SLO site lists for it, and files under site_courses what the site's list gained and lost.",
     "When the list has gained courses, run a trial first (trial=12): it files the whole list, and MTSAC_SITE_FILE in kb/_course_outcomes_read.py names the trial whose list the route uses.",
