@@ -98,7 +98,7 @@ for (const ask of ["What courses does Norco College offer in welding?", "Hello S
 // (7) Sierra reads the page's FAQ, preferring a curator's saved edit, and it rides her prompt.
 check("(7) the turn reads the FAQ beside the library and adds its section to the prompt",
   /const faqRead = fetchFundingFaq\(sb\);\s*\n\s*const \[searchResult/.test(FN) && /const faqGroups = await faqRead;/.test(FN) &&
-  /statewideCatalogContext, libraryContext, faqContext\);/.test(FN) && /\$\{libraryContext\}\$\{faqContext\}/.test(FN) &&
+  /statewideCatalogContext, libraryContext, faqContext(, credentialCheck)?\);/.test(FN) && /\$\{libraryContext\}\$\{faqContext\}/.test(FN) &&
   /funding-model\/faq\.json/.test(FN) && /scen\.text\.x_faq/.test(FN));
 
 finish();
