@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 582 (Dec 29, 21:34Z)
+
+- **After the 68th compact:** re-grounded, the one line on #3358 posted (8200587091). Sam has typed nothing since the EMT question (12:04 PM PT).
+- In hand: #5799's 155 readers (job `bb9o7ze8x`, log `$S/stud/plain_all.log`, 27 ok and none failed at 21:33:52Z) and GitHub's own run on `ca53a33dff`; the words helpers are at their last tests (CPL Pathways' branch holds my two points, commit `fda8d9f676`); #5796 and #5798 are drafts.
+- Next: #5799 ready, its live look, one line to Sam; the two words drafts with their pictures; then rounds 14 and 15 when a helper is free.
+
 ## NEWEST STATE, 581 (Dec 29, 21:29Z)
 
 - **#5799 now also shortens the answer line's way on** (*See where AP counts*, *See "welding" pathways*; the college only when it is another one), head `ca53a33dff`; student test 47 of 47, sentence test 84 of 84. Its 155 readers run as job `bb9o7ze8x` (log `$S/stud/plain_all.log`, slow: load about 15). **Then:** mark it ready, low risk; after the merge one live look (`node $S/stud/plain_q2.js q_no.json`, all 37 silent) and one line to Sam.
