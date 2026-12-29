@@ -140,7 +140,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 ## NEWEST STATE, 313 (Dec 29, 01:05Z): THE CHECKPOINT'S PULL REQUEST IS OPEN, #5710
 
-- **#5710** opened 01:05Z as a draft by the checkpoint's helper (light, eighth). When it hands back: read the handoff and the rulings' new rows, file its memory rows (`scratchpad/drafts/memory_rows_cp8.json`, up to 3, kind and status as in block 304's rules), mark it ready; merge its vault pull request (read comments and reviews first, then the merge alone).
+- **#5710** opened 01:05Z as a draft by the checkpoint's helper (light, eighth). When it hands back: read the handoff and the rulings' new rows, file its memory rows (`scratchpad/drafts/memory_rows_cp8.json`, up to 3, kind and status as in block 304's rules), mark it ready; merge its vault pull request, samueltlee/CPLBrain 1132 (read comments and reviews first, then the merge alone).
 - The daily run: see `b1a5ry76m` (my background job); if the session's jobs were lost, start it by hand once *Commons data on main* is idle.
 
 ## NEWEST STATE, 312 (Dec 29, 01:02Z): THE EIGHT NEW PROGRAMS SHOW
