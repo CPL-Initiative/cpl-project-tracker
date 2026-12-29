@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 605 (Dec 29, 23:04Z)
+
+- **Sierra's credential check is written and pushed** (worktree `verify`, branch `claude/sierra-credential-check-s880`, no pull request yet). In `chatbox/supabase/functions/cpl-chat/index.ts`: `creditCredentials()` (the credential in the visitor's words), `namesCredential()` (an exhibit's title names it; EMT never takes *EMT-Paramedic*; `CREDENTIAL_SHORT` equals the page's `SHORT`), `fetchCredentialCheck()` (the college's exhibits, then every active program whose list holds a course they earn), `buildCredentialCheck()` (the verdict, **last in the prompt**), `programsShown()` (only the programs the question names), and at the call site: the credential's words leave the program search, other credentials' *CPL here* marks leave the list when the check has a result, and the topic block shows only the visitor's own exhibits. *How do I apply to the nursing program* no longer fires (COBIx's note on #5789).
+- New test `tests/sierra_credential_check.test.js`: 66 of 66 on Moreno Valley's live rows. `sierra_prospective_credit` 185 of 185. **`sierra_program_courses`: 86 of 87, one to look at first.**
+- **Then:** the 54 Sierra tests (`$S/sierra_tests.txt`), a syntax check with `typescript` (it is in node_modules), a smoke mode for the EMT question in `chatbox/smoke_test.sh` if the pinned mode counts allow it (it bills one answer a run), the pull request (high-risk, COBIx), the deploy by the exact command Sam allowed, one ask, one line to Sam.
+
 ## NEWEST STATE, 604 (Dec 29, 22:58Z)
 
 - **70th compact at 22:57Z; re-grounded; the one line on #3358 is posted.** Correction to 602: Sam was told that Sierra's answer is still wrong only now (2:58 PM PT), not at 2:57.
