@@ -1253,7 +1253,7 @@
         (f.ge || []).forEach(function (i) { index[i].ge = true; });
         (f.low || []).forEach(function (r) { index[r[0]].low = { bar: r[1], says: words(r[2]) }; });
         return { at: f.at, platforms: f.platforms || {}, index: index, under: f.low_under || 0, codes: f.low_codes || [], absent: (f.absent || []).map(function (r) {
-          return { college: f.colleges[r[0]], control: r[1], title: r[2], award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]]) };
+          return { college: f.colleges[r[0]], control: r[1], title: shownTitle(r[2]), award: f.awards[r[3]] || "", bar: r[4], says: words([r[5]]) };
         }) };
       }).catch(function () { return null; });
   }
@@ -1352,10 +1352,31 @@
     return {
       key: roepId(row.college, row.control_number), table: true,
       college: row.college, control_number: row.control_number,
-      title: row.program_title, award: row.award, catalog_year: row.catalog_year,
+      title: titleOf(row), award: row.award, catalog_year: row.catalog_year,
       source_url: row.source_url, platform: roepTable.platforms[row.college] || null,
       measure: row.measure, record: row.record, display: disp, checked: !!row.checked, plo: row.plo || null
     };
+  }
+  /* Some colleges' programs stand in COCI in capitals (568 of 20,114 on 2026-12-29: Cuesta, Los Angeles City, Pasadena,
+     Saddleback). Every view shows them in title case (Sam, 2026-11-21: "make sure all titles are saved in Title case, not
+     all caps"); the record keeps the title as COCI prints it. A title with a lower-case letter is shown as it is. */
+  var TITLE_SMALL = /^(A|AN|AND|AS|AT|BY|FOR|FROM|IN|OF|ON|OR|THE|TO|WITH)$/;
+  var TITLE_KEPT = /^(ADN|ASL|BIM|CAD|CIS|EDGE|ESL|ESLN|GED|HVACR?|IT|LVN|PK|RN|STEM|UCTP|VESL|WAFC|X{0,3}(IX|IV|V?I{1,3}|V))$/;
+  function shownTitle(title) {
+    var t = String(title == null ? "" : title);
+    if (/[a-z]/.test(t) || !/[A-Z]{2}/.test(t)) return t;
+    var opens = true;   // the first word, or the first after a colon, a dash or a parenthesis
+    return t.replace(/ AS$/, " A.S.").replace(/[A-Z0-9\u00C0-\u00DE'\u2019+.]+|[^A-Z0-9\u00C0-\u00DE'\u2019+.]+/g, function (w) {
+      if (!/[A-Z0-9]/.test(w)) { if (/[:(\u2013\u2014]|\s-/.test(w)) opens = true; return w; }
+      var first = opens; opens = false;
+      if (/\d/.test(w) || /^A\.S\.$/.test(w) || TITLE_KEPT.test(w)) return w;
+      return TITLE_SMALL.test(w) && !first ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase();
+    });
+  }
+  // A general education pattern goes by its initials, so its title stays as printed. The published list marks which those are.
+  function titleOf(row) {
+    var marked = (roepTable.index || []).some(function (r) { return r.ge && r.college === row.college && String(r.control_number) === String(row.control_number); });
+    return marked ? row.program_title : shownTitle(row.program_title);
   }
   function roepFileFor(prog) {
     var hit = null;
@@ -1378,7 +1399,7 @@
     return roepTable.index.map(function (r) {
       var id = roepId(r.college, r.control_number), p = roepTable.records[id] || {
         key: id, table: true, college: r.college, control_number: r.control_number,
-        title: r.program_title, award: r.award, checked: !!r.checked,
+        title: r.ge ? r.program_title : shownTitle(r.program_title), award: r.award, checked: !!r.checked,
         display: r.counts ? { counts: r.counts } : undefined
       };
       p.ge = !!r.ge; p.low = r.low || null;   // the publish's marks, on an opened record too
@@ -6189,7 +6210,7 @@
     _roepPrograms: roepPrograms,
     _openRoepProgram: openRoepProgram,
     _readRoepIndex: readRoepIndex,
-    _roepTable: roepTable,
+    _shownTitle: shownTitle, _roepTable: roepTable,
     _roepIndexLanded: roepIndexLanded,
     _roepView: roepView,
     _getCreditCodes: getCreditCodes,
