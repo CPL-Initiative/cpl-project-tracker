@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 405 (Dec 29, 10:23Z): THE PAGE-WORDS REPAIR IS READY TO REVIEW (#5739)
+
+- **[#5739](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5739)** (draft, head `db1054771`, `test` green; the helper is finished, worktree `links` is mine): one rule beside `PAGE_BUTTON`, used by both readers and the load, and a guarded migration `kb/migrations/2026-12-29_s880_outcome_page_words.sql`: 859 live rows at 14 colleges, 817 updated, **42 deleted** (rows that held only *N/A*, *None*, *Not applicable*, *To be determined*, *No SLO available*; 11 courses then hold no row: 8 Fresno City, 3 Los Angeles Southwest; the undo brings them back). Lines out: page buttons 761 (Mission 693, Redwoods 49, Siskiyous 14, Contra Costa 5), the next section's words 412 (Orange Coast 294, Coastline 72, Redwoods 46), empty-field marks 93 and 32 labels.
+- **Next:** read three rows beside the live table; mark ready; *Ready for COBIx review on* the full head; after the merge its own `.apply` pull request (change the last run id in `scratchpad/wait_migrate.sh` from 52420648112 to 52488897868 first), a live read, one line to Sam. No outline load at those 14 colleges before the apply.
+- **Separate faults it found, listed in its text, not mended:** 231 Lake Tahoe and 1,297 Foothill SLO rows; the four one-word lines *outcome.* / *outcomes.* (rows 18800, 103019, 103020, 108594).
+- A safety check refused the helper's delete of its own scratch file; it dropped it.
+
 ## NEWEST STATE, 404 (Dec 29, 10:18Z): A HELPER MENDS THE RECORDS WITH NO COURSE; TWO HELPERS AT WORK
 
 - **Third catalog helper `a9f5ce13e206bfd79`** (worktree `synth`, branch `claude/empty-records-s880`, brief `scratchpad/briefs/empty_records.md`): 83 active programs whose record holds no course and six with the wrong ones; one draft pull request; it loads nothing. When it reports: read three beside their pages, ready, COBIx, merge, then its own `step=reread` line for each college, a live SELECT, program pages.
