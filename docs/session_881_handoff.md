@@ -138,6 +138,17 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 506 (Dec 29, 17:22Z)
+
+- **Sam on CPL Pathways, typed about 9:22 AM PT, with three pictures of Chaffey College's *Fire Technology: Professional Firefighter*.** His words:
+  1. *"looking at cpl pathways and it is truly extraordinary! will need to fine tune it in the coming days, but the breadth of information and the way you've woven it all together is amazing. looking at a single college example suggested by sierra: chaffey:"*
+  2. *"if I'm a student coming from baldyview hs, its not completely clear what I'm getting credit for and what to do next. see also the duplicates on the cpl chip, which show as dups in the sidebar as when when you select for it."*
+  3. *"part of the problem is in our own making: we have college cpl landing pages so colleges can do cpl outreach and keep their local students on their own branded page...and we have the system wide cfby.org which allows students to explore statewide and pick their best option. I see that you included both options on the bottom section with next steps...but it's not really clear from a student point of view what to do--go to cfby.org or go to the college landing page. do you think you could make the choice clear and easy?"*
+  4. *"also: it might be even simpler at the cpl pathways home screen if we consolidate the 2 navigation options... Something like: Click here for Sierra AI assistance or below to navigate on your own. You can always ask Sierra for help along the way."*
+  5. *"If you can allow the user to add a note or questions for Sierra at each step, that would be lovely:) sth like, I have a post cert and want to go to chaffey college...just like normal Sierra interaction but in this case you gets you to the curated view in pathways"*
+- **In the pictures:** red brackets on the two *Before college* cards (*EMT-405 Kaiser High School*, *Baldy View Regional Occupational Program Firefighting Technology*) and a red arrow at *Request Adopt* and its list of six courses; the hover list under the CPL chip repeats *Emergency Medical Responder, Credit by exam* and *Emergency Medical Technician, Credit by exam* many times; the *Get credit* bar shows the list, the three last steps (Credit for Being You first) and the college's own page beside them, with MAP exhibit numbers printed above it.
+- **Order of work:** look at each on the live page as a student from Baldy View; mend the duplicates at their source; draw the student's start, the one way in with Sierra, the ask line at each stop and the one clear next step; show Sam pictures; then the pull requests.
+
 ## NEWEST STATE, 505 (Dec 29, 17:20Z)
 
 - **#5774 (checkpoint) is ready:** it merges by itself when its `test` is green. Then the vault's session note refreshed and merged, task 54 closed.
