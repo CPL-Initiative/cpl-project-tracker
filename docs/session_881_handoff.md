@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 511 (Dec 29, 17:34Z)
+
+- **Labels: #5775 is open** (https://github.com/CPL-Initiative/cpl-project-tracker/pull/5775, head `54463fe40d33c966721c11eb7cc65dfe36da5c4f`, high-risk); a background script posts its Ready line when its `test` is green. After the merge: a new pull request with `kb/migrations/.apply` (`file=kb/migrations/2026-12-29_s880_outcome_labels.sql`, `name=2026-12-29_s880_outcome_labels`), a live count, `applied` on the receipt, one line to Sam. **#5768's merge or another outcomes load before the apply may change a row: the guard refuses then, and the plan is written again from a new read.**
+- **CPL Pathways branch, pushed, page tests pass (course 80, compact cards 54, way 125 before the last edits):** the *Get credit* bar opens on *Your next step*: one filled button *Request credit at Chaffey College* (the college's own page, opened on what the student ticked), *Not enrolled yet?*, *Still choosing a college?* (Credit for Being You as a quiet word); *Your list to bring* names the class and its school with *Bring your transcript from Baldy View ROP …*; three or more MAP exhibit numbers fold to a count. Pictures `$S/stud/20261229_look2.png` (Before college) and `look4.png` (the bar; its look has been mended since).
+- **Next there:** a new test file for a student from a school (Chaffey's EMT 405 rows; no name twice in the chip's note), the home screen as one box, the *Ask Sierra* line at each stop, pictures wide and phone, `node scripts/a11y.js cobi:cpl-pathways`, the 51 files of `$S/door_tests.txt`, the pull request.
+
 ## NEWEST STATE, 510 (Dec 29, 17:32Z)
 
 - **#5774 (thirteenth checkpoint) is merged;** its vault note is still to refresh (worktree `vaultnote`, branch reset to `origin/main`, file `07-session-notes/2026-12-28-s880-…md`).
