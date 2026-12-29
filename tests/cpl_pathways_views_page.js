@@ -97,7 +97,8 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    those above; slow, the college files wait for landWays();
    certs, the training and certification files; fields, the certifications to request (library/adopt/fields/), by file name,
    and slowFields, they wait for landFields(); contacts, the colleges' contact rows, or "down"; shared, the credit on shared courses (prototype/ccr_cpl.json).
-   For a course: outcomes, the table's rows of learning outcomes; elsewhere, the shared-course files by subject; official,
+   For a course: outcomes, the table's rows of learning outcomes, each one's own college where it names one; sisters, the list
+   of courses a college of the same district can stand in for (kb/sister_outcomes.json); elsewhere, the shared-course files by subject; official,
    { ccn, cid }, the state's descriptions. Each may be "down", and `answer` holds them as the page reads them, to change
    while it is up. sierra, her side bar stands in, and `chips` keeps what the tab asked of its floating button. kept, the
    browser's own store as an earlier page left it ({ local, per }), for a reload. */
@@ -146,8 +147,10 @@ async function open(opts) {
     if (/adopt_data\.json/.test(url)) return paid.then(() => (opts.noCredentials ? say(null, false) : say(opts.credentials || CREDENTIALS)));
     if (/\/course_outcomes\?/.test(url)) {
       const q = decodeURIComponent(url), rows = answer.outcomes, codes = (/course_code=in\.\(([^)]*)\)/.exec(q) || [])[1];
-      return rows === "down" ? say(null, false) : say(rows.filter((r) => !codes || codes.split(",").includes('"' + r.course_code + '"')));
+      const at = (/[?&]college=eq\.([^&]+)/.exec(q) || [])[1];
+      return rows === "down" ? say(null, false) : say(rows.filter((r) => (!codes || codes.split(",").includes('"' + r.course_code + '"')) && (!r.college || r.college === at)));
     }
+    if (/sister_outcomes\.json/.test(url)) return opts.sisters ? say(opts.sisters) : say(null, false);
     if (/shared_courses\//.test(url)) { const f = answer.elsewhere, s = url.replace(/^.*\//, "").replace(/\.json.*$/, ""); return f === "down" ? say(null, false) : say(f[s] || { at: "", colleges: [], courses: {} }); }
     if (/(ccn_courses|cid_descriptors)\.json/.test(url)) { const f = answer.official; return f === "down" ? say(null, false) : say(/ccn_/.test(url) ? { courses: f.ccn || [] } : { descriptors: f.cid || [] }); }
     if (/my-cpl-story\/index\.html/.test(url)) return opts.stories === false ? say("", false) : say(STORIES);

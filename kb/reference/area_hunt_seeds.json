@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 230,
+  "rows": 231,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
-   "courses": 65,
+   "courses": 66,
    "programs": 110,
    "skyview": 4,
    "library": 4,
@@ -7243,6 +7243,28 @@
    ],
    "from": "S880, 2026-12-29 (the missing-records round of Fresno City, Butte, Gavilan and El Camino)",
    "key": "hunt-programs-el-camino-anthropology-aat-on-no-row-s880"
+  },
+  {
+   "id": "hunt-courses-madera-20-outlines-print-form-words-s880",
+   "area": "courses",
+   "kind": "outline_no_outcomes",
+   "college": "Madera College",
+   "source": "Repair of 2026-12-29 (kb/migrations/2026-12-29_s880_outcome_rows.sql, its receipt beside it): the outline's form wording was filed as these courses' outcomes and came out",
+   "reason": "20 Madera courses print the outline form's own wording where the learning outcomes stand, so none is on file for them. The courses themselves are untouched. A sister college of the State Center district teaches 14 of them under the same number and a description at least 96% the same: Reedley for 12 (BA 27, ESL 313G, 313LS, 314G, 314LS, 315G, 315LS, ETHNST 32, PHYS 4C, POLS 5, 24 and 110), Clovis for LING 10 and 11 (kb/sister_outcomes.json). Six have no such match: BA 19V, CRIM 19V, MFGT 19V, LVN 102, LVN 122 and PE 27, which Fresno City describes differently. Sam, 2026-12-29: \"I wonder if they share courses with fcc or Clovis or Reedley?\"",
+   "examples": [
+    "LVN 102 Principles and Practice of Nursing II (no sister college teaches it)",
+    "PE 27 High-Intensity Interval Training (Fresno City's description differs)",
+    "POLS 24 International Relations (Reedley and Clovis, word for word)"
+   ],
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-19",
+   "owner": "The CPL queue (nightly)",
+   "leaves_when": "Madera's own outlines print learning outcomes for the 20 and they are loaded, or the college says it prints none for a course",
+   "frees": {
+    "n": 20,
+    "what": "course outlines"
+   },
+   "key": "hunt-courses-madera-20-outlines-print-form-words-s880"
   },
   {
    "area": "courses",

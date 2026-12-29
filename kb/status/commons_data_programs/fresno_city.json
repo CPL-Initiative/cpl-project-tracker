@@ -1,6 +1,0 @@
-{"schema":1,"college":"Fresno City College","slug":"fresno_city","basis":"live","census_at":"2026-12-29 16:24Z","correction_rules":false,"programs":[
-{"cn":"45362","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://fresno.curriqunet.com/catalog/iq/6467/7111/7113"},
-{"cn":"44252","title":"Dental Hygiene","award":"Baccalaureate of Science (B.S.) Degree.","cause":"not_loaded","lever":"reconcile_then_load","url":"https://fresno.curriqunet.com/catalog/iq/6467/6620/7071"},
-{"cn":"21227","title":"Welding Technology, Metal Fabrication Option","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"load","url":"https://fresno.curriqunet.com/catalog/iq/6467/6778/6792"},
-{"cn":"40684","title":"Residential Construction","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://fresno.curriqunet.com/catalog/iq/6467/6575/6610","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]}
-]}

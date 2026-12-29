@@ -10,6 +10,7 @@ Made-up records, no network. Pure-stdlib python.
 """
 import json
 import os
+import subprocess
 import sys
 import tempfile
 
@@ -93,6 +94,10 @@ for f in ("kb/_course_outcomes_load.py", "kb/_build_adopt_align.py", "kb/_mid_ou
         if pat in s:
             bad.append("%s: %s" % (f, pat))
 check("(8) no run-size ranking is left" + (": " + "; ".join(bad) if bad else ""), not bad)
+
+# A college's own newest read comes first; where it has none, a sister college's may stand in (kb/_sister_outcomes.py).
+sister = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "sister_outcomes_test.py")])
+check("(9) tests/sister_outcomes_test.py passes", sister.returncode == 0)
 
 print("outcome_read_order_test.py: %d/%d checks passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
