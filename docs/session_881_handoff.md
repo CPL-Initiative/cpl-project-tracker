@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 348 (Dec 29, 04:45Z): #5721 IS UP; ONE RUNNER OF #5720 COULD NOT FETCH THE CODE
+
+- **#5721** (Close keeps the reader's place, head `4ef3ea8f9`, low-risk, ready): https://github.com/CPL-Initiative/cpl-project-tracker/pull/5721. All 36 `cpl_pathways` test files pass here. **Told to Sam**, with the 44 records and #5720.
+- **#5720:** `suite (6)` of run 52450922935 failed in its checkout, before any test: GitHub answered 408 to the fetch. Not the change. **When the whole run has finished: one re-run** (`gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/runs/52450922935/rerun-failed-jobs`), if that is the only failure.
+- **Owed:** the job `bl20ovobb` (one site build, then the live reads), the look at the Catalog, one line to Sam; one line to COBIx on #5644 when #5720 is in; a new check-in with `send_later` (the 04:41Z one has fired; next about 05:40Z).
+
 ## NEWEST STATE, 347 (Dec 29, 04:44Z): #5720 IS UP; THE PLACE FIX IS PUSHED; ONE BUILD STARTS BY ITSELF
 
 - **#5720** (two guards, head `17848860e`, low-risk, ready): https://github.com/CPL-Initiative/cpl-project-tracker/pull/5720. It runs the full set (it changes the picker). On its merge: one line to COBIx on #5644 that both are mended.
