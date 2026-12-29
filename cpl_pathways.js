@@ -4225,7 +4225,7 @@
     if (qual.length) {
       box.appendChild(el("div", "mem-scope", [
         el("b", null, "Entry requires a qualifying associate degree. "),
-        document.createTextNode("Credit earned there counts here, with no CSU or UC limits.")]));
+        document.createTextNode("Credit earned there counts here, without the transfer limits CSU and UC apply.")]));
       var totCpl = qual.reduce(function (a, q) { return a + (q.n_cpl || 0); }, 0);
       var h2 = el("div", "mem-sech");
       h2.appendChild(el("span", "k", "Qualifying credentials"));
