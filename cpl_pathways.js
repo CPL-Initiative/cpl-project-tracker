@@ -2763,8 +2763,9 @@
   SIERRA_TABS["cpl-pathways"] = true;
   // A program's page offers Sierra in its own header, so the floating button, which stood over its course counts, stays off
   // it (2026-12-27). Every other view of the tab, and every other tab, keeps it.
+  // It steps aside wherever her line or her box is on the page, and returns to a list once a reader hides her line.
   function sierraFloats() {
-    var on = !wayUp();
+    var F = frame(), on = !wayUp() && !(F && (/^(front|guide)$/.test(viewUp()) || F.say.guided));
     if (SIERRA_TABS["cpl-pathways"] === on) return;
     SIERRA_TABS["cpl-pathways"] = on;
     showSierraChip();
@@ -5216,6 +5217,7 @@
     var F = frame(), up = viewUp(), box = /^(search|college)$/.test(up) ? viewOf(up).page() : lastRender && lastRender.root.querySelector(".cplpw");
     if (!F || !box) return;
     var old = box.querySelector(".cplpf-guide");
+    if (viewUp() !== "front") sierraFloats();
     if (!F.say.guided) { if (old) box.removeChild(old); return; }
     var strip = F.strip(sierraLine(F.say.view === "student"), old, { ask: askHere, offer: askedOffer() });
     if (!old) box.insertBefore(strip, box.firstChild);

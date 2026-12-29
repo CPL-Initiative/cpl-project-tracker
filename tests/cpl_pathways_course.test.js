@@ -307,7 +307,10 @@ const collected = /collected/i;
   p.w.location.hash = "#cpl-pathways/college/Cerritos%20College"; await V.tick(30); await p.settle();
   const onList = floats();
   p.w.location.hash = "#cpl-pathways"; await V.tick(30); await p.settle();
-  check("⭐ (h) every other view of the tab keeps it", onList === true && floats() === true, [onList, floats(), p.chips]);
+  check("⭐ (h) nor over a page that holds her line, or her box", onList === false && floats() === false, [onList, floats(), p.chips]);
+  p.w.location.hash = "#cpl-pathways/college/Cerritos%20College"; await V.tick(30); await p.settle();
+  [...p.root.querySelectorAll(".cplpf-guide button")].find((b) => txt(b) === "Hide").click(); await p.settle();
+  check("⭐ (h) it returns to a list once her line is hidden", floats() === true, p.chips);
   p.w.close();
 
   // ── (i) the look and the words ──
