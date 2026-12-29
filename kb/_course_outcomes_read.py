@@ -1193,6 +1193,7 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
         if reports:
             out.append({"code": code, "title": entries[0].get("title"), "course_id": entries[0].get("course_id"),
                         "report": reports[0], "named_by": sorted(by_code[code]),
+                        **{k: entries[0][k] for k in ("list_term", "file_code") if entries[0].get(k)},
                         **({"alt_reports": entries[0]["alt_reports"]} if entries[0].get("alt_reports") else {})})
     # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880).
     return out + [dict(c) for c in index.get("listed") or []]
@@ -1869,6 +1870,9 @@ PDF_HOSTS |= {"www.cuyamaca.edu", "collegeofsanmateo.edu", "www.collegeofsanmate
 # all 12 as HTML and parsed nothing, because the host was not here. pdf_parse is tried first; a host parser follows
 # only if its trial shows the generic one misses.
 PDF_HOSTS |= {"www.napavalley.edu"}
+# El Camino College's outline PDFs (S880): kb/_course_outcomes_elcamino.py reads the list, the outline and the gate.
+elcamino = index_mod.elcamino
+PDF_HOSTS |= {elcamino.HOST}
 PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
 PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
 PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
@@ -3100,6 +3104,8 @@ ORIGINATOR = re.compile(r"\s*(?:Course\s+)?Originator\s*:.*$", re.I | re.M)
 def outline_page_text(report: str | None, text: str) -> str:
     """What a trial files of an OUTLINE_READERS page for the count by eye: the text with its originator's name left out
     (San Mateo's outlines end "Course Originator: <name>"); every other host's text comes back as it was."""
+    if elcamino.on_host(report):
+        return elcamino.filed_text(text)
     return ORIGINATOR.sub("", text or "") if outline_reader(report) else text
 
 
@@ -3119,6 +3125,7 @@ OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD",
 STOP_AT_REFUSAL_HOSTS = {"www.cos.edu", "www.cuyamaca.edu", "catalog.sierracollege.edu", "collegeofsanmateo.edu",
                          "www.collegeofsanmateo.edu", "chaffey.curriqunet.com", srweb.HOST, "www.mtsac.edu"}
 REFUSALS = (401, 403, 429)
+STOP_AT_REFUSAL_HOSTS |= {elcamino.HOST}
 
 
 def refused(row: dict) -> bool:
@@ -3665,6 +3672,8 @@ def parser_fingerprint(host: str | None = None) -> str:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in PDF_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in PDF_PATTERNS]
         parts.append("PDF_SECTIONS=%r" % ((PDF_SLO, PDF_OBJ, PDF_SPO),))
+    if netloc == elcamino.HOST:
+        parts += elcamino.fingerprint_parts()
     if netloc in PDF_PARSE_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in COS_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in COS_PATTERNS]
@@ -3848,6 +3857,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     HTML over the same way, under _html. Apart from the parser parts, so no fingerprint moves."""
     text = row.get("_text") or ""
     rows[-1] = host_own_cards(host_list_after_heading(rows[-1], row.get("_html") or ""), row.get("_html") or "")
+    rows[-1] = elcamino.settle(rows[-1], text)
     rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
         host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text), text)
     rows[-1] = mtsac_page(settle_lists(srweb.settle(rows[-1], text)), text)
@@ -3940,7 +3950,10 @@ def reparse_pdf(path: str, folder: str, d: dict) -> int:
         row.update(pdf_parse([text]) if text.strip() else {})
         for key in SETTLE_KEYS:
             row.pop(key, None)
-        d["rows"][i] = settle_lists(outline_reader_parse(host_pdf_parse(host_objectives_end(row), text), text))
+        row = outline_reader_parse(host_pdf_parse(host_objectives_end(elcamino.settle(row, text)), text), text)
+        d["rows"][i] = settle_lists(row)
+    if elcamino.on_host(d.get("host")):
+        d["outcomes_held_before"] = elcamino.compare(d["rows"], elcamino.held_rows(OUT_DIR))
     d["summary"] = summarize(d["rows"])
     d["parser_fingerprint"] = parser_fingerprint(d.get("host"))
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -3981,6 +3994,9 @@ def main(argv=None) -> int:
         gone = strip_page_files(a.strip_page_files)
         print("removed %d page file(s) from outcomes-only reads" % len(gone))
         return 0
+    if a.reparse and elcamino.filed_read(a.reparse):
+        return elcamino.settle_again(a.reparse, settle_lists, summarize, parser_fingerprint(elcamino.HOST),
+                                     datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     if a.reparse:
         return reparse(a.reparse)
     if a.catalog == CHAFFEY_SLUG:
@@ -4007,6 +4023,12 @@ def main(argv=None) -> int:
             raise SystemExit("%s: no full read before the self-recall count passes (%s). Run a trial, count its "
                              "parsed rows by eye into the host's recall file, then python3 "
                              "tests/ccsf_outcomes_only_test.py." % (index["url"], rc["why"]))
+    if elcamino.on_host(index["url"]) and not a.trial:
+        rc = elcamino.held_recall(OUT_DIR, parser_fingerprint(index["url"]))
+        print("outcomes held before: %s" % json.dumps(rc), flush=True)
+        if not rc["ok"]:
+            raise SystemExit("%s: no full read before its parser reads the outcomes already held (%s). Run a trial, "
+                             "then python3 tests/el_camino_outlines_test.py." % (index["url"], rc["why"]))
     # An objectives-only host's full read waits on its count too. Its route addresses each outline by code (a catalog
     # read files "catalog:<slug>", no committed index), so there is no index to bind and none is passed (S782).
     if urllib.parse.urlparse(index["url"]).netloc.lower() in OBJECTIVES_ONLY_HOSTS and not a.trial:
@@ -4048,6 +4070,8 @@ def main(argv=None) -> int:
         todo = spread(courses, a.trial)
     else:
         todo = [c for i, c in enumerate(courses) if i % a.of == a.part - 1]
+    if a.trial and elcamino.on_host(index["url"]):
+        todo = elcamino.trial_courses(courses, elcamino.held_rows(OUT_DIR), a.trial)
     run = os.environ.get("GITHUB_RUN_ID", "local")
     print("wanted %d courses with an outline; this run reads %d" % (len(courses), len(todo)), flush=True)
 
@@ -4119,6 +4143,9 @@ def main(argv=None) -> int:
             if elumen_tenant(course["report"]) in LIST_AFTER_HEADING_TENANTS | OWN_CARDS_TENANTS:
                 # The base parse took the box's first list; the page is still open on this course.
                 row = dict(row, _html=open_page_html(reader))
+            if elcamino.on_host(course["report"]):
+                rows[-1], text = elcamino.second_look(rows[-1], row.get("_text") or "", reader.last)
+                row = dict(row, _text=text)
             page_text = settle_row(rows, row)
             if outline_reader(course["report"]) or srweb.on_host(course["report"]):
                 r = rows[-1]
@@ -4134,6 +4161,8 @@ def main(argv=None) -> int:
                 raise SystemExit("%s answered %s (%s) on %s: the read stops here, %d row(s) filed" % (
                     urllib.parse.urlparse(course["report"]).netloc, rows[-1].get("status"), rows[-1].get("access"),
                     course["code"], len(rows)))
+            if not a.trial and elcamino.on_host(course["report"]):
+                elcamino.keep_page(path, course["code"], page_text)
             if a.trial and pdf_host(course["report"]):
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
@@ -4157,11 +4186,16 @@ def main(argv=None) -> int:
             if n % SAVE_EVERY == 0:
                 save(False)
 
+        if elcamino.on_host(index["url"]):
+            reader = elcamino.KeepsFile(reader)     # a PDF whose text gives no outcome gets a second look
         if pdf_host(index["url"]):
             pdf_read_courses(reader, todo, rows, after)
         else:
             read_courses(reader, todo, rows, after)
         browser.close()
+    if a.trial and elcamino.on_host(index["url"]):
+        # The gate's own figures: this parser's outcomes against the ones already held for the same courses.
+        head["outcomes_held_before"] = elcamino.compare(rows, elcamino.held_rows(OUT_DIR))
     save(True)
     print(json.dumps(summarize(rows), indent=1))
     if outline_reader(index["url"]):

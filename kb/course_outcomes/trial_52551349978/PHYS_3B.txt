@@ -1,0 +1,67 @@
+Subject and Number: Physics 3B
+Descriptive Title: General Physics with Calculus
+Course Disciplines: (left out)
+Division: (left out)
+Catalog Description: (left out)
+Conditions of Enrollment: (left out)
+Prerequisite: (left out)
+Course Length: (left out)
+Hours Lecture: (left out)
+Hours Laboratory: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Transfer UC: (left out)
+General Education: (left out)
+El Camino College: (left out)
+Term: (left out)
+CSU GE: (left out)
+Term: (left out)
+Term: (left out)
+IGETC: (left out)
+Term: (left out)
+A. COURSE STUDENT LEARNING OUTCOMES (The course student learning outcomes are listed below,
+along with a representative assessment method for each. Student learning outcomes are not subject
+to review, revision or approval by the College Curriculum Committee)
+1. Applying Relevant Principles: Students can identify the physical principles which are relevant in a
+given physical situation involving electricity, magnetism, electromagnetism, optics or modern
+physics in order to correctly answer conceptual questions.
+Other exams
+2. Solving Physics Problems: Students can identify and apply the relevant laws of physics along with
+the necessary mathematics to successfully solve a problem dealing with electricity, magnetism,
+electromagnetism, optics or modern physics.
+Other exams
+3. Data Collection and Analysis: Students can read and record, with appropriate units and
+uncertainties, measurements taken multimeter. Students can interpret and analyze that data,
+including error analysis.
+Laboratory Reports
+B. Course Student Learning Objectives (The major learning objective for students enrolled in this course
+are listed below, along with a representative assessment method for each)
+1. Derive relationships and properly set up differential and integral relationships involving basic
+concepts in physics.
+Other exams
+2. Solve problems, at the level of general physics, requiring the use of elementary differential and
+integral calculus.
+Quizzes
+3. Analyze physical problems in order to:
+a. recognize all the physical principles required to solve the problem,
+b. isolate and model the physical principle(s) underlying each part of the problem,
+c. formulate the equation(s) for each part,
+d. combine and solve the system of equations for the problem, and
+e. assess the physical reality of the result in terms of the data given, for a variety of physical
+situations involving simple electric circuits, electric and magnetic fields, behavior of charges in
+fields, geometrical optics, wave optics, and radioactive decay.
+Multiple Choice
+4. Explain, conceptually and/or quantitatively, physical phenomena perhaps too difficult for
+realistic mathematical modeling at the level of trigonometry based physics.
+Written homework
+5. Demonstrate the ability to:
+a. construct simple electrical and optical systems,
+b. make meaningful measurements using basic electrical and optical measuring devices such as
+ammeters, voltmeters, oscilloscopes, and spectrometers
+c. manipulate the collected data using basic error theories,
+d. report the outcome of the experiment, and
+e. explain the results physically.
+Laboratory reports
+III. OUTLINE OF SUBJECT MATTER (Topics are detailed enough to enable a qualified instructor to determine

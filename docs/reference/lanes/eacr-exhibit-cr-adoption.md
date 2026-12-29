@@ -36,6 +36,8 @@ Geography*. Guard: `tests/exhibit_names_survive_spacing_test.py`. **Left, small:
 among MAP's titles of today, so a corrected title loses some evidence there and never its name
 (`kb/_sweep_exhibit_titles.py`, `kb/exhibit_name_check.py`, `kb/_build_standards_rename_plan.py`).
 
+**The Exhibits list, December 29** (Sam: `r-exhibits-view-six-changes-sam-2026-12-29`, `r-past-exhibit-names-are-a-record-sam-2026-12-29`; [#5771](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5771)). The filters stand in two menus that take several picks, *Show* and *CPL type*; AI Assist is a button beside Curate; each title shows its common subject, saved on the title or read from the courses that give credit (3,167 of 3,192 have one); the details put short facts on one line. *Past names* is a record with nothing to do, and each names the exhibit in use today. A certification's name with a colon after its code is read as the name a person kept, so *Waiting for a rename* went from 23 to 2.
+
 **NEXT, curation: twelve spellings lead to two credentials today.** A person picks the one credential for each. The
 database already keeps one credential for each exhibit, so no student counts twice. Counted December 28 over the files on
 `main`; MAP carries the first eight as titles today, and not the last four.

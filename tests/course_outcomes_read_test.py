@@ -964,6 +964,39 @@ def _():
     assert (got["outcomes"], got["maps_to"], got["shape"]) == (["Weld a joint."], ["ILO 1"], "paragraph"), got
 
 
+# (the line as printed, the course it stands on, what is left of it). S880, 2026-12-29: about 3,200 live lists open each
+# outcome with its own label, and a page that numbers the outcomes prints it twice.
+LABELED = [
+    ("ACCT 120 SLO1 - Post entries", "ACCT 120", "Post entries"), ("CSLO # 2. Weigh evidence", "HIST 1", "Weigh evidence"),
+    ("CSLO 2: CSLO 1: Write", "ENGL 1", "Write"), ("ES\xa0121\xa0SLO1 - Name the parts", "ES 121", "Name the parts"),
+    ("ELDV\xa07300 SLO1 - Read a map", "ELDV 7300", "Read a map"), ("Art 105,\xa0SLO 1: Draw a form", "ART 105", "Draw a form"),
+    ("MAT_138 SLO2 _ Solve for x", "MAT 138", "Solve for x"), ("NC SLO1: Speak up", "ESL 902", "Speak up"),
+    ("NURS166 SLO2 - 2.\tIntegrate care", "NURS 166", "Integrate care"), ("VOCE 7310 SLO1 - Greet a guest", "ECSN 7310", "Greet a guest"),
+    ("ENG181/CIS181 SLO 1 - Draft a page", "CIS 181", "Draft a page"), ("Student Learning Outcome 3: Compare plans", "BUS 1", "Compare plans"),
+    # and these stay: a sentence, a range, another course's number, an objective's own numbering
+    ("SLO 1 and 2 are met", "MATH 1", None), ("Outcome 1 - 3: Students add", "MATH 1", None),
+    ("ACCT110 SLO1 - Post entries", "ACCT 105", None), ("Use the snake_case names of files", "CIS 1", None),
+    ("Objective 1a: Name the parts", "BIO 1", None), ("Outcomes of a trial are weighed", "LAW 1", None),
+]
+
+
+@check("the label before an outcome leaves its line; a sentence, a range and another course's number stay as printed")
+def _():
+    import _course_outcomes_headings as headings
+    wrong = []
+    for line, code, left in LABELED:
+        n, _ = headings.label_end(line, code)
+        if line[n:] != (line if left is None else left):
+            wrong.append((line, line[n:]))
+    assert not wrong, wrong
+    row = {"code": "ACCT 120", "outcomes": ["ACCT 120 SLO1 - Post entries", "SLO2:", "Close the books"], "groups": []}
+    cut = headings.settle_lists(dict(row))
+    assert cut["outcomes"] == ["Post entries", "Close the books"] and len(cut["labels_off"]["slo"]) == 2, cut
+    other = headings.settle_lists({"code": "ACCT 105", "outcomes": ["ACCT110 SLO1 - Post entries"], "groups": []})
+    assert other["outcomes"] == ["ACCT110 SLO1 - Post entries"] and other["other_course_labels"], other
+    assert headings.other_course_marks(None, None) == (75, ["label_names_another_course"])
+
+
 @check("a course page whose objectives ran on into its SLOs files each list with its own lines (College of the Siskiyous)")
 def _():
     # ECONC 2001 prints "SLO:" and four outcomes after its objectives, and its Requisites card prints another course's
@@ -1651,6 +1684,46 @@ def _():
         assert "row %d holds an outcome and would leave the table" % bent["deleted"][0]["row"]["id"] in fix.problems(bent, up, undo)
         compared, later, differs = fix.load_problems(rec, fix.FOLDERS)
         assert not differs and compared == declared[0] and not later, (compared, later, differs[:3])
+
+
+@check("the outcome-labels migration, its two undo files and its receipt agree line by line, and nothing but a label leaves a line")
+def _():
+    fix = module("labels_fix", "kb", "_outcome_labels_fix.py")
+    load = lambda p: open(os.path.join(fix.ROOT, p), encoding="utf-8").read()
+    rec = json.loads(load(fix.RECEIPT))
+    up, undo = load(fix.FORWARD), [load(x) for x in fix.UNDO]
+    assert not fix.problems(rec, up, undo), fix.problems(rec, up, undo)[:3]
+    declared = [int(re.match(r"-- declared-rows: public\.course_outcomes (\d+)\n", x).group(1)) for x in [up] + undo]
+    assert declared[0] == len(rec["updated"]) == sum(declared[1:]), declared
+    # No file is larger than the largest the runner has applied (474,994 bytes).
+    assert max(len(x.encode()) for x in [up] + undo) < 475000, [len(x) for x in [up] + undo]
+    # The check itself fails on a label that is not one, on a changed count and on a changed file.
+    bent = json.loads(json.dumps(rec))
+    e = next(x for x in bent["updated"] if any(x["cuts"]))
+    k = next(i for i, n in enumerate(e["cuts"]) if n)
+    e["heads"][k] = "x" * e["cuts"][k]
+    assert "row %d: something other than a label would leave" % e["id"] in fix.problems(bent, up, undo), e["id"]
+    e["heads"][k] = "SLO"
+    e["cuts"][k] += 4
+    assert "row %d: a label and its count differ" % e["id"] in fix.problems(bent, up, undo), e["id"]
+    assert fix.problems(rec, up, [undo[0].replace("the", "a", 1), undo[1]]) == ["%s is not the file the receipt gives" % fix.UNDO[0]]
+
+
+@check("the outcome-labels plan takes labels off, flags a list that names another course, and holds a list its SQL has no answer for")
+def _():
+    fix = module("labels_plan", "kb", "_outcome_labels_fix.py")
+
+    def row(i, code, lines, **more):
+        return {**dict.fromkeys(fix.COLUMNS), "id": i, "college": "Mission College", "course_code": code, "outcomes": lines,
+                "shape": "list", "fingerprint": reader.fingerprint(lines), "kind": "slo", **more}
+    p = fix.plan([row(1, "WELD 10", ["SLO 1: Weld a joint.", "SLO 2:", "SLO 3: Cut a plate."]),
+                  row(2, "WELD 10", ["WELD 11 SLO1 - Weld a joint.", "SLO 2: Cut a plate."], confidence=90),
+                  row(3, "WELD 10", ["SLO 1:"]), row(4, "WELD 10", ["Weld a joint."]),
+                  row(5, "WELD 10", ["SLO 1:", "SLO 2: Cut a plate."], maps_to=["ILO 1", None])])
+    assert [(e["id"], e["heads"]) for e in p["updated"]] == [(1, ["SLO 1: ", "SLO 2:", "SLO 3: "]), (2, ["", "SLO 2: "])], p["updated"]
+    assert p["updated"][0]["whole"] and p["updated"][0]["to"] == reader.fingerprint(["Weld a joint.", "Cut a plate."])
+    assert p["updated"][1]["marks"] == {"before": [90, None], "after": [75, ["label_names_another_course"]]}, p["updated"][1]
+    assert sorted(p["left"].values()) == [1, 1, 1], p["left"]
 
 
 @check("the outcome-rows plan names each row it changes, deletes or leaves, and stops at a case its SQL has no answer for")

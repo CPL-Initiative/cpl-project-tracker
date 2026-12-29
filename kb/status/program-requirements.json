@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-29T15:19:36Z",
+  "written_at": "2026-12-29T17:11:18Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "The next colleges' catalogs, then more course outcomes",
-    "text": "Programs with no catalog record are read against each college's current catalog. As of December 29, 1,614 of 20,282 active programs have none, and most of those are not in their college's catalog. 56 records at Butte, Gavilan, El Camino and Fresno City come next, and outcomes at Mt. San Antonio, Santa Rosa, Cerritos and other colleges follow. Each load is read back on the live site."
+    "title": "The next colleges' catalogs, then cleaner outcome lists",
+    "text": "Programs with no catalog record are read against each college's current catalog. As of December 29, 1,558 of 20,282 active programs have none, and most of those are not in their college's catalog. Seven colleges are being read now. Next, the label a college prints before each outcome leaves about 3,400 lists, and El Camino's outcomes follow. Each load is read back on the live site."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,22 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-29T17:06:00Z",
+      "text": "Learning outcomes show on 1,162 more courses at Santa Rosa and Cerritos, 844 of them in active programs (PRs 5760 and 5763)."
+    },
+    {
+      "at": "2026-12-29T16:50:00Z",
+      "text": "132 courses at five colleges whose own outline prints no outcomes show those of a college in the same district, labeled as that college's (PR 5765)."
+    },
+    {
+      "at": "2026-12-29T16:41:00Z",
+      "text": "56 programs that had no record show with their courses and credit counts: Butte 21, Gavilan 20, El Camino 11 and Fresno City 4 (PR 5749)."
+    },
+    {
+      "at": "2026-12-29T16:30:00Z",
+      "text": "Learning outcomes show on 908 more courses at eleven colleges, 558 of them at Mt. San Antonio (PRs 5757, 5762 and 5772)."
+    },
     {
       "at": "2026-12-29T14:41:00Z",
       "text": "38 programs whose record held no course, or another program's courses, show their own courses and credit counts: 25 colleges (PR 5748)."
@@ -2031,21 +2047,21 @@
         20282
       ],
       "coci": [
-        18668,
+        18724,
         20282
       ],
       "outcomes": {
         "slo": [
-          70329,
+          71607,
           88735
         ],
         "plo": [
-          18668,
+          18724,
           20282
         ]
       },
       "careers": [
-        17701,
+        17757,
         20282
       ]
     }

@@ -1,0 +1,59 @@
+Course Acronym: ATEC
+Course Number: 25
+Descriptive Title: Automotive Electrical Systems
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Note: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+General Education: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+SLO #1 Safety Exam
+Given an in class exam, based on readings, classroom discussions and demonstrations, the
+student will be able to work in the Automotive Shop safely and pass the Automotive
+Safety Exam with 100% accuracy.
+SLO #2 Battery System Test
+The student will be able to test the performance of the automotive battery charging and
+starting systems using the Automotive Battery/ Charging/ Starting Systems Testing lab
+worksheet and manufacturer specifications.
+SLO #3 Engine Condition & Performance
+The student will test and evaluate engine condition and performance using an Engine
+Analyzer / Scanner lab worksheet to manufacturer specifications.
+Course Objectives: 1. Complete a safety test with 100% accuracy.
+2. Service, test and diagnose a lead-acid battery.
+3. Evaluate, service and repair charging systems.
+4. Service, test, evaluate and repair cranking systems.
+5. Diagnose and repair electrical circuits.
+6. Examine electrical components.
+7. Diagnose electrical circuits.
+8. Evaluate an engine using engine analyzers.
+9. Diagnose and repair ignition systems.
+10. Diagnose and repair computer controlled systems.
+11. Evaluate computer controlled components.
+12. Analyze electrical testing data and recommend needed repairs.
+13. Analyze computer controlled engine data and recommend needed repairs.
+Major Topics: I. Course Overview and Safety (3 hours, lecture)
+Effective FALL 2023 Page 1 of 15
