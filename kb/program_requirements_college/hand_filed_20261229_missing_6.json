@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 3,
- "public": 2,
- "not_public": 1,
+ "records": 35,
+ "public": 24,
+ "not_public": 11,
  "refused": [],
- "with_outcomes": 3,
+ "with_outcomes": 35,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_6';",
  "colleges": {
   "pasadena_city": {
@@ -58,8 +58,473 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Pasadena City College\" -f only=03140,22636,22640"
+  },
+  "san_jose_city": {
+   "college": "San Jose City College",
+   "records": [
+    {
+     "control_number": "06188",
+     "title": "Real Estate",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/real-estate-associate-science/",
+     "outcomes": 3,
+     "sha256": "b49ffbd8fbc6cff7f5334546827e8305876028eb545a718631949c3414dfb811"
+    },
+    {
+     "control_number": "06200",
+     "title": "Air Conditioning & Refrigeration",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/air-conditioning-refrigeration-technology-certificate-achievement-level-2/",
+     "outcomes": 7,
+     "sha256": "87086b1c79999e5918dc8ec80dbb7a995a3353711e4138c9a2eb5e9004d03c10"
+    },
+    {
+     "control_number": "08855",
+     "title": "CIS Programming 3",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-associate-science/",
+     "outcomes": 6,
+     "sha256": "49687befc3188dbd9d7819be7336ee4238b0eb1106f15704899b05734de57a20"
+    },
+    {
+     "control_number": "10595",
+     "title": "CIS Network Administration: General Networking 2",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-general-networking-associate-science/",
+     "outcomes": 6,
+     "sha256": "c89f4f6f539aa0ed1f078d8ef78d906bb3e586a3826ae5a164bb3f635f42f756"
+    },
+    {
+     "control_number": "10834",
+     "title": "CIS Programming 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-2/",
+     "outcomes": 6,
+     "sha256": "678502934dec84c6bd7f2533a1842b1d1b6693d63868c7f1c9b3887a411a1bc6"
+    },
+    {
+     "control_number": "10837",
+     "title": "Entry Level Machinist",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/entry-level-machinist-certificate-achievement-level-2/",
+     "outcomes": 4,
+     "sha256": "db0734113fcf0fb73cd02b36a3be49333508da12c84b285d34eab4e88d4a018d"
+    },
+    {
+     "control_number": "10838",
+     "title": "CNC Machine Operator",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-machine-operator-day-accelerated-program-certificate-achievement-level-2/",
+     "outcomes": 4,
+     "sha256": "bc0c2ae0c17137d2afe9f1ecd56111d35285529462b12147b470444660289d48"
+    },
+    {
+     "control_number": "11679",
+     "title": "Web Developer 3",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-associate-science/",
+     "outcomes": 6,
+     "sha256": "055f086cf275b23db3de0d6cbc2d9f29a5e2d8c695c0c1f846db2449a55e9239"
+    },
+    {
+     "control_number": "11849",
+     "title": "Web Developer 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-2/",
+     "outcomes": 6,
+     "sha256": "d648bcfa5e1eaefb3986c93b05c4885150126ead6acb43dee1fdc635f32eedd5"
+    },
+    {
+     "control_number": "13661",
+     "title": "Business Management 3",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/management-associate-science/",
+     "outcomes": 20,
+     "sha256": "858a5bcc09cb1ae10fe06b2da05dc1dbb5b4282fb22938b5fef195dbd140cd70"
+    },
+    {
+     "control_number": "13662",
+     "title": "Business Management 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-2/",
+     "outcomes": 20,
+     "sha256": "8c985fc35e3a63af75d3a89093a476fef08dfafb05cb17bf724f8fa625cf7388"
+    },
+    {
+     "control_number": "13664",
+     "title": "Entrepreneurship 3",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-associate-in-science/",
+     "outcomes": 20,
+     "sha256": "b945fda9ef3aac938e0c3ca6d286ed98db60a9d10e06c17a7d877fff5dc8dd40"
+    },
+    {
+     "control_number": "13665",
+     "title": "Entrepreneurship 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-2/",
+     "outcomes": 20,
+     "sha256": "c48f91de92f6c0430145bae2dce4970dfd7810afdf5ca272bc489d93123b5b9f"
+    },
+    {
+     "control_number": "13667",
+     "title": "Marketing 3",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-associate-science/",
+     "outcomes": 20,
+     "sha256": "cbc6fdb0b1d84088d10ea9a02e69732d539fdf620e56649be70112635c0e704b"
+    },
+    {
+     "control_number": "13668",
+     "title": "Marketing 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-2/",
+     "outcomes": 20,
+     "sha256": "3c29b9216ee33ba7bc5811a5327b330d156a6286329debf57b10b49ec7cf95c2"
+    },
+    {
+     "control_number": "14892",
+     "title": "CIS Network Administration: Microsoft Networks MCSE 2",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcse-associate-science/",
+     "outcomes": 6,
+     "sha256": "59a26e5ffae0682d6f43a9912fa5751ffe05713b686b817abde345b5ae717091"
+    },
+    {
+     "control_number": "14893",
+     "title": "CIS Network Administration: MCSA Level 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcsa-certificate-achievement-level-2/",
+     "outcomes": 6,
+     "sha256": "307bd7c2562ca86e636747c41e61a11e1cfd076fb8d6f49b8a427a1a2502c1fb"
+    },
+    {
+     "control_number": "14894",
+     "title": "CIS Network Administration: UNIX Networks 2",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-associate-science/",
+     "outcomes": 6,
+     "sha256": "1010cff066b28afc646e83cacd73595fc065b39d4b353e93d00d98cf055faf87"
+    },
+    {
+     "control_number": "14895",
+     "title": "CIS Network Administration: CISCO Networks CCNA 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-cisco-networks-ccna-certificate-achievement-level-2/",
+     "outcomes": 6,
+     "sha256": "f03f73cf36b0d41890cc6f3b1165c095ac19055ec8847eab2ae212a98bd411fa"
+    },
+    {
+     "control_number": "15113",
+     "title": "Facilities Maintenance Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-associate-science/",
+     "outcomes": 7,
+     "sha256": "592992c25946e0f14a54ca44ce769a491b436f928e116e278cf5fd867abadd52"
+    },
+    {
+     "control_number": "18738",
+     "title": "Residential Carpentry Technology",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
+     "outcomes": 4,
+     "sha256": "d85930deae6ce8a198d7114b3382ca469ff477cad83c7de30bc68e1a60fa7ded"
+    },
+    {
+     "control_number": "18920",
+     "title": "Air Conditioning & Refrigeration",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/air-conditioning-refrigeration-technology-associate-science/",
+     "outcomes": 6,
+     "sha256": "9cf7deccd038d62ef2ffbc066cc0ad22c653f9dd900a6a278bb6b3f94c3703bc"
+    },
+    {
+     "control_number": "18985",
+     "title": "Esthetics 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/cosmetology/esthetics-certificate-achievement-level-2/",
+     "outcomes": 9,
+     "sha256": "31dbf58e6885acf6ba353e1369ddfc08cc8c4089ee7ae793a70f5fcee51a276c"
+    },
+    {
+     "control_number": "22221",
+     "title": "Business Management 3",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-3/",
+     "outcomes": 20,
+     "sha256": "a1a43403bfcee1c74eebe978fe64f3b9254ce1914d973b1083017ab9d61c4e9c"
+    },
+    {
+     "control_number": "22222",
+     "title": "Entrepreneurship 3",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-3/",
+     "outcomes": 20,
+     "sha256": "ffab53233e20a20eefd7b312d64c3904de86d25bafd9fd653bd1f3aa7705b4bf"
+    },
+    {
+     "control_number": "22223",
+     "title": "Marketing 3",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-3/",
+     "outcomes": 20,
+     "sha256": "4692e1c75b6624fd3f7dfe1f7d4d30bb8e36add519927bb369654b8330114b2e"
+    },
+    {
+     "control_number": "22228",
+     "title": "CIS Programming 3",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-3/",
+     "outcomes": 6,
+     "sha256": "3c0732c732197f00c951e3ad789118cd8e7fb918d8f3b7fcaf3886ee7d78f60d"
+    },
+    {
+     "control_number": "22233",
+     "title": "CIS Network Administration: UNIX Networks",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-certificate-achievement-level-1/",
+     "outcomes": 6,
+     "sha256": "a1492956837ff0ae2309c34a97bc043920a2855dfae8a155082438e8c7a28a8f"
+    },
+    {
+     "control_number": "22234",
+     "title": "CIS Network Administration: Microsoft Networks MCSE 2",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcse-certificate-achievement-level-2/",
+     "outcomes": 6,
+     "sha256": "659a443711eb87bfd43f272b7588fbdbb015673b8be5ffaebd45a420f09a28ee"
+    },
+    {
+     "control_number": "22235",
+     "title": "Web Developer 3",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-3/",
+     "outcomes": 6,
+     "sha256": "8ab01025d42ef583621e65a76dc8729b70fb823fe276f7b5fef294b38b103bf6"
+    },
+    {
+     "control_number": "22236",
+     "title": "Facilities Maintenance Technology",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-certificate-achievement-level-3/",
+     "outcomes": 7,
+     "sha256": "50146307977fa9d004e6fe890a9b2d2d12c5e3fd171cb9d0f7f9859b2368d58f"
+    },
+    {
+     "control_number": "22238",
+     "title": "Machine Technology",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-cad-cam-machinist-certificate-achievement-level-3/",
+     "outcomes": 4,
+     "sha256": "a9f76ed9e1c16ee8d9b1a0760ba9dca9ff7d073292673589c95a95acee81d630"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"San Jose City College\" -f only=06188,06200,08855,10595,10834,10837,10838,11679,11849,13661,13662,13664,13665,13667,13668,14892,14893,14894,14895,15113,18738,18920,18985,22221,22222,22223,22228,22233,22234,22235,22236,22238"
   }
  },
- "at_or_over_public_line": 2,
+ "at_or_over_public_line": 24,
  "held_from_public_by_flag": 0
 }

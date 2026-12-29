@@ -57,8 +57,8 @@ Education (41) that had no record and that its 2026-27 catalog prints. Glendale'
 own title and award, so it has no record here. All 82 carry their verdict in
 kb/reference/programs/catalog_check_round_s880d_2026-12-29.json.
 
-THE BATCH MISSING_6 (S880, the same ask at four more colleges) holds the programs of Pasadena (33) that had no record and
-that its 2026-27 catalog prints. All 33 carry their verdict in
+THE BATCH MISSING_6 (S880, the same ask at four more colleges) holds the programs of Pasadena and San Jose City (33
+each) that had no record and that their 2026-27 catalogs print. All 66 carry their verdict in
 kb/reference/programs/catalog_check_round_s880f_2026-12-29.json. Its records are read again, word for word, by
 tests/missing_records_s880f_test.py.
 
@@ -118,7 +118,7 @@ MISSING_2 = "hand_filed_20261228_missing_2"
 MISSING_3 = "hand_filed_20261229_missing_3"
 # The ones of San Diego College of Continuing Education's 41 missing programs whose current catalog prints them (S880).
 MISSING_4 = "hand_filed_20261229_missing_4"
-# The ones of Pasadena's 33 missing programs whose current catalog prints them (S880).
+# The ones of Pasadena's and San Jose City's 33 missing programs each whose current catalog prints them (S880).
 MISSING_6 = "hand_filed_20261229_missing_6"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}

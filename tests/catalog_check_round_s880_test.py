@@ -7,7 +7,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
   kb/reference/programs/catalog_check_round_s880b_2026-12-28.json   Ohlone (48) and Mt. San Antonio (45)
   kb/reference/programs/catalog_check_round_s880c_2026-12-29.json   Golden West and Los Angeles Southwest (41 each)
   kb/reference/programs/catalog_check_round_s880d_2026-12-29.json   Glendale and San Diego Continuing Education (41 each)
-  kb/reference/programs/catalog_check_round_s880f_2026-12-29.json   Pasadena (33); its words: tests/missing_records_s880f_test.py
+  kb/reference/programs/catalog_check_round_s880f_2026-12-29.json   Pasadena and San Jose City (33 each); the words of its
+      records: tests/missing_records_s880f_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -68,6 +69,7 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "glendale_community": re.compile(r"259 program headings"),
     "san_diego_of_continuing_education": re.compile(r"114 certificate headings|a Certificate of Completion \(PDF pp?\.\d"),
     "pasadena_city": re.compile(r"list of 265 programs|under another title"),
+    "san_jose_city": re.compile(r"A to Z list"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -191,9 +193,10 @@ PINS = {
         "answers": {"a": 13, "b": 8, "c": 61}, "freed": ["35140", "39774"], "own_gap": [], "renames": [], "batch": HF.MISSING_4,
         "records": 13, "public": 13, "replaced": []},
     "catalog_check_round_s880f_2026-12-29.json": {
-        "colleges": {"Pasadena City College": 33}, "answers": {"a": 3, "b": 7, "c": 23}, "freed": [],
+        "colleges": {"Pasadena City College": 33, "San Jose City College": 33}, "answers": {"a": 35, "b": 8, "c": 23},
+        "freed": ["08855", "10834", "11679", "13661", "13664", "13667", "14892", "14893", "14895", "22228", "22233", "22234"],
         "own_gap": [],
-        "renames": ["03163", "22652", "33408", "33409", "33559", "33696", "41034"], "batch": HF.MISSING_6, "records": 3, "public": 2,
+        "renames": ["03163", "22652", "33408", "33409", "33559", "33696", "41034"], "batch": HF.MISSING_6, "records": 35, "public": 24,
         "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")

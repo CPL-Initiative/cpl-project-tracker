@@ -1,0 +1,381 @@
+{
+ "college": "San Jose City College",
+ "control_number": "13661",
+ "shape": "degree",
+ "title": "Business Management 3",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/management-associate-science/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 19,
+   "codes": [
+    "ACCTG101",
+    "ACCTG20",
+    "ACCTG21",
+    "BUS112",
+    "BUS113",
+    "BUS120",
+    "BUS124",
+    "BUS126",
+    "BUS135",
+    "BUS60",
+    "BUS68",
+    "BUS71",
+    "BUS82",
+    "CIS41",
+    "ECON10A",
+    "ECON10B",
+    "ENGL1B",
+    "MATH61",
+    "STATC1000"
+   ],
+   "flagged": [
+    "ACCTG101",
+    "ACCTG20",
+    "ACCTG21",
+    "BUS112",
+    "BUS113",
+    "BUS120",
+    "BUS124",
+    "BUS126",
+    "BUS135",
+    "BUS60",
+    "BUS68",
+    "BUS71",
+    "BUS82",
+    "CIS41",
+    "ECON10A",
+    "ECON10B",
+    "ENGL1B",
+    "MATH61",
+    "STATC1000"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    40.0
+   ],
+   "stated": [
+    36.0,
+    40.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     63.0,
+     67.0
+    ],
+    "stated": [
+     63.0,
+     67.0
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     27.0
+    ],
+    "why": []
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 20,
+   "courses": 0,
+   "count": 20,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Business - Management - Associate in Science",
+   "measure": "units",
+   "total_units": {
+    "min": 36,
+    "max": 40
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 63,
+    "max": 67
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 27
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify the purpose of business and its functional objectives.",
+    "Explain fundamental business structure and basic organizational responsibilities.",
+    "Apply an understanding and working knowledge of basic business terminologies.",
+    "Demonstrate familiarity with basic elements of managing a small business or its components.",
+    "Describe various business functions in order to prepare for employment in business or to prepare for advancement into upper division course work.",
+    "Interpret and communicate findings of financial information for management, investors, clients, stakeholders, and other interested users.",
+    "Demonstrate the basic applications of presentation, advertising, and promotion which emphasize integrated marketing communication to a diverse audience.",
+    "Practice effective written and oral skills in explaining solutions to practical business problems.",
+    "Provide an intelligent interpretation of and show a proper use of business statements.",
+    "Explain how legal concepts are sustained by the various laws and regulations affecting business, managers, employees, investors, customers, and suppliers.",
+    "Identify key issues, research relevant data, and show evidence of analytical thinking about possible solution for business opportunities and problems.",
+    "Demonstrate the ability to work and interact effectively with individuals of differing interests, genders, orientations, backgrounds, professions and laws in a global environment.",
+    "Examine the impacts of solutions to economic, ethical, and legal dilemmas presented with working in the international marketplace.",
+    "Explain the importance of the practice high ethical standards in all contacts with various stakeholders by all members of the business community.",
+    "Demonstrate how to develop, recognize, and practice high ethical standards in all contacts with various stakeholders which maintain equity and implement fair business practices.",
+    "Analyze the inter-relationship of legal, ethical, social, and philanthropic efforts of a business as it relates to the business products, services and activities.",
+    "Collect, classify, and record data used to create intelligent information for business decision making.",
+    "Show familiarity with applications of technology in the communication and marketing of business products or services.",
+    "Create and produce documentable solutions to business problems and challenges.",
+    "Prepare reports and papers consistent with the goals and objectives of marketing communication in a proper format"
+   ],
+   "careers": [
+    "Entry-Level Supervisor"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 071",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 082",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 135",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 041",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Complete one of the following courses",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "ACCTG 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ACCTG 101",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus an additional 18-20 units from the following",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 20
+    },
+    "courses": [
+     {
+      "code": "ACCTG 021",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 068",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 124",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON 010A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON 010B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 001B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 061",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS 060",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page says: 'Students may take STAT C1000 or BUS 060, but not both'.",
+   "The degree also asks for two courses for the U.S. History, Constitution, and American Ideals Requirement (US-1, US-2, and US-3). The page prints no units for them."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_6",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.sjcc.edu/degrees-certificates/business/management-associate-science/",
+  "retrieved": "2026-12-28 22:52-23:01 PT",
+  "match_confidence": 95,
+  "match_why": "the page's heading prints the state's title (Business - Management - Associate in Science) with the award and its level; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-6-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52466978463 and 52467824847",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "85829dfdba9aafb7abcc133143c798d2a484ec7e9410908ce04250b9d77b43d0",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

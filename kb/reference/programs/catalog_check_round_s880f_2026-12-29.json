@@ -2,7 +2,7 @@
  "round": "catalog-check-s880f-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Pasadena City College (33) that held no catalog record on 2026-12-29 (the database's list, read at 06:43 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Pasadena City College (33) and San Jose City College (33) that held no catalog record on 2026-12-29 (the database's list, read at 06:43 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,13 +19,19 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "The batch's own load closes no tracked row. Pasadena's verdicts answer its five programs on hunt-programs-i1read-pasadena-butte-nothing-to-send (10335, 32764, 33408, 33409 and 33414): the catalog prints none of them.",
+ "when_loaded": "The batch's own load closes no tracked row. Pasadena's verdicts answer its five programs on hunt-programs-i1read-pasadena-butte-nothing-to-send (10335, 32764, 33408, 33409 and 33414): the catalog prints none of them. San Jose City's records answer three of its rows once they are loaded: hunt-programs-i1read-sanjosecity-no-text (its 13 pinned programs, 06200, 08863 and 18738 among them), hunt-programs-sjcc-18738-only-refused-s796n (18738) and the seven San Jose City programs of hunt-programs-s796n-lookup-found-unfiled-by-rule.",
  "colleges": {
   "Pasadena City College": {
    "slug": "pasadena_city",
    "programs": 33,
    "catalog": "https://curriculum.pasadena.edu/",
    "index_read": "the catalog's list of programs, 265 credit and noncredit together (https://curriculum.pasadena.edu/academic-programs/); its site map, 539 addresses of which 272 are program pages; its noncredit division page; every page a program of the list could be, with the pages of the departments and sections that name them; its degree and transfer requirements and its addendum"
+  },
+  "San Jose City College": {
+   "slug": "san_jose_city",
+   "programs": 33,
+   "catalog": "https://catalog.sjcc.edu/",
+   "index_read": "the catalog's A to Z list of degrees and certificates (https://catalog.sjcc.edu/degrees-certificates/), headed 2026-2027 EDITION, which links the page of each program; its site map, 379 addresses; the page of each of the 33 programs and of the departments that name them; one address of the site map, the A.S. of Alcohol and Drug Studies, answers 404"
   }
  },
  "reads": [
@@ -50,28 +56,50 @@
    "sha256": "7c9e03a4f2991ccc",
    "pages": 39,
    "how": "39 pages: the list of programs row by row, the program pages the 33 could be, their departments and sections, one noncredit course page, the degree and transfer requirements and the catalog's addendum."
+  },
+  {
+   "run": "52466978463",
+   "plan": [
+    "kb/college_reads/san_jose_city_missing_programs_s880.json"
+   ],
+   "college": "San Jose City College",
+   "url": "https://catalog.sjcc.edu/sitemap.xml",
+   "sha256": "b119c22bc7a624ce",
+   "pages": 3,
+   "how": "3 pages: the catalog's opening page, its site map and its A to Z list of degrees and certificates."
+  },
+  {
+   "run": "52467824847",
+   "plan": [
+    "kb/college_reads/san_jose_city_missing_programs_s880_pages.json"
+   ],
+   "college": "San Jose City College",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/real-estate-associate-science/",
+   "sha256": "baea4d6e4b61374f",
+   "pages": 46,
+   "how": "46 pages, one of them a 404: the program pages of the 33, their departments, the page of certificates of achievement, the credit for prior learning table and the course lists of Machine Technology and Accounting."
   }
  ],
  "totals": {
-  "programs": 33,
+  "programs": 66,
   "answers": {
-   "a": 3,
-   "b": 7,
+   "a": 35,
+   "b": 8,
    "c": 23
   },
   "verdicts": {
-   "CLOSE": 1,
-   "EXACT": 2,
-   "NOT LISTED": 30
+   "CLOSE": 11,
+   "EXACT": 24,
+   "NOT LISTED": 31
   },
   "letters": {
    "A": 4,
-   "D": 18,
+   "D": 19,
    "E": 1,
-   "R": 8,
-   "none": 2
+   "R": 18,
+   "none": 24
   },
-  "records_filed": 3,
+  "records_filed": 35,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -95,6 +123,26 @@
      "none": 2
     },
     "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "San Jose City College": {
+    "programs": 33,
+    "answers": {
+     "a": 32,
+     "b": 1
+    },
+    "verdicts": {
+     "CLOSE": 10,
+     "EXACT": 22,
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1,
+     "R": 10,
+     "none": 22
+    },
+    "records_filed": 32,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -1449,6 +1497,1277 @@
     "url": "https://curriculum.pasadena.edu/academic-programs/library/archives-digital-collections-assistant-cert-achievement/",
     "shared_courses": 4,
     "listed_courses": 4
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "06188",
+   "title": "Real Estate",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/real-estate-associate-science/",
+     "status": 200,
+     "sha256": "baea4d6e4b61374f"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/real-estate-associate-science/",
+   "evidence": "The catalog's A to Z list prints 'Real Estate - Associate in Science', and the program's page prints its requirements: 17 courses named, 33-37 units and 3 outcomes. It prints every course the state lists: Financial Accounting, Bookkeeping for Small Business and Real Estate Appraisal by title, and the two economics courses by an older number, ECON 010A and ECON 010B, with no title.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/06188.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "06200",
+   "title": "Air Conditioning & Refrigeration",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/air-conditioning-refrigeration-technology-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "dac4c8b55568cbce"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/air-conditioning-refrigeration-technology-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'Air Conditioning and Refrigeration Technology - Certificate of Achievement Level 2'. Its page prints 5 courses named, 20.5 units and 7 outcomes. The page's title holds one word more than the state's. The Level 3 certificate holds its own record (18921). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "Air Conditioning and Refrigeration Technology - Certificate of Achievement Level 2",
+   "our_title": "Air Conditioning & Refrigeration",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/06200.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "08855",
+   "title": "CIS Programming 3",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-associate-science/",
+     "status": 200,
+     "sha256": "34bfd14cd339687b"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/",
+     "status": 200,
+     "sha256": "0d83bbde36c91406"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-associate-science/",
+   "evidence": "The catalog's A to Z list prints 'CIS - Computer Programming - Associate in Science', and the program's page prints its requirements: 33 courses named, 36 units and 6 outcomes. The department's page names it as the state does: 'The CIS Programming certificate and degree program'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/08855.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "08863",
+   "title": "Alcohol & Drug Studies",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/alcohol-drug-studies/alcohol-and-drug-studies-associate-in-science/",
+     "status": 404,
+     "sha256": null
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/alcohol-drug-studies/",
+     "status": 200,
+     "sha256": "0757bdf19cfa2abf"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/",
+   "evidence": "The catalog's A to Z list has no 'Alcohol & Drug Studies' as an A.S. Degree. It prints one degree of the title, 'Alcohol and Drug Studies - Associate in Arts', which holds its own record (10540). The department's page still names 'Alcohol and Drug Studies - Associate in Science', and that address answers 404. The state's program course file calls the program itself Inactive.",
+   "state_courses": {
+    "listed": 14,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "printed_under": [
+    {
+     "cn": "10540",
+     "title": "Alcohol & Drug Studies",
+     "award": "A.A. Degree",
+     "url": "https://catalog.sjcc.edu/degrees-certificates/alcohol-drug-studies/alcohol-drug-studies-associate-arts/"
+    }
+   ]
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "10595",
+   "title": "CIS Network Administration: General Networking 2",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-general-networking-associate-science/",
+     "status": 200,
+     "sha256": "f17aef5bf37bac8e"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-general-networking-associate-science/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'CIS - General Networking - Associate in Science'. Its page prints 33 courses named, 35 units and 6 outcomes. The page calls the program 'The CIS Network Administration certificate and degree programs', the words the state's title opens with. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "CIS - General Networking - Associate in Science",
+   "our_title": "CIS Network Administration: General Networking 2",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/10595.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "10834",
+   "title": "CIS Programming 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "4afa0bb3dc8fc879"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/",
+     "status": 200,
+     "sha256": "0d83bbde36c91406"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints 'Computer Information Systems: Computer Programming - Certificate of Achievement Level 2', and the program's page prints its requirements: 6 courses named, 18 units and 6 outcomes. The department's page names it as the state does: 'The CIS Programming certificate and degree program'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/10834.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "10837",
+   "title": "Entry Level Machinist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/entry-level-machinist-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "d2d7045839a8f8dc"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/entry-level-machinist-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints 'Machine Technology: Entry Level Machinist - Certificate of Achievement Level 2', and the program's page prints its requirements: 13 courses named, 18 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/10837.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "10838",
+   "title": "CNC Machine Operator",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-machine-operator-day-accelerated-program-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "cb48aadd7b8e23f3"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-machine-operator-day-accelerated-program-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints 'Machine Technology: CNC Machine Operator - Certificate of Achievement Level 2', and the program's page prints its requirements: 4 courses named, 18 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/10838.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "11679",
+   "title": "Web Developer 3",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-associate-science/",
+     "status": 200,
+     "sha256": "dd8a71d735516788"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-associate-science/",
+   "evidence": "The catalog's A to Z list prints 'CIS - Web Developer - Associate in Science', and the program's page prints its requirements: 13 courses named, 36 units and 6 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/11679.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "11849",
+   "title": "Web Developer 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "5fdf6b19f480babd"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints 'Computer Information Systems: Web Developer - Certificate of Achievement Level 2', and the program's page prints its requirements: 6 courses named, 18 units and 6 outcomes. The 2 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/11849.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "13661",
+   "title": "Business Management 3",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-associate-science/",
+     "status": 200,
+     "sha256": "1a289df50ab42262"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-associate-science/",
+   "evidence": "The catalog's A to Z list prints 'Business - Management - Associate in Science', and the program's page prints its requirements: 19 courses named, 36-40 units and 20 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/13661.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "13662",
+   "title": "Business Management 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "927b719fc496b739"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints 'Business: Management - Certificate of Achievement Level 2', and the program's page prints its requirements: 7 courses named, 18-20 units and 20 outcomes. The 2 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/13662.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "13664",
+   "title": "Entrepreneurship 3",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-associate-in-science/",
+     "status": 200,
+     "sha256": "8001bfb36f0e0431"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-associate-in-science/",
+   "evidence": "The catalog's A to Z list prints 'Business - Entrepreneurship - Associate in Science', and the program's page prints its requirements: 19 courses named, 36-40 units and 20 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/13664.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "13665",
+   "title": "Entrepreneurship 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "8d04311d45cb1397"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints 'Business: Entrepreneurship - Certificate of Achievement Level 2', and the program's page prints its requirements: 7 courses named, 18-20 units and 20 outcomes. The 2 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/13665.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "13667",
+   "title": "Marketing 3",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-associate-science/",
+     "status": 200,
+     "sha256": "dec58bda583bfcd0"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-associate-science/",
+   "evidence": "The catalog's A to Z list prints 'Business - Marketing - Associate in Science', and the program's page prints its requirements: 19 courses named, 36-40 units and 20 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/13667.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "13668",
+   "title": "Marketing 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "0844f5b0492a46fc"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints 'Business: Marketing - Certificate of Achievement Level 2', and the program's page prints its requirements: 7 courses named, 18-20 units and 20 outcomes. The 2 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/13668.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "14892",
+   "title": "CIS Network Administration: Microsoft Networks MCSE 2",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcse-associate-science/",
+     "status": 200,
+     "sha256": "4be7c33e48a6ffd9"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcse-associate-science/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'CIS - MCSE - Associate in Science'. Its page prints 33 courses named, 35 units and 6 outcomes. The page calls the program 'The CIS Network Administration certificate and degree programs', the words the state's title opens with. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "CIS - MCSE - Associate in Science",
+   "our_title": "CIS Network Administration: Microsoft Networks MCSE 2",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/14892.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "14893",
+   "title": "CIS Network Administration: MCSA Level 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcsa-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "80867a64e19698a5"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcsa-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'Computer Information Systems: MCSA - Certificate of Achievement Level 2'. Its page prints 10 courses named, 15-18 units and 6 outcomes. The page calls the program 'The CIS Network Administration certificate and degree programs', the words the state's title opens with. Its lists come to 18 units where it prints 15-18. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "Computer Information Systems: MCSA - Certificate of Achievement Level 2",
+   "our_title": "CIS Network Administration: MCSA Level 2",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/14893.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "14894",
+   "title": "CIS Network Administration: UNIX Networks 2",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-associate-science/",
+     "status": 200,
+     "sha256": "0f9f3af12580dec4"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-associate-science/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'CIS - UNIX Networks - Associate in Science'. Its page prints 33 courses named, 35 units and 6 outcomes. The page calls the program 'The CIS Network Administration certificate and degree programs', the words the state's title opens with. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "CIS - UNIX Networks - Associate in Science",
+   "our_title": "CIS Network Administration: UNIX Networks 2",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/14894.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "14895",
+   "title": "CIS Network Administration: CISCO Networks CCNA 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-cisco-networks-ccna-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "01561a23b70c0e0c"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-cisco-networks-ccna-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'Computer Information Systems: CCNA - Certificate of Achievement Level 2'. Its page prints 33 courses named, 18 units and 6 outcomes. The page calls the program 'The CIS Network Administration certificate and degree programs', the words the state's title opens with. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "Computer Information Systems: CCNA - Certificate of Achievement Level 2",
+   "our_title": "CIS Network Administration: CISCO Networks CCNA 2",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/14895.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "15113",
+   "title": "Facilities Maintenance Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-associate-science/",
+     "status": 200,
+     "sha256": "6c6a85e127070ede"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/",
+     "status": 200,
+     "sha256": "780a41b48d876b3f"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-associate-science/",
+   "evidence": "The catalog's A to Z list prints 'Facilities Maintenance - Associate in Science', and the program's page prints its requirements: 13 courses named, 40 units and 7 outcomes. The department's page names it as the state does: the college 'offers a certificate and an Associate in Science (AS) in Facilities Maintenance Technology'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/15113.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "18738",
+   "title": "Residential Carpentry Technology",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
+     "status": 200,
+     "sha256": "165ec6f45b38b508"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
+   "evidence": "The catalog's A to Z list prints 'Construction technology: Residential Carpentry Technology - Certificate of Achievement Level 1', and the program's page prints its requirements: 4 courses named, 9 units and 4 outcomes. The state's list is an older one: 15 of its 19 courses are inactive. Of the 4 active ones the page prints one, CNSTR 110 Building Information Modeling (BIM) 101; it also prints Residential Construction Framing, which the state lists as inactive.",
+   "state_courses": {
+    "listed": 19,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/18738.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "18920",
+   "title": "Air Conditioning & Refrigeration",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/air-conditioning-refrigeration-technology-associate-science/",
+     "status": 200,
+     "sha256": "c52feda59a16b601"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/air-conditioning-refrigeration-technology/air-conditioning-refrigeration-technology-associate-science/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'Air Conditioning and Refrigeration Technology - Associate in Science'. Its page prints 19 courses named, 31.5-32 units and 6 outcomes. The page's title holds one word more than the state's, and this is the department's one degree. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "Air Conditioning and Refrigeration Technology - Associate in Science",
+   "our_title": "Air Conditioning & Refrigeration",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/18920.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "18985",
+   "title": "Esthetics 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/cosmetology/esthetics-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "096c8470d5fec07f"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/cosmetology/esthetics-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints 'Esthetics - Certificate of Achievement Level 2', and the program's page prints its requirements: 2 courses named, 22 units and 9 outcomes. The 2 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/18985.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22221",
+   "title": "Business Management 3",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-3/",
+     "status": 200,
+     "sha256": "f358fef56508e7f0"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/course-descriptions-information/course-descriptions/acctg/",
+     "status": 200,
+     "sha256": "17fce9e46c73f688"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-3/",
+   "evidence": "The catalog's A to Z list prints 'Business: Management - Certificate of Achievement Level 3', and the program's page prints its requirements: 13 courses named, 30-34 units and 20 outcomes. The 3 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22221.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22222",
+   "title": "Entrepreneurship 3",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-3/",
+     "status": 200,
+     "sha256": "f34d67b38b057668"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-3/",
+   "evidence": "The catalog's A to Z list prints 'Business: Entrepreneurship - Certificate of Achievement Level 3', and the program's page prints its requirements: 13 courses named, 30-34 units and 20 outcomes. The 3 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22222.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22223",
+   "title": "Marketing 3",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-3/",
+     "status": 200,
+     "sha256": "5673a36dbcaeb354"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/course-descriptions-information/course-descriptions/acctg/",
+     "status": 200,
+     "sha256": "17fce9e46c73f688"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-3/",
+   "evidence": "The catalog's A to Z list prints 'Business: Marketing - Certificate of Achievement Level 3', and the program's page prints its requirements: 13 courses named, 30-34 units and 20 outcomes. The 3 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22223.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22228",
+   "title": "CIS Programming 3",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-3/",
+     "status": 200,
+     "sha256": "5454879e700bde9c"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/",
+     "status": 200,
+     "sha256": "0d83bbde36c91406"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-computer-programming-certificate-achievement-level-3/",
+   "evidence": "The catalog's A to Z list prints 'Computer Information Systems: Computer Programming - Certificate of Achievement Level 3', and the program's page prints its requirements: 33 courses named, 30 units and 6 outcomes. The department's page names it as the state does: 'The CIS Programming certificate and degree program'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22228.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22233",
+   "title": "CIS Network Administration: UNIX Networks",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-certificate-achievement-level-1/",
+     "status": 200,
+     "sha256": "1d865800a0da1ac3"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-unix-networks-certificate-achievement-level-1/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'Computer Information Systems: UNIX Networks - Certificate of Achievement Level 1'. Its page prints 33 courses named, 18 units and 6 outcomes. The page calls the program 'The CIS Network Administration certificate and degree programs', the words the state's title opens with. Its lists come to 17 units where it prints 18. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "Computer Information Systems: UNIX Networks - Certificate of Achievement Level 1",
+   "our_title": "CIS Network Administration: UNIX Networks",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22233.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22234",
+   "title": "CIS Network Administration: Microsoft Networks MCSE 2",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcse-certificate-achievement-level-2/",
+     "status": 200,
+     "sha256": "7ed9766bca59fd42"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-microsoft-networks-mcse-certificate-achievement-level-2/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'Computer Information Systems: MCSE - Certificate of Achievement Level 2'. Its page prints 11 courses named, 21 units and 6 outcomes. The page calls the program 'The CIS Network Administration certificate and degree programs', the words the state's title opens with. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "Computer Information Systems: MCSE - Certificate of Achievement Level 2",
+   "our_title": "CIS Network Administration: Microsoft Networks MCSE 2",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22234.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22235",
+   "title": "Web Developer 3",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-3/",
+     "status": 200,
+     "sha256": "30da9467c9ae0034"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-information-systems/cis-web-developer-certificate-achievement-level-3/",
+   "evidence": "The catalog's A to Z list prints 'Computer Information Systems: Web Developer - Certificate of Achievement Level 3', and the program's page prints its requirements: 13 courses named, 36 units and 6 outcomes. The 3 in the state's title is the level. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22235.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22236",
+   "title": "Facilities Maintenance Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-certificate-achievement-level-3/",
+     "status": 200,
+     "sha256": "137daf63e2c5ad7d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/",
+     "status": 200,
+     "sha256": "780a41b48d876b3f"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/facilities-maintenance-technology/facilities-maintenance-technology-certificate-achievement-level-3/",
+   "evidence": "The catalog's A to Z list prints 'Facilities Maintenance - Certificate of Achievement Level 3', and the program's page prints its requirements: 13 courses named, 40 units and 7 outcomes. The department's page names it as the state does: the college 'offers a certificate and an Associate in Science (AS) in Facilities Maintenance Technology'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22236.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Jose City College",
+   "slug": "san_jose_city",
+   "cn": "22238",
+   "title": "Machine Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "407719d3d330ef2d"
+    },
+    {
+     "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-cad-cam-machinist-certificate-achievement-level-3/",
+     "status": 200,
+     "sha256": "c2557db6e5c825bb"
+    }
+   ],
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-cad-cam-machinist-certificate-achievement-level-3/",
+   "evidence": "The catalog's A to Z list prints the program under another title, 'Machine Technology: CNC, CAD/CAM Machininist - Certificate of Achievement Level 3'. Its page prints 20 courses named, 33 units and 4 outcomes. The state's title names the department alone. The department prints three certificates; the other two carry the titles of 10837 and 10838, so this one is left. One of its two options comes to 15 units where the page asks for 18. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466978463, 52467824847",
+   "catalog_title": "Machine Technology: CNC, CAD/CAM Machininist - Certificate of Achievement Level 3",
+   "our_title": "Machine Technology",
+   "record": {
+    "batch": "hand_filed_20261229_missing_6",
+    "file": "kb/program_requirements_college/san_jose_city/records/22238.json",
+    "confidence": 65
    }
   }
  ]
