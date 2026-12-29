@@ -194,7 +194,8 @@ INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_on
 # round on disk is left out; every reader takes it whole, and tests/catalog_check_round_s880_test.py names each round.
 #   s880   City College of San Francisco (92) and Skyline (50)
 #   s880b  Ohlone (48) and Mt. San Antonio (45)
-#   s880c  Golden West, Los Angeles Southwest, Glendale and San Diego Continuing Education (41 each)
+#   s880c  Golden West and Los Angeles Southwest (41 each)
+#   s880d  Glendale and San Diego Continuing Education (41 each)
 ROUND_NAME = re.compile(r"^catalog_check_round_(s\d+[a-z]?)_(20\d\d-\d\d-\d\d)\.json$")
 
 

@@ -73,6 +73,16 @@ check(A.set_is_the_programs("1", AS, "Accounting, AS", "Accounting, AS")
       "a set named for the program or named generally is its own; one named for another award or program is not")
 
 
+def filed(day):
+    return {"hand_filed": {"batch": "hand_filed_%s_missing" % day}}
+
+
+check(A.LIVE_RESULT[A.SD]["read_at"].startswith("2026-12-28") and A.filed_after(A.SD, filed("20261229"))
+      and not A.filed_after(A.SD, filed("20261228")) and not A.filed_after(A.SD, {}) and not A.filed_after(A.SD, {"hand_filed": None})
+      and not A.filed_after("a_college_with_no_round", filed("20261229")),
+      "a record filed by hand on a later day than its round was read back live is outside the round; one filed that day, or by no hand, is not")
+
+
 def built(slug):
     with contextlib.redirect_stdout(io.StringIO()):
         return A.plan(slug)
@@ -137,11 +147,14 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
               and all(c >= 85 for u, _f, c in flags if u in EXACT) and all(c <= 85 for u, _f, c in flags if u not in EXACT),
               "%s: a bare flag and a 0-100 confidence on each row; a match that is not exact never stands above one that is" % name)
         check(all(r.get("why") for r in rows if r["rule"] not in EXACT), "%s: each unsure match gives its reason" % name)
-        check(len(rows) + len(skipped) == counts["records"] == len(on_disk) + len(live_only) and all(s["why"] for s in skipped)
+        later, named = {cn for cn, x in on_disk.items() if A.filed_after(slug, x)}, {r["control_number"] for r in rows + skipped}
+        check(len(rows) + len(skipped) == counts["records"] == len(on_disk) - len(later) + len(live_only) and all(s["why"] for s in skipped)
+              and named == set(on_disk) - later | live_only
               and not {r["control_number"] for r in rows} & {s["control_number"] for s in skipped}
               and counts["left_with_none"] == sum(1 for s in skipped if not s["holds"])
               and sum(counts["left_with_none_by_reason"].values()) == counts["left_with_none"],
-              "%s: loaded and left out add up to the college's %d records, each one left out with a reason" % (name, counts["records"]))
+              "%s: loaded and left out add up to the round's %d records, each one left out with a reason; %d filed after it are outside it"
+              % (name, counts["records"], len(later)))
         left = [s for s in skipped if s["control_number"] in on_disk]
         check(all("plo_handover" not in on_disk[s["control_number"]] or on_disk[s["control_number"]]["plo_handover"]["batch"]
                   != A.batch_of(slug) for s in left)

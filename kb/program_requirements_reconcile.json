@@ -4211,7 +4211,7 @@
      "catalog_sources": [
       "college_page_read"
      ],
-     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of High School Equiv Test Preparation (39633, p.164) and the course's own description (p.176) print 'BSICSKL 034ACE - High School Equivalency Test Preparation - A'. The state's file cuts the code at 12 characters, BASICSKILLS0, and gives it the same title, HIGH SCHOOL EQUIVALENCY TEST PREPARATION - A (CCC000630821), for 39633 alone."
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of High School Equiv Test Preparation (39633, p.164) and the course's own description (p.176) print 'BSICSKL 034ACE - High School Equivalency Test Preparation - A'. The state's file cuts the code at 12 characters, BASICSKILLS0, and gives it the same title, HIGH SCHOOL EQUIVALENCY TEST PREPARATION - A (CCC000630821), for 39633 alone. BSICSKL 034BCE is cut to the same code, so the pair is not one to one: the two printed courses stand on one state code, and the score of 39633 counts one course."
     },
     {
      "printed": "BSICSKL 034BCE",
@@ -4223,7 +4223,7 @@
      "catalog_sources": [
       "college_page_read"
      ],
-     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of High School Equiv Test Preparation (39633, p.164) and the course's own description (p.176) print 'BSICSKL 034BCE - High School Equivalency Test Preparation - B'. The state's file cuts the code at 12 characters, BASICSKILLS0, and gives it the same title, HIGH SCHOOL EQUIVALENCY TEST PREPARATION - B (CCC000630822), for 39633 alone."
+     "evidence": "College-page-read run 52430618297, the 2026-27 catalog PDF. The list of High School Equiv Test Preparation (39633, p.164) and the course's own description (p.176) print 'BSICSKL 034BCE - High School Equivalency Test Preparation - B'. The state's file cuts the code at 12 characters, BASICSKILLS0, and gives it the same title, HIGH SCHOOL EQUIVALENCY TEST PREPARATION - B (CCC000630822), for 39633 alone. BSICSKL 034ACE is cut to the same code, so the pair is not one to one: the two printed courses stand on one state code, and the score of 39633 counts one course."
     }
    ],
    "pdf_pages": {
