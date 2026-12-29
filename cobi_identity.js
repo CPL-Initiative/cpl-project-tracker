@@ -189,7 +189,7 @@
     // "Sign in", not "Not unlocked": this chip is the only way into either
     // credential now, so the label has to name the door. The pane says which
     // two doors they are.
-    return { tone: "none", short: "Sign in", text: "Not signed in, and no team phrase held." };
+    return { tone: "none", short: "Sign in", text: "Not signed in" };
   }
   // Remaining life, said plainly. An unknown expiry says so; it must not read
   // as "no expiry", because that is the belief that costs a curator their edit.
@@ -280,15 +280,18 @@
 
     if (!openPane) return;
     var pane = el("div", "cobi-ident-pane open");
-    pane.appendChild(el("div", "cobi-ident-h", "Your access"));
+    // THE LINE THAT KEEPS THIS HONEST, on the heading's hover (Sam, 2026-12-29: method notes leave the face). What a
+    // credential opens is decided per table by RLS, not here, and the two credentials do not nest: a phrase can curate
+    // tables a reviewer sign-in is not required for, and a reviewer reaches tables no phrase does.
+    var head = el("div", "cobi-ident-h", "Your access");
+    head.title = "What each one opens differs by tab. Signing in does not make you a reviewer; that is decided per table.";
+    pane.appendChild(head);
     pane.appendChild(el("p", "cobi-ident-say", g.text));
 
     // ── the magic-link row ──
     var rRow = el("div", "cobi-ident-row");
     rRow.appendChild(el("p", "cobi-ident-lbl", "Magic link"));
-    rRow.appendChild(el("div", null, st.reviewer
-      ? "Signed in as " + (st.reviewer.email || "a reviewer") + "."
-      : "Not signed in as yourself."));
+    if (st.reviewer) rRow.appendChild(el("div", null, "Signed in as " + (st.reviewer.email || "a reviewer")));
     if (st.reviewer) {
       var xl = expiryLine(st.reviewer);
       if (xl) rRow.appendChild(el("div", "cobi-ident-sub", xl));
@@ -322,9 +325,7 @@
     // site scope, which is what the old separation was protecting.
     var pRow = el("div", "cobi-ident-row");
     pRow.appendChild(el("p", "cobi-ident-lbl", "Team phrase"));
-    pRow.appendChild(el("div", null, st.phrase
-      ? "Held on this browser" + (st.phrase.shared ? "." : " (" + st.phrase.slot + ").")
-      : "Not held on this browser."));
+    if (st.phrase) pRow.appendChild(el("div", null, "Held on this browser" + (st.phrase.shared ? "" : " (" + st.phrase.slot + ")")));
     var phraseHost = el("div", "cobi-ident-host");
     pRow.appendChild(phraseHost);
     var TPH = window.CPL_TEAM_PHRASE_HEADER;
@@ -338,12 +339,6 @@
     }
     pane.appendChild(pRow);
 
-    // THE LINE THAT KEEPS THIS HONEST. What a credential opens is decided per
-    // table by RLS, not here, and the two credentials do not nest: a phrase can
-    // curate tables a reviewer sign-in is not required for, and a reviewer
-    // reaches tables no phrase does.
-    pane.appendChild(el("p", "cobi-ident-note",
-      "What each one opens differs by tab — the tab itself will say. Signing in doesn’t make you a reviewer; that’s decided per table."));
     wrap.appendChild(pane);
   }
 

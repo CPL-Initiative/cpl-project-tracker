@@ -1,0 +1,163 @@
+{
+ "college": "Mt. San Jacinto College",
+ "control_number": "24448",
+ "shape": "noncredit",
+ "title": "ESL General",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.msjc.edu/continuing-education/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "ESL910"
+   ],
+   "flagged": [
+    "ESL910"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "ESL - General Certificate of Competency",
+   "measure": "hours",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESL-903",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL-904",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL-910",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints 0 in its Credits column for each course and no hours, so the record states neither.",
+   "The page prints outcomes for four of its eleven noncredit programs and none for this one.",
+   "The state's course file lists ESL-910 for this program as inactive; the page prints it."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.msjc.edu/continuing-education/",
+  "retrieved": "2026-12-29 07:32-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Certificate of Competency, noncredit), and every active course the state lists; the page's list gives the program the code NC.ESL.GEN",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "4724b5a0036a9ab45a1a00f1246528da2ee4803baabfcd79d29b36818e7d8d98",
+  "parser_notes": [
+   "1 list of the program's own section, 3 course rows"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
+}

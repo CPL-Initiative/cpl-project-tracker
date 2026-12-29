@@ -276,23 +276,18 @@
     var head = document.createElement('div');
     head.style.cssText = 'margin-bottom:.45rem;';
     var strong = document.createElement('b');
-    strong.textContent = 'You are not signed in. ';
+    /* Minimal on purpose (Sam, 2026-12-29: "Stop overexplaining in COBI's UI"): what is locked, and the way in. */
+    strong.textContent = (opts.what ? opts.what : 'This tab') + (opts.reviewerOnly ? ' is for reviewers. ' : ' is team only. ');
     head.appendChild(strong);
-    head.appendChild(document.createTextNode(
-      (opts.what ? opts.what : 'This tab’s contents') +
-      (opts.reviewerOnly
-        ? ' needs a personal reviewer sign-in — the shared team phrase does not open it.'
-        : ' stays hidden until you unlock with the team phrase.')));
+    head.appendChild(document.createTextNode(opts.reviewerOnly
+      ? 'Sign in at the top right (Account on a phone).'
+      : 'Unlock with the team phrase.'));
     wrap.appendChild(head);
 
     if (opts.reviewerOnly) {
       // No input here on purpose. The personal sign-in lives in ONE place
       // (reviewer_signin.js, in the page's own account panel); a second copy would be a
       // second thing to drift, and this banner cannot mint a session anyway.
-      var hint = document.createElement('div');
-      hint.style.cssText = 'font-size:.8rem;color:var(--text-muted,#6b7280);';
-      hint.textContent = 'Ask for a sign-in link at the top right of the page (Account on a phone). Your address must be on the reviewer list.';
-      wrap.appendChild(hint);
       return wrap;
     }
 
@@ -315,10 +310,6 @@
         } catch (e) { /* the phrase is stored either way; a reload will show it */ }
       }
     }));
-    var alt = document.createElement('div');
-    alt.style.cssText = 'font-size:.78rem;color:var(--text-muted,#6b7280);margin-top:.4rem;';
-    alt.textContent = 'The same box is at the top right of the page (Account on a phone), from any view.';
-    wrap.appendChild(alt);
     return wrap;
   }
 

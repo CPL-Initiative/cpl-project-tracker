@@ -1,0 +1,346 @@
+{
+ "college": "College of San Mateo",
+ "control_number": "05758",
+ "shape": "degree",
+ "title": "Major in Engineering",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/engineering-as.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 16,
+   "codes": [
+    "CHEM220",
+    "CHEM231",
+    "CIS255",
+    "CIS278",
+    "ECONC2001",
+    "ECONC2002",
+    "ENGR100",
+    "ENGR210",
+    "ENGR215",
+    "ENGR230",
+    "ENGR260",
+    "ENGR270",
+    "MATH270",
+    "MATH275",
+    "PHYS270",
+    "STATC1000"
+   ],
+   "flagged": [
+    "CHEM220",
+    "CHEM231",
+    "CIS255",
+    "CIS278",
+    "ECONC2001",
+    "ECONC2002",
+    "ENGR100",
+    "ENGR210",
+    "ENGR215",
+    "ENGR230",
+    "ENGR260",
+    "ENGR270",
+    "MATH270",
+    "MATH275",
+    "PHYS270",
+    "STATC1000"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     18.0,
+     18.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "minimum": true,
+    "fill": [
+     42.0,
+     42.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Engineering Associate in Science Degree Program",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Use math, science, and engineering concepts to identify, formulate, and solve engineering problems.",
+    "Use the techniques and tools of engineering at an elementary level to design a device, program, or process to meet specified requirements.",
+    "Communicate the results of design and analysis orally and through text and graphics.",
+    "Work effectively in teams."
+   ],
+   "careers": [
+    "engineering positions"
+   ],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses: Select at least 2 courses from the engineering core 7-8 units",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 7,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "ENGR 210",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGR 230",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGR 260",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGR 270",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: Select at least one programming course 3-4 units",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "CIS 255",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 278",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGR 215",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: Select the remaining units from the engineering core and the following list (ENGR 100 is strongly recommended).",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHEM 220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 231",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON C2001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ECON C2002",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGR 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 275",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYS 270",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ],
+    "fills_to": 18
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints no figure for the last list. After 8 units of the engineering core and 4 of programming, 6 of the 18 remain, so 6 is its minimum; after 7 and 3, 8 remain. The list takes the major to 18.",
+   "The remaining units may also come from the engineering core, whose courses stand in the first list."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/engineering-as.php",
+  "retrieved": "2026-12-29 07:32-07:41 PT",
+  "match_confidence": 75,
+  "match_why": "the page calls the state's 'Major in Engineering' Engineering; the same award (A.S.), and the only engineering degree the catalog lists. The state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "27771db540b16e76cfc2e3b1f69dfa52c51d24262897827d86a5641c0675be01",
+  "parser_notes": [
+   "3 lists, 15 course rows"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

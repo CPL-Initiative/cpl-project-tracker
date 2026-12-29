@@ -179,15 +179,17 @@ check("no tab tells people to go sign in on Team & RACI"
   check("the banner carries a real password input", !!b.querySelector('input[type="password"]'));
   check("…and an unlock button", /unlock/i.test(b.textContent));
   check("…it names what is locked, in the tab's words", /The register/.test(b.textContent));
-  check("…and names the page's own box as the alternative", /at the top right of the page \(Account on a phone\)/.test(b.textContent));
+  // Minimal labels (Sam, 2026-12-29): what is locked and the way in, once. The box is right here, so nothing points at another one.
+  check("…in one short line: what is locked, and the way in", /^The register is team only\. Unlock with the team phrase\./.test(b.textContent));
+  check("…with no second line that repeats the box", !/same box|top right|stays hidden/.test(b.textContent));
   check("…it is findable by the guard's own marker", b.hasAttribute("data-tp-locked"));
 
   // ⚠ A reviewer-only surface must NOT be offered a phrase box: the phrase
   // cannot open it, so the box would always fail and read as a wrong phrase.
   const r = TP.lockedBanner({ what: "Admin", reviewerOnly: true });
   check("a reviewer-only banner offers NO phrase input", !r.querySelector("input"));
-  check("…and sends people to the page's own sign-in instead", /sign-in link at the top right of the page \(Account on a phone\)/.test(r.textContent));
-  check("…saying plainly that the phrase will not open it", /does not open it/i.test(r.textContent));
+  check("…and sends people to the page's own sign-in instead", /Sign in at the top right \(Account on a phone\)\./.test(r.textContent));
+  check("…saying who it is for", /^Admin is for reviewers\./.test(r.textContent));
 }
 
 // ── Coverage is reported, never silently partial ─────────────────────────

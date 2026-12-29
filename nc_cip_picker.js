@@ -309,7 +309,7 @@
       box.appendChild(el("p", { cls: "ncc-p" }, [phrase() ? "The team phrase shows confirmed categories. Sign in to confirm one." : "Sign in to see confirmed categories and to confirm one."]));
       if (window.CPL_REVIEWER_SIGNIN && typeof CPL_REVIEWER_SIGNIN.mountInto === "function") {
         var m = el("div", {}); box.appendChild(m);
-        CPL_REVIEWER_SIGNIN.mountInto(m, { title: "Reviewer sign-in", blurb: "A personal one-time link, emailed to an address on the reviewer list.", returnTab: "cip-crosswalk" });
+        CPL_REVIEWER_SIGNIN.mountInto(m, { title: "Reviewer sign-in", blurb: "Reviewers only.", returnTab: "cip-crosswalk" });
       }
     }
     return box;

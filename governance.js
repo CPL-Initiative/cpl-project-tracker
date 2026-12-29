@@ -403,7 +403,7 @@
       var gate = root.querySelector(".gov");
       if (window.CPL_TEAM_PHRASE && gate) {
         gate.appendChild(window.CPL_TEAM_PHRASE.lockedBanner({
-          what: "The governance register — decision rights, acceptance standards and cadences —"
+          what: "The governance register"
         }));
       } else if (gate) {
         // FAIL-SAFE. If the shared helper has not loaded, still say what is
@@ -411,7 +411,7 @@
         // worse than the copy this replaced, which at least named a tab.
         var p = document.createElement("p");
         p.setAttribute("data-tp-locked", "");
-        p.textContent = "You are not signed in. Unlock with the team phrase, at the top right of the page (Account on a phone).";
+        p.textContent = "Team only. Unlock with the team phrase, at the top right (Account on a phone).";
         gate.appendChild(p);
       }
       return;
@@ -430,9 +430,8 @@
     // A failed owners read must announce itself. Without this the page renders a
     // confident "N rows have no owner" computed from data it could not fetch.
     if (state.ownersStale) {
-      h += '<div class="gov-gate"><b>Could not read the assigned owners.</b> The owner column below may be '
-        + "out of date, and the “no owner” count cannot be trusted until this loads. Re-open the tab, or "
-        + "renew your session at the top right of the page (Account on a phone).</div>";
+      h += '<div class="gov-gate"><b>Could not read the assigned owners.</b> The owner column and the '
+        + "“no owner” count may be out of date. Reopen the tab, or unlock again at the top right (Account on a phone).</div>";
     }
     h += '<p class="gov-intro">A starter register: <b>who decides what</b>, <b>how much we trust each input</b>, '
       + "and <b>which loops actually run</b>. Written after a session in which every problem turned out to be a "
