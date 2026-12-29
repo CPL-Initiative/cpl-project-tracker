@@ -141,7 +141,8 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 326 (Dec 29, 02:04Z): THE PROGRAM PAGES' FACTS ARE UP, #5712
 
 - **#5712** (`7dd5079c5a6a34bc20213cf7b29e7a193a35d893`, ready, one file, build `140a55451d35`): it merges by itself on a green `test`. **Then the display job** (`program-requirements-college.yml`, `inputs[step]=display`, `inputs[extract]=0`, about 9 minutes), one live read (records on build `140a55451d35`: 20,031 expected), one line to Sam: a property management course at West Los Angeles now shows a license to adopt.
-- **Open pull requests:** #5710 (the handoff), #5711 (the phone fix), #5712. All low-risk, all merge by themselves.
+- **#5710 merged 02:06Z: the eighth checkpoint is complete.** Rule 9 counts again from there.
+- **Open pull requests:** #5711 (the phone fix), #5712. All low-risk, all merge by themselves.
 - **Check-in armed for 02:55Z** (`trig_01QShnvmhDGk6QEQBBocuvTf`); subscribed to #5710, #5711 and #5712.
 - After #5712: SkyView's map and the rest of `goes_stale` after the 278 moves (heavy builders, one at a time).
 
