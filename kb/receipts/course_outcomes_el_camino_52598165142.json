@@ -1,0 +1,6100 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "el_camino",
+ "load_run": "52598165142",
+ "reads": [
+  "kb/course_outcomes/el_camino/read_52555058458_p1of1.json",
+  "kb/course_outcomes/el_camino/read_52564981940_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 4,
+ "beside_other_read_rows": [
+  {
+   "college": "El Camino College",
+   "course_code": "DANC 101",
+   "kind": "objective",
+   "read_run": "52555058458",
+   "fingerprint": "6c387afc646dabd1ec5d1688119ae2ca",
+   "items": 4,
+   "live_ids": [
+    141441
+   ],
+   "live_read_runs": [
+    "20261210194601"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "El Camino College",
+   "course_code": "DART 99",
+   "kind": "objective",
+   "read_run": "52555058458",
+   "fingerprint": "01d3d80ff00754f5a7f0f71e42b69044",
+   "items": 2,
+   "live_ids": [
+    141506
+   ],
+   "live_read_runs": [
+    "20261210194601"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "El Camino College",
+   "course_code": "MUSI 111",
+   "kind": "objective",
+   "read_run": "52555058458",
+   "fingerprint": "b071181e691ed2256b90c24a204ee602",
+   "items": 10,
+   "live_ids": [
+    141795
+   ],
+   "live_read_runs": [
+    "20261210194601"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "El Camino College",
+   "course_code": "THEA 114",
+   "kind": "objective",
+   "read_run": "52555058458",
+   "fingerprint": "c4036072ff92e3b04c5cc8a4334c9cea",
+   "items": 14,
+   "live_ids": [
+    142207
+   ],
+   "live_read_runs": [
+    "20261210194601"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  }
+ ],
+ "posted": 802,
+ "inserted": 733,
+ "kept": 69,
+ "skipped": 230,
+ "skipped_rows": [
+  {
+   "course_code": "ACR 21",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "ACRP 26",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "AJ 170",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "AJ 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ANTH 8",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 104",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 121",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 125",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 172",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 174",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 199",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARCH 252",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 130",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 131",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 132",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 133",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 153",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 160",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 218B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 225A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 225B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 230",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 232",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 233",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 290",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 96",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ART 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ASL 130",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ASTR 20",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline prints its outcomes heading and no outcome under it"
+  },
+  {
+   "course_code": "ATEC 34",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 35",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 42",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 51",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 52",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 53",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 81",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CADD 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHEM 21A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the link opens the outline of another course: CHEM 21B (Survey of Organic and Biochemistry)"
+  },
+  {
+   "course_code": "CHEM 4H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "CIS 142",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CSCI 2",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CTEC 100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 120B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 130A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 130B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 163",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 230A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 230B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DART 142",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DART 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHT 122",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECHT 130",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECHT 140",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECHT 142",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the link opens the outline of another course: ECHT 144 (CompTIA A+ Computer Hardware Systems)"
+  },
+  {
+   "course_code": "ECHT 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 24A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "ESTU 5",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 10A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 10B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 12A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 12B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 18A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FAID 1",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 10",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 15",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 44",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 48",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FILM 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FREN 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITAL 22",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "JAPA 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "JOUR 1",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "LAW 5",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "LAW 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline prints its outcomes heading and no outcome under it"
+  },
+  {
+   "course_code": "MTT 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSI 284",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MUSI 285",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 02A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 02B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 02C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 02D",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 03A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 03B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 03C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 03D",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 07A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 07B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 07C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 08",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 09A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 09B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 10",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 51A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 51B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 51C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 52A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 52B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 52C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 53C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE 15ABC",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE 277",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PE 2A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "PE 57ABC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PE 58ABC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PE 70ABC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "PE 76ABC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "PHIL 105H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RC 174",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RE 13",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the link opens the outline of another course: RE 14A (Real Estate Finance I)"
+  },
+  {
+   "course_code": "RECR 207",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RECR 217",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RECR 307",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SPAN 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WELD 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ACR 21",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "ACRP 26",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "AJ 170",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "AJ 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ANTH 8",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 104",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 121",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 125",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 172",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 174",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ARCH 199",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARCH 252",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 130",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 131",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 132",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 133",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 153",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 160",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 218B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 225A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 225B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 230",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 232",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 233",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 290",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ART 96",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ART 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ASL 130",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ASTR 20",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline prints its outcomes heading and no outcome under it"
+  },
+  {
+   "course_code": "ATEC 34",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 35",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 42",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 51",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 52",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 53",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ATEC 81",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CADD 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHEM 21A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the link opens the outline of another course: CHEM 21B (Survey of Organic and Biochemistry)"
+  },
+  {
+   "course_code": "CHEM 4H",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "CIS 142",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "CTEC 100",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 120B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 130A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 130B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 163",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 230A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DANC 230B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DART 142",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "DART 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHT 122",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECHT 130",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECHT 140",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ECHT 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 24A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "ESTU 5",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 10A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 10B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 12A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 12B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "ETEC 18A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FAID 1",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 10",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 15",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 44",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 48",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "FASH 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FILM 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FREN 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ITAL 22",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "JAPA 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "JOUR 1",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "LAW 5",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "LAW 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline prints its outcomes heading and no outcome under it"
+  },
+  {
+   "course_code": "MTT 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSI 284",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "MUSI 285",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 02A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 02B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 02C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 02D",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 03A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 03B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 03C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 03D",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 07A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 07B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 07C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 08",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 09A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 09B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 10",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 51A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 51B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 51C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 52A",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 52B",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 52C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "NESL 53C",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE 15ABC",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "PE 277",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PE 2A",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "PE 57ABC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PE 58ABC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PE 70ABC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "PE 76ABC",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the PDF's font names no letters, so its text reads as no words"
+  },
+  {
+   "course_code": "PHIL 105H",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RC 174",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RE 13",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the link opens the outline of another course: RE 14A (Real Estate Finance I)"
+  },
+  {
+   "course_code": "RECR 207",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RECR 217",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "RECR 307",
+   "status": 404,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered HTTP 404, so nothing was read"
+  },
+  {
+   "course_code": "SPAN 99",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "WELD 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 214482,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 1A"
+  },
+  {
+   "id": 214483,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 1A"
+  },
+  {
+   "id": 214484,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 1B"
+  },
+  {
+   "id": 214485,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 1B"
+  },
+  {
+   "id": 214486,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 1C"
+  },
+  {
+   "id": 214487,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 1C"
+  },
+  {
+   "id": 214488,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 1D"
+  },
+  {
+   "id": 214489,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 1D"
+  },
+  {
+   "id": 214490,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 2A"
+  },
+  {
+   "id": 214491,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 2A"
+  },
+  {
+   "id": 214492,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 2B"
+  },
+  {
+   "id": 214493,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 2B"
+  },
+  {
+   "id": 214494,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 2C"
+  },
+  {
+   "id": 214495,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 2C"
+  },
+  {
+   "id": 214496,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 3A"
+  },
+  {
+   "id": 214497,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 3A"
+  },
+  {
+   "id": 214498,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 3B"
+  },
+  {
+   "id": 214499,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 3B"
+  },
+  {
+   "id": 214500,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 4A"
+  },
+  {
+   "id": 214501,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 4A"
+  },
+  {
+   "id": 214502,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 4B"
+  },
+  {
+   "id": 214503,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 4B"
+  },
+  {
+   "id": 214504,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 4C"
+  },
+  {
+   "id": 214505,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 4C"
+  },
+  {
+   "id": 214506,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 4D"
+  },
+  {
+   "id": 214507,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 4D"
+  },
+  {
+   "id": 214508,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 5A"
+  },
+  {
+   "id": 214509,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 5A"
+  },
+  {
+   "id": 214510,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 5B"
+  },
+  {
+   "id": 214511,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 5B"
+  },
+  {
+   "id": 214512,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 5C"
+  },
+  {
+   "id": 214513,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 5C"
+  },
+  {
+   "id": 214514,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ACRP 5D"
+  },
+  {
+   "id": 214515,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ACRP 5D"
+  },
+  {
+   "id": 214516,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHIS 101"
+  },
+  {
+   "id": 214517,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 101"
+  },
+  {
+   "id": 214518,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHIS 102C"
+  },
+  {
+   "id": 214519,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 102C"
+  },
+  {
+   "id": 214520,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHIS 205A"
+  },
+  {
+   "id": 214521,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 205A"
+  },
+  {
+   "id": 214522,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHIS 205B"
+  },
+  {
+   "id": 214523,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 205B"
+  },
+  {
+   "id": 214524,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHIS 207"
+  },
+  {
+   "id": 214525,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 207"
+  },
+  {
+   "id": 214526,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHIS 208"
+  },
+  {
+   "id": 214527,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 208"
+  },
+  {
+   "id": 214528,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHIS 208H"
+  },
+  {
+   "id": 214529,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 208H"
+  },
+  {
+   "id": 214530,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHIS 209"
+  },
+  {
+   "id": 214531,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 209"
+  },
+  {
+   "id": 214533,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHIS 210"
+  },
+  {
+   "id": 214534,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AHSD 510"
+  },
+  {
+   "id": 214535,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AHSD 510"
+  },
+  {
+   "id": 214536,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AJ 106"
+  },
+  {
+   "id": 214537,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AJ 106"
+  },
+  {
+   "id": 214538,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AJ 109"
+  },
+  {
+   "id": 214539,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AJ 109"
+  },
+  {
+   "id": 214541,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AJ 132"
+  },
+  {
+   "id": 214542,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AJ 150"
+  },
+  {
+   "id": 214543,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AJ 150"
+  },
+  {
+   "id": 214544,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AJ 155"
+  },
+  {
+   "id": 214545,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "AJ 155"
+  },
+  {
+   "id": 214546,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "AJ 95"
+  },
+  {
+   "id": 214547,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ANTH 1"
+  },
+  {
+   "id": 214548,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ANTH 1"
+  },
+  {
+   "id": 214549,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ANTH 1H"
+  },
+  {
+   "id": 214550,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ANTH 1H"
+  },
+  {
+   "id": 214551,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 214552,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ANTH 2"
+  },
+  {
+   "id": 214553,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ANTH 2H"
+  },
+  {
+   "id": 214554,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ANTH 2H"
+  },
+  {
+   "id": 214555,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ANTH 3"
+  },
+  {
+   "id": 214556,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ANTH 3"
+  },
+  {
+   "id": 214557,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ANTH 5"
+  },
+  {
+   "id": 214558,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ANTH 5"
+  },
+  {
+   "id": 214559,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "APHY 34A"
+  },
+  {
+   "id": 214560,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "APHY 34A"
+  },
+  {
+   "id": 214561,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "APHY 34B"
+  },
+  {
+   "id": 214562,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "APHY 34B"
+  },
+  {
+   "id": 214563,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 199"
+  },
+  {
+   "id": 214564,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 101"
+  },
+  {
+   "id": 214565,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 101"
+  },
+  {
+   "id": 214566,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 102C"
+  },
+  {
+   "id": 214567,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 102C"
+  },
+  {
+   "id": 214568,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 129"
+  },
+  {
+   "id": 214569,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 129"
+  },
+  {
+   "id": 214570,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 195"
+  },
+  {
+   "id": 214571,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 195"
+  },
+  {
+   "id": 214572,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 205A"
+  },
+  {
+   "id": 214573,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 205A"
+  },
+  {
+   "id": 214574,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 205B"
+  },
+  {
+   "id": 214575,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 205B"
+  },
+  {
+   "id": 214576,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 207"
+  },
+  {
+   "id": 214577,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 207"
+  },
+  {
+   "id": 214578,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 208"
+  },
+  {
+   "id": 214579,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 208"
+  },
+  {
+   "id": 214580,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 209"
+  },
+  {
+   "id": 214581,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 209"
+  },
+  {
+   "id": 214582,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 210"
+  },
+  {
+   "id": 214583,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 210"
+  },
+  {
+   "id": 214585,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 223A"
+  },
+  {
+   "id": 214586,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 224"
+  },
+  {
+   "id": 214587,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 224"
+  },
+  {
+   "id": 214588,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 96"
+  },
+  {
+   "id": 214590,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ASL 111"
+  },
+  {
+   "id": 214591,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ASL 111"
+  },
+  {
+   "id": 214592,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ASTR 20H"
+  },
+  {
+   "id": 214593,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ASTR 20H"
+  },
+  {
+   "id": 214594,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ASTR 25"
+  },
+  {
+   "id": 214595,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ASTR 25"
+  },
+  {
+   "id": 214596,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ASTR 25H"
+  },
+  {
+   "id": 214597,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ASTR 25H"
+  },
+  {
+   "id": 214598,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ATEC 1"
+  },
+  {
+   "id": 214599,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 1"
+  },
+  {
+   "id": 214600,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ATEC 11"
+  },
+  {
+   "id": 214601,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 11"
+  },
+  {
+   "id": 214602,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ATEC 14"
+  },
+  {
+   "id": 214603,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 14"
+  },
+  {
+   "id": 214604,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ATEC 16"
+  },
+  {
+   "id": 214605,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 16"
+  },
+  {
+   "id": 214606,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ATEC 21"
+  },
+  {
+   "id": 214607,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 21"
+  },
+  {
+   "id": 214608,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ATEC 33"
+  },
+  {
+   "id": 214609,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 33"
+  },
+  {
+   "id": 214610,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ATEC 41"
+  },
+  {
+   "id": 214611,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ATEC 41"
+  },
+  {
+   "id": 214612,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BIOL 10"
+  },
+  {
+   "id": 214613,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BIOL 10"
+  },
+  {
+   "id": 214614,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BIOL 10H"
+  },
+  {
+   "id": 214615,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BIOL 10H"
+  },
+  {
+   "id": 214616,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BIOL 11"
+  },
+  {
+   "id": 214617,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BIOL 11"
+  },
+  {
+   "id": 214618,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BIOL 12"
+  },
+  {
+   "id": 214619,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BIOL 12"
+  },
+  {
+   "id": 214620,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 115"
+  },
+  {
+   "id": 214621,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 115"
+  },
+  {
+   "id": 214622,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CADD 43"
+  },
+  {
+   "id": 214623,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CADD 43"
+  },
+  {
+   "id": 214624,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CADD 45"
+  },
+  {
+   "id": 214625,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CADD 45"
+  },
+  {
+   "id": 214626,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CADD 7"
+  },
+  {
+   "id": 214627,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CADD 7"
+  },
+  {
+   "id": 214628,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CADD 95"
+  },
+  {
+   "id": 214629,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 103"
+  },
+  {
+   "id": 214630,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 103"
+  },
+  {
+   "id": 214631,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 104"
+  },
+  {
+   "id": 214632,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 104"
+  },
+  {
+   "id": 214633,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 106"
+  },
+  {
+   "id": 214634,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 106"
+  },
+  {
+   "id": 214635,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 107"
+  },
+  {
+   "id": 214636,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 107"
+  },
+  {
+   "id": 214637,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 108"
+  },
+  {
+   "id": 214638,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 108"
+  },
+  {
+   "id": 214639,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 110"
+  },
+  {
+   "id": 214640,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 110"
+  },
+  {
+   "id": 214641,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 112"
+  },
+  {
+   "id": 214642,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 112"
+  },
+  {
+   "id": 214643,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 114"
+  },
+  {
+   "id": 214644,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 114"
+  },
+  {
+   "id": 214645,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 115"
+  },
+  {
+   "id": 214646,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 115"
+  },
+  {
+   "id": 214647,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 116"
+  },
+  {
+   "id": 214648,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 116"
+  },
+  {
+   "id": 214649,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 117"
+  },
+  {
+   "id": 214650,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 117"
+  },
+  {
+   "id": 214651,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 118"
+  },
+  {
+   "id": 214652,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 118"
+  },
+  {
+   "id": 214653,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 119"
+  },
+  {
+   "id": 214654,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 119"
+  },
+  {
+   "id": 214655,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 152"
+  },
+  {
+   "id": 214656,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 152"
+  },
+  {
+   "id": 214657,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CDEV 165"
+  },
+  {
+   "id": 214658,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CDEV 165"
+  },
+  {
+   "id": 214659,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CHEM 4"
+  },
+  {
+   "id": 214660,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHEM 4"
+  },
+  {
+   "id": 214661,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CHEM 7A"
+  },
+  {
+   "id": 214662,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHEM 7A"
+  },
+  {
+   "id": 214663,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CHEM 7B"
+  },
+  {
+   "id": 214664,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHEM 7B"
+  },
+  {
+   "id": 214666,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHIN 1"
+  },
+  {
+   "id": 214668,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHIN 2"
+  },
+  {
+   "id": 214669,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CHIN 21"
+  },
+  {
+   "id": 214670,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHIN 21"
+  },
+  {
+   "id": 214671,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CHIN 22"
+  },
+  {
+   "id": 214672,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHIN 22"
+  },
+  {
+   "id": 214674,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHIN 24"
+  },
+  {
+   "id": 214675,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CHIN 3"
+  },
+  {
+   "id": 214676,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CHIN 3"
+  },
+  {
+   "id": 214677,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CIS 136"
+  },
+  {
+   "id": 214678,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CIS 136"
+  },
+  {
+   "id": 214679,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CIS 137"
+  },
+  {
+   "id": 214680,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CIS 137"
+  },
+  {
+   "id": 214681,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CIS 2"
+  },
+  {
+   "id": 214682,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CIS 2"
+  },
+  {
+   "id": 214683,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CIS 26"
+  },
+  {
+   "id": 214684,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CIS 26"
+  },
+  {
+   "id": 214685,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "COMS 250"
+  },
+  {
+   "id": 214686,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "COMS 250"
+  },
+  {
+   "id": 214687,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "COMS 270"
+  },
+  {
+   "id": 214688,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "COMS 270"
+  },
+  {
+   "id": 214689,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CSCI 14"
+  },
+  {
+   "id": 214690,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CSCI 14"
+  },
+  {
+   "id": 214691,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CSCI 2"
+  },
+  {
+   "id": 214692,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CSCI 3"
+  },
+  {
+   "id": 214693,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CSCI 3"
+  },
+  {
+   "id": 214694,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "CSCI 8"
+  },
+  {
+   "id": 214695,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CSCI 8"
+  },
+  {
+   "id": 214697,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CTEC 501"
+  },
+  {
+   "id": 214699,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CTEC 502"
+  },
+  {
+   "id": 214701,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CTEC 504"
+  },
+  {
+   "id": 214702,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "DANC 101"
+  },
+  {
+   "id": 214703,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 101"
+  },
+  {
+   "id": 214705,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 105"
+  },
+  {
+   "id": 214706,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "DANC 110"
+  },
+  {
+   "id": 214707,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 110"
+  },
+  {
+   "id": 214708,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "DANC 120A"
+  },
+  {
+   "id": 214709,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 120A"
+  },
+  {
+   "id": 214711,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 140"
+  },
+  {
+   "id": 214713,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 161"
+  },
+  {
+   "id": 214715,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 165"
+  },
+  {
+   "id": 214717,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 167"
+  },
+  {
+   "id": 214719,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 170"
+  },
+  {
+   "id": 214721,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 171A"
+  },
+  {
+   "id": 214723,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 183AB"
+  },
+  {
+   "id": 214724,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "DANC 220A"
+  },
+  {
+   "id": 214725,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 220A"
+  },
+  {
+   "id": 214727,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 221"
+  },
+  {
+   "id": 214729,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 261"
+  },
+  {
+   "id": 214731,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 262"
+  },
+  {
+   "id": 214733,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 265"
+  },
+  {
+   "id": 214735,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 268"
+  },
+  {
+   "id": 214736,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "DART 99"
+  },
+  {
+   "id": 214739,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 15A"
+  },
+  {
+   "id": 214741,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 15B"
+  },
+  {
+   "id": 214742,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 20"
+  },
+  {
+   "id": 214743,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 20"
+  },
+  {
+   "id": 214744,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 21"
+  },
+  {
+   "id": 214745,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 21"
+  },
+  {
+   "id": 214746,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 25A"
+  },
+  {
+   "id": 214747,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 25A"
+  },
+  {
+   "id": 214748,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 25B"
+  },
+  {
+   "id": 214749,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 25B"
+  },
+  {
+   "id": 214750,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 40A"
+  },
+  {
+   "id": 214751,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 40A"
+  },
+  {
+   "id": 214752,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 40B"
+  },
+  {
+   "id": 214753,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 40B"
+  },
+  {
+   "id": 214754,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 41B"
+  },
+  {
+   "id": 214755,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 41B"
+  },
+  {
+   "id": 214756,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 46"
+  },
+  {
+   "id": 214757,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 46"
+  },
+  {
+   "id": 214758,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ENGL 48"
+  },
+  {
+   "id": 214759,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ENGL 48"
+  },
+  {
+   "id": 214760,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ESTU 1"
+  },
+  {
+   "id": 214761,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ESTU 1"
+  },
+  {
+   "id": 214762,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 10"
+  },
+  {
+   "id": 214763,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 10"
+  },
+  {
+   "id": 214764,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 12"
+  },
+  {
+   "id": 214765,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 12"
+  },
+  {
+   "id": 214766,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 14"
+  },
+  {
+   "id": 214767,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 14"
+  },
+  {
+   "id": 214768,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 14A"
+  },
+  {
+   "id": 214769,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 14A"
+  },
+  {
+   "id": 214770,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 14B"
+  },
+  {
+   "id": 214771,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 14B"
+  },
+  {
+   "id": 214772,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 16"
+  },
+  {
+   "id": 214773,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 16"
+  },
+  {
+   "id": 214774,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 16A"
+  },
+  {
+   "id": 214775,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 16A"
+  },
+  {
+   "id": 214776,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 16B"
+  },
+  {
+   "id": 214777,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 16B"
+  },
+  {
+   "id": 214778,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 18"
+  },
+  {
+   "id": 214779,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 18"
+  },
+  {
+   "id": 214780,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ETEC 18B"
+  },
+  {
+   "id": 214781,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ETEC 18B"
+  },
+  {
+   "id": 214783,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FASH 4"
+  },
+  {
+   "id": 214785,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 109"
+  },
+  {
+   "id": 214786,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 109"
+  },
+  {
+   "id": 214787,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 113"
+  },
+  {
+   "id": 214788,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 113"
+  },
+  {
+   "id": 214789,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 121"
+  },
+  {
+   "id": 214790,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 121"
+  },
+  {
+   "id": 214791,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 122"
+  },
+  {
+   "id": 214792,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 122"
+  },
+  {
+   "id": 214793,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 124"
+  },
+  {
+   "id": 214794,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 124"
+  },
+  {
+   "id": 214795,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 128"
+  },
+  {
+   "id": 214796,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 128"
+  },
+  {
+   "id": 214797,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 153"
+  },
+  {
+   "id": 214798,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 153"
+  },
+  {
+   "id": 214799,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 154"
+  },
+  {
+   "id": 214800,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 154"
+  },
+  {
+   "id": 214801,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 232"
+  },
+  {
+   "id": 214802,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 232"
+  },
+  {
+   "id": 214803,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 234"
+  },
+  {
+   "id": 214804,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 234"
+  },
+  {
+   "id": 214805,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 236"
+  },
+  {
+   "id": 214806,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FILM 236"
+  },
+  {
+   "id": 214807,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FILM 95"
+  },
+  {
+   "id": 214808,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FREN 1"
+  },
+  {
+   "id": 214809,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FREN 1"
+  },
+  {
+   "id": 214810,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FREN 2"
+  },
+  {
+   "id": 214811,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FREN 2"
+  },
+  {
+   "id": 214813,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FREN 21"
+  },
+  {
+   "id": 214815,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FREN 22"
+  },
+  {
+   "id": 214816,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FREN 3"
+  },
+  {
+   "id": 214817,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FREN 3"
+  },
+  {
+   "id": 214818,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "FREN 4"
+  },
+  {
+   "id": 214819,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FREN 4"
+  },
+  {
+   "id": 214821,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FREN 5"
+  },
+  {
+   "id": 214823,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "FREN 6"
+  },
+  {
+   "id": 214825,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 214826,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOG 2"
+  },
+  {
+   "id": 214827,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOG 5"
+  },
+  {
+   "id": 214828,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOG 5"
+  },
+  {
+   "id": 214829,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOG 5H"
+  },
+  {
+   "id": 214830,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOG 5H"
+  },
+  {
+   "id": 214832,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOG 6"
+  },
+  {
+   "id": 214833,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOG 8"
+  },
+  {
+   "id": 214834,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOG 8"
+  },
+  {
+   "id": 214835,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOG 9"
+  },
+  {
+   "id": 214836,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOG 9"
+  },
+  {
+   "id": 214837,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOL 15"
+  },
+  {
+   "id": 214838,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOL 15"
+  },
+  {
+   "id": 214839,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOL 2"
+  },
+  {
+   "id": 214840,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOL 2"
+  },
+  {
+   "id": 214841,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOL 32"
+  },
+  {
+   "id": 214842,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOL 32"
+  },
+  {
+   "id": 214843,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOL 36"
+  },
+  {
+   "id": 214844,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOL 36"
+  },
+  {
+   "id": 214845,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOL 4"
+  },
+  {
+   "id": 214846,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOL 4"
+  },
+  {
+   "id": 214847,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GEOL 6"
+  },
+  {
+   "id": 214848,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GEOL 6"
+  },
+  {
+   "id": 214849,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GERM 1"
+  },
+  {
+   "id": 214850,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GERM 1"
+  },
+  {
+   "id": 214851,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GERM 2"
+  },
+  {
+   "id": 214852,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GERM 2"
+  },
+  {
+   "id": 214853,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "GERM 3"
+  },
+  {
+   "id": 214854,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "GERM 3"
+  },
+  {
+   "id": 214855,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "HDEV 115"
+  },
+  {
+   "id": 214856,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HDEV 115"
+  },
+  {
+   "id": 214857,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "HIST 122"
+  },
+  {
+   "id": 214858,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HIST 122"
+  },
+  {
+   "id": 214859,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "HIST 122H"
+  },
+  {
+   "id": 214860,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HIST 122H"
+  },
+  {
+   "id": 214861,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "HIST 152"
+  },
+  {
+   "id": 214862,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "HIST 152"
+  },
+  {
+   "id": 214863,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ITAL 1"
+  },
+  {
+   "id": 214864,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ITAL 1"
+  },
+  {
+   "id": 214865,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ITAL 2"
+  },
+  {
+   "id": 214866,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ITAL 2"
+  },
+  {
+   "id": 214867,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "JAPA 1"
+  },
+  {
+   "id": 214868,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JAPA 1"
+  },
+  {
+   "id": 214869,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "JAPA 2"
+  },
+  {
+   "id": 214870,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JAPA 2"
+  },
+  {
+   "id": 214872,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JAPA 21"
+  },
+  {
+   "id": 214874,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JAPA 22"
+  },
+  {
+   "id": 214876,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JAPA 25"
+  },
+  {
+   "id": 214877,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "JAPA 3"
+  },
+  {
+   "id": 214878,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JAPA 3"
+  },
+  {
+   "id": 214879,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "JAPA 4"
+  },
+  {
+   "id": 214880,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JAPA 4"
+  },
+  {
+   "id": 214883,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JOUR 12"
+  },
+  {
+   "id": 214885,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JOUR 6"
+  },
+  {
+   "id": 214887,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JOUR 7AB"
+  },
+  {
+   "id": 214889,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JOUR 8"
+  },
+  {
+   "id": 214890,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "LAW 12"
+  },
+  {
+   "id": 214891,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "LAW 12"
+  },
+  {
+   "id": 214892,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "LAW 13"
+  },
+  {
+   "id": 214893,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "LAW 13"
+  },
+  {
+   "id": 214894,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "LAW 14"
+  },
+  {
+   "id": 214895,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "LAW 14"
+  },
+  {
+   "id": 214896,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "LAW 15"
+  },
+  {
+   "id": 214897,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "LAW 15"
+  },
+  {
+   "id": 214898,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "LAW 18"
+  },
+  {
+   "id": 214899,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "LAW 18"
+  },
+  {
+   "id": 214900,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "LAW 19"
+  },
+  {
+   "id": 214901,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "LAW 19"
+  },
+  {
+   "id": 214902,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "LAW 4"
+  },
+  {
+   "id": 214903,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "LAW 4"
+  },
+  {
+   "id": 214904,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 110"
+  },
+  {
+   "id": 214905,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 110"
+  },
+  {
+   "id": 214906,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 214907,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 214908,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 165"
+  },
+  {
+   "id": 214909,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 165"
+  },
+  {
+   "id": 214910,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 170"
+  },
+  {
+   "id": 214911,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 170"
+  },
+  {
+   "id": 214912,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 180"
+  },
+  {
+   "id": 214913,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 180"
+  },
+  {
+   "id": 214914,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 190"
+  },
+  {
+   "id": 214915,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 190"
+  },
+  {
+   "id": 214916,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 191"
+  },
+  {
+   "id": 214917,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 191"
+  },
+  {
+   "id": 214918,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 210"
+  },
+  {
+   "id": 214919,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 210"
+  },
+  {
+   "id": 214920,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 220"
+  },
+  {
+   "id": 214921,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 220"
+  },
+  {
+   "id": 214922,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 270"
+  },
+  {
+   "id": 214923,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 270"
+  },
+  {
+   "id": 214924,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 73"
+  },
+  {
+   "id": 214925,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 73"
+  },
+  {
+   "id": 214926,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MATH 80"
+  },
+  {
+   "id": 214927,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MATH 80"
+  },
+  {
+   "id": 214928,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 103"
+  },
+  {
+   "id": 214929,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MTT 103"
+  },
+  {
+   "id": 214930,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 105"
+  },
+  {
+   "id": 214931,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MTT 105"
+  },
+  {
+   "id": 214932,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 107"
+  },
+  {
+   "id": 214933,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MTT 107"
+  },
+  {
+   "id": 214934,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 10B"
+  },
+  {
+   "id": 214935,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MTT 10B"
+  },
+  {
+   "id": 214936,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 10J"
+  },
+  {
+   "id": 214937,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MTT 10J"
+  },
+  {
+   "id": 214938,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 10K"
+  },
+  {
+   "id": 214939,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MTT 10K"
+  },
+  {
+   "id": 214940,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 2"
+  },
+  {
+   "id": 214941,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MTT 2"
+  },
+  {
+   "id": 214942,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 40"
+  },
+  {
+   "id": 214943,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MTT 40"
+  },
+  {
+   "id": 214944,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MTT 95"
+  },
+  {
+   "id": 214945,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 102A"
+  },
+  {
+   "id": 214946,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 102A"
+  },
+  {
+   "id": 214947,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 102B"
+  },
+  {
+   "id": 214948,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 102B"
+  },
+  {
+   "id": 214949,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 103A"
+  },
+  {
+   "id": 214950,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 103A"
+  },
+  {
+   "id": 214952,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 103B"
+  },
+  {
+   "id": 214953,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 111"
+  },
+  {
+   "id": 214954,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 111"
+  },
+  {
+   "id": 214956,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 112"
+  },
+  {
+   "id": 214958,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 112H"
+  },
+  {
+   "id": 214959,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 113"
+  },
+  {
+   "id": 214960,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 113"
+  },
+  {
+   "id": 214962,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 116"
+  },
+  {
+   "id": 214964,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 117"
+  },
+  {
+   "id": 214965,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 120"
+  },
+  {
+   "id": 214966,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 120"
+  },
+  {
+   "id": 214967,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 130"
+  },
+  {
+   "id": 214968,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 130"
+  },
+  {
+   "id": 214969,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 131A"
+  },
+  {
+   "id": 214970,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 131A"
+  },
+  {
+   "id": 214972,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 131B"
+  },
+  {
+   "id": 214973,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 143"
+  },
+  {
+   "id": 214974,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 143"
+  },
+  {
+   "id": 214975,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 144"
+  },
+  {
+   "id": 214976,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 144"
+  },
+  {
+   "id": 214977,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 145"
+  },
+  {
+   "id": 214978,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 145"
+  },
+  {
+   "id": 214979,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 146"
+  },
+  {
+   "id": 214980,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 146"
+  },
+  {
+   "id": 214981,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 147B"
+  },
+  {
+   "id": 214982,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 147B"
+  },
+  {
+   "id": 214983,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 182"
+  },
+  {
+   "id": 214984,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 182"
+  },
+  {
+   "id": 214985,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 190A"
+  },
+  {
+   "id": 214986,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 190A"
+  },
+  {
+   "id": 214987,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 190B"
+  },
+  {
+   "id": 214988,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 190B"
+  },
+  {
+   "id": 214989,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 190C"
+  },
+  {
+   "id": 214990,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 190C"
+  },
+  {
+   "id": 214991,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 190D"
+  },
+  {
+   "id": 214992,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 190D"
+  },
+  {
+   "id": 214993,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 203"
+  },
+  {
+   "id": 214994,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 203"
+  },
+  {
+   "id": 214996,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 215A"
+  },
+  {
+   "id": 214998,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 215B"
+  },
+  {
+   "id": 214999,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 220"
+  },
+  {
+   "id": 215000,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 220"
+  },
+  {
+   "id": 215002,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 231A"
+  },
+  {
+   "id": 215004,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 231B"
+  },
+  {
+   "id": 215006,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 232"
+  },
+  {
+   "id": 215007,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 247"
+  },
+  {
+   "id": 215008,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 247"
+  },
+  {
+   "id": 215010,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 06"
+  },
+  {
+   "id": 215012,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 504A"
+  },
+  {
+   "id": 215014,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 505A"
+  },
+  {
+   "id": 215016,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 505B"
+  },
+  {
+   "id": 215017,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 53A"
+  },
+  {
+   "id": 215018,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 53A"
+  },
+  {
+   "id": 215019,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 600"
+  },
+  {
+   "id": 215020,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 600"
+  },
+  {
+   "id": 215021,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 601"
+  },
+  {
+   "id": 215022,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 601"
+  },
+  {
+   "id": 215023,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 602"
+  },
+  {
+   "id": 215024,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 602"
+  },
+  {
+   "id": 215025,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 603"
+  },
+  {
+   "id": 215026,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 603"
+  },
+  {
+   "id": 215027,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 604"
+  },
+  {
+   "id": 215028,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 604"
+  },
+  {
+   "id": 215029,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 605"
+  },
+  {
+   "id": 215030,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 605"
+  },
+  {
+   "id": 215031,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 606"
+  },
+  {
+   "id": 215032,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 606"
+  },
+  {
+   "id": 215033,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "OCEA 10H"
+  },
+  {
+   "id": 215034,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "OCEA 10H"
+  },
+  {
+   "id": 215035,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 105ABC"
+  },
+  {
+   "id": 215036,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 105ABC"
+  },
+  {
+   "id": 215037,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 10A"
+  },
+  {
+   "id": 215038,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 10A"
+  },
+  {
+   "id": 215039,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 10B"
+  },
+  {
+   "id": 215040,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 10B"
+  },
+  {
+   "id": 215041,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 110ABC"
+  },
+  {
+   "id": 215042,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 110ABC"
+  },
+  {
+   "id": 215043,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 111ABC"
+  },
+  {
+   "id": 215044,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 111ABC"
+  },
+  {
+   "id": 215045,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 116ABC"
+  },
+  {
+   "id": 215046,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 116ABC"
+  },
+  {
+   "id": 215047,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 120ABC"
+  },
+  {
+   "id": 215048,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 120ABC"
+  },
+  {
+   "id": 215049,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 121ABC"
+  },
+  {
+   "id": 215050,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 121ABC"
+  },
+  {
+   "id": 215051,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 132ABC"
+  },
+  {
+   "id": 215052,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 132ABC"
+  },
+  {
+   "id": 215053,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 133ABC"
+  },
+  {
+   "id": 215054,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 133ABC"
+  },
+  {
+   "id": 215055,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 16ABC"
+  },
+  {
+   "id": 215056,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 16ABC"
+  },
+  {
+   "id": 215057,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 18A"
+  },
+  {
+   "id": 215058,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 18A"
+  },
+  {
+   "id": 215059,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 18B"
+  },
+  {
+   "id": 215060,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 18B"
+  },
+  {
+   "id": 215061,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 201"
+  },
+  {
+   "id": 215062,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 201"
+  },
+  {
+   "id": 215063,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 204"
+  },
+  {
+   "id": 215064,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 204"
+  },
+  {
+   "id": 215065,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 20ABC"
+  },
+  {
+   "id": 215066,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 20ABC"
+  },
+  {
+   "id": 215067,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 212"
+  },
+  {
+   "id": 215068,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 212"
+  },
+  {
+   "id": 215069,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 217"
+  },
+  {
+   "id": 215070,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 217"
+  },
+  {
+   "id": 215071,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 21ABC"
+  },
+  {
+   "id": 215072,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 21ABC"
+  },
+  {
+   "id": 215073,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 224"
+  },
+  {
+   "id": 215074,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 224"
+  },
+  {
+   "id": 215075,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 239"
+  },
+  {
+   "id": 215076,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 239"
+  },
+  {
+   "id": 215077,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 240A"
+  },
+  {
+   "id": 215078,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 240A"
+  },
+  {
+   "id": 215079,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 240B"
+  },
+  {
+   "id": 215080,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 240B"
+  },
+  {
+   "id": 215081,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 240C"
+  },
+  {
+   "id": 215082,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 240C"
+  },
+  {
+   "id": 215083,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 245"
+  },
+  {
+   "id": 215084,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 245"
+  },
+  {
+   "id": 215085,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 247"
+  },
+  {
+   "id": 215086,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 247"
+  },
+  {
+   "id": 215087,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 249"
+  },
+  {
+   "id": 215088,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 249"
+  },
+  {
+   "id": 215089,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 250"
+  },
+  {
+   "id": 215090,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 250"
+  },
+  {
+   "id": 215091,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 251A"
+  },
+  {
+   "id": 215092,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 251A"
+  },
+  {
+   "id": 215093,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 251B"
+  },
+  {
+   "id": 215094,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 251B"
+  },
+  {
+   "id": 215095,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 253"
+  },
+  {
+   "id": 215096,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 253"
+  },
+  {
+   "id": 215097,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 254"
+  },
+  {
+   "id": 215098,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 254"
+  },
+  {
+   "id": 215099,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 257"
+  },
+  {
+   "id": 215100,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 257"
+  },
+  {
+   "id": 215101,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 258"
+  },
+  {
+   "id": 215102,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 258"
+  },
+  {
+   "id": 215103,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 259"
+  },
+  {
+   "id": 215104,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 259"
+  },
+  {
+   "id": 215105,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 260"
+  },
+  {
+   "id": 215106,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 260"
+  },
+  {
+   "id": 215107,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 273"
+  },
+  {
+   "id": 215108,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 273"
+  },
+  {
+   "id": 215109,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 2B"
+  },
+  {
+   "id": 215110,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 2B"
+  },
+  {
+   "id": 215111,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 35ABC"
+  },
+  {
+   "id": 215112,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 35ABC"
+  },
+  {
+   "id": 215113,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 36ABC"
+  },
+  {
+   "id": 215114,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 36ABC"
+  },
+  {
+   "id": 215115,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 400"
+  },
+  {
+   "id": 215116,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 400"
+  },
+  {
+   "id": 215117,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 401"
+  },
+  {
+   "id": 215118,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 401"
+  },
+  {
+   "id": 215119,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 402"
+  },
+  {
+   "id": 215120,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 402"
+  },
+  {
+   "id": 215121,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 404"
+  },
+  {
+   "id": 215122,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 404"
+  },
+  {
+   "id": 215123,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 409"
+  },
+  {
+   "id": 215124,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 409"
+  },
+  {
+   "id": 215125,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 45ABC"
+  },
+  {
+   "id": 215126,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 45ABC"
+  },
+  {
+   "id": 215127,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 4A"
+  },
+  {
+   "id": 215128,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 4A"
+  },
+  {
+   "id": 215129,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 4B"
+  },
+  {
+   "id": 215130,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 4B"
+  },
+  {
+   "id": 215131,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 54A"
+  },
+  {
+   "id": 215132,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 54A"
+  },
+  {
+   "id": 215133,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 54B"
+  },
+  {
+   "id": 215134,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 54B"
+  },
+  {
+   "id": 215135,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 54C"
+  },
+  {
+   "id": 215136,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 54C"
+  },
+  {
+   "id": 215137,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 57ABC"
+  },
+  {
+   "id": 215138,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 58ABC"
+  },
+  {
+   "id": 215139,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 61ABC"
+  },
+  {
+   "id": 215140,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 61ABC"
+  },
+  {
+   "id": 215141,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 66ABC"
+  },
+  {
+   "id": 215142,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 66ABC"
+  },
+  {
+   "id": 215143,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 7"
+  },
+  {
+   "id": 215144,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 7"
+  },
+  {
+   "id": 215145,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 74A"
+  },
+  {
+   "id": 215146,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 74A"
+  },
+  {
+   "id": 215147,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 74B"
+  },
+  {
+   "id": 215148,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 74B"
+  },
+  {
+   "id": 215149,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 79"
+  },
+  {
+   "id": 215150,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 79"
+  },
+  {
+   "id": 215151,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 80ABC"
+  },
+  {
+   "id": 215152,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 80ABC"
+  },
+  {
+   "id": 215153,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 81ABC"
+  },
+  {
+   "id": 215154,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 81ABC"
+  },
+  {
+   "id": 215155,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 85ABC"
+  },
+  {
+   "id": 215156,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 85ABC"
+  },
+  {
+   "id": 215157,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 86ABC"
+  },
+  {
+   "id": 215158,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 86ABC"
+  },
+  {
+   "id": 215159,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 87ABC"
+  },
+  {
+   "id": 215160,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 87ABC"
+  },
+  {
+   "id": 215161,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PHIL 103"
+  },
+  {
+   "id": 215162,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PHIL 103"
+  },
+  {
+   "id": 215164,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PHOT 106"
+  },
+  {
+   "id": 215166,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PHOT 206AB"
+  },
+  {
+   "id": 215167,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 215168,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PHYS 2A"
+  },
+  {
+   "id": 215169,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 215170,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PHYS 2B"
+  },
+  {
+   "id": 215171,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PHYS 3A"
+  },
+  {
+   "id": 215172,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PHYS 3A"
+  },
+  {
+   "id": 215173,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PHYS 3B"
+  },
+  {
+   "id": 215174,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PHYS 3B"
+  },
+  {
+   "id": 215175,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PSYC 109A"
+  },
+  {
+   "id": 215176,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PSYC 109A"
+  },
+  {
+   "id": 215177,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PSYC 109B"
+  },
+  {
+   "id": 215178,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PSYC 109B"
+  },
+  {
+   "id": 215179,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PSYC 125"
+  },
+  {
+   "id": 215180,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PSYC 125"
+  },
+  {
+   "id": 215181,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "RC 170"
+  },
+  {
+   "id": 215182,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "RC 170"
+  },
+  {
+   "id": 215183,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SOCI 101H"
+  },
+  {
+   "id": 215184,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SOCI 101H"
+  },
+  {
+   "id": 215185,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SOCI 102"
+  },
+  {
+   "id": 215186,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SOCI 102"
+  },
+  {
+   "id": 215187,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SOCI 104"
+  },
+  {
+   "id": 215188,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SOCI 104"
+  },
+  {
+   "id": 215189,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SOCI 113"
+  },
+  {
+   "id": 215190,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SOCI 113"
+  },
+  {
+   "id": 215191,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SOCI 115"
+  },
+  {
+   "id": 215192,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SOCI 115"
+  },
+  {
+   "id": 215193,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SPAN 21"
+  },
+  {
+   "id": 215194,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SPAN 21"
+  },
+  {
+   "id": 215195,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SPAN 22"
+  },
+  {
+   "id": 215196,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SPAN 22"
+  },
+  {
+   "id": 215197,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SPAN 5"
+  },
+  {
+   "id": 215198,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SPAN 5"
+  },
+  {
+   "id": 215199,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SPAN 52A"
+  },
+  {
+   "id": 215200,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SPAN 52A"
+  },
+  {
+   "id": 215201,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SPAN 52B"
+  },
+  {
+   "id": 215202,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SPAN 52B"
+  },
+  {
+   "id": 215203,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SPAN 6"
+  },
+  {
+   "id": 215204,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SPAN 6"
+  },
+  {
+   "id": 215206,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SSCI 101"
+  },
+  {
+   "id": 215207,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SSCI 101"
+  },
+  {
+   "id": 215208,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "SSCI 103"
+  },
+  {
+   "id": 215209,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "SSCI 103"
+  },
+  {
+   "id": 215211,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 103"
+  },
+  {
+   "id": 215213,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 104"
+  },
+  {
+   "id": 215215,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 113"
+  },
+  {
+   "id": 215216,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "THEA 114"
+  },
+  {
+   "id": 215217,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 114"
+  },
+  {
+   "id": 215219,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 184"
+  },
+  {
+   "id": 215221,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 185"
+  },
+  {
+   "id": 215223,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 188"
+  },
+  {
+   "id": 215224,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "THEA 189"
+  },
+  {
+   "id": 215225,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 189"
+  },
+  {
+   "id": 215227,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 214A"
+  },
+  {
+   "id": 215228,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "THEA 215"
+  },
+  {
+   "id": 215229,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 215"
+  },
+  {
+   "id": 215230,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "THEA 216"
+  },
+  {
+   "id": 215231,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 216"
+  },
+  {
+   "id": 215232,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "THEA 217"
+  },
+  {
+   "id": 215233,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 217"
+  },
+  {
+   "id": 215235,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 240"
+  },
+  {
+   "id": 215237,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 297AB"
+  },
+  {
+   "id": 215238,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 10A"
+  },
+  {
+   "id": 215239,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 10A"
+  },
+  {
+   "id": 215240,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 10B"
+  },
+  {
+   "id": 215241,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 10B"
+  },
+  {
+   "id": 215242,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 10C"
+  },
+  {
+   "id": 215243,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 10C"
+  },
+  {
+   "id": 215244,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 15"
+  },
+  {
+   "id": 215245,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 15"
+  },
+  {
+   "id": 215246,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 23"
+  },
+  {
+   "id": 215247,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 23"
+  },
+  {
+   "id": 215248,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 29"
+  },
+  {
+   "id": 215249,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 29"
+  },
+  {
+   "id": 215250,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 40A"
+  },
+  {
+   "id": 215251,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 40A"
+  },
+  {
+   "id": 215252,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 40B"
+  },
+  {
+   "id": 215253,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 40B"
+  },
+  {
+   "id": 215254,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 40C"
+  },
+  {
+   "id": 215255,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WELD 40C"
+  },
+  {
+   "id": 215256,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WELD 95"
+  },
+  {
+   "id": 215257,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "WSTU 1"
+  },
+  {
+   "id": 215258,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "WSTU 1"
+  },
+  {
+   "id": 215259,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARTHC1100H"
+  },
+  {
+   "id": 215260,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARTHC1100H"
+  },
+  {
+   "id": 215261,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "COMS 292ABCD"
+  },
+  {
+   "id": 215262,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "COMS 292ABCD"
+  },
+  {
+   "id": 215263,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "COMS 293ABCD"
+  },
+  {
+   "id": 215264,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "COMS 293ABCD"
+  },
+  {
+   "id": 215265,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "DANC 287abcd"
+  },
+  {
+   "id": 215266,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 287abcd"
+  },
+  {
+   "id": 215267,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "DANC 289abcd"
+  },
+  {
+   "id": 215268,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "DANC 289abcd"
+  },
+  {
+   "id": 215269,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "JOUR 11ABCD"
+  },
+  {
+   "id": 215270,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JOUR 11ABCD"
+  },
+  {
+   "id": 215271,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "JOUR 14abcd"
+  },
+  {
+   "id": 215272,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "JOUR 14abcd"
+  },
+  {
+   "id": 215273,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NUTR 150"
+  },
+  {
+   "id": 215274,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NUTR 150"
+  },
+  {
+   "id": 215275,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "PE 135ABCD"
+  },
+  {
+   "id": 215276,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PE 135ABCD"
+  },
+  {
+   "id": 215277,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "THEA 175ABCD"
+  },
+  {
+   "id": 215278,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 175ABCD"
+  },
+  {
+   "id": 215279,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "THEA 270ABCD"
+  },
+  {
+   "id": 215280,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 270ABCD"
+  },
+  {
+   "id": 215281,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "THEA 274ABCD"
+  },
+  {
+   "id": 215282,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "THEA 274ABCD"
+  },
+  {
+   "id": 215283,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "CSCI 2"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (214482, 214483, 214484, 214485, 214486, 214487, 214488, 214489, 214490, 214491, 214492, 214493, 214494, 214495, 214496, 214497, 214498, 214499, 214500, 214501, 214502, 214503, 214504, 214505, 214506, 214507, 214508, 214509, 214510, 214511, 214512, 214513, 214514, 214515, 214516, 214517, 214518, 214519, 214520, 214521, 214522, 214523, 214524, 214525, 214526, 214527, 214528, 214529, 214530, 214531, 214533, 214534, 214535, 214536, 214537, 214538, 214539, 214541, 214542, 214543, 214544, 214545, 214546, 214547, 214548, 214549, 214550, 214551, 214552, 214553, 214554, 214555, 214556, 214557, 214558, 214559, 214560, 214561, 214562, 214563, 214564, 214565, 214566, 214567, 214568, 214569, 214570, 214571, 214572, 214573, 214574, 214575, 214576, 214577, 214578, 214579, 214580, 214581, 214582, 214583, 214585, 214586, 214587, 214588, 214590, 214591, 214592, 214593, 214594, 214595, 214596, 214597, 214598, 214599, 214600, 214601, 214602, 214603, 214604, 214605, 214606, 214607, 214608, 214609, 214610, 214611, 214612, 214613, 214614, 214615, 214616, 214617, 214618, 214619, 214620, 214621, 214622, 214623, 214624, 214625, 214626, 214627, 214628, 214629, 214630, 214631, 214632, 214633, 214634, 214635, 214636, 214637, 214638, 214639, 214640, 214641, 214642, 214643, 214644, 214645, 214646, 214647, 214648, 214649, 214650, 214651, 214652, 214653, 214654, 214655, 214656, 214657, 214658, 214659, 214660, 214661, 214662, 214663, 214664, 214666, 214668, 214669, 214670, 214671, 214672, 214674, 214675, 214676, 214677, 214678, 214679, 214680, 214681, 214682, 214683, 214684, 214685, 214686, 214687, 214688, 214689, 214690, 214691, 214692, 214693, 214694, 214695, 214697, 214699, 214701, 214702, 214703, 214705, 214706, 214707, 214708, 214709, 214711, 214713, 214715, 214717, 214719, 214721, 214723, 214724, 214725, 214727, 214729, 214731, 214733, 214735, 214736, 214739, 214741, 214742, 214743, 214744, 214745, 214746, 214747, 214748, 214749, 214750, 214751, 214752, 214753, 214754, 214755, 214756, 214757, 214758, 214759, 214760, 214761, 214762, 214763, 214764, 214765, 214766, 214767, 214768, 214769, 214770, 214771, 214772, 214773, 214774, 214775, 214776, 214777, 214778, 214779, 214780, 214781, 214783, 214785, 214786, 214787, 214788, 214789, 214790, 214791, 214792, 214793, 214794, 214795, 214796, 214797, 214798, 214799, 214800, 214801, 214802, 214803, 214804, 214805, 214806, 214807, 214808, 214809, 214810, 214811, 214813, 214815, 214816, 214817, 214818, 214819, 214821, 214823, 214825, 214826, 214827, 214828, 214829, 214830, 214832, 214833, 214834, 214835, 214836, 214837, 214838, 214839, 214840, 214841, 214842, 214843, 214844, 214845, 214846, 214847, 214848, 214849, 214850, 214851, 214852, 214853, 214854, 214855, 214856, 214857, 214858, 214859, 214860, 214861, 214862, 214863, 214864, 214865, 214866, 214867, 214868, 214869, 214870, 214872, 214874, 214876, 214877, 214878, 214879, 214880, 214883, 214885, 214887, 214889, 214890, 214891, 214892, 214893, 214894, 214895, 214896, 214897, 214898, 214899, 214900, 214901, 214902, 214903, 214904, 214905, 214906, 214907, 214908, 214909, 214910, 214911, 214912, 214913, 214914, 214915, 214916, 214917, 214918, 214919, 214920, 214921, 214922, 214923, 214924, 214925, 214926, 214927, 214928, 214929, 214930, 214931, 214932, 214933, 214934, 214935, 214936, 214937, 214938, 214939, 214940, 214941, 214942, 214943, 214944, 214945, 214946, 214947, 214948, 214949, 214950, 214952, 214953, 214954, 214956, 214958, 214959, 214960, 214962, 214964, 214965, 214966, 214967, 214968, 214969, 214970, 214972, 214973, 214974, 214975, 214976, 214977, 214978, 214979, 214980, 214981, 214982, 214983, 214984, 214985, 214986, 214987, 214988, 214989, 214990, 214991, 214992, 214993, 214994, 214996, 214998, 214999, 215000, 215002, 215004, 215006, 215007, 215008, 215010, 215012, 215014, 215016, 215017, 215018, 215019, 215020, 215021, 215022, 215023, 215024, 215025, 215026, 215027, 215028, 215029, 215030, 215031, 215032, 215033, 215034, 215035, 215036, 215037, 215038, 215039, 215040, 215041, 215042, 215043, 215044, 215045, 215046, 215047, 215048, 215049, 215050, 215051, 215052, 215053, 215054, 215055, 215056, 215057, 215058, 215059, 215060, 215061, 215062, 215063, 215064, 215065, 215066, 215067, 215068, 215069, 215070, 215071, 215072, 215073, 215074, 215075, 215076, 215077, 215078, 215079, 215080, 215081, 215082, 215083, 215084, 215085, 215086, 215087, 215088, 215089, 215090, 215091, 215092, 215093, 215094, 215095, 215096, 215097, 215098, 215099, 215100, 215101, 215102, 215103, 215104, 215105, 215106, 215107, 215108, 215109, 215110, 215111, 215112, 215113, 215114, 215115, 215116, 215117, 215118, 215119, 215120, 215121, 215122, 215123, 215124, 215125, 215126, 215127, 215128, 215129, 215130, 215131, 215132, 215133, 215134, 215135, 215136, 215137, 215138, 215139, 215140, 215141, 215142, 215143, 215144, 215145, 215146, 215147, 215148, 215149, 215150, 215151, 215152, 215153, 215154, 215155, 215156, 215157, 215158, 215159, 215160, 215161, 215162, 215164, 215166, 215167, 215168, 215169, 215170, 215171, 215172, 215173, 215174, 215175, 215176, 215177, 215178, 215179, 215180, 215181, 215182, 215183, 215184, 215185, 215186, 215187, 215188, 215189, 215190, 215191, 215192, 215193, 215194, 215195, 215196, 215197, 215198, 215199, 215200, 215201, 215202, 215203, 215204, 215206, 215207, 215208, 215209, 215211, 215213, 215215, 215216, 215217, 215219, 215221, 215223, 215224, 215225, 215227, 215228, 215229, 215230, 215231, 215232, 215233, 215235, 215237, 215238, 215239, 215240, 215241, 215242, 215243, 215244, 215245, 215246, 215247, 215248, 215249, 215250, 215251, 215252, 215253, 215254, 215255, 215256, 215257, 215258, 215259, 215260, 215261, 215262, 215263, 215264, 215265, 215266, 215267, 215268, 215269, 215270, 215271, 215272, 215273, 215274, 215275, 215276, 215277, 215278, 215279, 215280, 215281, 215282, 215283);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
