@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 576 (Dec 29, 21:08Z)
+
+- **Checkpoint 15 is #5797**, a draft until `check_generated.sh` ends (job `byq64nry4`, log `$S/cp15_gen.log`); its 58 test files pass (26 Python, 32 page). Low risk: mark it ready, it merges on green.
+- **#5794 merged** (21:04Z), told to Sam. **#5795** still in GitHub's tests; after its merge one live look.
+- **#5796 (a helper's draft): two red checks, both expected** (the local subject recommendations and the program ladders are rebuilt last); one comment on the pull request says so, the helper is told to push in one or two larger pushes.
+
 ## NEWEST STATE, 575 (Dec 29, 21:00Z)
 
 - **Closing message sent to Sam about 12:59 PM PT** (the page's answer live with the two Riverside City examples, #5795, the Catalog's words, El Camino's 81 rows, 151 programs being read, Sierra's deploy as the last sentence). The deploy call was that turn's last call and was refused a fourth time; same rule as in 565.
