@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 462 (Dec 29, 15:05Z)
+
+- **The sister-college branch passes:** 51 of 51 CPL Pathways page tests, the generated-files check, 31 of 31 on *every test runs* (its test runs inside `tests/outcome_read_order_test.py`). Left before its PR on Sam's yes: `node scripts/a11y.js cobi:cpl-pathways`, main merged only on a conflict.
+- Helpers' drafts now: **#5757** Mt. San Antonio, **#5760** Santa Rosa, **#5761** the loader names what it holds back, **#5762** twelve colleges read again (320 more courses). All unsubscribed; read three of each kind on their reports.
+- **#5759** cleared by COBIx on `b815cf48c9` too; `test` still running at 15:05Z; the script (`bh13x751p`) posts the Ready line.
+
 ## NEWEST STATE, 461 (Dec 29, 14:50Z)
 
 - **SAM IS ASKED (14:50Z): put the sister-college outcomes live on CPL Pathways for the 132 courses?** Buttons *Put them live* / *Change it first*; the Madera picture is sent. On a yes: the steps of block 460, then the PR (low-risk unless it touches a workflow).
