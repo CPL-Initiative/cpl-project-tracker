@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 436 (Dec 29, 12:34Z): THE OUTLINE REPAIR (#5750) WAITS FOR COBIX
+
+- **#5750** is ready, head `9fbad49bf4a340ab9815fbe73dc2febb3c791be0`, `test` green, the Ready line posted, subscribed. The helper (`a59dc37378aaee33d`) has finished; worktree `verify` is free once this merges.
+- **My read:** all 1,555 live rows equal the receipt's, one code per college over id and fingerprint; seven Foothill rows, two Madera rows and two Lake Tahoe pages (MUS 104E, THE 112C) by eye: right.
+- **After the merge:** (1) a fresh run of the receipt's closing question (1,555 before, 0 after); (2) the `.apply` pull request with `file=kb/migrations/2026-12-29_s880_outcome_rows.sql`, `name=s880_outcome_rows`; (3) `$S/wait_migrate.sh` with the last finished run id set to 52503142076; (4) the live read; (5) the `applied` block on the receipt; (6) `tests/commons_follow_data.test.js`; (7) the new-only read of Lake Tahoe, 247 courses (`kb/course_outcomes/.run`), mine to start; (8) one line to Sam.
+- **Left by the helper, for later:** 178 one-word line ends in 101 other lists (104 in the Los Angeles district), ten longer breaks in NURS C154, HUMN 5, HUMN 5H, SPAN 1, MUS 8H.
+
 ## NEWEST STATE, 435 (Dec 29, 12:27Z): MT. SAN ANTONIO'S TRIAL WORKED, THE FULL READ FOLLOWS
 
 - Helper `a48b078931a6f4376`: trials 52516366312 and 52517960503. The college's SLO site lists 1,606 courses and matches an address to the letter; asked at the site's own spelling it holds outcomes for about **251 of the 544** courses. Next: 1,121 pages in 3 parts, about 90 minutes, new only, nothing loaded.
