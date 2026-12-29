@@ -10,8 +10,8 @@
   "filed_by": "the missing-records worker (S880)"
  },
  "records": 56,
- "public": 34,
- "not_public": 22,
+ "public": 35,
+ "not_public": 21,
  "refused": [],
  "with_outcomes": 43,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_8';",
@@ -459,15 +459,15 @@
      "control_number": "30774",
      "title": "Noncredit Certificate of Competency in ESL",
      "award": null,
-     "confidence": 75,
-     "public": false,
+     "confidence": 80,
+     "public": true,
      "flags": [
       "places_none_of_list",
       "course_added"
      ],
      "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28120/28293",
      "outcomes": 4,
-     "sha256": "d73a60a55ced45d4e9d7fdab9efacda910e22be3bca0401dfa056fe08d57c8bb"
+     "sha256": "765200c492e38c02641e9aff36394a56a8b0c4cbf44fd5eec2be6a0b0eacfc01"
     },
     {
      "control_number": "44891",
@@ -987,6 +987,6 @@
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Gavilan College\" -f only=06111,06143,18454,18456,18457,18461,21290,21294,21295,31719,33048,33134,33290,36978,38482,42771,45720,45729,45751,46046"
   }
  },
- "at_or_over_public_line": 34,
+ "at_or_over_public_line": 35,
  "held_from_public_by_flag": 0
 }

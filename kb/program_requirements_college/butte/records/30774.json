@@ -197,8 +197,8 @@
  "extracted_run": "20261229",
  "hand_filed": {
   "batch": "hand_filed_20261229_missing_8",
-  "confidence": 75,
-  "public": false,
+  "confidence": 80,
+  "public": true,
   "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28120/28293",
   "retrieved": "2026-12-29 03:08-03:26 PT",
   "match_confidence": 95,
@@ -216,7 +216,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "d1b7c36a0f23dcf553e0a0ec7cd1d7629babe69f05411f0fca7b983f8a1779ae",
+  "staged_sha256": "0888b160ddf26b49e486a0d4b4f699b5b3ddc736cc72331df99707514d6e29c7",
   "parser_notes": [
    "read from the program's own page of the catalog (curriQunet, catalog 14) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
   ],

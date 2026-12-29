@@ -13,6 +13,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       records: tests/missing_records_s880f_test.py
   kb/reference/programs/catalog_check_round_s880g_2026-12-29.json   College of the Canyons (30) and Shasta (29); the words of
       its records: tests/missing_records_s880g_test.py
+  kb/reference/programs/catalog_check_round_s880h_2026-12-29.json   Fresno City (28), Butte and Gavilan (26 each), and El Camino
+      (27); the words of its records: tests/missing_records_s880h_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -80,7 +82,12 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "san_jose_city": re.compile(r"A to Z list"),
     "college_of_the_canyons": re.compile(r"PDF pp?\.\d"),
     "shasta": re.compile(r"PDF pp?\.\d"),
+    "fresno_city": re.compile(r"table of degrees and certificates, 255 rows|The catalog's table prints|under another title"),
+    "butte": re.compile(r"table of programs|with the state's own control number"),
+    "gavilan": re.compile(r"list of academic programs, 147 entries|The catalog's page for the department"),
+    "el_camino": re.compile(r"list of 264 programs|under another title"),
 }
+HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
     RENAMES = {(r["slug"], r["cn"]) for r in json.load(fh)["programs"] if r["recommendation"] == "R"}
@@ -141,7 +148,7 @@ def problems(d):
             say("%s: no reader" % who)
         if r.get("catalog_year") != "2026-2027":
             say("%s: no catalog year" % who)
-        if not str(r.get("url") or "").startswith("https://"):
+        if not str(r.get("url") or "").startswith(("https://", HTTP_ONLY.get(r.get("slug"), "https://"))):
             say("%s: no address" % who)
         if not set(re.findall(r"\d+", r.get("run") or "")) & {x["run"] for x in d["reads"]}:
             say("%s: no page read behind it" % who)
@@ -237,6 +244,10 @@ PINS = {
         "colleges": {"College of the Canyons": 30, "Shasta College": 29}, "answers": {"a": 41, "b": 2, "c": 16},
         "freed": ["30837", "31356", "45336", "45882", "18083", "18088", "18089", "18096", "18097", "18157", "18158", "18160"],
         "own_gap": [("shasta", "18153")], "renames": [], "batch": HF.MISSING_7, "records": 41, "public": 35, "replaced": []},
+    "catalog_check_round_s880h_2026-12-29.json": {
+        "colleges": {"Fresno City College": 28, "Butte College": 26, "Gavilan College": 26, "El Camino College": 27},
+        "answers": {"a": 56, "b": 7, "c": 44}, "freed": ["18925", "18927", "18931", "18933", "19775", "19879", "30306", "32354"],
+        "own_gap": [], "renames": ["15253", "15255"], "batch": HF.MISSING_8, "records": 56, "public": 35, "replaced": [("gavilan", "21290")]},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -378,10 +389,12 @@ def one_round(name, pin):
     check([k[1] for k, r in P.items() if r["verdict"] == "NOT LISTED" and r["recommendation"] == "R"] == pin["renames"]
           and all(place[k] == "gap" for k in P if k[1] in pin["renames"]),
           "a probable rename Sam's ruling keeps stays in the count: %r" % pin["renames"])
-    check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record"))
-              and (member[k]["cause"] == "places_none") == bool(P[k].get("kept")) for k in printed),
-          "a printed program waits in the gap: %d to load, %d under Sam's ruling, %d whose earlier file places no course"
-          % (D["totals"]["records_filed"], D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0)))
+    # a record that places none of the courses the state lists says so in a flag, and the census names the gap by that
+    apart = {k for k in printed if P[k].get("record") and "places_none_of_list" in record_on_file(*k)["hand_filed"]["flags"]}
+    check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record") and k not in apart)
+              and (member[k]["cause"] == "places_none") == bool(P[k].get("kept") or k in apart) for k in printed),
+          "a printed program waits in the gap: %d to load (%d with none of the state's courses), %d under Sam's ruling, %d whose earlier file places no course"
+          % (D["totals"]["records_filed"], len(apart), D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0)))
     check(all(place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
               for k, r in P.items() if r["verdict"] == "RETIRED"), "a certificate retired for Cal-GETC scores 0 and says so")
     check(not [k for k in P if member[k].get("named_gap") == G.NCL_PAGE_FOUND],
