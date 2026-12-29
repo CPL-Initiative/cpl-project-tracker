@@ -1,0 +1,388 @@
+{
+ "college": "Victor Valley College",
+ "control_number": "07558",
+ "shape": "degree",
+ "title": "Electronics and Computer Technology",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 26,
+   "codes": [
+    "ELCT110",
+    "ELCT131",
+    "ELCT132",
+    "ELCT133",
+    "ELCT134",
+    "ELCT201",
+    "ELCT202",
+    "ELCT210",
+    "ELCT211",
+    "ELCT212",
+    "ELCT50",
+    "ELCT61",
+    "ELCT71",
+    "ELCT73",
+    "ELCT76",
+    "ELCT78A",
+    "ELCT78B",
+    "ELCT78C",
+    "ELCT78D",
+    "ELCT78E",
+    "ELCT78F",
+    "ELCT78G",
+    "ELCT78I",
+    "ELCT78K",
+    "ELCT85",
+    "ELCT87"
+   ],
+   "flagged": [
+    "ELCT110",
+    "ELCT131",
+    "ELCT132",
+    "ELCT133",
+    "ELCT134",
+    "ELCT201",
+    "ELCT202",
+    "ELCT210",
+    "ELCT211",
+    "ELCT212",
+    "ELCT50",
+    "ELCT61",
+    "ELCT71",
+    "ELCT73",
+    "ELCT76",
+    "ELCT78A",
+    "ELCT78B",
+    "ELCT78C",
+    "ELCT78D",
+    "ELCT78E",
+    "ELCT78F",
+    "ELCT78G",
+    "ELCT78I",
+    "ELCT78K",
+    "ELCT85",
+    "ELCT87"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Electronics and Computer Technology, AS",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "VVC General Education (plus American Institutions and Kinesiology Competencies) or CalGETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Complete 18 units from any of the following:",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "ELCT 50",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 61",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 71",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 73",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 76",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78D",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78E",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78F",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78G",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78I",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 78K",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 85",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 87",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 131",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 132",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 133",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 134",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 201",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 202",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 210",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 211",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELCT 212",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page names its courses by subject and number: 'Electronics and Computer Technology (ELCT) courses' and 'Select courses numbered 50-299, except 138.' The 26 courses here are the ones of those numbers that the discipline's own page prints, with that page's units: https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/.",
+   "The page also counts 'courses required in certificates offered in this discipline' toward the 18 units. It names none of them, and none is listed here.",
+   "The 60 minimum degree-applicable units are the college's rule for every associate degree, so degree_total is null.",
+   "The program's page prints no outcomes; the discipline's page prints them for all of its certificates and degrees."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+  "retrieved": "2026-12-29 07:32-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.S.), and the page prints the state's own control number; the state's list holds no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "7a8ee008f10c07a63cfb821b538a4cdd03c4078107de0a046da2ede792ae6326",
+  "parser_notes": [
+   "1 list of the program page, filled with the 26 courses the discipline's page prints in its range of numbers"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

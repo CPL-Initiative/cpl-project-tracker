@@ -1,0 +1,554 @@
+{
+ "college": "Victor Valley College",
+ "control_number": "33082",
+ "shape": "adt",
+ "title": "English",
+ "award": "A.A- T Degree",
+ "source_url": "https://catalog.vvc.edu/degrees-certificates/english/english-aat/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 16,
+   "listed": 33,
+   "share": 0.485,
+   "missing": [
+    "ENGL104H",
+    "ENGL2410",
+    "ENGL2411",
+    "ENGL2412",
+    "ENGL2413",
+    "ENGL2420",
+    "ENGL2425",
+    "ENGL2430",
+    "ENGL2431",
+    "ENGL2432",
+    "ENGL2433",
+    "ENGL2434",
+    "ENGL2435",
+    "ENGL2440",
+    "ENGL2441",
+    "ENGL2446",
+    "ENGL2447"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 19,
+   "codes": [
+    "ENGL210A",
+    "ENGL210B",
+    "ENGL211A",
+    "ENGL211B",
+    "ENGL220",
+    "ENGL225",
+    "ENGL230",
+    "ENGL231",
+    "ENGL232",
+    "ENGL233",
+    "ENGL234",
+    "ENGL235",
+    "ENGL240",
+    "ENGL241",
+    "ENGL246",
+    "ENGL247",
+    "ENGLC1001H",
+    "FREN103",
+    "FREN104"
+   ],
+   "flagged": [
+    "ENGL210A",
+    "ENGL210B",
+    "ENGL211A",
+    "ENGL211B",
+    "ENGL220",
+    "ENGL225",
+    "ENGL230",
+    "ENGL231",
+    "ENGL232",
+    "ENGL233",
+    "ENGL234",
+    "ENGL235",
+    "ENGL240",
+    "ENGL241",
+    "ENGL246",
+    "ENGL247",
+    "ENGLC1001H",
+    "FREN103",
+    "FREN104"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    21.0
+   ],
+   "stated": [
+    19.0,
+    21.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "English, AA-T",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 21
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 7,
+     "max": 7
+    },
+    "courses": [
+     {
+      "code": "ENGL C1001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C1001H",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL C1002H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "List A: Select two courses.",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ENGL 230",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 231",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 245",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL 246",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 240",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 241",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List B: Select one course. Or any List A course not already used.",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL 220",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 225",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 232",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 233",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 234",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 235",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 247",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List C: Select one course. Or any List A or List B course not already used.",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "ENGL 210A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 210B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 211A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 211B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASL 122",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASL 123",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASL 124",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASL 125",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FREN 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FREN 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FREN 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FREN 104",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN 101A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN 101B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN 102",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN 103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN 104",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ENGL 2433",
+    "why": "the page prints the same title as ENGL 233"
+   },
+   {
+    "code": "ENGL 2432",
+    "why": "the page prints ENGL 232, 'Chicanx and Latinx Literature'; the state's title is 'Chicanx/Latinx Literature'"
+   },
+   {
+    "code": "ENGL 2435",
+    "why": "the page prints the same title as ENGL 235"
+   },
+   {
+    "code": "ENGL 104H",
+    "why": "the page prints its newer number, ENGL C1001H"
+   },
+   {
+    "code": "ENGL 2420",
+    "why": "the page prints the same title as ENGL 220"
+   },
+   {
+    "code": "ENGL 2425",
+    "why": "the page prints the same title as ENGL 225"
+   },
+   {
+    "code": "ENGL 2430",
+    "why": "the page prints the same title as ENGL 230"
+   },
+   {
+    "code": "ENGL 2431",
+    "why": "the page prints the same title as ENGL 231"
+   },
+   {
+    "code": "ENGL 2447",
+    "why": "the page prints the same title as ENGL 247"
+   },
+   {
+    "code": "ENGL 2440",
+    "why": "the page prints the same title as ENGL 240"
+   },
+   {
+    "code": "ENGL 2434",
+    "why": "the page prints the same title as ENGL 234"
+   },
+   {
+    "code": "ENGL 2441",
+    "why": "the page prints the same title as ENGL 241"
+   },
+   {
+    "code": "ENGL 2411",
+    "why": "the page prints the same title as ENGL 210B"
+   },
+   {
+    "code": "ENGL 2412",
+    "why": "the page prints the same title as ENGL 211A"
+   },
+   {
+    "code": "ENGL 2410",
+    "why": "the page prints the same title as ENGL 210A"
+   },
+   {
+    "code": "ENGL 2413",
+    "why": "the page prints the same title as ENGL 211B"
+   },
+   {
+    "code": "ENGL 2446",
+    "why": "the page prints ENGL 246, 'Survey of British Literature Romantic Period to 20th Century'; the state's title is 'Survey of British Literature Romantics-20th Century'"
+   }
+  ],
+  "notes": [
+   "The page prints a figure for each list and none beside a course. The units of the two required courses and their honors courses are the discipline's own page's: https://catalog.vvc.edu/degrees-certificates/english/.",
+   "The first row joins two courses, ENGL C1001 & ENGL C1002, and both are required. Its footnote accepts the honors course for each.",
+   "The 60 CSU transferable units are the rule for every transfer degree, so degree_total is null.",
+   "The program's page prints no outcomes; the discipline's page prints them for all of its certificates and degrees."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.vvc.edu/degrees-certificates/english/english-aat/",
+  "retrieved": "2026-12-29 08:03-08:04 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.-T), and the page prints the state's own control number; the state's file gives most of the page's courses a newer number under the same title",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "1afd63c9ebf8b5ac80f87d05fe6e745a72d324612562b77e265a555ae5778bb0",
+  "parser_notes": [
+   "4 lists of the program page, 33 course rows, and four units of the discipline's page"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (35 listed)"
+ }
+}

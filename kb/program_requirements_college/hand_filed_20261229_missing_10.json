@@ -5,12 +5,12 @@
  "handoff": {
   "branch": "claude/missing-records-10-s880",
   "folder": "kb/college_reads",
-  "reads": "college-page-read runs 52553219799",
+  "reads": "college-page-read runs 52553219799, 52558881028",
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 11,
- "public": 10,
+ "records": 17,
+ "public": 16,
  "not_public": 1,
  "refused": [],
  "with_outcomes": 4,
@@ -31,7 +31,7 @@
      ],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 0,
-     "sha256": "a5f6d63e5fea6aa24b8c4974f0a926d38d193d26dbd1fb64e15b2862f2f7995a"
+     "sha256": "0e3f5f1e0c44fb4b42f4b2a12ddd8e47cb886b72e6deb72b42061e19d0bd9cc6"
     },
     {
      "control_number": "24376",
@@ -44,7 +44,7 @@
      ],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 0,
-     "sha256": "57821f76462bc5b698bd38f89f13b76e70c16a173f2fac6182cd3e73bbc52535"
+     "sha256": "2ee84b8bd0a282952bf2f7e8c6e9fed7aa9a8b17b774364ca8a5393826b5e7e8"
     },
     {
      "control_number": "24448",
@@ -57,7 +57,7 @@
      ],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 0,
-     "sha256": "b30a269dfed60e9cd7ab7c9ab7e2ae5e716be9acab7cf6c56ba617e266df45b2"
+     "sha256": "e4629ee546d37c8271a818e6328ffd5b893d2852376224676be74f15a5c965a3"
     },
     {
      "control_number": "24450",
@@ -68,7 +68,7 @@
      "flags": [],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 0,
-     "sha256": "d5a59a40a609b0169e8e51f37d518601bf8fdd7c4d95472929c5f1309febc587"
+     "sha256": "bfc67a5ac6053aba21f503e75d38eef48a3adb059b3bfc1857a77380f0cf0503"
     },
     {
      "control_number": "35093",
@@ -79,7 +79,7 @@
      "flags": [],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 0,
-     "sha256": "0ed25ee6d9293aac25c9cabc5d2df488a18e883f5f40f9239fc2a22951c96040"
+     "sha256": "1f9b1a4288187758a24bc3985fc29b6a5a5e69df40532abe05879e3caa5eda38"
     },
     {
      "control_number": "38818",
@@ -90,7 +90,7 @@
      "flags": [],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 0,
-     "sha256": "a2a3da6174a80047e0eaea32c0115fecd53992fb25e1f1a7806c4e7e19608862"
+     "sha256": "e8433817795e5f58d83aac0424dd03d14bf53772daab8b81af1a51c872c347e0"
     },
     {
      "control_number": "38819",
@@ -101,7 +101,7 @@
      "flags": [],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 5,
-     "sha256": "c20b00c989bb3b364d5ab7f4e1a581fcbad4f2337fa82b6102701159fe1179c8"
+     "sha256": "b49d538c4a0df9efb20ee95f650ce85fd562e30e2acd94a38dee01d81921d24e"
     },
     {
      "control_number": "38820",
@@ -112,7 +112,7 @@
      "flags": [],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 6,
-     "sha256": "3e6f4c668fe1911e282f5bc86ea30e9ea2028a23ee81ccfb2eedaa44d05838e1"
+     "sha256": "3604739d87419debce776d2c2a9c984e304f7060e71963c697cdbc943feba3c7"
     },
     {
      "control_number": "39949",
@@ -123,7 +123,7 @@
      "flags": [],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 0,
-     "sha256": "af9a14f07063887bcb97be2c12e0b7d1dad50493927e57a0405f2978a97a9daa"
+     "sha256": "e5a73c2712ed962c80e289e5b3f8f9dc53be5afe1bf0bf8365f3c83dde7dac6f"
     },
     {
      "control_number": "43810",
@@ -134,7 +134,7 @@
      "flags": [],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 7,
-     "sha256": "1c455d66f39ebd98c12e89a32f1fdb9646d153fbfc019a932d2153e98052e4b7"
+     "sha256": "8c72a994cd910bc66bb0c28ef4d943e8bc84875d4791f89bc833c97b22b35f4b"
     },
     {
      "control_number": "45127",
@@ -145,12 +145,103 @@
      "flags": [],
      "source_url": "https://catalog.msjc.edu/continuing-education/",
      "outcomes": 6,
-     "sha256": "3f42cd072f4ee4dc0e4502df2576be54dede48b05c218cd0d32cf93e36aec07a"
+     "sha256": "9c178cf8cfcebf6de08b122b5e85f0fb1c24638acb00cc00700033a530ddc097"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Mt. San Jacinto College\" -f only=24030,24376,24448,24450,35093,38818,38819,38820,39949,43810,45127"
+  },
+  "victor_valley": {
+   "college": "Victor Valley College",
+   "records": [
+    {
+     "control_number": "07547",
+     "title": "Computer Information Systems",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/computer-information-systems-as/",
+     "outcomes": 0,
+     "sha256": "65be8bb530ba436427ce9116534375c396cf034a2fa3d4b151591c37f05e9d22"
+    },
+    {
+     "control_number": "07558",
+     "title": "Electronics and Computer Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+     "outcomes": 0,
+     "sha256": "f4794c5d6d2a8dffe5d59355afb29bf73836fee9f5eacb1aa75e115d66fc8894"
+    },
+    {
+     "control_number": "07589",
+     "title": "Level II: Teacher (pre-school)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/child-development/teacher-pre-school-ca/",
+     "outcomes": 0,
+     "sha256": "415bfc3149419ee5641467cc3b1bb9544a3ef5b3e31b8be454176805ac0b97cc"
+    },
+    {
+     "control_number": "33082",
+     "title": "English",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/english/english-aat/",
+     "outcomes": 0,
+     "sha256": "76996225f7be2035ca58bb9ad336683c0949777ff582e202ce36176da782f7ef"
+    },
+    {
+     "control_number": "37010",
+     "title": "Pathway to Law",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/law/pathway-law-ca/",
+     "outcomes": 0,
+     "sha256": "6ea06bbb89f350e70bc9e0f83a7bbe3ef1153c522c783317468a0d749a2bddbb"
+    },
+    {
+     "control_number": "45047",
+     "title": "Full Cal-GETC Certification",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://catalog.vvc.edu/degrees-certificates/calgetc/calgetc-ca/",
+     "outcomes": 0,
+     "sha256": "de44f1d533223fe8eb5a16350a4f087eded6f68bf4d57dce1d2cd93f17125683"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Victor Valley College\" -f only=07547,07558,07589,33082,37010,45047"
   }
  },
- "at_or_over_public_line": 10,
+ "at_or_over_public_line": 16,
  "held_from_public_by_flag": 0
 }
