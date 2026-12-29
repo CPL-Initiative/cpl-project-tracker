@@ -399,7 +399,7 @@
      Ticked in the list beside the courses and kept for the visit by college, so a certificate's courses still count when
      the student opens the degree. A credential marks every course it earns here. */
   var mine = {};
-  function mineAt(college) { return (mine[college] = mine[college] || { creds: {}, codes: {}, from: {} }); }   // from: the school a class was taken at
+  function mineAt(college) { return (mine[college] = mine[college] || { creds: {}, codes: {}, from: {} }); }   // from: the class a credential comes by, and its school
   function ticks(k) { var m = mineAt(k.rec.college), set = now.creds.groups.filter(function (g) { return m.creds[g.id]; }); return { groups: set, codes: Object.keys(m.codes).filter(function (c) { return now.rows[c]; }) }; }
   function got(k) {
     var out = {}, t;
@@ -840,36 +840,37 @@
     var c = ((rec.display || {}).courses || {})[code] || {}, row = {};
     ((rec.record && rec.record.blocks) || []).forEach(function (b) { (b.courses || []).forEach(function (x) { if (x.code === code && !row.code) row = x; }); });
     var u = row.units != null ? row.units : c.units, t = row.title || c.title;
-    return { units: Number(u) || 0, line: [el("b", null, code), t ? " " + t : "", Number(u) ? ", " + amount(u, null, "units") : ""] };
+    return { units: Number(u) || 0, line: [el("b", null, code), t ? " " + t : "", Number(u) ? ", " + amount(u, null, "units").replace(/ (?=\S+$)/, "\u00a0") : ""] };
   }
   /* A card for each school: the class as the school calls it, and what it earns at this college. A student ticks the class
-     they took, and it joins the list to bring; the way to the credit stands under the cards from then on. */
+     they took: it joins the list to bring, and the way to its credit stands under it from then on. */
   function schoolCards(k, list) {
-    var m = mineAt(k.rec.college), end = el("p", "cplpy-end"), go = opens(F.next("Get credit at " + k.rec.college, function () { k.openPart({ credit: true }, go); }), true);
-    function paintEnd() { end.hidden = !list.some(function (s) { return s.classes.some(function (c) { return m.creds[c.id]; }); }); }
-    var ul = el("ul", "cplpy-schools", list.map(function (s) {
+    var m = mineAt(k.rec.college);
+    return el("ul", "cplpy-schools", list.map(function (s) {
       var sum = s.codes.reduce(function (n, c) { return n + courseLine(k.rec, c).units; }, 0);
       return el("li", null, [el("h4", null, s.name), el("p", "sum", "Earns " + (sum ? (s.classes.length > 1 ? "up to " : "") + amount(sum, null, "units") : many(s.codes.length, "course")) + " here"),
         el("ul", "cplpy-ticks", s.classes.map(function (c) {
-          var says = el("span", null, [el("b", null, c.name)].concat(c.codes.map(function (x) { return el("small", null, courseLine(k.rec, x).line); }))), box;
+          var says = el("span", null, [el("b", null, c.name)].concat(c.codes.map(function (x) { return el("small", null, courseLine(k.rec, x).line); }))), box, li, next, go;
           if (!k.student) return el("li", null, [says]);
-          box = el("input"); box.type = "checkbox"; box.checked = !!m.creds[c.id] && (!m.from[c.id] || m.from[c.id] === s.name);
+          box = el("input"); box.type = "checkbox"; box.checked = !!m.creds[c.id] && (!m.from[c.id] || m.from[c.id].school === s.name);
+          go = opens(F.word("Get this credit", function () { k.openPart({ credit: true }, go); }), true);
+          next = el("p", "cplpy-door", ["On your list. ", go]);
+          next.hidden = !box.checked;
           box.addEventListener("change", function () {
-            if (box.checked) { m.creds[c.id] = true; m.from[c.id] = s.name; } else { delete m.creds[c.id]; delete m.from[c.id]; }
-            paintHave(true); paintEnd();
+            if (box.checked) { m.creds[c.id] = true; m.from[c.id] = { school: s.name, name: c.name }; } else { delete m.creds[c.id]; delete m.from[c.id]; }
+            next.hidden = !box.checked;
+            paintHave(true);
           });
-          return el("li", null, [el("label", null, [box, says])]);
+          li = el("li", null, [el("label", null, [box, says]), next]);
+          return li;
         }))]);
     }));
-    end.appendChild(go);
-    paintEnd();
-    return [ul, k.student ? end : null];
   }
   function before(add, k, h, s) {
-    var list = h ? [] : s.school || schoolCredit(k.rec), cards = h ? [ways(h.ways)] : schoolCards(k, list);
+    var cards = h ? ways(h.ways) : schoolCards(k, s.school || schoolCredit(k.rec));
     add(h2("Before college"), big(h ? h.lead : k.student ? "Find your school and tick the class you took. It earns college credit at " + k.rec.college + "."
       : "Classes finished in high school or adult school earn credit here."));
-    add(cards[0], cards[1], opening(k, h && h.opening));
+    add(cards, opening(k, h && h.opening));
   }
   function apprenticeship(add, k, h) {
     // A person's own cards already say it. Elsewhere the committee's courses are named while they are few: the word
