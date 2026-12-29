@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 568 (Dec 29, 20:43Z)
+
+- **#5791 applied** (run 52609370969): read back 20:42Z, 165,837 rows in all, 1,923 at El Camino, both ids read ASTR 20; backup `public.course_outcomes_backup_m20261229204202`. Its receipt and College of the Desert's closed row are **#5793** (high risk for the receipt; head `922f93f34e8e9ecb708ece31b993f1aade22c625`; its Ready line comes from a background job).
+- **#5790 is ready again** (head `aa0fb3406a`, 107 of 107 page tests here); merges on green. Then: ask the page the EMT question on the live site, one line to Sam.
+- **A memory row** `p-credential-in-program-match-by-course-first-s880` (proposed, logged).
+- Both catalog helpers have pushed (`claude/missing-records-12-s880`, `-13-s880`).
+
 ## NEWEST STATE, 567 (Dec 29, 20:39Z)
 
 - **#5788 merged and live:** the Credential Catalog in its shorter words, looked at 20:40Z on the site (1,454 words as it opens; no error). Sam has its pictures; the word *live* is not told yet.
