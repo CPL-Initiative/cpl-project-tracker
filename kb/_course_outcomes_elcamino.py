@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import difflib
 import glob
+import gzip
 import hashlib
 import importlib.util
 import inspect
@@ -61,11 +62,14 @@ FLAG, CONFIDENCE = "source_elcamino_cor_pdf", 70
 NO_CODE_FLAG = "printed_code_unread"        # the PDF's heading gave no code to check against the link's
 NEW_CODE_FLAG = "outline_prints_new_code"   # the PDF prints another code for the same title
 TITLE_FLAG = "title_differs"
+NAME_ONLY_FLAG = "outcome_short_name_only"  # the outline prints the outcomes' short names and no statement
+NAME_ONLY_CONFIDENCE = 40
+BREAKS_FLAG = "outcome_breaks_inferred"     # the outline marks no outcome's start, or its marks and its sentences differ
 LOOSE_CONFIDENCE = 60
 
 
 def _ws(text: str | None) -> str:
-    return re.sub(r"\s+", " ", (text or "").replace("\xa0", " ")).strip()
+    return re.sub(r"\s+", " ", (text or "").replace("\xa0", " ").replace("\u00ad", "-")).strip()
 
 
 def on_host(url: str | None) -> bool:
@@ -212,26 +216,46 @@ def listed_courses(record_codes, index: dict, root: str = HERE) -> tuple[list[di
 # ---- one outline ---------------------------------------------------------------------------------------------------
 
 HEADING_LINES = 60
+LEFT_OUT = "(left out)"      # what filed_text writes in place of a line's words
 SUBJECT_AND_NUMBER = re.compile(r"\bSubject\s+and\s+Number\s*:\s*(\S.*)$", re.I)
-ACRONYM = re.compile(r"\bCourse\s+Acronym\s*:\s*([A-Za-z&]{1,8}(?: [A-Z](?![a-z]))?)", re.I)
-NUMBER = re.compile(r"\bCourse\s+Number\s*:\s*([0-9A-Z][0-9A-Za-z.]*)")
-TITLE = re.compile(r"\bDescriptive\s+Title\s*:\s*(\S.*)$", re.I)
-SLO_HEAD = re.compile(r"^(?:[A-Z]\.\s*)?COURSE\s+STUDENT\s+LEARNING\s+OUTCOMES\b|^Student\s+Learning\s+Outcomes?\s*:\s*$", re.I)
+ACRONYM = re.compile(r"\b(?:Course\s+)?Acronym\s*:\s*([A-Za-z&]{1,8}(?: [A-Z](?![a-z]))?)(?![A-Za-z])", re.I)
+SUBJECT = re.compile(r"^Subject\s*:\s*([A-Za-z&][A-Za-z&/, -]*?)\s*(?:\bCourse\s+Number\b.*)?$", re.I)
+# "Course Number: 100", "FILM Course Number: 154", "Course Number: BSRC 481".
+NUMBER = re.compile(r"(?:(?<![A-Za-z])([A-Z]{1,8}(?: [A-Z])?)\s+)?(?:\bCourse\s+)?\bNumber\s*:\s*((?:[A-Z]{1,8}\s*)?C?\d{1,4}[A-Za-z0-9.]*)")
+TITLE = re.compile(r"\b(?:Descriptive\s+)?Title\s*:\s*(\S.*)$", re.I)
+SLO_HEAD = re.compile(r"^(?:[A-Z]\.\s*)?(?:COURSE\s+)?STUDENT\s+LEARNING\s+OUTCOMES?\s*(?::|\(|$)|^OUTCOMES\s*:$", re.I)
 OBJ_HEAD = re.compile(r"^(?:[A-Z]\.\s*)?Course\s+(?:Student\s+Learning\s+)?Objectives\b\s*(?::|\(|$)", re.I)
-OBJ_END = re.compile(r"^(?:III\.\s|Major\s+Topics\s*:|OUTLINE\s+OF\s+SUBJECT\s+MATTER\b)", re.I)
+# The objectives end where the outline's subject matter begins.
+OBJ_END = re.compile(r"^(?:[IVX]{1,5}\.\s*)?OUTLINE\s+OF\s+SUBJECT\s+MATTER\b|^Major\s+Topics\s*(?::|$|[IVX]{1,4}\.)", re.I)
 OLDER = re.compile(r"\bmajor\s+learning\s+objective\b", re.I)
-RECENT = re.compile(r"^The\s+above\s+SLOs\s+were\s+the\s+most\s+recent\b", re.I)
+# The page's own words after the outcomes: the note on newer ones, and the form's note before its objectives.
+RECENT = re.compile(r"^The\s+above\s+SLOs\s+were\s+the\s+most\s+recent\b|^\(?The\s+major\s+learning\s+objectives?\s+for\b", re.I)
 STUDY_NOTE = re.compile(r"^Student\s+Learning\s+Outcomes\s+are\s+based\s+on\b", re.I)
-SLO_ITEM = re.compile(r"^SLO\s*#?\s*(\d{1,2})\b\s*[:.)-]?\s*(.*)$", re.I)
+SLO_ITEM = re.compile(r"^(?:\d{1,2}[.)]\s*)?SLO\s*#?\s*(\d{1,2})\b\s*[:.)-]?\s*(.*)$", re.I)
 NUMBERED = re.compile(r"^(\d{1,2})[.)](?:\s+(.*))?$")
+BARE_NUMBER = re.compile(r"^\d{1,2}[.)]?$")
+ROMAN = re.compile(r"^([IVX]{1,5})\.\s+(\S.*)$")
+LEAD = re.compile(r"^(?=.*\b(?:students?|learners?|able\s+to|will)\b).{10,200}:$", re.I)
 PART = re.compile(r"^Part\s+\d{1,2}\s*:\s*$", re.I)
-FOOT = re.compile(r"^(?:Office\s+Use\s+Only\s*:.*|Effective\s+[A-Z]{2,8}\s+(?:19|20)\d{2}\s+Page\s+\d+\s+of\s+\d+|"
-                  r"Page\s+\d+\s+of\s+\d+)$", re.I)
+# A page's foot or head: "Effective FA 2026 Page 3 of 5", "OCEA 10_Spring 2021-Page 3 of 10", a browser's print line.
+FOOT = re.compile(r"^(?:Office\s+Use\s+Only\s*:.*|.{0,60}\bPage\s+\d+\s+of(?:\s+\d+)?|COURSE\s+OUTLINE\s+OF\s+RECORD\s*\W\s*(?:Official|Approved)|"
+                  r"(?:Page\s+\d+\s+of\s+\d+|\d{1,2}/\d{1,2}/\d{4})?\s*Course\s+Outline\s+El\s+Camino\b.*|"
+                  r"(?:\d{1,2}/\d{1,2}/\d{4}\s*)?\S*\bcurricunet\.com/\S*(?:\s+\d+/\d+)?)$", re.I)
+FOOT_HEAD = re.compile(r"^COURSE\s+OUTLINE\s+OF\s+RECORD\b", re.I)
+FOOT_CUT = re.compile(r"\bPage\s+\d+\s+of$", re.I)
 FOOT_TERM = re.compile(r"^Effective\s+((?:[A-Z]{2,8})\s+(?:19|20)\d{2})\s+Page\b", re.I)
-# The newer form's left column, a cell of one to three lines.
+# The newer form's left column, a cell of one to three lines, and its labels where the first line of the right column
+# stands beside them ("Course Objectives: 1. Examine the ancient origins of biotechnology.").
 COLUMN = {"student learning", "outcomes:", "student", "learning", "student learning outcomes:", "learning outcomes:"}
 COLUMN_JOINS = ((("course",), ("objectives:",), "Course Objectives:"), (("major",), ("topics:",), "Major Topics:"),
-                (("student learning", "student"), ("outcomes:", "learning outcomes:"), "Student Learning Outcomes:"))
+                (("student learning", "student"), ("outcomes:", "learning outcomes:"), "Student Learning Outcomes:"),
+                (("student learning", "student"), ("objectives:", "learning objectives:"), "Course Objectives:"),
+                (("course",), ("acronym:",), "Course Acronym:"), (("course",), ("number:",), "Course Number:"),
+                (("subject and",), ("number:",), "Subject and Number:"), (("descriptive",), ("title:",), "Descriptive Title:"))
+LABEL_TEXT = re.compile(r"^((?:Student\s+)?(?:Learning\s+)?Outcomes|(?:Course\s+|(?:Student\s+)?Learning\s+)?Objectives|"
+                        r"Acronym|Number|Title|Topics)\s*:\s*(\S.*)$", re.I)
+SPLIT_LABELS = {"student learning outcomes", "learning outcomes", "outcomes", "course objectives", "student learning objectives",
+                "learning objectives", "objectives"}
 # An older outline's assessment methods, each a line of its own under an objective.
 MARK = re.compile(r"^[\u25aa\u2022\u25cf\u25a0\uf0a7\uf0b7]\s*")
 METHODS = {
@@ -241,47 +265,85 @@ METHODS = {
     "other (specify):", "other exams", "performance exams", "presentation", "presentations", "quizzes", "reading reports",
     "term or other papers", "true/false", "written homework"}
 ENDED = re.compile(r"[.;:?!)\"\u201d]\s*$")
-# Some outlines print their labels between stars ("* Course Acronym:* ART * Course Number:* 195").
-STARS = re.compile(r"(?:^|(?<=\s))\*\s+|(?<=:)\s*\*(?=\s|$)")
+# An outcome's short name before its statement ("Analysis of Content Students will be able to demonstrate ..."): words that
+# end on a capital, with no mark among them, and open on none of those a sentence opens with.
+SENTENCE = r"(?:The\s+|Successful\s+)?(?:Students?|Learners?)\s+(?:will|should|can|could|must|shall|are|is)\b"
+NAME_FIRST = re.compile(r"^(?!(?:Upon|By|At|After|When|Given|In|On|With|During|For|Through|The|A|An|All|Successful|Honors)\b)"
+                        r"([A-Z][^.:;!?,]{1,80}?)\s+(%s.*)$" % SENTENCE)
+OPENS = re.compile(r"^(?:%s|Upon\b|Given\b|At\s+the\s+(?:end|completion)\b)" % SENTENCE)
+# Some outlines print their labels between stars ("* Course Acronym:* ART * Course Number:* 195"), or a star after each
+# value ("FILM Course Number: 154*").
+STARS = re.compile(r"(?:^|(?<=\s))\*\s+|(?<=:)\s*\*(?=\s|$)|(?<=\w)\*$")
+# From a line that opens with these words on, an outline names the people who wrote and approved it.
+STAFF = re.compile(r"^(?-i:(?=[A-Z]))(?:(?:last\s+|course\s+)?(?:created|originated|initiated|prepared|submitted|reviewed|revised|approved)"
+                   r"(?:\s+(?:and|or|and/or)\s+\w+)?\s+by\b|(?:originator|authors?|created|reviewed|revised)\s*:|"
+                   r"(?:last\s+)?board\s+approv)", re.I)
+# The sections that may follow the two this parser reads, where an outline prints no subject matter's heading after them.
+LATER = re.compile(r"^(?:[IVX]{1,5}\.\s*)?(?:PRIMARY\s+METHOD|INSTRUCTIONAL\s+METHODS|METHODS?\s+OF\s+(?:EVALUATION|INSTRUCTION)|"
+                   r"(?:REQUIRED\s+|REPRESENTATIVE\s+)?TEXT(?:S|BOOKS?)?\b|TYPICAL\s|CONDITIONS\s+OF\s+ENROLLMENT|WORK\s+OUTSIDE|"
+                   r"UP-TO-DATE|TOTAL\s+(?:LECTURE|LABORATORY|LAB|COURSE)\b)")
 
 
 def outline_lines(text: str) -> list[str]:
-    """The outline's lines without its page feet and the stars around its labels, a left-column label of two lines read
-    as one."""
+    """The outline's lines without its page heads and feet and the stars around its labels. A left-column label of two
+    lines reads as one, and a section's label stands on its own line where the section's first words share it."""
+    lines = [_ws(STARS.sub(" ", _ws(x))) for x in re.split(r"[\n\f]", text or "")]
+    lines = [x for x in lines if x]
     out: list[str] = []
-    for line in (_ws(STARS.sub(" ", _ws(x))) for x in re.split(r"[\n\f]", text or "")):
-        if not line or FOOT.match(line):
+    cut = False
+    for i, line in enumerate(lines):
+        was_cut, cut = cut, bool(FOOT_CUT.search(line))
+        if FOOT.match(line) or (was_cut and line.isdigit()):
             continue
+        if line.lower() == "el camino college" and i + 1 < len(lines) and FOOT_HEAD.match(lines[i + 1]):
+            continue
+        m = LABEL_TEXT.match(line)
+        label, rest = (m.group(1) + ":", m.group(2)) if m else (line, "")
         for first, second, whole in COLUMN_JOINS:
-            if out and line.lower() in second and out[-1].lower() in first:
-                out[-1] = whole
+            if out and label.lower() in second and out[-1].lower() in first:
+                out[-1] = whole if whole.lower().rstrip(":") in SPLIT_LABELS or not rest else whole + " " + rest
+                if rest and out[-1] == whole:
+                    out.append(rest)
                 break
         else:
-            out.append(line)
+            if m and _ws(m.group(1)).lower() in SPLIT_LABELS:
+                named = _ws(m.group(1)).lower()
+                out += ["Course Objectives:" if named.endswith("objectives") else _ws(m.group(1)) + ":", rest]
+            else:
+                out.append(line)
     return out
 
 
 def heading_of(lines: list[str]) -> dict:
-    """The course an outline prints in its heading, and its title. An older outline may spell its subject out ("Subject
-    and Number: Mathematics 170"): the code is then the heading's own words, which same_course() reads."""
-    code = title = acronym = number = None
+    """The course an outline prints in its heading, and its title. The code is the heading's own words where it spells
+    its subject out ("Subject and Number: Biology 10H"), and the number alone where it prints no subject; same_course()
+    reads both."""
+    code = title = subject = number = None
     for line in lines[:HEADING_LINES]:
         m = SUBJECT_AND_NUMBER.search(line)
         if m and not code:
-            code = name_code(m.group(1)) or m.group(1).strip()
-        acronym = acronym or (ACRONYM.search(line) and ACRONYM.search(line).group(1))
-        number = number or (NUMBER.search(line) and NUMBER.search(line).group(1))
+            words = m.group(1).strip()
+            code = words if spelled_out(words) else name_code(words) or words
+        m = ACRONYM.search(line) or SUBJECT.match(line)
+        if m and not subject:
+            subject = m.group(1).strip()
+        m = NUMBER.search(line)
+        if m and not number and not SUBJECT_AND_NUMBER.search(line):
+            subject, number = subject or m.group(1), m.group(2)
         m = TITLE.search(line)
-        if m and not title:
+        if m and not title and m.group(1) != LEFT_OUT:
             title = m.group(1).strip()
-    if not code and acronym and number:
-        code = name_code("%s %s" % (acronym, number))
+    if not code and number:
+        words = number if re.match(r"[A-Z]{2}|[A-Z] ", number) or not subject else "%s %s" % (subject, number)
+        code = words if spelled_out(words) else name_code(words) or words
     return {"code_printed": code, "title_printed": title}
 
 
 def _after_note(lines: list[str], start: int) -> int:
-    """The line after a heading and the note in parentheses that may run on for lines."""
+    """The line after a heading and the note in parentheses that may follow it and run on for lines."""
     i = start
+    if "(" not in lines[i] and i + 1 < len(lines) and lines[i + 1].startswith("("):
+        i, start = i + 1, start + 1
     if "(" in lines[i] and ")" not in lines[i]:
         while i + 1 < len(lines) and ")" not in lines[i] and i - start < 6:
             i += 1
@@ -292,47 +354,106 @@ def _join(a: str, b: str) -> str:
     return a + b if a.endswith("-") and b[:1].islower() else (a + " " + b if a and b else a or b)
 
 
-def slo_items(lines: list[str]) -> list[str]:
-    """The statements of the outcomes section. A statement follows its number, or its SLO line, whose own words are the
-    outcome's short name: the name is left out where a statement follows it, as the outlines read before were filed."""
-    items: list[dict] = []
-    named = any(SLO_ITEM.match(x) for x in lines)
+def sentences(lines: list[str], breaks=lambda x: False) -> list[str]:
+    """Statements printed with no number of their own: a new one opens on a capital after a line that ends one, and
+    where breaks() finds the page's own mark between two."""
+    out, opened = [], True
     for line in lines:
-        if line.lower() in COLUMN or PART.match(line):
+        if breaks(line):
+            opened = True
             continue
+        if out and not (line[:1].isupper() and (opened or ENDED.search(out[-1]))):
+            out[-1] = _join(out[-1], line)
+        else:
+            out.append(line)
+        opened = False
+    return out
+
+
+def unnamed(text: str) -> str:
+    """A statement without the outcome's short name printed before it."""
+    m = NAME_FIRST.match(text)
+    return m.group(2) if m and re.match(r"[A-Z0-9]", m.group(1).split()[-1].strip("(\"'")) else text
+
+
+def slo_items(lines: list[str], older: bool = False) -> tuple[list[str], str | None, bool]:
+    """(statements, lead, sure) of the outcomes section. A statement follows its number, or its SLO line, whose own words
+    are the outcome's short name: the name is left out where a statement follows it, as the outlines read before were
+    filed. One form prints each statement above its SLO line, or all of them above all the lines; there, and where the
+    section numbers nothing, a statement ends where its sentence does, and sure says whether the count agrees. An older
+    outline may print an assessment method under each outcome too, which is left out."""
+    lines = [x for i, x in enumerate(lines) if x.lower() not in COLUMN and not PART.match(x) and x != LEFT_OUT
+             and not (BARE_NUMBER.match(x) and i + 1 < len(lines) and SLO_ITEM.match(lines[i + 1]))]
+    lead = None
+    if lines and LEAD.match(lines[0]) and not SLO_ITEM.match(lines[0]) and not NUMBERED.match(lines[0]):
+        lead, lines = lines[0], lines[1:]
+    names = [x for x in lines if SLO_ITEM.match(x)]
+    numbers = [x for x in lines if NUMBERED.match(x)]
+    if lines and names and not SLO_ITEM.match(lines[0]) and not NUMBERED.match(lines[0]):
+        found = sentences(lines, SLO_ITEM.match)
+        return found, lead, len(found) == len(names)
+    if lines and not names and not numbers:
+        found = [MARK.sub("", x) for x in sentences(lines)] if not any(MARK.match(x) for x in lines) else marked(lines)
+        return found, lead, any(MARK.match(x) for x in lines)
+    items: list[dict] = []
+    for line in lines:
         m = SLO_ITEM.match(line)
         if m:
             items.append({"name": m.group(2).strip(), "lines": []})
             continue
-        m = None if named else NUMBERED.match(line)
+        m = None if names else NUMBERED.match(line)
         if m and int(m.group(1)) == len(items) + 1:
             items.append({"name": "", "lines": [m.group(2)] if m.group(2) else []})
-        elif items:
+        elif items and not (older and MARK.sub("", line).lower() in METHODS):
             items[-1]["lines"].append(line)
     out = []
     for it in items:
         text = ""
+        first = it["lines"][:1]
+        if (not it["name"] and len(it["lines"]) > 1 and len(first[0].split()) <= 9 and not ENDED.search(first[0])
+                and OPENS.match(it["lines"][1]) and not OPENS.match(first[0])):
+            it = {"name": first[0], "lines": it["lines"][1:]}       # the name on the number's line, the statement below it
         for line in it["lines"]:
             text = _join(text, line)
         # "SLO #1 Students will identify the" runs on in the next line: a sentence, not a name.
         if it["name"] and (not text or text[:1].islower() or len(it["name"].split()) > 9 or ENDED.search(it["name"])):
             text = _join(it["name"], text)
         if text:
-            out.append(text)
-    return out
+            out.append(unnamed(text))
+    return out, lead, True
 
 
-def objective_items(lines: list[str], older: bool) -> list[str]:
-    """The numbered objectives, an older outline's assessment methods left out."""
+def marked(lines: list[str]) -> list[str]:
+    """The items of a list whose lines open with a bullet or a Roman number."""
+    out: list[str] = []
+    for line in lines:
+        m = ROMAN.match(line)
+        if m or MARK.match(line):
+            out.append(m.group(2) if m else MARK.sub("", line))
+        elif out:
+            out[-1] = _join(out[-1], line)
+    return [x for x in out if x]
+
+
+def objective_items(lines: list[str], older: bool) -> tuple[list[str], str | None]:
+    """(the objectives, their lead), an older outline's assessment methods left out."""
+    lines = [x for x in lines if not PART.match(x) and x.lower() not in COLUMN]
+    lead = None
+    if lines and LEAD.match(lines[0]) and not NUMBERED.match(lines[0]):
+        lead, lines = lines[0], lines[1:]
+    if lines and not any(NUMBERED.match(x) for x in lines):
+        return (marked(lines) if ROMAN.match(lines[0]) or MARK.match(lines[0]) else sentences(lines)), lead
     items: list[str] = []
     number, closed = 0, False
     for line in lines:
-        if PART.match(line) or line.lower() in COLUMN:
-            continue
         m = NUMBERED.match(line)
+        if not m and items and ENDED.search(items[-1]):
+            # "4 Identify the historical period style": the next number, printed without its point.
+            m = re.match(r"^(%d)\s+([A-Z].*)$" % (number + 1), line)
         n = int(m.group(1)) if m else None
-        if m and (n == number + 1 or (n == number and items and not items[-1])
-                  or (n == 1 and (not items or ENDED.search(items[-1])))):
+        done = bool(items) and bool(ENDED.search(items[-1]))
+        if m and (n == number + 1 or (n == number and items and not items[-1]) or (n == number + 2 and (done or closed))
+                  or (n == 1 and (not items or done))):
             if n == number and items and not items[-1]:
                 items[-1] = m.group(2) or ""
             else:
@@ -344,7 +465,33 @@ def objective_items(lines: list[str], older: bool) -> list[str]:
             closed = True
         elif not closed:
             items[-1] = _join(items[-1], line)
-    return [x for x in items if x]
+    return [x for x in items if x], lead
+
+
+def staff_line(lines: list[str], start: int | None) -> int:
+    """The first line below start that opens the outline's list of the people who wrote and approved it."""
+    return next((i for i in range(start or 0, len(lines)) if STAFF.match(lines[i])), len(lines))
+
+
+def sections(lines: list[str]) -> dict:
+    """Where the outline's two sections stand: slo and objectives, each (first line, line after its last) or None."""
+    obj = next((i for i, x in enumerate(lines) if OBJ_HEAD.match(x)), None)
+    before = lines[:obj]
+    head = next((i for i, x in enumerate(before) if SLO_HEAD.match(x)), None)
+    if head is not None and before[head].lower() == "outcomes:":
+        # The label's second line, printed below the section's first statement: the section opens at the label's first.
+        head = next((i for i in range(max(0, head - 8), head) if before[i].lower() in ("student learning", "student")), head)
+    first = head if head is not None else next((i for i, x in enumerate(before) if SLO_ITEM.match(x)), None)
+    stop = staff_line(lines, min((i for i in (first, obj) if i is not None), default=None))
+    out = {"slo": None, "objectives": None, "note": next((x for x in before if STUDY_NOTE.match(x)), None), "heads": (first, obj)}
+    if first is not None:
+        start = _after_note(lines, first) if head is not None else first
+        out["slo"] = (start, next((i for i in range(start, stop) if RECENT.match(lines[i]) or i == obj or OBJ_END.match(lines[i])), stop))
+    if obj is not None:
+        start = _after_note(lines, obj)
+        end = next((i for i in range(start, stop) if OBJ_END.match(lines[i])), None)
+        out["objectives"] = (start, end if end is not None else next((i for i in range(start, stop) if LATER.match(lines[i])), stop))
+    return out
 
 
 def outline_parse(text: str) -> dict:
@@ -353,47 +500,48 @@ def outline_parse(text: str) -> dict:
     out = heading_of(lines)
     foot = next((m for m in (FOOT_TERM.match(_ws(x)) for x in re.split(r"[\n\f]", text or "")) if m), None)
     out["effective_term"] = term_of(foot.group(1)) if foot else None
-    obj = next((i for i, x in enumerate(lines) if OBJ_HEAD.match(x)), None)
-    head = next((i for i, x in enumerate(lines[:obj]) if SLO_HEAD.match(x)), None)
-    first = head if head is not None else next((i for i, x in enumerate(lines[:obj]) if SLO_ITEM.match(x)), None)
-    note = next((x for x in lines[:obj] if STUDY_NOTE.match(x)), None)
-    outcomes: list[str] = []
-    if first is not None:
-        start = _after_note(lines, first) if head is not None else first
-        end = next((i for i in range(start, len(lines)) if RECENT.match(lines[i]) or i == obj or OBJ_END.match(lines[i])),
-                   len(lines))
-        outcomes = slo_items(lines[start:end])
-    objectives: list[str] = []
-    if obj is not None:
-        start = _after_note(lines, obj)
-        end = next((i for i in range(start, len(lines)) if OBJ_END.match(lines[i])), len(lines))
-        older = bool(OLDER.search(" ".join(lines[obj:start])))
-        objectives = objective_items(lines[start:end], older)
-    out.update(outcomes=outcomes, objectives=objectives, study_note=bool(note) and not outcomes,
-               slo_heading=first is not None, objectives_heading_printed=obj is not None)
+    at = sections(lines)
+    outcomes, objectives, lead, obj_lead, sure = [], [], None, None, True
+    if at["slo"]:
+        older = bool(re.search(r"\brepresentative\s+assessment\b", " ".join(lines[at["heads"][0]:at["slo"][0]]), re.I))
+        outcomes, lead, sure = slo_items(lines[slice(*at["slo"])], older)
+    if at["objectives"]:
+        older = bool(OLDER.search(" ".join(lines[at["heads"][1]:at["objectives"][0]])))
+        objectives, obj_lead = objective_items(lines[slice(*at["objectives"])], older)
+    out.update(outcomes=outcomes, lead=lead, sure=sure, objectives=objectives, objectives_lead=obj_lead,
+               study_note=bool(at["note"]) and not outcomes, slo_heading=at["slo"] is not None,
+               objectives_heading_printed=at["objectives"] is not None)
     return out
 
 
+NAMES_SECTION = re.compile(r"\b(?:outcomes?|objectives?|SLOs?)\b", re.I)
+
+
 def filed_text(text: str) -> str:
-    """What a trial files of an outline: the heading's course and title, the outcomes and objectives, and the foot that
+    """What a read files of an outline: the heading's course and title, the outcomes and objectives, and the foot that
     names the term, which together give the parser the same row again. Every other line may name the staff who wrote or
-    approved the outline, so of the heading's other lines only the label stands and the rest is left out. A scan, whose
-    PDF holds no text, files an empty page."""
+    approved the outline, so of the heading's other lines only the label stands, and nothing is filed from the first
+    line that speaks of who wrote it. An outline with a section this parser does not find files its lines from the first
+    that speaks of outcomes or objectives, so a better parser can read them. A scan, whose PDF holds no text, files an
+    empty page."""
     if not (text or "").strip():
         return ""
     lines = outline_lines(text)
-    first = next((i for i, x in enumerate(lines) if SLO_HEAD.match(x) or SLO_ITEM.match(x) or STUDY_NOTE.match(x)
-                  or OBJ_HEAD.match(x)), None)
-    obj = next((i for i, x in enumerate(lines) if OBJ_HEAD.match(x)), None)
-    end = next((i for i in range((obj if obj is not None else first or 0) + 1, len(lines)) if OBJ_END.match(lines[i])),
-               len(lines) - 1) if first is not None else -1
-    head = []
-    for line in lines[:min(HEADING_LINES, first if first is not None else HEADING_LINES)]:
-        if any(p.search(line) for p in (SUBJECT_AND_NUMBER, ACRONYM, NUMBER, TITLE)):
+    at = sections(lines)
+    first, obj = at["heads"]
+    end = at["objectives"][1] if obj is not None else None
+    loose = next((i for i, x in enumerate(lines) if NAMES_SECTION.search(x)), None) if None in (first, obj) else None
+    start = min((i for i in (first, obj, loose) if i is not None), default=None)
+    stop = staff_line(lines, start)
+    if end is None and start is not None:
+        end = next((i for i in range(start + 1, stop) if OBJ_END.match(lines[i]) or LATER.match(lines[i])), min(stop, start + 60))
+    head, wanted = [], (SUBJECT_AND_NUMBER, ACRONYM, SUBJECT, NUMBER, TITLE)
+    for i, line in enumerate(lines[:min(HEADING_LINES, start if start is not None else HEADING_LINES)]):
+        if any(p.search(line) for p in wanted):
             head.append(line)
         elif ":" in line[:40]:
-            head.append(line.split(":")[0] + ": (left out)")
-    body = [x if "@" not in x else "(a line left out: it holds an address)" for x in lines[first:end + 1]] if first is not None else []
+            head.append(line.split(":")[0] + ": " + LEFT_OUT)
+    body = [x if "@" not in x else "(a line left out: it holds an address)" for x in lines[start:min(end + 1, stop)]] if start is not None else []
     foot = next((_ws(x) for x in re.split(r"[\n\f]", text or "") if FOOT_TERM.match(_ws(x))), None)
     return "\n".join(head + (body or ["(the outline prints neither outcomes nor objectives this parser finds)"])
                      + ([foot] if foot else [])) + "\n"
@@ -402,14 +550,20 @@ def filed_text(text: str) -> str:
 LAST_NUMBER = re.compile(r"^(.*?)[ _-]*(C?\d{1,4}(?:\.\d{1,2})?[A-Za-z]{0,4})$")
 
 
+def spelled_out(words: str) -> bool:
+    """Whether a heading spells its subject out: the college's subject codes have four letters at most."""
+    m = LAST_NUMBER.match(words.strip())
+    return bool(m) and len(re.sub(r"[^A-Za-z]", "", m.group(1))) > 4
+
+
 def same_course(printed: str, asked: str) -> bool | None:
-    """Whether the outline's heading names the course asked for. None: its number is the course's and its subject is
-    spelled out (Mathematics 170 for MATH 170), so the title must say."""
+    """Whether the outline's heading names the course asked for. None: it prints the course's number, and its subject in
+    words (Biology 10H for BIOL 10H) or not at all, so the title must say."""
     if key(printed) == key(asked):
         return True
     a, b = LAST_NUMBER.match(printed.strip()), LAST_NUMBER.match(asked.strip())
-    spelled = a and b and key(a.group(2)) == key(b.group(2)) and name_code(printed) is None
-    return None if spelled else False
+    open_subject = a and b and key(a.group(2)) == key(b.group(2)) and (spelled_out(printed) or not a.group(1).strip())
+    return None if open_subject else False
 
 
 # ---- one row -------------------------------------------------------------------------------------------------------
@@ -441,17 +595,19 @@ def settle(row: dict, text: str) -> dict:
                outcomes=[], maps_to=None, parsed_from="text", fingerprint=None, objectives=[], objectives_heading=None,
                objectives_lead=None, objectives_fingerprint=None)
     flags, confidence, why = [FLAG], CONFIDENCE, None
-    if not printed:
-        flags.append(NO_CODE_FLAG)
-        confidence = LOOSE_CONFIDENCE
+    same = same_course(printed, asked) if printed else None
+    if same is None and not (printed and agrees):
+        # The heading gives no code, or a number whose title does not settle it: the link's words are the only other sign.
         if row.get("file_code") and key(row["file_code"]) != key(asked):
             why = "the link opens the file of another course: %s" % row["file_code"]
-    elif not same_course(printed, asked) and not (same_course(printed, asked) is None and agrees is not False):
-        if agrees:
-            flags.append(NEW_CODE_FLAG)
+        elif not printed or agrees is None:
+            flags.append(NO_CODE_FLAG)
             confidence = LOOSE_CONFIDENCE
-        else:
-            why = "the link opens the outline of another course: %s (%s)" % (printed, title)
+    elif same is False and agrees:
+        flags.append(NEW_CODE_FLAG)
+        confidence = LOOSE_CONFIDENCE
+    elif same is False:
+        why = "the link opens the outline of another course: %s (%s)" % (printed, title)
     if agrees is False and not why:
         flags.append(TITLE_FLAG)
         confidence = LOOSE_CONFIDENCE
@@ -460,8 +616,14 @@ def settle(row: dict, text: str) -> dict:
     if why:
         return {**out, "confidence": confidence, "flags": flags, "why_none": why}
     outcomes, objectives = got["outcomes"], got["objectives"]
+    if outcomes and not got["sure"]:
+        flags.append(BREAKS_FLAG)
+        confidence = LOOSE_CONFIDENCE
+    if outcomes and all(len(x.split()) <= 4 and not ENDED.search(x) for x in outcomes):
+        flags.append(NAME_ONLY_FLAG)
+        confidence = NAME_ONLY_CONFIDENCE
     if outcomes:
-        out.update(shape="list" if len(outcomes) > 1 else "paragraph", outcomes=outcomes,
+        out.update(shape="list" if len(outcomes) > 1 else "paragraph", outcomes=outcomes, lead=got["lead"],
                    heading="Course Student Learning Outcomes", fingerprint=fingerprint(outcomes))
     else:
         out["no_slos_why" if objectives else "why_none"] = (
@@ -469,9 +631,59 @@ def settle(row: dict, text: str) -> dict:
             if got["study_note"] else "the outline prints its outcomes heading and no outcome under it"
             if got["slo_heading"] else "the outline prints no outcomes heading")
     if objectives:
-        out.update(objectives=objectives, objectives_heading="Course Objectives",
+        out.update(objectives=objectives, objectives_heading="Course Objectives", objectives_lead=got["objectives_lead"],
                    objectives_fingerprint=fingerprint(objectives))
     return {**out, "confidence": confidence, "flags": flags}
+
+
+# ---- the outlines' own text beside a full read --------------------------------------------------------------------
+
+def pages_path(read_path: str) -> str:
+    """read_<run>_p1of1.json's pages file: pages_<run>_p1of1.jsonl.gz, one JSON line an outline."""
+    folder, name = os.path.split(read_path)
+    return os.path.join(folder, re.sub(r"^read_(.*)\.json$", r"pages_\1.jsonl.gz", name))
+
+
+def keep_page(read_path: str, code: str, text: str) -> None:
+    """What filed_text keeps of one outline, filed beside the full read's rows, so a better parser settles the rows again
+    with no second read of the college's site."""
+    with gzip.open(pages_path(read_path), "at", encoding="utf-8") as f:
+        f.write(json.dumps({"code": code, "text": filed_text(text)}, ensure_ascii=False) + "\n")
+
+
+def filed_read(folder: str) -> bool:
+    """Whether a folder holds full reads of this host with their pages."""
+    return bool(glob.glob(os.path.join(folder, "pages_*_p*of*.jsonl.gz"))) and os.path.basename(os.path.normpath(folder)) == SLUG
+
+
+def settle_again(folder: str, finish, summarize, parser: str, at: str) -> int:
+    """Every full read of the folder settled again from the pages filed beside it, with no page read. finish: the
+    reader's own last step on a row; a row whose page is not filed stays as it was, and is counted."""
+    for path in sorted(glob.glob(os.path.join(folder, "read_*_p*of*.json"))):
+        if not os.path.exists(pages_path(path)):
+            print("%s: no pages filed; left as read" % os.path.basename(path))
+            continue
+        with gzip.open(pages_path(path), "rt", encoding="utf-8") as f:
+            pages = {x["code"]: x["text"] for x in map(json.loads, f)}
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        moved = missing = 0
+        for i, row in enumerate(doc["rows"]):
+            if row.get("status") != 200:
+                continue
+            if row["code"] not in pages:
+                missing += 1
+                continue
+            again = finish(settle(dict(row), pages[row["code"]]))
+            moved += again != row
+            doc["rows"][i] = again
+        doc.update(summary=summarize(doc["rows"]), parser_fingerprint=parser, reparsed_at=at,
+                   reparsed_note="settled again from the outlines' own text filed beside this read (%s)"
+                   % os.path.basename(pages_path(path)))
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=1, ensure_ascii=False)
+        print("%s: %d rows, %d moved, %d with no page filed" % (os.path.basename(path), len(doc["rows"]), moved, missing))
+    return 0
 
 
 # ---- the gate ------------------------------------------------------------------------------------------------------
@@ -483,9 +695,12 @@ OLD_LABEL = re.compile(r"^(?:Student\s+Learning(?:\s+Outcomes)?\s*:?|Outcomes\s*
                        re.I)
 
 
+OLD_TAIL = re.compile(r"\s*(?:\b[A-Z]\.\s*)?Course\s+Objectives\s*\(.*$", re.I)
+
+
 def bare(text: str | None) -> str:
     """A statement without its label, spacing, case and marks, to compare two readers of one PDF."""
-    out = _ws(text)
+    out = OLD_TAIL.sub("", _ws(text))
     while OLD_LABEL.match(out):
         out = OLD_LABEL.sub("", out, count=1)
     return re.sub(r"[^a-z0-9]+", " ", out.lower()).strip()
@@ -582,10 +797,11 @@ def trial_courses(courses: list[dict], held: dict[str, dict], n: int) -> list[di
 
 
 # What an outline's parse rests on, for the reader's parser fingerprint: a change to any of these is another parser.
-PARTS = ("_ws", "name_code", "term_of", "outline_lines", "heading_of", "_after_note", "_join", "slo_items",
-         "objective_items", "outline_parse", "same_course", "settle")
-PATTERNS = ("NAME_CODE", "TERM", "SUBJECT_AND_NUMBER", "ACRONYM", "NUMBER", "TITLE", "SLO_HEAD", "OBJ_HEAD", "OBJ_END",
-            "OLDER", "RECENT", "STUDY_NOTE", "SLO_ITEM", "NUMBERED", "PART", "FOOT", "FOOT_TERM", "STARS", "MARK", "ENDED", "LAST_NUMBER")
+PARTS = ("_ws", "name_code", "term_of", "outline_lines", "heading_of", "_after_note", "_join", "sentences", "unnamed", "slo_items",
+         "marked", "objective_items", "sections", "outline_parse", "spelled_out", "same_course", "settle")
+PATTERNS = ("NAME_CODE", "TERM", "SUBJECT_AND_NUMBER", "ACRONYM", "SUBJECT", "NUMBER", "TITLE", "SLO_HEAD", "OBJ_HEAD",
+            "OBJ_END", "OLDER", "RECENT", "STUDY_NOTE", "SLO_ITEM", "NUMBERED", "BARE_NUMBER", "ROMAN", "LEAD", "NAME_FIRST", "OPENS", "PART", "FOOT",
+            "FOOT_HEAD", "FOOT_CUT", "FOOT_TERM", "LABEL_TEXT", "STARS", "STAFF", "LATER", "MARK", "ENDED", "LAST_NUMBER")
 
 
 def fingerprint_parts() -> list[str]:
@@ -593,5 +809,7 @@ def fingerprint_parts() -> list[str]:
     return (["%s:%s" % (HOST, inspect.getsource(g[n])) for n in PARTS]
             + ["%s:%s" % (HOST, inspect.getsource(getattr(state, n))) for n in ("key", "title_words", "same_title")]
             + ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in PATTERNS]
-            + ["EL_CAMINO=%r" % ((FLAG, CONFIDENCE, NO_CODE_FLAG, NEW_CODE_FLAG, TITLE_FLAG, LOOSE_CONFIDENCE, SEASONS,
-                                  sorted(NOT_SUBJECTS), sorted(COLUMN), COLUMN_JOINS, sorted(METHODS), PARSED_FIELDS),)])
+            + ["EL_CAMINO=%r" % ((FLAG, CONFIDENCE, NO_CODE_FLAG, NEW_CODE_FLAG, TITLE_FLAG, BREAKS_FLAG, NAME_ONLY_FLAG,
+                                  LOOSE_CONFIDENCE, NAME_ONLY_CONFIDENCE,
+                                  SEASONS, sorted(NOT_SUBJECTS), sorted(COLUMN), COLUMN_JOINS, sorted(SPLIT_LABELS),
+                                  sorted(METHODS), HEADING_LINES, PARSED_FIELDS),)])

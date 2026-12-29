@@ -3708,6 +3708,9 @@ def main(argv=None) -> int:
         gone = strip_page_files(a.strip_page_files)
         print("removed %d page file(s) from outcomes-only reads" % len(gone))
         return 0
+    if a.reparse and elcamino.filed_read(a.reparse):
+        return elcamino.settle_again(a.reparse, settle_lists, summarize, parser_fingerprint(elcamino.HOST),
+                                     datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     if a.reparse:
         return reparse(a.reparse)
     if a.catalog == CHAFFEY_SLUG:
@@ -3852,6 +3855,8 @@ def main(argv=None) -> int:
                 raise SystemExit("%s answered %s (%s) on %s: the read stops here, %d row(s) filed" % (
                     urllib.parse.urlparse(course["report"]).netloc, rows[-1].get("status"), rows[-1].get("access"),
                     course["code"], len(rows)))
+            if not a.trial and elcamino.on_host(course["report"]):
+                elcamino.keep_page(path, course["code"], page_text)
             if a.trial and pdf_host(course["report"]):
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:

@@ -1,4 +1,5 @@
 index=kb/course_outline_index/index_52550676530.json
 slugs=el_camino
-trial=100
-run=2026-12-29T15:25Z S880 El Camino College trial, 100 outline PDFs, half with outcomes already held
+parts=1
+new_only=1
+run=2026-12-29T15:45Z S880 El Camino College, the outline PDFs of the courses no filed read holds outcomes for

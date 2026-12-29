@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "6ee901872cfff0f2c29fe0dfa5aa4b0b",
+ "parser_fingerprint": "cfb52450d1d2bb93200b753e584f6b7c",
  "not_read": [
   {
    "code": "JOUR 9ABCD",
@@ -46,31 +46,13 @@
  ],
  "outcomes_held_before": {
   "compared": 50,
-  "right": 46,
+  "right": 49,
   "wrong": [
-   [
-    "ART 150",
-    3,
-    3,
-    2
-   ],
    [
     "BIOL 75",
     3,
     3,
     0
-   ],
-   [
-    "ENGL 12",
-    3,
-    3,
-    2
-   ],
-   [
-    "OCEA 10",
-    3,
-    3,
-    2
    ]
   ],
   "revised": [],
@@ -113,6 +95,11 @@
    "coci_title": "Air Conditioning Fundamentals",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -124,12 +111,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "why_none": "the outline prints no outcomes heading"
   },
   {
    "code": "ACR 23",
@@ -155,6 +137,11 @@
    "coci_title": "Commercial Refrigeration Applications",
    "printed_code": "ACR 23",
    "effective_term": "fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -177,12 +164,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "9103f99ab761b4e2d1528b17d1a901a6",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "9103f99ab761b4e2d1528b17d1a901a6"
   },
   {
    "code": "ACRP 3B",
@@ -208,6 +190,11 @@
    "coci_title": "Computerized Collision Damage Estimating",
    "printed_code": "ACRP 3B",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -228,12 +215,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "d96ba99b4250210c6d3596d3d0f4c2b9",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "d96ba99b4250210c6d3596d3d0f4c2b9"
   },
   {
    "code": "AHIS 102C",
@@ -259,17 +241,22 @@
    "coci_title": "History of Western Art - 19th Century to Contemporary Times",
    "printed_code": "Art History 102C",
    "effective_term": "spring 2020",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_spring_2020"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "Analysis of Content Students will be able to demonstrate analysis of content through the historical, geographical, and chronological context of nineteenth-century through contemporary art.",
-    "Comprehend and Critique Students will be able to demonstrate the ability to comprehend and critique nineteenth-century through contemporary art works in terms of form, medium, and style.",
-    "Communication Students will be able to demonstrate the ability to effectively communicate ideas about nineteenth-century through contemporary art verbally or by written methods."
+    "Students will be able to demonstrate analysis of content through the historical, geographical, and chronological context of nineteenth-century through contemporary art.",
+    "Students will be able to demonstrate the ability to comprehend and critique nineteenth-century through contemporary art works in terms of form, medium, and style.",
+    "Students will be able to demonstrate the ability to effectively communicate ideas about nineteenth-century through contemporary art verbally or by written methods."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "482dfdce06c58910285548d3440ee9ba",
+   "fingerprint": "6f192151a61ff476158f44dc98a52aba",
    "objectives": [
     "Identify major art works of each period by visual recognition.",
     "Analyze and discuss the major artists and art works in relation to relevant social, philosophical, political, and technological factors.",
@@ -282,12 +269,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "3ced4c5faa1ae87ffa494cab1e4819b7",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_spring_2020"
-   ]
+   "objectives_fingerprint": "3ced4c5faa1ae87ffa494cab1e4819b7"
   },
   {
    "code": "AHSD 501",
@@ -313,9 +295,14 @@
    "coci_title": "High School Fundamentals of English B",
    "printed_code": "AHSD 501",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
-   "lead": null,
+   "lead": "Upon completion of the course, students will be able to:",
    "outcomes": [
     "analyze appropriate grammar usage and syntax in sentence construction.",
     "apply proper use of conjunctions, punctuation, and modifiers to avoid run-on sentences and fragments in writing.",
@@ -341,12 +328,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "cb83579085313f126f3989c950e18915",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "cb83579085313f126f3989c950e18915"
   },
   {
    "code": "AHSD 520",
@@ -372,6 +354,11 @@
    "coci_title": "High School Life Science - Biology",
    "printed_code": "AHSD 520",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -392,12 +379,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "5fc0592e0efc19254029ab88bc45e101",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "5fc0592e0efc19254029ab88bc45e101"
   },
   {
    "code": "AHSD 540",
@@ -423,9 +405,14 @@
    "coci_title": "High School Music Appreciation",
    "printed_code": "AHSD 540",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
-   "lead": null,
+   "lead": "Upon completion of the course, students will be able to:",
    "outcomes": [
     "survey characteristics of various historical musical style periods.",
     "compare and contrast works based on the use of elements, form, and cultural influences.",
@@ -437,16 +424,19 @@
    "objectives": [
     "Compare and contrast music by genre, style, and historical time from the Baroque, Classical, Romantic, and contemporary periods.",
     "Identify significant developments during a musical period in history.",
-    "Discuss the role of music in culture and society during specific historical time periods. 4 Identify the historical period style of a performed piece of music and classify its specific characteristics. 5. Identify the characteristics and role of music in religion, the military, nationalism, and propaganda. 6. Identify cultural connections between music and the entertainment industry. 7. Hypothesize specific criteria for making informed, critical evaluations of the quality and effectiveness of performances, compositions, and arrangements and apply the criteria to a personal participation in music. 8. Critique performance, composition, arrangement, or improvisation by comparing it to similar or exemplary models in a well-developed essay with proper MLA style. 9. Determine the relationship of math to music and create a visual representation of findings. 10. Compare or contrast in an oral presentation the characteristics of two contemporary diverse musical genres using the elements of music and expressive devices. 11. Describe the evolution of American Folk, Western, Hillbilly, Gospel, Blue Grass, and Rockabilly into modern Country Music."
+    "Discuss the role of music in culture and society during specific historical time periods.",
+    "Identify the historical period style of a performed piece of music and classify its specific characteristics.",
+    "Identify the characteristics and role of music in religion, the military, nationalism, and propaganda.",
+    "Identify cultural connections between music and the entertainment industry.",
+    "Hypothesize specific criteria for making informed, critical evaluations of the quality and effectiveness of performances, compositions, and arrangements and apply the criteria to a personal participation in music.",
+    "Critique performance, composition, arrangement, or improvisation by comparing it to similar or exemplary models in a well-developed essay with proper MLA style.",
+    "Determine the relationship of math to music and create a visual representation of findings.",
+    "Compare or contrast in an oral presentation the characteristics of two contemporary diverse musical genres using the elements of music and expressive devices.",
+    "Describe the evolution of American Folk, Western, Hillbilly, Gospel, Blue Grass, and Rockabilly into modern Country Music."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "ee2ce0c14ba1879d48efd1609817f43d",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "d6bfd11e33a8f0f5316f97bf33991691"
   },
   {
    "code": "AJ 109",
@@ -472,6 +462,11 @@
    "coci_title": "Introduction to Police Patrol Procedures",
    "printed_code": "AJ 109",
    "effective_term": "fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -497,12 +492,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "6e3a7cb75d21375a2c2eaa480983cb1c",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "6e3a7cb75d21375a2c2eaa480983cb1c"
   },
   {
    "code": "AJ 111",
@@ -528,6 +518,11 @@
    "coci_title": "Criminal Investigation",
    "printed_code": "AJ 111",
    "effective_term": "fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -552,12 +547,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "2be1248b56a1600f7c6514f963e70b4f",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "2be1248b56a1600f7c6514f963e70b4f"
   },
   {
    "code": "ANAT 30",
@@ -583,6 +573,11 @@
    "coci_title": "Essentials of Anatomy and Physiology",
    "printed_code": "ANAT 30",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -605,12 +600,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "1cd2c04e5290ca2c2e1ea8a0ec856555",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "1cd2c04e5290ca2c2e1ea8a0ec856555"
   },
   {
    "code": "ANTH 3",
@@ -636,6 +626,11 @@
    "coci_title": "Introduction to Archaeology",
    "printed_code": "Anthropology 3",
    "effective_term": "fall 2019",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2019"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -667,12 +662,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "7f52850aef5c0d1221e2252281b12dbb",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2019"
-   ]
+   "objectives_fingerprint": "7f52850aef5c0d1221e2252281b12dbb"
   },
   {
    "code": "ARCH 149",
@@ -696,8 +686,13 @@
    "pdf_pages": 5,
    "extractor": "pypdf",
    "coci_title": "Studio 1 - Design Fundamentals and Principles",
-   "printed_code": null,
+   "printed_code": "149",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -709,16 +704,19 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "c5973f649155d75cd642e0c10619100f",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Express the arrangement of shapes and evolution of form",
+    "Understand design fundamentals as they relate to building and site geometry.",
+    "Demonstrate knowledge of the relationship between the user and the space they occupy.",
+    "Analyze various master architect's designs and formulate a philosophy based on their analysis.",
+    "Critically think about proportions, scale and the relationship to the human form.",
+    "Learn how to translate the role of context into the design development process.",
+    "Collect and analyze data regarding environmental issues (sun, wind, topography, etc.) that influence the location and orientation of a building on a site.",
+    "Compose presentation drawings that illustrate possible solutions to the problems presented."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2021"
-   ]
+   "objectives_fingerprint": "7804fbcd7181b78b02c0764a050ee812"
   },
   {
    "code": "ARCH 174",
@@ -774,28 +772,38 @@
    "pdf_pages": 5,
    "extractor": "pypdf",
    "coci_title": null,
-   "printed_code": null,
+   "printed_code": "150",
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
     "The student will be able to critique and discuss the production and role of commercial, fine art, photojournalism, documentary and portrait photography in contemporary civilization.",
     "The student will be able to apply design concepts to the compositional structure of photographic images.",
-    "The student will be able to demonstrate knowledge of how the aperture and shutter functions on a camera control depth of field and the depiction of motion in a photographic image. Objectives: 1. Define terminology as it pertains to style, form, visual elements, principles of design, and technical processes. 2. Summarize methods used to produce traditional and digital photographic images. 3. Describe and evaluate the emotional, symbolic and/or narrative content of photographic images. 4. Analyze and evaluate the communicative intent of photographic images and the effective application of the principles of design. 5. Summarize socio-cultural factors that influence the production of photographic images and analyze the socio-cultural impact of these images on society. 6. Describe correct operation of basic camera equipment. 7. Contrast traditional and digital photographic techniques. 8. Analyze the relationship between form and content in photographic images. 9. Compose photographic images demonstrating solutions to visual problems involving the evaluation of aesthetic and conceptual issues."
+    "The student will be able to demonstrate knowledge of how the aperture and shutter functions on a camera control depth of field and the depiction of motion in a photographic image."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "51a1bc0fd46d51a7fef8daf5bdb2c3c8",
-   "objectives": [],
-   "objectives_heading": null,
+   "fingerprint": "a28735fcf397055aed4f41008ab35058",
+   "objectives": [
+    "Define terminology as it pertains to style, form, visual elements, principles of design, and technical processes.",
+    "Summarize methods used to produce traditional and digital photographic images.",
+    "Describe and evaluate the emotional, symbolic and/or narrative content of photographic images.",
+    "Analyze and evaluate the communicative intent of photographic images and the effective application of the principles of design.",
+    "Summarize socio-cultural factors that influence the production of photographic images and analyze the socio-cultural impact of these images on society.",
+    "Describe correct operation of basic camera equipment.",
+    "Contrast traditional and digital photographic techniques.",
+    "Analyze the relationship between form and content in photographic images.",
+    "Compose photographic images demonstrating solutions to visual problems involving the evaluation of aesthetic and conceptual issues."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "objectives_fingerprint": "2d54d5a061df0bfcbe109fdf0deda55f"
   },
   {
    "code": "ART 153",
@@ -855,6 +863,11 @@
    "coci_title": "Life Painting I",
    "printed_code": "ART 224",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -880,12 +893,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "a6b49cf752aac715ae797e9e626e9994",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "a6b49cf752aac715ae797e9e626e9994"
   },
   {
    "code": "ART 247A",
@@ -911,6 +919,11 @@
    "coci_title": "Intermediate Motion Graphics",
    "printed_code": "ART 247A",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -930,12 +943,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "fca0597230197be47f5715e9bd99023b",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "fca0597230197be47f5715e9bd99023b"
   },
   {
    "code": "ASL 112",
@@ -961,6 +969,11 @@
    "coci_title": null,
    "printed_code": "ASL 112",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -982,12 +995,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "47083bd0c64b505913fb1996fdb842cb",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "47083bd0c64b505913fb1996fdb842cb"
   },
   {
    "code": "ASL 130",
@@ -1047,6 +1055,11 @@
    "coci_title": "Automotive Electrical Systems",
    "printed_code": "ATEC 25",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1058,15 +1071,24 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "50df97cfbb011c9dfe3abfefcb74808c",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Complete a safety test with 100% accuracy.",
+    "Service, test and diagnose a lead-acid battery.",
+    "Evaluate, service and repair charging systems.",
+    "Service, test, evaluate and repair cranking systems.",
+    "Diagnose and repair electrical circuits.",
+    "Examine electrical components.",
+    "Diagnose electrical circuits.",
+    "Evaluate an engine using engine analyzers.",
+    "Diagnose and repair ignition systems.",
+    "Diagnose and repair computer controlled systems.",
+    "Evaluate computer controlled components.",
+    "Analyze electrical testing data and recommend needed repairs.",
+    "Analyze computer controlled engine data and recommend needed repairs."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "b514475097eda54872bb66759aabcbb5"
   },
   {
    "code": "ATEC 33",
@@ -1092,6 +1114,11 @@
    "coci_title": "Transmissions, Drive Train and Drive Axles",
    "printed_code": "ATEC 33",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1117,12 +1144,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "9188f292d8db53e852f38e171c6550ee",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "9188f292d8db53e852f38e171c6550ee"
   },
   {
    "code": "BIOL 10H",
@@ -1145,8 +1167,12 @@
    "pdf_pages": 7,
    "extractor": "pypdf",
    "coci_title": "Honors Fundamentals of Biology",
-   "printed_code": "BIOLOGY 10H",
+   "printed_code": "Biology 10H",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1179,12 +1205,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "38b64606e91f97931027d3120b62d981",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code"
-   ]
+   "objectives_fingerprint": "38b64606e91f97931027d3120b62d981"
   },
   {
    "code": "BIOL 75",
@@ -1208,29 +1229,43 @@
    "pdf_pages": 6,
    "extractor": "pypdf",
    "coci_title": "Introduction to Biotechnology",
-   "printed_code": null,
+   "printed_code": "75",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "SLO #1 Knowledge: Students will be able to demonstrate knowledge of the fundamental biotechnology concepts that include basic molecular biology, industrial applications, a brief history of the field, and ethical considerations.",
-    "SLO #2 Scientific Communication: Demonstrate a proficiency in the techniques used for scientific communication.",
-    "SLO #3 Career Proficiency: Student will demonstrate knowledge necessary to select and develop Science, Technology, Engineering, and Mathematics (STEM) careers."
+    "Knowledge: Students will be able to demonstrate knowledge of the fundamental biotechnology concepts that include basic molecular biology, industrial applications, a brief history of the field, and ethical considerations.",
+    "Scientific Communication: Demonstrate a proficiency in the techniques used for scientific communication.",
+    "Career Proficiency: Student will demonstrate knowledge necessary to select and develop Science, Technology, Engineering, and Mathematics (STEM) careers."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "f2bf56083e2f573f44c151609c32656e",
-   "objectives": [],
-   "objectives_heading": null,
+   "fingerprint": "267b266b521530e044d8d39da45c6b4f",
+   "objectives": [
+    "Examine the ancient origins of biotechnology. Compare historical origins to recent technological advancements in the field.",
+    "Analyze the structures of atoms, ions, and isotopes.",
+    "Distinguish between ionic bonds, covalent bonds, and hydrogen bonds.",
+    "Examine the structural formula for basic biological molecules.",
+    "Compare and contrast the morphological differences between prokaryotic and eukaryotic cells. Diagram the distribution and function of organelles found in eukaryotic cells.",
+    "Diagram a DNA molecule including the backbone and nucleotides. Explain DNA replication and how the genetic material of inheritance is encoded in DNA and expressed through the processes of transcription and translation.",
+    "Contrast cell reproduction in prokaryotes and eukaryotes.",
+    "Compare and contrast mitosis and meiosis.",
+    "Evaluate the molecular aspects of genes and mutation including the patterns of inheritance.",
+    "Analyze basic human physiology principles including homeostasis, immune and nervous system function, and cellular processes leading to energy production.",
+    "Compare and contrast conventional production with newer biotechnological-assisted production of medicine, food, and fuels.",
+    "Assess the environmental impacts of biotechnology.",
+    "Evaluate a diagnostic test made possible by biotechnology.",
+    "Analyze the ethical and legal implications surrounding biotechnology."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "60df04c684dbaf08067788f6ac200b02"
   },
   {
    "code": "BSRC 481",
@@ -1254,8 +1289,13 @@
    "pdf_pages": 4,
    "extractor": "pypdf",
    "coci_title": "Case Management in Pulmonary Emergency Medicine",
-   "printed_code": null,
+   "printed_code": "BSRC 481",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1267,16 +1307,14 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "a5be7f39e9682c20960a4be545afb9b6",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Examine diseases and their pathophysiology often seen in pulmonary emergency medicine.",
+    "Analyze the impact of common disease processes during emergency department visitations on personnel management and budgetary concerns.",
+    "Develop treatment plans for common pulmonary diseases seen in the emergency department using evidence-based medicine."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "4597c2b81ad6941c7f23df99774a3bf8"
   },
   {
    "code": "BUS 116",
@@ -1302,9 +1340,14 @@
    "coci_title": "Statistics for Business Decision Making",
    "printed_code": "BUS 116",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
-   "lead": null,
+   "lead": "Upon completion of this course, students will be able to:",
    "outcomes": [
     "Organize and interpret raw business data using tables and graphs.",
     "Summarize data using measures of central tendency to help drive business decisions.",
@@ -1330,12 +1373,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "299ff37c3f2a8e1ed97024326104750b",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "299ff37c3f2a8e1ed97024326104750b"
   },
   {
    "code": "BUS 128",
@@ -1359,8 +1397,13 @@
    "pdf_pages": 5,
    "extractor": "pypdf",
    "coci_title": "Think Like an Entrepreneur",
-   "printed_code": null,
+   "printed_code": "128",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1386,13 +1429,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "d356f65c521a1e05079f5094025f6154",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "d356f65c521a1e05079f5094025f6154"
   },
   {
    "code": "BUS 169",
@@ -1418,6 +1455,11 @@
    "coci_title": "Accounting Ethics",
    "printed_code": "BUS 169",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1448,12 +1490,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "d09cf8e37e8224ffd97bfd47d61a57b5",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "d09cf8e37e8224ffd97bfd47d61a57b5"
   },
   {
    "code": "CDEV 106",
@@ -1479,6 +1516,12 @@
    "coci_title": "Care and Education for Infants and Toddlers",
    "printed_code": null,
    "effective_term": "fall 2024",
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1509,13 +1552,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "01ead62e895852ba28df68eb3f7c969e",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "01ead62e895852ba28df68eb3f7c969e"
   },
   {
    "code": "CDEV 119",
@@ -1541,6 +1578,11 @@
    "coci_title": "Language Arts for Young Children",
    "printed_code": "Child Development 119",
    "effective_term": "fall 2019",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2019"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1567,12 +1609,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "48eb8e09fb745442d9d7e7604691ae95",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2019"
-   ]
+   "objectives_fingerprint": "48eb8e09fb745442d9d7e7604691ae95"
   },
   {
    "code": "CDEV 500",
@@ -1596,8 +1633,13 @@
    "pdf_pages": 5,
    "extractor": "pypdf",
    "coci_title": "Introduction to Child Development and Early Childhood Education",
-   "printed_code": null,
+   "printed_code": "500",
    "effective_term": "spring 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_spring_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1621,13 +1663,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "b3cbfd1313442f0db91ba1b4724d54b2",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_spring_2024"
-   ]
+   "objectives_fingerprint": "b3cbfd1313442f0db91ba1b4724d54b2"
   },
   {
    "code": "CHIN 22",
@@ -1651,8 +1687,13 @@
    "pdf_pages": 6,
    "extractor": "pypdf",
    "coci_title": "Intermediate Conversational Chinese",
-   "printed_code": "CHINESE 22",
+   "printed_code": "Chinese 22",
    "effective_term": "spring 2020",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_spring_2020"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1672,13 +1713,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "089e70120b2b71038fab54c8cc523e73",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code",
-    "outline_effective_spring_2020"
-   ]
+   "objectives_fingerprint": "089e70120b2b71038fab54c8cc523e73"
   },
   {
    "code": "CIS 13",
@@ -1704,6 +1739,11 @@
    "coci_title": "Computer Information Systems",
    "printed_code": "CIS 13",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1724,12 +1764,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "92b9574f9a042942e446c6d1054d6de5",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "92b9574f9a042942e446c6d1054d6de5"
   },
   {
    "code": "CIS 18",
@@ -1755,6 +1790,11 @@
    "coci_title": "Systems Analysis and Design",
    "printed_code": "CIS 18",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1785,12 +1825,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "921a26a4761d77ff8b7f9c914ab51b17",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "921a26a4761d77ff8b7f9c914ab51b17"
   },
   {
    "code": "COMS 120",
@@ -1816,6 +1851,11 @@
    "coci_title": "Critical Thinking Through Argumentation",
    "printed_code": "COMS 120",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1836,13 +1876,8 @@
     "Evaluate evidence and arguments for implicit and explicit assumptions related to power, ethics, and social justice, considering their implications for equity, critical discourse, and personal reflection and advocacy."
    ],
    "objectives_heading": "Course Objectives",
-   "objectives_lead": null,
-   "objectives_fingerprint": "41a905c45333c2f23fe818cd469410b9",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "41a905c45333c2f23fe818cd469410b9"
   },
   {
    "code": "COSM 2B",
@@ -1868,6 +1903,11 @@
    "coci_title": "Advanced Cosmetology",
    "printed_code": "COSM 2B",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1893,12 +1933,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "3eba709cafb8c7c22c3c9d9016c92ab0",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "3eba709cafb8c7c22c3c9d9016c92ab0"
   },
   {
    "code": "CSCI 14",
@@ -1924,6 +1959,11 @@
    "coci_title": "Introduction to Programming with Python",
    "printed_code": "Computer Science 14",
    "effective_term": "fall 2019",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2019"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -1951,12 +1991,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "be977ff75402c8a63927c85b758e231c",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2019"
-   ]
+   "objectives_fingerprint": "be977ff75402c8a63927c85b758e231c"
   },
   {
    "code": "DANC 110",
@@ -1981,6 +2016,10 @@
    "coci_title": "Beginning Dance",
    "printed_code": "DANC 110",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2002,11 +2041,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "af21362654772833c411ac2663c7ffcf",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf"
-   ]
+   "objectives_fingerprint": "af21362654772833c411ac2663c7ffcf"
   },
   {
    "code": "DANC 170",
@@ -2032,6 +2067,11 @@
    "coci_title": "Improvisation",
    "printed_code": "DANC 170",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2052,12 +2092,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "b5dc3029ff8cb8e70f6e8234744a3c38",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "b5dc3029ff8cb8e70f6e8234744a3c38"
   },
   {
    "code": "DANC 220B",
@@ -2083,9 +2118,14 @@
    "coci_title": "Intermediate Ballet B",
    "printed_code": "DANC 220B",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
-   "lead": null,
+   "lead": "Upon successful completion of this course the student will be able to:",
    "outcomes": [
     "Reproduce complex ballet vocabulary while connecting to musical and rhythmical phrasing of choreographic material produced in class.",
     "Demonstrate intermediate level musical and rhythmical phrasing while executing complex barre exercises.",
@@ -2106,12 +2146,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "a4dd13fd1ed066e36eb366fe3c1e123c",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "a4dd13fd1ed066e36eb366fe3c1e123c"
   },
   {
    "code": "DANC 268",
@@ -2136,6 +2171,10 @@
    "coci_title": "Intermediate Latin Social Dance",
    "printed_code": "DANC 268",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2162,11 +2201,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "ce3d43316989b45b3a421daa22495287",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf"
-   ]
+   "objectives_fingerprint": "ce3d43316989b45b3a421daa22495287"
   },
   {
    "code": "DART 121",
@@ -2190,11 +2225,16 @@
    "pdf_pages": 5,
    "extractor": "pypdf",
    "coci_title": "2D Character Animation",
-   "printed_code": null,
+   "printed_code": "121",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
-   "lead": null,
+   "lead": "Upon completion of this course students will be able to:",
    "outcomes": [
     "create digitally animated sequences of characters that convey weight, timing, exaggeration, and incorporate appropriate principles of animation.",
     "execute digital animation in a layered process to establish key frames, exaggeration, and timing with hand sketched underlayers for in-betweens, resulting in clean line and fill work.",
@@ -2217,13 +2257,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "b361625c2e81baa551492358ba28e1fb",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "b361625c2e81baa551492358ba28e1fb"
   },
   {
    "code": "ECHT 11",
@@ -2249,6 +2283,11 @@
    "coci_title": "Introduction to Electronics",
    "printed_code": "ECHT 11",
    "effective_term": "fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2271,12 +2310,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "4d06b3c76821adb1022ce2706b6f49dd",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "4d06b3c76821adb1022ce2706b6f49dd"
   },
   {
    "code": "ENGL 12",
@@ -2302,6 +2336,11 @@
    "coci_title": "Introduction to Fiction",
    "printed_code": "ENGL 12",
    "effective_term": "fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2021"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2324,12 +2363,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "77c414da851adefb14dfe8f2cf946275",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2021"
-   ]
+   "objectives_fingerprint": "77c414da851adefb14dfe8f2cf946275"
   },
   {
    "code": "ENGL 20",
@@ -2353,8 +2387,13 @@
    "pdf_pages": 5,
    "extractor": "pypdf",
    "coci_title": "Shakespeare's Plays - Tragedies and Romances",
-   "printed_code": "ENGLISH 20",
+   "printed_code": "English 20",
    "effective_term": "fall 2020",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2020"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2377,13 +2416,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "902c94d1bc90b2846067aeeb8bb67655",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code",
-    "outline_effective_fall_2020"
-   ]
+   "objectives_fingerprint": "902c94d1bc90b2846067aeeb8bb67655"
   },
   {
    "code": "ENGL 39",
@@ -2409,6 +2442,11 @@
    "coci_title": "Literature and Film",
    "printed_code": "ENGL 39",
    "effective_term": "spring 2021",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_spring_2021"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2427,16 +2465,11 @@
     "Analyze the basic techniques employed by screenwriters and filmmakers to create a narrative based on a short story or novel.",
     "Analyze and appraise the literary adaptation of short stories and novels to film.",
     "Compose comparative analyses of short story-to-film and novel-to-film adaptations.",
-    "Evaluate novel-to-film adaptations to assess the strengths and weaknesses of adapted works. Major Topics I. Elements common to both fiction and film (8 hours, lecture) A. Point of view (means of perception) B. Plot C. Character D. Setting E. Foreshadowing F. Image, metaphor, symbol G. Tone H. Theme II. The craft of fiction (relationship of narrator to reader) (11 hours, lecture). A. Point of view B. Typical plots and their cultural significance C. Modes of narration D. Techniques for establishing and developing character E. Form and structure F. Symbolism, images, metaphors G. Tone H. Theme"
+    "Evaluate novel-to-film adaptations to assess the strengths and weaknesses of adapted works."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "b7649b5d560bc43096a2aa2f37c5eed8",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_spring_2021"
-   ]
+   "objectives_fingerprint": "fa372addc0e70bd8b343751d60c8211f"
   },
   {
    "code": "ENGL C1002",
@@ -2462,6 +2495,11 @@
    "coci_title": "Introduction to Literature",
    "printed_code": "ENGL C1002",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2481,13 +2519,8 @@
     "Integrate research, including primary and secondary sources, applying documentation skills responsibly and effectively."
    ],
    "objectives_heading": "Course Objectives",
-   "objectives_lead": null,
-   "objectives_fingerprint": "456829b87f478fc18de486878a379d01",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "456829b87f478fc18de486878a379d01"
   },
   {
    "code": "ESTU 5",
@@ -2547,6 +2580,11 @@
    "coci_title": "Computer Integrated Manufacturing",
    "printed_code": "ETEC 16",
    "effective_term": "fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2573,12 +2611,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "58f09a9a9910700baa58c274b19eff1e",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "58f09a9a9910700baa58c274b19eff1e"
   },
   {
    "code": "FASH 44",
@@ -2638,6 +2671,11 @@
    "coci_title": "Introduction to Electronic Media",
    "printed_code": "FILM 100",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2649,19 +2687,23 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "9880d20f9b419114b1f9eb948f924fa6",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Identify key developments in the history of major U.S. electronic media industries, especially their evolution as social, political, and economic forces in U.S. society.",
+    "Describe the technical evolution of audio and video electronic media.",
+    "Identify the principle means of economic support and the audiences for different electronic media.",
+    "Analyze the regulation of film, radio, TV, and other electronic media.",
+    "Define commonly used electronic communication technology.",
+    "Identify the business structure and revenue streams for each medium.",
+    "Understand the basic model of electronic communication.",
+    "Identify the cultural impact that evolution in electronic media has had on society nationally and internationally."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "d4df0aecc991f954d773d2aec35230ab"
   },
   {
    "code": "FILM 154",
-   "title": "Regional Cinemas*",
+   "title": "Regional Cinemas",
    "course_id": null,
    "report": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ame/docs/FILM%20154%20COR.pdf",
    "named_by": [
@@ -2680,19 +2722,23 @@
    "pdf_pages": 9,
    "extractor": "pypdf",
    "coci_title": "Regional Cinemas",
-   "printed_code": null,
+   "printed_code": "FILM 154",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
+    "At the end of this course, students will be able to describe the basic historical context which gave rise to the Italian Neorealism film movement (or a similar a movement within the region studied).",
     "At the end of this course, students will be able to describe the basic ideology of Marxist cinema as practiced by filmmakers such as Jean-Luc Godard.",
-    "At the end of this course, students will be able to identify key filmmakers and their contributions to the development of their country’s cinema.",
-    "(The major learning objectives for this course are listed below.B. Course Objectives"
+    "At the end of this course, students will be able to identify key filmmakers and their contributions to the development of their country’s cinema."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "2088a01833d933decb9e915e9c3b7eac",
+   "fingerprint": "67df46c5da478b85770a4f6301fdbdec",
    "objectives": [
     "Utilize film production and film business vocabulary when critiquing film style and film content.",
     "Identify the formal characteristics of the classic Hollywood style of filmmaking.",
@@ -2706,16 +2752,11 @@
     "Analyze how a region's cinema is affected by artistic traditions, cultural heritage, or economic factors.",
     "Identify the progressive filmmakers and their key films associated with the region studied.",
     "Critique emerging trends in a country's or region's cinema such as the Digital Revolution, the expansion of the Internet, and the development of alternative exhibition outlets.",
-    "Evaluate methods used for film criticism including textual, contextual, and subtextual analysis. X. Outline of Subject Matter El Camino College COURSE OUTLINE OF RECORD – Official (Topics should be detailed enough to enable an instructor to determine the major areas that should be covered to ensure consistency from instructor to instructor and semester to semester.) Example: I. Main Topic (3 hours, lecture) A. Sub topics B. Sub topics 1. Super sub topic 2. Super sub topic El Camino College COURSE OUTLINE OF RECORD – Official"
+    "Evaluate methods used for film criticism including textual, contextual, and subtextual analysis."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "f1c8b83967b330eb31873d9c43b7f3c6",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "objectives_fingerprint": "36225865bba5095f47d1f8cfd5cb3f99"
   },
   {
    "code": "FREN 4",
@@ -2739,8 +2780,13 @@
    "pdf_pages": 6,
    "extractor": "pypdf",
    "coci_title": "Intermediate French II",
-   "printed_code": "FRENCH 4",
+   "printed_code": "French 4",
    "effective_term": "fall 2020",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2020"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2765,13 +2811,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "e13c58ae3da6b10c5df8be8617cce3ad",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code",
-    "outline_effective_fall_2020"
-   ]
+   "objectives_fingerprint": "e13c58ae3da6b10c5df8be8617cce3ad"
   },
   {
    "code": "FTEC 135",
@@ -2797,6 +2837,11 @@
    "coci_title": "Traumatic Emergencies",
    "printed_code": "FTEC 135",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2820,12 +2865,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "3caafdafea21f698c5420c5ec9b3bde9",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "3caafdafea21f698c5420c5ec9b3bde9"
   },
   {
    "code": "FTEC 5",
@@ -2851,6 +2891,11 @@
    "coci_title": "Fire Behavior and Combustion",
    "printed_code": "FTEC 5",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2862,15 +2907,23 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "13745fc95c91b431ec4c708ba82df450",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Analyze the basic laws differentiating matter and energy.",
+    "Diagram basic terminology, definitions and phenomena of fire related chemistry.",
+    "Create a list using the basic symbols used in chemical formula writing as they relate to fire technology.",
+    "Explain the importance of the various physical properties of the three physical states of matter.",
+    "Debate how physical forces caused by fire can affect changes in the physical states of matter.",
+    "Compare and contrast the Department of Transportation Hazard warning placards and labeling systems.",
+    "Diagram the Department of Transportation Hazard Class system.",
+    "Categorize the various methods and techniques necessary to effect fire extinguishment.",
+    "Compare and contrast the four basic methods of fire extinguishment.",
+    "Compare and contrast desirable and undesirable characteristics of water as used in fire extinguishment.",
+    "Evaluate various emergency fire incidents and recommend correct methods and techniques to successfully contain and extinguish the fires.",
+    "Examine and diagram the Incident Command System (ICS) as it is used in a variety of emergency incidents."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "7e8b3c26e81bf1fbbc258d0f7e4ce804"
   },
   {
    "code": "GEOL 15",
@@ -2893,8 +2946,12 @@
    "pdf_pages": 6,
    "extractor": "pypdf",
    "coci_title": "Natural Disasters",
-   "printed_code": "GEOLOGY 15",
+   "printed_code": "Geology 15",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -2913,12 +2970,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "3235148198728a9e4e068b2382df80ea",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code"
-   ]
+   "objectives_fingerprint": "3235148198728a9e4e068b2382df80ea"
   },
   {
    "code": "GPM 150",
@@ -2942,11 +2994,16 @@
    "pdf_pages": 7,
    "extractor": "pypdf",
    "coci_title": "Coding for Creatives",
-   "printed_code": null,
+   "printed_code": "150",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
-   "lead": null,
+   "lead": "Upon completion of this course, students will be able to:",
    "outcomes": [
     "write proper algorithms. (Properly analyze a problem using top down design and write an algorithm that can be translated into computer code).",
     "use the idea of abstraction to reduce the complexity of problems.",
@@ -2969,13 +3026,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "d9d69d42d0003b11426b9a140161ae37",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "d9d69d42d0003b11426b9a140161ae37"
   },
   {
    "code": "HIST 114",
@@ -3001,6 +3052,11 @@
    "coci_title": "History of the Asian American in the United States",
    "printed_code": "HIST 114",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3012,15 +3068,25 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "9a20af0eb26c29224ff473be12f56a60",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Provide a broad framework of the economic, political and cultural changes in United States history since 1848 and assess how those changes have impacted Asian American immigration and communities.",
+    "Explain and assess the theoretical models and methodologies used by historians in interpreting race in United States history, particularly those pertaining to the Asian American experience.",
+    "Identify and explain the contributions that Asian Americans have made to multicultural American society.",
+    "Compare and contrast the formation and evolution of diverse Asian American communities, including communities of the Chinese, Japanese, Koreans, Filipinos and Southeast Asians, and assess their relationship with majority American society and other racial and ethnic minority groups.",
+    "Evaluate the evolving United States government policies dealing with immigrants and Asian Americans, including immigration restriction, citizenship exclusion and segregation.",
+    "Identify the stereotypes of Asian Americans and consider their source, their role in dominant society and their impact on Asian American communities.",
+    "Examine the formation and evolution of the Asian American working class and its relationship with the American economy and the Anglo American working class.",
+    "Discuss the role of gender in the Asian American experience, especially pertaining to work, family and community formation.",
+    "Assess the interrelationship between westward migration in the nineteenth century and Chinese immigration, work and community formation.",
+    "Assess the impact of the Great Depression on American society, with special attention to Asian Americans.",
+    "Describe and evaluate the impact of racial stereotypes and assumptions on American foreign policy, including imperial expansion in the nineteenth century, World War II, and the Vietnam War.",
+    "Compare and contrast the goals and methods of the Civil Rights Movement to the cultural, economic, and political strategies utilized by Asian American civil rights activists; and assess the successes and failures of each.",
+    "Trace the emergence of a pan-ethnic Asian American identity and assess the conflicts between the pan-ethnic groups and individual Asian American groups in the late twentieth century.",
+    "Discuss contemporary social, cultural, economic, and political issues facing Asian Americans in the late twentieth and early twenty-first centuries exclusion and segregation."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "8ebb2a7c4b91828c7ba600db7e97fcc8"
   },
   {
    "code": "HIST 122H",
@@ -3044,8 +3110,13 @@
    "pdf_pages": 7,
    "extractor": "pypdf",
    "coci_title": "Honors United States Social History: Cultural Pluralism in America",
-   "printed_code": "HISTORY 122H",
+   "printed_code": "History 122H",
    "effective_term": "fall 2019",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2019"
+   ],
    "shape": "paragraph",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3073,13 +3144,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "df6e49395e74f70cceb34e83e651abf1",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code",
-    "outline_effective_fall_2019"
-   ]
+   "objectives_fingerprint": "df6e49395e74f70cceb34e83e651abf1"
   },
   {
    "code": "ITAL 21",
@@ -3105,6 +3170,11 @@
    "coci_title": "Beginning Conversational Italian",
    "printed_code": "ITAL 21",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3124,12 +3194,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "aa98583e1a0f8eff37473d049fbafb98",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "aa98583e1a0f8eff37473d049fbafb98"
   },
   {
    "code": "JAPA 3",
@@ -3155,6 +3220,11 @@
    "coci_title": "Intermediate Japanese I",
    "printed_code": "Japanese 3",
    "effective_term": "fall 2020",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2020"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3175,12 +3245,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "e36ea7ca9e328c057afd4954c7678e21",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2020"
-   ]
+   "objectives_fingerprint": "e36ea7ca9e328c057afd4954c7678e21"
   },
   {
    "code": "LAW 14",
@@ -3205,17 +3270,21 @@
    "coci_title": "Tort Law",
    "printed_code": "LAW 14",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "Review, analyze, or prepare pleadings/memoranda or legal documents as they relate to a civil tort case. 2.",
-    "Apply knowledge of tort rules and legal theories related to intentional wrongs, inadvertent wrongs, and strict liability in order to provide direct assistance to attorneys in pursuing and defending tort claims, such as research, client and witness interviews, problem resolution, discovery analysis, and implementation of ethics in the workplace. 3.",
+    "Review, analyze, or prepare pleadings/memoranda or legal documents as they relate to a civil tort case.",
+    "Apply knowledge of tort rules and legal theories related to intentional wrongs, inadvertent wrongs, and strict liability in order to provide direct assistance to attorneys in pursuing and defending tort claims, such as research, client and witness interviews, problem resolution, discovery analysis, and implementation of ethics in the workplace.",
     "Understand and apply theories and principles of tort law to interpret legal documents."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "0cbc1abd86f89a44c71024fa155c0a09",
+   "fingerprint": "6cfc142b74977d18527c4efb61df4ac6",
    "objectives": [
     "Distinguish and identify a tort from a crime or contract.",
     "Appraise and explain the elements involved in different torts.",
@@ -3227,11 +3296,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "ce2b8539c042caa79bed862216880c16",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf"
-   ]
+   "objectives_fingerprint": "ce2b8539c042caa79bed862216880c16"
   },
   {
    "code": "MATH 170",
@@ -3257,6 +3322,11 @@
    "coci_title": "Trigonometry",
    "printed_code": "Mathematics 170",
    "effective_term": "fall 2020",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2020"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3282,12 +3352,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "c02c734435f719baef7e97780deb7c87",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2020"
-   ]
+   "objectives_fingerprint": "c02c734435f719baef7e97780deb7c87"
   },
   {
    "code": "MATH 501",
@@ -3311,11 +3376,16 @@
    "pdf_pages": 4,
    "extractor": "pypdf",
    "coci_title": "Math Essentials II: Algebraic Expressions",
-   "printed_code": null,
+   "printed_code": "501",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
-   "lead": null,
+   "lead": "Upon completion of this course, students will be able to:",
    "outcomes": [
     "recognize the underlying mathematical concepts in order to successfully evaluate expressions and formulas in a given context (word problems, data, diagrams, etc.) and apply those concepts correctly in authentic, real-world application problems.",
     "use visual or graphical methods to simplify linear expressions and solve problems involving geometry and measurement.",
@@ -3332,13 +3402,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "25ba5abe645150f094ff7675ba14b43c",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "25ba5abe645150f094ff7675ba14b43c"
   },
   {
    "code": "MTT 105",
@@ -3364,6 +3428,11 @@
    "coci_title": "Conventional and CNC Milling",
    "printed_code": "MTT 105",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3381,18 +3450,13 @@
     "Set up and operate vertical and horizontal milling machines to square stock, mill flat surfaces, face mill, side mill, end mill, fly cut, slit, and slot to produce assigned work within the tolerances specified on engineering drawings.",
     "Set up and operate rotary tables, indexing and dividing heads to produce assigned work within the tolerances specified on engineering drawings.",
     "Set up and operate CNC vertical milling machines to produce assigned work within the tolerances specified on engineering drawings.\"",
-    "Solve shop mathematics problems involving trigonometry and its application to rotary tables, indexing and dividing heads, dovetails, compound angles, speeds and feeds, blueprint interpretation and calculations relating to the milling machine. Effective FALL 2023 Page 3 of 10",
+    "Solve shop mathematics problems involving trigonometry and its application to rotary tables, indexing and dividing heads, dovetails, compound angles, speeds and feeds, blueprint interpretation and calculations relating to the milling machine.",
     "Read, de-bug and edit CNC vertical milling machine word address programs to produce assigned work within the tolerances specified on engineering drawings.",
     "Enter Manual Data Input (MDI) CNC word address milling machine programs to machine vise soft jaws for holding work to produce parts within the tolerances specified on engineering drawings."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "24bdc7874721a6a236012fcb6fc01b73",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "f69e974ddd13349edb8b988ba06b8401"
   },
   {
    "code": "MTT 10A",
@@ -3418,6 +3482,11 @@
    "coci_title": "Introduction to CAD/CAM",
    "printed_code": "MTT 10A",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3429,15 +3498,18 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "aea47127652f0d0de77742ab5e1ed7ed",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Identify and define the use of computer system hardware components.",
+    "Identify and define the use of computer software, including high level languages, operating systems and applications programs.",
+    "Create points lines, circles, dimensions and notes on a computer aided drafting system.",
+    "Write a word address CNC machine program to perform point-to-point drilling and continuous path milling operation that would produce projects or exercises within the tolerance specified on engineering drawings.",
+    "Input, edit, print and back-plot a CNC program on a computer system.",
+    "Define the following terms: computer aided manufacturing, computer aided drafting, automated manufacturing, robotics, flexible manufacturing, manufacturing resource planning and computer integrated manufacturing.",
+    "Create toolpaths for two and three axis CNC machines using computer numerical control graphics systems."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "447a6674d7a8f6f211acbf0065f1fea9"
   },
   {
    "code": "MUSI 103A",
@@ -3463,6 +3535,11 @@
    "coci_title": "Theory and Musicianship I",
    "printed_code": "MUSI 103A",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3474,15 +3551,30 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "7f5c083ab8b1a7ebc968a54805857464",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Learn the fundamental components and structures of diatonic music theory",
+    "Identify and write pitches in treble, bass, alto, and tenor clefs using specific octave identification",
+    "Write (spell) and identify all 15 major scales and key signatures",
+    "Recall and explain the circle of fifths",
+    "Restate the names of the seven scales degrees and define their relationship to tonic",
+    "Describe the relationship between relative and parallel keys",
+    "Write (spell) and identify all 15 minor key signatures and the three types of minor scales for each key (natural, harmonic, and melodic)",
+    "Write (spell) and identify all simple intervals and construct and label their inversions",
+    "Describe diatonic, root position voice leading rules and recognize errors in four-part voice leading",
+    "Recognize and identify arpeggiated, passing, pedal, and cadential second inversion triads in musical excerpts",
+    "Acquire a basic understanding of diatonic tonal harmony",
+    "Write (spell) and identify the four types of triads in root position and all inversions in the context of all major and minor keys",
+    "Write (spell) and identify the five types of seventh chords in root position and all inversions in the context of all major and minor keys",
+    "Analyze diatonic music written during the common practice period using Roman numerals",
+    "Compose four-part chorale harmonizations in the style of J.S. Bach using root position triads and established principles of voice leading",
+    "Identify and interpret common harmonic progressions in tonal music and compose basic four-part harmonic progressions using root position triads from a given soprano melody",
+    "Interpret figured bass symbols by writing a Roman numeral analysis",
+    "Compose four-part chorale harmonizations including root position, first inversion, and second inversion triads using standard doubling choices and established principles of voice leading",
+    "Develop corresponding aural skills through ear training"
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "900cdc85a801af36e9abf424c4caafcb"
   },
   {
    "code": "MUSI 131A",
@@ -3508,6 +3600,11 @@
    "coci_title": "Beginning Piano I",
    "printed_code": "MUSI 131A",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3530,12 +3627,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "e603686dc9f0aa14379da2119710f946",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "e603686dc9f0aa14379da2119710f946"
   },
   {
    "code": "MUSI 190D",
@@ -3558,8 +3650,12 @@
    "pdf_pages": 6,
    "extractor": "pypdf",
    "coci_title": "Applied Music IV",
-   "printed_code": "MUSIC 190D",
+   "printed_code": "Music 190D",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3581,12 +3677,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "5eb99af9c25c068f36aaf8eeba8c3c80",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code"
-   ]
+   "objectives_fingerprint": "5eb99af9c25c068f36aaf8eeba8c3c80"
   },
   {
    "code": "MUSI 285",
@@ -3712,6 +3803,11 @@
    "coci_title": "ESL Integrated Skills, High Beginning",
    "printed_code": "NESL 602",
    "effective_term": "fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3733,12 +3829,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "511dc16133ac914afd289dd318803b58",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "511dc16133ac914afd289dd318803b58"
   },
   {
    "code": "NURS 224",
@@ -3764,6 +3855,11 @@
    "coci_title": "Nursing Pharmacology",
    "printed_code": "NURS 224",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3789,12 +3885,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "080860ba4c176aa5d45b6676a32bb44c",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "080860ba4c176aa5d45b6676a32bb44c"
   },
   {
    "code": "OCEA 10",
@@ -3820,6 +3911,11 @@
    "coci_title": "Introduction to Oceanography",
    "printed_code": "OCEA 10",
    "effective_term": "fall 2022",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2022"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3845,16 +3941,11 @@
     "Interpret nautical charts, bathymetric maps and profiles.",
     "Perform dimensional analysis calculations and calculate percent, area, and volume.",
     "Prepare and analyze graphs, including time-series graphs, histograms, multivariate graphs, scatter plots, and pie charts.",
-    "Utilize the scientific method to assemble a logical chain of reasoning from observation to inference. OCEA 10_Spring 2021-Page 3 of 10"
+    "Utilize the scientific method to assemble a logical chain of reasoning from observation to inference."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "c016cea90b63b64640a83f8b5ce10bf5",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2022"
-   ]
+   "objectives_fingerprint": "eb60f688328a51b528cad7fe37d1eec0"
   },
   {
    "code": "PASS 508",
@@ -3878,8 +3969,13 @@
    "pdf_pages": 4,
    "extractor": "pypdf",
    "coci_title": "Financial Literacy Basics",
-   "printed_code": null,
+   "printed_code": "508",
    "effective_term": "fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3899,13 +3995,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "33326337ff2dfbb6e2f009bbbb923775",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "33326337ff2dfbb6e2f009bbbb923775"
   },
   {
    "code": "PE 111ABC",
@@ -3930,6 +4020,11 @@
    "coci_title": "Off-Season Training for Women's Intercollegiate Volleyball Team",
    "printed_code": "Physical Education 111ABC",
    "effective_term": null,
+   "confidence": 40,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outcome_short_name_only"
+   ],
    "shape": "paragraph",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -3948,15 +4043,11 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "ac2bc52d060b5afe5eff9551aec7cc5e",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf"
-   ]
+   "objectives_fingerprint": "ac2bc52d060b5afe5eff9551aec7cc5e"
   },
   {
    "code": "PE 204",
-   "title": "Badminton*",
+   "title": "Badminton",
    "course_id": null,
    "report": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/kaps/docs/PE%20204_COR.pdf",
    "named_by": [
@@ -3975,38 +4066,37 @@
    "pdf_pages": 8,
    "extractor": "pypdf",
    "coci_title": "Badminton",
-   "printed_code": null,
+   "printed_code": "PE 204",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "Overhead Clear",
-    "Rules",
-    "(The major learning objectives for this course are listed below.B. Course Objectives"
+    "Students will demonstrate proficiency and accuracy in the overhead clear.",
+    "Students will identify the “Laws of the Game” and explain the rules and the regulations governing the sport.",
+    "Students will demonstrate proficiency and accuracy in the overhead smash."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "35dd502b6cedbeafce439bf576a1d76d",
+   "fingerprint": "b34636d8d7c94989558951d170c0fe30",
    "objectives": [
     "Demonstrate proficiency in basic badminton strokes such as clears, serves, net shots, smash and drives on both the forehand and backhand.",
     "Differentiate court positioning and strategy between doubles and singles play.",
     "Demonstrate proper use of rules, scoring, terminology, and etiquette during practice and competition.",
     "Utilize various badminton strokes and strategies to turn defense into attack and vice-versa.",
-    "Demonstrate improvement in badminton skills, tactics and enforcement of rules. X. Outline of Subject Matter (Topics should be detailed enough to enable an instructor to determine the major areas that should be covered to ensure consistency from instructor to instructor and semester to semester.) Example: I. Main Topic (3 hours, lecture) A. Sub topics B. Sub topics 1. Super sub topic 2. Super sub topic El Camino College COURSE OUTLINE OF RECORD – Official"
+    "Demonstrate improvement in badminton skills, tactics and enforcement of rules."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "f5e60ae469eb42a717c8fabedd91c9f5",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "objectives_fingerprint": "802aadda9f3a9f154fc62e18536afb32"
   },
   {
    "code": "PE 245",
-   "title": "Water Aerobics*",
+   "title": "Water Aerobics",
    "course_id": null,
    "report": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/kaps/docs/PE%20245%20COR.pdf",
    "named_by": [
@@ -4025,19 +4115,23 @@
    "pdf_pages": 7,
    "extractor": "pypdf",
    "coci_title": "Water Aerobics",
-   "printed_code": null,
+   "printed_code": "PE 245",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
+    "Students will demonstrate improvements in cardiovascular fitness.",
     "Students will demonstrate improvements in flexibility.",
-    "Flexibility",
-    "El Camino College COURSE OUTLINE OF RECORD – Official Students will calculate and utilize exercise training heart rates to monitor exercise intensity. (The major learning objectives for this course are listed below.B. Course Objectives"
+    "Students will calculate and utilize exercise training heart rates to monitor exercise intensity."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "1118e9eacf68c74ca45c87286862277d",
+   "fingerprint": "42c8e2207f383474a0ec98714b69f0a5",
    "objectives": [
     "Identify safety hazards and practice safe procedures to avoid accidents associated with the pool.",
     "Compare and contrast the resistance of water to gravity when conducting exercises to increase muscular strength and endurance.",
@@ -4045,16 +4139,11 @@
     "Experiment with the hydrodynamic principles of water exercise and discover how each applies to the intensity of the workout session.",
     "Employ proper techniques when using a variety of flotation devices while doing shallow water exercises.",
     "Explain correct body mechanics while using a variety of resistance equipment in shallow water activities.",
-    "Compare and contrast the personal fitness profile at the beginning and end of the term and then evaluate the changes in light of training frequency, duration and intensity. X. Outline of Subject Matter (Topics should be detailed enough to enable an instructor to determine the major areas that should be covered to ensure consistency from instructor to instructor and semester to semester.) Example: I. Main Topic (3 hours, lecture) A. Sub topics B. Sub topics 1. Super sub topic 2. Super sub topic El Camino College COURSE OUTLINE OF RECORD – Official"
+    "Compare and contrast the personal fitness profile at the beginning and end of the term and then evaluate the changes in light of training frequency, duration and intensity."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "44fd95e8499cbb16989abf20fa10a8af",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "objectives_fingerprint": "d764e351291fbe51a339a650e00181b5"
   },
   {
    "code": "PE 248",
@@ -4078,8 +4167,13 @@
    "pdf_pages": 5,
    "extractor": "pypdf",
    "coci_title": "Swimming, Water Safety Instructor",
-   "printed_code": null,
+   "printed_code": "248",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4096,17 +4190,11 @@
     "Plan, conduct and evaluate American Red Cross Swimming and Water Safety courses for diverse populations such as geriatrics, pregnant women, and individuals with disabilities.",
     "Demonstrate the required ARC and WSI swimming skill standards.",
     "Identify the certification requirements for the WSI and recertification.",
-    "Evaluate a swimming environment to ensure and maintain safety. Major Topics I. Orientation to course and instructor candidate training materials (2 hours, lecture) II. Hydrodynamic principles (4 hours, lab)"
+    "Evaluate a swimming environment to ensure and maintain safety."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "74bd0f801792138d0ce9a46085203c04",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "b9ebe447e51f0c36d57f92e536e23099"
   },
   {
    "code": "PE 259",
@@ -4132,6 +4220,11 @@
    "coci_title": "Circuit Training",
    "printed_code": "Physical Education 259",
    "effective_term": "spring 2019",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_spring_2019"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4156,16 +4249,11 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "2a37a47a0e5007ea4e58eb88a2dd3bda",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_spring_2019"
-   ]
+   "objectives_fingerprint": "2a37a47a0e5007ea4e58eb88a2dd3bda"
   },
   {
    "code": "PE 402",
-   "title": "Adapted Swimming and Hydroexercise*",
+   "title": "Adapted Swimming and Hydroexercise",
    "course_id": null,
    "report": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/kaps/docs/PE%20402%20COR.pdf",
    "named_by": [
@@ -4184,8 +4272,12 @@
    "pdf_pages": 9,
    "extractor": "pypdf",
    "coci_title": "Adapted Swimming and Hydroexercise",
-   "printed_code": null,
+   "printed_code": "PE 402",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -4193,16 +4285,19 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": null,
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Formulate fitness goals and the methods to reach them through swimming and hydroexercise.",
+    "Exhibit measurable progress pertaining to physical fitness or swimming skills.",
+    "Analyze the effects of buoyancy and resistance as it pertains to the student's exercise program in the water.",
+    "Demonstrate and explain the relationship of head position to the effectiveness of floating on one's back.",
+    "Compare and contrast the various types of equipment and accessories used in swimming and hydroexercise.",
+    "Identify the various types of swimming strokes.",
+    "Analyze stroke mechanics and identify the fundamental corrections to improve swimming technique."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "objectives_fingerprint": "1c9ed1848935ca59febe944f4a1e461c",
+   "no_slos_why": "the outline prints its outcomes heading and no outcome under it"
   },
   {
    "code": "PE 58ABC",
@@ -4227,6 +4322,11 @@
    "coci_title": "Off-Season Training for Intercollegiate Swimming Teams",
    "printed_code": null,
    "effective_term": null,
+   "confidence": 60,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "printed_code_unread"
+   ],
    "shape": "none",
    "heading": null,
    "lead": null,
@@ -4238,12 +4338,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "why_none": "the outline prints no outcomes heading"
   },
   {
    "code": "PE 6ABC",
@@ -4269,6 +4364,11 @@
    "coci_title": "Off-Season Training For Men's Intercollegiate Baseball Team",
    "printed_code": "PE 6ABC",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4291,16 +4391,11 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "7ae096211a745438c4246571a4e2f6c6",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "7ae096211a745438c4246571a4e2f6c6"
   },
   {
    "code": "PE 81ABC",
-   "title": "Off-Season Training for Men's Intercollegiate Volleyball Team*",
+   "title": "Off-Season Training for Men's Intercollegiate Volleyball Team",
    "course_id": null,
    "report": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/kaps/docs/PE%2081abc_COR.pdf",
    "named_by": [
@@ -4319,34 +4414,33 @@
    "pdf_pages": 9,
    "extractor": "pypdf",
    "coci_title": "Off-Season Training for Men's Intercollegiate Volleyball Team",
-   "printed_code": null,
+   "printed_code": "PE 81ABC",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "Passing",
-    "Fitness",
-    "(The major learning objectives for this course are listed below.B. Course Objectives"
+    "The student will demonstrate accuracy in volleyball passing off the serve.",
+    "Student will demonstrate improvement in cardiovascular fitness.",
+    "Student will demonstrate and explain the basic fundamentals of a hitting approach."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "02d76e5f2290b110fe48aed16239475a",
+   "fingerprint": "5c4d2d9f8580d90f2fe8c49379ea49d6",
    "objectives": [
     "Analyze defensive and offensive systems including game strategy.",
     "Demonstrate the proper techniques for passing, digging, overhand digging, setting, attacking, serving, jump serving, rolling, diving, blocking, and ball handling skills.",
     "Practice a progressive physical conditioning program specific to the demands of volleyball.",
     "Propose skill training methods specific to the demands of volleyball.",
-    "Analyze the responsibilities of each offensive and defensive position. X. Outline of Subject Matter (Topics should be detailed enough to enable an instructor to determine the major areas that should be covered to ensure consistency from instructor to instructor and semester to semester.) Example: I. Main Topic (3 hours, lecture) A. Sub topics B. Sub topics 1. Super sub topic 2. Super sub topic El Camino College COURSE OUTLINE OF RECORD – Official"
+    "Analyze the responsibilities of each offensive and defensive position."
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "84bf1ca8e868558c56a4f5d43e0baf92",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread"
-   ]
+   "objectives_fingerprint": "9986f35bdcdb887e9b8fcb296ea1905f"
   },
   {
    "code": "PHIL 117",
@@ -4372,6 +4466,11 @@
    "coci_title": "Political Philosophy",
    "printed_code": "PHIL 117",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4395,12 +4494,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "7f4735fce20fe3d5050d863a59dc2e6f",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "7f4735fce20fe3d5050d863a59dc2e6f"
   },
   {
    "code": "PHOT 254",
@@ -4426,6 +4520,11 @@
    "coci_title": "35mm Black and White Photography",
    "printed_code": "PHOT 254",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4450,12 +4549,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "574d5e86278d6d3e89d6e6515506ca25",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "574d5e86278d6d3e89d6e6515506ca25"
   },
   {
    "code": "PHYS 3B",
@@ -4479,19 +4573,24 @@
    "pdf_pages": 7,
    "extractor": "pypdf",
    "coci_title": "General Physics with Calculus",
-   "printed_code": "PHYSICS 3B",
+   "printed_code": "Physics 3B",
    "effective_term": "fall 2018",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2018"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "Applying Relevant Principles: Students can identify the physical principles which are relevant in a given physical situation involving electricity, magnetism, electromagnetism, optics or modern physics in order to correctly answer conceptual questions. Other exams",
-    "Solving Physics Problems: Students can identify and apply the relevant laws of physics along with the necessary mathematics to successfully solve a problem dealing with electricity, magnetism, electromagnetism, optics or modern physics. Other exams",
-    "Data Collection and Analysis: Students can read and record, with appropriate units and uncertainties, measurements taken multimeter. Students can interpret and analyze that data, including error analysis. Laboratory Reports"
+    "Applying Relevant Principles: Students can identify the physical principles which are relevant in a given physical situation involving electricity, magnetism, electromagnetism, optics or modern physics in order to correctly answer conceptual questions.",
+    "Solving Physics Problems: Students can identify and apply the relevant laws of physics along with the necessary mathematics to successfully solve a problem dealing with electricity, magnetism, electromagnetism, optics or modern physics.",
+    "Data Collection and Analysis: Students can read and record, with appropriate units and uncertainties, measurements taken multimeter. Students can interpret and analyze that data, including error analysis."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "d094779ae26c8e24aff9e0151c0e6c3b",
+   "fingerprint": "da7241b1e2e69e10522241f57e34baa0",
    "objectives": [
     "Derive relationships and properly set up differential and integral relationships involving basic concepts in physics.",
     "Solve problems, at the level of general physics, requiring the use of elementary differential and integral calculus.",
@@ -4501,13 +4600,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "2e9f7fbbedb5842df53d5304582bdd70",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code",
-    "outline_effective_fall_2018"
-   ]
+   "objectives_fingerprint": "2e9f7fbbedb5842df53d5304582bdd70"
   },
   {
    "code": "POLI 5",
@@ -4533,6 +4626,11 @@
    "coci_title": "Ethnicity in the American Political Process",
    "printed_code": "POLI 5",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4544,15 +4642,19 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "ee8e44f24ff276828c9dd8b5c1594c4c",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Assess the role of cultural identity in shaping norms and values related to the political process in the United States with emphasis on the role of racial and ethnic identities.",
+    "Describe and evaluate formal government actions, legislation, court decisions, and executive orders as they relate to race and ethnicity in the political process.",
+    "Critically examine theories of Assimilation, Pluralism, and Pluralist Nationalism within the policy making process.",
+    "Assess the impact of media portrayal of various racial/ethnic groups on political policies and processes in American society.",
+    "Describe and analyze the impact of current and past immigration policies on different ethnic groups in the United States.",
+    "Assess the impact of different forms of discrimination experienced by various ethnic groups in the political process.",
+    "Compare and contrast public policies that influence race and ethnic relations in America.",
+    "Evaluate the struggle for inclusion by minority groups in the United States democracy within the dynamics of urban politics."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "1cbc6a1eb6b3c82f7d088c7c4955fbe8"
   },
   {
    "code": "PSYC 110",
@@ -4578,6 +4680,11 @@
    "coci_title": "African American Psychology",
    "printed_code": "PSYC 110",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4602,12 +4709,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "941bbb0f889e1cd0ee9bbc221573528b",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "941bbb0f889e1cd0ee9bbc221573528b"
   },
   {
    "code": "RC 176",
@@ -4633,6 +4735,11 @@
    "coci_title": "Introduction to the Respiratory Care of the Non-Critically III Patient",
    "printed_code": "RC 176",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4655,12 +4762,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "07443010e946dc0b4055c186a6f2fb76",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "07443010e946dc0b4055c186a6f2fb76"
   },
   {
    "code": "RC 295",
@@ -4686,6 +4788,11 @@
    "coci_title": "Pharmacology in Advanced Respiratory Care",
    "printed_code": "RC 295",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4705,12 +4812,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "ea58cdde89afd3f4bacbd37d93126238",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "ea58cdde89afd3f4bacbd37d93126238"
   },
   {
    "code": "RE 31",
@@ -4736,6 +4838,11 @@
    "coci_title": "Mortgage Loan Brokering and Lending",
    "printed_code": "RE 31",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4766,12 +4873,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "8aa772aabed42bd41c9de00a38e847bc",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "8aa772aabed42bd41c9de00a38e847bc"
   },
   {
    "code": "RTEC 217",
@@ -4797,6 +4899,11 @@
    "coci_title": "Clinical Experience 4",
    "printed_code": "RTEC 217",
    "effective_term": "fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2025"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4821,12 +4928,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "96727bc9802b0342b82f0244be61eadb",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2025"
-   ]
+   "objectives_fingerprint": "96727bc9802b0342b82f0244be61eadb"
   },
   {
    "code": "SOCI 101H",
@@ -4851,16 +4953,20 @@
    "coci_title": "Honors Introduction to Sociology",
    "printed_code": "Sociology 101H",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "Sociological Theoretical Perspectives Students will demonstrate an understanding of the purpose of theoretical perspectives and apply sociological perspectives such as functionalism, conflict theory, and interactionism to social scenarios.",
-    "Sociological Concepts Students will define and demonstrate an understanding of sociological concepts, such as social structure, culture, socialization, deviance, and social stratification by applying them to social scenarios."
+    "Students will demonstrate an understanding of the purpose of theoretical perspectives and apply sociological perspectives such as functionalism, conflict theory, and interactionism to social scenarios.",
+    "Students will define and demonstrate an understanding of sociological concepts, such as social structure, culture, socialization, deviance, and social stratification by applying them to social scenarios."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "26b83d924bdd10f0143a2a0ecd535033",
+   "fingerprint": "5add13e6a81ab1a8c75642f57cfd0170",
    "objectives": [
     "Define and describe sociology as a field of study and distinguish it from other disciplines in the social sciences.",
     "Explain and apply the sociological imagination as defined by C. Wright Mills.",
@@ -4878,11 +4984,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "592f44a58503562f4c8b499385fe7041",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf"
-   ]
+   "objectives_fingerprint": "592f44a58503562f4c8b499385fe7041"
   },
   {
    "code": "SOCI 107H",
@@ -4906,8 +5008,13 @@
    "pdf_pages": 6,
    "extractor": "pypdf",
    "coci_title": "Honors Issues of Race and Ethnicity in the United States",
-   "printed_code": null,
+   "printed_code": "107H",
    "effective_term": "fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2024"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4939,13 +5046,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "1a07575cbae6ce61a95433dc7bcee2f0",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "printed_code_unread",
-    "outline_effective_fall_2024"
-   ]
+   "objectives_fingerprint": "1a07575cbae6ce61a95433dc7bcee2f0"
   },
   {
    "code": "SPAN 3",
@@ -4971,6 +5072,11 @@
    "coci_title": "Intermediate Spanish I",
    "printed_code": "SPAN 3",
    "effective_term": "fall 2023",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2023"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -4982,15 +5088,20 @@
    "maps_to": null,
    "parsed_from": "text",
    "fingerprint": "55d8001848211130e98c213aadbbd7dc",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Understand and evaluate low intermediate-level conversations, lectures, narratives, or explanations delivered orally and in moderate conversational speed in Spanish.",
+    "Understand and evaluate low intermediate-level written Spanish.",
+    "Use past, present, and future tenses in the indicative and subjunctive moods orally and in written form.",
+    "Use low intermediate-level Spanish language vocabulary.",
+    "Analyze representative nuances of the cultures of Spanish-speaking countries. Compare and contrast them with other cultures.",
+    "Compose short essays in Spanish.",
+    "Use low intermediate-level Spanish language to discuss literary and cultural content produced in Spanish.",
+    "Use low intermediate-level Spanish language to converse in daily formal and informal situations.",
+    "Use low intermediate-level Spanish language to make brief individual and/or group presentations."
+   ],
+   "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2023"
-   ]
+   "objectives_fingerprint": "2c284d15bb6f4cd4fc20e63838f918f5"
   },
   {
    "code": "SPAN 6",
@@ -5014,19 +5125,24 @@
    "pdf_pages": 6,
    "extractor": "pypdf",
    "coci_title": "Advanced Spanish II",
-   "printed_code": "SPANISH 6",
+   "printed_code": "Spanish 6",
    "effective_term": "fall 2019",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2019"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
-    "SLO #1 Upon completion of the Spanish 6, successful students will write a 3-4 page creative paper, analytical paper or summary in Spanish on a literary work written in Spanish and studied in class.",
-    "SLO #2 Upon completion of the Spanish 6, successful students will compose an organized paper in Spanish with an introduction, at least 5 related paragraphs and a conclusion.",
-    "SLO #3 Upon completion of the Spanish 6, successful students will use both simple and more complex Spanish language and idiomatic expressions acquired in levels 1-4 as well as their personal readings of previous Spanish language works."
+    "Upon completion of the Spanish 6, successful students will write a 3-4 page creative paper, analytical paper or summary in Spanish on a literary work written in Spanish and studied in class.",
+    "Upon completion of the Spanish 6, successful students will compose an organized paper in Spanish with an introduction, at least 5 related paragraphs and a conclusion.",
+    "Upon completion of the Spanish 6, successful students will use both simple and more complex Spanish language and idiomatic expressions acquired in levels 1-4 as well as their personal readings of previous Spanish language works."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "e27846c0859516729e1c0e7e9fdf4cf9",
+   "fingerprint": "9322c738a48144e11b4c40c3dd4b4c05",
    "objectives": [
     "Identify the essential points of a lecture, narrative, or explanation about literary criticism delivered at a moderate conversational speed in Spanish.",
     "Critique literature produced in Spanish, including novels, short stories, and poetry, written at an advanced level.",
@@ -5038,13 +5154,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "d817cbdc54a094d22a8ed8921a030166",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code",
-    "outline_effective_fall_2019"
-   ]
+   "objectives_fingerprint": "d817cbdc54a094d22a8ed8921a030166"
   },
   {
    "code": "THEA 188",
@@ -5070,6 +5180,11 @@
    "coci_title": "Fundamentals of Stage Makeup",
    "printed_code": "THEA 188",
    "effective_term": "fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf",
+    "outline_effective_fall_2026"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -5096,12 +5211,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "72dc660affa1243fb139e7c54b184a82",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_effective_fall_2026"
-   ]
+   "objectives_fingerprint": "72dc660affa1243fb139e7c54b184a82"
   },
   {
    "code": "WELD 10C",
@@ -5124,19 +5234,23 @@
    "pdf_pages": 6,
    "extractor": "pypdf",
    "coci_title": "Advanced Certification and Career Preparation Lab",
-   "printed_code": "WELDING 10C",
+   "printed_code": "Welding 10C",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
    "outcomes": [
     "Student will perform destructive test on a qualification plate exam(guided bend tests) .",
-    "Students will have working knowledge of manual and semi­automatic tooling used in industry.",
+    "Students will have working knowledge of manual and semi-automatic tooling used in industry.",
     "Student will safely operate equipment and exhibit shop safety throughout course."
    ],
    "maps_to": null,
    "parsed_from": "text",
-   "fingerprint": "2cd11a8a71be487ab5e292dda6be8a9c",
+   "fingerprint": "0256cae8f5034c483a4be5b30f2a4ad4",
    "objectives": [
     "Set up and use various welding and cutting apparatus.",
     "Prepare a metal test plate for welding.",
@@ -5147,12 +5261,7 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "d9f18d6c1938700f8c0f83f0a6cadf87",
-   "confidence": 60,
-   "flags": [
-    "source_elcamino_cor_pdf",
-    "outline_prints_new_code"
-   ]
+   "objectives_fingerprint": "d9f18d6c1938700f8c0f83f0a6cadf87"
   },
   {
    "code": "COMS 292ABCD",
@@ -5179,6 +5288,10 @@
    "coci_title": "Forensics - Individual Events",
    "printed_code": "Communication Studies 292ABCD",
    "effective_term": null,
+   "confidence": 70,
+   "flags": [
+    "source_elcamino_cor_pdf"
+   ],
    "shape": "list",
    "heading": "Course Student Learning Outcomes",
    "lead": null,
@@ -5201,11 +5314,9 @@
    ],
    "objectives_heading": "Course Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": "da5bddbf6157b1d821f10b05dae8b9ab",
-   "confidence": 70,
-   "flags": [
-    "source_elcamino_cor_pdf"
-   ]
+   "objectives_fingerprint": "da5bddbf6157b1d821f10b05dae8b9ab"
   }
- ]
+ ],
+ "reparsed_at": "2026-12-29T15:40:47Z",
+ "reparsed_note": "The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the reparse, and stamped with its fingerprint (S778: the content table's heading ends a list)."
 }

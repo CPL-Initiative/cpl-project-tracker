@@ -12,18 +12,23 @@ WHAT THIS GUARDS:
   (2) the parser, on both forms the college uses: a statement and never its short name, the left column's labels and an
       objective's assessment methods left out, a project course's note told from an empty section;
   (3) an outline files outcomes only for the course it prints, by its code or by its number and title;
-  (4) a trial files no line of the heading that may name a person, and what it files parses to the same row;
+  (4) a trial files no line of the heading that may name a person, what it files parses to the same row, and a full read
+      keeps the same sections beside its rows, so they settle again with no page read;
   (5) a new-only read counts the outlines of December 10 as held, and not the ones that held a label alone;
   (6) the gate: the filed trial, parsed by the current parser, reads the same as the outcomes already held;
   (7) the rows of the full read: each course once, every empty row with its reason, no address and no page words.
 Run: python3 tests/el_camino_outlines_test.py
 """
+import contextlib
 import glob
+import gzip
 import importlib.util
+import io
 import json
 import os
 import re
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -159,6 +164,85 @@ check("(2) the heading's course and the foot's term", (a["code_printed"], a["tit
 stars = E.outline_parse(NEWER.replace("Course Acronym: ART", "* Course Acronym:* ART").replace("Course Number: 195", "* Course Number:* 195"))
 check("(2) stars around a label are no part of the code (December filed 45 outlines under '* Course Number:* 195' and the like)",
       stars["code_printed"] == "ART 195", stars["code_printed"])
+# The other forms the trial of 100 outlines printed (run 52551349978).
+STARRED = """Course Outline of Record
+* PE Course Number:* 245*
+* Descriptive Title:* Water Aerobics*
+Student Learning Outcomes:
+Students will demonstrate improvements in
+cardiovascular fitness.
+SLO #1 CV Fitness
+Students will demonstrate improvements in flexibility.
+SLO #2 Flexibility
+SLO #3 Exercise Heart Rate
+El Camino College
+COURSE OUTLINE OF RECORD – Official
+Students will calculate training heart rates.
+(The major learning objectives for this course are listed below.B. Course Objectives
+Course Objectives:
+1. Identify safety hazards.
+X. Outline of Subject Matter
+(Topics should be detailed enough to enable an instructor to determine the major areas that should be covered.)
+1. Super sub topic
+Major Topics:
+"""
+c = E.outline_parse(STARRED)
+check("(2) the starred form, which prints a statement above its SLO line: each statement whole, no short name, no page head and no note",
+      c["outcomes"] == ["Students will demonstrate improvements in cardiovascular fitness.", "Students will demonstrate improvements in flexibility.",
+                        "Students will calculate training heart rates."] and c["sure"] and c["objectives"] == ["Identify safety hazards."]
+      and (c["code_printed"], c["title_printed"]) == ("PE 245", "Water Aerobics"), c)
+SAME_LINE = """Subject: Biology
+Course Number: 75
+Descriptive Title: Introduction to Biotechnology
+Student Learning Outcomes:
+1. SLO #1 Knowledge: Students will be able to demonstrate knowledge of the
+fundamental biotechnology concepts.
+2. SLO #2 Career Proficiency: Student will demonstrate knowledge necessary to
+select and develop careers.
+Course Objectives: 1. Examine the ancient origins of biotechnology.
+2. Analyze the structures of atoms.
+Effective FALL 2023 Page 3 of
+10
+3. Describe mitosis.
+4 Compare mitosis and meiosis.
+5. Evaluate a diagnostic test.
+Major Topics I. Introduction (1 hour, lecture)
+"""
+c = E.outline_parse(SAME_LINE)
+check("(2) a section whose first words share its label's line, a numbered SLO line, a foot cut after 'of' and a number without its point",
+      c["outcomes"] == ["Knowledge: Students will be able to demonstrate knowledge of the fundamental biotechnology concepts.",
+                        "Career Proficiency: Student will demonstrate knowledge necessary to select and develop careers."]
+      and c["objectives"] == ["Examine the ancient origins of biotechnology.", "Analyze the structures of atoms.", "Describe mitosis.",
+                              "Compare mitosis and meiosis.", "Evaluate a diagnostic test."] and c["code_printed"] == "Biology 75", c)
+NAMED = """Subject and Number: Sociology 101H
+Descriptive Title: Honors Introduction to Sociology
+A. COURSE STUDENT LEARNING OUTCOMES (The course student learning outcomes are listed below, along with a representative
+assessment method for each)
+1.
+Sociological Concepts
+Students will define sociological concepts.
+2. Applying Relevant Principles: Students can identify the principles of a situation.
+Other exams
+3. Analysis of Content Students will be able to demonstrate analysis.
+4. Upon completion of Dance 110 Students will perform.
+B. Course Student Learning Objectives
+(The major learning objective for students enrolled in this course are listed below)
+1. Define sociology.
+Essay exams
+III.
+OUTLINE OF SUBJECT MATTER
+"""
+c = E.outline_parse(NAMED)
+check("(2) a short name on the number's line or run into its statement is left out, a phrase a sentence opens with is kept",
+      c["outcomes"] == ["Students will define sociological concepts.", "Applying Relevant Principles: Students can identify the principles of a situation.",
+                        "Students will be able to demonstrate analysis.", "Upon completion of Dance 110 Students will perform."]
+      and c["objectives"] == ["Define sociology."], (c["outcomes"], c["objectives"]))
+c = E.outline_parse("Course Acronym: MUSI\nCourse Number: 103A\nStudent Learning Outcomes:\nUpon completion of this course, students will be able to:\n"
+                    "SLO #1 Triads\nspell the four types of triads.\nCourse Objectives:\nI. Learn the structures of music theory\n\u2022 Identify pitches\n"
+                    "in four clefs\nII. Acquire an understanding of harmony\nIII. Develop aural skills\nMajor Topics:\n")
+check("(2) a list numbered with Roman numbers and bullets, its third number no end of the section, and a lead sentence kept apart",
+      c["objectives"] == ["Learn the structures of music theory", "Identify pitches in four clefs", "Acquire an understanding of harmony", "Develop aural skills"]
+      and c["outcomes"] == ["Triads spell the four types of triads."] and c["lead"].endswith("able to:"), c)
 study = E.outline_parse("Course Acronym: SPAN\nCourse Number: 99\nStudent Learning Outcomes are based on the scope of work described in the "
                         "Independent Study Project Proposal.\nCourse Objectives:\n1. Develop research skills.\nMajor Topics:\n")
 check("(2) a project course's note is told from an empty section", study["study_note"] and not study["outcomes"] and study["objectives"])
@@ -172,6 +256,20 @@ def settle(text, **row):
 r = settle(OLDER)
 check("(3) a subject spelled out ties by its number and title", len(r["outcomes"]) == 2 and r["confidence"] == E.CONFIDENCE
       and r["flags"] == [E.FLAG, "outline_effective_fall_2020"], (r["confidence"], r["flags"]))
+r = settle(OLDER.replace("Mathematics 170", "Biology 10H"), code="BIOL 10H")
+check("(3) a subject spelled out in seven letters or fewer is no new code", r["confidence"] == E.CONFIDENCE
+      and r["printed_code"] == "Biology 10H" and E.NEW_CODE_FLAG not in r["flags"], (r["confidence"], r["flags"], r["printed_code"]))
+r = settle(NEWER.replace("Course Acronym: ART\n", ""), code="ART 195", title="Portfolio Planning")
+check("(3) a heading that prints the number alone ties by it and the title", r["confidence"] == E.CONFIDENCE and r["printed_code"] == "195"
+      and r["outcomes"], (r["confidence"], r["flags"], r["printed_code"]))
+r = settle(NEWER.replace("Course Acronym: ART\n", ""), code="ART 195", title=None)
+check("(3) the number alone, with no title to check it, is flagged", r["confidence"] == E.LOOSE_CONFIDENCE and E.NO_CODE_FLAG in r["flags"], r["flags"])
+r = settle(NEWER.replace("Course Acronym: ART\nCourse Number: 195", "Subject: ENGL\nCourse Number: C1002"), code="ENGL C1002", title="Portfolio Planning")
+check("(3) a common number is the course's number, not a subject C", r["printed_code"] == "ENGL C1002" and r["confidence"] == E.CONFIDENCE, r["printed_code"])
+r = settle(NEWER.replace("Students will build a portfolio of their\nown work.", "").replace("Students will present the\nportfolio to a panel.", "Panel"),
+           code="ART 195", title="Portfolio Planning")
+check("(3) an outline that prints its outcomes' short names and no statement is flagged at its own confidence",
+      r["outcomes"] == ["Portfolio", "Panel"] and E.NAME_ONLY_FLAG in r["flags"] and r["confidence"] == E.NAME_ONLY_CONFIDENCE, (r["outcomes"], r["flags"]))
 r = settle(NEWER, code="ART 180", title="Two-Dimensional Design")
 check("(3) a link that opens another course's outline files nothing and names it", not r["outcomes"] and "ART 195" in r["why_none"], r.get("why_none"))
 r = settle(NEWER, code="ART 1950", title="Portfolio Planning")
@@ -190,11 +288,42 @@ check("(3) an outline with objectives and no outcome says why", not r["outcomes"
 filed = R.outline_page_text(URL + "x.pdf", OLDER.replace("Prove identities.", "Prove identities."))
 check("(4) no line of the heading that may name a person is filed, only its label", "Firstname Lastname" not in filed and "Originator: (left out)" in filed, filed[:300])
 check("(4) the filed text parses to the same row", settle(filed) == settle(OLDER) and settle(E.filed_text(NEWER)) == settle(NEWER))
+signed = OLDER.replace("III. OUTLINE OF SUBJECT MATTER\n1. Angles\n", "Reviewed and/or Revised by: Firstname Lastname\nDate: 1/2/2020\n")
+check("(4) an outline that prints no subject matter ends its objectives at the line that names who wrote it, and files none of it",
+      E.outline_parse(signed)["objectives"] == a["objectives"] and "Firstname" not in E.filed_text(signed), E.outline_parse(signed)["objectives"])
+other = OLDER.replace("A. COURSE STUDENT LEARNING OUTCOMES (The course", "EXIT SKILLS (The outcomes").replace("SLO #1 ", "a) ").replace("SLO #2 ", "b) ")
+check("(4) an outline with a section this parser does not find files the lines that speak of outcomes, for a better one",
+      not E.outline_parse(other)["outcomes"] and "Students will solve application problems." in E.filed_text(other)
+      and "Firstname" not in E.filed_text(other), E.filed_text(other)[:400])
 scan = {"code": "PE 277", "status": 200, "report": URL + "x.pdf", "shape": "none", "outcomes": [], "why_none": "the PDF printed no text pypdf could read"}
 check("(4) a scan files an empty page and its row keeps its reason", E.filed_text(" \n") == "" and E.settle(scan, "") == scan)
 
+with tempfile.TemporaryDirectory() as tmp:
+    folder = os.path.join(tmp, SLUG)
+    os.makedirs(folder)
+    path = os.path.join(folder, "read_1_p1of1.json")
+    row = R.settle_lists(settle(OLDER))
+    json.dump({"host": URL, "complete": True, "rows": [{**row, "outcomes": ["a poorer parser's line"]}]}, open(path, "w"))
+    E.keep_page(path, row["code"], OLDER)
+    with contextlib.redirect_stdout(io.StringIO()):
+        R.main(["--reparse", folder])
+    again = json.load(open(path))
+    with gzip.open(E.pages_path(path), "rt", encoding="utf-8") as f:
+        pages_text = f.read()
+    check("(4) a full read keeps each outline's sections, and settles again from them with no page read",
+          again["rows"] == [row] and again["parser_fingerprint"] == R.parser_fingerprint(URL) and "Firstname" not in pages_text,
+          again["rows"][0]["outcomes"])
+
 # (5) What a new-only read asks for.
 fake = {"url": URL, "host": SLUG, "index": index, "listed": listed}
+
+
+def flat(text):
+    """A text without its spaces, its left column's labels and its lines of assessment methods."""
+    keep = [x for x in E.outline_lines(text) if x.lower() not in E.COLUMN and E.MARK.sub("", x).lower() not in E.METHODS]
+    return re.sub(r"\s+", "", "".join(keep))
+
+
 held = R.held_outcomes(R.OUT_DIR, SLUG, URL, [SLUG])
 december = json.load(open(glob.glob(os.path.join(R.OUT_DIR, "grok_" + SLUG, "read_*_p1of1.json"))[0]))
 label_only = [x["code"] for x in december["rows"] if x.get("outcomes") and not any(E.bare(o) for o in x["outcomes"])]
@@ -215,7 +344,6 @@ check("(6) another parser's trial opens no full read", not E.held_recall(R.OUT_D
 trial = E.newest_trial(R.OUT_DIR)
 if trial:
     folder = os.path.join(R.OUT_DIR, "trial_%s" % trial["run"])
-    flat = lambda x: re.sub(r"\s+", "", x)
     again, printed, people = [], [], []
     for r in trial["rows"]:
         path = os.path.join(folder, R.page_stem(r) + ".txt")
@@ -246,6 +374,19 @@ if rows:
     check("(7) no outcome is a label, an address or a page's own words", not words, words[:3])
     check("(7) the read was filed by the parser the gate passed", {d["parser_fingerprint"] for d in reads} == {fingerprint},
           {d["parser_fingerprint"] for d in reads})
+    again, unprinted, people = [], [], []
+    for p in sorted(glob.glob(os.path.join(R.OUT_DIR, SLUG, "read_*_p*of*.json"))):
+        with gzip.open(E.pages_path(p), "rt", encoding="utf-8") as f:
+            texts = {x["code"]: x["text"] for x in map(json.loads, f)}
+        for r in json.load(open(p))["rows"]:
+            text = texts.get(r["code"]) or ""
+            if r["status"] == 200 and R.settle_lists(E.settle(dict(r), text)) != r:
+                again.append(r["code"])
+            unprinted += [(r["code"], x) for x in (r.get("outcomes") or []) + (r.get("objectives") or []) if flat(x) not in flat(text)]
+            people += [(r["code"], x) for x in re.findall(r"\S+@\S+|(?:Originator|Author|Created by)\s*:\s*(?!\(left out\))\S.*", text)]
+    check("(7) each row settles again from the outline's own sections filed beside it", not again, again[:5])
+    check("(7) every filed statement stands in the outline's own text", not unprinted, unprinted[:3])
+    check("(7) no filed section names a person or an address", not people, people[:3])
 
 print("el_camino_outlines_test.py: %d/%d checks passed" % (N[0] - len(FAILS), N[0]))
 sys.exit(1 if FAILS else 0)
