@@ -1305,13 +1305,18 @@
        "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=65",
        "sha256": "1b9ed41193ac6e2d",
        "run": "52501160566"
+      },
+      {
+       "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=62",
+       "sha256": "1b9ed41193ac6e2d",
+       "run": "52501160566"
       }
      ],
      "courses": 9,
      "outcomes": 3,
      "careers": 0,
      "path": "kb/program_requirements_college/los_angeles_valley/records/17627.json",
-     "sha256": "952d5df07ca63a4358b0ef66c0fbdc2181f8213bae6a0337aec2d99cc21b883a",
+     "sha256": "64955191dcacc1cec468b33a38b7c5eea9b5951f6d86081dffae1ae4ff4250f5",
      "before": {
       "path": "kb/program_requirements_college/los_angeles_valley/records/17627.json",
       "blob": "a2caca490926d0e8dd01c779a353147d0c2f9e67",
@@ -1471,10 +1476,10 @@
       }
      ],
      "courses": 309,
-     "outcomes": 33,
+     "outcomes": 35,
      "careers": 0,
      "path": "kb/program_requirements_college/moorpark/records/45352.json",
-     "sha256": "f143c15fc727c8ddab93f3166ef80b07359c2e382d571a9ef0d2a606dfc138c0",
+     "sha256": "8f818c3c0f3ba1576737dadf944ff0d66173dfd62e7e244e49c8735106a4174b",
      "before": {
       "path": "kb/program_requirements_college/moorpark/records/45352.json",
       "blob": "a94e370392ca98fe6ac5b57eafca135e22ef67f9",
@@ -2809,6 +2814,10 @@
      "was": "another_program",
      "verdict": "filed",
      "why": "The earlier read was of Building Inspection Certificate of Achievement (state control number 07565, 34.5 to 35.5 units), another certificate of the same department: its courses and its two careers are that program's.",
+     "another_programs": [
+      "building inspection field",
+      "private industry or corporate job site inspector"
+     ],
      "kept": {
       "file": "kb/program_outcomes_printed/victor_valley.json",
       "address": "https://catalog.vvc.edu/degrees-certificates/construction-manufacturing-technology/",
@@ -2830,7 +2839,7 @@
      "outcomes": 3,
      "careers": 0,
      "path": "kb/program_requirements_college/victor_valley/records/36761.json",
-     "sha256": "b72c86879a5928104788022697a9d53e6ccce2d40f666e31f97cba847ad56c77",
+     "sha256": "0831c618d6fd9fae0211b2189e129a7513671e86f04b806ac1fadd3929ce400d",
      "before": {
       "path": "kb/program_requirements_college/victor_valley/records/36761.json",
       "blob": "7f98cf947692c30f46f86da266ac3a1a1fe59cda",

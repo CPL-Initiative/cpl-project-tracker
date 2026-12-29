@@ -82,9 +82,9 @@
    "pass": true
   },
   "outcomes": {
-   "program": 33,
+   "program": 35,
    "courses": 0,
-   "count": 33,
+   "count": 35,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -145,8 +145,10 @@
     "1C. employ effective verbal and nonverbal practices while delivering a speech and managing communication apprehension",
     "1C. listen critically to provide constructive criticism to peers",
     "1C. apply rhetorical principles to analyze historical and contemporary public discourse",
-    "2. participate in quantitative reasoning and have the capacity to critique quantitative arguments 3A or 3B. demonstrate understanding of major civilizations and cultures, both Western and non-Western, through the study of philosophy, language, literature, religion, and the fine arts.",
-    "3A. analyze and appreciate works aesthetic and cultural importance in the fine arts. 3A or 3B. recognize the contributions to knowledge, civilization, and society that have been made by men and women as well as members of various ethnic or cultural groups",
+    "2. participate in quantitative reasoning and have the capacity to critique quantitative arguments",
+    "3A or 3B. demonstrate understanding of major civilizations and cultures, both Western and non-Western, through the study of philosophy, language, literature, religion, and the fine arts.",
+    "3A. analyze and appreciate works aesthetic and cultural importance in the fine arts.",
+    "3A or 3B. recognize the contributions to knowledge, civilization, and society that have been made by men and women as well as members of various ethnic or cultural groups",
     "3B. analyze and appreciate works of philosophical, historical, literary, and cultural importance",
     "4. explain the perspectives and research methods of the social and behavioral sciences",
     "4. recognize and appreciate the contributions and perspectives of men, women and of ethnic and other minorities and a comparative perspective on both Western and non-Western societies",
@@ -2523,7 +2525,7 @@
    "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
    "filed_by": "S880, 2026-12-29"
   },
-  "staged_sha256": "938fc6bd71dcde08876d0ca7165335629daf42d374f87e1b99dd98ebe07aba46",
+  "staged_sha256": "ecf8f940fd093bac8bff905a7463fd82ffbce8e3cb1075f5f476b7b3ee15801c",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (265 listed)"
  }
 }

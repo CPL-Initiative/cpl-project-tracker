@@ -249,7 +249,7 @@
   ],
   "notes": [
    "The asterisk after a course number marks a prerequisite or corequisite and is not part of the number.",
-   "The table of programs on PDF p.62 prints the degree's general education, 27 to 34 units by either pattern (Any GE)."
+   "The table of programs (PDF p.62) prints \"Any GE\" for this degree: the LACCD GE Plan or Cal-GETC. The 27 to 34 units are the earlier record's; no page read here prints them."
   ]
  },
  "catalog_year": "2026-2027",
@@ -272,7 +272,7 @@
    "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
    "filed_by": "S880, 2026-12-29"
   },
-  "staged_sha256": "fa8cfa7493eb80c0b1fa7fce873ed7ed7ec7ab41254e4db71d0cdc5241351be0",
+  "staged_sha256": "7b0497e886d19bf5329e67d6ac7d16e66c6c017df2d87661b046b2952fc95e82",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
  }
 }

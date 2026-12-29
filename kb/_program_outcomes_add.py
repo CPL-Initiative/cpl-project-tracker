@@ -30,6 +30,8 @@ whose catalog prints none has its row from its batch (rechecks_by_hand).
 A CLOSED ROUND. Once a college's round is read back live (LIVE_RESULT), its receipt and its statement stay as they were
 applied. A record filed by hand on a later day is outside it (filed_after): the round neither counts, fills nor skips it,
 and a later round takes it up. San Diego's Continuing Education gained 13 such records on 2026-12-29.
+A record that a later read was put in place of (kb/_program_records_read_again.py) stays inside its round, as the read it
+replaced (at_round): five colleges had such a record by 2026-12-29.
 
 WHAT A ROUND WRITES (ROUNDS: a few colleges, one migration)
   records   kb/program_requirements_college/<slug>/records/<cn>.json   the outcomes, and a plo_handover block
@@ -57,6 +59,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import _program_records_read_again as READ_AGAIN  # noqa: E402  (a record a later read was put in place of)
 import _program_outcomes_pairs as PAIRS  # noqa: E402
 import _program_outcomes_printed as P  # noqa: E402
 
@@ -164,9 +167,23 @@ def batch_of(slug: str) -> str:
     return "plo_%s_%s" % (slug, DAY)
 
 
+def at_round(slug: str, rec: dict) -> dict:
+    """A record as its round found it. Where a later read was put in its place (kb/_program_records_read_again.py), it comes
+    back with the page and the outcomes of the read it replaced, which are what the round looked at."""
+    was = READ_AGAIN.replaced(slug, str(rec.get("control_number")))
+    if not was:
+        return rec
+    out = copy.deepcopy(rec)
+    out.pop("hand_filed", None)
+    out["source_url"], out["record"]["program"]["outcomes"] = was["source_url"], list(was["outcomes"])
+    return out
+
+
 def filed_after(slug: str, rec: dict) -> bool:
     """True for a record filed by hand on a later day than its college's round was read back live. A record no hand filed
-    is never outside the round, so one that appears without a batch still fails the count."""
+    is never outside the round, so one that appears without a batch still fails the count; nor is one that a later read
+    was put in place of, since the round counted the read it replaced (at_round)."""
+    rec = at_round(slug, rec)
     day = re.search(r"\d{8}", (rec.get("hand_filed") or {}).get("batch") or "")
     read = (LIVE_RESULT.get(slug) or {}).get("read_at", "")[:10].replace("-", "")
     return bool(day and read and day.group() > read)
@@ -179,7 +196,7 @@ def records(slug: str) -> dict[str, dict]:
     out = {cn: {"college": COLLEGES[slug]["college"], "control_number": cn, "title": title, "award": award, "live_only": True,
                 "record": {"program": {"outcomes": []}}} for cn, (title, award) in PAIRS.LIVE_ONLY.get(slug, {}).items()}
     for f in sorted(glob.glob(os.path.join(COLLEGE_DIR, slug, "records", "*.json"))):
-        rec = _json(f)
+        rec = at_round(slug, _json(f))
         if filed_after(slug, rec):
             continue
         h = rec.get("plo_handover")
@@ -1184,8 +1201,9 @@ def files(rnd: int) -> tuple[dict[str, str], list[dict]]:
         load, skips = plan(slug)
         recs = build_records(slug, load)
         built[slug] = (load, skips, recs)
+        # A record that a later read was put in place of is that batch's file: its manifest pins it, outcomes included.
         want.update({os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"): dump(r) for cn, r in recs.items()
-                     if not r.get("live_only")})
+                     if not r.get("live_only") and not READ_AGAIN.replaced(slug, cn)})
         receipts.append(receipt(slug, rnd, load, skips))
         want[receipt_path(slug)] = dump(receipts[-1])
     want[paths(rnd)["migration"]], want[paths(rnd)["rollback"]] = migration_sql(rnd, built), rollback_sql(rnd, built)

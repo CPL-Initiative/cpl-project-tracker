@@ -158,7 +158,7 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
         left = [s for s in skipped if s["control_number"] in on_disk]
         check(all("plo_handover" not in on_disk[s["control_number"]] or on_disk[s["control_number"]]["plo_handover"]["batch"]
                   != A.batch_of(slug) for s in left)
-              and all(len(A.held(on_disk[s["control_number"]])) == s["holds"] for s in left),
+              and all(len(A.held(A.at_round(slug, on_disk[s["control_number"]]))) == s["holds"] for s in left),
               "%s: a record that holds outcomes keeps exactly what it held" % name)
         load, _ = C.load_rows(name)
         by = {r["control_number"]: r for r in load}

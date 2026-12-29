@@ -159,7 +159,7 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The outcomes are the department's list, Construction and Manufacturing Technology, which covers all of its programs. They were added to the earlier record on Dec 27, 2026 and stay."
+   "The outcomes are the department's list, Construction and Manufacturing Technology, which covers all of its programs. They were added to the earlier record on Dec 27, 2026 and stay. The list's fourth is left out: its own words are for Basic Masonry and Concrete."
   ]
  },
  "catalog_year": "2026-2027",
@@ -180,7 +180,7 @@
    "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
    "filed_by": "S880, 2026-12-29"
   },
-  "staged_sha256": "866165cd6c42668116ca990f1da1c047d6ae09a9346fe6646b77df487e614762",
+  "staged_sha256": "7a212fb04e5243a5fdaaac929e5555da5b71e610177433c1d6df7558b1afc19d",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (7 listed)"
  },
  "plo_handover": {

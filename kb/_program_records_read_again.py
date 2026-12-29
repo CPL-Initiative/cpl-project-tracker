@@ -15,7 +15,7 @@ block that names its pages). Each staged record is written over the program's re
   its block      hand_filed, with the keys kb/_program_requirements_hand_filed.py writes (it builds the block), so the
                  confidence bar, the low flag and the hold against a later extraction work as they do there.
   what it keeps  an outcome or a career the earlier record held stands in the new record or in its notes. One that is
-                 another program's is named in the staging block (another_programs) and is kept in the manifest alone.
+                 another program's is named in the manifest (another_programs) and is kept there alone.
                  Taft's six programs had no record file: their earlier read is the outcomes-only file of Dec 16, 2026
                  (kb/_taft_plo_handover_s819.py), which stays where it is and whose outcomes the new record carries.
 apply stops before it writes anything where a record would lose one, where its title, award or number is not the earlier
@@ -171,6 +171,8 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print) -> dict:
                 new["plo_handover"] = old["plo_handover"]
             hf = new["hand_filed"]
             now = held(new)
+            if st.get("another_programs"):                      # the earlier record's words that are another program's
+                entry["another_programs"] = st["another_programs"]
             if st.get("kept"):                                  # where the words it keeps are printed, if not on its pages
                 entry["kept"] = {k: v for k, v in st["kept"].items() if k != "lines"}
             records.append({**entry, "confidence": hf["confidence"], "public": hf["public"], "flags": hf["flags"],
