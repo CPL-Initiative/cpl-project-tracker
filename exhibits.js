@@ -538,7 +538,7 @@
       var mount = el("div", { cls: "exh-signin" });
       wrap.appendChild(mount);
       window.CPL_REVIEWER_SIGNIN.mountInto(mount, { title: "Sign in to decide",
-        blurb: "A reviewer's sign-in turns a rule sent to the routine on or discards it.", returnTab: "exhibits" });
+        blurb: "Reviewers only.", returnTab: "exhibits" });
     }
   }
 
