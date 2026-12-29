@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 455 (Dec 29, 14:19Z): THE READER'S FIX IS WRITTEN AND PUSHED, TESTS ARE NEXT
+
+- **Branch `claude/small-outcome-fixes-s880`** (worktree `front`), no pull request yet: `kb/_course_outcomes_read.py` keeps what stands in the *Requisites* card out (`_requisites_card`, `_within`, `elumen_own_text`) for every eLumen page, and reads Siskiyous's own objectives from their card (`OBJECTIVES_CARD_TENANTS`, `elumen_objectives_from_html`). On the two saved pages: ADHS 1010 four outcomes and no objectives (right); ADJ 2524 six outcomes, four objectives (right).
+- **A second fault there:** the text reader ran the course's objectives on into its outcomes, since a heading that reads *SLO:* ends nothing. **73 of the 304 filed Siskiyous rows hold an outcome among the objectives**, and others hold the requisite's; 119 objective rows are live. So after the fix: reread all of Siskiyous's pages (not only the 52), load the outcomes (`kind=slo`), and repair the live objective rows by a reviewed plan with its undo.
+- **Next:** tests in `tests/course_outcomes_read_test.py` with short pieces of the two pages typed inline (the page source names a staff member in a comment: never commit it whole), the full file of tests, the pull request (`cobix-review`), then the reread.
+
 ## NEWEST STATE, 454 (Dec 29, 14:18Z): THE READER'S FAULT TOUCHES SISKIYOUS ALONE, ABOUT 52 COURSES
 
 - Counted over every filed eLumen read: of the pages filed as printing no outcomes, only Siskiyous holds real pages (52 of its 63; over 1,500 characters). Every other college's are empty pages (Marin 206, Porterville 133, the Los Angeles district 112, Coalinga 74, Mission 66, and smaller), so nothing else is hidden by this fault. List: `$S/req_obj/none.json` (tenant, code, address).
