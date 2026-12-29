@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 500 (Dec 29, 17:02Z)
+
+- **Santa Rosa is live (run 52569109456, receipt on `claude/santa-rosa-outcomes-load-s880`); Cerritos's load runs** (`bkfjr7s9u`, branch `claude/cerritos-outcomes-load-s880`, 673 rows). Then live counts, `live_read` on both receipts, one pull request, one line to Sam.
+- **#5771 (Exhibits) failed two tests my own list had missed** (`cc_combinations_waiting`, `cc_exhibit_path_chips` read the old row of filter buttons): being mended to the menus in worktree `paths`; 13 more test files that read the list are run before the push (`$S/exh/all_readers.txt`, 57).
+- **Merged since the last checkpoint: 8 (#5757, #5766, #5749, #5765, #5760, #5772, #5763, #5761): `/checkpoint` is due by the count**, right after the Exhibits push and the two loads' counts.
+- **`kb/_outcome_labels_fix.py` is written** (branch `claude/outcome-labels-s880`, pushed): it waits for one live read after Cerritos's load.
+- Re-grounded after the 57th compact: rules, shared page, rulings to December 29, notes, COBIx's comments (no blockers open; #5768 cleared at 7aab95509d while a draft).
+
 ## NEWEST STATE, 499 (Dec 29, 16:58Z)
 
 - **#5763 merged too; #5761 has main in it already** (the outcomes helper pushed f6b8cf31b7 at 16:53Z, rows 231; its slow test passes 89 of 89): it merges when green, my own merge in `verify` is dropped.
