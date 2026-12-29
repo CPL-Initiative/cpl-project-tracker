@@ -87,6 +87,8 @@ UNRUN = {
         "run by tests/harvest_gap_census_test.py",
     "catalog_check_round_s880_test.py":
         "run by tests/catalog_check_round_test.py",
+    "missing_records_s880f_test.py":
+        "run by tests/catalog_check_round_test.py",
     "cert_fields_build_test.py":
         "run by tests/cpl_pathways_certs_match.test.js",
 }

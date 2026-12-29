@@ -1,0 +1,65 @@
+{
+ "batch": "hand_filed_20261229_missing_6",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-6-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52466978463 and 52467824847",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 3,
+ "public": 2,
+ "not_public": 1,
+ "refused": [],
+ "with_outcomes": 3,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_6';",
+ "colleges": {
+  "pasadena_city": {
+   "college": "Pasadena City College",
+   "records": [
+    {
+     "control_number": "03140",
+     "title": "NURSING - VOCATIONAL NURSING",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://curriculum.pasadena.edu/academic-programs/nursing/nursing-vn-as-cert-achievement/",
+     "outcomes": 8,
+     "sha256": "80634ee317d8794cb4f0bcb15b222c21513e041a675fc8a4fdbe9f131a4ffbd1"
+    },
+    {
+     "control_number": "22636",
+     "title": "NURSING - VOCATIONAL NURSING",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://curriculum.pasadena.edu/academic-programs/nursing/nursing-vn-as-cert-achievement/",
+     "outcomes": 8,
+     "sha256": "8a5861aae7c3c09857956850c56dfc8ec80c18b51fad3cf79a303696e8d49193"
+    },
+    {
+     "control_number": "22640",
+     "title": "Fashion",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://curriculum.pasadena.edu/academic-programs/fashion/fashion-design-as-cert-achievement/",
+     "outcomes": 4,
+     "sha256": "4272b1e99ad0a78781aefbc161bc0004f3ec328c4ddd060d839c5876da4f24e2"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Pasadena City College\" -f only=03140,22636,22640"
+  }
+ },
+ "at_or_over_public_line": 2,
+ "held_from_public_by_flag": 0
+}

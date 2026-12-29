@@ -370,6 +370,8 @@ import subprocess  # noqa: E402
 s880 = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                                     "catalog_check_round_s880_test.py")])
 check(s880.returncode == 0, "tests/catalog_check_round_s880_test.py passes")
+s880f = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "missing_records_s880f_test.py")])
+check(s880f.returncode == 0, "tests/missing_records_s880f_test.py passes")
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)

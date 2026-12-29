@@ -7,6 +7,7 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
   kb/reference/programs/catalog_check_round_s880b_2026-12-28.json   Ohlone (48) and Mt. San Antonio (45)
   kb/reference/programs/catalog_check_round_s880c_2026-12-29.json   Golden West and Los Angeles Southwest (41 each)
   kb/reference/programs/catalog_check_round_s880d_2026-12-29.json   Glendale and San Diego Continuing Education (41 each)
+  kb/reference/programs/catalog_check_round_s880f_2026-12-29.json   Pasadena (33); its words: tests/missing_records_s880f_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -66,6 +67,7 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "los_angeles_southwest": re.compile(r"table of programs"),
     "glendale_community": re.compile(r"259 program headings"),
     "san_diego_of_continuing_education": re.compile(r"114 certificate headings|a Certificate of Completion \(PDF pp?\.\d"),
+    "pasadena_city": re.compile(r"list of 265 programs|under another title"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -188,6 +190,11 @@ PINS = {
         "colleges": {"Glendale Community College": 41, "San Diego College of Continuing Education": 41},
         "answers": {"a": 13, "b": 8, "c": 61}, "freed": ["35140", "39774"], "own_gap": [], "renames": [], "batch": HF.MISSING_4,
         "records": 13, "public": 13, "replaced": []},
+    "catalog_check_round_s880f_2026-12-29.json": {
+        "colleges": {"Pasadena City College": 33}, "answers": {"a": 3, "b": 7, "c": 23}, "freed": [],
+        "own_gap": [],
+        "renames": ["03163", "22652", "33408", "33409", "33559", "33696", "41034"], "batch": HF.MISSING_6, "records": 3, "public": 2,
+        "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -215,7 +222,8 @@ for path in B.MISSING_RECORDS_ROUNDS:
     letters = B.not_in_catalog_round(tuple(p for p in B.NOT_IN_CATALOG_ROUNDS if p != path))
     verdicts = B.catalog_checks(missing=rest)
     check([k for k, r in P.items() if (letters.get(k) or {}).get("recommendation") != r["recommendation"]]
-          and [k for k, r in P.items() if r["verdict"] in ("EXACT", "CLOSE", "RETIRED") and k not in verdicts],
+          and [k for k, r in P.items() if r["verdict"] in ("EXACT", "CLOSE", "RETIRED")
+               and (verdicts.get(k) or {}).get("verdict") != r["verdict"]],
           "%s: left out of the list, its letters and its verdicts are missed" % name)
 
 import _build_roep_display as SHOW  # noqa: E402
@@ -310,7 +318,9 @@ def one_round(name, pin):
           "the census names every one of these rounds as its source")
     place = {k: v[0][0] for k, v in seen.items() if v}
     member = {k: v[0][1] for k, v in seen.items() if v}
-    check(all(place[k] == "set aside" for k, r in P.items() if r["recommendation"] in B.SET_ASIDE_LETTERS)
+    # an archived IGETC or CSU-GE pattern keeps its letter for the pages; the census's own rule for patterns counts it
+    check(all(place[k] == "set aside" or member[k].get("named_gap") == "ge_pattern_certificate" for k, r in P.items()
+              if r["recommendation"] in B.SET_ASIDE_LETTERS)
           and [k for k in P if member[k].get("college_named") or member[k].get("named_gap") == "listed_twice"]
           == [k for k, r in P.items() if r.get("counted_by")] == pin["own_gap"],
           "a program not in the current catalog is set aside; one its college's own gap file or the listed-twice rule names is "
