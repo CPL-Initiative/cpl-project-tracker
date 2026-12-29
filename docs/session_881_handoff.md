@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 556 (Dec 29, 20:16Z)
+
+- **The page answers Sam's own question on Moreno Valley's real Paramedic page** (looked at on `3b219058c0`; the word is now *can earn*, since the college reviews each award): *Emergency Medical Technician can earn EMS 50, EMS 51 and KIN 30 at Moreno Valley College. None is in this program. See where it counts*. The picture is made with `cd $S/stud; EXTRA=$PWD/extra_rec.json ROOT=$S/elumen2 PORT=8944 QUIET=1 SCALE=1 … node shot.js x "cpl-pathways/college/Moreno%20Valley%20College/record/30143/public" 1440 1100 'js:…' 'wait:2500' save:emt_page` (`extra.py` takes the page's data out of the last build). **Send Sam the picture at `SCALE=2` once the words helper's changes are merged in** (its trimmed strip shows there too).
+- The 107 page tests run on it (job `bakbd1qtu`, log `$S/emt_all.log`; started before the *can earn* change).
+
 ## NEWEST STATE, 555 (Dec 29, 20:15Z)
 
 - **The page's half is written and tested at `93e42e981a`** (branch `claude/pathways-credential-answer-s880`, worktree `elumen2`): `cpl_pathways_student.test.js` 35 of 35 (five new, (g)), `cpl_pathways_say.test.js` 38 of 38, `cpl_pathways_search.test.js` 73 of 73. **Left:** a picture of Moreno Valley's Paramedic page with Sam's own question (its display stands in the page build's `.sql.gz` receipt in worktree `synth`; the record in `kb/program_requirements_college/moreno_valley/records/30143.json`), the 107 page tests (`$S/stud/all_tests.txt`), accessibility, the merge with the words helper's branch, the pull request, the picture to Sam.
