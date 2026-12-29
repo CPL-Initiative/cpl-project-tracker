@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 427 (Dec 29, 11:43Z): MAIN IS RED ON ONE CHECK, THE FIX IS #5746
+
+- **`main` is red since `dc3331a98`** (11:11Z run) on `tests/commons_follow_data.test.js` (3). Cause: the page-words repair took 42 outlines away, so on December 29 the count of courses with objectives fell from 56,641 to 56,630, and the check asked a line to move by 350 where a day's rise is 339. **#5746** (`claude/follow-data-test-on-a-falling-day-s880`, head `4b03d1126`, tests only, label `fixes-main`, ready) merges by itself once `test` passes. Every other merge waits for it.
+- **#5744 (checkpoint 11): COBIx says no blockers on `1d5e3e66c`** (11:31Z); its `fast` job failed on that same check. After #5746 merges, the merge workflow freshens a cleared pull request whose `test` failed behind `main`; if it does not within one sweep, merge `main` in once and post the Ready line.
+- The live list of the 544 Mt. San Antonio courses is at `scratchpad/mtsac_slo/live_gap.json`; the helper has it.
+
 ## NEWEST STATE, 426 (Dec 29, 11:35Z): A FIFTH HELPER READS MT. SAN ANTONIO'S OUTCOME PAGES
 
 - **Found:** all 630 pages that came back with none in the read of Nov 20 are the empty template (1,624 characters each), many of them asked for under a code that had lost its prefix (`TV 10` for `R-TV 10`, `AGR 02` for `VOC AGR02`). The college's own list gives the right address for each, and 709 of its outlines were never asked for (490 noncredit, 218 credit, 1 with no type).
