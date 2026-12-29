@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 502 (Dec 29, 17:14Z)
+
+- **#5771 (Exhibits) merged about 17:14Z:** the site takes it in about three minutes; then the live look (`#commons/lists/exhibits`, `/renamed`: two menus, common subjects, past names, *Waiting for a rename* 2) and **one line to Sam**.
+- **Labels: the repair is written** from the live read of 17:14Z (`$S/labels/live_rows.json`, 3,428 rows at 29 colleges): 3,352 rows change, 11,395 labels leave, 50 rows take the flag `label_names_another_course`, 76 stand; forward 457 KB, undo 354 and 360 KB, `--check` passes; pushed on `claude/outcome-labels-s880`. **Next:** read 40 changed lines by eye across colleges, the private PostgreSQL run (pattern `$S/sisk/pgtest.sh`, rows from `live_rows.json`), a test of the plan, `.github/pages_allowlist.txt` line for the script, its pull request (high-risk), COBIx, `.apply`, a count, one line to Sam.
+- **`b515zm6wg`** (58 files) still runs, 14 ok so far.
+
 ## NEWEST STATE, 501 (Dec 29, 17:12Z)
 
 - **Thirteenth checkpoint: [#5774](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5774), a draft** (branch `claude/checkpoint-13-s880`, worktree `elumen2`, head b3cc3771fb, low risk, 15 files, both load receipts in it). **`b515zm6wg` runs the 58 files that read its documents** (log `$S/cp13_tests.log`): on no failure mark #5774 ready; it merges by itself. Then the vault note (the session's one note, refreshed) and one memory row if durable.
