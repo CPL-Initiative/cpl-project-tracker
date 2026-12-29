@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 580 (Dec 29, 21:28Z)
+
+- **College Collections' words: all 707 lines read, approved,** with four points sent to the helper (the locked line in #5794's words; one name for the *Edit this title* link; no *mirrored*; the keyboard keys stay findable as each button's hover). My notes: `$S/words/collections/my_notes.txt`. When its draft comes: look for those four, send Sam the pictures, mark it ready.
+- Both words drafts are now read before they open; what is left is their tests, pictures and pull requests.
+
 ## NEWEST STATE, 579 (Dec 29, 21:26Z)
 
 - **CPL Pathways' words: all 355 lines read, approved,** with two points sent to the helper (the courses-left line keeps *once your credit is approved*; the answer line's own buttons stay for now). My notes: `$S/words/pathways/my_notes.txt`. When its draft comes: read the diff for those two points only, send Sam the pictures side by side, mark it ready.
