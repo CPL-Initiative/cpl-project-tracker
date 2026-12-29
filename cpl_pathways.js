@@ -6189,7 +6189,7 @@
     // the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var views = 3, pages = 4, left = 8;
+      var views = 3, pages = 4, left = 9;
       function landed() { if (!--left) next(); }
       function drawn() { if (viewUp()) { render(root, data, null, null, null); rendered = true; } }
       // The front page and the guide stand on their own three files; the other views' files are asked for beside them.

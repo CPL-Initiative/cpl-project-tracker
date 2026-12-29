@@ -169,17 +169,29 @@
   }
   function carries(certs) { return certs.length > 0 && certs.every(function (c) { return c.link.asks && c.link.counts >= c.link.asks; }); }
   function sameTitle(a, b) { return key(String(a).replace(/^apprenticeship:\s*/i, "")) === key(String(b).replace(/^apprenticeship:\s*/i, "")); }
-  // The credentials a high school or an adult school gives, among those that count on the open program.
-  var SCHOOL = /high school|adult school|\bROPS?\b|regional occupational/i;
+  /* The schools whose classes count on the open program (cpl_pathways_schools.js reads the school in the exhibit's own title),
+     each with its classes and the courses they earn. A class carries the id of its credential, so a tick here is the tick of
+     the list beside the courses. */
   function schoolCredit(rec) {
-    var out = [];
-    eachHere(rec, function (code, name) {
-      if (!SCHOOL.test(name)) return;
-      var r = out.filter(function (x) { return x.name === name; })[0];
-      if (!r) out.push(r = { name: name, codes: [] });
-      if (r.codes.indexOf(code) < 0) r.codes.push(code);
+    var out = [], S = window.CPL_PATHWAYS_SCHOOLS, courses = (rec && rec.display && rec.display.courses) || {};
+    function put(list, name, id) {
+      var r = list.filter(function (x) { return x.name.toLowerCase() === name.toLowerCase() && x.id === id; })[0];
+      if (!r) list.push(r = { name: name, id: id, codes: [], classes: [] });
+      return r;
+    }
+    function add(r, code) { if (r.codes.indexOf(code) < 0) r.codes.push(code); }
+    if (S) listed(rec).forEach(function (code) {
+      var h = (courses[code] || {}).here || {}, ex = h.exhibits && h.exhibits.length ? h.exhibits : (h.credentials || []).map(function (n) { return { title: n }; });
+      ex.forEach(function (x) {
+        var a = S.of(x);
+        if (a) a.schools.forEach(function (w) {
+          var s = put(out, w);
+          add(s, code);
+          add(put(s.classes, a.name || (courses[code] || {}).title || code, key(bareCred(x.credential || x.title))), code);
+        });
+      });
     });
-    return out;
+    return out.sort(function (a, b) { return b.codes.length - a.codes.length || a.name.localeCompare(b.name); });
   }
   function eachHere(rec, fn) {
     var courses = (rec && rec.display && rec.display.courses) || {};
@@ -387,7 +399,7 @@
      Ticked in the list beside the courses and kept for the visit by college, so a certificate's courses still count when
      the student opens the degree. A credential marks every course it earns here. */
   var mine = {};
-  function mineAt(college) { return (mine[college] = mine[college] || { creds: {}, codes: {} }); }
+  function mineAt(college) { return (mine[college] = mine[college] || { creds: {}, codes: {}, from: {} }); }   // from: the school a class was taken at
   function ticks(k) { var m = mineAt(k.rec.college), set = now.creds.groups.filter(function (g) { return m.creds[g.id]; }); return { groups: set, codes: Object.keys(m.codes).filter(function (c) { return now.rows[c]; }) }; }
   function got(k) {
     var out = {}, t;
@@ -523,6 +535,12 @@
     IN + " .cplpy-ways b { display:block; margin-bottom:2px; font-size:1.08rem; color:var(--text-strong); overflow-wrap:anywhere; }",
     IN + " .cplpy-ways .fig { font-size:1.5rem; line-height:1.2; }",
     IN + " .cplpy-ways p { margin:0; }",
+    IN + " .cplpy-schools { list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap:14px; align-items:start; }",
+    IN + " .cplpy-schools > li { border:1px solid var(--border); border-radius:12px; padding:14px 16px 10px; }",
+    IN + " .cplpy-schools h4 { margin:0; font-size:1.15rem; color:var(--text-strong); }",
+    IN + " .cplpy-schools .sum { margin:2px 0 6px; color:var(--text-muted); }",
+    IN + " .cplpy-schools .cplpy-ticks { margin:0; }",
+    IN + " .cplpy-schools .cplpy-ticks small { display:block; }",
     IN + " .cplpw-rtile { position:relative; box-sizing:border-box; min-width:0; height:auto; display:grid; grid-template-columns:minmax(0, 1fr); gap:2px; align-content:start; padding:10px 14px 12px; background:var(--surface-opaque); border:1px solid var(--border); border-radius:12px; }",
     IN + " .cplpw-rtile[hidden] { display:none; }",
     IN + " .cplpw-rtile.open { border-color:var(--seal-blue-text); box-shadow:0 0 0 1px var(--seal-blue-text); }",
@@ -817,9 +835,41 @@
   }
   function opening(k, words) { return words && !k.student ? el("p", "cplpy-open", [el("b", null, "An opening for the college."), " " + words]) : null; }
   function earned(codes) { return "Earns " + said(codes) + "."; }
+  // One course a class earns: its number, its title and its units, from the program's own rows.
+  function courseLine(rec, code) {
+    var c = ((rec.display || {}).courses || {})[code] || {}, row = {};
+    ((rec.record && rec.record.blocks) || []).forEach(function (b) { (b.courses || []).forEach(function (x) { if (x.code === code && !row.code) row = x; }); });
+    var u = row.units != null ? row.units : c.units, t = row.title || c.title;
+    return { units: Number(u) || 0, line: [el("b", null, code), t ? " " + t : "", Number(u) ? ", " + amount(u, null, "units") : ""] };
+  }
+  /* A card for each school: the class as the school calls it, and what it earns at this college. A student ticks the class
+     they took, and it joins the list to bring; the way to the credit stands under the cards from then on. */
+  function schoolCards(k, list) {
+    var m = mineAt(k.rec.college), end = el("p", "cplpy-end"), go = opens(F.next("Get credit at " + k.rec.college, function () { k.openPart({ credit: true }, go); }), true);
+    function paintEnd() { end.hidden = !list.some(function (s) { return s.classes.some(function (c) { return m.creds[c.id]; }); }); }
+    var ul = el("ul", "cplpy-schools", list.map(function (s) {
+      var sum = s.codes.reduce(function (n, c) { return n + courseLine(k.rec, c).units; }, 0);
+      return el("li", null, [el("h4", null, s.name), el("p", "sum", "Earns " + (sum ? (s.classes.length > 1 ? "up to " : "") + amount(sum, null, "units") : many(s.codes.length, "course")) + " here"),
+        el("ul", "cplpy-ticks", s.classes.map(function (c) {
+          var says = el("span", null, [el("b", null, c.name)].concat(c.codes.map(function (x) { return el("small", null, courseLine(k.rec, x).line); }))), box;
+          if (!k.student) return el("li", null, [says]);
+          box = el("input"); box.type = "checkbox"; box.checked = !!m.creds[c.id] && (!m.from[c.id] || m.from[c.id] === s.name);
+          box.addEventListener("change", function () {
+            if (box.checked) { m.creds[c.id] = true; m.from[c.id] = s.name; } else { delete m.creds[c.id]; delete m.from[c.id]; }
+            paintHave(true); paintEnd();
+          });
+          return el("li", null, [el("label", null, [box, says])]);
+        }))]);
+    }));
+    end.appendChild(go);
+    paintEnd();
+    return [ul, k.student ? end : null];
+  }
   function before(add, k, h, s) {
-    add(h2("Before college"), big(h ? h.lead : "Classes finished in high school or adult school can earn credit here."));
-    add(ways(h ? h.ways : (s.school || schoolCredit(k.rec)).map(function (x) { return [x.name, earned(x.codes)]; })), opening(k, h && h.opening));
+    var list = h ? [] : s.school || schoolCredit(k.rec), cards = h ? [ways(h.ways)] : schoolCards(k, list);
+    add(h2("Before college"), big(h ? h.lead : k.student ? "Find your school and tick the class you took. It earns college credit at " + k.rec.college + "."
+      : "Classes finished in high school or adult school earn credit here."));
+    add(cards[0], cards[1], opening(k, h && h.opening));
   }
   function apprenticeship(add, k, h) {
     // A person's own cards already say it. Elsewhere the committee's courses are named while they are few: the word
