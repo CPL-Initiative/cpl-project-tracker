@@ -60,13 +60,14 @@
     IN + " .cplpyc-bar .page .via { font-size:.92rem; color: var(--text-muted); overflow-wrap:anywhere; }",
     IN + " .cplpyc-bar .page .frame { flex:1 1 auto; }",
     IN + " .cplpyc-bar .cplpw-gbar-body .list ul { display:block; }",
-    IN + " .cplpyc-steps { list-style:none; margin:0; padding:0; }",
-    IN + " .cplpyc-steps li { display:grid; grid-template-columns:28px minmax(0, 1fr); gap:0 12px; padding:10px 0; border-top:1px solid var(--border); }",
-    IN + " .cplpyc-steps .n { width:28px; height:28px; box-sizing:border-box; border:2px solid var(--cobalt); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.94rem; color: var(--seal-blue-text); }",
-    IN + " .cplpyc-steps b { color: var(--text-strong); }",
-    IN + " .cplpyc-steps p { margin:4px 0 0; color: var(--text-body); }",
-    IN + " .cplpyc-steps b + p { margin-top:0; }",
-    IN + " .cplpyc-steps a.cplpf-go { display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; }",
+    IN + " .cplpyc-bar .steps a.cplpf-go { display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; width:100%; box-sizing:border-box; }",
+    IN + " .cplpyc-bar .steps .cplpyc-go { margin:8px 0 0; }",
+    IN + " .cplpyc-bar .steps p { margin:4px 0 0; color:var(--text-body); }",
+    IN + " .cplpyc-bar .steps .cplpyc-go + p { margin-top:8px; }",
+    IN + " .cplpyc-bar .steps p + h4 { margin-top:20px; }",
+    IN + " .cplpyc-each { list-style:none; margin:2px 0 0; padding:0; }",
+    IN + " .cplpyc-each li { padding:6px 0; border-top:1px solid var(--border); }",
+    IN + " .cplpyc-each li:first-child { border-top:0; }",
     "@container cplpf (max-width:900px) { " + IN + " .cplpyc-bar .cplpw-gbar-body { grid-template-columns:minmax(0, 1fr); padding:12px 16px 20px; } " + IN + " .cplpyc-bar .cplpw-gbar-top { padding:14px 16px 4px; } " + IN + " .cplpyc-bar .page { height:auto; } " + IN + " .cplpyc-bar .page .frame { min-height:420px; } }"
   ].join("\n");
   function ensureCss() {
