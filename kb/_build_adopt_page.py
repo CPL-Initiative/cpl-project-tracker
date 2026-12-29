@@ -253,7 +253,7 @@ def more_rows(root, adoption, settled, ref_by, col_at, src_names):
             rec["s"] = e["s"]
         held.append(rec)
     have = {norm_title(t) for t in settled} | {norm_title(h["t"]) for h in held}
-    harvested = []
+    harvested, reviewed, unread = [], _cert_fields.graduate_first(root), _cert_fields.not_read(root)
     for x in (load_json(root, "kb/it_ai_credential_catalog.json") or {}).get("credentials") or []:
         if x.get("map_status") == "articulated" or norm_title(x.get("name")) in have:
             continue
@@ -274,6 +274,12 @@ def more_rows(root, adoption, settled, ref_by, col_at, src_names):
             rec["u"] = x["url"]
         if x.get("map_status") == "exhibit, not yet articulated":
             rec["ms"] = "inmap"
+        # One a college already keeps in MAP stays open to a request: that college's faculty outrank this rule.
+        first = "" if rec.get("ms") else _cert_fields.asks_first(x.get("name"), x.get("issuer"), reviewed)
+        if first:
+            rec["gr"] = first
+            if (_cert_fields.clean(x.get("name")), _cert_fields.clean(x.get("issuer"))) in unread:
+                rec["gl"] = 1
         harvested.append(rec)
     return held, harvested
 
@@ -555,7 +561,9 @@ def build(root, fields=False):
                   "sector, st = status when not active, src = sources (cos CareerOneStop, ce Credential Engine, ca "
                   "California license, iss the issuer's page, map), ct = has a CTID, sk = issuer skill areas, u = the "
                   "issuer's page, ai = CPL-AI certifications joined by folded title (#3405), ab = {college: [course code, title, "
-                  "tier]} its strongest CPL-AI course per college, ax = [college, code, title, tier, colleges with a match]. "
+                  "tier]} its strongest CPL-AI course per college, ax = [college, code, title, tier, colleges with a match], "
+                  "gr = the graduate or professional degree, or the license from one, its issuer asks for first, so the page "
+                  "offers no request (kb/_cert_fields.py asks_first()), gl = 1 where that issuer's page is still to be read. "
                   "Sector names for these live in adopt_data.json's sectors.",
         "written_at": iso_now(),
         "counts": {"held": len(held_rows), "harvested": sum(1 for h in harvested if h.get("ms") != "inmap"),

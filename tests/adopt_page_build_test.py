@@ -108,6 +108,16 @@ def fixture(root):
         {"ctid": "ce-2", "map_status": "not in MAP", "cip": {"code": "99.9999", "title": "A second row", "sector": "99"}},
         {"ctid": "ce-3", "map_status": "not in MAP"},
         {"ctid": "ce-4", "map_status": "not in MAP"},
+        {"name": "Cardiology", "issuer": "American Board of Internal Medicine", "map_status": "not in MAP"},
+        {"name": "Family Nurse Practitioner", "issuer": "ANA Enterprise", "map_status": "not in MAP"},
+        {"name": "Clinical Supervisor", "issuer": "Counseling Center", "map_status": "not in MAP"},
+        {"name": "Port Engineering Diplomate", "issuer": "Port Academy", "map_status": "not in MAP"},
+        {"name": "Medical-Surgical Nursing", "issuer": "ANA Enterprise", "map_status": "not in MAP"},
+        {"name": "Family Nurse Practitioner Diplomate", "issuer": "ANA Enterprise", "map_status": "exhibit, not yet articulated"},
+    ]})
+    write(root, "kb/cert_graduate_first.json", {"certifications": [
+        {"issuer": "Counseling Center", "name": "Clinical Supervisor", "needs": "a master's in counseling"},
+        {"issuer": "Port Academy", "name": "Port Engineering Diplomate", "needs": "a master's degree", "page": "not read"},
     ]})
 
 
@@ -116,6 +126,15 @@ with tempfile.TemporaryDirectory() as root:
     d = B.build(root)
     by = {c["t"]: c for c in d["credentials"]}
     names = [c[0] for c in d["colleges"]]
+    hv = {h["t"]: h for h in d["_more"]["harvested"] if h["t"]}
+    check("a certification that needs a graduate degree first says so: by its issuer, its title, or the list read by hand",
+          (hv["Cardiology"].get("gr"), hv["Family Nurse Practitioner"].get("gr"), hv["Clinical Supervisor"].get("gr"))
+          == ("a doctor's license", "an advanced practice nurse's license", "a master's in counseling"))
+    check("one whose issuer's page is still to be read is marked, and no other",
+          [t for t in sorted(hv) if hv[t].get("gl")] == ["Port Engineering Diplomate"] and hv["Port Engineering Diplomate"]["gr"] == "a master's degree")
+    check("what a registered nurse can earn carries no such line", "gr" not in hv["Medical-Surgical Nursing"])
+    check("one a college already keeps in MAP carries none either", hv["Family Nurse Practitioner Diplomate"].get("ms") == "inmap"
+          and "gr" not in hv["Family Nurse Practitioner Diplomate"])
 
     check("a credential no stamped title names is held back", "Classifier Only" not in by)
     check("a person's stamp settles it", "Person Stamped" in by)
