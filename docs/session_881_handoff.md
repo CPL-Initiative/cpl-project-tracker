@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 452 (Dec 29, 14:15Z): #5748 IS READY; ITS 25 LINES RUN BY THEMSELVES AFTER THE MERGE
+
+- **#5748** at `a8f1f3f40`: three records read beside their pages (Bakersfield 09237, Cuyamaca 10418, Taft 30281), all as printed; marked ready; subscribed. Background `$S/door/ready5748.log` posts the Ready line when `test` is green.
+- **Background `$S/door/reread38.sh`** (task byzl783fg): waits for the merge, runs the 25 lines of its text (24 rereads, College of the Desert's one load), prints every receipt. **If this session ends first:** the lines stand in the pull request's text, one per college; run each once. **After it:** a live SELECT (38 records with their courses, batch `reread_20261229_empty_1`; 20,259 records in all), the display step (`bash $S/missing4/display57.sh`; the page file is already in #5748), a line to Sam.
+- **#5749** is red only for Fresno City 44252 (the option rule), as expected; its helper merges `main` once after #5748 and mends it. My read of three of its records is next.
+- **#5756** in its tests. #3358's line for the 50th compact is comment 8188334573.
+
 ## NEWEST STATE, 451 (Dec 29, 14:12Z): COBIX CLEARED BOTH RECORD DRAFTS; MY READ OF THREE IS NEXT
 
 - **#5748** at `a8f1f3f40` (no blockers, 14:01Z) and **#5749** at `f72464474` (no blockers, 13:54Z), both still drafts, their helpers not finished. #5748 first: read Taft 30281, College of the Desert 36139 and one more beside their pages (`$S/door/show_rec.py`, `$S/door/linese6.py "<needle>" <before> <after>`), then ready, the Ready line, the merge, its `step=reread` lines per college (in its text), a live SELECT, the page file. Then #5749 (`$S/door/lines8.py`), which joins with it once.
