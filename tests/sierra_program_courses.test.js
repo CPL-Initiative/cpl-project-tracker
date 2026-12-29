@@ -39,6 +39,10 @@ block("1. intent", () => {
   check("'what do I need to take' fires", M.asksProgramCourses("what do I need to take for welding at Cerritos"));
   check("a bare program question does not fire",
     !M.asksProgramCourses("Does Cerritos College have a welding program?"));
+  check("credit toward a program fires (Sam, 2026-12-29)", M.asksProgramCourses("can i get credit for my emt for a paramedic program at moreno valley?"));
+  check("a certificate toward a degree fires", M.asksProgramCourses("does my POST certificate count toward a degree at Chaffey"));
+  check("a certificate the visitor holds is no program", !M.asksProgramCourses("who gives credit for a welding certificate at Cerritos"));
+  check("a program with no word on credit does not fire", !M.asksProgramCourses("does Cerritos have a welding program"));
   check("'discourse' is not 'course'", !M.asksProgramCourses("discourse analysis at Pasadena"));
 });
 
@@ -82,6 +86,9 @@ block("5. the lists render with the rules that keep them honest", () => {
   // The S319 A/B: the old rule ("honors versions and alternatives appear side by
   // side") came back as "side by side rather than as substitutes you'd choose
   // between", which tells a student to take ENGL C1000 and C1000H both.
+  check("a credential counts only by the program's own list, and a miss is said first (EMT and Paramedic, 2026-12-29)",
+    /counts toward a program only where that program's list below holds a course the credential earns/.test(ctx) && /When it holds none, say so first/.test(ctx) && /Never say such credit maps onto, applies to or counts toward the program/.test(ctx), ctx);
+  check("what a program asks for at entry is the college's to say", /does not show what a program asks for at entry/.test(ctx), ctx);
   check("the rules say a student takes one course of each honors pair",
     /a student takes one course of each honors pair/.test(ctx), ctx);
   check("the rules route alternatives to the catalog or a counselor",
