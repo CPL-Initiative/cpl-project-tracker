@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 421 (Dec 29, 11:21Z): THE PROGRAM PAGES FOR ALL 113 NEW RECORDS ARE LIVE
+
+- **#5743 merged 11:11Z; display run 52508094701 done.** Live read: all 113 new records carry build `f34ffec0e844`; 20,201 of 20,227 rows are on it. #5742 merged 11:09Z. **The recount** (`harvest-gap-census.yml`) was asked for with this block; use its figures at the checkpoint.
+- **Next:** one look at a new program page on the site (this container cannot reach the database, so only the page's header shows for these; the live SELECT is the proof), one line to Sam, then the **checkpoint**: 8 human commits since #5736, above 6. It carries the `applied` block for the page words (block 413) and the lines for #5730, #5731, #5742, #5743.
+- Check-in armed 12:12Z (`trig_015fVpsuCscTxRc3vJnwgnu3`).
+
 ## NEWEST STATE, 420 (Dec 29, 10:59Z): THE OUTLINE HELPER HAS ITS LIVE READ
 
 - `a59dc37378aaee33d` has its live read (10:58Z, 1,758 rows, `scratchpad/outfix3/data/live.json`). It found: Foothill prints its own *Description* mark after the outcomes, so all 1,297 cuts are proven; Lake Tahoe prints outcomes, but the reader took the general education list (232 courses need a new read after the reader is mended: mine to start); Madera's 20 outlines print an empty outcome heading, then the form.
