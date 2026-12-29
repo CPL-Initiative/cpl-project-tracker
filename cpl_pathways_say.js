@@ -62,7 +62,16 @@
     "one two three four five six seven eight nine ten s t re ve ll d m").split(" ");
   var DROP = {};
   FILLER.forEach(function (w) { DROP[w] = true; });
-  function keep(text) { return text.split(" ").filter(function (w) { return w && !DROP[w] && !/^\d{1,2}$/.test(w); }); }
+  // A number stays with the word it numbers (Firefighter 1), and a word said twice counts once.
+  function keep(text) {
+    var out = [], held = false;
+    text.split(" ").forEach(function (w) {
+      var number = /^\d{1,2}[a-z]?$/.test(w), stays = w && !DROP[w] && (!number || held);
+      if (stays) { var i = number ? -1 : out.indexOf(w); if (i >= 0) out.splice(i, 1); out.push(w); }
+      held = !!stays && !number;
+    });
+    return out;
+  }
   /* The longest run of the words that names something: the whole phrase first, then shorter runs, the later one first,
      since English puts the thing itself last ("journeyman electrician", "Navy corpsman"). */
   function best(words, college, finds) {
