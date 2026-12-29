@@ -39,7 +39,7 @@
   };
   function namesOf(college) {
     var full = plain(college), out = [full].concat(ALSO[full] || []), short = full.replace(/ (community |junior |city |technical )?college( district)?$/, "").replace(/^college of (the )?/, "");
-    if (short && short !== full && !ALONE_NO.test(short) && !/ city college$/.test(full)) out.push(short);
+    if (short && short !== full && !/ city college$/.test(full)) { out.push(short + " college"); if (!ALONE_NO.test(short)) out.push(short); }   // "Coastline College", with no Community
     return out;
   }
   function collegeIn(text, colleges) {
