@@ -6189,7 +6189,7 @@
     // the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var views = 3, pages = 3, left = 8;
+      var views = 3, pages = 4, left = 8;
       function landed() { if (!--left) next(); }
       function drawn() { if (viewUp()) { render(root, data, null, null, null); rendered = true; } }
       // The front page and the guide stand on their own three files; the other views' files are asked for beside them.
@@ -6204,6 +6204,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_front.js", "CPL_PATHWAYS_FRONT", viewLanded);
       window.CPL_TABS.loadScript("cpl_pathways_guide.js", "CPL_PATHWAYS_GUIDE", viewLanded);
       window.CPL_TABS.loadScript("cpl_pathways_way.js", "CPL_PATHWAYS_WAY", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_schools.js", "CPL_PATHWAYS_SCHOOLS", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_search.js", "CPL_PATHWAYS_SEARCH", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_college.js", "CPL_PATHWAYS_COLLEGE", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);

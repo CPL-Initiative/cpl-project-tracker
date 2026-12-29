@@ -41,7 +41,7 @@
   // "Fontana HS  Kaiser HS" and "La Habra H.S./North Orange County ROP" name two.
   function schools(s) {
     var out = [];
-    tidy(s).split(/\s*\/\s*|(?<=\bHS)\s+(?=[A-Z])/).forEach(function (x) { x = school(x); if (x && out.indexOf(x) < 0) out.push(x); });
+    tidy(s).replace(/\bHS\s+(?=[A-Z])/g, "HS/").split(/\s*\/\s*/).forEach(function (x) { x = school(x); if (x && out.indexOf(x) < 0) out.push(x); });
     return out;
   }
   function named(s) {
