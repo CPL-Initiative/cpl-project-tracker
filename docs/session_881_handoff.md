@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 337 (Dec 29, 03:37Z): #5714 IS IN; THE CATALOG TAKES THE SAME FIX NEXT
+
+- **#5714 merged 02:58Z.** Job `bnfmo9irn` asked for one site build and reports its end; then look at Mt. San Antonio 42916 (`chips.js 42916`), one line to Sam.
+- **#5716** (draft, `ef4f3f468`, helper `aa5c75bce6cee58ac`): Golden West, 41 programs: 5 records ready to load, 3 print under another number, 33 not in the 2026-27 catalog. Los Angeles Southwest is next. It stays a draft until all four colleges are read.
+- **Mine now:** the public Credential Catalog (`library/adopt/`) still offers a request on about 603 graduate-level certifications. Same guard, `asks_first()` in `kb/_cert_fields.py`; a branch from a fresh main, tests, its own pull request. Told to Sam.
+
 ## NEWEST STATE, 336 (Dec 29, 02:58Z): HELPER `a25d2bb85b202377f` HANDED BACK; ITS WORK WAITS ON SAM OR A BUILD
 
 - **#5714** green, low-risk (`high_risk_path` None), merges by itself. Doctors' boards leave at the merge, the rest at the next daily build; then look at 42916 (*See all* 112 to 68).
