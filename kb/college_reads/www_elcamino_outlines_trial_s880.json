@@ -1,0 +1,123 @@
+{
+ "_readme": "S880, 2026-12-29: do the outline files El Camino College lists today print student learning outcomes for the courses that hold none in our table? The college's ten division lists name 1,452 files (run 52525712785); 339 of the 456 codes with no outcome are on them, and 169 of those files were never asked for. Fifteen files: eight never asked for, three filed with objectives and no outcome, and four whose link on the list answered 404 on December 10, asked by the name the list itself gives the file or in the folder the division uses now. Only the objectives and outcomes section of each PDF is printed, since an outline can name its staff on another page. 4 s between loads, www.elcamino.edu only, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "slo": "The outline's objectives and learning outcomes, as printed."
+ },
+ "keywords": [
+  "LEARNING OUTCOMES"
+ ],
+ "stop_on_refusal": true,
+ "pdf_section": {
+  "from": "LEARNING OUTCOMES|SLO ?# ?1\\b|COURSE OBJECTIVES|OUTCOMES AND OBJECTIVES",
+  "to": "OUTLINE OF (?:THE )?SUBJECT|SUBJECT MATTER|COURSE CONTENT|PRIMARY METHOD|TYPICAL ASSIGNMENT|METHODS OF",
+  "lines": 70
+ },
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/CDEV%20115_COR%20Fall%202019.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "CDEV 115, Introduction to Curriculum: its file was never asked for"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/ENGL%2040A_COR%20Fall%202019.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "ENGL 40A, American Literature: its file was never asked for"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/busi/docs/LAW%2015_COR%20Spring%202020.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "LAW 15, Civil and Criminal Evidence: its file was never asked for"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/kaps/docs/PE%20277%20COR.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "PE 277, Intro to Kinesiology/Phys Ed: its file was never asked for"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/nats/docs/CHEM%207A.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "CHEM 7A, Organic Chemistry I: its file was never asked for"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/math/docs/MATH%20170_COR%20Fall%202020.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "MATH 170, Trigonometry: its file was never asked for"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/JAPA%201_COR%20Fall%202020.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "JAPA1, title not in the state list: its file was never asked for"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/ASL%20111%20COR_effective%20FA%202026.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "ASL111, title not in the state list: its file was never asked for"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/CTEC%20504%20COR_Effective%20FALL%202024.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "CTEC 504, Occupational Safety and Health Administration (OSHA) 30 Standards for Construction Safety: the December 10 read found objectives and no outcome"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/FREN%206%20COR_effective%20FA%202026.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "FREN 6, Advanced French II: the December 10 read found objectives and no outcome"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/SPAN%2099%20COR_.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "SPAN 99, Independent Study: the December 10 read found objectives and no outcome"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ANTH%208%20COR_effective%20FA%202026.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "ANTH 8: the list names this file and links an older one that answered 404 on December 10"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20100%20COR_effective%20FA%202026.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "ARCH 100: the list names this file and links an older one that answered 404 on December 10"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ame/docs/ART%20130_COR%20Spring%202021.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "ART 130: the list links this file in the folder FINE, which the college renamed ame; that link answered 404 on December 10"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/FASH%2010_COR%20Fall%202019.pdf",
+   "answers": [
+    "slo"
+   ],
+   "why": "FASH 10: the list links this file in the folder itec, which the college renamed dat; that link answered 404 on December 10"
+  }
+ ]
+}
