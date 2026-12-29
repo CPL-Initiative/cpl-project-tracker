@@ -626,3 +626,10 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **A course code keeps its decimal point.** A key without it joins Santa Rosa's HIST 18.1 to HIST 181.
 - **A load's course count and the page's measure differ, so say which one is told.** Eleven loads brought outcomes to 908 courses, and 434 of them are in active programs, which is what the coverage figure counts.
 - **The readers of a page file are found by content each time.** A kept list of the Exhibits list's tests missed three, and the pull request's own run found them: two looked for the old filter buttons and one caught a label that opened on a question word. `grep -lE "<file>|<class prefix>" tests/*` gives the whole set.
+
+## S880, December 29 (2026), before 11:53 AM PT: labels, one name, and words ([#5775](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5775), [#5779](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5779), [#5782](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5782))
+
+- **A label at the head of an outcome can name another course.** The clean-up cuts a label only when it names the row's own course; the others keep their lines and carry `label_names_another_course` at 75.
+- **Two lists feed a program's credit chips.** One names the credential, the other only MAP's own title, so one certificate stood twice; the builder now gives both the common name.
+- **A rule added to `CLAUDE.md` needs four places:** the bullet, `PRESENTATION_DOCTRINE`, the test's own list and `BASE_RULES` in `kb/_doctrine_scenarios.py`, which no check runs.
+- **A re-run of a failed check uses the old merge commit.** A pull request that failed on `main`'s fault takes `main` in once instead.

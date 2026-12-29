@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-29T17:11:18Z",
+  "written_at": "2026-12-29T19:54:05Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
     "title": "The next colleges' catalogs, then cleaner outcome lists",
-    "text": "Programs with no catalog record are read against each college's current catalog. As of December 29, 1,558 of 20,282 active programs have none, and most of those are not in their college's catalog. Seven colleges are being read now. Next, the label a college prints before each outcome leaves about 3,400 lists, and El Camino's outcomes follow. Each load is read back on the live site."
+    "text": "Programs with no catalog record are read against each college's current catalog, one group of colleges at a time. Then outcome lists that stand under a broken course code are put right."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,22 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-29T19:41:00Z",
+      "text": "Learning outcomes show on 805 of El Camino College's 961 courses in active programs, read from its own outline documents (PR 5773)."
+    },
+    {
+      "at": "2026-12-29T19:33:00Z",
+      "text": "41 programs that had no record show with their courses: Sacramento City 19, San Joaquin Delta 15, Sierra 7 (PR 5768)."
+    },
+    {
+      "at": "2026-12-29T19:32:00Z",
+      "text": "3,319 lists of learning outcomes at 27 colleges lose the label that repeated the course's own code (PR 5781)."
+    },
+    {
+      "at": "2026-12-29T19:26:00Z",
+      "text": "CPL Pathways opens with one way in, and a student's page leads with what earns credit and one next step (PR 5780)."
+    },
     {
       "at": "2026-12-29T17:06:00Z",
       "text": "Learning outcomes show on 1,162 more courses at Santa Rosa and Cerritos, 844 of them in active programs (PRs 5760 and 5763)."
@@ -2047,21 +2063,21 @@
         20282
       ],
       "coci": [
-        18724,
+        18765,
         20282
       ],
       "outcomes": {
         "slo": [
-          71607,
+          71907,
           88735
         ],
         "plo": [
-          18724,
+          18765,
           20282
         ]
       },
       "careers": [
-        17757,
+        17798,
         20282
       ]
     }
