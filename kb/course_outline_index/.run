@@ -1,8 +1,8 @@
-run=2026-12-27T06:25Z S880n Clovis Community College, a fresh outline index
+run=2026-12-29T15:20Z S880 El Camino College, the ten lists of course outlines read by the college's own rule
 discover=
-index=https://clovis.curriqunet.com/
-pdflist=
-slugs=clovis_community
-report=outline
+index=
+pdflist=https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/
+slugs=el_camino
+report=
 status=
 client=
