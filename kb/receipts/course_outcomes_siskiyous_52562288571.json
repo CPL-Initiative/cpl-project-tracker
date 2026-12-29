@@ -1,0 +1,229 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "siskiyous",
+ "load_run": "52562288571",
+ "reads": [
+  "kb/course_outcomes/siskiyous/read_52549949956_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 429,
+ "inserted": 30,
+ "kept": 399,
+ "skipped": 3,
+ "skipped_rows": [
+  {
+   "course_code": "ENGL 1001",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "OLAD 0510",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "POLS 1007",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 210786,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADHS 2540"
+  },
+  {
+   "id": 210788,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADJ 1001"
+  },
+  {
+   "id": 210802,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADJ 2517"
+  },
+  {
+   "id": 210806,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADJ 2524"
+  },
+  {
+   "id": 210823,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1070"
+  },
+  {
+   "id": 210824,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1509"
+  },
+  {
+   "id": 210869,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 2600"
+  },
+  {
+   "id": 210899,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "COMS 2200"
+  },
+  {
+   "id": 210908,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CSCI 1038"
+  },
+  {
+   "id": 210911,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CSCI 2006"
+  },
+  {
+   "id": 210912,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CSCI 2010"
+  },
+  {
+   "id": 210921,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ECE 1501"
+  },
+  {
+   "id": 210930,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ECE 2003"
+  },
+  {
+   "id": 210938,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ECE 2525"
+  },
+  {
+   "id": 210939,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ECE 2527"
+  },
+  {
+   "id": 210951,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 1955"
+  },
+  {
+   "id": 210952,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 2956"
+  },
+  {
+   "id": 210953,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 2957"
+  },
+  {
+   "id": 211011,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "GEOG 1110"
+  },
+  {
+   "id": 211034,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "HUM 1001"
+  },
+  {
+   "id": 211044,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "KINE 1036"
+  },
+  {
+   "id": 211045,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "KINE 1136"
+  },
+  {
+   "id": 211079,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 1525"
+  },
+  {
+   "id": 211089,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 0951"
+  },
+  {
+   "id": 211094,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 1031"
+  },
+  {
+   "id": 211154,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 211156,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PSYCC 1000"
+  },
+  {
+   "id": 211163,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "SPAN 1520"
+  },
+  {
+   "id": 211171,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "THEA 1200"
+  },
+  {
+   "id": 211182,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WELD 0957"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (210786, 210788, 210802, 210806, 210823, 210824, 210869, 210899, 210908, 210911, 210912, 210921, 210930, 210938, 210939, 210951, 210952, 210953, 211011, 211034, 211044, 211045, 211079, 211089, 211094, 211154, 211156, 211163, 211171, 211182);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
