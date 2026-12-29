@@ -1,0 +1,164 @@
+[
+ {
+  "id": "PHIL M1056",
+  "before": "Great Religions of the Eastern World",
+  "after": "Western Religions",
+  "courses": 6,
+  "colleges": 6,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "CRIM M1101",
+  "before": "Law Enforcement Training - PC 832 Laws of Arrest",
+  "after": "Campus Law Enforcement",
+  "courses": 6,
+  "colleges": 6,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "BSOT M1209",
+  "before": "Introduction to Electronic Health Records",
+  "after": "Records Management",
+  "courses": 31,
+  "colleges": 30,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "KINE M1610",
+  "before": "Off-Season Training for Women's Intercollegiate Flag Football Team",
+  "after": "Flag Football",
+  "courses": 39,
+  "colleges": 29,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "KINE M1028",
+  "before": "Advanced Techniques and Strategies of Intercollegiate Women's Flag Football",
+  "after": "Advanced Flag Football",
+  "courses": 16,
+  "colleges": 15,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "KINE M1808",
+  "before": "Pilates Mat Teaching: Foundations",
+  "after": "Mat Pilates",
+  "courses": 39,
+  "colleges": 28,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "KINE M1271",
+  "before": "Theories and Strategies of Intercollegiate Volleyball 1",
+  "after": "Beginning Beach Volleyball",
+  "courses": 18,
+  "colleges": 18,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "KINE M1890",
+  "before": "Out-Of-Season Intercollegiate Women's Wrestling & PE",
+  "after": "Wrestling Theory",
+  "courses": 5,
+  "colleges": 4,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "ATHL M1257",
+  "before": "Off-Season Training for Women's Intercollegiate Badminton Team",
+  "after": "Intercollegiate Women's Badminton",
+  "courses": 23,
+  "colleges": 15,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "CHEM M1021",
+  "before": "Introductory Organic Chemistry and Biochemistry for Health Occupations",
+  "after": "Introductory Biochemistry",
+  "courses": 8,
+  "colleges": 8,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "EMST M1042",
+  "before": "Anatomy and Physiology for Health Care Providers",
+  "after": "Basic Life Support for Healthcare Providers",
+  "courses": 11,
+  "colleges": 11,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "HLTH M1052",
+  "before": "Pharmacology and Dosage Calculations for the Medical Assistant",
+  "after": "Dosage Calculations",
+  "courses": 10,
+  "colleges": 10,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "ITIS M1239",
+  "before": "Introduction to Microcomputer Hardware and Applications Software",
+  "after": "Computer Hardware",
+  "courses": 12,
+  "colleges": 11,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "REAL M1044",
+  "before": "Real Estate Appraisal 3 Market Analysis and Studies",
+  "after": "Advanced Real Estate Appraisal",
+  "courses": 16,
+  "colleges": 14,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "DENT M1062",
+  "before": "Pit and Fissure Sealants and Coronal Polish",
+  "after": "Pit and Fissure Sealants",
+  "courses": 7,
+  "colleges": 7,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "MUSI M1470",
+  "before": "Beginning Wind and Percussion Techniques",
+  "after": "Percussion Instrument Techniques",
+  "courses": 11,
+  "colleges": 10,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "FTVE M1054",
+  "before": "Advanced Motion Picture Sound and Post Production Sound Design",
+  "after": "Introduction to Cinematography",
+  "courses": 17,
+  "colleges": 12,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ },
+ {
+  "id": "JOUR M1016",
+  "before": "Introduction to Screen, Media, and Broadcast Writing",
+  "after": "Broadcast Journalism",
+  "courses": 7,
+  "colleges": 6,
+  "same_title_elsewhere": [],
+  "saved_by": null
+ }
+]

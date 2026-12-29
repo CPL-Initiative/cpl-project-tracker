@@ -1,0 +1,45 @@
+Active programs whose live record holds no course (live read 2026-12-29, 07:05Z): 83 at 47 colleges. Outcomes = the record holds program outcomes only.
+Bakersfield College: 02090 Liberal Arts (outcomes), 09237 Animal Science
+Cerritos College: 45259 Welding Technology: Process Pipe Welding
+Chaffey College: 04779 Commercial Music
+Citrus College: 11244 Public Works Administration (outcomes), 45031 Cal-GETC
+Clovis Community College: 42839 Communication Studies 2.0
+Coastline Community College: 03724 Supervision, 18054 Physical Education and Health, 18216 French, 20353 Supervision
+College of the Canyons: 45284 CalGETC
+Cosumnes River College: 07320 School Foodservice Specialist, 11330 CIS: Server Administrator, 35408 CIS - Linux Systems Administrator
+Cuyamaca College: 10418 Infants and Toddlers
+Cypress College: 21106 Computer Programming (outcomes)
+East Los Angeles College: 45028 Cal-GETC, 45540 Respiratory Therapy
+El Camino College: 40635 Fundamentals of Construction (outcomes)
+Feather River College: 20881 Early Childhood Education (outcomes)
+Fullerton College: 17369 Physical Education
+Golden West College: 03941 Police Academy, 18416 Psychology, 19381 Staff Accountant, 21355 Graphic Design and Production Option, 42940 Academic Writing for Multilingual Students
+Grossmont College: 21402 English (outcomes)
+Lassen College: 43938 Registered Dental Assisting
+Long Beach City College: 43802 Trauma Studies
+Los Angeles Harbor College: 33797 CSU General Education
+Los Angeles Mission College: 44849 Cal-GETC
+Los Angeles Pierce College: 19181 General Studies: Arts and Humanities
+Los Angeles Southwest College: 02877 Nursing, 19186 Liberal Studies (teaching preparation), 24277 Job Training Preparation, 33868 Workforce Preparation
+Los Angeles Trade Technical College: 36231 IGETC
+Los Angeles Valley College: 17627 Media Arts - Screenwriting, 21883 Media Arts - Screenwriting, 39152 Computerized Bookkeeping (outcomes)
+Merced College: 03515 Child Development (outcomes)
+Moorpark College: 12383 Media Arts, 45352 California General Education Transfer Curriculum
+Mt. San Antonio College: 22161 Radio Broadcasting: On-Air
+Napa Valley College: 03685 Digital Design Graphics Technology
+North Orange Continuing Education: 38320 Business Information Worker I, 39325 ESL Specialty Courses, 39625 GED/HiSET Test Preparation
+Ohlone College: 37693 Kinesiology: Sports Medicine
+Orange Coast College: 03970 Fitness Specialist: Health Fitness Instructor, 22389 Fitness Specialist: Health Fitness Instructor, 32235 Mathematics, 42115 Child Development Lead Teacher, 42117 Child Development Lead Teacher
+Pasadena City College: 31599 Adult High School Diploma
+Reedley College: 30465 Early Childhood Education: Assistant Teacher
+Sacramento City College: 30620 Mathematics (outcomes), 40117 iOS App Developer, 42373 Intersegmental GE Transfer Curriculum (IGETC), 46086 Cardiovascular Technologist
+San Diego City College: 22333 Communications Technician Apprenticeship
+San Diego Mesa College: 31695 Mathematics
+Santa Monica College: 45012 Biotechnology (outcomes)
+Santiago Canyon College: 18118 IGETC (outcomes), 37073 Code Enforcement and Compliance (outcomes)
+Shasta College: 18146 General Studies - Fire - Fire Investigation, 18147 General Studies - Fire - Fire Service Command, 18152 General Studies - Health
+Southwestern College: 32693 Administration of Justice, 36634 Psychology
+Taft College: 17861 Direct Support Education (outcomes), 30010 Liberal Arts Arts and Humanities (outcomes), 30012 Liberal Arts: Communication (outcomes), 30281 Master Teacher in Early Care Education & Family (outcomes), 30282 Associate Teacher in Early Care, Education (outcomes), 30283 Teacher in Early Care, Education, and Family (outcomes), 38662 Intersegmental GE Transfer Curriculum
+Ventura College: 06947 Accounting (outcomes)
+Victor Valley College: 04967 Criminal Justice (outcomes), 07595 Fine Arts (outcomes), 33025 Geography
+West Los Angeles College: 44945 Cal-GETC
