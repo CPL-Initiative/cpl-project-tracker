@@ -141,7 +141,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 384 (Dec 29, 08:47Z): TWO SMALL CPL PATHWAYS FIXES WHILE THE HELPERS READ
 
 - **[#5733](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5733)** (ready, low risk, merges by itself): the program list's spreadsheet opens on the state's control number instead of the list's own key; credentials and colleges name each row once. After it merges: one look at the live download.
-- **In hand, worktree `front`, branch `claude/pathways-titles-title-case-s880`:** `shownTitle()` in `cpl_pathways.js` shows the 568 program titles COCI prints in capitals (Cuesta 159, Los Angeles City 148, Pasadena 94, Saddleback 71 and others) in title case; the record keeps COCI's print (Sam, 2026-11-21: "make sure all titles are saved in Title case, not all caps"). Left: a test, every `cpl_pathways*` test, a look, its pull request.
+- **[#5734](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5734)** (ready, low risk, opened 08:53Z; worktree `front`, branch `claude/pathways-titles-title-case-s880`, head `5a11a511e`): the 555 program titles COCI prints in capitals (Cuesta 159, Los Angeles City 148, Pasadena 94, Saddleback 71 and others) read in title case in every CPL Pathways view; the record keeps COCI's print; a general education pattern (*IGETC*) keeps its initials by the published mark (Sam, 2026-11-21: "make sure all titles are saved in Title case, not all caps"). All 49 page tests pass. After it merges: a look at Cuesta's page and one program's page, live. A full test list to run again: `scratchpad/title_tests.txt` with `run_roep_tests.sh`.
 
 ## NEWEST STATE, 383 (Dec 29, 08:40Z): 42ND COMPACT, RE-GROUNDED; THREE DRAFTS OPEN, ALL BY HELPERS
 
