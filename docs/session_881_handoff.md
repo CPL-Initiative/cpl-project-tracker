@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 379 (Dec 29, 07:06Z): A THIRD HELPER TAKES THE HEADINGS OUT OF THE OUTCOME LISTS
+
+- **The find** (live read 07:05Z): 707 lines in 696 rows of `course_outcomes` are a printed heading filed as an outcome (*Course Outcomes* first on about 480 Golden West courses; *CSLOs* in the middle of 118 lists at the Siskiyous; El Camino's 10 rows hold nothing else). It shows on CPL Pathways' course details and would mislead the scoring.
+- **Third helper** `a59dc37378aaee33d`, worktree `links`, branch `claude/outcome-headings-s880`, brief `docs/session_881_files/brief_outcome_headings.md`: the reader's rule, a guarded migration with its undo and receipt, a draft pull request; it applies nothing. When it reports: read two courses before and after, mark ready, *Ready for COBIx review on <full sha>* once `test` is green (a migration is high risk), merge, then my own `.apply` pull request, a live read, the rebuilds it names.
+- **[#5728](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5728)** merged 07:04:33Z; look live with `scratchpad/press/clear.js`. **[#5729](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5729)** in tests. **#5726 seen live 07:05Z:** the Catalog shows one *Ask Sierra* on its own and none when framed.
+- Three helpers run now (`official`, `synth`, `links`); at most five.
+
 ## NEWEST STATE, 378 (Dec 29, 07:04Z): TONIGHT'S SITE BUILD IS RUNNING; 18 TITLES READY FOR SAM; 83 RECORDS WITH NO COURSE LISTED
 
 - **Re-grounded after the 41st compact** (line on #3358: comment 8177442300). Tonight's site build was started by hand at 07:02:42Z (run 52469319253; the 06:17Z timer had not fired). After it: the 78 descriptions live, then the public program list with San Diego's 13.
