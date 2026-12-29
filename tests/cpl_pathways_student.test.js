@@ -1,0 +1,98 @@
+// CPL Pathways from a student's side (Sam, 2026-12-29: "if I'm a student ... its not completely clear what I'm getting
+// credit for and what to do next"; "it might be even simpler at the cpl pathways home screen if we consolidate the 2
+// navigation options"; "allow the user to add a note or questions for Sierra at each step ... in this case you gets you
+// to the curated view in pathways").
+//   (a) the home screen has one way in, Sierra first, and one filled button; looking on your own stands under it;
+//   (b) a sentence opens the page that fits what the reader has and where they want to go, and asks her the same words;
+//   (c) at every step her line has a field: the page stays, she hears what is on screen, and the page that fits is one
+//       press away; Hide holds for the visit;
+//   (d) what the reader holds comes first on that page, with its units, its courses and the programs they count toward;
+//   (e) on a narrow window, where her answer covers the page, her line says the sentence back and offers the answer.
+// Run from repo root: `npm test` (or `node tests/cpl_pathways_student.test.js`).
+const V = require("./cpl_pathways_views_page.js");
+const results = [];
+function check(name, ok, why) { results.push([name, !!ok, why]); }
+const txt = V.txt, EX = (title) => ({ here: { exhibits: [{ title, credential: title }] } });
+// Three programs of Cerritos College's: OSHA 30 earns two courses in the second, one in the first, and none in the third.
+const COUNTS = [
+  { control_number: "41001", program_title: "Welding", award: "Certificate of Achievement requiring 30 semester units", courses: { "WELD 10": EX("OSHA 30"), "WELD 20": EX("Forklift Operator") } },
+  { control_number: "42158", program_title: "Field Ironworkers", award: "A.S. Degree", courses: { "WELD 10": EX("OSHA 30"), "IWAP 41": EX("osha 30") } },
+  { control_number: "49999", program_title: "Machining", award: "A.S. Degree", courses: { "MTT 1": { here: { exhibits: [] }, adopt: [{ title: "OSHA 30" }] } } }
+];
+
+(async () => {
+  async function open(o, wide) {
+    const p = await V.open(o), asks = [], was = p.w.fetch, reads = [];
+    p.w.CPL_SIERRA_BAR = { setChip() {}, ask: (q, from) => asks.push([q, from]), isOpen: () => false, close() {} };
+    p.w.matchMedia = (q) => ({ matches: wide !== false && /min-width/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+    p.w.fetch = (url, x) => { const u = decodeURIComponent(String(url)); if (!/courses:display->courses/.test(u)) return was(url, x); reads.push(u); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(COUNTS))) }); };
+    const send = async (form, words) => { form.querySelector("input").value = words; form.dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true })); await p.settle(); await p.settle(); };
+    return Object.assign(p, { asks, reads, strip: () => p.root.querySelector(".cplpf-guide"), tell: (words) => send(p.root.querySelector(".cplpf-doors form"), words), ask: (words) => send(p.root.querySelector(".cplpf-gask"), words) });
+  }
+
+  // ── (a) one way in ──
+  let p = await open();
+  const doors = p.root.querySelector(".cplpf-doors"), forms = [...doors.querySelectorAll("form")];
+  check("⭐ (a) one box holds both ways, Sierra's first", p.root.querySelectorAll(".cplpf-doors").length === 1 && forms.length === 2 && /^Start with/.test(txt(forms[0])) && /^Or look on your own/.test(txt(forms[1])), forms.map(txt));
+  check("⭐ (a) one filled button, hers", [...p.root.querySelectorAll(".cplpf-front .cplpf-go:not(.second)")].map(txt).join() === "Ask Sierra", [...p.root.querySelectorAll(".cplpf-front .cplpf-go")].map(txt));
+  const hers = forms[0].querySelector("input");
+  check("(a) her field has a label, and an example that names a college on the list", txt(forms[0].querySelector("label")) === "Tell Sierra what you have and where you want to go" && [...p.root.querySelectorAll(".cplpf-own option")].some((o) => o.value && hers.placeholder === "I have a POST certificate and want to go to " + o.value), hers.placeholder);
+  check("(a) the few choices to tap stay one press away", !!p.find("Tap a few choices instead"));
+  check("(a) no line about her stands on the home screen, whose first box is hers", !p.strip());
+  await p.tell("  ");
+  check("⭐ (a) nothing typed says what to type, and stays", p.at() === "#cpl-pathways" && txt(p.root.querySelector("#cplpf-say-note")) === "Type what you have, or where you want to go." && p.w.document.activeElement === hers && !p.asks.length, p.at());
+
+  // ── (b) the sentence, and (d) what the reader holds ──
+  await p.tell("I have an OSHA 30 card and want to go to Cerritos");
+  check("⭐ (b) the sentence opens the college's page on what the reader has, in the reader's own capitals", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030", p.at());
+  check("⭐ (b) and Sierra is asked the same words", p.asks.length === 1 && p.asks[0][0] === "I have an OSHA 30 card and want to go to Cerritos", p.asks.map((a) => a[0]));
+  const boxes = [...p.root.querySelectorAll(".cplps > .cplpf-box")].filter((b) => txt(b)), first = boxes[0];
+  check("⭐ (d) what the reader holds is the page's first box", /^Credentials that earn credit ?OSHA 30/.test(txt(first)), boxes.map((b) => txt(b).slice(0, 60)));
+  check("⭐ (d) with its units and its courses", /Earns up to 1 unit at Cerritos, in WELD 10\./.test(txt(first)), txt(first));
+  check("(d) the header says it too", p.lead() === "OSHA 30 earns up to 1 unit at Cerritos College.", p.lead());
+  const rows = () => [...first.querySelectorAll(".cplps-in li")].map(txt);
+  check("⭐ (d) the programs it counts toward, most courses first, and none that could only adopt it", rows().length === 2 && /^Field Ironworkers ?A\.S\. ?2 courses: WELD 10 and IWAP 41 ?Open the pathway$/.test(rows()[0]) && /^Welding ?Certificate[^0-9]* ?1 course: WELD 10/.test(rows()[1]), rows());
+  check("(d) read for that college alone, by the credential's name", p.reads.length === 1 && /college=eq\.Cerritos College/.test(p.reads[0]) && /ilike\.\*"OSHA 30"\*/.test(p.reads[0]), p.reads);
+  check("⭐ (d) one filled button, the first of them", [...p.root.querySelectorAll(".cplps .cplpf-go:not(.second)")].map(txt).join() === "Open the pathway" && first.contains(p.root.querySelector(".cplps .cplpf-go:not(.second)")), [...p.root.querySelectorAll(".cplps .cplpf-go")].map(txt));
+  const shut = [...first.querySelectorAll("button")].find((b) => txt(b) === "Hide the programs");
+  shut.click();
+  check("(d) and they fold away", shut.getAttribute("aria-expanded") === "false" && txt(shut) === "See the programs it counts toward" && first.querySelector(".cplps-in").hidden);
+  shut.click();
+  first.querySelector(".cplps-in .cplpf-go").click(); await p.settle();
+  check("⭐ (d) which opens that program's pathway", p.at().startsWith("#cpl-pathways/college/Cerritos%20College/record/42158"), p.at());
+  p.w.close();
+
+  // ── (c) a question at a step ──
+  p = await open({ hash: "#cpl-pathways/college/Norco%20College" });
+  check("⭐ (c) her line stands at a step with a field, before anyone asks for it", p.strip() && p.strip().querySelector("input").getAttribute("aria-label") === "Ask Sierra about this page", txt(p.root).slice(0, 200));
+  await p.ask("How many units can I bring?");
+  check("⭐ (c) a plain question goes to her with what is on screen, and the page stays", p.at() === "#cpl-pathways/college/Norco%20College" && p.asks.length === 1 && p.asks[0][0] === "How many units can I bring? I am looking at the pathways at Norco College.", [p.at(), p.asks.map((a) => a[0])]);
+  check("(c) no page is offered for a question that names none, and the field is empty again", p.strip().querySelector(".cplpf-goffer").hidden && p.strip().querySelector("input").value === "");
+  await p.ask("I have an OSHA 30 card and want to go to Cerritos College");
+  const offer = p.strip().querySelector(".cplpf-goffer"), way = offer.querySelector("button");
+  check("⭐ (c) one that names a credential and a college stays too, and offers the page that fits", p.at() === "#cpl-pathways/college/Norco%20College" && !offer.hidden && txt(way) === "See where OSHA 30 counts at Cerritos College" && /^You said: \u201cI have an OSHA 30 card/.test(txt(offer)), txt(offer));
+  way.click(); await p.settle(); await p.settle();
+  check("⭐ (c) which opens it", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030", p.at());
+  check("(c) and the offer is spent", p.strip().querySelector(".cplpf-goffer").hidden, txt(p.strip()));
+  await p.press("Hide");
+  const kept = p.at();
+  check("⭐ (c) Hide takes her line away and moves nothing", !p.strip() && p.at() === kept);
+  await p.press("CPL Pathways"); await p.press("Welding");
+  check("(c) for the visit, with one way to bring her back", !p.strip() && p.buttons().filter((b) => txt(b) === "Ask Sierra").length === 1, p.buttons().map(txt));
+  check("⭐ (c) nothing typed is stored", !Object.keys(p.local).length && !Object.keys(p.per).length, [p.local, p.per]);
+  p.w.close();
+
+  // ── (e) a narrow window ──
+  p = await open({}, false);
+  await p.tell("I have an OSHA 30 card and want to go to Cerritos");
+  const back = p.strip() && p.strip().querySelector(".cplpf-goffer");
+  check("⭐ (e) on a narrow window the page opens first, and her answer is one press away", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030" && !p.asks.length && back && !back.hidden && /^You said: \u201cI have an OSHA 30 card/.test(txt(back)), [p.at(), p.asks.length, back && txt(back)]);
+  back.querySelector("button").click();
+  check("⭐ (e) which asks her the sentence", txt(back.querySelector("button")) === "Read Sierra\u2019s answer" && p.asks.length === 1 && /^I have an OSHA 30 card/.test(p.asks[0][0]), p.asks.map((a) => a[0]));
+  p.w.close();
+
+  let bad = 0;
+  for (const [n, ok, why] of results) { if (!ok) bad++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 700) : "")); }
+  console.log("\n" + (results.length - bad) + "/" + results.length + " checks passed: CPL Pathways from a student's side");
+  process.exit(bad ? 1 : 0);
+})().catch((e) => { results.filter((r) => !r[1]).forEach((r) => console.log("FAIL  " + r[0], r[2])); console.error(e); process.exit(1); });

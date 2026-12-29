@@ -56,7 +56,7 @@
   // The words that say where the reader is headed. What stands before the first of them is what the reader has.
   var HEADED = /(^| )(?:(?:i|and|but|so|we|he|she|they)(?:'d|'m| am| would)? )?(?:want|wants|wanting|would like|like to|hope|hoping|plan|planning|looking|trying|going|need|interested|thinking|become|becoming|study|studying|transfer|transferring|enroll|enrolling|go to|get into|work as|be an?)(?= |$)/;
   var HAS = /(^| )(?:i have|i've|i got|i hold|i earned|i took|i finished|i completed|i passed|i was|i am an?|i'm an?|i served|i worked|i work|my|with an?|have an?|has an?|holds?|already have|from my)(?= |$)/;
-  var FILLER = ("a an the and or but so to at in on of for from with my your our their his her me i i'm i've i'd im ive am is are was were be been do does did can could will would should how what where when which who why if it its this that there here some any " +
+  var FILLER = ("many much unit units bring brings brought long cost costs a an the and or but so to at in on of for from with my your our their his her me i i'm i've i'd im ive am is are was were be been do does did can could will would should how what where when which who why if it its this that there here some any " +
     "have has had got get gets getting hold holds earned earn took take taking finished finish completed complete passed pass served serve worked work working want wants wanting like hope hoping plan planning looking look trying try going go goes need needs interested thinking think become becoming study studying transfer transferring enroll enrolling start starting use count counts apply help please hi hello hey sierra thanks thank " +
     "college colleges community school credit credits cpl prior learning class classes course courses program programs degree degrees major career job jobs field pathway pathways certificate certificates cert certs certification certifications certified license licenses licensed licence card cards training trained experience years year ago last already now also about into as well just really currently new old high next near nearby closest years' " +
     "one two three four five six seven eight nine ten s t re ve ll d m").split(" ");
@@ -83,6 +83,7 @@
     return "";
   }
 
+  var QUESTION = /^(how|what|when|where|which|who|why|can|could|do|does|did|is|are|was|will|would|should) /;
   function read(text, know) {
     know = know || {};
     var said = String(text || "").replace(/\s+/g, " ").trim(), t = plain(said), c = collegeIn(t, know.colleges), rest = c ? (t.slice(0, c.i) + " | " + t.slice(c.i + c.n.length)).replace(/\s+/g, " ").trim() : t;
@@ -91,8 +92,9 @@
     else if (h && has) { tail = rest.slice(0, has.index); head = rest.slice(has.index); }   // "I want nursing and I have an LVN license"
     head = head.replace(/\|/g, " "); tail = tail.replace(/\|/g, " ");
     var college = c ? c.college : "", have = keep(head), want = keep(tail);
-    if (!has && !h) { want = have; have = []; }                                            // bare words, "welding Cerritos", are a search
-    return { said: said, college: college, have: best(have, college, know.finds), want: best(want, college, know.finds) };
+    var asks = !has && !h && (/\?$/.test(said) || QUESTION.test(t));                        // "How many units can I bring?" is hers to answer
+    if (!has && !h) { want = asks && !know.finds && have.length < 2 ? [] : have; have = []; }   // bare words, "welding Cerritos", are a search
+    return { said: said, college: college, have: best(have, college, know.finds), want: best(want, college, know.finds), asks: asks };
   }
   window.CPL_PATHWAYS_SAY = { read: read, plain: plain, collegeIn: function (t, list) { var c = collegeIn(plain(t), list); return c ? c.college : ""; } };
 })();

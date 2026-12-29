@@ -46,6 +46,10 @@ let r = SAY.read("I have a California POST cert from the sheriff and want to go 
 check("the words shrink to the run that names something", r.have === "post" && r.college === "Chaffey College", r);
 r = SAY.read("I juggle at parties and want to go to Chaffey", { colleges: COLLEGES, finds });
 check("a sentence that names nothing here opens the college alone", r.have === "" && r.want === "" && r.college === "Chaffey College", r);
+r = SAY.read("How many units can I bring?", { colleges: COLLEGES });
+check("a plain question is hers to answer, and names no page", r.asks && !r.have && !r.want && !r.college, r);
+r = SAY.read("Is this program online?", { colleges: COLLEGES, finds });
+check("nor does one whose words name nothing here", r.asks && !r.want, r);
 check("every college is found by its own full name", COLLEGES.every((c) => SAY.collegeIn("I want to go to " + c, COLLEGES) === c), COLLEGES.filter((c) => SAY.collegeIn("I want to go to " + c, COLLEGES) !== c));
 console.log("\n" + results.filter(Boolean).length + "/" + results.length + " checks passed: a sentence typed to Sierra");
 process.exitCode = results.every(Boolean) ? 0 : 1;

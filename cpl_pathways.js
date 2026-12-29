@@ -5092,7 +5092,7 @@
       if (words || college) goTo({ college: college, words: words });
       saidLast.key = hereKey();
       sierraBeside();
-      if (askBeside()) askSierra(r.said, from);
+      if (askBeside() || !words && !college) askSierra(r.said, from);
     }
     loadAdopt().then(run, run);
   }
@@ -5133,10 +5133,14 @@
   /* A question typed at a step goes to her with the page it was asked on, and the page stays. When it names a college, or a
      credential or program that is not what is on screen, her line offers the page that fits, one press away. */
   function askHere(text, from) {
-    var r = readSaid(text);
-    saidLast = r.college || r.have || r.want ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: hereKey() } : null;
-    sierraBeside();
+    var key = hereKey();
+    function read() {
+      var r = readSaid(text);
+      saidLast = r.college || r.have || r.want ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: key } : null;
+      sierraBeside();
+    }
     askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
+    loadAdopt().then(read, read);   // the credentials' list says which of the words name one
   }
   function askedOffer() {
     var a = saidLast, words = a && (a.have || a.want);

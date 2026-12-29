@@ -310,6 +310,7 @@
     var input = F.el("input"), label = F.el("label", null, ["A career, a program or a credential", input]), go = F.next("Find pathways"), form = F.el("form", "cplps-again", [label, go]);
     input.type = "search"; input.value = ctx.words; input.autocomplete = "off"; input.setAttribute("enterkeyhint", "search");
     go.type = "submit";
+    if (credentialLeads(ctx, creds)) go.classList.add("second");   // the page's next step is the credential's first program
     form.setAttribute("role", "search"); form.setAttribute("aria-label", "Search again");
     form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value.replace(/\s+/g, " ").trim(); if (t) ctx.go({ college: ctx.college, words: t }); else input.focus(); });
     fill(V.box, [p, form]);
@@ -377,7 +378,7 @@
         fill(box, [F.el("p", null, "It counts toward " + W.many(list.length, "program") + " at " + ctx.college + ". Most courses first."), F.el("ul", null, list.map(function (p, i) {
           var go = function () { ctx.go({ college: ctx.college, control: p.control }); }, way = open && !i ? F.next("Open the pathway", go) : F.word("Open the pathway", go);
           way.setAttribute("aria-label", "Open the pathway: " + p.title + ", " + p.award);
-          return F.el("li", null, [F.el("div", null, [F.el("b", null, p.title), F.el("p", null, W.award(p.award))]), F.el("p", null, [F.el("b", null, W.many(p.codes.length, "course") + ": "), W.said(p.codes)]), way]);
+          return F.el("li", null, [F.el("div", null, [F.el("b", null, p.title), F.el("p", null, W.award(p.award) || p.award)]), F.el("p", null, [F.el("b", null, W.many(p.codes.length, "course") + ": "), W.said(p.codes)]), way]);
         }))]);
       }, function () { fill(box, [F.el("p", null, "The programs could not be read just now. Close this and open it again to retry.")]); });
     }

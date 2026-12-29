@@ -354,7 +354,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("⭐ (k) the header is the public header standard, from its own file", /\bcpl-band\b/.test(p.root.querySelector(".cplpf-band").className) && link && /^library\/public_band\.css/.test(link.getAttribute("href")) && fs.existsSync("library/public_band.css"));
   const bandOf = () => p.root.querySelector(".cplpf-band").className, shaded = () => /\bcpl-band-words\b/.test(bandOf());
   check("(k) the story's header stands on the light as the funding page's does", !shaded(), bandOf());
-  await p.press("Start with Sierra");
+  await p.press("Tap a few choices instead");
   const guideShade = shaded();
   await p.press("CPL Pathways"); await p.press("Welding");
   check("⭐ (k) and where a line of words crosses the light on the header's floor, the standard's shade lies under it", guideShade && shaded(), bandOf());
