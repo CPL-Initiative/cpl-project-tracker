@@ -111,12 +111,12 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
                   EDITOR: "an editor's note to delete the line"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
-RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off")
+RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels")
 # The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
 LABEL_NAME = r"(?:C?SLO|(?:course |student |learning )*outcomes?)\s*[#(]?\s*"
 OUTCOME_LABEL = re.compile(
     r"[\s.*\u2022(-]{0,3}(?P<code>(?!" + LABEL_NAME + r"[0-9])(?:[A-Z][A-Z&/.-]{0,11}[ -]{0,2}){1,3}[0-9][0-9A-Z./-]{0,9}"
-    r"(?:/[A-Z ]{1,8}[0-9][0-9A-Z.]{0,6})?)?\s*[-\u2013\u2014:]?\s*" + LABEL_NAME +
+    r"(?:/[A-Z ]{1,8}[0-9][0-9A-Z.]{0,6})?|(?!" + LABEL_NAME + r"[0-9])[A-Z]{2,8}(?=\s+C?SLO))?\s*[-\u2013\u2014:]?\s*" + LABEL_NAME +
     r"[0-9]{1,2}(?:\.[0-9]{1,2})?[A-Z]?\)?(?P<sep>(?:\s*[-\u2013\u2014:.;)]\s*)+|\s+|$)", re.I)
 # A second number after the label: "Outcome 1 - 3: ..." speaks of three outcomes.
 MORE_NUMBERS = re.compile(r"[0-9]+\s*[-\u2013:.)]")
@@ -416,6 +416,13 @@ def _numbers(code: str | None) -> str:
     return re.sub(r"(?<![0-9])0+(?=[0-9])", "", "".join(re.findall(r"[0-9]+", code or "")))
 
 
+def _own_code(said: str, code: str | None) -> bool:
+    """Whether a label's code is the course's own: any part of it has the course's number, or it is the subject alone."""
+    if not _numbers(said):
+        return said.strip().upper() == re.sub(r"[^A-Z].*", "", (code or "").upper())
+    return any(_numbers(p) and _numbers(p) == _numbers(code) for p in said.split("/"))
+
+
 def label_end(line: str, code: str | None) -> tuple[int, bool]:
     """(how many characters at the head of the line are its label, whether a label there names another course). A code is
     the course's own when any part of it has the course's number: an earlier or a cross-listed subject keeps the number
@@ -426,7 +433,7 @@ def label_end(line: str, code: str | None) -> tuple[int, bool]:
         m = OUTCOME_LABEL.match(line, at)
         if not m:
             return at, False
-        if m["code"] and not any(_numbers(p) and _numbers(p) == _numbers(code) for p in m["code"].split("/")):
+        if m["code"] and not _own_code(m["code"], code):
             return at, True
         rest = line[m.end():]
         if rest and ((not m["sep"].strip() and not rest[0].isupper()) or MORE_NUMBERS.match(rest)):
@@ -436,14 +443,15 @@ def label_end(line: str, code: str | None) -> tuple[int, bool]:
 
 def _labels_off(row: dict) -> dict:
     """The row with the label off each of its outcomes and its groups' outcomes; the row itself when none carries one. A
-    line that was a label alone leaves, with its map. `labels_off` keeps each label, in the lines' order. A row whose
-    labels name another course keeps those lines, and takes OTHER_COURSE_FLAG with its confidence."""
+    line that was a label alone leaves, with its map. `labels_off` keeps each label, in the lines' order. A line whose
+    label names another course stays as printed under `other_course_labels`, and the load flags the SLO row alone
+    (other_course_marks), for its objectives carry no such label."""
     code, other = row.get("code") or row.get("course_code"), []
 
     def bare(block):
         lines = block.get("outcomes") or []
         ends = [label_end(x, code) for x in lines]
-        other.extend(i for i, (_, named) in enumerate(ends) if named)
+        other.extend(x for x, (_, named) in zip(lines, ends) if named)
         if not any(n for n, _ in ends):
             return block
         cut = {**block, "outcomes": [x[n:] for x, (n, _) in zip(lines, ends)]}
@@ -453,11 +461,14 @@ def _labels_off(row: dict) -> dict:
     new, groups = bare(row), [bare(g) for g in row.get("groups") or []]
     if any(g is not old for g, old in zip(groups, row.get("groups") or [])):
         new = {**new, "groups": groups}
-    if other and OTHER_COURSE_FLAG not in (new.get("flags") or []):
-        said = new.get("confidence")
-        new = {**new, "flags": [*(new.get("flags") or []), OTHER_COURSE_FLAG],
-               "confidence": OTHER_COURSE_CONFIDENCE if said is None else min(said, OTHER_COURSE_CONFIDENCE)}
-    return new
+    return {**new, "other_course_labels": other} if other else new
+
+
+def other_course_marks(confidence: int | None, flags: list[str] | None) -> tuple[int, list[str]]:
+    """The confidence and flags of an SLO row whose labels name another course, from its course's own."""
+    cap = OTHER_COURSE_CONFIDENCE
+    return (cap if confidence is None else min(confidence, cap),
+            [f for f in flags or [] if f != OTHER_COURSE_FLAG] + [OTHER_COURSE_FLAG])
 
 
 def settle_lists(row: dict, slos_read: bool = True) -> dict:

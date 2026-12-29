@@ -45,8 +45,8 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, settle_lists,  # noqa: E402
-                                       slos_from_list_marks)
+from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, other_course_marks,  # noqa: E402
+                                       settle_lists, slos_from_list_marks)
 from _outcome_read_order import _when, read_ranks  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -743,6 +743,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
         elif r.get("parsed_from") == "pdf":
             rows[-1].update(confidence=PDF_ROAD_CONFIDENCE, flags=[PDF_ROAD_FLAG])
+        if kind == "slo" and r.get("other_course_labels"):
+            confidence, flags = other_course_marks(rows[-1].get("confidence"), rows[-1].get("flags"))
+            rows[-1].update(confidence=confidence, flags=flags)
         if r.get("load_flag"):
             # A flag the read itself put on the course (Sequoias' objectives_only_slo_link, an older outline that
             # prints a link where its SLOs would be) rides on every row the course gives, so one filter on the
