@@ -1500,7 +1500,7 @@
    "college": "Mt. San Antonio College",
    "rewords": "outline_reread|Mt. San Antonio College",
    "source": "Mt. SAC's SLO pages, one per course, from each outline's _SLOLink in Pedro's WebCMS extract",
-   "reason": "The college prints a course's SLOs on its public SLO site, one page a course. Read 44710704435 (2026-11-20) filed the SLOs of 1,073 courses and they are live. Read 52521928043 (2026-12-29) asked for the other 1,121 courses at each outline's _SLOLink, or at the site's own spelling where the two differ, and filed the SLOs of 558 more; they load after their pull request merges. The site's own list of 1,606 courses names none of the other 563, so a later read gains one only after the college adds its page.",
+   "reason": "The college prints a course's SLOs on its public SLO site, one page a course. Read 44710704435 (2026-11-20) filed the SLOs of 1,073 courses and they are live. Read 52521928043 (2026-12-29) asked for the other 1,121 course codes at each outline's _SLOLink, or at the site's own spelling where the two differ, and filed the SLOs of 558 of them (555 courses, since R-TV 1, 3 and 9 are printed two ways); they load after their pull request merges. The site's own list of 1,606 courses names none of the other 563, so a later read gains one only after the college adds its page.",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-31",
    "owner": "Courses (Sky)",

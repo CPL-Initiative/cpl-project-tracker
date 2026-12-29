@@ -17123,7 +17123,7 @@
    "kind": "college",
    "data_type": "course SLOs",
    "source_system": "Mt. San Antonio College public SLO pages (www.mtsac.edu/slo/)",
-   "source_url_or_location": "https://www.mtsac.edu/slo/index.html?course=<CODE>, at the spelling the site's own course list gives (read 44710704435, Nov 20: SLOs of 1,073 courses, loaded; read 52521928043, Dec 29: SLOs of 558 more, filed, to load after their pull request merges)",
+   "source_url_or_location": "https://www.mtsac.edu/slo/index.html?course=<CODE>, at the spelling the site's own course list gives (read 44710704435, Nov 20: SLOs of 1,073 courses, loaded; read 52521928043, Dec 29: SLOs of 558 more course codes (555 courses), filed, to load after their pull request merges)",
    "method": "html_reader",
    "reader_path": [
     "kb/_course_outcomes_read.py",
@@ -17139,7 +17139,7 @@
    },
    "last_run_date": "2026-12-29",
    "blockers": [
-    "the SLO site's own list of 1,606 courses holds no page for 563 of the 1,121 courses read 52521928043 asked for: 562 answered with the site's empty page and one did not load (FIRE 102)"
+    "the SLO site's own list of 1,606 courses holds no page for 563 of the 1,121 course codes read 52521928043 asked for: 562 answered with the site's empty page and one did not load (FIRE 102)"
    ],
    "robots_status": "allowed",
    "robots_basis": "the reader asked robots.txt before the site's course list and before the pages on 2026-12-29, and the read completed",
