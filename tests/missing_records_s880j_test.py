@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The records of the missing-records round s880j, against the words the page reader printed (S880).
 
-kb/program_requirements_college/hand_filed_20261229_missing_10.json holds the programs of Mt. San Jacinto College that
-had no record and that its 2026-27 catalog prints. Their verdicts stand in
+kb/program_requirements_college/hand_filed_20261229_missing_10.json holds the programs of Mt. San Jacinto College, Victor
+Valley College and College of San Mateo that had no record and that each 2026-27 catalog prints. Their verdicts stand in
 kb/reference/programs/catalog_check_round_s880j_2026-12-29.json (tests/catalog_check_round_s880_test.py guards the round
 and the batch). tests/fixtures/missing_records_s880j_pages.json holds the lines each record was read from.
 
@@ -22,7 +22,7 @@ from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880j_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880j_pages.json")
 BATCH = "hand_filed_20261229_missing_10"
-SIZE = {"courses": 339, "outcomes": 24, "careers": 21}      # what the records hold, all together
+SIZE = {"courses": 1052, "outcomes": 93, "careers": 207}      # what the records hold, all together
 
 
 # ── one reader a college: the printed lines to a heading, its lists, its total and its outcomes ──
@@ -85,7 +85,90 @@ def victor_valley(lines):
                               "general education": extra})
 
 
-READERS = {"mt_san_jacinto": mt_san_jacinto, "victor_valley": victor_valley}
+CSM = r"[A-Z]{2,4}\.? C?\d{3,4}[A-Z]?"
+CSM_MEDIUMS = {"Drawing:", "Painting:", "Ceramics and Sculpture:", "Digital Art:", "Photography (Darkroom):", "Digital Photography:"}
+
+
+def csm_asks(words):
+    """What the words of a list ask for: its rule, and how many courses or units."""
+    if re.fullmatch(r"Required Core Courses(?: \(.+\))?: [\d. -]+ units", words):
+        return "all", None
+    if "not required" in words:
+        return "recommended", None
+    if "remaining units" in words or words.startswith("You may complete the required"):
+        return "choose_units", None      # what the lists before it leave of the total
+    many = re.search(r"at least (2) courses|: (3) courses|(Two) courses", words)
+    if many:
+        return "choose_courses", {"2": 2, "3": 3, "Two": 2}[next(g for g in many.groups() if g)]
+    if re.search(r"at least one|select one of|: One |, one course|each group|^Group \d$|Select one course|^Area 5[ABC]", words):
+        return "choose_courses", 1
+    return "choose_units", int(re.search(r"(\d+)(?: or more)? units", words).group(1))
+
+
+def college_of_san_mateo(lines):
+    """A program's own page: its heading, careers and outcomes, then its lists, each under a line that ends in Units. OR puts a
+    course in the place of the one above it, AND ties the two. After the total stand a degree's own line and the course
+    listings of the subjects a list names without printing their courses."""
+    told = lines.index("Students completing this program will be able to:") + 1
+    foot = next(i for i, x in enumerate(lines) if re.match(r"Total Required (?:Major )?Units: ", x))
+    top = next(i for i in range(told, foot) if lines[i] in ("Major Requirements", "Requirements", "AREA 1 - ENGLISH COMMUNICATION"))
+    total = ends(lines[foot].split(": ")[1].replace(" ", ""))
+    shelf = [(m.group(1), float(m.group(2)), None) for m in (re.fullmatch(r"(%s)\t[^\t]+\t(%s)(?:\t.+)?" % (CSM, FIGURE), x) for x in lines[foot:]) if m]
+    number = lambda e: int(re.search(r"\d+", e[0]).group())
+    literature = [[e] for e in shelf if e[0].startswith("LIT.") and (number(e) < 300 or number(e) == 430)]
+    lists, join, above = [], None, ""
+    for x in lines[top:foot]:
+        row = re.fullmatch(r"(%s)(?: [*#])?\t[^\t]+?(?:\t([\d.]+) units?)?" % CSM, x)
+        first, _, last = x.partition("\t")
+        a = lists[-1] if lists else None
+        if row:
+            entry = (row.group(1), float(row.group(2)) if row.group(2) else None, None)
+            if a["rule"] == "recommended" or not join:
+                a["courses"].append([entry])
+            elif join == "AND":
+                a["courses"][-1].append(entry)
+            elif len(a["courses"][-1]) == 2 and join == "OR":      # two courses taken together, or the one below them
+                both = a["courses"].pop()
+                a["courses"].append([entry] + [e + (" + ".join(z[0] for z in both), None) for e in both])
+            else:
+                a["courses"][-1].append(entry)
+            join = None
+        elif x in ("OR", "AND"):
+            join = x
+        elif last == "Units" and first not in CSM_MEDIUMS:
+            said = above if first.startswith("4: ") else first
+            rule, minimum = csm_asks(said)
+            figure = re.search(r"(\d+(?:\.\d+)?(?: ?- ?\d+(?:\.\d+)?)?)(?: or more)? units?", first)
+            figure = ends(figure.group(1).replace(" ", "")) if figure and "Group" not in first else None
+            lists.append(a_list(first, rule, minimum, figure))
+            join = None
+        elif first.startswith(("A minimum of 6 units of any other", "4 or more units from CIS courses")):
+            a["name"] += ": " + first
+            core = {c[0][0] for c in lists[0]["courses"] if len(c) == 1}
+            a["courses"] = [[e] for e in shelf if (number(e) >= 110 if e[0].startswith("CIS ") else e[0] not in core)]
+        elif first.startswith("One course from any of the following disciplines"):
+            a["courses"] = [[e] for e in shelf if e[1] == 3]
+        elif first.startswith("Plus, completion of the General Education English requirement"):
+            lists.append(a_list(first, "choose_units", 3, ends(last.replace(" ", "").replace("units", ""))))
+        elif first.startswith("Literature courses in the 100 series"):
+            a.update(name="Group A: " + first, group=a["name"].split(": ", 1)[1], figure=(15.0, 15.0), courses=literature)
+        elif first.startswith("9-12 units from Literature courses"):
+            lists.append(dict(a_list("Group B: " + first, "choose_units", 15, (15.0, 15.0), a["group"]), courses=list(literature)))
+        elif first.startswith("Plus 3-6 units from Creative Writing"):
+            a["name"] += ". " + first
+            join = None
+        above = x if x.endswith(".") else above
+    sum_of = lambda a, end: sum(end(e[1] for e in c if e[1]) for c in a["courses"])
+    for n, a in enumerate(lists):
+        if a["rule"] == "all" and sum_of(a, max) < a["figure"][0]:      # the figure takes in what the page asks for next
+            a["figure"] = None
+        if a["rule"] == "choose_units" and a["minimum"] is None:
+            a["minimum"] = int(total[0] - sum(b["figure"][1] if b["figure"] else max(e[1] for c in b["courses"] for e in c) for b in lists[:n]))
+    sixty = any("to meet the minimum 60 units required for the Associate degree" in x for x in lines[foot:])
+    return dict(NO_DEGREE, **{"heading": lines[0], "lists": lists, "total": total, "outcomes": lines[told:top], "degree": (60.0, 60.0) if sixty else None})
+
+
+READERS = {"mt_san_jacinto": mt_san_jacinto, "victor_valley": victor_valley, "college_of_san_mateo": college_of_san_mateo}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))

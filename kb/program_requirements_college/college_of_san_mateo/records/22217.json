@@ -1,0 +1,351 @@
+{
+ "college": "College of San Mateo",
+ "control_number": "22217",
+ "shape": "certificate",
+ "title": "Addiction Studies",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/addiction-studies-ca.php",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 16,
+   "codes": [
+    "ADS301",
+    "ADS302",
+    "ADS304",
+    "ADS307",
+    "ADS308",
+    "ADS310",
+    "ADS314",
+    "ADS315",
+    "ADS316",
+    "ADS317",
+    "ADS319",
+    "ADS321",
+    "ADS325",
+    "ADS333",
+    "PSYC410",
+    "PSYCC1000"
+   ],
+   "flagged": [
+    "ADS301",
+    "ADS302",
+    "ADS304",
+    "ADS307",
+    "ADS308",
+    "ADS310",
+    "ADS314",
+    "ADS315",
+    "ADS316",
+    "ADS317",
+    "ADS319",
+    "ADS321",
+    "ADS325",
+    "ADS333",
+    "PSYC410",
+    "PSYCC1000"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    39.0,
+    39.0
+   ],
+   "stated": [
+    39.0,
+    39.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 8,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Addiction Studies Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 39,
+    "max": 39
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Explain a variety of models and theories of addiction; the social political, economic, and cultural context; risk and resiliency factors; the behavioral, psychological, physical health, and social effects of psychoactive substances.",
+    "Describe the philosophies, practices, policies, and scientifically supported models of treatment, recovery, relapse prevention, and continuing care for addiction and the interdisciplinary approach to addiction treatment.",
+    "Demonstrate the use of specific diagnostic criteria for substance use disorders and describe treatment modalities and placement criteria within the continuum of care and apply treatment services appropriate to the personal and cultural identity and language of the client.",
+    "Demonstrate their professional readiness to apply their understanding of diverse cultures into clinical practice, the importance of self-awareness in one’s own personal, professional, and cultural life, adherence to addiction professional’s ethical and behavioral standards of conduct, importance of ongoing supervision and understand procedures for handling crisis or dangerous situations."
+   ],
+   "careers": [
+    "Primary Addiction Counselor/ Supervisor",
+    "Case Manager",
+    "Program Director",
+    "Prevention Educator",
+    "Mental Health Dual Diagnosis Counselor",
+    "Crisis Intervention Specialist",
+    "Incarceration Counselor",
+    "Assessment/Placement Specialist"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses (Foundation Core Courses): 15 units",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "ADS 301",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 304",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 319",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 333",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Core Courses (Skill Building Courses): 15 units",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "ADS 307",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 308",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 314",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 317",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Core Courses (Field Study Courses): 6 units",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ADS 315",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 316",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: Select 3 units from the following:",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 410",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Additional recommended courses (not required for certificate)",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ADS 321",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADS 325",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.collegeofsanmateo.edu/current/programs/addiction-studies-ca.php",
+  "retrieved": "2026-12-29 07:32-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "15ab31620280922c085e0bf50a90c0cfd0b91dbb864639cda9045532910202ea",
+  "parser_notes": [
+   "5 lists, 16 course rows"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
