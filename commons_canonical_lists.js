@@ -1679,7 +1679,7 @@
   function renamedRows(list) {
     return (list || []).filter(function (r) { return r && r.title; }).map(function (r) {
       return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "kb/exhibits_review.json", now: r.now || "",
-        statusRaw: "Past name", fields: fieldsOf([["What happened", r.words]]) };
+        statusRaw: "Past name", fields: fieldsOf([["Name change", r.words]]) };
     });
   }
   /* An exhibit's common subject (Sam, 2026-12-29: "are there really no common subjects for these?"): the one saved on its title, read

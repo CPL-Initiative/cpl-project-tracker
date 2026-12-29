@@ -33,20 +33,22 @@ async function list(saved, fails) {
   await M.settle(300);
   await until(() => rows().length > 0);
   await M.settle(500);
-  return { d, rows, word: () => $$("#commons-root button").filter((b) => /^Combinations waiting/.test(txt(b)))[0], side: () => txt(d.querySelector("#commons-root .ccol-side")) };
+  /* The filters stand in the menu named Show (Sam, 2026-12-29), so the word is looked for with that menu open. */
+  const show = () => { const b = d.querySelector("#ccol-menu-0-b"); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); return $$("#ccol-menu-0 label"); };
+  return { d, rows, word: () => show().filter((l) => /^Combinations waiting/.test(txt(l)))[0], side: () => txt(d.querySelector("#commons-root .ccol-side")) };
 }
 
 (async function () {
   check("the file gives five plain titles and a family member to test with", !!(joined && other && renamed && alone && moved && family && member), [joined, other, renamed, alone, moved, family, member]);
   const L = await list([row(joined, NAME, other), row(joined, JOIN, other), row(renamed, NAME, "Another name"), row(alone, JOIN, other), row(moved, JOIN, other), row(moved, NAME, "Another name"), row(member, NAME, family), row(member, JOIN, family)]);
   await until(() => L.word(), 6000);
-  check("(1) ⭐ one combination waits: a rename, a half-saved one, one renamed since and a family title do not count", txt(L.word()) === "Combinations waiting (1)", txt(L.word()));
-  if (L.word()) { L.word().click(); await M.settle(250); }
+  check("(1) ⭐ one combination waits: a rename, a half-saved one, one renamed since and a family title do not count", !!L.word() && txt(L.word().querySelector(".ccol-menu-n")) === "1", txt(L.word()));
+  if (L.word()) { L.word().querySelector("input").click(); await M.settle(250); }
   check("(1) ⭐ the filter shows that title alone", L.rows().map((r) => txt(r.querySelector(".ccol-item-btn"))).join("|") === joined, L.rows().slice(0, 3).map(txt));
   L.rows()[0].querySelector(".ccol-item-btn").click(); await M.settle(200);
   check("(1) ⭐ its details say what it joins and when it leaves", L.side().indexOf("Saved as one title with " + other + ". The nightly build joins them") >= 0, L.side().slice(0, 500));
   const none = await list([row(member, NAME, family), row(member, JOIN, family)]);
-  check("(2) ⭐ with none waiting the word is not on the page", !none.word(), txt(none.word()));
+  check("(2) ⭐ with none waiting the word is not in the menu", !none.word(), txt(none.word()));
 
   /* COBIx, #5563: this read feeds one filter. That saving stays on without it is checked in canonical_lists_exhibits.test.js (5). */
   const lost = await list([row(joined, NAME, other), row(joined, JOIN, other)], (u) => u.indexOf("course_id=like." + PRE) >= 0);
