@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 336 (Dec 29, 02:58Z): HELPER `a25d2bb85b202377f` HANDED BACK; ITS WORK WAITS ON SAM OR A BUILD
+
+- **#5714** green, low-risk (`high_risk_path` None), merges by itself. Doctors' boards leave at the merge, the rest at the next daily build; then look at 42916 (*See all* 112 to 68).
+- **Same fault, not mended:** the adoption page's Catalog still offers a request on about 603 of 7,308 not-yet-evaluated certifications the guard would catch. Mine to do next (same guard, `library/adopt/`).
+- **Two older faults on `main`:** on a phone, closing a course's details jumps the page to the top; in the Catalog's narrow panel *Request Quick Adopt* overlaps *Show the recommendation*.
+- **On Sam's yes to (1):** the request page's pull request from `claude/request-evidence-s880` (`ef3edc187`; use one small file per request, the page reads about 1 MB); the scoring: about 60 pairs first (2 cents, read by hand), then 10,877 (about $2.70 to $3.50, small model). PenTest+ in our data is an older exam (PT0-002).
+
 ## NEWEST STATE, 335 (Dec 29, 02:51Z): #5714 TAKES GRADUATE-DEGREE CERTIFICATIONS OFF *REQUEST*
 
 - **#5714** (`824a19a96e43162cffcece62b8d61ce417dc9e6c`, helper `a25d2bb85b202377f`, ready, no label, 5 files): 391 of 3,342 titles leave (215 by issuer, 62 by title, 84 by profession, 30 in doubt). Subscribed; in its tests at 02:51Z. **To do:** ask `high_risk_path` whether it merges by itself, read its diff once, then after the merge a daily site build and a live look at Mt. San Antonio 42916 (`chips.js 42916`), one line to Sam.
