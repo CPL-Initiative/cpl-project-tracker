@@ -67,7 +67,16 @@ jobs:
             esac
             plans="kb/college_reads/${PLAN}.json"
           else
-            plans=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'kb/college_reads/*.json' 2>/dev/null || true)
+            changed=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'kb/college_reads/*.json' 2>/dev/null || true)
+            # A push that merges main brings along plans main already holds, and those were read when they were written.
+            # A plan is read only while main does not hold it as it stands here (S880: three colleges were asked twice).
+            git fetch -q --depth=1 origin main
+            plans=""
+            for p in $changed; do
+              if [ "$(git rev-parse -q --verify "FETCH_HEAD:$p" || true)" != "$(git rev-parse "HEAD:$p")" ]; then
+                plans="$plans $p"
+              fi
+            done
           fi
           if [ -z "$plans" ]; then
             echo "No plan added or changed in this commit: nothing to read."; exit 0
