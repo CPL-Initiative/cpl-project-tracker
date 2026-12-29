@@ -83,6 +83,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import _program_records_read_again as read_again  # noqa: E402  (a record that a later read put in place of this batch's)
 import _program_requirements_hand_filed as H   # noqa: E402  (the first batch: the public line and the record digest)
 import _program_requirements_rescore as RS     # noqa: E402  (the standing rescore of a degree total)
 
@@ -334,8 +335,15 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, earlier: di
 
 
 def check(manifest_file: str = MANIFEST, dest_dir: str = COLLEGE_DIR) -> list[str]:
-    """Each manifest record is filed as named; returns the problems (empty when all match)."""
-    return H.check(manifest_file, dest_dir)
+    """Each manifest record is filed as named, or a later read stands in its place and names it, by its digest, as what it
+    replaced (kb/_program_records_read_again.py, S880); returns the problems (empty when all match)."""
+    with open(manifest_file, encoding="utf-8") as fh:
+        pinned = {(slug, r["control_number"]): r["sha256"] for slug, col in json.load(fh)["colleges"].items() for r in col["records"]}
+
+    def since(problem: str) -> bool:
+        slug, cn = problem.partition(":")[0].split(" ")
+        return problem.endswith("differs from the manifest") and (read_again.replaced(slug, cn) or {}).get("filed_sha256") == pinned[(slug, cn)]
+    return [b for b in H.check(manifest_file, dest_dir) if not since(b)]
 
 
 def undo(manifest_file: str = MANIFEST, dest_dir: str = COLLEGE_DIR, log=print) -> dict:

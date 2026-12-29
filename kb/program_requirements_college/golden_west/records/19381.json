@@ -4,62 +4,22 @@
  "shape": "certificate",
  "title": "Staff Accountant",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/",
+ "source_url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/staff-accountant-cert-achieve/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 11060,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 11060,
-    "output_tokens": 613,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 613,
-  "output_tokens_details": {
-   "thinking_tokens": 185
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.0565,
- "ms": 6646,
- "seconds": 7.2,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 5,
    "listed": 6,
-   "share": 0.0,
+   "share": 0.833,
    "missing": [
-    "ACCTG101",
-    "ACCTG102",
-    "ACCTG105",
-    "ACCTG120",
-    "ACCTG121",
-    "ACCTG211"
+    "ACCTG121"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
    "count": 0,
@@ -68,49 +28,50 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    16.0,
+    16.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    16.0,
+    16.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 5,
    "courses": 0,
-   "count": 0,
+   "count": 5,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 5,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
    "section_heading": "Staff Accountant, Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 16,
+    "max": 16
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -127,38 +88,98 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "outcomes": [
+    "Process business transactions into an accounting information system.",
+    "Prepare accrual-basis financial statements in accordance with generally accepted accounting principles.",
+    "Interpret financial statements to assess an organization's operational performance, profitability, financial condition, liquidity, solvency, and ability to generate future cash flows.",
+    "Perform a variety of financial ratios and variance analysis metrics to facilitate management decision making.",
+    "Operate primary systems and applications used in accounting."
+   ],
+   "careers": [
+    "Bookkeeping, accounting, and auditing clerk",
+    "Accountants and auditor",
+    "Budget analyst",
+    "Billing and account collector",
+    "Billing and posting clerk"
+   ]
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ACCT G101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ACCT G102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ACCT G105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ACCT G120",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ACCT G211",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "ACCT G101",
-    "why": "Program requirements not in the text; course description only lists Staff Accountant among referencing pages"
-   },
-   {
-    "code": "ACCT G102",
-    "why": "Program requirements not in the text; course description only lists Staff Accountant among referencing pages"
-   },
-   {
-    "code": "ACCT G105",
-    "why": "Program requirements not in the text; course description only lists Staff Accountant among referencing pages"
-   },
-   {
-    "code": "ACCT G120",
-    "why": "Program requirements not in the text; course description only lists Staff Accountant among referencing pages"
-   },
-   {
     "code": "ACCT G121",
-    "why": "Not in the text as a Staff Accountant requirement; its referencing pages do not list Staff Accountant"
-   },
-   {
-    "code": "ACCT G211",
-    "why": "Program requirements not in the text; course description only lists Staff Accountant among referencing pages"
+    "why": "not printed on the program's page"
    }
   ],
   "notes": []
  },
- "extracted_run": "39688079435"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52431504240",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.cccd.edu/golden-west/pathways/business/accounting/staff-accountant-cert-achieve/",
+  "retrieved": "2026-12-28 18:16-18:31 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the state's own control number, 19381, and the same award",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "2271e2c551040f09e770cd25cdb9fd90b6596a816441646add3ea194c31ba8ae",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
 }

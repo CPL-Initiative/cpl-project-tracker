@@ -1,0 +1,415 @@
+{
+ "college": "Taft College",
+ "control_number": "30012",
+ "shape": "degree",
+ "title": "Liberal Arts: Communication",
+ "award": "A.A. Degree",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-communication-associate-in-arts",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 23,
+   "codes": [
+    "AMSL1510",
+    "AMSL2001",
+    "AMSL2005",
+    "AMSL2010",
+    "BUSN1510",
+    "ENGLC1000",
+    "ENGLC1003",
+    "FRNC1501",
+    "FRNC1502",
+    "FRNC2001",
+    "FRNC2002",
+    "JRNL1510",
+    "JRNL1605",
+    "JRNL1610",
+    "JRNL2105",
+    "JRNL2110",
+    "PHIL1520",
+    "SPAN1601",
+    "SPAN1602",
+    "SPAN2001",
+    "SPAN2002",
+    "SPCH1507",
+    "SPCH1511"
+   ],
+   "flagged": [
+    "AMSL1510",
+    "AMSL2001",
+    "AMSL2005",
+    "AMSL2010",
+    "BUSN1510",
+    "ENGLC1000",
+    "ENGLC1003",
+    "FRNC1501",
+    "FRNC1502",
+    "FRNC2001",
+    "FRNC2002",
+    "JRNL1510",
+    "JRNL1605",
+    "JRNL1610",
+    "JRNL2105",
+    "JRNL2110",
+    "PHIL1520",
+    "SPAN1601",
+    "SPAN1602",
+    "SPAN2001",
+    "SPAN2002",
+    "SPCH1507",
+    "SPCH1511"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts Area of Emphasis: Communication: Associate of Arts",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Prepare and present clear presentations.",
+    "Evaluate, organize, and present information",
+    "Use cultural contexts to create appropriate presentations",
+    "Create evidence-based arguments"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Select 18 units from the following requirements from 3 different disciplines",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "AMSL 1510",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMSL 2001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMSL 2005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AMSL 2010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1510",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGLC1003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FRNC 1501",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FRNC 1502",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FRNC 2001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FRNC 2002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JRNL 1510",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JRNL 1605",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JRNL 1610",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JRNL 2105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JRNL 2110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 1520",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 1601",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 1602",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 2001",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 2002",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPCH 1507",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPCH 1511",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page asks for the 18 units \"from 3 different disciplines\".",
+   "The page lists AMSL 1510, 2001, 2005, 2010 and FRNC 1501, 1502, 2001, 2002 without a title or units and says of them \"currently inactivated\"."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "52507846769",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-communication-associate-in-arts",
+  "retrieved": "2026-12-29 02:28-02:37 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the same emphasis and award",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "6f4e0feecdf490e11f6d44acac7ea3081bfeed0d926a312978c10b13c757255c",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (0 listed)"
+ },
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 95,
+  "application": "own_block",
+  "action": "outcomes_only_no_record_yet",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Liberal Arts with an Area of Emphasis",
+   "award_heading_in_catalog": "Liberal Arts Area of Emphasis: Communication: Associate of Arts",
+   "heading": "Program Learning Outcomes",
+   "block_number": 33,
+   "docx_paragraph_index": 8142,
+   "text_file_line": 3854,
+   "block_lead_in": "After completing the Area of Emphasis: Communication courses, students will be able to:"
+  },
+  "before": null,
+  "added": [
+   {
+    "seq": 1,
+    "text": "Prepare and present clear presentations.",
+    "text_file_lines": [
+     3856
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate, organize, and present information",
+    "text_file_lines": [
+     3857
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Use cultural contexts to create appropriate presentations",
+    "text_file_lines": [
+     3858
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create evidence-based arguments",
+    "text_file_lines": [
+     3859
+    ]
+   }
+  ]
+ }
+}

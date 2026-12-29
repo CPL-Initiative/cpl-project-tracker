@@ -15,7 +15,8 @@ readings and a precision count before its second read (p-self-recall-reads-rule-
   * the precision count against the hand reading of all 29 records with a record file (right 29: 8 pass, 21 none),
     the claim checks on the reader's notes (none against), the boundary readings (wrong 0), the named gaps' recall
     (wrong 0), and the blast radius elsewhere against each record's own state list (15 records, 10 verdicts to passing,
-    none from passing, none written), with the second reader's held answer for each of the 21 records it fires on;
+    none from passing, none written), with a held answer for each record it fires on: the second reader's 21, S741's
+    two, and each one the script's list has taken since (OPTION_PARTS_HELD, whose own length is the count);
   * a cross-listed course printed under both prefixes is looked for under both and is never read as repeated;
   * the plan: 8 rows, each a census member, named exactly by the receipt and the three SQL files; the confirm guard;
     a second run plans none.
@@ -173,9 +174,6 @@ check(all(e["verdict_after"] and not e["verdict_before"] for e in el
 # S741 (kb/_program_requirements_score.py OPTION_PART): an option numbered in Roman numerals of two or more letters is
 # read too, which adds two records to the reach, each held by its own reader's note.
 ROMAN_S741 = {("Cosumnes River College", "33542"), ("Imperial Valley College", "01873")}
-ch_el = {(e["college"], e["control_number"]): e for e in ch["elsewhere"]}
-check(set(ch_el) - ROMAN_S741 == TO_PASSING | ARITH_ONLY and set(ch_el) & ROMAN_S741 <= ROMAN_S741,
-      "a second measure reaches the same 15 records elsewhere (S741's two Roman-numeral records aside)")
 # The second reader's answer for each of the 21 records option_parts fires on, read from their notes (21 right): the
 # verdict with the reading on, every other check as filed.
 HELD_21 = {k: "passes" for k in TO_PASSING | {
@@ -186,11 +184,49 @@ HELD_21.update({k: "none" for k in {
     ("Foothill College", "36328"), ("Napa Valley College", "36251"), ("Evergreen Valley College", "45025"),
     ("Santa Monica College", "03272"), ("City College of San Francisco", "33208"),
     ("City College of San Francisco", "39727")}})
-check(len(HELD_21) == 21 and {**HELD_21, **{k: "passes" for k in ROMAN_S741}} == C.OPTION_PARTS_HELD,
+# The list in the script grows by a line for each record the rule fires on later, with the words that answer for it, and
+# its length is the count here (S880). These 23 stay in it as they were read.
+HELD, OLDER = C.OPTION_PARTS_HELD, {**HELD_21, **{k: "passes" for k in ROMAN_S741}}
+check(len(HELD_21) == 21 and len(OLDER) == 23 and {k: HELD.get(k) for k in OLDER} == OLDER,
       "the script holds the reader's 21 answers as pinned here, and S741's two")
+ch_el = {(e["college"], e["control_number"]): e for e in ch["elsewhere"]}
+check(set(ch_el) & set(HELD_21) == TO_PASSING | ARITH_ONLY and set(ch_el) <= set(HELD),
+      "a second measure reaches the same 15 records elsewhere, and past them only records with a held answer: %r"
+      % sorted(set(ch_el) - set(HELD)))
+
+
+def as_held(reach, held):
+    """The rule fires on the records the list holds an answer for, on no other, and reads each one as held."""
+    return reach["fires"] == reach["right"] == len(held) and not reach["wrong"] and not reach["not_held"]
+
+
 reach = C.option_parts_reach(every)
-check(reach["fires"] == 23 and reach["right"] == 23 and not reach["wrong"] and not reach["not_held"],
-      "option_parts fires on 23 records (the reader's 21 and S741's two) and reads each as held: %r" % reach)
+check(as_held(reach, HELD), "option_parts fires on the %d records the script holds an answer for, each as held: %r"
+      % (len(HELD), reach))
+# No typed count stands behind that check, so it has to go red by itself: on a record nobody has read, on one the rule
+# reads wrongly, and on a held one the rule no longer fires on.
+MPC = ("Monterey Peninsula College", "22098")      # the two parts of Option 1, or Option 2, or Option 3
+mine = {k: f for f in every for k in [(f["college"], str(f["control_number"]))] if k in HELD}
+second = sorted(S.option_parts(mine[MPC]["record"]))[1]
+
+
+def with_second_part(name):
+    """The held records, the second part of 22098's Option 1 under another name."""
+    f = copy.deepcopy(mine[MPC])
+    f["record"]["blocks"][second]["name"] = name
+    return list({**mine, MPC: f}.values())
+
+
+check(as_held(C.option_parts_reach(list(mine.values())), HELD), "the held records alone read as held")
+for what, records, says in (
+        ("a record nobody has read", [*mine.values(), dict(mine[MPC], control_number="00000")],
+         {"not_held": [[MPC[0], "00000"]]}),
+        ("a record the rule reads wrongly", with_second_part("Option 2: Select 2-3 units of the following"),
+         {"wrong": [[*MPC, "none"]]}),
+        ("a held record the rule no longer fires on", with_second_part("Option 4: Select 2-3 units of the following"),
+         {"fires": len(HELD) - 1, "wrong": [], "not_held": []})):
+    got = C.option_parts_reach(records)
+    check(not as_held(got, HELD) and {k: got[k] for k in says} == says, "red on %s: %r" % (what, got))
 # Elsewhere a move is read from the filed verdict; once the S714 follow-up (kb/_program_piles_s714_optparts.py) files a
 # record passing, it no longer moves.
 moved = {tuple(k) for k in reach["moves"]}
