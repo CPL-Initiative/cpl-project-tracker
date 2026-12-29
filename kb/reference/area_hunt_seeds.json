@@ -8197,6 +8197,19 @@
     "owner": "Sky"
    },
    "area": "programs"
+  },
+  {
+   "id": "hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n",
+   "kind": "correct",
+   "fields": [
+    "owner"
+   ],
+   "reason": "The night run of December 28 read the ten outlines and found that they print no outcomes, so what is left is to keep a record of that for each course, which is Courses work and no longer the nightly queue's. #5644 changed the owner and left this record out; COBIx found it after the merge.",
+   "on": "2026-12-29",
+   "by": "S880",
+   "before": {
+    "owner": "The CPL queue (nightly)"
+   }
   }
  ]
 }

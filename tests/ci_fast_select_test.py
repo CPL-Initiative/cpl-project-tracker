@@ -83,6 +83,15 @@ with tempfile.TemporaryDirectory() as root:
     r = sel(["tests/fixtures/x.json", "commons_front.js"])
     check("a fixture in a subfolder, or a file outside tests/, does not add the census",
           "tests/every_test_runs_test.py" not in r["py"], r)
+    # S880 (2026-12-29): #5714 added a kb/ file with no line in the Pages list; its fast set passed and main went red.
+    r = sel(["kb/a_new_file.json"])
+    check("with no Pages list test in the tree, a new kb/ file selects only what exists", r["js"] == [], r)
+    open(os.path.join(root, "tests/pages_allowlist.test.js"), "w").write("reads every tracked file")
+    for f in ("kb/a_new_file.json", "commons_front.js", "docs/reference/a_new_page.md", "library/adopt/a_new_one.json"):
+        r = sel([f])
+        check("the Pages list is checked on every pull request: " + f,
+              r["mode"] == "fast" and "tests/pages_allowlist.test.js" in r["js"], r)
+    os.remove(os.path.join(root, "tests/pages_allowlist.test.js"))
     os.remove(os.path.join(root, "tests/every_test_runs_test.py"))
     os.remove(os.path.join(root, "tests/new_unlisted_test.py"))
     check("a workflow, the merge or carry script, or a migration's SQL runs full",
