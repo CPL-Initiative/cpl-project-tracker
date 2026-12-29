@@ -12,7 +12,8 @@
 //   (f) a student's own next step behind what a college could do, or a request sent by opening the form;
 //   (g) what a student has, said wrong once they change it;
 //   (h) Sierra's floating button over the page, whose header already offers her;
-//   (i) the look: a link underlined at rest, a raw color, a glyph for a word, a label that opens on a question.
+//   (i) the look: a link underlined at rest, a raw color, a glyph for a word, a label that opens on a question;
+//   (j) a sister college's outcomes shown as this college's own, or where it has its own.
 // The bar's frame and the card's marks are tests/cpl_pathways_get_credit.test.js's and _compact_cards'.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_course.test.js`).
 const fs = require("fs");
@@ -133,6 +134,28 @@ const collected = /collected/i;
   await click(p, code(p, "IWAP 40.50"));
   check("(b) a course with none collected says so in one line", txt(panel(p).querySelector(".learn")) === "Learning outcomesNot collected for this course yet.", txt(panel(p).querySelector(".learn")));
   p.w.close();
+  /* A sister college's outcomes (Sam, 2026-12-29). Guards: them shown as this college's own; them shown where the college
+     has its own; a list that will not open passed off as anything but none on file. */
+  const theirs = { college: NORCO, course_code: "IWAP-40.50", kind: "slo", outcomes: ["Mix a base to a printed ratio."], read_run: 9, loaded_at: "2026-12-14T00:00:00Z", source_url: "https://example.org/norco", source_kind: "course_outline" },
+    list = (agree, alike) => ({ courses: { [CER]: { "IWAP 40.50": { from: NORCO, alike, agree }, "IWAP 40.63": { from: NORCO, alike: 100, agree: 99 } } } });
+  p = await open("/course/IWAP%2040.50/public", { outcomes: OUTCOMES.concat([theirs]), sisters: list(77, 100) });
+  let mine = txt(panel(p).querySelector(".learn"));
+  check("⭐ (j) none on file here: a sister college's outcomes stand under its own name, with where they are printed", /None on file for Cerritos yet\. Norco College, in the same district, teaches this course with the same description, word for word\./.test(mine) &&
+    txt(panel(p).querySelector(".learn h4.cplpyc-sister")) === "Learning outcomes at Norco College" && /Mix a base to a printed ratio\./.test(mine) && /As printed in the course outline of record, read 12\/1[34]\/2026/.test(mine), mine);
+  check("(j) and the page says how often the two colleges' outcomes agree", /describe a course this alike, their outcomes agree 77 times in 100\./.test(mine) && /Confidence/.test(mine) && !/Not collected/.test(mine), mine);
+  check("(i) the link to where they are printed rests without an underline", p.w.getComputedStyle(panel(p).querySelector(".learn .src a")).textDecoration === "none", p.w.getComputedStyle(panel(p).querySelector(".learn .src a")).textDecoration);
+  await click(p, code(p, "IWAP 40.63"));
+  mine = txt(panel(p).querySelector(".learn"));
+  check("⭐ (j) a course with outcomes of its own shows its own alone", /Identify lead on a job site\./.test(mine) && !/Norco/.test(mine), mine);
+  p.w.close();
+  p = await open("/course/IWAP%2040.50/public", { outcomes: OUTCOMES.concat([theirs]), sisters: list(58, 93) });
+  check("(j) a description that is not word for word is said with its likeness", /with a description 93% the same\./.test(txt(panel(p).querySelector(".learn"))), txt(panel(p).querySelector(".learn")));
+  p.w.close();
+  for (const [why, more] of [["the list will not open", {}], ["the sister college's row is gone", { sisters: list(77, 100) }]]) {
+    p = await open("/course/IWAP%2040.50/public", more);
+    check("(j) " + why + ": the page says none collected, as before", txt(panel(p).querySelector(".learn")) === "Learning outcomesNot collected for this course yet.", txt(panel(p).querySelector(".learn")));
+    p.w.close();
+  }
   const printed = JSON.parse(JSON.stringify(REAL));
   printed.record.course_outcomes = [{ code: "IWAP 40.50", outcomes: ["Set a mixed base."], source_url: "https://example.org/catalog" }];
   p = await open("/course/IWAP%2040.50/public", { records: { [CER + "|42158"]: printed } });
@@ -287,7 +310,9 @@ const collected = /collected/i;
   const own = ["cpl_pathways_course.js", "cpl_pathways_list.js"].map((f) => fs.readFileSync(f, "utf8"));
   const css = own.join("\n").split("\n").filter((l) => /^\s*("|IN \+|"@)/.test(l)).join("\n");
   check("(i) tokens, never a raw color", css.length > 2000 && !/#[0-9a-f]{3,8}\b(?![\w-]*[\s.{,])|rgba?\(/i.test(css.replace(/#tab-cpl-pathways/g, "")), (css.replace(/#tab-cpl-pathways/g, "").match(/.{20}(#[0-9a-f]{3,8}\b|rgba?\().{10}/i) || [])[0]);
-  check("(i) nothing is underlined at rest", !/text-decoration:\s*underline/.test(css));
+  // An underline is allowed where every selector of its rule is a hover or a focus.
+  const lined = css.split("\n").filter((l) => /text-decoration:\s*underline/.test(l) && !l.split("{")[0].split(",").every((x) => /:(hover|focus-visible)\b/.test(x)));
+  check("(i) nothing is underlined at rest", !lined.length, lined[0]);
   check("(i) and no pattern an older phone's browser cannot read", !/\(\?<[=!]/.test(own.join("\n")));
   const LISTED = fs.readFileSync(".github/pages_allowlist.txt", "utf8"), TAB = fs.readFileSync("cpl_pathways.js", "utf8");
   check("⭐ (i) the site's file list serves both files, and the tab loads them before it draws a program's page", ["course", "list"].every((f) => LISTED.includes("\npublish cpl_pathways_" + f + ".js\n") && TAB.includes('loadScript("cpl_pathways_' + f + '.js", "CPL_PATHWAYS_' + f.toUpperCase() + '"')) &&
