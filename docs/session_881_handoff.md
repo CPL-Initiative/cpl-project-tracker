@@ -142,6 +142,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - **#5710** (`88a20bc4c056cf5b69214b4335d6ac4fb5ef12bd`, draft, `test` green) and vault 1132 (`2a4e0b1f887f597710dd134b62b0698066cccdf7`, draft). **To do:** read the handoff, the four rulings' rows and the lanes' lines; one line is out of date (it calls #5709 open; it merged at 01:11Z and is live), mend it on the branch before marking ready; file the three memory rows from `scratchpad/drafts/memory_rows_cp8.json` (the third supersedes `august-2026-transcribed-drop-pierce-s651`: a session's own row, check its source first); then the vault: comments and reviews read, ready, the merge alone.
 - **The full two-course list** (564 numbers) is saved on this branch: `docs/session_881_files/two_course_list_20261229.json.gz`; it belongs on main with the next batch's pull request, once its helper (`a96a5ab767606f879`) hands back the corrected one.
+- **The daily run started** (started 52424308766, about 01:20Z); it brings the 278 moves and the *Request* chips to the pages.
 - Idle helpers: `a3e407041e19ab8b6` (checkpoint), `ac2efbceaac1da660` (front page), `a9231ddf06216a6bf` (moves). At work: `a25d2bb85b202377f`, `a79b488319ed16b1e`, `a96a5ab767606f879`.
 
 ## NEWEST STATE, 315 (Dec 29, 01:16Z): THE SLOW-CONNECTION FIX IS LIVE
