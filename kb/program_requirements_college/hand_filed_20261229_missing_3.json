@@ -34,6 +34,7 @@
     "award": "A.A. Degree",
     "source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
     "record_shape": 6,
+    "model": "claude-opus-5-5",
     "stop_reason": "end_turn",
     "usage": {
      "input_tokens": 10079,

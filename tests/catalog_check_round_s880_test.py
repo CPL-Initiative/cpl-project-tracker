@@ -17,7 +17,7 @@ WHAT GOES RED HERE.
   4. a program whose own page is pinned, at any college, that a round sets aside: how three printed San Francisco
      programs came to be called not in the catalog
   5. a record of a batch that does not post, or one the display build leaves out; an earlier read's file the batch
-     replaced and did not keep
+     replaced and did not keep whole
   6. a course code, a heading, a figure, an outcome or a career in a record of the second or third batch that the page
      as the reader printed it does not hold (tests/fixtures/missing_records_s880b_pages.json, ..._s880c_pages.json)
 
@@ -28,6 +28,7 @@ import copy
 import csv
 import glob
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -336,9 +337,11 @@ def one_round(name, pin):
           "the manifest names each college's load line and the one line that undoes the batch")
     gone = M.get("replaced") or []
     check([(r["slug"], r["control_number"]) for r in gone] == pin["replaced"] and all(
-              re.fullmatch(r"[0-9a-f]{64}", r["before_sha256"]) and r["before"]["control_number"] == r["control_number"] and HF.empty_read(r["before"])
+              r["before"]["control_number"] == r["control_number"] and HF.empty_read(r["before"])
+              and hashlib.sha256((json.dumps(r["before"], ensure_ascii=False, indent=1) + "\n").encode("utf-8")).hexdigest() == r["before_sha256"]
               and record_on_file(r["slug"], r["control_number"])["hand_filed"]["replaces"]["before_sha256"] == r["before_sha256"] for r in gone),
-          "each earlier file the batch replaced held no course and no outcome, and the manifest keeps what it held: %r" % pin["replaced"])
+          "each earlier file the batch replaced held no course, outcome or career, and the manifest keeps it whole: written out again it "
+          "is the file as it was: %r" % pin["replaced"])
     posted = {}
     for slug, col in M["colleges"].items():
         rows, skipped = C.load_rows(col["college"])
