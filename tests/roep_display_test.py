@@ -611,6 +611,26 @@ try:
 except TypeError as e:
     check(False, "course id: gaps_for signature changed (%s)" % e)
 
+# One certificate, one name (Sam, 2026-12-29, on Chaffey: "see also the duplicates on the cpl chip"). MAP's credit
+# recommendations carry a title alone; the feed carries the same exhibit with its number, kind and common name.
+_post = "Peace Officer Standards and Training Basic Academy Certificate (POST)"
+_fed = {"exhibit": "MAPICI-P-BL-1-001", "title": _post, "credential": "POST Basic Academy", "type": "Industry Certification", "recs": ["3 hours in Criminal Law"]}
+_n = b.named_title({"title": _post, "recs": 200, "source": "MAP"}, _fed, {})
+check(_n["credential"] == "POST Basic Academy" and _n["exhibit"] == "MAPICI-P-BL-1-001" and _n["type"] == "Industry Certification"
+      and _n["title"] == _post and _n["recs_n"] == 200, "names: MAP's title takes the feed's common name, number and kind, and keeps its own words (got %s)" % dict(_n))
+_n = b.named_title({"title": "Hospital Corpsman", "recs": 4, "source": "MAP"}, None, {})
+check("credential" not in _n and _n["title"] == "Hospital Corpsman", "names: a title nothing names keeps its own words alone")
+_n = b.named_title({"title": "Credit by Exam: ART 6", "recs": 1, "source": "MAP"}, dict(_fed, credential="Credit by exam"), {})
+check("credential" not in _n, "names: Credit by exam never stands in for a title that says more")
+_titles, _ = b.title_lookup(json.load(open(b.UNIFIED)))
+_n = b.named_title({"title": _post, "recs": 200, "source": "MAP"}, None, _titles)
+check(_n.get("credential") == "POST Basic Academy", "names: with no exhibit in the feed, the common-name file gives it (got %s)" % _n.get("credential"))
+# On the page file: no course lists one title both bare and under a common name the file knows.
+_bare = [e["title"] for r in load_js()["records"].values() for c in ((r.get("display") or r).get("courses") or {}).values()
+         for e in ((c.get("here") or {}).get("exhibits") or []) if e.get("source") == "MAP" and not e.get("credential")]
+_known = sorted({t for t in _bare if (b.find_title(_titles, t) or {}).get("unified_title") and str(b.find_title(_titles, t)["unified_title"]).lower() not in b.GENERIC_TITLES})
+check(not _known, "names: no bare title on the page file has a common name waiting for it (got %s)" % _known[:3])
+
 print("\n%d failure(s)" % len(fails))
 
 sys.exit(1 if fails else 0)
