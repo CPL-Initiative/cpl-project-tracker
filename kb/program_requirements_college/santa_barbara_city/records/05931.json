@@ -1,0 +1,247 @@
+{
+ "college": "Santa Barbara City College",
+ "control_number": "05931",
+ "shape": "degree",
+ "title": "Physics",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.sbcc.edu/academic-departments/physics/physics-aa/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 14,
+   "listed": 14,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    50.0,
+    51.0
+   ],
+   "stated": [
+    50.0,
+    51.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 2,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Physics, Associate of Arts or Science (AA/AS)",
+   "measure": "units",
+   "total_units": {
+    "min": 50,
+    "max": 51
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "SBCC General Education pattern or Cal-GETC pattern",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate proficiency, both conceptually and mathematically with calculus, in solving static and dynamic mechanical problems involving both solids and fluids.",
+    "Demonstrate proficiency, both conceptually and mathematically with calculus, in solving mechanical wave problems.",
+    "Demonstrate proficiency, both conceptually and mathematically with calculus, in solving thermodynamic problems.",
+    "Demonstrate proficiency, both conceptually and mathematically with calculus, in solving electric, magnetic and electromagnetic problems.",
+    "Demonstrate proficiency, both conceptually and mathematically with calculus, in solving ray and wave optics problems.",
+    "Demonstrate proficiency, both conceptually and mathematically with calculus, in solving modern physics problems.",
+    "Demonstrate proficiency in construction and assembly of experimental apparatuses; conduct and analyze measurements of physical phenomena; assess experimental uncertainty; make meaningful comparisons between experiment and theory; and interpret results."
+   ],
+   "careers": [
+    "engineering",
+    "science"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHEM 155",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 156",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CS 105",
+      "units": 3,
+      "units_max": 4,
+      "alternatives": [
+       {
+        "code": "CS 107",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 137",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 140",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 150",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 160",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 200",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 210",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH 220",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 121",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 122",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 123",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "One page prints this program as an 'Associate of Arts or Science (AA/AS)'. Its requirements and outcomes are shared with the A.A., 10674.",
+   "The 60-unit line is the general associate degree requirement, so degree_total is null. General education is the SBCC pattern or Cal-GETC, and the page prints no units for either.",
+   "CS 105 prints 3-4 units for itself and the three courses that may stand for it."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.sbcc.edu/academic-departments/physics/physics-aa/",
+  "retrieved": "2026-12-28 22:42-22:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title, and the page prints the award as an Associate of Arts or Science (AA/AS)",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "0ea81f570955e17a358562d886bf067ad806f2c476e30a0c0f0fea61904d7104",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (14 listed)"
+ }
+}

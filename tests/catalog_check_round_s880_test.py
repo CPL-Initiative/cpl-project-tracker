@@ -7,6 +7,7 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
   kb/reference/programs/catalog_check_round_s880b_2026-12-28.json   Ohlone (48) and Mt. San Antonio (45)
   kb/reference/programs/catalog_check_round_s880c_2026-12-29.json   Golden West and Los Angeles Southwest (41 each)
   kb/reference/programs/catalog_check_round_s880d_2026-12-29.json   Glendale and San Diego Continuing Education (41 each)
+  kb/reference/programs/catalog_check_round_s880e_2026-12-29.json   Santa Barbara City (38)
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -20,7 +21,7 @@ WHAT GOES RED HERE.
   5. a record of a batch that does not post, or one the display build leaves out; an earlier read's file the batch
      replaced and did not keep whole
   6. a course code, a heading, a figure, an outcome or a career in a record of the second batch or a later one that the
-     page as the reader printed it does not hold (tests/fixtures/missing_records_s880b_pages.json, ..._s880c_, ..._s880d_)
+     page as the reader printed it does not hold (tests/fixtures/missing_records_s880b_pages.json, ..._s880c_, ..._s880d_, ..._s880e_)
 
 Offline, no network. tests/catalog_check_round_test.py runs this file (tests/every_test_runs_test.py UNRUN).
 """
@@ -66,6 +67,7 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "los_angeles_southwest": re.compile(r"table of programs"),
     "glendale_community": re.compile(r"259 program headings"),
     "san_diego_of_continuing_education": re.compile(r"114 certificate headings|a Certificate of Completion \(PDF pp?\.\d"),
+    "santa_barbara_city": re.compile(r"list of 231 credit programs|School of Extended Learning's"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -188,6 +190,9 @@ PINS = {
         "colleges": {"Glendale Community College": 41, "San Diego College of Continuing Education": 41},
         "answers": {"a": 13, "b": 8, "c": 61}, "freed": ["35140", "39774"], "own_gap": [], "renames": [], "batch": HF.MISSING_4,
         "records": 13, "public": 13, "replaced": []},
+    "catalog_check_round_s880e_2026-12-29.json": {
+        "colleges": {"Santa Barbara City College": 38}, "answers": {"a": 16, "b": 6, "c": 16}, "freed": [], "own_gap": [], "renames": [],
+        "batch": HF.MISSING_5, "records": 16, "public": 12, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -406,16 +411,19 @@ WORDS = {   # the round, its printed lines, and how many courses, outcomes and c
     "catalog_check_round_s880b_2026-12-28.json": ("missing_records_s880b_pages.json", {"courses": 585, "outcomes": 36, "careers": 3}),
     "catalog_check_round_s880c_2026-12-29.json": ("missing_records_s880c_pages.json", {"courses": 680, "outcomes": 162, "careers": 23}),
     "catalog_check_round_s880d_2026-12-29.json": ("missing_records_s880d_pages.json", {"courses": 33, "outcomes": 0, "careers": 41}),
+    "catalog_check_round_s880e_2026-12-29.json": ("missing_records_s880e_pages.json", {"courses": 1117, "outcomes": 66, "careers": 25}),
 }
 COURSE = re.compile(r"^(or )?((?:VOC|BS) [A-Z0-9]+|[A-Z][A-Z\-]{1,4} [A-Z]?\d+[A-Z]*)(?:\t[^\t]*(?:\t(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?)?)?$")
-OPENS = ("Program Learning Outcomes ---", "Program Learning Outcomes", "students will be prepared to:",
+OPENS = ("Learning Outcomes ---", "Program Learning Outcomes", "students will be prepared to:",
          "a student will be able to:", "STUDENT LEARNING OUTCOMES")   # what stands before a page's outcomes, and after them
 CLOSES = ("Review Student Learning Outcomes (SLOs) for this program.", "CAL-GETC AREA", "Potential Careers",
-          "Potential careers students may enter upon completion are as follows:", "[Tab: REQUIREMENTS]")
+          "Potential careers students may enter upon completion are as follows:", "[Tab: REQUIREMENTS]",
+          "--- a tab panel the capture leaves out: Recommended Sequence ---", "(end)")
 TOTALS = (   # the lines that print a program's figures, and the field each one is
     (re.compile(r"^Total (?:Required )?Units:?\s+([\d.\-]+)$"), "total_units"), (re.compile(r"^Major Total\t([\d.\-]+)$"), "total_units"),
     (re.compile(r"a minimum of (\d+) units of Cal-GETC requirements"), "total_units"),
     (re.compile(r"A minimum of (\d+) semester or \d+ quarter units required for Cal-GETC"), "total_units"),
+    (re.compile(r"^Cal-GETC requires a minimum of (\d+) semester units across "), "total_units"),
     (re.compile(r"^GE Pattern \([^)]+\)\t([\d.\-]+)$"), "ge_units"))
 FIGURE = re.compile(r"\t(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)$|^(?:One|Two) courses?, .*?(\d+(?:-\d+)?) semester units")   # a list's own
 
@@ -484,6 +492,79 @@ def by_list(rec, lines):
                        % (b["name"], sorted(set(printed) ^ set(rows_of(b)), key=str)[:4]))
         figure = stated(b["stated"])
         if figure and figure not in [ends(m.group(1) or m.group(2)) for x in lines[i:j] if not COURSE.match(x) for m in [FIGURE.search(x)] if m]:
+            out.append("no line under %r prints %r" % (b["name"], figure))
+    return out
+
+
+CELL = re.compile(r"^(or |& )?((?:[A-Z][A-Z\-]{0,6}/)*(?:[A-Z][A-Z\-]{0,6} )?(?:NC|[A-Z])?\d+[A-Z]*(?:/(?:[A-Z]{2,6} )?[A-Z]?\d+[A-Z]*)*)$")
+ENTRY = re.compile(r"^([A-Z]{2,5} NC\w+)\s+\S.* \(\d+(?:-\d+)? Units?\)$")       # a course of a noncredit page; its hours print on the next line
+AREA_FIGURE = re.compile(r"\(?(\d+) semester\b")
+
+
+def spelled(cell, above):
+    """The codes a table's first cell prints: 'FS/ENG 173' and 'ERTH 142/GEOG 105' are two each, and '117L' takes the subject above it."""
+    out, waiting = [], []
+    for part in cell.split("/"):
+        subject, _, number = part.rpartition(" ")
+        if number.isalpha():
+            waiting.append(number)
+            continue
+        above = subject or above
+        out += ["%s %s" % (x, number) for x in waiting + [above]]
+        waiting = []
+    return out
+
+
+def table(lines):
+    """A table's rows as [lead, [(code, low, high), ...], footnote]: lead is '', 'or' for a course that stands for the one above it, or
+    '&' for one taken with it, whose units the page prints for the two together."""
+    out = []
+    for i, x in enumerate(lines):
+        cells, entry = x.split("\t"), ENTRY.match(x)
+        if entry:
+            out.append(["", [(entry.group(1), float(re.match(r"Hours: (\d+) ", lines[i + 1]).group(1)), None)], None])
+            continue
+        m = CELL.match(cells[0].strip())
+        if not m or not (m.group(1) or " " in m.group(2)):
+            continue
+        lead = (m.group(1) or "").strip()
+        title = next(y for y in lines[i + 1:] if y.startswith("and ")) if lead == "&" else "\t".join(cells[1:]) or lines[i + 1]
+        note, units = re.search(r" (\d(?:,\d)*)(?:\t|$)", title), re.match(r"^(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?$", cells[-1]) if len(cells) > 2 else None
+        low, high = (float(units.group(1)), units.group(2) and float(units.group(2))) if units else (None, None)
+        codes = spelled(m.group(2), out[-1][1][0][0].split()[0] if out else None)
+        out.append([lead, [(codes[0], low, high)] + [(c, None, None) for c in codes[1:]], note and note.group(1)])
+    return out
+
+
+def by_table(rec, lines):
+    """A page whose lists are tables: each block's opening line, then its rows, in order. Three things a record says of itself in a
+    note are read here again: a course printed twice in a list stands once, a pair's laboratory stands in the laboratory's own list,
+    and that list is the courses of the two lists before it that carry its footnote."""
+    out, at, starts, notes = [], 0, [], " ".join(rec["notes"])
+    for b in rec["blocks"]:
+        at = next((i for i in range(at, len(lines)) if lines[i] in (b["name"], "[Tab: %s]" % b["name"])
+                   or lines[i].startswith(tuple(b["name"] + x for x in (":", "\t", " \u2014 ", " - ")))), None)
+        if at is None:
+            return ["no line opens the list %r" % b["name"]]
+        starts.append(at)
+        at += 1
+    once, apart, labs = "stands here once" in notes, "5C holds the laboratory" in notes, []
+    for b, i, j in zip(rec["blocks"], starts, starts[1:] + [len(lines)]):
+        rows, seen, want = table(lines[i + 1:j]), set(), []
+        if apart and re.match(r"5[AB]", b["name"]):
+            labs += [(r[1][0][0],) + ((None, None) if r[0] else r[1][0][1:]) for r in rows if "1" in (r[2] or "").split(",")]
+            rows = [r for r in rows if r[0] != "&"]
+        for lead, codes, _ in rows:
+            if not (once and lead != "or" and {c for c, _, _ in codes} <= seen):
+                want += codes
+            seen |= {c for c, _, _ in codes}
+        if apart and b["name"].startswith("5C"):
+            want = list(dict.fromkeys(labs))
+        if want != rows_of(b):
+            out.append("the courses under %r are not the record's: %r" % (b["name"], sorted(set(want) ^ set(rows_of(b)), key=str)[:4]))
+        figure = stated(b["stated"])
+        said = [ends(m.group(1)) for x in lines[i:j] if not CELL.match(x.split("\t")[0]) for p in (FIGURE, AREA_FIGURE) for m in [p.search(x)] if m and m.group(1)]
+        if figure and figure not in said:
             out.append("no line under %r prints %r" % (b["name"], figure))
     return out
 
@@ -636,7 +717,7 @@ def unread(filed, page):
         stray = "(Complete18units)" if any("without the stray words" in n for n in rec["notes"]) else None
         if [re.sub(r"\s", "", x).replace(stray or "\n", "") for x in numbered(lines)] != [re.sub(r"\s", "", x) for x in p["outcomes"]]:
             out.append("the outcomes, one by one and in their printed order")
-    elif p["outcomes"] and not any("%s %s %s" % (a, said, b) in text for a in OPENS for b in CLOSES):
+    elif p["outcomes"] and not any("%s %s %s" % (a, said, b) in text + " (end)" for a in OPENS for b in CLOSES):
         out.append("the outcomes, whole and in their printed order")
     if not p["outcomes"] and not pdf and any(a in text for a in OPENS):
         out.append("outcomes the record leaves out")
@@ -645,9 +726,10 @@ def unread(filed, page):
         out.append("the careers, whole and in their printed order")
     if "pattern" in page:
         return out + by_area(rec, page)
-    return out + (by_list if not pdf else by_number if pattern else by_section)(rec, lines)
+    return out + (by_table if page["slug"] in TABLES else by_list if not pdf else by_number if pattern else by_section)(rec, lines)
 
 
+TABLES = ("santa_barbara_city",)      # the colleges whose pages by_table reads
 SPOILS = {   # what a copy loses or gains, and the records it can be tried on
     "another course code": (lambda r: r["blocks"][0]["courses"][0].update(code="ZZZ 999"), lambda r, page: True),
     "a course left out": (lambda r: r["blocks"][-1]["courses"].pop(), lambda r, page: True),

@@ -25,6 +25,7 @@ block from the record file, so a later college load posts it again.
 
 THE RECHECKS. A record left with none keeps its reason in its college's receipt and a row in rechecks, in
 kb/program_outcomes_leads.json, so the college's next catalog year brings it back into view.
+A record filed by hand from a catalog that prints no outcomes for it has a row there too (BY_HAND; COBIx, #5722).
 
 A CLOSED ROUND. Once a college's round is read back live (LIVE_RESULT), its receipt and its statement stay as they were
 applied. A record filed by hand on a later day is outside it (filed_after): the round neither counts, fills nor skips it,
@@ -1127,6 +1128,10 @@ def before_round(slug: str, rec: dict) -> dict:
 LEADS = os.path.join(HERE, "program_outcomes_leads.json")
 NEXT_CATALOG = "2027-28"
 LOOKED = {slug: "2026-12-28" for slug in BY_DEPARTMENT}          # the day a college's pages were read, where it is not the first day
+# The batches filed by hand whose records without outcomes get a row (COBIx's note on #5722): the catalog each was read from
+# prints none for it. Such a record says nothing of the college's other pages, so its reason has a name of its own.
+BY_HAND = ("hand_filed_20261229_missing_4", "hand_filed_20261229_missing_5")
+CATALOG_NONE = ("catalog_prints_none", "the 2026-27 catalog its record was read from prints no outcomes for it")
 
 
 def recheck_reason(slug: str, cn: str, why: str) -> str | None:
@@ -1144,8 +1149,22 @@ def recheck_reason(slug: str, cn: str, why: str) -> str | None:
     return "outcomes_page_not_read" if why.endswith("was not read") else "college_prints_none"
 
 
+def by_hand() -> list[dict]:
+    """The records of BY_HAND that hold no outcome, in the manifests' order. A later round that fills one takes its row out."""
+    out = []
+    for batch in BY_HAND:
+        day = re.search(r"(\d{4})(\d\d)(\d\d)", batch)
+        for slug, c in _json(os.path.join(COLLEGE_DIR, batch + ".json"))["colleges"].items():
+            for cn in (r["control_number"] for r in c["records"]):
+                rec = _json(os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"))
+                if not held(rec):
+                    out.append({"college": rec["college"], "slug": slug, "control_number": cn, "title": rec["title"], "award": rec["award"],
+                                "reason": CATALOG_NONE[0], "why": CATALOG_NONE[1], "looked": "-".join(day.groups()), "look_again": NEXT_CATALOG})
+    return out
+
+
 def rechecks() -> list[dict]:
-    """One row a record its college's batch left with none, from the receipts."""
+    """One row a record its college's batch left with none, from the receipts, then one a record filed by hand with none."""
     out = []
     for slug in (s for r in sorted(ROUNDS) for s in ROUNDS[r]):
         for s in _json(receipt_path(slug))["skipped"]:
@@ -1153,7 +1172,7 @@ def rechecks() -> list[dict]:
             if reason:
                 out.append({"college": COLLEGES[slug]["college"], "slug": slug, "control_number": s["control_number"], "title": s["title"],
                             "award": s["award"], "reason": reason, "why": s["why"], "looked": LOOKED.get(slug, DASHED), "look_again": NEXT_CATALOG})
-    return out
+    return out + by_hand()
 
 
 def leads_text() -> str:

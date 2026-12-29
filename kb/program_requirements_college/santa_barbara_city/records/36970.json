@@ -1,0 +1,169 @@
+{
+ "college": "Santa Barbara City College",
+ "control_number": "36970",
+ "shape": "noncredit",
+ "title": "Secondary Education/Bi-lingual/Biliterate GED Preparation",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 4,
+   "listed": 4,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    800.0,
+    800.0
+   ],
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "GED (Bilingual)",
+   "measure": "hours",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GEDB NC060",
+      "units": 200,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEDB NC070",
+      "units": 200,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEDB NC080",
+      "units": 200,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEDB NC100",
+      "units": 200,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints the program on its Programs tab, in Spanish, and its courses on its Courses tab.",
+   "The page prints 0 units and 200 hours for each of the four courses, no total and no rule. The GED exam has four subject areas, and each course prepares for one."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 65,
+  "public": false,
+  "source_url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+  "retrieved": "2026-12-28 22:36 PT",
+  "match_confidence": 80,
+  "match_why": "the page's heading is 'GED (Bilingual)', and its four courses are the four the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "bd5c96d14532b9d87c1cfcda6c23adcb1aac9d0743a5295087d4ae838ef71a58",
+  "parser_notes": [
+   "the program's heading from the Programs tab, its 4 course entries from the Courses tab"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (4 listed)"
+ }
+}

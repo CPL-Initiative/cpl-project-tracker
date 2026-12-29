@@ -1,0 +1,1508 @@
+{
+ "round": "catalog-check-s880e-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Santa Barbara City College (38) that held no catalog record on 2026-12-29 (the database's list, read at 06:02 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, deleted or suspended the program, or its 2025-26 catalog printed it and neither this catalog nor the college's site does (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog); set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or a general education certificate retired for Cal-GETC (bar 0)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row.",
+ "colleges": {
+  "Santa Barbara City College": {
+   "slug": "santa_barbara_city",
+   "programs": 38,
+   "catalog": "https://catalog.sbcc.edu/",
+   "index_read": "the catalog's A to Z list of 231 credit programs (https://catalog.sbcc.edu/programs/a-z/), its lists by type and by department, its site map of 548 addresses, the School of Extended Learning's career skills, English as a second language and Adult High School pages, its transfer page, and the own page of every program that a title or a course list pointed to: 44 pages"
+  }
+ },
+ "reads": [
+  {
+   "run": "52465509799",
+   "plan": [
+    "kb/college_reads/santa_barbara_city_missing_programs_s880.json"
+   ],
+   "college": "Santa Barbara City College",
+   "url": "https://catalog.sbcc.edu/sitemap.xml",
+   "sha256": "6c46662a3571058b",
+   "pages": 9,
+   "how": "9 pages: the catalog's front page and site map, its list by department, the School of Extended Learning's lists, and two program pages."
+  },
+  {
+   "run": "52466440978",
+   "plan": [
+    "kb/college_reads/santa_barbara_city_missing_programs_s880_pages.json"
+   ],
+   "college": "Santa Barbara City College",
+   "url": "https://catalog.sbcc.edu/programs/a-z/",
+   "sha256": "15fc9470cd6dc46e",
+   "pages": 35,
+   "how": "35 pages: the A to Z list and the list by type, the degree and transfer pages, and the program pages that the 38 titles pointed to."
+  }
+ ],
+ "totals": {
+  "programs": 38,
+  "answers": {
+   "a": 16,
+   "b": 6,
+   "c": 16
+  },
+  "verdicts": {
+   "CLOSE": 4,
+   "EXACT": 12,
+   "NOT LISTED": 19,
+   "RETIRED": 3
+  },
+  "letters": {
+   "A": 1,
+   "D": 16,
+   "E": 2,
+   "R": 4,
+   "none": 15
+  },
+  "records_filed": 16,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Santa Barbara City College": {
+    "programs": 38,
+    "answers": {
+     "a": 16,
+     "b": 6,
+     "c": 16
+    },
+    "verdicts": {
+     "CLOSE": 4,
+     "EXACT": 12,
+     "NOT LISTED": 19,
+     "RETIRED": 3
+    },
+    "letters": {
+     "A": 1,
+     "D": 16,
+     "E": 2,
+     "R": 4,
+     "none": 15
+    },
+    "records_filed": 16,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "05914",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/engineering/engineering-aa/",
+     "status": 200,
+     "sha256": "c24399eace23e016"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/engineering/engineering-aa/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Engineering, Associate of Arts or Science (AA/AS)'. Its page prints all 18 courses the state lists, two more (MATH 210 and MATH 220) and four outcomes. One page prints the A.A. and the A.S. together, and the A.A. (10661) holds its own record of it.",
+   "state_courses": {
+    "listed": 18,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Engineering, Associate of Arts or Science (AA/AS)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/05914.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "05931",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/physics/physics-aa/",
+     "status": 200,
+     "sha256": "48481c1ac1c37b13"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/physics/physics-aa/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Physics, Associate of Arts or Science (AA/AS)'. Its page prints all 14 courses the state lists and seven outcomes. One page prints the A.A. and the A.S. together, and the A.A. (10674) holds its own record of it.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Physics, Associate of Arts or Science (AA/AS)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/05931.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "05935",
+   "title": "Administration of Justice: Law Enforcement",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-as-law-enforcement-emphasis/",
+     "status": 200,
+     "sha256": "35f43d66bd1f83da"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-as-law-enforcement-emphasis/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Administration of Justice, Associate of Arts or Science (AA/AS): Law Enforcement Emphasis'. Its page prints all 15 courses the state lists and six outcomes. One page prints the A.A. and the A.S. together, and the A.A. (10657) holds its own record of it.",
+   "state_courses": {
+    "listed": 15,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Administration of Justice, Associate of Arts or Science (AA/AS): Law Enforcement Emphasis",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/05935.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "07093",
+   "title": "Accounting",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/accounting-education/as/",
+     "status": 200,
+     "sha256": "05792aac7b9c2f9a"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/accounting-education/as/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Accounting, Associate of Science (AS)'. Its page prints all 20 courses the state lists and seven outcomes.",
+   "state_courses": {
+    "listed": 20,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Accounting, Associate of Science (AS)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/07093.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "18380",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/programs/a-z/",
+     "status": 200,
+     "sha256": "15fc9470cd6dc46e"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/transfer-curricula/",
+     "status": 200,
+     "sha256": "7a7d338c0f8f9645"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/transfer-curricula/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has no 'CSU General Education Breadth'. The transfer page says 'Cal-GETC combines the existing CSU GE and IGETC requirements into one unified general education pattern', and that only 'SBCC students with catalog rights prior to Fall 2025 may continue to follow the CSU GE or IGETC General Education requirements'. Cal-GETC is 45037, which has its own record here.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "18381",
+   "title": "IGETC-UC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/programs/a-z/",
+     "status": 200,
+     "sha256": "15fc9470cd6dc46e"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/transfer-curricula/",
+     "status": 200,
+     "sha256": "7a7d338c0f8f9645"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/transfer-curricula/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has no 'IGETC-UC'. The transfer page says 'Cal-GETC combines the existing CSU GE and IGETC requirements into one unified general education pattern', and that only 'SBCC students with catalog rights prior to Fall 2025 may continue to follow the CSU GE or IGETC General Education requirements'. Cal-GETC is 45037, which has its own record here.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "19677",
+   "title": "Administration of Justice: Criminology Emphasis",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-criminology-emphasis/",
+     "status": 200,
+     "sha256": "8942fa5af024b8f9"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-criminology-emphasis/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Administration of Justice, Certificate of Achievement (C): Criminology Emphasis'. Its page prints all 25 courses the state lists and six outcomes.",
+   "state_courses": {
+    "listed": 25,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Administration of Justice, Certificate of Achievement (C): Criminology Emphasis",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/19677.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "19794",
+   "title": "Honors: Humanities/Social Sciences",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/programs/a-z/",
+     "status": 200,
+     "sha256": "15fc9470cd6dc46e"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/honors/honors-certificate-achievement/",
+     "status": 200,
+     "sha256": "024d827e0de28193"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/programs/a-z/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has no 'Honors: Humanities/Social Sciences'. It has one honors certificate, 'Honors, Certificate of Achievement (C)', which is 39563 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "nearest": {
+    "cn": "39563",
+    "title": "Honors",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.sbcc.edu/academic-departments/honors/honors-certificate-achievement/"
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "19795",
+   "title": "Honors: Sciences/Mathematics",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/programs/a-z/",
+     "status": 200,
+     "sha256": "15fc9470cd6dc46e"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/honors/honors-certificate-achievement/",
+     "status": 200,
+     "sha256": "024d827e0de28193"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/programs/a-z/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has no 'Honors: Sciences/Mathematics'. It has one honors certificate, 'Honors, Certificate of Achievement (C)', which is 39563 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "nearest": {
+    "cn": "39563",
+    "title": "Honors",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.sbcc.edu/academic-departments/honors/honors-certificate-achievement/"
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "24154",
+   "title": "Medical Assistant Training Program",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/medical-assistant-training-program-certificate-completion/",
+     "status": 200,
+     "sha256": "74eaf5eb020546c4"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/medical-assistant-training-program-certificate-completion/",
+   "evidence": "The state lists this title twice. The School of Extended Learning's career skills page prints 'Medical Assistant Training Program, Certificate of Completion' once, and that listing, 35787, holds its own record of the page.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "printed_under": [
+    {
+     "cn": "35787",
+     "title": "Medical Assistant Training Program",
+     "award": "Noncredit program",
+     "url": "https://catalog.sbcc.edu/sel/career-skills/medical-assistant-training-program-certificate-completion/"
+    }
+   ]
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "24266",
+   "title": "Adult Basic Education Advanced Reading and Writing Certificate",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'Adult Basic Education Advanced Reading and Writing Certificate'. The title's words print together on none of the 44 pages read. 'Adult Basic Education' prints nowhere, and the site map of 548 addresses has none for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "24270",
+   "title": "Adult Basic Education Intermediate Level 1 Reading and Writing Certificate",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'Adult Basic Education Intermediate Level 1 Reading and Writing Certificate'. The title's words print together on none of the 44 pages read. 'Adult Basic Education' prints nowhere, and the site map of 548 addresses has none for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "24271",
+   "title": "Adult Basic Education Math Foundations Certificate",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'Adult Basic Education Math Foundations Certificate'. The title's words print together on none of the 44 pages read. 'Adult Basic Education' prints nowhere, and the site map of 548 addresses has none for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "24272",
+   "title": "Adult Basic Education Intermediate Level 2 Reading and Writing Certificate",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'Adult Basic Education Intermediate Level 2 Reading and Writing Certificate'. The title's words print together on none of the 44 pages read. 'Adult Basic Education' prints nowhere, and the site map of 548 addresses has none for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "24300",
+   "title": "Adult Basic Education Reading and Writing Foundations Certificate",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'Adult Basic Education Reading and Writing Foundations Certificate'. The title's words print together on none of the 44 pages read. 'Adult Basic Education' prints nowhere, and the site map of 548 addresses has none for it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "24392",
+   "title": "Health Care Interpreter Training Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'Health Care Interpreter Training Program'. The title's words print together on none of the 44 pages read. 'Interpreter' prints nowhere. 'Translation and Interpretation' prints once, as a subject's name on the list of departments.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "30368",
+   "title": "ESL Beginning Level",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'ESL Beginning Level'. The title's words print together on none of the 44 pages read. Its four levels are ESL Level 1 to ESL Level 4 (35510, 35512, 35513 and 35511), each with its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "30380",
+   "title": "ESL Intermediate Level",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'ESL Intermediate Level'. The title's words print together on none of the 44 pages read. Its four levels are ESL Level 1 to ESL Level 4 (35510, 35512, 35513 and 35511), each with its own record.",
+   "state_courses": {
+    "listed": 12,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "30381",
+   "title": "ESL Advanced Level",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'ESL Advanced Level'. The words print once, in a course's description of the students it serves. Its four levels are ESL Level 1 to ESL Level 4 (35510, 35512, 35513 and 35511), each with its own record.",
+   "state_courses": {
+    "listed": 12,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "30730",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/programs/a-z/",
+     "status": 200,
+     "sha256": "15fc9470cd6dc46e"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/transfer-curricula/",
+     "status": 200,
+     "sha256": "7a7d338c0f8f9645"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/transfer-curricula/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has no 'IGETC'. The transfer page says 'Cal-GETC combines the existing CSU GE and IGETC requirements into one unified general education pattern', and that only 'SBCC students with catalog rights prior to Fall 2025 may continue to follow the CSU GE or IGETC General Education requirements'. Cal-GETC is 45037, which has its own record here.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)"
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "31417",
+   "title": "Basic Office Software Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/microsoft-office-skills-level-1-certificate-of-completion/",
+     "status": 200,
+     "sha256": "69585a4d584cd193"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/",
+   "evidence": "The School of Extended Learning's pages list 98 certificates (84 of career skills and health, 14 of English as a second language), and none is 'Basic Office Software Skills'. The title's words print together on none of the 44 pages read. The nearest printed certificate is Microsoft Office Skills, Level 1 (36891), which prints 3 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "nearest": {
+    "cn": "36891",
+    "title": "Microsoft Office Skills, Level 1",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/microsoft-office-skills-level-1-certificate-of-completion/",
+    "shared_courses": 3,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "31493",
+   "title": "Computer Hardware Fundamentals",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/",
+     "status": 200,
+     "sha256": "aaf56b1c62b81e69"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/computer-hardware-fundamentals-certificate-completion/",
+     "status": 200,
+     "sha256": "56d3f4604322af63"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/computer-hardware-fundamentals-certificate-completion/",
+   "evidence": "The state lists this title twice. The School of Extended Learning's career skills page prints 'Computer Hardware Fundamentals, Certificate of Completion' once, and that listing, 37542, holds its own record of the page.",
+   "state_courses": {
+    "listed": 4,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "printed_under": [
+    {
+     "cn": "37542",
+     "title": "Computer Hardware Fundamentals",
+     "award": "Noncredit program",
+     "url": "https://catalog.sbcc.edu/sel/career-skills/computer-hardware-fundamentals-certificate-completion/"
+    }
+   ]
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "32342",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/programs/a-z/",
+     "status": 200,
+     "sha256": "15fc9470cd6dc46e"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/liberal-studies/elementary-teacher-education-integrated-programs-aat/",
+     "status": 200,
+     "sha256": "689bfd00ceab98fa"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/liberal-studies/elementary-teacher-education-integrated-programs-aat/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has no 'Elementary Teacher Education' as an A.A.-T of its own. The page of its successor, Elementary Teacher Education: Integrated Programs (45452), says it 'replaces the old AA-T in Elementary Teacher Education which was deactivated effective Fall 2025.' The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "nearest": {
+    "cn": "45452",
+    "title": "Elementary Teacher Education: Integrated Programs",
+    "award": "A.A.-T",
+    "url": "https://catalog.sbcc.edu/academic-departments/liberal-studies/elementary-teacher-education-integrated-programs-aat/"
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "32407",
+   "title": "ESL Beginning Low Certificate of Completion",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level1-certificate-competency/",
+     "status": 200,
+     "sha256": "3780b4f41d827c39"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level1-certificate-competency/",
+   "evidence": "The School of Extended Learning's English as a second language page has no 'ESL Beginning Low Certificate of Completion' among its 14 certificates. It prints that level as 'ESL Level 1, Certificate of Competency', whose courses are named Beginning Low. 35510 holds its own record of the page. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "printed_under": [
+    {
+     "cn": "35510",
+     "title": "ESL Level 1",
+     "award": "Noncredit program",
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level1-certificate-competency/"
+    }
+   ]
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "32513",
+   "title": "ESL 4 Intermediate High",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/",
+     "status": 200,
+     "sha256": "f4ca383b22bbb030"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/",
+   "evidence": "The School of Extended Learning's English as a second language page has no 'ESL 4 Intermediate High' among its 14 certificates. It prints that level as 'ESL Level 4, Certificate of Competency', whose courses are named Intermediate High. 35511 holds its own record of the page.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "printed_under": [
+    {
+     "cn": "35511",
+     "title": "ESL Level 4",
+     "award": "Noncredit program",
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/"
+    }
+   ]
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "32517",
+   "title": "Intermediate Low ESL Certificate of Completion",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/",
+     "status": 200,
+     "sha256": "554354150caec4d3"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/",
+   "evidence": "The School of Extended Learning's English as a second language page has no 'Intermediate Low ESL Certificate of Completion' among its 14 certificates. It prints that level as 'ESL Level 3, Certificate of Competency', whose courses are named Intermediate Low. 35513 holds its own record of the page. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "printed_under": [
+    {
+     "cn": "35513",
+     "title": "ESL Level 3",
+     "award": "Noncredit program",
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/"
+    }
+   ]
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "32675",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/philosophy/philosophy-aat/",
+     "status": 200,
+     "sha256": "d649dda97d3763ac"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/transfer-curricula/",
+     "status": 200,
+     "sha256": "7a7d338c0f8f9645"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/philosophy/philosophy-aat/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Philosophy, Associate in Arts for Transfer (AA-T)'. Its page prints its lists and six outcomes. Its List C takes the courses of the catalog's Cal-GETC Area 3B list; with them the page prints 128 of the 130 courses the state lists.",
+   "state_courses": {
+    "listed": 130,
+    "active": 130
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "catalog_title": "Philosophy, Associate in Arts for Transfer (AA-T)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/32675.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "32757",
+   "title": "ESL Beginning High Certificate of Completion",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/",
+     "status": 200,
+     "sha256": "c9e1b928eaccfd44"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/",
+     "status": 200,
+     "sha256": "b7f0880fd8dd0569"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/",
+   "evidence": "The School of Extended Learning's English as a second language page has no 'ESL Beginning High Certificate of Completion' among its 14 certificates. It prints that level as 'ESL Level 2, Certificate of Competency', whose courses are named Beginning High. 35512 holds its own record of the page. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "printed_under": [
+    {
+     "cn": "35512",
+     "title": "ESL Level 2",
+     "award": "Noncredit program",
+     "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/"
+    }
+   ]
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "35241",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/biological-sciences/biological-sciences-as-t/",
+     "status": 200,
+     "sha256": "fa8038ac2535f1ef"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/biological-sciences/biological-sciences-as-t/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Biology, Associate in Science for Transfer (AS-T)'. Its page prints 37 units, eight requirements and ten outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Biology, Associate in Science for Transfer (AS-T)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/35241.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "35643",
+   "title": "Film and Media Studies",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-media-studies-c/",
+     "status": 200,
+     "sha256": "96d6f64c24b505e5"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-media-studies-c/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Film and Media Studies, Certificate of Achievement (C)'. Its page prints all 26 courses the state lists and two outcomes.",
+   "state_courses": {
+    "listed": 26,
+    "active": 26
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Film and Media Studies, Certificate of Achievement (C)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/35643.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "36395",
+   "title": "Office Computer Applications Essentials (Bilingual)",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-essential-bilingual-certificate-completion/",
+     "status": 200,
+     "sha256": "5e91ec9c58fc81e2"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-essential-bilingual-certificate-completion/",
+   "evidence": "The School of Extended Learning's career skills page lists 'Office Computer Applications Essential (Bilingual), Certificate of Completion', one letter from the state's title. Its page prints five courses, CMPW NC001, NC002, NC004, NC005 and NC010, and six outcomes. The state lists the same five numbers, two of them (NC004 and NC010) under COMP.",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Office Computer Applications Essential (Bilingual)",
+   "catalog_heading": "Office Computer Applications Essential (Bilingual), Certificate of Completion",
+   "our_title": "Office Computer Applications Essentials (Bilingual)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/36395.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "36970",
+   "title": "Secondary Education/Bi-lingual/Biliterate GED Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+     "status": 200,
+     "sha256": "83e768a784582257"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+   "evidence": "The School of Extended Learning's Adult High School and GED page prints the program as 'GED (Bilingual)'. Its Courses tab prints the four courses the state lists, 200 hours each. It prints no total and no outcomes.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799",
+   "catalog_title": "GED (Bilingual)",
+   "catalog_heading": "GED (Bilingual)",
+   "our_title": "Secondary Education/Bi-lingual/Biliterate GED Preparation",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/36970.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "36971",
+   "title": "Secondary Education/GED Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+     "status": 200,
+     "sha256": "83e768a784582257"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+   "evidence": "The School of Extended Learning's Adult High School and GED page prints the program as 'GED®'. Its Courses tab prints the four courses the state lists, 200 hours each. It prints no total and no outcomes.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799",
+   "catalog_title": "GED®",
+   "catalog_heading": "GED®",
+   "our_title": "Secondary Education/GED Preparation",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/36971.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "38145",
+   "title": "Screenwriting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/screenwriting-c/",
+     "status": 200,
+     "sha256": "8d6aefca6bbd08d4"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/screenwriting-c/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Screenwriting, Certificate of Achievement (C)'. Its page prints all 9 courses the state lists and five outcomes.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Screenwriting, Certificate of Achievement (C)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/38145.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "38147",
+   "title": "Middle East Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/political-science-economics/middle-east-studies-c/",
+     "status": 200,
+     "sha256": "a1b667ee30876859"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/political-science-economics/middle-east-studies-c/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Middle East Studies, Certificate of Achievement (C)'. Its page prints all 14 courses the state lists and three outcomes.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "Middle East Studies, Certificate of Achievement (C)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/38147.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "38315",
+   "title": "ADHS: Adult High School Diploma",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+     "status": 200,
+     "sha256": "83e768a784582257"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/sel/ahs-ged/",
+   "evidence": "The School of Extended Learning's Adult High School page prints the program as 'Adult High School Diploma', without the state's ADHS. Its Courses tab prints 47 of the 48 courses the state lists; HSVA NC004 is the one it does not print. It prints no credit total and no outcomes.",
+   "state_courses": {
+    "listed": 48,
+    "active": 48
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799",
+   "catalog_title": "Adult High School Diploma",
+   "catalog_heading": "Adult High School Diploma",
+   "our_title": "ADHS: Adult High School Diploma",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/38315.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "38583",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-television-electronic-media-ast/",
+     "status": 200,
+     "sha256": "24d732e8bff1faa1"
+    },
+    {
+     "url": "https://catalog.sbcc.edu/transfer-curricula/",
+     "status": 200,
+     "sha256": "7a7d338c0f8f9645"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-television-electronic-media-ast/",
+   "evidence": "The catalog's A to Z list of 231 credit programs has 'Film, Television and Electronic Media, Associate in Science for Transfer (AS-T)'. Its page prints its lists and four outcomes. Its List C also takes any course of the catalog's Cal-GETC Area 3 lists; with them the page prints 186 of the 193 courses the state lists.",
+   "state_courses": {
+    "listed": 193,
+    "active": 193
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466440978",
+   "catalog_title": "Film, Television and Electronic Media, Associate in Science for Transfer (AS-T)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/38583.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Barbara City College",
+   "slug": "santa_barbara_city",
+   "cn": "45037",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sbcc.edu/transfer-curricula/",
+     "status": 200,
+     "sha256": "7a7d338c0f8f9645"
+    }
+   ],
+   "url": "https://catalog.sbcc.edu/transfer-curricula/",
+   "evidence": "The catalog's transfer page prints 'California General Education Transfer Curriculum (Cal-GETC)' with its areas and their courses, and says students who complete it 'are eligible for a Certificate of Achievement from SBCC.' The catalog's A to Z list of 231 credit programs does not name it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466440978",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/santa_barbara_city/records/45037.json",
+    "confidence": 80
+   }
+  }
+ ]
+}

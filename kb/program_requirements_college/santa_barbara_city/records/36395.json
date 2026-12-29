@@ -1,0 +1,199 @@
+{
+ "college": "Santa Barbara City College",
+ "control_number": "36395",
+ "shape": "noncredit",
+ "title": "Office Computer Applications Essentials (Bilingual)",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-essential-bilingual-certificate-completion/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 5,
+   "share": 0.6,
+   "missing": [
+    "COMPNC10",
+    "COMPNC4"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "CMPWNC10",
+    "CMPWNC4"
+   ],
+   "flagged": [
+    "CMPWNC10",
+    "CMPWNC4"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Office Computer Applications Essential (Bilingual), Certificate of Completion",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Create, edit, save, retrieve, and print documents in Microsoft Word",
+    "Use correct finger placement, demonstrate appropriate ergonomic habits, increase typing speed and improve typing accuracy.",
+    "Use the web to find information, communicate via email and describe security threats and countermeasures on the Internet.",
+    "Identify functions and uses of Microsoft Office applications and other computer software.",
+    "Identify the hardware components of a computer system.",
+    "Organize and work with files and folders."
+   ],
+   "careers": [
+    "office and administrative support jobs"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Course List",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CMPW NC001",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CMPW NC002",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CMPW NC004",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CMPW NC005",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CMPW NC010",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "COMPNC004",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "COMPNC010",
+    "why": "not printed on the program's page"
+   }
+  ],
+  "notes": [
+   "The page prints 0 units beside each course and no hours, so the measure is units and the printed zeros are kept. It prints no total.",
+   "The page prints one list and no rule, so every course is read as required.",
+   "Its overview also names Excel, PowerPoint and Publisher courses that its list does not print."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-essential-bilingual-certificate-completion/",
+  "retrieved": "2026-12-28 22:42-22:46 PT",
+  "match_confidence": 90,
+  "match_why": "a one-letter difference in the title ('Office Computer Applications Essential (Bilingual)') and the same award type (Certificate of Completion, noncredit)",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "7c115a6b1c9e5b5cf54c24a3107d7dbd2a96a4978ad96dcb154a8c0468c06a07",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}
