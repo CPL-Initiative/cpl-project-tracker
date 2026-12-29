@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 330,
-    "frees": 20185,
+    "frees": 20195,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 20185,
+      "courses": 20195,
       "credentials": 847,
       "other": 4652,
       "programs": 2535
@@ -24,7 +24,7 @@
       },
       "outline_source": {
         "rows": 12,
-        "frees": 9244
+        "frees": 9254
       },
       "programs_tool_gap": {
         "rows": 6,
@@ -458,7 +458,7 @@
       "found_on": "2026-12-27",
       "path_state": "blocked",
       "frees": {
-        "n": 1498,
+        "n": 1508,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
