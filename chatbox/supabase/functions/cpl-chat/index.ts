@@ -3426,8 +3426,12 @@ const PROGRAM_COURSE_ASK = /\b(courses?|class(?:es)?|curriculum|coursework|requi
 // at moreno valley?"): only the program's own list can answer that. "Certificate" counts as the program after "toward" alone,
 // since "credit for a welding certificate" names what the visitor holds.
 const PROGRAM_CREDIT_ASK = /\b(?:credit|counts?|apply|applies)\b[^.?!]*\b(?:(?:for|into|to|towards?)\b[^.?!]*\b(?:programs?|degrees?|majors?)|towards?\b[^.?!]*\bcertificates?)\b/i;
+// "How do I apply to the nursing program?" asks about admission.
+const APPLY_TO_ENTER = /\b(?:i|we|you|they|to|students?|people)\s+(?:also\s+|still\s+)?apply\s+(?:to|for|into)\b/i;
 function asksProgramCourses(q: string): boolean {
-  return PROGRAM_COURSE_ASK.test(q || "") || PROGRAM_CREDIT_ASK.test(q || "");
+  const t = q || "";
+  if (PROGRAM_COURSE_ASK.test(t)) return true;
+  return PROGRAM_CREDIT_ASK.test(APPLY_TO_ENTER.test(t) ? t.replace(/\bapply\b/gi, "") : t);
 }
 
 // Words about the question, never the program's name. Inside one college the
@@ -3622,9 +3626,9 @@ function requirementLines(rec: any, titles: Map<string, string>, college?: strin
   return out;
 }
 
-function buildProgramCoursesContext(college: string, rows: any[], terms: string[],
-                                    recs?: Map<string, any> | null): string {
-  if (!college || !rows || rows.length === 0) return "";
+// The programs a list read returned, best match first, and how many are shown. `named` holds the words of the program
+// asked about when the question also names a credential: then only the programs those words name are shown.
+function programsShown(rows: any[], terms: string[], named?: string[]): any {
   const groups: any[] = [];
   const byKey = new Map<string, any>();
   for (const r of rows) {
@@ -3640,10 +3644,18 @@ function buildProgramCoursesContext(college: string, rows: any[], terms: string[
   }
   // A key not loaded yet: say nothing about courses (a false absence otherwise).
   const known = groups.filter((g) => g.control && g.size !== null && g.size !== undefined);
-  if (known.length === 0) return "";
-  known.sort((a, b) => (titleCoverage(b.title, terms) - titleCoverage(a.title, terms)) || (a.order - b.order));
-  const shown = known.slice(0, PROGRAM_COURSES_LISTED);
-  const rest = known.slice(PROGRAM_COURSES_LISTED);
+  const by = (g: any) => titleCoverage(g.title, named || []);
+  known.sort((a, b) => (by(b) - by(a)) || (titleCoverage(b.title, terms) - titleCoverage(a.title, terms)) || (a.order - b.order));
+  const n = known.filter((g) => by(g) > 0).length || PROGRAM_COURSES_LISTED;
+  const cut = Math.min(n, PROGRAM_COURSES_LISTED);
+  return { shown: known.slice(0, cut), rest: known.slice(cut) };
+}
+
+function buildProgramCoursesContext(college: string, rows: any[], terms: string[],
+                                    recs?: Map<string, any> | null, named?: string[]): string {
+  if (!college || !rows || rows.length === 0) return "";
+  const { shown, rest } = programsShown(rows, terms, named);
+  if (shown.length === 0) return "";
 
   let ctx = `\n\n--- Program Course Lists: ${college} (catalog data, as of ${PROGRAM_COURSES_AS_OF}) ---\n`;
   ctx += `These are the courses each program LISTS in the state's catalog data. Rules for using them:\n`;
@@ -3754,6 +3766,230 @@ async function fetchCheckedRequirements(college: string, rows: any[], sb: any): 
   const out = new Map<string, any>();
   for (const d of data || []) out.set(String(d.control_number), d);
   return out.size ? out : null;
+}
+
+// ── A credential the question names, checked against the program it names ─────
+// Sam, 2026-12-29: "can i get credit for my emt for a paramedic program at moreno valley?" The college credits an EMT with
+// EMS 50 and EMS 51; Paramedic lists EMS 60 to EMS 91, and what is marked on those is a Paramedic License's. Told the rule
+// in words (#5789), she still gave the EMT the license's credit: TOPIC_SYNONYMS reads emt as paramedic, so the license's
+// exhibits stood in front of her as if they were the visitor's. So the answer is worked out here, from the college's own
+// exhibits and its programs' own lists, and she is handed the result. The page works it out the same way (cpl_pathways.js,
+// earnsHere), by the same short names (cpl_pathways_frame.js, SHORT; tests/sierra_credential_check.test.js holds the two alike).
+const CREDENTIAL_SHORT: Record<string, string[]> = {
+  emt: ["emergency medical technician"], aemt: ["advanced emergency medical technician"], cna: ["nursing assistant", "nurse assistant"], lvn: ["vocational nursing", "vocational nurse", "practical nursing"],
+  rn: ["registered nursing", "registered nurse"], hha: ["home health aide"], rda: ["registered dental assistant", "registered dental assisting"], cpr: ["cardiopulmonary resuscitation"], cdl: ["commercial driver"],
+  post: ["peace officer"], hvac: ["heating ventilation", "air conditioning"], ece: ["early childhood education"],
+};
+// A title that also carries one of these is another credential: the level above ("EMT-Paramedic Training Program") or another
+// sense of the word ("Post Production"). One that offers either stands ("Current EMT Certification or Paramedic License").
+const CREDENTIAL_OTHER: Record<string, string[]> = { emt: ["advanced", "paramedic", "aemt"], cna: ["acute"], post: ["production", "secondary", "office"] };
+const CREDENTIAL_NOISE = new Set([
+  "a", "an", "the", "my", "our", "own", "current", "active", "valid", "existing", "state", "california", "certified", "licensed",
+  "cert", "certs", "certificate", "certificates", "certification", "certifications", "license", "licenses", "licence", "licences",
+  "credential", "credentials", "card", "cards", "diploma", "training", "ticket", "endorsement", "registration", "rating", "ratings",
+  "exam", "exams", "test", "tests", "score", "scores", "course", "courses", "class", "classes",
+]);
+// Words that name no credential by themselves: "credit for my work experience" has none to look up.
+const CREDENTIAL_GENERIC = new Set([
+  "prior", "learning", "experience", "experiences", "work", "working", "job", "jobs", "life", "military", "service", "skill", "skills",
+  "knowledge", "what", "it", "this", "that", "them", "these", "those", "things", "something", "anything", "past", "previous",
+  "high", "school", "college", "credit", "credits", "hour", "hours", "year", "years", "associate", "associates", "bachelor", "bachelors",
+  "transfer", "general", "education", "i", "me", "we", "you", "one", "any", "some", "all", "industry",
+]);
+const CREDENTIAL_PROGRAM = new Set(["program", "programs", "degree", "degrees", "major", "majors", "pathway", "pathways", "academy"]);
+const CREDENTIAL_ENDS = "for|from|toward|towards|to|into|in|at|on|if|when|and|so|as|but|or|because|while|count|counts|apply|applies|transfer|transfers|would|will|can|could|do|does|is|are|want|now";
+
+// The words of a title or a phrase. "A+", "Network+" and "D1.1" stay whole, since each names a certification.
+function credentialWords(s: any): string[] {
+  const got = String(s || "").toLowerCase().replace(/['’]/g, "").match(/[a-z0-9][a-z0-9+#.]*/g) || [];
+  return got.map((w: any) => w.replace(/\.+$/, "")).map((w: any) => (w.length > 3 && /[a-z]s$/.test(w) && !/(ss|us|is)$/.test(w) ? w.slice(0, -1) : w)).filter(Boolean);
+}
+
+// The words, with each short name its long form stands for: "Emergency Medical Technician" also holds emt.
+function credentialNames(words: string[]): any {
+  const all = new Set(words), spelled = new Set();
+  for (const k of Object.keys(CREDENTIAL_SHORT)) {
+    for (const long of CREDENTIAL_SHORT[k]) {
+      const parts = credentialWords(long);
+      if (parts.every((p: any) => all.has(p))) { all.add(k); for (const p of parts) spelled.add(p); }
+    }
+  }
+  return { all, spelled };
+}
+
+// Does this exhibit's title name the credential? Every word of the credential, or its short name for it, stands in the title.
+function namesCredential(title: any, credential: string): boolean {
+  const asked = credentialNames(credentialWords(credential)), row = credentialNames(credentialWords(title));
+  if (asked.all.size === 0) return false;
+  for (const w of asked.all) {
+    if (asked.spelled.has(w)) continue;
+    if (!row.all.has(w)) return false;
+  }
+  for (const k of Object.keys(CREDENTIAL_OTHER)) {
+    if (!asked.all.has(k) || / or /i.test(String(title || ""))) continue;
+    if (CREDENTIAL_OTHER[k].some((w: any) => row.all.has(w) && !asked.all.has(w))) return false;
+  }
+  return true;
+}
+
+// The credential the visitor asks credit for, in their own words: "emt", "comptia a+". Empty when the question names a
+// program, a kind of experience or nothing. At most two.
+function creditCredentials(text: any): string[] {
+  const t = " " + String(text || "").toLowerCase().replace(/['’]/g, "").replace(/[?!;:,()"“”]|\.(?=\s|$)/g, " | ").replace(/\s+/g, " ") + " | ";
+  if (!/ (?:credits?|counts?|apply|applies|applied|transfers?|qualify|qualifies|towards?) /.test(t)) return [];
+  const end = `(?= (?:${CREDENTIAL_ENDS}) | \\|)`;
+  const asks = [
+    `credits? (?:for|from|with|using) (?:having |being |holding )?(my |our |an? |the )?([^|]+?)${end}`,
+    `(?:for|with|from|using) (my )([^|]+?)${end}`,
+    `(?:apply|use|using|transfer|count|bring) (my )([^|]+?)${end}`,
+    `(?:does|do|will|would|can|could|is|are|if|whether|that|\\|(?! (?:does|do|will|would|can|could|is|are|if|whether|that|i|it|how) )) (my |our |an? |the )?([^|]+?) (?:count|counts|apply|applies|transfer|transfers|qualify|qualifies|credited|accepted)(?= )`,
+    `(?:i have|i hold|i got|i earned|i completed|i finished|i passed|i am|im|ive got|ive earned|ive completed|as|being) (my |an? |the )?([^|]+?)${end}`,
+  ];
+  const out: string[] = [];
+  for (const a of asks) {
+    for (const m of t.matchAll(new RegExp(" " + a, "g"))) {
+      const said = credentialWords(m[2]);
+      const mine = /^(my|our) $/.test(m[1] || "");
+      if (said.length > 8 || (!mine && said.some((w: any) => CREDENTIAL_PROGRAM.has(w) || CREDENTIAL_PROGRAM.has(w + "s")))) continue;
+      const words = said.filter((w: any) => !CREDENTIAL_NOISE.has(w) && !CREDENTIAL_NOISE.has(w + "s") && !CREDENTIAL_PROGRAM.has(w));
+      if (words.length === 0 || words.length > 6 || words.every((w: any) => CREDENTIAL_GENERIC.has(w) || CREDENTIAL_GENERIC.has(w + "s"))) continue;
+      const phrase = words.join(" ");
+      if (!out.includes(phrase)) out.push(phrase);
+    }
+    if (out.length) break;
+  }
+  return out.slice(0, 2);
+}
+
+// The question without the credential's words, so that the program matched is the one asked about: "emt" also reaches
+// Emergency Medical Services.
+function withoutCredentials(text: any, credentials: string[]): string {
+  let t = String(text || "");
+  for (const c of credentials || []) {
+    for (const w of c.split(" ")) t = t.replace(new RegExp(`(^|[^a-z0-9])${w.replace(/[.+#]/g, "\\$&")}s?(?![a-z0-9+])`, "gi"), "$1 ");
+  }
+  return t;
+}
+
+// "EMS 50", "EMS-50" and "EMS 050" are one course; "BUS 10.1" and "BUS 101" are two.
+function creditKey(code: any): string {
+  return String(code || "").toUpperCase().replace(/[^A-Z0-9.]/g, "").replace(/([A-Z])0+(?=[0-9])/g, "$1");
+}
+
+// Every course code in a program's catalog record, wherever a block holds it.
+function recordCodes(node: any, out: any): any {
+  if (Array.isArray(node)) for (const x of node) recordCodes(x, out);
+  else if (node && typeof node === "object") {
+    if (typeof node.code === "string") out.add(creditKey(node.code));
+    for (const k of Object.keys(node)) if (node[k] && typeof node[k] === "object") recordCodes(node[k], out);
+  }
+  return out;
+}
+
+// The program lists' spellings of a course, as one pattern: letters and numbers in order, no leading zero, since an exhibit
+// writes "ASL 052" where the list has "ASL 52" (29 colleges, COBIx on #5809). creditKey settles what comes back.
+function courseLike(code: any): string {
+  const parts = String(code || "").toUpperCase().match(/[A-Z]+|[0-9.]+/g) || [];
+  return parts.map((p: any) => p.replace(/^0+(?=[0-9])/, "")).join("%") + "%";
+}
+
+// An exam's exhibit often earns an area of general education ("Cal-GETC Area 4", "LACCD GE B1") or plain units ("Elective
+// Units") in place of a course: the forms the live exhibits use, as read 2026-12-29.
+const CREDIT_AREA = /getc|\bge\b|\barea\b|\bunits\b|^cpl\b/i;
+
+// What each credential earns at the college, and which of its active programs list those courses. Null when a read fails:
+// no result is no answer, never a "none".
+async function fetchCredentialCheck(college: string, credentials: string[], sb: any): Promise<any> {
+  if (!college || !credentials || credentials.length === 0) return null;
+  const ex = await sb.from("chatbox_exhibits").select("exhibit_title,cpl_type,courses").eq("college", college).limit(1000);
+  if (ex.error || !ex.data) { console.error("credential check, exhibits unavailable:", ex.error && ex.error.message); return null; }
+  const found = credentials.map((c: any) => {
+    const exhibits = ex.data.filter((r: any) => namesCredential(r.exhibit_title, c));
+    const courses = new Map(), areas = new Set();
+    for (const r of exhibits) {
+      for (const code of r.courses || []) {
+        if (CREDIT_AREA.test(String(code))) areas.add(String(code).trim());
+        else if (creditKey(code)) courses.set(creditKey(code), String(code).trim());
+      }
+    }
+    return { credential: c, exhibits, courses, areas };
+  });
+  const earned = new Map();
+  for (const f of found) for (const [k, v] of f.courses) earned.set(k, v);
+  const lists = new Map();
+  let programs: any[] = [], whole = true;
+  if (earned.size > 0 && earned.size <= 40) {
+    const like = [...earned.values()].map((v: any) => `course_code.ilike."${courseLike(v)}"`);
+    const pc = await sb.from("coci_program_courses").select("course_code,program_control_number").eq("college", college).or(like.join(",")).limit(1000);
+    if (pc.error || !pc.data) { console.error("credential check, program lists unavailable:", pc.error && pc.error.message); return null; }
+    whole = pc.data.length < 1000;
+    for (const r of pc.data) {
+      const k = creditKey(r.course_code), n = String(r.program_control_number || "");
+      if (!n || !earned.has(k)) continue;
+      if (!lists.has(n)) lists.set(n, new Set());
+      lists.get(n).add(k);
+    }
+    if (lists.size > 0) {
+      const pr = await sb.from("coci_college_programs").select("program_title,award,control_number").eq("college", college).eq("status", "Active")
+        .in("control_number", [...lists.keys()].slice(0, 200)).limit(200);
+      if (pr.error || !pr.data) console.error("credential check, program names unavailable:", pr.error && pr.error.message);
+      else programs = pr.data;
+    }
+  } else if (earned.size > 40) whole = false;
+  return { college, found, lists, programs, whole };
+}
+
+// The result, as the last thing the model reads before it writes.
+function buildCredentialCheck(check: any, shown: any[], recs?: Map<string, any> | null): string {
+  if (!check || !check.found || check.found.length === 0) return "";
+  const college = check.college;
+  let ctx = `\n\n--- Credential Check at ${college} (worked out from ${college}'s own exhibits and each program's own course list) ---\n`;
+  ctx += `This settles whether the credential counts toward the program. Open the answer with it and never contradict it.\n`;
+  for (const f of check.found) {
+    const name = f.credential.toUpperCase();
+    const areas = [...(f.areas || [])];
+    const general = areas.length ? `  - It ${f.courses.size ? "also " : ""}earns general education or elective credit there: ${areas.slice(0, 8).join(", ")}. That counts toward a degree's general education or electives, not toward a program's own courses.\n` : "";
+    if (f.exhibits.length && !f.courses.size && general) {
+      ctx += `- ${name} at ${college} (${f.exhibits.slice(0, 3).map((r: any) => `${r.exhibit_title}, ${r.cpl_type}`).join("; ")}):\n${general}`;
+      continue;
+    }
+    if (f.exhibits.length === 0 || f.courses.size === 0) {
+      ctx += `- ${name}: no exhibit at ${college} names it, so the data shows no credit for it there. That is not a refusal: say ${college}'s CPL office can review it.\n`;
+      continue;
+    }
+    const codes = [...f.courses.values()];
+    ctx += `- ${name} earns ${codes.slice(0, 12).join(", ")}${codes.length > 12 ? ` and ${codes.length - 12} more` : ""} at ${college} (${f.exhibits.slice(0, 3).map((r: any) => `${r.exhibit_title}, ${r.cpl_type}`).join("; ")}).\n`;
+    ctx += general;
+    // A course on no program list of the college may have been renumbered since: its absence from this one proves nothing.
+    const placed = new Set();
+    for (const on of check.lists.values()) for (const k of on) placed.add(k);
+    const unplaced = [...f.courses.keys()].filter((k: any) => !placed.has(k)).map((k: any) => f.courses.get(k));
+    let none = false;
+    for (const g of shown || []) {
+      const onList = new Set(check.lists.get(String(g.control)) || []);
+      const rec = recs ? recs.get(String(g.control)) : null;
+      if (rec) for (const k of recordCodes((rec.record || {}).blocks, new Set())) onList.add(k);
+      const hits = [...f.courses.keys()].filter((k: any) => onList.has(k)).map((k: any) => f.courses.get(k));
+      const label = `${g.title}${g.award ? `, ${g.award}` : ""}`;
+      if (hits.length) ctx += `  - ${label}: ${hits.join(", ")} ${hits.length === 1 ? "is" : "are"} on its list, so the credit COUNTS there.\n`;
+      else if (check.whole && unplaced.length === 0) { none = true; ctx += `  - ${label}: NONE of these courses is on its list, so the credit does NOT count toward it.\n`; }
+      else ctx += `  - ${label}: this could not be checked${unplaced.length ? ` (no program list at ${college} holds ${unplaced.slice(0, 6).join(", ")} under that number, which may have changed)` : ""}. Say it is not settled, never that the credit does not count, and send the visitor to ${college}'s CPL office.\n`;
+    }
+    const at: any[] = [];
+    for (const p of check.programs || []) {
+      const on = check.lists.get(String(p.control_number));
+      const hits = [...f.courses.keys()].filter((k: any) => on && on.has(k));
+      if (!hits.length) continue;
+      const seen = at.find((x: any) => x.title === p.program_title);
+      if (!seen) at.push({ title: p.program_title, n: hits.length });
+      else if (hits.length > seen.n) seen.n = hits.length;
+    }
+    at.sort((a: any, b: any) => b.n - a.n || String(a.title).localeCompare(String(b.title)));
+    if (at.length) ctx += `  - Programs at ${college} whose list holds ${codes.length === 1 ? "it" : "one or more of them"}: ${at.slice(0, 6).map((x: any) => x.title).join("; ")}${at.length > 6 ? `; and ${at.length - 6} more` : ""}.\n`;
+    if (none) ctx += `  - Say in the first sentence that this credit does not count toward the program asked about. Then name the courses ${name} earns and a program whose list holds them. Whether the program asks for ${name} at entry is not in this data: send the visitor to the program for that.\n`;
+  }
+  ctx += `Credit ${college} gives for any OTHER credential, a higher license included, belongs to a person who holds that one. Never offer it to this visitor, and never call an exhibit theirs that is not named above.\n`;
+  return ctx;
 }
 
 // ── Prospective credit: the courses a held credential could count toward ──────
@@ -5787,7 +6023,10 @@ function buildSystemPrompt(
   libraryContext: string = "",
   // The funding FAQ's entries that fit the question (S518). Carries its own answer
   // rule; see buildFaqContext.
-  faqContext: string = ""
+  faqContext: string = "",
+  // Whether a credential the question names counts toward the program it names, worked out from the college's records.
+  // Last, so that nothing after it reads as the answer; see buildCredentialCheck.
+  credentialCheck: string = ""
   // TWO BLOCKS, not one string — `stable` is the cache breakpoint. See the
   // comment above the return for why the order had to change to allow it.
 ): { stable: string; volatile: string } {
@@ -5913,7 +6152,7 @@ ${assembled.alwaysText}`;
 
   const volatilePart = `
 ${hostScopeBlock(hostScope)}
-${context}${metricsContext}${statewideCatalogContext}${libraryContext}${faqContext}${collegeContext}${topicContext}${offeringsContext}${programsContext}${credentialContext}${volumeContext}${alignmentContext}${prospectiveContext}${creditContext}${assembled.conditionalText}${specialInstruction}${audienceRule}${teamGuidance}`;
+${context}${metricsContext}${statewideCatalogContext}${libraryContext}${faqContext}${collegeContext}${topicContext}${offeringsContext}${programsContext}${credentialContext}${volumeContext}${alignmentContext}${prospectiveContext}${creditContext}${assembled.conditionalText}${specialInstruction}${audienceRule}${teamGuidance}${credentialCheck}`;
 
   return { stable, volatile: volatilePart };
 }
@@ -7572,7 +7811,11 @@ Deno.serve(async (req: Request) => {
 
       // Filter topic results: show college-specific matches first, then others
       const collegeName = singleProfile.college;
-      const atCollege = topicResults.filter((r: any) => r.college === collegeName);
+      const allAtCollege = topicResults.filter((r: any) => r.college === collegeName);
+      // "Credit for my EMT for a paramedic program": the paramedic exhibits match the topic and are another person's credit.
+      const mine = asksProgramCourses(routeText) ? creditCredentials(routeText) : [];
+      const named = mine.length ? allAtCollege.filter((r: any) => mine.some((c: any) => namesCredential(r.exhibit_title, c))) : [];
+      const atCollege = named.length ? named : allAtCollege;
       const atOtherColleges = topicResults.filter((r: any) => r.college !== collegeName);
 
       if (atCollege.length > 0) {
@@ -7624,6 +7867,7 @@ Deno.serve(async (req: Request) => {
     // askedGeo anchor, so the two catalog sections agree about what "nearest"
     // means. Empty until the search_college_programs migration is applied.
     let programsContext = "";
+    let credentialCheck = "";
     if (programsResults && programsResults.length > 0) {
       programsContext = buildProgramsContext(
         programsResults, singleProfile?.college || null, askedGeo, geoMap);
@@ -7632,12 +7876,23 @@ Deno.serve(async (req: Request) => {
     // asks for courses (S318). After the program block, so the model reads
     // which programs the college awards before their lists.
     if (singleProfile?.college && asksProgramCourses(routeText)) {
-      const listRows = await fetchCollegeProgramCourses(singleProfile.college, routeText, sb);
+      // A credential named beside the program is looked up apart from it: each has its own words (see creditCredentials).
+      const credentials = creditCredentials(routeText);
+      const programText = credentials.length ? withoutCredentials(routeText, credentials) : routeText;
+      const listRows = await fetchCollegeProgramCourses(singleProfile.college, programText, sb);
       if (listRows) {
-        const reqs = await fetchCheckedRequirements(singleProfile.college, listRows, sb);
+        const [reqs, check] = await Promise.all([
+          fetchCheckedRequirements(singleProfile.college, listRows, sb),
+          credentials.length ? fetchCredentialCheck(singleProfile.college, credentials, sb) : null,
+        ]);
+        const asked = programTerms(extractTopicKeywords(programText), singleProfile.college);
+        const named = check ? asked : [];
+        // Where the check knows what the credential earns, the marks other credentials leave on the list stay out of it.
+        const settled = !!(check && check.found.some((f: any) => f.courses.size > 0));
+        const plain = settled && reqs ? new Map([...reqs].map(([k, r]: any) => [k, { ...r, display: null }])) : reqs;
         programsContext += buildProgramCoursesContext(
-          singleProfile.college, listRows,
-          expandWithSynonyms(programTerms(extractTopicKeywords(routeText), singleProfile.college)), reqs);
+          singleProfile.college, listRows, expandWithSynonyms(asked), plain as any, named);
+        if (check) credentialCheck = buildCredentialCheck(check, programsShown(listRows, expandWithSynonyms(asked), named).shown, reqs);
       }
     }
 
@@ -7911,7 +8166,7 @@ Deno.serve(async (req: Request) => {
       promptSections, liveMetrics, collegeContext, topicContext, searchMode,
       multiTurn, offeringsContext, programsContext, audienceKey ? AUDIENCE_RULES[audienceKey] : "",
       teamGuidance || "", creditContext, credentialContext, volumeContext, alignmentContext,
-      prospectiveContext, rulesOverlay, ruleReport, hostScope, statewideCatalogContext, libraryContext, faqContext);
+      prospectiveContext, rulesOverlay, ruleReport, hostScope, statewideCatalogContext, libraryContext, faqContext, credentialCheck);
 
     /* A drafting caller gets the answer doctrine REPLACED — see DRAFTING_BLOCK.
      * Appended to `volatile` on purpose: `stable` is the prompt-cache
