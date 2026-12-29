@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 532 (Dec 29, 19:02Z)
+
+- **#5780's own red check is mended:** `cobi_admin_surface.js` had a line by hand that its builder does not write; built again, `admin_tab` 190/190. New head `328fb4c6b841d2348edb0e9f57b0363da07fe839` (the merge workflow had put `main` in at 18:52Z). Low risk: it merges when `test` is green and main is not red.
+- **#5768:** `main` is merged into the branch in worktree `official`, only `cpl_pathways_roep_data.js` was in conflict; job `bmllys9i8` builds it again. Then: commit the merge, the record tests, push once, *Ready* on the new head (samples: 35479, 05601, 04288), a fresh verdict.
+- Job `br0kxt12h` posts #5781's Ready line when its `test` is green.
+
 ## NEWEST STATE, 531 (Dec 29, 19:01Z)
 
 - **#5781 is the labels' apply** (branch `claude/outcome-labels-apply-s880`, head `b0f830f1ba51e2b106c323b9a30a9dd5d7ce75b5`, worktree `plan`, high-risk). A background job posts its Ready line when `test` is green. After its merge: the run, a live count, `applied` on the receipt, then El Camino's load.
