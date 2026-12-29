@@ -1659,6 +1659,41 @@ def _():
         raise AssertionError("the plan went on: %s" % rows)
 
 
+@check("a newer read's list takes an older one's place on the same page (College of the Siskiyous): the files, the load and the cases that stop it")
+def _():
+    fix = module("reread_fix", "kb", "_outcome_reread_fix.py")
+    rec, said = json.loads(fix.read(fix.RECEIPT)), {f: fix.read(f) for f in (fix.FORWARD, fix.UNDO)}
+    assert fix.problems(rec, said) == []
+    assert [len(rec["updated"]), len(rec["deleted"]), rec["stands"]] == [11, 2, {"objective": 107, "slo": 281}]
+    # Each old list ran on into lines the course's own list does not hold, and no new list keeps a transfer line.
+    assert all(set(e["before"]["outcomes"]) - set(e["after"]["outcomes"]) for e in rec["updated"])
+    assert not [o for e in rec["updated"] for o in e["after"]["outcomes"] if o.startswith("Transfer")]
+    # A changed list, or a line the SQL lost, is caught.
+    for f in said:
+        assert fix.problems(rec, {**said, f: said[f].replace(rec["updated"][0]["before"]["fingerprint"], "0" * 32)}), f
+    other = json.loads(json.dumps(rec))
+    other["updated"][0]["after"]["outcomes"][0] += " again"
+    assert len(fix.problems(other, said)) > 1
+
+    def row(i, code, lines, kind="objective", **more):
+        return {**dict.fromkeys(fix.COLUMNS), "id": i, "college": fix.COLLEGE, "course_code": code, "outcomes": lines,
+                "fingerprint": reader.fingerprint(lines), "kind": kind, "source_url": ELUMEN_URL + code, "read_run": 1, **more}
+    filed = [row(None, "A", ["Weld."], read_run=2), row(None, "B", ["Paint."], "slo", read_run=2), row(None, "C", ["Cut."], read_run=2)]
+    p = fix.plan([row(3, "C", ["Cut."]), row(2, "B", ["Write."]), row(1, "A", ["Write.", "Weld."])], filed)
+    assert [(e["id"], e["before"]["outcomes"], e["after"]["outcomes"], e["after"]["read_run"]) for e in p["updated"]] == [
+        (1, ["Write.", "Weld."], ["Weld."], 2)], p["updated"]
+    assert [e["row"]["id"] for e in p["deleted"]] == [2] and p["stands"] == {"objective": 1}
+    for rows in ([row(1, "D", ["Write."])],                                                   # the newer read did not reach it
+                 [row(1, "A", ["Write."], maps_to=["ILO 1"])],                                # it carries a mapping
+                 [row(1, "A", ["Write."]), row(2, "A", ["Read."])],                           # two rows of one page
+                 [row(1, "A", ["Write."], fingerprint="0" * 32)]):                            # not the list it names
+        try:
+            fix.plan(rows, filed)
+        except SystemExit:
+            continue
+        raise AssertionError("the plan went on: %s" % rows)
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
