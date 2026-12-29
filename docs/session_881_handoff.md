@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 496 (Dec 29, 16:53Z)
+
+- **#5765 merged and on the site (16:50Z), told to Sam: sister-college outcomes are live (132 courses).** Later, small: the same on the College Courses list and Program Requirements; rebuild `kb/sister_outcomes.json` after the newest loads.
+- **#5771 (Exhibits) is ready** (the generated-files check ended with exit 0): it merges by itself when green. Then the live look (`#commons/lists/exhibits`, `/renamed`) and one line to Sam.
+- **#5772 (receipts of eleven loads) is open**, high-risk: `beanwy3a3` posts its Ready line when `test` is green; then COBIx.
+- **#5761 (the loader names what it holds back) met #5765 in the shared list:** main merged in by me in worktree `verify` (detached; rows 231), job `biinujx16` runs its slow test and pushes; COBIx's verdict carries over a merge of main. Then #5760 (Santa Rosa) and #5763 (Cerritos): read three beside their pages, ready.
+
 ## NEWEST STATE, 495 (Dec 29, 16:47Z)
 
 - **Receipts branch `claude/outcome-load-receipts-s880` is pushed, no pull request yet** (worktree `elumen2`): eleven load receipts with `live_read` (16:45Z, 163,532 rows), the Siskiyous repair's receipt marked `applied`, Mt. San Antonio's figure in `kb/reference/college_collection_paths.json` (1458 needed, 1165 collected). High-risk (a file under `kb/migrations/`): it needs COBIx. Active-program courses with outcomes now: Mt. San Antonio 1,165 of 1,458, Santa Barbara 1,326 of 1,397, Hancock 834 of 875, Victor Valley 753 of 842, Cabrillo 1,086 of 1,127, San Francisco 1,446 of 1,563, Coastline 478 of 502, Orange Coast 1,465 of 1,489, Diablo Valley 915 of 987, Redwoods 363 of 397, Siskiyous 280 of 282. The tracked row `hunt-courses-mtsac-slo-fetch` is closed later, with the next change to the shared list (three open pull requests touch it).
