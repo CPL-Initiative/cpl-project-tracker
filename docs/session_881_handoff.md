@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 294 (Dec 29, 00:08Z): ONE QUESTION OPEN WITH SAM, THE STUCK SITE UPDATE
+
+- **Asked Sam:** *Should I cancel the stuck site update so the next one can run?* (Pages run 52412156511 for `64cc742e3`, in *Checkout* since 23:59Z; run 52413514651 for `aca2dbe04` waits behind it and holds the switch too.) GitHub started that run, so no one cancels it before Sam's typed yes: `gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/runs/52412156511/cancel`. If it cleared by itself, the question falls away: say so.
+- **The plan for the 278 courses:** the repo's Supabase guard refused its first read, because the query used the text function `replace`. The helper stopped and told me. It writes the query as a plain read, shows with the guard's own check that it is one, and runs it once; a second refusal stops it.
+
 ## NEWEST STATE, 293 (Dec 29, 00:06Z): THE MOVES' PLAN READS THE LIVE SAVES AND OPENS ITS PULL REQUEST
 
 - **The 278 courses** (`claude/two-course-moves-s880`, `040283d7a`, rebuilt on main after #5703; 91 numbers, 205 rows, none left out). Its helper (`a9231ddf06216a6bf`) runs the one read (`scratchpad/moves_work/q.sql`, answer in `live.json`), rebuilds, opens the draft pull request, and posts the Ready line when `test` is green (COBIx reviews it: migration and `js-tests.yml`). Then a small `.apply` pull request, the receipt, one live read, the stale files.
