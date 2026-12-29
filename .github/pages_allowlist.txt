@@ -438,6 +438,8 @@ publish cpl_pathways_guide.js
 publish cpl_pathways_list.js
 publish cpl_pathways_membership_data.js
 publish cpl_pathways_roep_data.js
+publish cpl_pathways_say.js
+publish cpl_pathways_schools.js
 publish cpl_pathways_search.js
 publish cpl_pathways_sent.js
 publish cpl_pathways_way.js

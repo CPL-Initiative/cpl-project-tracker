@@ -89,8 +89,8 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
 
   // ── (c) nobody starts over ──
   p = await V.open();
-  await p.press("Start with Sierra");
-  check("(g) Start with Sierra is a step with its own address", p.at() === "#cpl-pathways/guide" && q() === "About you");
+  await p.press("Tap a few choices instead");
+  check("(g) her few choices are a step with its own address", p.at() === "#cpl-pathways/guide" && q() === "About you");
   pick(student); pick("A career"); pick(trade);
   check("(c) what was said stays in sight", /You said: A student, or thinking about college; A career; An apprenticeship or job training\./.test(body()), body());
   await p.back();
@@ -105,29 +105,29 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
   const said = say();
   go().click(); await p.settle();
   const strip = () => p.root.querySelector(".cplpw .cplpf-guide");
-  check("⭐ (c) Sierra goes along to the page she opened, in one line", strip() && /^Sierra\. .+Go on alone$/.test(txt(strip())), txt(strip()));
-  check("(c) and Ask Sierra to guide me steps aside while she is there", !p.find(/^Ask Sierra to guide me$/));
+  check("⭐ (c) Sierra goes along to the page she opened, in one line", strip() && /^Sierra\. .+Hide ?Ask$/.test(txt(strip())), txt(strip()));
+  check("(c) and Ask Sierra in the header steps aside while she is there", !p.find(/^Ask Sierra$/));
   const kept = p.rows().join();
-  await p.press("Go on alone");
-  check("⭐ (c) Go on alone takes her line away and moves nothing else", !strip() && p.rows().join() === kept && txt(p.w.document.activeElement) === "Ask Sierra to guide me", txt(p.w.document.activeElement));
-  await p.press("Ask Sierra to guide me");
-  check("⭐ (c) Ask Sierra to guide me brings her back on the same page", !!strip() && p.rows().join() === kept && p.w.document.activeElement === strip());
+  await p.press("Hide");
+  check("⭐ (c) Hide takes her line away and moves nothing else", !strip() && p.rows().join() === kept && txt(p.w.document.activeElement) === "Ask Sierra", txt(p.w.document.activeElement));
+  await p.press("Ask Sierra");
+  check("⭐ (c) Ask Sierra brings her back on the same page", !!strip() && p.rows().join() === kept && p.w.document.activeElement === strip());
   await p.back();
   check("⭐ (c) Back from the page is the suggestion as it stood", p.at() === "#cpl-pathways/guide" && q() === "Sierra suggests" && say() === said, [p.at(), body()]);
   await p.press("Start over");
   check("(c) Start over is the first question, with nothing said", q() === "About you" && !p.find("Start over") && !/You said/.test(body().replace(/You said: \.?$/, "")), body());
   await p.press("Go on alone");
   check("⭐ (c) Go on alone, in the guide, is the front page", p.at() === "#cpl-pathways" && !!p.root.querySelector(".cplpf-front"));
-  await p.press("Start with Sierra");
+  await p.press("Tap a few choices instead");
   check("(c) a guide opened again starts at the first question", q() === "About you");
   await p.back(); await p.press("Welding");
-  check("(c) a reader on their own is offered Sierra on the page, once", !strip() && p.buttons().filter((b) => /^Ask Sierra to guide me$/.test(txt(b))).length === 1);
+  check("(c) a reader on their own is offered Sierra on the page, once", !strip() && p.buttons().filter((b) => /^Ask Sierra$/.test(txt(b))).length === 1);
 
   // ── (e) the college step ──
   await p.back();
   const front = p.root.querySelector(".cplpf-front select");
   await p.choose(front, "Norco College");
-  await p.press("Start with Sierra");
+  await p.press("Tap a few choices instead");
   pick(student); pick("A career"); pick("Starting fresh");
   check("⭐ (e) the college chosen on the front page is ready", sel().value === "Norco College", sel().value);
   await p.choose(sel(), "Cerritos College");

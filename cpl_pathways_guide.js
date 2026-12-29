@@ -173,7 +173,7 @@
     V.q = F.el("h3", "cplpf-h2"); V.q.tabIndex = -1;
     V.body = F.el("div");
     V.said = F.el("p", "cplpf-said");
-    var who = F.el("div", "cplpf-guide", [F.face(), V.line, F.word("Go on alone", function () { now.go({ view: "front" }); })]);
+    var who = F.el("div", "cplpf-guide", [F.face(), V.line, F.word("Go on alone", function () { F.say.guided = false; now.go({ view: "front" }); })]);
     V.page = F.el("div", "cplpf cplpf-guided", [F.box([who, V.q, V.body, V.said])]);
   }
   // shown: the answers on screen, so a new choice after Back leaves none of the later ones behind.

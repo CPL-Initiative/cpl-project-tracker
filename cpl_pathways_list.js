@@ -94,11 +94,22 @@
       tr.setAttribute("role", "row");
       return tr;
     }
-    function door() { return t.out(C.portal, "Credit for Being You"); }
+    // The college's own page comes first; Credit for Being You serves a student still choosing (Sam, 2026-12-29).
+    function creditPage(words) {
+      var w = t.opens(t.F.word(words, function () {
+        t.P.bar({ college: t.rec.college, what: "", exhibits: [], opener: w, via: "Every course that earns credit at " + t.rec.college });
+      }), true);
+      return w;
+    }
+    function door(name) {
+      var w = creditPage(t.plain.of(short) + " credit page");
+      w.setAttribute("aria-label", w.textContent + ", for " + name);
+      return w;
+    }
     function paint() {
       var have = t.ticks(), any = have.groups.length + have.codes.length > 0, groups = any ? have.groups : t.creds.groups.slice(0, MOST), every = [], rows;
       t.F.clear(top);
-      rows = groups.map(function (g) { every = every.concat(g.codes); return row(g.name, C.brings(t, g), g.codes, door()); })
+      rows = groups.map(function (g) { every = every.concat(g.codes); return row(g.name, C.brings(t, g), g.codes, door(g.name)); })
         .concat(have.codes.map(function (c) { every.push(c); return row(t.title(c) ? t.title(c) + ", " + c : c, "Finished at " + t.rec.college + ".", [c], "Already on your record"); }));
       if (!any) top.appendChild(el("p", "none", rows.length ? (student ? "Nothing is on it yet. " : "") + "These count for the most courses here." : "Ask the college what your training and work can earn here."));
       if (rows.length) {
@@ -117,13 +128,12 @@
     paint();
     box.appendChild(top);
     var add = student ? t.opens(t.F.word("Add a course or training you have", function () { t.add(add); })) : null;
-    var open = t.opens(t.F.word("Open " + t.plain.of(short) + " credit page", function () {
-      t.P.bar({ college: t.rec.college, what: "", exhibits: [], opener: open, via: "Every course that earns credit at " + t.rec.college });
-    }), true);
+    var open = creditPage("Open " + t.plain.of(short) + " credit page");
     var find = t.listed.length ? t.opens(t.F.word("Find an online class for a course still needed", function () { t.find(find); })) : null;
     var talk = t.opens(t.F.word("Ask a counselor", function () { t.contact(talk, "counselor"); }));
     box.appendChild(el("div", "steps", [add ? t.words([add]) : null, el("h3", null, "Next steps"),
-      t.words([t.out(C.portal, "Create an account at Credit for Being You"), t.F.word("Print or save the page", t.print), open, find, talk])]));
+      t.words([open, t.F.word("Print or save the page", t.print), find, talk]),
+      el("p", "say", ["Still choosing a college? ", t.out(C.portal, "Credit for Being You"), " shows what every community college awards for what you know."])]));
     box._paint = paint;
     return box;
   }

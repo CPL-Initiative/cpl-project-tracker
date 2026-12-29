@@ -1,0 +1,100 @@
+// cpl_pathways_say.js: a sentence typed to Sierra, read into a page of CPL Pathways (Sam, 2026-12-29: "If you can allow the
+// user to add a note or questions for Sierra at each step ... sth like, I have a post cert and want to go to chaffey
+// college ... just like normal Sierra interaction but in this case you gets you to the curated view in pathways").
+//
+// read(text, know) is the whole of it, and it changes nothing:
+//   know.colleges   the College select's names
+//   know.finds      finds(words, college), how many programs and credentials carry the words there; may be missing
+// It answers { said, college, have, want }: the college named, as the select spells it; the words of what the reader has
+// already (a certificate, a license, a class, service); and the words of where they are headed (a career, a program).
+// Any of the three may be empty. The page opens on `have` first, since what a reader holds is what earns credit.
+//
+// It reads words, not meaning: Sierra answers the sentence itself, beside the page. A word that names nothing here is left
+// for her, so a page never opens on a guess.
+// Test: tests/cpl_pathways_say.test.js.
+(function () {
+  "use strict";
+  if (window.CPL_PATHWAYS_SAY) return;
+
+  function plain(s) {
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\u2018\u2019]/g, "'")
+      .replace(/\b(security|network|server|linux|cloud|a) plus\b/g, "$1+").replace(/\bmount\b/g, "mt").replace(/[^a-z0-9+/' ]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  // Whole words only. "+" ends a word too, so A+ is found and "a" is not.
+  function at(text, words) { var m = new RegExp("(^| )" + esc(words) + "(?= |$)").exec(text); return m ? m.index + m[1].length : -1; }
+
+  /* The names a reader uses for a college. Sierra is this assistant and Mission, Columbia, Skyline and Coastline are
+     everyday words, so those count only with the word College after them. */
+  var ALONE_NO = /^(sierra|mission|columbia|skyline|coastline|evergreen|desert|west|city|canyons|redwoods|sequoias|siskiyous|foothill)$/;
+  var ALSO = {
+    "mt san antonio college": ["mt sac", "mtsac", "sac mt"], "mt san jacinto college": ["msjc", "mt san jacinto"], "city college of san francisco": ["ccsf", "san francisco city college", "city college of sf"],
+    "los angeles trade technical college": ["lattc", "la trade tech", "trade tech"], "los angeles city college": ["lacc", "la city college"], "los angeles mission college": ["la mission"], "los angeles pierce college": ["pierce"],
+    "los angeles valley college": ["la valley", "lavc"], "los angeles harbor college": ["la harbor"], "los angeles southwest college": ["la southwest"], "east los angeles college": ["elac", "east la college", "east la"],
+    "west los angeles college": ["wlac", "west la college", "west la"], "long beach city college": ["lbcc", "long beach"], "pasadena city college": ["pcc", "pasadena"], "riverside city college": ["rcc", "riverside"],
+    "orange coast college": ["occ"], "santa monica college": ["smc"], "santa rosa junior college": ["srjc", "santa rosa"], "modesto junior college": ["mjc", "modesto"], "american river college": ["arc"],
+    "sacramento city college": ["sac city", "sacramento city"], "fresno city college": ["fresno city", "fresno"], "san diego mesa college": ["mesa college"], "san diego miramar college": ["miramar"], "college of the canyons": ["coc", "canyons college"],
+    "college of the desert": ["cod"], "college of the sequoias": ["cos"], "allan hancock college": ["hancock"], "san bernardino valley college": ["san bernardino", "sbvc", "valley college san bernardino"], "san joaquin delta college": ["delta college", "san joaquin delta"],
+    "diablo valley college": ["dvc"], "san diego city college": ["san diego city"], "santa barbara city college": ["sbcc", "santa barbara"], "berkeley city college": ["berkeley city"], "san jose city college": ["san jose city"], "monterey peninsula college": ["mpc", "monterey"]
+  };
+  function namesOf(college) {
+    var full = plain(college), out = [full].concat(ALSO[full] || []), short = full.replace(/ (community |junior |city |technical )?college( district)?$/, "").replace(/^college of (the )?/, "");
+    if (short && short !== full && !/ city college$/.test(full)) { out.push(short + " college"); if (!ALONE_NO.test(short)) out.push(short); }   // "Coastline College", with no Community
+    return out;
+  }
+  function collegeIn(text, colleges) {
+    var best = null;
+    (colleges || []).forEach(function (c) {
+      namesOf(c).forEach(function (n) {
+        var i = at(text, n);
+        if (i >= 0 && (!best || n.length > best.n.length)) best = { college: c, n: n, i: i };
+      });
+    });
+    return best;
+  }
+
+  // The words that say where the reader is headed. What stands before the first of them is what the reader has.
+  var HEADED = /(^| )(?:(?:i|and|but|so|we|he|she|they)(?:'d|'m| am| would)? )?(?:want|wants|wanting|would like|like to|hope|hoping|plan|planning|looking|trying|going|need|interested|thinking|become|becoming|study|studying|transfer|transferring|enroll|enrolling|go to|get into|work as|be an?)(?= |$)/;
+  var HAS = /(^| )(?:i have|i've|i got|i hold|i earned|i took|i finished|i completed|i passed|i was|i am an?|i'm an?|i served|i worked|i work|my|with an?|have an?|has an?|holds?|already have|from my)(?= |$)/;
+  var FILLER = ("many much unit units bring brings brought long cost costs a an the and or but so to at in on of for from with my your our their his her me i i'm i've i'd im ive am is are was were be been do does did can could will would should how what where when which who why if it its this that there here some any " +
+    "have has had got get gets getting hold holds earned earn took take taking finished finish completed complete passed pass served serve worked work working want wants wanting like hope hoping plan planning looking look trying try going go goes need needs interested thinking think become becoming study studying transfer transferring enroll enrolling start starting use count counts apply help please hi hello hey sierra thanks thank " +
+    "college colleges community school credit credits cpl prior learning class classes course courses program programs degree degrees major career job jobs field pathway pathways certificate certificates cert certs certification certifications certified license licenses licensed licence card cards training trained experience years year ago last already now also about into as well just really currently new old high next near nearby closest years' " +
+    "one two three four five six seven eight nine ten s t re ve ll d m").split(" ");
+  var DROP = {};
+  FILLER.forEach(function (w) { DROP[w] = true; });
+  // A number stays with the word it numbers (Firefighter 1), and a word said twice counts once.
+  function keep(text) {
+    var out = [], held = false;
+    text.split(" ").forEach(function (w) {
+      var number = /^\d{1,2}[a-z]?$/.test(w), stays = w && !DROP[w] && (!number || held);
+      if (stays) { var i = number ? -1 : out.indexOf(w); if (i >= 0) out.splice(i, 1); out.push(w); }
+      held = !!stays && !number;
+    });
+    return out;
+  }
+  /* The longest run of the words that names something: the whole phrase first, then shorter runs, the later one first,
+     since English puts the thing itself last ("journeyman electrician", "Navy corpsman"). */
+  function best(words, college, finds) {
+    if (!words.length || typeof finds !== "function") return words.join(" ");
+    for (var n = Math.min(words.length, 6); n > 0; n--) for (var i = words.length - n; i >= 0; i--) {
+      var run = words.slice(i, i + n).join(" ");
+      if ((n > 1 || run.length > 1) && finds(run, college) > 0) return run;
+    }
+    return "";
+  }
+
+  var QUESTION = /^(how|what|when|where|which|who|why|can|could|do|does|did|is|are|was|will|would|should) /;
+  function read(text, know) {
+    know = know || {};
+    var said = String(text || "").replace(/\s+/g, " ").trim(), t = plain(said), c = collegeIn(t, know.colleges), rest = c ? (t.slice(0, c.i) + " | " + t.slice(c.i + c.n.length)).replace(/\s+/g, " ").trim() : t;
+    var h = HEADED.exec(rest), has = HAS.exec(rest), head = rest, tail = "";
+    if (h && (!has || has.index < h.index)) { head = rest.slice(0, h.index); tail = rest.slice(h.index); }
+    else if (h && has) { tail = rest.slice(0, has.index); head = rest.slice(has.index); }   // "I want nursing and I have an LVN license"
+    head = head.replace(/\|/g, " "); tail = tail.replace(/\|/g, " ");
+    var college = c ? c.college : "", have = keep(head), want = keep(tail);
+    var asks = !has && !h && (/\?$/.test(said) || QUESTION.test(t));                        // "How many units can I bring?" is hers to answer
+    if (!has && !h) { want = asks && !know.finds && have.length < 2 ? [] : have; have = []; }   // bare words, "welding Cerritos", are a search
+    return { said: said, college: college, have: best(have, college, know.finds), want: best(want, college, know.finds), asks: asks };
+  }
+  window.CPL_PATHWAYS_SAY = { read: read, plain: plain, collegeIn: function (t, list) { var c = collegeIn(plain(t), list); return c ? c.college : ""; } };
+})();

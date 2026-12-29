@@ -1720,6 +1720,23 @@
     if (!(Number(e.pair_score) >= 100)) out.push(CREDIT_VERSION_UNCONFIRMED);
     return out;
   }
+  /* One line for each credential: its CPL types, then the schools whose class earns it (cpl_pathways_schools.js). Eight
+     agreements under one name read as eight repeats (Sam, 2026-12-29). Credit through another course keeps its own line. */
+  function creditGroups(exhibits) {
+    var S = window.CPL_PATHWAYS_SCHOOLS, own = exhibits.filter(function (e) { return !creditVersionOf(e); }), via = exhibits.filter(creditVersionOf);
+    function one(e) { return { name: exhibitName(e), types: exhibitType(e) ? [exhibitType(e)] : [], schools: [], exhibits: [e] }; }
+    return (S ? S.lines(own, exhibitName, exhibitType) : own.map(one)).concat(via.map(one));
+  }
+  function creditSays(g) {
+    var s = g.schools, from = s.length ? "from " + s.slice(0, -1).join(", ") + (s.length > 1 ? " or " : "") + s[s.length - 1] : "";
+    return [g.types.map(function (t, i) { return i ? t.toLowerCase() : t; }).join(" or "), from].filter(Boolean).join(", ");
+  }
+  function creditLine(g) {
+    if (creditVersionOf(g.exhibits[0])) return exhibitLine(g.exhibits[0]);
+    var row = el("li", null, g.name), says = creditSays(g);
+    if (says) row.appendChild(el("span", "k", " · " + says));
+    return row;
+  }
   function exhibitLine(e, cls) {
     var row = el("li", cls || null, exhibitName(e));
     var t = exhibitType(e);
@@ -1784,7 +1801,10 @@
     h.tabIndex = -1;
     words.appendChild(h);
     if (o.what) words.appendChild(el("span", "what", o.what));
-    var via = el("span", "via", o.url && o.via ? o.via : codes.length ? o.says || "Opened on MAP exhibit " + codes.join(", ")
+    // Three or more exhibit numbers fold to their count: a reader looks for the class, not the number.
+    var many = codes.length > 2 && !o.says && !(o.url && o.via);
+    var via = many ? el("details", "via", [el("summary", null, "Opened on " + codes.length + " MAP exhibits"), codes.join(", ")])
+      : el("span", "via", o.url && o.via ? o.via : codes.length ? o.says || "Opened on MAP exhibit " + codes.join(", ")
       : o.via || "MAP cannot open these exhibits by their codes, so the page opens on every course");
     if (!o.before) words.appendChild(via);
     var close = el("button", "cplpw-gbar-close", "Close");
@@ -1831,8 +1851,9 @@
     loadLandingPages().then(function (m) {
       if (!bar.parentNode) return;
       clearNode(frameBox);
+      var landing = m && m[normCollege(o.college)];
+      if (o.landed) o.landed(m ? getCreditUrl(landing, codes) : null);   // "" where the college has none on file, null where the read failed
       if (!m) { frameBox.appendChild(el("p", "none", "The colleges’ landing pages could not be read just now. Close this and open it again to retry.")); return; }
-      var landing = m[normCollege(o.college)];
       if (!landing) { frameBox.appendChild(el("p", "none", o.college + " has no MAP landing page on file, so there is no page to open here.")); return; }
       var f = document.createElement("iframe");
       f.src = getCreditUrl(landing, codes);
@@ -2491,7 +2512,7 @@
     tip.hidden = true;
     tip.appendChild(el("span", "h", "Exhibits with CPL for this course"));
     var list = el("ul");
-    if (exhibits.length) exhibits.forEach(function (e) { list.appendChild(exhibitLine(e)); });
+    if (exhibits.length) creditGroups(exhibits).forEach(function (g) { list.appendChild(creditLine(g)); });
     else (info.here.credentials || []).forEach(function (c) { list.appendChild(el("li", null, c)); });
     tip.appendChild(list);
     tip.appendChild(el("span", "h2", "Select to get credit on the college’s CPL page"));
@@ -2742,8 +2763,9 @@
   SIERRA_TABS["cpl-pathways"] = true;
   // A program's page offers Sierra in its own header, so the floating button, which stood over its course counts, stays off
   // it (2026-12-27). Every other view of the tab, and every other tab, keeps it.
+  // It steps aside wherever her line or her box is on the page, and returns to a list once a reader hides her line.
   function sierraFloats() {
-    var on = !wayUp();
+    var F = frame(), on = !wayUp() && !(F && (/^(front|guide)$/.test(viewUp()) || F.say.guided));
     if (SIERRA_TABS["cpl-pathways"] === on) return;
     SIERRA_TABS["cpl-pathways"] = on;
     showSierraChip();
@@ -3689,7 +3711,7 @@
     checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, online: cvcLookup,
     asks: roepAsk, name: roepTitle, learn: courseOutcomes, official: officialText, coci: fillCourseDesc, elsewhere: elsewhere,
     shared: sharedIds, transfers: transfersTo, source: outcomeSource, day: outcomeDay, sourceOf: OUT_SOURCE,
-    exhibit: { name: exhibitName, type: exhibitType, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },
+    exhibit: { name: exhibitName, type: exhibitType, groups: creditGroups, of: creditSays, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },
     // Listed on CVC, in the course's panel and on its card, once CVC's search has answered.
     listed: function (college, code, tile, box) {
       cvcLookup(college, code).then(function (hit) {
@@ -4889,7 +4911,7 @@
       maps: maps, bachelors: B ? B.programs || [] : ready ? [] : null, ladder: waysAt, colleges: colleges, listed: listed,
       reading: roepReading(), counting: counting, failed: !!roepTable.error,
       note: roepTable.error ? "The list of programs could not be read just now, so these figures are missing. Reload the page to try again." : "",
-      reviewer: !!roepSession(), go: goTo, checks: function () { openCollegeRecords("", "fail"); },
+      reviewer: !!roepSession(), go: goTo, ask: askFor, checks: function () { openCollegeRecords("", "fail"); },
       // null until the programs and the credit they count are both in, so a suggestion never counts what has not landed
       programs: function (c) { return ready && !counting && !roepReading() ? programs(c) : null; },
       carries: carries, credentials: credSet, loadCredentials: loadAdopt, creditFailed: function () { return !!adoptState.error; },
@@ -4901,6 +4923,7 @@
       },
       file: searchFile, hand: function (college, control) { var p = handFor(college, control); return p ? p.way : null; },
       grantors: function (title) { return awardedBy(title).map(function (c) { return listed(c) || c; }).sort(function (a, b) { return a.localeCompare(b); }); },
+      have: saidLast && saidLast.have && saidLast.college === pickedCollege && L.found && saidLast.have === L.q ? saidLast.have : "", countsIn: function (title) { return programsCounting(pickedCollege, title); },
       adopt: function (c, opener) { requestAdopt(pickedCollege, c, opener); }, mine: function () { return myCollege(pickedCollege); },
       review: roepSession() && pickedCollege ? collegeReview(pickedCollege) : null,
       again: function () { calmly(function () { var R = lastRender; if (R && viewUp()) render(R.root, R.data, R.live, R.dir, R.liveNote); }); }
@@ -5042,7 +5065,6 @@
     if (!L) return;
     through = to.college && (listMem.college === "" || to.college === pickedCollege) ? cameBy() : null;
     spot = to.view || "list";
-    if (spot === "front" && F) F.say.guided = false;
     pickedCollege = to.college || "";
     wayAt = to.at || ""; part = noPart();
     if (pickedCollege) shareChoice(pickedCollege);
@@ -5055,6 +5077,95 @@
     owed = !!wantPath;
     writeAddress(false, true);
     if (!to.still) arrived();
+  }
+  /* A sentence typed to Sierra (Sam, 2026-12-29: "I have a post cert and want to go to chaffey college ... in this case you
+     gets you to the curated view in pathways"). It opens the page that fits the words, what the reader has first, and asks
+     her the same sentence beside it; on a narrow window her line on that page opens her, since her bar covers the page.
+     rowsKnown: what the drawing step last held, whose lists say which of the words name something at that college. */
+  var saidLast = null;   // { said, college, have, want, key }, the last sentence, for the line that says it back
+  var rowsKnown = null;  // { colleges, programs(college) }
+  function askFor(text, from) {
+    var F = frame();
+    function run() {
+      var r = readSaid(text), college = r.college || pickedCollege, words = r.have || r.want;
+      saidLast = { said: r.said, college: college, have: r.have, want: r.want };
+      if (F) F.say.guided = true;
+      if (words || college) goTo({ college: college, words: words });
+      saidLast.key = hereKey();
+      sierraBeside();
+      if (askBeside() || !words && !college) askSierra(r.said, from);
+    }
+    loadAdopt().then(run, run);
+  }
+  // What the words name on this site: programs and credentials, at the college named or in the whole state.
+  function readSaid(text) {
+    var S = window.CPL_PATHWAYS_SAY, all = rowsKnown && rowsKnown.programs("") && adoptState.data;
+    var r = S ? S.read(text, { colleges: rowsKnown ? rowsKnown.colleges : [], finds: !all ? null : function (words, college) {
+      var test = carries(words), C = credSet(college);
+      return (rowsKnown.programs(college) || []).filter(test).length + (C ? C.here.concat(C.could).filter(test).length : 0);
+    } }) : { said: text, college: "", have: "", want: "" };
+    r.have = asTyped(r.have, text); r.want = asTyped(r.want, text);
+    return r;
+  }
+  // The words as the reader typed them: EMT, never emt.
+  function asTyped(words, text) {
+    var m = words && new RegExp(words.split(" ").map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("[^A-Za-z0-9]+"), "i").exec(text);
+    return m ? m[0] : words;
+  }
+  /* The college's programs in which a credential earns a course, most courses first: what a person who holds it asks (Sam's
+     own example, a POST certificate at Chaffey College). Read when asked, one college's records at a time: 0.4 seconds for
+     Chaffey's 192 (measured 2026-12-29). A credential is met by its common name, or by MAP's own title for it. */
+  var countsRead = {};
+  function programsCounting(college, title) {
+    var k = college + "|" + title, own = String(title).toLowerCase();
+    if (countsRead[k]) return countsRead[k];
+    countsRead[k] = roepGet("/program_requirement_records?select=control_number,program_title,award,courses:display->courses&college=eq." + encodeURIComponent(college) +
+      "&display->>courses=ilike." + encodeURIComponent('*"' + String(title).replace(/[*%_\\"]/g, "*") + '"*')).then(function (rows) {
+      return rows.map(function (r) {
+        var C = r.courses || {}, codes = Object.keys(C).filter(function (code) {
+          return ((C[code].here || {}).exhibits || []).some(function (e) { return String(e.credential || "").toLowerCase() === own || String(e.title || "").toLowerCase() === own; });
+        });
+        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), codes: codes };
+      }).filter(function (p) { return p.codes.length; }).sort(function (a, b) { return b.codes.length - a.codes.length || a.title.localeCompare(b.title); });
+    });
+    countsRead[k].catch(function () { delete countsRead[k]; });
+    return countsRead[k];
+  }
+  /* A question typed at a step goes to her with the page it was asked on, and the page stays. When it names a college, or a
+     credential or program that is not what is on screen, her line offers the page that fits, one press away. */
+  function askHere(text, from) {
+    var key = hereKey();
+    function read() {
+      var r = readSaid(text);
+      saidLast = r.college || r.have || r.want ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: key } : null;
+      sierraBeside();
+    }
+    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
+    loadAdopt().then(read, read);   // the credentials' list says which of the words name one
+  }
+  function askedOffer() {
+    var a = saidLast, words = a && (a.have || a.want);
+    if (!a || a.key !== hereKey()) return null;
+    if (a.college === pickedCollege && (!words || viewUp() === "search" && listMem.L.q === words)) {
+      return askBeside() ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
+    }
+    var at = a.college ? " at " + a.college : "";
+    return { said: a.said, label: a.have ? "See where " + words + " counts" + at : words ? "Open the pathways for \u201C" + words + "\u201D" + at : "Open " + a.college, go: function () {
+      goTo({ college: a.college, words: words }); a.key = hereKey(); sierraBeside();
+    } };
+  }
+  function hereKey() { var L = listMem.L || {}; return [viewUp(), pickedCollege, L.found ? L.q : "", L.lens, L.f, shownIdent].join("|"); }
+  function hereWords() {
+    var L = listMem.L || {}, it = shownIdent !== "none" ? shownItem : null, at = pickedCollege ? " at " + pickedCollege : "";
+    var p = it && (it.prog || it);
+    return "I am looking at " + (p ? shownTitle(p.title || p.name || "this pathway") + (p.award ? " (" + awardShort(p.award) + ")" : "") + (p.college ? " at " + p.college : at) : L.found ? "the pathways for \u201C" + L.q + "\u201D" + at : pickedCollege ? "the pathways" + at : "the pathways of every California community college") + ".";
+  }
+  function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
+  function askSierra(question, from) {
+    var B = window.CPL_SIERRA_BAR;
+    if (B && typeof B.ask === "function") { B.ask(question, from); return true; }
+    window.open("sierra/?ask=" + encodeURIComponent(question), "_blank", "noopener");
+    return false;
   }
   /* The way here, each word opening what it names as the reader left it: the front page, the search or the list of every
      college that led here, the college, and the search or the List inside it. A search's own List comes after the search. */
@@ -5087,7 +5198,7 @@
     if (at && at.tagName !== "BUTTON") at.tabIndex = -1;
     F.arriveAt(at, !!row);
   }
-  /* View as, pressed in the header; Ask Sierra or Go on alone, beside a view. */
+  /* View as, pressed in the header; Ask Sierra or Hide, beside a view. */
   function framePressed(what) {
     var F = frame(), L = lastRender;
     if (!L) return;
@@ -5106,8 +5217,9 @@
     var F = frame(), up = viewUp(), box = /^(search|college)$/.test(up) ? viewOf(up).page() : lastRender && lastRender.root.querySelector(".cplpw");
     if (!F || !box) return;
     var old = box.querySelector(".cplpf-guide");
+    if (viewUp() !== "front") sierraFloats();
     if (!F.say.guided) { if (old) box.removeChild(old); return; }
-    var strip = F.strip(sierraLine(F.say.view === "student"), old);
+    var strip = F.strip(sierraLine(F.say.view === "student"), old, { ask: askHere, offer: askedOffer() });
     if (!old) box.insertBefore(strip, box.firstChild);
   }
   function sierraLine(student) {
@@ -5491,12 +5603,14 @@
     pickedCollege = listedAs(pickedCollege) || (roepReading() ? asked : "");
     if (asked && listMem.college === asked) listMem.college = pickedCollege;
     takeWant(items);
+    function programsAt(c) { return pathwayRows(items, c ? idxsFor(c) : statewide(), dir, directory, null).filter(function (r) { return !viewOf("college") || r.kind === "roep"; }); }
+    rowsKnown = { colleges: colleges, programs: function (c) { return ready && !roepReading() && !(roepTable.index && !roepTable.counted) ? programsAt(c) : null; } };
     // The front page, Sierra's guide, a search and a college's page draw themselves, each in its own file.
     var F = frame(), up = single ? "" : viewUp();
     if (F) F.change = framePressed;
     if (up) {
       root.removeAttribute("style");
-      F.seat(root, viewOf(up).draw(viewCtx(featured, colleges, listedAs, function (c) { return pathwayRows(items, c ? idxsFor(c) : statewide(), dir, directory, null).filter(function (r) { return !viewOf("college") || r.kind === "roep"; }); })));
+      F.seat(root, viewOf(up).draw(viewCtx(featured, colleges, listedAs, programsAt)));
       sierraBeside();
       sierraFloats();
       if (arrivedCollege) { arrivedCollege = false; if (pickedCollege) shareChoice(pickedCollege); }
@@ -6189,7 +6303,7 @@
     // the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var views = 3, pages = 3, left = 8;
+      var views = 3, pages = 5, left = 10;
       function landed() { if (!--left) next(); }
       function drawn() { if (viewUp()) { render(root, data, null, null, null); rendered = true; } }
       // The front page and the guide stand on their own three files; the other views' files are asked for beside them.
@@ -6204,6 +6318,8 @@
       window.CPL_TABS.loadScript("cpl_pathways_front.js", "CPL_PATHWAYS_FRONT", viewLanded);
       window.CPL_TABS.loadScript("cpl_pathways_guide.js", "CPL_PATHWAYS_GUIDE", viewLanded);
       window.CPL_TABS.loadScript("cpl_pathways_way.js", "CPL_PATHWAYS_WAY", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_schools.js", "CPL_PATHWAYS_SCHOOLS", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_say.js", "CPL_PATHWAYS_SAY", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_search.js", "CPL_PATHWAYS_SEARCH", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_college.js", "CPL_PATHWAYS_COLLEGE", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);
