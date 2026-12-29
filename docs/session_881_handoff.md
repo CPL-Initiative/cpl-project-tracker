@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 323 (Dec 29, 02:00Z): THE CHECKPOINT IS GOING IN; THE NEXT FOUR COLLEGES ARE NEXT
+
+- **#5710** is ready (`cdfa67b50f9cd8747579b1d597972e4adfde9608`), low-risk, and merges by itself on a green `test`. **Vault 1132 merged 02:00Z.** The three memory rows are filed. That ends the eighth checkpoint; count Rule 9 again from #5710.
+- **Next for a new helper:** the four colleges with 41 programs each and no catalog record (Glendale by `route=slow`, Golden West, Los Angeles Southwest, San Diego Continuing Education). Copy the shape of `scratchpad/briefs/missing_records_2.md` (Mt. San Antonio and Ohlone), name a free worktree (`verify` or `official`), a fresh branch, and file names of its own.
+- **Waiting for hand-backs:** `a25d2bb85b202377f` (the phone fault's pull request, five pictures by the one rule, then the graduate-degree fix); `a96a5ab767606f879` (the list; its batch files were rebuilt at 01:54Z, so it is near its end), then I read 91 to 120 with `my_read2.py`.
+- **Open with Sam:** the adult ed and noncredit question alone.
+
 ## NEWEST STATE, 322 (Dec 29, 01:59Z): THE REQUEST'S EVIDENCE PAGE IS DRAWN; PICTURES GO TO SAM ONCE THEY SHOW ONE RULE
 
 - **Told to Sam at about 01:58Z:** all 278 courses are on their new cards; the chips are live with all three kinds; the nurse practitioner fault is being looked into.
