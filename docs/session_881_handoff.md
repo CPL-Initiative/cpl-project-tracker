@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## SAM, typed Dec 29, about 6:24 AM PT (14:24Z), A LEAD FOR THE MISSING OUTCOMES
+
+- *"Great job adding all the new courses and outcomes. Thanks for the examples of the entries taken out. All look good but question about Madera's...did you remove the courses because you don't have objectives or outcomes or just hold them for follow-up? Madera is state center district; I wonder if they share courses with fcc or Clovis or Reedley?"*
+- **Answered:** no course was removed, only form wording filed as outcomes; the 20 had no follow-up row, which I own and file next.
+- **Measured (14:29Z):** Madera and Reedley share 409 course codes; 233 descriptions are 90% alike or more, 160 word for word (Clovis 271, 71, 40; Fresno City 228, 11, 3). Of the 20 courses 15 have outcomes at a sister college: 14 at Reedley (BA 27, ESL 313G, 313LS, 314G, 314LS, 315G, 315LS, ETHNST 32, LING 10, LING 11, PHYS 4C, POLS 110, POLS 24, POLS 5; for the LING two Clovis's description is the identical one) and PE 27 at Fresno City (description 33% alike: not a match). None: BA 19V, CRIM 19V, MFGT 19V, LVN 102, LVN 122.
+- **How far a matching description means matching outcomes** (every outcome 85% alike or more): Reedley 75 of 98 where the description is word for word, 25 of 39 at 90 to 99%, 56 of 131 under 90. Scripts `$S/door/sccd.py`; data in the tool-results folder.
+- **PLAN (told to Sam):** (1) the tracked row for the 20 with these leads; (2) show the sister college's outcomes on those Madera courses, labeled as that college's, with the measured confidence, until Madera prints its own; Sam sees one first; (3) measure the same for every district with more than one college (Active-program courses without outcomes whose sister college holds the same code, a near-identical description and outcomes): perhaps the largest untried source left.
+
 ## NEWEST STATE, 457 (Dec 29, 14:23Z): THE READER'S FIX IS DONE, ITS WIDER TESTS RUN; #5756 MERGED
 
 - **Branch `claude/small-outcome-fixes-s880`**: 65 of 65 checks pass; committed here, the push waits for the wider tests and the generated-files check (`$S/req_obj/all.sh`, output bmsrc2e6e). Then: push, open the pull request with `$S/posts/pr_reader.md`, label `cobix-review`, ready.
