@@ -1,0 +1,336 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "19692",
+ "shape": "degree",
+ "title": "Retail Management and Merchandising",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3306&print",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 15,
+   "codes": [
+    "ACCT10A",
+    "ACCT1A",
+    "BUS18A",
+    "BUS18B",
+    "BUS19",
+    "BUS20",
+    "BUS21",
+    "BUS22",
+    "BUS23",
+    "BUS24",
+    "BUS30",
+    "BUS31",
+    "BUS36",
+    "BUS60",
+    "BUS8"
+   ],
+   "flagged": [
+    "ACCT10A",
+    "ACCT1A",
+    "BUS18A",
+    "BUS18B",
+    "BUS19",
+    "BUS20",
+    "BUS21",
+    "BUS22",
+    "BUS23",
+    "BUS24",
+    "BUS30",
+    "BUS31",
+    "BUS36",
+    "BUS60",
+    "BUS8"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     45.0,
+     52.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     34.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": [
+     8.0,
+     15.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Retail Management and Merchandising, AS",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "San Joaquin Delta College Associate Degree General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 27,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate a strong base of knowledge and skills that will serve as a foundation for further study and/or pursuit of a career.",
+    "Analyze elements of the retail strategy, marketing, professional selling, financial management in order to lead strategies in merchandise management. This involves working closely with the members of the supply chain to accurately forecast trends, plan stock levels and monitor performance.",
+    "Demonstrate knowledge in the fundamentals of how to plan and direct the work of the organization, set policy, implement legal regulations, establish channels of communication, and evaluate the work performance of others."
+   ],
+   "careers": [],
+   "degree_total_minimum": true,
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Major Requirements - Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "BUS 24",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Major Requirements - Restricted Electives: Area A",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "BUS 8",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 18A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 18B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 19",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Major Requirements - Restricted Electives: Area B",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "ACCT 1A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ACCT 10A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 22",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 23",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 30",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 31",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 36",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 60",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page lets the student choose one of two general education patterns, the college's own (27 units) or Cal-GETC (34 units); ge_units holds the two printed figures.",
+   "The page prints 'Minimum Degree Units Required: 60' and asks for a grade of C or better in every course of the major."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_11",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3306&print",
+  "retrieved": "2026-12-29 07:34-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the state's title and award, 'Retail Management and Merchandising, AS'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-11-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553591264 and 52560832965",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "5df8caad2f37205c8ded7b933ebb0efc5f22bed76e0642a144face0c784628e6",
+  "parser_notes": [
+   "the program's own page: 3 lists, 15 courses and 3 outcomes"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

@@ -205,14 +205,16 @@
         "units": null,
         "units_max": null,
         "catalog_addition": true,
-        "together": "footnote 1"
+        "together": "footnote 1",
+        "together_units": null
        },
        {
         "code": "CISW 370",
         "units": null,
         "units_max": null,
         "catalog_addition": true,
-        "together": "footnote 1"
+        "together": "footnote 1",
+        "together_units": null
        }
       ],
       "catalog_addition": true
@@ -227,14 +229,16 @@
         "units": null,
         "units_max": null,
         "catalog_addition": true,
-        "together": "footnote 2"
+        "together": "footnote 2",
+        "together_units": null
        },
        {
         "code": "CISW 304",
         "units": null,
         "units_max": null,
         "catalog_addition": true,
-        "together": "footnote 2"
+        "together": "footnote 2",
+        "together_units": null
        }
       ],
       "catalog_addition": true
@@ -295,11 +299,11 @@
   "handoff": {
    "branch": "claude/missing-records-11-s880",
    "folder": "kb/college_reads",
-   "reads": "college-page-read run 52553591264",
+   "reads": "college-page-read runs 52553591264 and 52560832965",
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "7278c291754f48b26a6128d602591d173f1a97c2be392dc787d4002f3e7e41c1",
+  "staged_sha256": "246566c707fcc6a35252d82b7c00f94174caba0aed00198bb0e5d38cf1964d41",
   "parser_notes": [
    "the program's own section, PDF pp.277-278; one list"
   ],
