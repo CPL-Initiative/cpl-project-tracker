@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 365 (Dec 29, 06:19Z): #5722 MERGED, ITS 13 RECORDS LOADING; ONE ASK SIERRA IS #5726; THE NEXT FOUR COLLEGES ARE WITH A HELPER
+
+- **#5722 merged 06:13:56Z.** The load of the 13 runs from `scratchpad/missing4/load13.sh` (dispatch, wait, receipt). Then: one live SELECT, `python3 kb/_build_roep_display.py` on a clean branch (the page file alone in its own pull request), and the display step for the 57 (`-f "inputs[step]=display" -f "inputs[extract]=0"`).
+- **A new helper** (started 06:19Z) reads Santa Barbara, Orange Coast, Saddleback and College of the Desert, 148 programs: worktree `official`, branch `claude/missing-records-5-s880`, brief `scratchpad/briefs/missing_records_4.md` (copy in `docs/session_881_files/`). It opens a draft pull request, loads nothing.
+- **#5726** (one *Ask Sierra* on a screen; `sierra/sidebar.js`; low-risk, ready, head `c3c8ee208`): a page of ours framed in another of ours brings no button. Seen in a real browser at 1,440 and 390 pixels: two before, one after. This was the mend adult ed waited for. Script: `scratchpad/adulted/step.js before|after <width> <height>`.
+- **Adult ed** (worktree `plo`, rebased at `dd83d4d3f`, not pushed): left before Sam's yes: "more could be added" on the credentials line and lens (`cpl_pathways.js:5830`, `5921`), then the full run of its tests.
+- #5724 is clean and merges by itself; #5725 stays a draft until tonight's site build has ended.
+
 ## NEWEST STATE, 364 (Dec 29, 06:10Z, after the 39th compact): THE DRAFTS ARE UP AS #5725; THE ADULT ED MEND IS IN HAND
 
 - Re-grounded; the line on #3358 is comment 8176331927 (39th). Main is green (`a38916867`). No new typed word from Sam; the two-part question is still open (no nagging).
