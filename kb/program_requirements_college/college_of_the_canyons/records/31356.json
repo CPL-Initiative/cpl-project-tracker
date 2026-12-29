@@ -1,0 +1,258 @@
+{
+ "college": "College of the Canyons",
+ "control_number": "31356",
+ "shape": "adt",
+ "title": "Physics",
+ "award": "A.S. T Degree",
+ "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=3",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 6,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "CMPSCI111",
+    "CMPSCI235",
+    "CMPSCI236",
+    "MATH211X",
+    "MATH214",
+    "MATH215"
+   ],
+   "flagged": [
+    "CMPSCI111",
+    "CMPSCI235",
+    "CMPSCI236",
+    "MATH211X",
+    "MATH214",
+    "MATH215"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    38.0,
+    39.0
+   ],
+   "stated": [
+    38.0,
+    39.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Associate in Science for Transfer Degree: Physics 2.0",
+   "measure": "units",
+   "total_units": {
+    "min": 38,
+    "max": 39
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Reason conceptually and logically about physical phenomena using scientific models involving the fundamental physics principles of kinematics, kinetics, energy conservation, electromagnetism, thermodynamics, optics, and modern physics.",
+    "Utilize appropriate instruments to measure and examine examples of physics phenomena and relate the results of experimental data to the concepts discussed in the lecture portion of the class."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Program Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PHYSIC-220",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIC-221",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYSIC-222",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH-211",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MATH-211X",
+        "units": 6,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH-212",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH-213",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH-214",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH-215",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus three units from the following",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CMPSCI-111",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CMPSCI-235",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CMPSCI-236",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog's addendum prints the degree; the catalog itself prints no section for it.",
+   "The section says a transfer degree takes 60 semester units that include Cal-GETC. The words are the same for every transfer degree, and no units are printed for Cal-GETC, so the degree's total is left out."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_7",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-Addendum-508.pdf#page=3",
+  "retrieved": "2026-12-28 22:46 PT",
+  "match_confidence": 75,
+  "match_why": "same award (A.S.-T) and the only physics transfer degree on both sides; the addendum's title is Physics 2.0, the state's is Physics",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-6-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read run 52466978463",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "fdc910ef6ef3bc804f50d7ab55ae778cd46e043e5b3ccdc2124de5fdd41e502d",
+  "parser_notes": [
+   "2 lists of the program's own section, 12 course rows"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (6 listed)"
+ }
+}

@@ -48,9 +48,20 @@ A FOURTH BATCH (S880, the same ask at the next two colleges). MISSING_2 holds th
 Antonio (45) that had no record and that the 2026-27 catalog prints. All 93 carry their verdict in
 kb/reference/programs/catalog_check_round_s880b_2026-12-28.json.
 
-A FIFTH BATCH (S880, the same ask at the next four colleges). MISSING_3 holds the programs of Golden West, Los Angeles
-Southwest, Glendale and San Diego Continuing Education (41 each) that had no record and that the 2026-27 catalog prints.
-All 164 carry their verdict in kb/reference/programs/catalog_check_round_s880c_2026-12-29.json.
+A FIFTH BATCH (S880, the same ask at the next two colleges). MISSING_3 holds the programs of Golden West and Los Angeles
+Southwest (41 each) that had no record and that the 2026-27 catalog prints. All 82 carry their verdict in
+kb/reference/programs/catalog_check_round_s880c_2026-12-29.json.
+
+A SIXTH BATCH (S880, the same ask at two more colleges). MISSING_4 holds the programs of San Diego College of Continuing
+Education (41) that had no record and that its 2026-27 catalog prints. Glendale's catalog prints none of its 41 under their
+own title and award, so it has no record here. All 82 carry their verdict in
+kb/reference/programs/catalog_check_round_s880d_2026-12-29.json.
+
+THE BATCHES MISSING_6 AND MISSING_7 (S880, the same ask at four more colleges). MISSING_6 holds the programs of Pasadena
+and San Jose City (33 each) that had no record and that their 2026-27 catalogs print, and MISSING_7 those of College of
+the Canyons (30) and Shasta (29). All 125 carry their verdict in kb/reference/programs/, in
+catalog_check_round_s880f_2026-12-29.json and catalog_check_round_s880g_2026-12-29.json. Their records are read again,
+word for word, by tests/missing_records_s880f_test.py and tests/missing_records_s880g_test.py.
 
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest
@@ -59,8 +70,8 @@ file is there it is read first, so a batch filed again takes its newer words.
 
 A FAILED EARLIER READ, REPLACED BY NAME (S880). A number a read already filed is refused. The one exception is a number
 the staged batch.json names under "replaces" ({"golden_west": ["18418"]}) whose committed file is an empty read: no course
-list, no outcome, nothing a load would post (empty_read). What it held goes into the manifest's replaced[] (before, every
-field but the name of the model that read it), with before_sha256 of the file as git keeps it.
+list, no outcome of the program or of a course, and no career (empty_read). The whole file goes into the manifest's
+replaced[] (before), with before_sha256 of the file as git keeps it, so it can be written back as it was.
 
 TWO THINGS THE FILER DOES TO A STAGED RECORD, each named on the record (hand_filed.filed_changes) and printed:
   bare alternatives   an alternative staged as a bare code ("MATH 1AH") is written as the record shape's object
@@ -104,8 +115,14 @@ MATCHES = "hand_filed_20261215_matches"
 MISSING = "hand_filed_20261228_missing"
 # The ones of Ohlone's 48 and Mt. San Antonio's 45 missing programs whose current catalog prints them (S880).
 MISSING_2 = "hand_filed_20261228_missing_2"
-# The ones of Golden West's, Los Angeles Southwest's, Glendale's and San Diego Continuing Education's 41 each (S880).
+# The ones of Golden West's and Los Angeles Southwest's 41 missing programs each whose current catalog prints them (S880).
 MISSING_3 = "hand_filed_20261229_missing_3"
+# The ones of San Diego College of Continuing Education's 41 missing programs whose current catalog prints them (S880).
+MISSING_4 = "hand_filed_20261229_missing_4"
+# The ones of Pasadena's and San Jose City's 33 missing programs each whose current catalog prints them (S880).
+MISSING_6 = "hand_filed_20261229_missing_6"
+# The ones of College of the Canyons' 30 and Shasta's 29 missing programs whose current catalog prints them (S880).
+MISSING_7 = "hand_filed_20261229_missing_7"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}
 # A manifest of the same shape that another script files and checks (kb/_program_requirements_staged_rounds.py).
@@ -227,9 +244,12 @@ def hand_filed_record(staged: dict, staged_sha: str, batch: str = BATCH, cfg: di
 
 
 def empty_read(prior: dict) -> bool:
-    """A committed read that holds nothing to lose: no course list and no outcome, and no hand has filed it since."""
+    """A committed read that holds nothing to lose: no course list, no outcome of the program or of a course and no career,
+    and no hand has filed it since."""
     rec = prior.get("record") if isinstance(prior.get("record"), dict) else {}
-    return not prior.get("hand_filed") and not rec.get("blocks") and not ((rec.get("program") or {}).get("outcomes") or [])
+    program = rec.get("program") or {}
+    return not (prior.get("hand_filed") or rec.get("blocks") or rec.get("course_outcomes") or program.get("outcomes")
+                or program.get("careers"))
 
 
 def summary_rows(src_dir: str, batch: str) -> list[dict] | None:
@@ -245,7 +265,7 @@ def summary_rows(src_dir: str, batch: str) -> list[dict] | None:
 def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> dict:
     """File every staged record under src_dir/<slug>/records/ into dest_dir/<slug>/records/, and return the
     manifest. A control number a read already filed is refused, with its reason, and nothing of it is written, except
-    one the staged batch.json names under "replaces" whose file is an empty read (the manifest keeps what it held)."""
+    one the staged batch.json names under "replaces" whose file is an empty read (the manifest keeps it whole)."""
     cfg = staged_batch(src_dir, batch)
     plan, refused, staged_keys, replaced = {}, [], set(), []
     kept_before = {}     # a batch filed again carries what its first filing replaced
@@ -268,10 +288,13 @@ def file_batch(src_dir: str, dest_dir: str = COLLEGE_DIR, log=print, batch: str 
             if (prior.get("hand_filed") or {}).get("batch") == batch:
                 pass     # this batch's own file, filed again
             elif cn in (cfg["replaces"].get(slug) or ()) and empty_read(prior):
-                before = {"slug": slug, "control_number": cn, "why": "an empty read (run %s): no course list and no outcome"
-                                                                     % prior.get("extracted_run"),
+                kept = {k: v for k, v in prior.items() if k != "model"}   # the name of the program that read it stays in git alone
+                before = {"slug": slug, "control_number": cn,
+                          "why": "an empty read (run %s): no course list, no outcome and no career" % prior.get("extracted_run"),
                           "before_sha256": hashlib.sha256(before_text.encode("utf-8")).hexdigest(),
-                          "before": {k: v for k, v in prior.items() if k != "model"}}
+                          "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+                          "kept_sha256": hashlib.sha256((json.dumps(kept, ensure_ascii=False, indent=1) + "\n").encode("utf-8")).hexdigest(),
+                          "before": kept}
                 log("replace %s %s: %s" % (slug, cn, before["why"]))
             else:
                 why = "a read already filed %s (run %s)" % (cn, prior.get("extracted_run"))

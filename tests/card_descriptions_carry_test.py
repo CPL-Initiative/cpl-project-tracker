@@ -96,6 +96,15 @@ check("2j it takes the text of a course on the card now, the card's own first", 
       == ["Another text.", "Merged text."] and [(r["id"], r["before"]["description"]) for r in got] == [("WELD M1", "Welding fundamentals."), ("WELD M2", "Welding fundamentals.")],
       (cards, got))
 check("2k a card with no other text, or whose text is right, keeps it", cards["WELD M3"]["description"] == cards["WELD M4"]["description"] == "Welding fundamentals.", cards)
+# 2m. One odd course never speaks for the card: the text comes from a course with its commonest title when one has a text (S880).
+ODD = {"HORT M1": [("A", "CCC6"), ("B", "CCC7"), ("C", "CCC8")], "HORT M2": [("A", "CCC6"), ("B", "CCC9")]}
+TEXT = {"CCC6": "Skills for the winter season, with an internship and a much longer text than the other two.", "CCC7": "Plant growth and propagation.", "CCC8": "Plant growth."}
+NAMES = {"HORT M1": {"CCC6": "Environmental Horticulture Winter Skills", "CCC7": "Principles of Horticulture II", "CCC8": "PRINCIPLES OF HORTICULTURE 2"},
+         "HORT M2": {"CCC6": "Winter Skills", "CCC9": "Principles of Horticulture II"}}
+horts = {k: {"description": "The text of a course that left."} for k in ODD}
+CD.refill(horts, list(ODD), {}, ODD, TEXT, frozenset(), {}, NAMES)
+check("2m the commonest title's course is read before a longer odd one; where none has a text, any course on the card is",
+      [horts["HORT M1"]["description"], horts["HORT M2"]["description"]] == ["Plant growth and propagation.", TEXT["CCC6"]], horts)
 said = ""
 try:
     CD.refill(cards, ["WELD M4", "WELD 100"], MOVED, HERE, COCI, ACT, {})

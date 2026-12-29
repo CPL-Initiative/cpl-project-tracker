@@ -218,6 +218,12 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("(l) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_search.js"));
   p.w.close();
 
+  { // (z) a grouped pathway that COCI prints in capitals reads in title case, its awards too, and a mixed title stays (S880)
+    const file = { colleges: ["Cuesta College"], levels: ["degree"], rows: [[0, "p1", "AVIATION MAINTENANCE TECHNOLOGY", [[0, "1", "AVIATION MAINTENANCE TECHNOLOGY", []]]], [0, "p2", "Liberal Arts: Health and Wellness", [[0, "2", "HVACR", []]]]] };
+    const got = S.waysIn(file, "Cuesta College");
+    check("⭐ (z) a grouped pathway in capitals reads in title case, and so do its awards", got[0].title === "Aviation Maintenance Technology" && got[0].stops[0].title === "Aviation Maintenance Technology", got[0]);
+    check("(z) a mixed title and a trade's initials stay as printed, and the file keeps COCI's print", got[1].title === "Liberal Arts: Health and Wellness" && got[1].stops[0].title === "HVACR" && file.rows[0][2] === "AVIATION MAINTENANCE TECHNOLOGY", got[1]);
+  }
   let bad = 0;
   for (const [n, ok, why] of results) { if (!ok) bad++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 900) : "")); }
   console.log("\n" + (results.length - bad) + "/" + results.length + " checks passed: a search of CPL Pathways");

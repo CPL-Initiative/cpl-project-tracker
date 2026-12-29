@@ -267,7 +267,8 @@ def recall(college):
 print("the self-recall over every committed record")
 for college, want_pass, want_collect in (
         (SBVC, ["40833", "41756"], []),
-        (SJCC, ["06185", "06202", "18921", "22220", "22237", "32214", "38113", "38498", "39391", "41473", "44596"],
+        # 06188 is S880's (batch _missing_6): the state's list of it names ACCTG 020 as 'AccountingAC'.
+        (SJCC, ["06185", "06188", "06202", "18921", "22220", "22237", "32214", "38113", "38498", "39391", "41473", "44596"],
          ["08859", "32078"]),
         (SOLANO, ["06555", "08337", "19450", "30678", "35213", "43144"], ["42041"])):
     to_pass, to_fail, collectable = recall(college)

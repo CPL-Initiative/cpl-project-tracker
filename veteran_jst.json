@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-29T04:53:55.787532+00:00",
+  "scraped_at": "2026-12-29T07:07:08.690133+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
@@ -135,6 +135,11 @@
       "jst": 437,
       "star": true
     },
+    "Santa Ana College": {
+      "vets": 392,
+      "jst": 399,
+      "star": true
+    },
     "Modesto Junior College": {
       "vets": 223,
       "jst": 173,
@@ -143,11 +148,6 @@
     "Barstow Community College": {
       "vets": 103,
       "jst": 186,
-      "star": true
-    },
-    "Santa Ana College": {
-      "vets": 392,
-      "jst": 399,
       "star": true
     },
     "Mt. San Jacinto College": {

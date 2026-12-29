@@ -19,8 +19,8 @@ Each section pins one failure mode of the S811 changes, on fixtures in a scratch
      lists and no staged record covers are left out with their reason, and the first batch's rows keep their batch;
  10. the list of batches is the manifests on disk (S880; COBIx on #5700), so no batch is left out of --check --all, and
      a new batch says its own hand run and handoff in its staged folder;
- 11. a number an earlier read filed is refused, unless the staged folder names it and its file is an empty read, and the
-     manifest then keeps what that file held (S880).
+ 11. a number an earlier read filed is refused, unless the staged folder names it and its file is an empty read: no course,
+     no outcome of the program or of a course and no career. The manifest then keeps that file whole (S880; COBIx on #5716).
 
 Run from repo root: python3 tests/program_requirements_hand_filed_s811_test.py
 """
@@ -330,7 +330,7 @@ finally:
 # ── 10. the list of batches is the manifests ──────────────────────────────────
 on_disk = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(HF.COLLEGE_DIR, "hand_filed_*.json"))}
 check(set(HF.BATCHES) == on_disk - set(HF.ELSEWHERE) and set(HF.ELSEWHERE) <= on_disk
-      and {HF.BATCH, HF.MATCHES, HF.MISSING, HF.MISSING_2, HF.MISSING_3} <= set(HF.BATCHES),
+      and {HF.BATCH, HF.MATCHES, HF.MISSING, HF.MISSING_2, HF.MISSING_3, HF.MISSING_4, HF.MISSING_6, HF.MISSING_7} <= set(HF.BATCHES),
       "every manifest on disk is a batch the filer lists, or one another script files: %r" % sorted(on_disk ^ set(HF.BATCHES)))
 check(all(HF.BATCHES[b]["handoff"] == json.load(open(HF.manifest_path(b)))["handoff"] for b in HF.BATCHES),
       "a batch's handoff is its manifest's own")
@@ -343,11 +343,15 @@ try:
     for d in (src, dest):
         os.makedirs(os.path.join(d, "t_college", "records"))
     at = lambda d, cn: os.path.join(d, "t_college", "records", "%s.json" % cn)
-    EMPTY = {"college": "T College", "model": "m", "extracted_run": "38748828247", "record": {"program": {"outcomes": []}, "blocks": []}}
-    HOLDS = dict(EMPTY, record={"program": {"outcomes": []}, "blocks": [{"courses": [{"code": "MATH 1"}]}]})
-    SAYS = dict(EMPTY, record={"program": {"outcomes": ["Add."]}, "blocks": []})
+    EMPTY = {"college": "T College", "model": "m", "extracted_run": "38748828247",
+             "record": {"program": {"outcomes": [], "careers": []}, "blocks": [], "course_outcomes": []}}
+    HOLDS = dict(EMPTY, record=dict(EMPTY["record"], blocks=[{"courses": [{"code": "MATH 1"}]}]))
+    SAYS = dict(EMPTY, record=dict(EMPTY["record"], program={"outcomes": ["Add."], "careers": []}))
     HAND = dict(EMPTY, hand_filed={"batch": HF.BATCH})
-    before = {"00001": EMPTY, "00002": EMPTY, "00003": HOLDS, "00004": SAYS, "00005": HAND}
+    WORK = dict(EMPTY, record=dict(EMPTY["record"], program={"outcomes": [], "careers": ["Surveyor"]}))
+    EACH = dict(EMPTY, record=dict(EMPTY["record"], course_outcomes=[{"code": "MATH 1", "outcomes": ["Add."]}]))
+    before = {"00001": EMPTY, "00002": EMPTY, "00003": HOLDS, "00004": SAYS, "00005": HAND, "00006": WORK, "00007": EACH}
+    LEFT = sorted(set(before) - {"00001"})
     for cn, prior in before.items():
         with open(at(dest, cn), "w") as fh:
             json.dump(prior, fh, indent=2)
@@ -361,7 +365,7 @@ try:
     except ValueError as e:
         check(HF.STAGED_BATCH in str(e) and NEW in str(e), "a new batch with no batch.json is refused, by name: %s" % e)
     ask = {"extracted_run": "20990101", "handoff": {"branch": "claude/t", "by": "a reader", "filed_by": "a filer"},
-           "replaces": {"t_college": ["00001", "00003", "00004", "00005"]}}
+           "replaces": {"t_college": ["00001"] + LEFT[1:]}}
     for lost in ("branch", "by", "filed_by"):
         with open(os.path.join(src, HF.STAGED_BATCH), "w") as fh:
             json.dump(dict(ask, handoff={k: v for k, v in ask["handoff"].items() if k != lost}), fh)
@@ -377,15 +381,15 @@ try:
     now = json.load(open(at(dest, "00001")))
     kept = one["replaced"][0]
     check([r["control_number"] for r in one["colleges"]["t_college"]["records"]] == ["00001"] == [r["control_number"] for r in one["replaced"]]
-          and kept["before"] == {k: v for k, v in EMPTY.items() if k != "model"} and "38748828247" in kept["why"]
+          and kept["before"] == {k: v for k, v in json.loads(was["00001"]).items() if k != "model"} and json.loads(was["00001"]) == EMPTY and "38748828247" in kept["why"]
           and kept["before_sha256"] == hashlib.sha256(was["00001"].encode("utf-8")).hexdigest() and any("replace t_college 00001" in x for x in said),
-          "an empty read named in the staged folder is replaced, printed, and what it held is kept: %r" % said)
+          "an empty read named in the staged folder is replaced, printed, and its file is kept, less the name of its reader: %r" % said)
     check(now["hand_filed"]["batch"] == NEW and now["hand_filed"]["replaces"] == {k: kept[k] for k in ("why", "before_sha256")},
           "the new record says what it replaced")
-    check(sorted(r["control_number"] for r in one["refused"]) == ["00002", "00003", "00004", "00005"]
-          and all("already filed" in r["why"] for r in one["refused"])
-          and all(open(at(dest, cn)).read() == was[cn] for cn in ("00002", "00003", "00004", "00005")),
-          "refused, and left as it was: an empty read no one named, a read with a course list, one with an outcome, a hand-filed one")
+    check(sorted(r["control_number"] for r in one["refused"]) == LEFT and all("already filed" in r["why"] for r in one["refused"])
+          and all(open(at(dest, cn)).read() == was[cn] for cn in LEFT),
+          "refused, and left as it was: an empty read no one named, a read with a course list, an outcome, a career or a course's "
+          "own outcomes, and a hand-filed one")
     with open(os.path.join(dest, "%s.json" % NEW), "w") as fh:
         json.dump(one, fh)
     two = HF.file_batch(src, dest, log=said.append, batch=NEW)

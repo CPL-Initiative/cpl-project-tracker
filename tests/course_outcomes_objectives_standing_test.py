@@ -692,6 +692,10 @@ READERS = {
     "kb/_build_exhibit_slo_neighbors.py": "kind=eq.slo",
     "kb/_mid_outcomes_compare.py": "keys on kind",
     "kb/_commons_data_live.py": "counts by kind",
+    "kb/_outcome_headings_fix.py": "either kind, each row changed under its own kind: a heading leaves SLO and objective "
+                                   "lists alike (S880)",
+    "kb/_outcome_page_words_fix.py": "either kind, each row changed under its own kind: a page's own word leaves SLO and "
+                                     "objective lists alike (S880)",
     "scripts/queue_status.py": "o.kind = 'slo'",
 }
 TABLE_READ = re.compile(r"course_outcomes\?|from (public\.)?course_outcomes\b|\"course_outcomes\", OUTCOMES_QS", re.I)

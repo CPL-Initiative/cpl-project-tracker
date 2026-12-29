@@ -1,0 +1,2356 @@
+{
+ "round": "catalog-check-s880d-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Glendale Community College and San Diego College of Continuing Education (41 each) that held no catalog record on 2026-12-29 (the database's list, read at 02:00 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, deleted or suspended the program, or its 2025-26 catalog printed it and neither this catalog nor the college's site does (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog); set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or a general education certificate retired for Cal-GETC (bar 0)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title prints once as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Glendale's verdicts close no tracked row: 11180 stays on hunt-programs-glendale-11180-page-belongs-to-39406-s819 (Sam, 2026-12-16). San Diego College of Continuing Education's verdicts and the load of its batch close no tracked row.",
+ "colleges": {
+  "Glendale Community College": {
+   "slug": "glendale_community",
+   "programs": 41,
+   "catalog": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf",
+   "index_read": "the catalog's PDF, 'Standard 2026-2027 Catalog': its 259 program headings (PDF pp.73-337), and all 1,116 pages for every title. No program heading prints past p.337, where the course descriptions begin"
+  },
+  "San Diego College of Continuing Education": {
+   "slug": "san_diego_of_continuing_education",
+   "programs": 41,
+   "catalog": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf",
+   "index_read": "the catalog's PDF, printed whole: its table of contents (PDF pp.9-10), its 114 certificate headings (pp.43-81), its course descriptions (pp.82-134) and its index (pp.139-143)"
+  }
+ },
+ "reads": [
+  {
+   "run": "52430618297",
+   "plan": [
+    "kb/college_reads/glendale_community_missing_programs_s880.json"
+   ],
+   "college": "Glendale Community College",
+   "url": "https://catalog.glendale.edu/programs",
+   "sha256": "419f031a1782b609",
+   "how": "The online catalog's front page, which links the PDF, and the first page of its list of programs. The site map's address answered 404."
+  },
+  {
+   "run": "52431504240",
+   "plan": [
+    "kb/college_reads/glendale_community_missing_programs_s880_pdf.json"
+   ],
+   "college": "Glendale Community College",
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf",
+   "sha256": "f84c8dac6851e1e7",
+   "pages": 1000,
+   "how": "The catalog's PDF, pages 1 to 1,000 of 1,116, the most a read prints."
+  },
+  {
+   "run": "52447028575",
+   "plan": [
+    "kb/college_reads/glendale_community_missing_programs_s880_pdf_rest.json"
+   ],
+   "college": "Glendale Community College",
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf",
+   "sha256": "f84c8dac6851e1e7",
+   "pages": 116,
+   "how": "The same PDF, pages 1,001 to 1,116: course descriptions and the list of course sets."
+  },
+  {
+   "run": "52430618297",
+   "plan": [
+    "kb/college_reads/san_diego_continuing_education_missing_programs_s880.json"
+   ],
+   "college": "San Diego College of Continuing Education",
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf",
+   "sha256": "172015252aba64c7",
+   "pages": 144,
+   "how": "The catalog's PDF, printed whole. The college's outcomes site was not read here."
+  }
+ ],
+ "totals": {
+  "programs": 82,
+  "answers": {
+   "a": 13,
+   "b": 8,
+   "c": 61
+  },
+  "verdicts": {
+   "EXACT": 13,
+   "NOT LISTED": 69
+  },
+  "letters": {
+   "A": 8,
+   "D": 61,
+   "none": 13
+  },
+  "records_filed": 13,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Glendale Community College": {
+    "programs": 41,
+    "answers": {
+     "b": 8,
+     "c": 33
+    },
+    "verdicts": {
+     "NOT LISTED": 41
+    },
+    "letters": {
+     "D": 41
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "San Diego College of Continuing Education": {
+    "programs": 41,
+    "answers": {
+     "a": 13,
+     "c": 28
+    },
+    "verdicts": {
+     "EXACT": 13,
+     "NOT LISTED": 28
+    },
+    "letters": {
+     "A": 8,
+     "D": 20,
+     "none": 13
+    },
+    "records_filed": 13,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "02559",
+   "title": "Physical Education",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    46,
+    187,
+    235,
+    311,
+    598
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=46",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Physical Education' as an A.A. Degree. The words name courses and an activity requirement (pp.46, 598), never a program. The catalog's degrees in the field are Kinesiology (A.A.-T, 31928, p.235), Fitness Specialist (A.S., 39905, p.187) and Sports Coaching (A.S., 39910, p.311). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "02573",
+   "title": "Theatre Arts",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    317,
+    319,
+    322
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=317",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Theatre Arts' as an A.S. Degree. The catalog prints the title as the transfer degree Theatre Arts (A.A.-T, 32707, p.317), and with a word more as Theatre Arts: General (A.A., 11176, p.319) and Theatre Arts: Acting (A.A., 35473, p.322). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "printed_under": [
+    {
+     "cn": "32707",
+     "title": "Theatre Arts",
+     "award": "A.A.-T",
+     "page": 317
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "02577",
+   "title": "French",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    194
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=194",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'French' as an A.A. Degree. The catalog prints one French degree, French Language (A.A., 36711, p.194), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "printed_under": [
+    {
+     "cn": "36711",
+     "title": "French Language",
+     "award": "A.A. Degree",
+     "page": 194
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "02579",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    309,
+    310
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=310",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Spanish' as an A.A. Degree. The catalog prints two Spanish degrees, Spanish Language (A.A., 36714, p.310) and Spanish (A.A.-T, 32394, p.309). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "printed_under": [
+    {
+     "cn": "36714",
+     "title": "Spanish Language",
+     "award": "A.A. Degree",
+     "page": 310
+    },
+    {
+     "cn": "32394",
+     "title": "Spanish",
+     "award": "A.A.-T",
+     "page": 309
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "02591",
+   "title": "Mathematics",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    240
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=240",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Mathematics' as an A.A. Degree. The catalog prints two mathematics degrees, Mathematics (A.S., 40863, p.240) and Mathematics (A.S.-T, 30744, p.240). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "printed_under": [
+    {
+     "cn": "40863",
+     "title": "Mathematics",
+     "award": "A.S. Degree",
+     "page": 240
+    },
+    {
+     "cn": "30744",
+     "title": "Mathematics",
+     "award": "A.S.-T",
+     "page": 240
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "02609",
+   "title": "Beginning Culinary Arts",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    293
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Beginning Culinary Arts' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The catalog's restaurant degree is Restaurant Management (A.S., 11194, p.293), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11154",
+   "title": "Legal Secretary",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Legal Secretary' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11156",
+   "title": "Television Production--Mass Media",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Television Production--Mass Media' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11157",
+   "title": "Television Production: Videography",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Television Production: Videography' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11158",
+   "title": "Television Production: Corporate Television",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Television Production: Corporate Television' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11160",
+   "title": "Computer Operator",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computer Operator' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11165",
+   "title": "Computer Engineer Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    142
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computer Engineer Technician' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The catalog's one computer engineering program is Engineering: Computer Engineering (A.S., 37854, p.142), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11167",
+   "title": "Computer Repair Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computer Repair Technician' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11170",
+   "title": "Computer Numerical Control Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    120,
+    122,
+    123
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computer Numerical Control Technician' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The catalog's certificates in the field are CNC & CAM 3 Axis Mill (Certificate of Achievement, 45996, p.120), CNC & CAM Lathe Y-Axis (Certificate of Achievement, 46004, p.122) and CNC & CAM Mill Advanced (Certificate of Achievement, 46050, p.123). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11173",
+   "title": "Art History",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    91,
+    330
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=91",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Art History' as an A.S. Degree. The catalog prints the title as the transfer degree Art History (A.A.-T, 33294, p.91), and with two words more as Visual Arts: Art History (A.A., 02571, p.330). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "printed_under": [
+    {
+     "cn": "33294",
+     "title": "Art History",
+     "award": "A.A.-T",
+     "page": 91
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11178",
+   "title": "Advertising Arts",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Advertising Arts' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11179",
+   "title": "Desktop Publishing Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    536,
+    1081
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Desktop Publishing Technician' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. 'Desktop publishing' prints in two course descriptions, both of Microsoft Publisher (pp.536, 1081). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11180",
+   "title": "Foreign Language",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    190
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=190",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Foreign Language' as an A.A. Degree. The catalog prints one foreign languages degree, Foreign Languages (A.A., 39406, p.190), which holds its own record. The tracked row that asks a person whether the two are one degree listed twice stays (Sam, 2026-12-16). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "printed_under": [
+    {
+     "cn": "39406",
+     "title": "Foreign Languages",
+     "award": "A.A. Degree",
+     "page": 190
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11195",
+   "title": "Recreation Leadership",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Recreation Leadership' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11197",
+   "title": "Interdisc. Humanities: East-West Culture & Civilizatization",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    220
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Interdisc. Humanities: East-West Culture & Civilizatization' as an A.A. Degree. The title's words print together on none of its 1,116 pages. The catalog prints one degree in interdisciplinary humanities, Interdisciplinary Humanities: Creativity (A.A., 12503, p.220), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11198",
+   "title": "Electro/Mechanical Fabrication Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Electro/Mechanical Fabrication Technician' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "11833",
+   "title": "Digital Animation",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    108,
+    439,
+    440,
+    441
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=108",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Digital Animation' as a Certificate of Achievement. The words print in three course descriptions, as a kind of software (pp.439-441). The catalog's one animation certificate is Animation, Visual Effects, and Game Design (Certificate of Achievement, 21304, p.108), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "12403",
+   "title": "Retail Management (WAFC)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Retail Management (WAFC)' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "12571",
+   "title": "Computerized Accounting Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    79
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computerized Accounting Specialist' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The nearest printed program is Accounting (Certificate of Achievement, 19557, p.79), which prints 3 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "nearest": {
+    "cn": "19557",
+    "title": "Accounting",
+    "award": "Certificate of Achievement",
+    "page": 79,
+    "shared_courses": 3,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "19270",
+   "title": "Computer Applications Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computer Applications Technician' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "19355",
+   "title": "Computer Applications Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computer Applications Specialist' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "19568",
+   "title": "Legal Secretary",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Legal Secretary' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "21300",
+   "title": "Television Production--Mass Media",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Television Production--Mass Media' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "21301",
+   "title": "Television Production: Corporate Television",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Television Production: Corporate Television' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "21309",
+   "title": "Recreation Leadership",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Recreation Leadership' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "21311",
+   "title": "Computer Engineer Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    142
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computer Engineer Technician' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The catalog's one computer engineering program is Engineering: Computer Engineering (A.S., 37854, p.142), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "21312",
+   "title": "Computer Numerical Control Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    120,
+    122,
+    123
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Computer Numerical Control Technician' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The catalog's certificates in the field are CNC & CAM 3 Axis Mill (Certificate of Achievement, 45996, p.120), CNC & CAM Lathe Y-Axis (Certificate of Achievement, 46004, p.122) and CNC & CAM Mill Advanced (Certificate of Achievement, 46050, p.123). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "21313",
+   "title": "Art History",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    91,
+    330
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=91",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Art History' as a Certificate of Achievement. The catalog prints the title as the transfer degree Art History (A.A.-T, 33294, p.91), and with two words more as Visual Arts: Art History (A.A., 02571, p.330). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "printed_under": [
+    {
+     "cn": "33294",
+     "title": "Art History",
+     "award": "A.A.-T",
+     "page": 91
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "21316",
+   "title": "Theatre Arts",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    317,
+    321
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=317",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Theatre Arts' as a Certificate of Achievement. The catalog prints the title as the transfer degree Theatre Arts (A.A.-T, 32707, p.317), which holds its own record. Its one theatre certificate is Technical Theatre (Certificate of Achievement, 35585, p.321), which holds another. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "printed_under": [
+    {
+     "cn": "32707",
+     "title": "Theatre Arts",
+     "award": "A.A.-T",
+     "page": 317
+    }
+   ]
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "24297",
+   "title": "Introduction to Hospitality and Tourism",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    52,
+    275
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=52",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Introduction to Hospitality and Tourism' as a noncredit program. The title prints once, in the catalog's list of the training certificates its WIOA workforce program may offer (p.52). No page prints its requirements. The printed program that holds the most of its courses is the noncredit certificate Receptionist/Front Desk Clerk (p.275), with 9 of the 13 the state lists.",
+   "state_courses": {
+    "listed": 13,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "24322",
+   "title": "Medical Front Office Clerk",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    52,
+    263,
+    275
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=263",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Medical Front Office Clerk' as a noncredit program. The nearest words are 'Medical/Dental Front Office', in the catalog's list of the training certificates its WIOA workforce program may offer (p.52), and 'medical front office duties', in the noncredit certificate Administrative Medical Assistant (p.263). The printed program that holds the most of its courses is the noncredit certificate Receptionist/Front Desk Clerk (p.275), with 7 of the 11 the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "24432",
+   "title": "Certificate of Secondary Education Completion",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    271
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Certificate of Secondary Education Completion' as a noncredit program. The title's words print together on none of its 1,116 pages. The nearest printed program is High School Diploma (noncredit program, 31597, p.271), which prints 16 of the 27 courses the state lists for this one and holds its own record. The state calls it Adult High School Diploma. An earlier round had called that program its close match (kb/college_reads/blocked_catalog_120_2026-11-28.json).",
+   "state_courses": {
+    "listed": 27,
+    "active": 26
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "nearest": {
+    "cn": "31597",
+    "title": "Adult High School Diploma",
+    "award": "Noncredit program",
+    "page": 271,
+    "shared_courses": 16,
+    "listed_courses": 27
+   }
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "30030",
+   "title": "International Business Professional",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    218
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'International Business Professional' as a Certificate of Achievement. The title's words print together on none of its 1,116 pages. The catalog's international business certificates are International Business I (Certificate of Achievement, 45682, p.218) and International Business II (Certificate of Achievement, 19561, p.218). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "30561",
+   "title": "Insurance Specialist: Life and Health Associate's Degree Major",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    223,
+    224
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Insurance Specialist: Life and Health Associate's Degree Major' as an A.S. Degree. The title's words print together on none of its 1,116 pages. The nearest printed program is Insurance Specialist:Property and Casualty (A.S., 16972, p.224), which prints 12 of the 15 courses the state lists for this one and holds its own record. An earlier round had called that program its close match (kb/college_reads/blocked_catalog_120_2026-11-28.json). Insurance Professional II (Certificate of Achievement, 19365, p.223) prints 12 of the 15 too.",
+   "state_courses": {
+    "listed": 15,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "nearest": {
+    "cn": "16972",
+    "title": "Insurance Specialist: Property & Casualty",
+    "award": "A.S. Degree",
+    "page": 224,
+    "shared_courses": 12,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "40848",
+   "title": "Drafting and Basic Design",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    86
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=86",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Drafting and Basic Design' as a noncredit program. The words print as the title of two credit courses, ARCH 101 and ENGR 101 (p.86). No program prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "Glendale Community College",
+   "slug": "glendale_community",
+   "cn": "42262",
+   "title": "Drafting and Basic Interior Design",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf#page=72",
+   "evidence": "None of the 259 program headings in the catalog (PDF pp.73-337) names 'Drafting and Basic Interior Design' as a noncredit program. The title's words print together on none of its 1,116 pages. No program prints either of the 2 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24067",
+   "title": "Medical Office Assistant Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    46
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=46",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Medical Office Assistant Program' as a noncredit program. The title's words print together on none of the 144 pages. The nearest printed program is Administrative Professional: Entry-Level Skills (35966, p.46), which prints 1 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "nearest": {
+    "cn": "35966",
+    "title": "Administrative Professional: Entry Level Skills",
+    "award": "Noncredit program",
+    "page": 46,
+    "shared_courses": 1,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24080",
+   "title": "Introduction to Diesel Technology Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    87
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Introduction to Diesel Technology Program' as a noncredit program. The title's words print together on none of the 144 pages. 'Diesel' prints once, in a course description (p.87). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24082",
+   "title": "Sewn Product Business Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    56
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=56",
+   "evidence": "The catalog prints the certificate as 'Sewn Product Business', a Certificate of Completion (PDF p.56), and lists three courses. The state lists no course to compare. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Sewn Product Business",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/24082.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24085",
+   "title": "Graphic Reproduction Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    79
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=79",
+   "evidence": "The catalog prints the certificate as 'Graphic Reproduction Program', a Certificate of Completion (PDF p.79), and lists two courses. It prints both of the courses the state lists. The section prints no outcomes, no hours and no units.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Graphic Reproduction Program",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/24085.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24086",
+   "title": "Multimedia Specialist Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    130
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Multimedia Specialist Program' as a noncredit program. The title's words print together on none of the 144 pages. No program prints any of the six courses the state lists for this one; the catalog describes one of them. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 6,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24100",
+   "title": "Network Support Specialist Certificate Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    74,
+    76,
+    105
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=74",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Network Support Specialist Certificate Program' as a noncredit program. 'Network Support Specialist' prints as a job (pp.76, 105). The nearest printed program is Cisco Certified Network Associate (CCNA) (24148, p.74), which prints 3 of the 4 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 4,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "nearest": {
+    "cn": "24148",
+    "title": "Cisco Certified Network Associate (CCNA)",
+    "award": "Noncredit program",
+    "page": 74,
+    "shared_courses": 3,
+    "listed_courses": 4
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24101",
+   "title": "Network Security Specialist Certificate Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    74
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=74",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Network Security Specialist Certificate Program' as a noncredit program. The title's words print together on none of the 144 pages. The nearest printed program is Cisco Certified Network Associate (CCNA) (24148, p.74), which prints 3 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "nearest": {
+    "cn": "24148",
+    "title": "Cisco Certified Network Associate (CCNA)",
+    "award": "Noncredit program",
+    "page": 74,
+    "shared_courses": 3,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24124",
+   "title": "Data Entry Specialist Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    46
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=46",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Data Entry Specialist Program' as a noncredit program. The title's words print together on none of the 144 pages. The nearest printed program is Administrative Professional: Entry-Level Skills (35966, p.46), which prints 2 of the 7 courses the state lists for this one and holds its own record. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 7,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "nearest": {
+    "cn": "35966",
+    "title": "Administrative Professional: Entry Level Skills",
+    "award": "Noncredit program",
+    "page": 46,
+    "shared_courses": 2,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24141",
+   "title": "Web Specialist Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    88,
+    89,
+    99,
+    100,
+    103,
+    131,
+    132
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Web Specialist Program' as a noncredit program. The title's words print together on none of the 144 pages. No program prints any of the 10 courses the state lists for this one; the catalog describes nine of them. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 10,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24165",
+   "title": "Web Server Maintenance and Security Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Web Server Maintenance and Security Program' as a noncredit program. The title's words print together on none of the 144 pages. No page prints either of the two courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24204",
+   "title": "Food Preparation for Health Care Professionals Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Food Preparation for Health Care Professionals Program' as a noncredit program. The title's words print together on none of the 144 pages. No page prints any of the four courses the state lists for this one.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24206",
+   "title": "General Educational Development Program",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    70
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=70",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'General Educational Development Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog prints High School Equivalency Preparation 1 (40474, p.70) and High School Equivalency Preparation 2 (40475, p.70). Each holds its own record. No page prints either of the two courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24240",
+   "title": "Appliance/Refrigeration/Air Conditioning Repair Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    43
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=43",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Appliance/Refrigeration/Air Conditioning Repair Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog's one program in the field is Air Conditioning/Heating (30382, p.43), which holds its own record. No page prints either of the two courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24244",
+   "title": "Steel Fabrication Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    79
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=79",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Steel Fabrication Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog's program in metal fabrication is Metal Fabrication (31487, p.79), which holds its own record. No page prints either of the two courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24278",
+   "title": "Administrative Assistant Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    46,
+    47,
+    48
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=46",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Administrative Assistant Program' as a noncredit program. The words print as a job (pp.47, 48). The catalog prints Administrative Professional: Entry-Level Skills (35966, p.46), Administrative Professional: Communication Skills (35968, p.46) and Administrative Professional: Technical Skills (35967, p.47). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24308",
+   "title": "Web Server Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    77
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=77",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Web Server Program' as a noncredit program. The words print inside another program's title, Web Server Technologies and Applications (35141, p.77), which holds its own record. No page prints any of the six courses the state lists for this one.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24309",
+   "title": "Account Clerk Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    46
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=46",
+   "evidence": "The catalog prints the certificate as 'Account Clerk', a Certificate of Completion (PDF p.46), and lists six courses. The state lists no course to compare. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Account Clerk",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/24309.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24313",
+   "title": "Front Desk/Office Assistant Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    46,
+    47
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=46",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Front Desk/Office Assistant Program' as a noncredit program. The title's words print together on none of the 144 pages. Three printed programs each print 2 of the 10 courses the state lists for this one: Administrative Professional: Entry-Level Skills (35966, p.46), Administrative Professional: Communication Skills (35968, p.46) and Administrative Professional: Technical Skills (35967, p.47). Each holds its own record. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 10,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "nearest": {
+    "cn": "35966",
+    "title": "Administrative Professional: Entry Level Skills",
+    "award": "Noncredit program",
+    "page": 46,
+    "shared_courses": 2,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24316",
+   "title": "Structural Welding Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    78,
+    79,
+    80
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=78",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Structural Welding Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog prints four welding programs: Gas Metal and Flux Cored Arc Welding (31484, p.78), Gas Tungsten Arc Welding (31486, p.79), Pipe Welding (31485, p.80) and Shielded Metal Arc Welding (31483, p.80). Each holds its own record. No page prints either of the two courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24317",
+   "title": "Pipe Welding/Pipe Fitting Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    80
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=80",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Pipe Welding/Pipe Fitting Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog prints Pipe Welding (31485, p.80), which holds its own record, and 'Pipe Fitting' prints on no page. No page prints either of the two courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24330",
+   "title": "Electronic and Soldering Technology Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    78
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=78",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Electronic and Soldering Technology Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog's program in electronics is Electronic Technician (31482, p.78), which holds its own record. No page prints any of the three courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24335",
+   "title": "Machine Shop Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Machine Shop Program' as a noncredit program. The title's words print together on none of the 144 pages. No page prints either of the two courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24336",
+   "title": "Professional Bakeshop Skills Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    71
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=71",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Professional Bakeshop Skills Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog's baking programs are Baking and Pastry Arts I (40118, p.71) and Baking and Pastry Arts II (40119, p.71). Each holds its own record. No page prints either of the two courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "24337",
+   "title": "Pre-Vocational English as a Second Language (VESL) Program",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    63,
+    66
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=63",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Pre-Vocational English as a Second Language (VESL) Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog prints five programs with 'Prevocational ESL' in the title: Advanced Prevocational ESL (40472, p.63), Beginning Low Prevocational ESL (40470, p.63), Beginning High Prevocational ESL (40469, p.63), Intermediate High Prevocational ESL (40471, p.66) and Intermediate Low Prevocational ESL (40532, p.66). Each holds its own record. No page prints any of the three courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "30382",
+   "title": "Air Conditioning and Heating Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    43
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=43",
+   "evidence": "The catalog prints the certificate as 'Air Conditioning/Heating', a Certificate of Completion (PDF p.43), and lists two courses. The state lists no course to compare. The paragraph under the heading names 'The Air Conditioning and Heating Program', which is the state's title. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Air Conditioning/Heating",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/30382.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "30383",
+   "title": "Plumbing Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    80
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=80",
+   "evidence": "The catalog prints the certificate as 'Plumbing', a Certificate of Completion (PDF p.80), and lists three courses. The state lists no course to compare. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Plumbing",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/30383.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "31485",
+   "title": "Pipe Welding Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    80
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=80",
+   "evidence": "The catalog prints the certificate as 'Pipe Welding', a Certificate of Completion (PDF p.80), and lists two courses. The state lists no course to compare. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Pipe Welding",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/31485.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "33749",
+   "title": "Desktop Operating Systems",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Desktop Operating Systems' as a noncredit program. The title's words print together on none of the 144 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "33750",
+   "title": "Server Essentials Program",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    76,
+    77,
+    78
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=76",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Server Essentials Program' as a noncredit program. The title's words print together on none of the 144 pages. The two courses the state lists for this one print in two other programs: COMP 641 in Linux Server Administration (33869, p.76), and COMP 642 in Windows System Administration (35140, p.77). Each holds its own record. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "nearest": {
+    "cn": "33869",
+    "title": "Linux Server Administration Program",
+    "award": "award not stated",
+    "page": 76,
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "33870",
+   "title": "Culinary Arts Advanced Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    72
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=72",
+   "evidence": "The catalog prints the certificate as 'Culinary Arts Advanced', a Certificate of Completion (PDF p.72), and lists two courses. It prints both of the courses the state lists. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Culinary Arts Advanced",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/33870.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "33871",
+   "title": "Culinary Arts and Sciences Program",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    72
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=72",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Culinary Arts and Sciences Program' as a noncredit program. The title's words print together on none of the 144 pages. The catalog prints Culinary Arts (24279, p.72) and Culinary Arts Advanced (33870, p.72). Each holds its own record. No page prints either of the two courses the state lists for this one. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "33949",
+   "title": "Small Business Planning Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    49
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=49",
+   "evidence": "The catalog prints the certificate as 'Small Business Planning', a Certificate of Completion (PDF p.49), and lists two courses. The state lists no course to compare. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Small Business Planning",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/33949.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "35140",
+   "title": "Windows System Administration",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    77,
+    78
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=77",
+   "evidence": "The catalog prints the certificate as 'Windows System Administration', a Certificate of Completion (PDF pp.77-78), and lists two courses. It prints both of the courses the state lists. The section prints no outcomes, no hours and no units. An earlier round had set the program aside as not in the catalog (kb/reference/item1_round_b_2026-12-02.json).",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Windows System Administration",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/35140.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "35141",
+   "title": "Web Server Technologies and Applications Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    77
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=77",
+   "evidence": "The catalog prints the certificate as 'Web Server Technologies and Applications', a Certificate of Completion (PDF p.77), and lists two courses. The state lists no course to compare. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Web Server Technologies and Applications",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/35141.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "35222",
+   "title": "Mobile Application Development Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    60
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=60",
+   "evidence": "The catalog prints the certificate as 'Mobile Application Development', a Certificate of Completion (PDF p.60), and lists three courses. The state lists no course to compare. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Mobile Application Development",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/35222.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "35837",
+   "title": "Office Assistant I",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Office Assistant I' as a noncredit program. The title's words print together on none of the 144 pages. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "35838",
+   "title": "Office Assistant II",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    46
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=46",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Office Assistant II' as a noncredit program. The title's words print together on none of the 144 pages. The nearest printed program is Administrative Professional: Communication Skills (35968, p.46), which prints 2 of the 5 courses the state lists for this one and holds its own record. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "nearest": {
+    "cn": "35968",
+    "title": "Administrative Professional: Communication Skills",
+    "award": "Noncredit program",
+    "page": 46,
+    "shared_courses": 2,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "35839",
+   "title": "Fashion Retail Business Program",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    54,
+    55
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=54",
+   "evidence": "The catalog prints the certificate as 'Fashion Retail Business', a Certificate of Completion (PDF pp.54-55), and lists two courses. The state lists no course to compare. The state's title adds the word Program. The section prints no outcomes, no hours and no units.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Fashion Retail Business",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/35839.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "35965",
+   "title": "Virtual Datacenter",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=9",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Virtual Datacenter' as a noncredit program. The title's words print together on none of the 144 pages. No page prints either of the two courses the state lists for this one. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297"
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "38413",
+   "title": "Digital Media 2",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    61,
+    98
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=61",
+   "evidence": "None of the 114 certificate headings (PDF pp.43-81), and no line of the table of contents (pp.9-10) or the index (pp.139-143), names 'Digital Media 2' as a noncredit program. The title prints once, in a course description that 'prepares students to advance to the Digital Media 2 certificate program' (p.98). No page prints its requirements. The nearest printed program is Motion and Video Production (39774, p.61), which prints 2 of the 3 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 3,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "nearest": {
+    "cn": "39774",
+    "title": "Motion and Video Production",
+    "award": "Noncredit program",
+    "page": 61,
+    "shared_courses": 2,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "San Diego College of Continuing Education",
+   "slug": "san_diego_of_continuing_education",
+   "cn": "39774",
+   "title": "Motion and Video Production",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    61
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=61",
+   "evidence": "The catalog prints the certificate as 'Motion and Video Production', a Certificate of Completion (PDF p.61), and lists two courses. It prints both of the courses the state lists. The section prints no outcomes, no hours and no units. An earlier round had set the program aside as not in the catalog (kb/reference/item1_round_b_2026-12-02.json).",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Motion and Video Production",
+   "record": {
+    "batch": "hand_filed_20261229_missing_4",
+    "file": "kb/program_requirements_college/san_diego_of_continuing_education/records/39774.json",
+    "confidence": 90
+   }
+  }
+ ]
+}

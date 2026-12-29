@@ -363,6 +363,16 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("(i) the site's file list serves the page's file, and the tab loads it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_way.js") && /loadScript\("cpl_pathways_way\.js", "CPL_PATHWAYS_WAY"/.test(fs.readFileSync("cpl_pathways.js", "utf8")));
   p.w.close();
 
+  // ── (z) the college's file in capitals, as COCI prints Cuesta's: the page's name, its stops and what leads to it (S880) ──
+  {
+    const loud = JSON.parse(JSON.stringify(WAY)), said = new Set();
+    (function up(x) { if (x && typeof x === "object") for (const k of Object.keys(x)) if (k === "title") { x[k] = x[k].toUpperCase(); said.add(x[k]); } else up(x[k]); })(loud);
+    p = await V.open({ hash: at(NORCO, "50001"), records: RECORDS, ladders: loud });
+    check("⭐ (z) a pathway in capitals reads in title case on its program's page: the header, the stops and the rest of the page",
+      said.size > 3 && p.title() === "Welding Management" && /Shop Skills/.test(p.root.textContent) && ![...said].some((t) => p.root.textContent.includes(t)), [p.title(), [...said].filter((t) => p.root.textContent.includes(t))]);
+    p.w.close();
+  }
+
   let bad = 0;
   for (const [n, ok, why] of results) { if (!ok) bad++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 900) : "")); }
   console.log("\n" + (results.length - bad) + "/" + results.length + " checks passed: a pathway's own page");

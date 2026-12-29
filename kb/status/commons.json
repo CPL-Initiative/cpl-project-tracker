@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-29T05:33:35Z",
+ "written_at": "2026-12-29T10:27:40Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15875,
+     "n": 15912,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2662,
+     "n": 2714,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1745,
+     "n": 1656,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15875,
-    "failing": 2662,
-    "unread": 1745,
-    "records": 20152,
+    "complete": 15912,
+    "failing": 2714,
+    "unread": 1656,
+    "records": 20241,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -144,7 +144,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-29T05:08:05Z",
+    "at": "2026-12-29T07:21:49Z",
     "every_hours": 24
    },
    "facts": {
@@ -161,7 +161,7 @@
     "records": 3615,
     "records_stamped": 2813,
     "saved_at": "2026-12-24T15:11:47Z",
-    "fold_at": "2026-12-29T05:08:05Z",
+    "fold_at": "2026-12-29T07:21:49Z",
     "map_titles": 5914,
     "unclassified": 0,
     "left_map": 1,
@@ -272,7 +272,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-29T05:32:42+00:00",
+    "at": "2026-12-29T07:48:40+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -736,7 +736,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-28T14:56:51Z",
+    "at": "2026-12-28T18:16:52Z",
     "every_hours": null
    },
    "facts": {
@@ -862,7 +862,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-29T05:08:02Z",
+    "at": "2026-12-29T07:21:47Z",
     "every_hours": 24
    },
    "facts": {
@@ -1212,7 +1212,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2662,
+    "n": 2714,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1220,7 +1220,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1745,
+    "n": 1656,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1248,7 +1248,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2662,
+    "n": 2714,
     "was": 2640,
     "since": "2026-12-22",
     "words": "active programs whose record fails a check",
@@ -1630,7 +1630,7 @@
   "eleven": 115,
   "max": 88,
   "lines": 4271,
-  "at": "2026-12-29T05:10:37+00:00",
+  "at": "2026-12-29T07:24:25+00:00",
   "source": "credential_reference_data.js",
   "colleges_from": "kb/exhibits_adoption.json"
  },

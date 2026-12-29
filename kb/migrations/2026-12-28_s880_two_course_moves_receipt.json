@@ -181,7 +181,7 @@
    "rebuild": "a person's Verify on the card: a merged card reads Verified only after someone looks at it"
   }
  ],
- "applied": null,
+ "applied": {"pull_request": 5708, "run": 52420648112, "runner_receipt": "kb/receipts/migration_s880_two_course_moves_52420648112.json", "backup": "public.kb_curation_backup_m20261229005547", "live_read": {"courses_moved": 278, "courses_on_the_approved_card": 278}},
  "before_and_after": [
   {"row": "REAL M10AJ", "field": "merge_into", "before": {"value": "REAL M1036", "saved_by": "automerge-v1@bot", "saved_at": "2026-06-12T22:47:01.69179+00:00"}, "after": "REAL M1043"},
   {"row": "GERM M1013", "field": "merge_into", "before": {"value": "FREN M1032", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "GERM M1001"},

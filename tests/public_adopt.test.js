@@ -611,6 +611,11 @@ function pick(d, id, key, on) {
   check("the List's narrow last column says it in two words, with no Ask", !lastCell(ln, "Cardiology").querySelector("button") && lastCell(ln, "Cardiology").textContent.trim() === "Graduate level"
     && lastCell(ln, "Cardiology").querySelector("[title]").title === "Needs a doctor’s license first" && lastCell(ln, "Port Engineering Diplomate").textContent.trim() === "Likely graduate"
     && !!lastCell(ln, "Chainsaws Level 1").querySelector("[data-req]"));
+  // A browser measured the words at 121 pixels with their padding; at 9% of 1,020 the column cut them on every screen under 1,300.
+  const share = Array.from(ln.d.querySelectorAll("#ad-tbl colgroup col")).map((c) => parseFloat(c.style.width));
+  const least = Number((/\.tbl\.one \{ min-width: (\d+)px/.exec(require("fs").readFileSync(require("path").join(__dirname, "..", "library/adopt/index.html"), "utf8")) || [])[1]);
+  check("the List's last column holds its longest words at the table's narrowest", share.reduce((a, b) => a + b, 0) === 100 && least * share[share.length - 1] / 100 >= 121,
+    least + " x " + share[share.length - 1] + "%");
   ln = await load(named({ credential: "Cardiology", issuer: "American Board of Internal Medicine", college: "Alpha College" }), { more: GRAD });
   await tick(60);
   check("an older link to it opens the same words, and nothing is sent", opened(ln).open && opened(ln).h === "Cardiology" && !opened(ln).form && /doctor’s license first/.test(ln.d.getElementById("pn-body").textContent) && ln.posts.length === 0);
