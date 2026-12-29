@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 417 (Dec 29, 10:51Z): THE THREE LARGER OUTLINE FAULTS ARE WITH A HELPER
+
+- Seen live before it started: all 1,297 Foothill SLO rows run on into the course description (92604, 92606, 92610); 231 Lake Tahoe rows hold only general education areas and *Approved* (11005, 11006); about 20 Madera rows hold a whole form (181714, 181748). The helper that mended the page words (`a59dc37378aaee33d`) works on it in worktree `verify`, branch `claude/outcome-rows-foothill-tahoe-madera-s880`, same route as #5739: reader rule, guarded migration, rollback, receipt, one draft pull request. **No outline load at these three colleges or at Moorpark before its apply.**
+- The request branch's work is safe on the remote (`ff602a783`); its next worktree is any free one.
+
 ## NEWEST STATE, 416 (Dec 29, 10:50Z): THREE HELPERS READ CATALOGS
 
 - Started a few minutes before this block, without waiting for #5730 (their own files come first, the shared ones last): **round 8** helper `a5acf23fd4bde4005` (worktree `ladders`), **round 9** helper `ac0575f6871c78cda` (worktree `plan`); and still at work: `a9f5ce13e206bfd79` on records with no course (worktree `synth`). Do not write in those three worktrees and do not start a second helper for the same colleges.
