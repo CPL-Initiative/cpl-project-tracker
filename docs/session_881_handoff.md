@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 411 (Dec 29, 10:35Z): #5741 IS CLEARED BY COBIX AND MERGES ON GREEN; A WATCH FOLLOWS ITS RUN
+
+- **#5741:** COBIx no blockers on `6fc0a34f5` (10:32Z); it merges once `test` is green. A background watch waits for the merge and the `supabase-migrate.yml` run after it. **Then:** the live read (expect 162,145 rows, no *Toggle* line, 0 rows holding only an empty mark), `applied` on the plan's receipt (branch `claude/outcome-page-words-applied-s880`), one line to Sam.
+- Sam was asked the two-part question again at 10:35Z, with its buttons: do not ask it in the next few closing messages; one short mention in the last one before a long quiet.
+
 ## NEWEST STATE, 410 (Dec 29, 10:34Z): THE ADULT ED BRANCH IS READY FOR A YES; THE REQUEST BRANCH IS BEING BROUGHT UP TO DATE
 
 - **Adult ed and noncredit:** `claude/pathways-adult-ed-noncredit-s880` at `4549f4844`, today's `main` in it, 53 browser test files pass; no pull request until Sam says yes. Then: `npm run a11y` for `cobi:cpl-pathways`, the pull request, the vault patch (`scratchpad/adulted/adult_ed_page_one_credential_address.patch`).
