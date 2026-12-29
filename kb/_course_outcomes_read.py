@@ -1094,7 +1094,7 @@ def own_card(tree, names) -> tuple[str | None, list[str]]:
 def host_own_cards(row: dict, page_html: str) -> dict:
     """The row with the outcomes and objectives its tenant's page prints in their own cards, shapes and fingerprints
     taken again, where the Requisites card prints another course's; a row of any other page, or of one whose HTML
-    could not be read, as it was."""
+    could not be read, as it was. own_cards names each line of the base parse the course's own lists do not hold."""
     if elumen_tenant(row.get("report")) not in OWN_CARDS_TENANTS or row.get("status") != 200 or not page_html:
         return row
     tree = _Tree()
@@ -1103,7 +1103,9 @@ def host_own_cards(row: dict, page_html: str) -> dict:
         return row
     slo_head, slos = own_card(tree, EL_SLO_HEAD)
     obj_head, objectives = own_card(tree, EL_OBJ_HEAD)
-    return {**row, "outcomes": slos, "shape": "list" if len(slos) > 1 else ("paragraph" if slos else "none"),
+    kept = set(slos) | set(objectives)
+    left_out = [x for x in (row.get("outcomes") or []) + (row.get("objectives") or []) if x not in kept]
+    return {**row, "own_cards": {"left_out": left_out}, "outcomes": slos, "shape": "list" if len(slos) > 1 else ("paragraph" if slos else "none"),
             "heading": slo_head, "lead": None, "maps_to": None, "fingerprint": fingerprint(slos) if slos else None,
             "objectives": objectives, "objectives_heading": obj_head, "objectives_lead": None,
             "objectives_fingerprint": fingerprint(objectives) if objectives else None}
@@ -3610,7 +3612,7 @@ def reparse(folder: str) -> int:
         stem = page_stem(row)
         page_html = gzip.open(os.path.join(folder, stem + ".html.gz"), "rt").read()
         text = open(os.path.join(folder, stem + ".txt")).read()
-        for key in ("groups",) + SETTLE_KEYS:
+        for key in ("groups", "own_cards") + SETTLE_KEYS:
             row.pop(key, None)
         row.update(parse_page(page_html, text, page_system(row.get("report") or ""), row.get("report")),
                    offered_at=offered_at(text))
