@@ -295,6 +295,18 @@ def nothing_lost(prior: dict, staged: dict) -> bool:
         x in (now.get(k) or []) for k in ("outcomes", "careers") for x in was.get(k) or [])
 
 
+def replaced(slug: str, rec: dict) -> dict | None:
+    """The page and the outcomes of the earlier file this record took the place of, as its batch's manifest keeps it. None
+    where it replaced none, or where the manifest holds no copy (West Valley 35588)."""
+    hand = rec.get("hand_filed") or {}
+    if not hand.get("replaces"):
+        return None
+    with open(manifest_path(hand["batch"]), encoding="utf-8") as fh:
+        kept = {(e["slug"], e["control_number"]): e.get("before") for e in json.load(fh).get("replaced") or []}
+    was = kept.get((slug, str(rec.get("control_number"))))
+    return was and {"source_url": was["source_url"], "outcomes": list(was["record"]["program"].get("outcomes") or [])}
+
+
 def summary_rows(src_dir: str, batch: str) -> list[dict] | None:
     """The handoff's summary list for a batch (one row a program of the ask), or None where the batch has none."""
     name = SUMMARIES.get(batch)

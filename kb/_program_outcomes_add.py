@@ -30,8 +30,8 @@ A record filed by hand from a catalog that prints no outcomes for it has a row t
 A CLOSED ROUND. Once a college's round is read back live (LIVE_RESULT), its receipt and its statement stay as they were
 applied. A record filed by hand on a later day is outside it (filed_after): the round neither counts, fills nor skips it,
 and a later round takes it up. San Diego's Continuing Education gained 13 such records on 2026-12-29.
-A record that a later read was put in place of (kb/_program_records_read_again.py) stays inside its round, as the read it
-replaced (at_round): five colleges had such a record by 2026-12-29.
+A record that a later read was put in place of (kb/_program_records_read_again.py, or a batch filed by hand) stays inside
+its round, as the read it replaced (at_round): six colleges had such a record by 2026-12-29.
 
 WHAT A ROUND WRITES (ROUNDS: a few colleges, one migration)
   records   kb/program_requirements_college/<slug>/records/<cn>.json   the outcomes, and a plo_handover block
@@ -169,9 +169,9 @@ def batch_of(slug: str) -> str:
 
 
 def at_round(slug: str, rec: dict) -> dict:
-    """A record as its round found it. Where a later read was put in its place (kb/_program_records_read_again.py), it comes
-    back with the page and the outcomes of the read it replaced, which are what the round looked at."""
-    was = READ_AGAIN.replaced(slug, str(rec.get("control_number")))
+    """A record as its round found it. Where a later read was put in its place (kb/_program_records_read_again.py, or a batch
+    filed by hand), it comes back with the page and the outcomes of the read it replaced, which are what the round looked at."""
+    was = READ_AGAIN.replaced(slug, str(rec.get("control_number"))) or HAND.replaced(slug, rec)
     if not was:
         return rec
     out = copy.deepcopy(rec)

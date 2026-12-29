@@ -82,6 +82,10 @@ check(A.LIVE_RESULT[A.SD]["read_at"].startswith("2026-12-28") and A.filed_after(
       and not A.filed_after(A.SD, filed("20261228")) and not A.filed_after(A.SD, {}) and not A.filed_after(A.SD, {"hand_filed": None})
       and not A.filed_after("a_college_with_no_round", filed("20261229")),
       "a record filed by hand on a later day than its round was read back live is outside the round; one filed that day, or by no hand, is not")
+swapped = [json.load(open(os.path.join(A.COLLEGE_DIR, "sierra", "records", cn + ".json"), encoding="utf-8")) for cn in ("21524", "21526")]
+check(all(x["hand_filed"]["replaces"] and not A.filed_after("sierra", x) and len(A.held(A.at_round("sierra", x))) == 4
+          and A.filed_after("sierra", dict(x, hand_filed=dict(x["hand_filed"], replaces=None))) for x in swapped),
+      "a record that a later batch filed by hand in place of an earlier read stays inside the round, as the read it replaced (Sierra 21524 and 21526)")
 
 
 def built(slug):
