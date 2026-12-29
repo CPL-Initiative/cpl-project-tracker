@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 391 (Dec 29, 09:23Z): THE TENTH CHECKPOINT IS OPEN (#5736), ITS MEMORY ROWS ARE FILED; #5734 MERGED
+
+- **[#5736](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5736)**, head `b5ff88927f95fc78402066cae7957cccfdeffffc`, worktree `verify`: all of block 390's (1) to (5) is done. High risk only for the two receipts' `applied` lines. **Next:** the background checks (`bu0bo44ev`: `check_generated.sh` and the Python tests that read these documents), then once `test` is green post *Ready for COBIx review on* and the full head; it merges by the verdict. **Left of the checkpoint: the vault note** (`CPLBrain/07-session-notes/2026-12-27-…` or the 28th's, S880's one note: add the night of Dec 29 in two lines, then its pull request and merge).
+- **#5734 merged 09:22Z** (`3a061f061`). The live look runs in the background (`scratchpad/press/caps_live.js`, picture `caps_live.png`): Cuesta College's titles in title case; then one line to Sam and close task 38.
+- Memory rows filed, proposed: `f-printed-headings-left-outcome-lists-s880`, `p-compare-pushed-head-after-merge-workflow-s880`.
+
 ## NEWEST STATE, 390 (Dec 29, 09:21Z): THE TENTH CHECKPOINT, HALF WRITTEN AND PUSHED (`claude/checkpoint-10-s880`, worktree `verify`, no pull request yet)
 
 - **Done there** (`scratchpad/cp10.py`, run once; do not run it again): the two receipts' `applied`, three lanes, the plan's count, two lessons sections, the index line, the archive.
