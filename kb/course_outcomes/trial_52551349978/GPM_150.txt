@@ -1,0 +1,57 @@
+Subject: (left out)
+Course Number: 150
+Descriptive Title: Coding for Creatives
+Division: (left out)
+Department: (left out)
+Disciplines: (left out)
+Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Limitation: (left out)
+(per week): (left out)
+(per week): (left out)
+Hours: (left out)
+Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+Education ECC: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+CalGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+Upon completion of this course, students will be able to:
+1. write proper algorithms. (Properly analyze a problem using top down design and write
+an algorithm that can be translated into computer code).
+2. use the idea of abstraction to reduce the complexity of problems.
+3. apply programming concepts to create interactive works of art and games.
+Course Objectives:
+1. Explain the fundamentals of computer graphics (pixels, screen coordinates, shapes,
+color, images).
+2. Represent data utilizing simple numeric and character data types in a program.
+3. Design programming solutions requiring decision-making using appropriate selection
+statements.
+4. Design programming solutions requiring iteration using appropriate loop statements.
+5. Design programming solutions requiring functions to manage complexity in programs.
+6. Design programming solutions requiring lists (arrays) to manage data.
+7. Apply programming concepts such as iteration and functions to generate digital
+artwork.
+8. Instantiate a class object and access methods within that object.
+9. Create and modify scripts within an existing game project.
+10. Understand and use documentation of an existing Application Programming Interface
+(API).
+Major Topics:
+Effective FA 2025 Page 1 of 7

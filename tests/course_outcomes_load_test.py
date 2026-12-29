@@ -494,15 +494,27 @@ def _():
     put("c", 100, "2026-11-20T14:00:00Z", 1, 2, "c", 30); put("c", 100, "2026-11-20T15:00:00Z", 2, 2, "c", 30)
     for i in (1, 2, 3, 4):
         put("c", 300, "2026-11-23T07:00:00Z", i, 4, "c", 15)
+    # d: two new-only reads with no whole read before them (El Camino's shape, S880): the second asked only for the
+    #    courses the first left, so both are read
+    put("d", 100, "2026-12-29T15:50:00Z", 1, 1, "d", 50, new_only=True)
+    put("d", 200, "2026-12-29T16:40:00Z", 1, 1, "d", 11, new_only=True)
+    # e: a new-only read, then a whole reread, then two more new-only reads (the first in two parts): the one before
+    #    the whole reread stays replaced
+    put("e", 100, "2026-11-01T07:00:00Z", 1, 1, "e", 9, new_only=True)
+    put("e", 200, "2026-11-10T07:00:00Z", 1, 1, "e", 60)
+    put("e", 300, "2026-12-01T07:00:00Z", 1, 2, "e", 5, new_only=True); put("e", 300, "2026-12-01T07:10:00Z", 2, 2, "e", 5, new_only=True)
+    put("e", 400, "2026-12-20T07:00:00Z", 1, 1, "e", 4, new_only=True)
     saved = load.OUT_DIR
     load.OUT_DIR = tmp
     try:
-        got = {h: sorted(os.path.basename(p) for p in load.read_files(h)) for h in "abc"}
+        got = {h: sorted(os.path.basename(p) for p in load.read_files(h)) for h in "abcde"}
     finally:
         load.OUT_DIR = saved
     assert got["a"] == ["read_100_p1of2.json", "read_100_p2of2.json", "read_300_p1of1.json"], got["a"]
     assert got["b"] == ["read_100_p1of3.json", "read_100_p2of3.json", "read_100_p3of3.json", "read_300_p1of1.json"], got["b"]
     assert got["c"] == ["read_300_p1of4.json", "read_300_p2of4.json", "read_300_p3of4.json", "read_300_p4of4.json"], got["c"]
+    assert got["d"] == ["read_100_p1of1.json", "read_200_p1of1.json"], got["d"]
+    assert got["e"] == ["read_200_p1of1.json", "read_300_p1of2.json", "read_300_p2of2.json", "read_400_p1of1.json"], got["e"]
 
 
 def load_job_steps(wf: str) -> tuple[str, list[str]]:

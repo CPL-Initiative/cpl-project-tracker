@@ -1,0 +1,63 @@
+Subject: (left out)
+Course Number: 121
+Descriptive Title: 2D Character Animation
+Division: (left out)
+Department: (left out)
+Course Disciplines: (left out)
+Catalog Description: (left out)
+Prerequisite: (left out)
+Co-requisite: (left out)
+Preparation: (left out)
+Enrollment Limitation: (left out)
+week): (left out)
+week): (left out)
+Outside Study Hours: (left out)
+Total Course Hours: (left out)
+Course Units: (left out)
+Grading Method: (left out)
+Credit Status: (left out)
+Transfer CSU: (left out)
+Effective Date: (left out)
+Transfer UC: (left out)
+Effective Date: (left out)
+ECC: (left out)
+Term: (left out)
+Other: (left out)
+CSU GE: (left out)
+Term: (left out)
+Other: (left out)
+IGETC: (left out)
+Term: (left out)
+Other: (left out)
+Student Learning Outcomes:
+Upon completion of this course students will be able to:
+1. create digitally animated sequences of characters that convey weight, timing,
+exaggeration, and incorporate appropriate principles of animation.
+2. execute digital animation in a layered process to establish key frames,
+exaggeration, and timing with hand sketched underlayers for in-betweens,
+resulting in clean line and fill work.
+3. create digitally animated character movement and expressions using pre-built 2D
+rigged puppet assets.
+Course Objectives:
+1. Develop character assets in industry standard 2D animation software for
+animation with frame by frame and procedural techniques
+2. Apply timing, weight, follow through, and exaggeration principles to animate a
+variety of character movement sequences and turns in layered frame-by-frame
+methods
+3. Apply timing, weight, follow through and exaggeration principles to animate a
+variety of character facial expressions in layered frame-by-frame methods
+4. Refine frame by frame sketches into clean line and fill work
+5. Employ keyed properties and graph editing as needed to create secondary
+movement and camera movement for animated movement sequences
+6. Create character rigs with good hierarchy, forward kinematics and inverse
+kinematics as appropriate in industry standard software
+7. Apply timing, weight, follow through and exaggeration principles to animate a
+variety of character facial expressions using rigged puppet asset methods
+8. Apply timing, weight, follow through and exaggeration principles to animate a
+variety of character movement sequences and turns using rigged puppet
+character assets
+9. Use consistent and appropriate digital file formats for final design deliverables
+10. Organize course work into a professional quality clip reel to present animation
+work for future opportunities
+Major Topics:
+Effective FALL 2025 Page 1 of 5
