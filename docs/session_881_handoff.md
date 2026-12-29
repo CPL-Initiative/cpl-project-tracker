@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 340 (Dec 29, 03:54Z): SKYVIEW'S MAP IS UP (#5719); THE ISSUERS' PAGES STAY UNREAD
+
+- **#5719** (`24a5d7e94523f40b761d7f3b1fcc5e8f705174da`, low-risk, ready, worktree `fold`): SkyView's map after the 278 moves: 4 points added, 5 leave, 133 beside a new parent, 49,731 where they were; 55 test files pass. The steps for next time: `scratchpad/layout2/run.sh` (it now rebuilds the C-ID list too) and `layout2/tests.sh`.
+- **Site build 52438254366 finished** (`c86364a43`, 03:51Z); its Pages run began 03:52Z. Job `bpages` looks for the live list to lose *Family Nurse Practitioner*; then `chips.js 42916`, one line to Sam.
+- **The issuers' pages:** the session's network settings refuse those sites, to the helper `a1ccf2339222e123e` too. Left alone; the helper stops with nothing pushed. The 36 stay *likely*, the 20 stay offered. **Told to Sam in one line: only Sam can open those sites in the environment's settings, or a person can read the pages** (list: `scratchpad/req/gradread/reader_calls.md`).
+- Waiting to merge: #5717 (main's one line) first, then #5718 and #5719. #5716 stays a draft.
+- Both numbered questions are still with Sam. Check-in armed for 04:41Z.
+
 ## NEWEST STATE, 339 (Dec 29, 03:50Z): #5718 IS UP; TWO HELPERS AND SKYVIEW'S MAP ARE AT WORK
 
 - **#5718** (`2f7b0fde56ccc25cffd879a181c42ab16cc2d0c4`, low-risk, ready, worktree `links`): the public Catalog says what comes first on 603 graduate-level certifications and offers no request there. It waits for `main` to be green again (**#5717**), merges by itself, and shows after the next daily build. Then a live look at the Catalog (search *nurse practitioner*) and one line to Sam.
