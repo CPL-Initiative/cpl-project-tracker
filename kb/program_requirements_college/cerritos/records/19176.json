@@ -219,6 +219,7 @@
        {
         "code": "WGS 205",
         "units": null,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -358,6 +359,7 @@
        {
         "code": "CS 108",
         "units": null,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -399,6 +401,7 @@
        {
         "code": "WGS 108",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -468,6 +471,7 @@
        {
         "code": "HO 245",
         "units": null,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -687,6 +691,7 @@
        {
         "code": "WGS 103",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -869,7 +874,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "d989e75e5faa2fd5417e658d8c7ce93433e3526ddf060946c1bb21709921e93a",
+  "staged_sha256": "0287c1b1a0cac7f2db4ce5455ac10376f70823935f495c4ad8fc7b409f79e4bf",
   "parser_notes": [
    "3 lists, 81 course rows, pages degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/ and policies-and-resources/graduation-and-transfer-requirements/"
   ],

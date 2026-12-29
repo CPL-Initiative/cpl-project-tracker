@@ -117,6 +117,7 @@
        {
         "code": "DAN-6H",
         "units": 3,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -373,7 +374,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "c8c9f7c3b58e38be8136a1fe26e3dbf039c33172ef31b920310552fc8cf7456b",
+  "staged_sha256": "8a4c533d7c4576a607970cdf4d79e7b05f3db4d459a192f82387ed4cfa06ecf0",
   "parser_notes": [
    "3 lists, 30 course rows, entry 5945"
   ],

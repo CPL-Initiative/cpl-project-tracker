@@ -152,6 +152,7 @@
        {
         "code": "PSYC 7",
         "units": 3,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -165,6 +166,7 @@
        {
         "code": "SOCI 15",
         "units": 3,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -282,7 +284,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "5b28b4b124b42b67fbaf51b13c06c0073d545da0de6aa04b6189b50e52d84f82",
+  "staged_sha256": "dca6d02f71f32287496c1c736bfd4c3b36181ae4556e2825de6d37cb672daeb7",
   "parser_notes": [
    "1 list, 13 course rows, page 51465"
   ],

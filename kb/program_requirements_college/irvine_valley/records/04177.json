@@ -162,6 +162,7 @@
        {
         "code": "SOC 1H",
         "units": 3,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -203,6 +204,7 @@
        {
         "code": "ANTH 2H",
         "units": 3,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -228,6 +230,7 @@
        {
         "code": "HD 15",
         "units": 3,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -416,7 +419,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "d8aeb1587283615edb505eeedd4732a0285683f5534235abf343270454f6a910",
+  "staged_sha256": "6528147de9334f78566fec6ed6bb3d17a2606918e018c44b9f041fb50e3802c9",
   "parser_notes": [
    "2 lists, 8 course rows, pages 51347 and 48963"
   ],

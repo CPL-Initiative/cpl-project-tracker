@@ -3023,6 +3023,13 @@
       "catalog_addition": true
      },
      {
+      "code": "CHEM 101L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "CHEM 110",
       "units": null,
       "units_max": null,
@@ -3066,6 +3073,13 @@
      },
      {
       "code": "GEOG 101L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 115",
       "units": null,
       "units_max": null,
       "alternatives": [],
@@ -3379,7 +3393,7 @@
    "This award is the Cal-GETC pattern itself, so each area is a list and ge_pattern is null.",
    "The certificate's page: 'Students must complete a minimum of 34 units used to satisfy the California General Education Transfer Curriculum (Cal-GETC) requirements.'",
    "The certificate's page prints no course. The courses stand on the catalog's Cal-GETC page, area by area.",
-   "Area 4 asks for two courses 'from two academic disciplines or an interdisciplinary sequence'. Area 5C lists no course of its own: 'Courses identified as “LAB” above meet this requirement.' The 36 courses of 5A and 5B marked (lab) stand there without units, because their units stand in 5A and 5B.",
+   "Area 4 asks for two courses 'from two academic disciplines or an interdisciplinary sequence'. Area 5C lists no course of its own: 'Courses identified as “LAB” above meet this requirement.' The 38 courses of 5A and 5B whose title says so stand there without units, because their units stand in 5A and 5B: all but CHEM 101L (Chemistry in Society Lab) and GEOG 115 (Physical Geography with Laboratory) carry the mark '(lab)'.",
    "A course the pattern prints in more than one area stands in each of them here.",
    "Neither page prints outcomes for the certificate."
   ]
@@ -3407,9 +3421,9 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "f128f5f38f1cdbcba9a7cf20ed6e9b658daed0872a2ccb4255304b6bd2e2adad",
+  "staged_sha256": "966435f1d779251277ba9fc39f21fc07b33750adc45c1f811f6d34cb7c1ea4ac",
   "parser_notes": [
-   "11 lists, 365 course rows, pages degrees-certificates-courses/degrees-certificates-programs-majors/cal-getc-cert/ and policies-and-resources/graduation-and-transfer-requirements/calgetc/"
+   "11 lists, 367 course rows, pages degrees-certificates-courses/degrees-certificates-programs-majors/cal-getc-cert/ and policies-and-resources/graduation-and-transfer-requirements/calgetc/"
   ],
   "closed_list": "none: the state Program Course File lists no course for this program"
  }

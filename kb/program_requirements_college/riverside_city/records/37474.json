@@ -436,16 +436,19 @@
        {
         "code": "STAT-C1000H",
         "units": 4,
+        "units_max": null,
         "catalog_addition": false
        },
        {
         "code": "PSYC-48",
         "units": 4,
+        "units_max": null,
         "catalog_addition": false
        },
        {
         "code": "SOC-48",
         "units": 4,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -459,6 +462,7 @@
        {
         "code": "CHE-1AH",
         "units": 5,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -472,6 +476,7 @@
        {
         "code": "PHY-4A",
         "units": 4,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -485,16 +490,19 @@
        {
         "code": "PSYC-C1000H",
         "units": 3,
+        "units_max": null,
         "catalog_addition": false
        },
        {
         "code": "SOC-1",
         "units": 3,
+        "units_max": null,
         "catalog_addition": false
        },
        {
         "code": "SOC-1H",
         "units": 3,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -534,7 +542,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "dc0ab7d05c03716e1b664fc32ddf6bb10069a1e9372539738072190f2c4a6a85",
+  "staged_sha256": "37f3f23bd55f906be24becdcfcdfbe4267294bf3b79deca2b208ce8b77592042",
   "parser_notes": [
    "3 lists, 53 course rows, entry 6009"
   ],

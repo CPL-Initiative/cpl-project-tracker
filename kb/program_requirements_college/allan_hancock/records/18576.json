@@ -637,6 +637,7 @@
        {
         "code": "PSY 104",
         "units": null,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -705,7 +706,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "0c9ca4d4a194fae50d18a7088ab187e7411b44e93a8559053d37850d27f726dd",
+  "staged_sha256": "5bb2f859a093f42a4b04f61b6b2f8b1fc066fc3b0a2da53ca9c0e53d49346cdf",
   "parser_notes": [
    "1 list, 61 course rows, entries 30992 and 28549"
   ],

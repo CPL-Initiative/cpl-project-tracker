@@ -332,6 +332,7 @@
        {
         "code": "WGS 205",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -429,6 +430,7 @@
        {
         "code": "WGS 206",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -477,6 +479,7 @@
        {
         "code": "ETHN 135",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -511,6 +514,7 @@
        {
         "code": "CS 108",
         "units": null,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -538,6 +542,7 @@
        {
         "code": "WGS 204",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -656,6 +661,7 @@
        {
         "code": "WGS 108",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -739,6 +745,7 @@
        {
         "code": "ETHN 280",
         "units": null,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -752,6 +759,7 @@
        {
         "code": "ETHN 281",
         "units": null,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -765,6 +773,7 @@
        {
         "code": "ETHN 282",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -792,6 +801,7 @@
        {
         "code": "HO 245",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -819,6 +829,7 @@
        {
         "code": "ETHN 262",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -916,6 +927,7 @@
        {
         "code": "ETHN 210",
         "units": null,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -1055,7 +1067,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "982d76c7516c35364613a3c18a258ddad2f0d4b07a3ea7c25d18a733d836eaab",
+  "staged_sha256": "d523c92ff52b5c96ddf2534425aa677a8067a6dd9f2721659bc117883e14aec2",
   "parser_notes": [
    "1 list, 97 course rows, pages degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/ and policies-and-resources/graduation-and-transfer-requirements/"
   ],

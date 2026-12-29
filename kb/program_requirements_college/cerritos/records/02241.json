@@ -185,11 +185,13 @@
        {
         "code": "MA 73",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        },
        {
         "code": "MA 74",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -210,6 +212,7 @@
        {
         "code": "PSYC 150",
         "units": null,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -308,7 +311,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "b466b499cc1a554a94f4b40fce611d0aadacd0897f22188121457990019c4e20",
+  "staged_sha256": "7ae48f7ec12543472d0d6997903196001e20d39fd984df5d957864782f96a10c",
   "parser_notes": [
    "3 lists, 16 course rows, pages degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/ and policies-and-resources/graduation-and-transfer-requirements/calgetc/"
   ],

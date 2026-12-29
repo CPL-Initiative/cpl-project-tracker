@@ -157,6 +157,7 @@
        {
         "code": "AG 125",
         "units": 4,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -170,6 +171,7 @@
        {
         "code": "AG 130",
         "units": 4,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -256,6 +258,7 @@
        {
         "code": "AG 126",
         "units": 4,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -351,7 +354,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "2ed7c8121867b9d13a560ae9dc4a6d83fedc1f59318f4b0bcdc6819ca173cab0",
+  "staged_sha256": "35731c5a9430f61c0ae4abc4d49a471f630b853a0932c203cafbec98fbb4beab",
   "parser_notes": [
    "4 lists, 19 course rows, entries 30923 and 30924"
   ],

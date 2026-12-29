@@ -517,7 +517,7 @@
   "notes": [
    "The major's rule: 'A major of 18 units is required for the degree with a minimum of one course in biological science, one course in physical science and one course in mathematics.' Each area is a list here that asks for one course, and the last one fills the total to 18; the page lets the other courses come from any of the three.",
    "Every course prints 0.0 units (one prints '4.0- 0.0' and one '0.0- 1.0'), so the record holds the courses without units.",
-   "The table's own total reads 'Total : 22.0- 19.0', the sum of the two figures it prints beside courses; the record holds the 18 units the rule and its row print.",
+   "The table's own total reads 'Total : 22.0- 19.0', the rule's 18 with each of those two figures added; the record holds the 18 units the rule and its row print.",
    "The entry heads itself both 'Liberal Arts: Mathematics & Science - Associate in Arts' and 'Liberal Arts: Mathematics & Science (Transfer) - Associate in Arts'.",
    "The catalog's page of graduation requirements asks for a minimum of 60 units, and for AHC general education (27 units) with 6.5 units of graduation requirements or for Cal-GETC (34 units); ge_units holds the least and the most, and the entry itself prints no total for the degree."
   ]
@@ -545,7 +545,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "41281c9b399eefb49f4cb0c9f6a15f1f10bdab755fb1bdf1b346fbf87baa59d2",
+  "staged_sha256": "e493e5c05cabc453023c27733a311a50a02035738105625ef2e4171674b0ec28",
   "parser_notes": [
    "3 lists, 41 course rows, entries 30993 and 28549"
   ],

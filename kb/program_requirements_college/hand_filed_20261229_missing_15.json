@@ -517,7 +517,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
      "outcomes": 5,
-     "sha256": "7ca178e5a9f9c687e9797c41421258b55ddb49e232b06287a1cb630fa3d4fa10"
+     "sha256": "184ecb96efd99427d2dc9a65f6ed0fbd8c21fab1e67348e876e5cb1c9252f3ad"
     },
     {
      "control_number": "10151",
@@ -545,7 +545,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30993",
      "outcomes": 4,
-     "sha256": "5d28350f9137db12df31f7efa6fc0b72a47da9cdaa5ab754a082f628ee8e7247"
+     "sha256": "dc8270f3800f21e41e35bcdc9cab61c405289f3f3142d95c89eb80f332381544"
     },
     {
      "control_number": "18576",
@@ -558,7 +558,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30992",
      "outcomes": 6,
-     "sha256": "1ce1062f0b6696f5969e91d1bcaa20502b6cac351725d2579e76b217d7c32214"
+     "sha256": "4e72f7cf3af518c2ae82319ef00d698b2156f21978e57a5edaeb2d4ef648d02c"
     },
     {
      "control_number": "42208",
@@ -571,7 +571,7 @@
      ],
      "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30923",
      "outcomes": 4,
-     "sha256": "38db3d418c20086071a2192b40869831ef770bf412ad82e272095da8e49fa4ec"
+     "sha256": "009e4612fe9eacad78041437a0b372b627d349ce7de1d48952614c64aa8ffbea"
     },
     {
      "control_number": "42210",
@@ -640,7 +640,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/",
      "outcomes": 7,
-     "sha256": "df5e06bb39b942370708f390453b649c29f8885cbeb04567498801ca704af6c1"
+     "sha256": "2722a7a15f3a05f15953b40a344abad6eda4ae3d3c1349e9345f9f9c97a08f3c"
     },
     {
      "control_number": "02242",
@@ -679,7 +679,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
      "outcomes": 0,
-     "sha256": "4ebcb89749459dafcdea050f1a39c6662a1240ae826364867af8098da0228df0"
+     "sha256": "65528ddd47aec1962a718170361f86776584d758487f205628b86e7fa93b6692"
     },
     {
      "control_number": "19178",
@@ -692,7 +692,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
      "outcomes": 0,
-     "sha256": "87c87684e5f80daea98dea25fa158df288a03290a4c8e343cdfc72bed3038d97"
+     "sha256": "9331b7a3ec28b66eac5cfddf5c69c731e383023a2d5a328321ae15943ca95daf"
     },
     {
      "control_number": "24018",
@@ -717,7 +717,7 @@
      ],
      "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/cal-getc-cert/",
      "outcomes": 0,
-     "sha256": "3d96aadd0e2877043d5e21ebcd28b9d0fdc65d3d07cf9db7779a8f4e588f9e82"
+     "sha256": "ac023ac99d12fbb1149c6116118cda1d5837374c284b9efad667f609a399735b"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cerritos College\" -f only=02229,02241,02242,09930,19176,19178,24018,45455"
@@ -750,7 +750,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347",
      "outcomes": 1,
-     "sha256": "f371b8062701aa8f777d4e9c09a7eca542354d8a2cb3cc5c68150e50fd8b41c0"
+     "sha256": "4dde6375d7f5952f90802e7573050b90e18c23b156990724bec69ba2c8ca3bba"
     },
     {
      "control_number": "10280",
@@ -764,7 +764,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51468",
      "outcomes": 0,
-     "sha256": "b0490fea8ef398279daa7afeda47d0cc100c92e478d9d64e14f1e2602b567fd6"
+     "sha256": "f336f5e2f0588d127e1ee08bd11db4996fd81df138cb182f9ad85e495fa2f265"
     },
     {
      "control_number": "10281",
@@ -778,7 +778,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466",
      "outcomes": 0,
-     "sha256": "e20979683227c6073430bbdfe6c09b254056ad5a8e8e1706bc0f67fa345968a7"
+     "sha256": "20b9463fc5a8c33b4148e578780d4b63028693f9c7455c005b12cc53c2963372"
     },
     {
      "control_number": "20845",
@@ -792,7 +792,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51465",
      "outcomes": 0,
-     "sha256": "d9685ce5e32425e4afc56e41721e76a5b4f2a5d26f392139dd215a974a02a650"
+     "sha256": "c5cc08ad3d1d338a356c155bf9831bb278855dd03f0804eb50b6cb915744f664"
     },
     {
      "control_number": "20847",
@@ -806,7 +806,7 @@
      ],
      "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467",
      "outcomes": 0,
-     "sha256": "8fceb185c822db5ff1645e6fe7045eb8070464b221acba18c596f42cf5fd5400"
+     "sha256": "8b63bca5d2c3646e60d92c54b3313ed4478aca8ee4e42574a26ff0f97965e71b"
     },
     {
      "control_number": "44990",
@@ -839,7 +839,7 @@
      ],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6009",
      "outcomes": 3,
-     "sha256": "c575bd78cc709b3258ac7891531de08374a2429ae271a59d4901fdc6274e0399"
+     "sha256": "0da65032e42b966dacaa0bb69c3bbe26074ea2006361656524c2473df461b999"
     },
     {
      "control_number": "40271",
@@ -850,7 +850,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5945",
      "outcomes": 5,
-     "sha256": "785a428308479f3b98cdcf125701c6fdb0144aeb11f3e2b288af87c209f2cd9b"
+     "sha256": "42a3c164c683204b27504c324a02c0123773a76a28e941734ee06acc2bd80ff9"
     },
     {
      "control_number": "40337",

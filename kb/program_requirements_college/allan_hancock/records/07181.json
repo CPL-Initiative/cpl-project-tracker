@@ -250,6 +250,7 @@
        {
         "code": "GRPH 108",
         "units": 3,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -338,6 +339,7 @@
        {
         "code": "GRPH 129",
         "units": 3,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -351,6 +353,7 @@
        {
         "code": "MMAC 130",
         "units": 3,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -378,6 +381,7 @@
        {
         "code": "FILM 126",
         "units": 3,
+        "units_max": null,
         "catalog_addition": true
        }
       ],
@@ -439,7 +443,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "578af4584ce7f4d2555fc6f965916130f499eddc4ac6696932faf13b8a1a6b9b",
+  "staged_sha256": "df7b1fe174cbfc653bbd03783441cfef1d981c5160f0de8eae9645931001fe88",
   "parser_notes": [
    "3 lists, 26 course rows, entries 30983 and 28549"
   ],
