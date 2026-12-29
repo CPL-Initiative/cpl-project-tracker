@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 329 (Dec 29, 02:17Z): THE TWO-COURSE LIST IS WHOLE, 1,926 NUMBERS
+
+- Helper `a96a5ab767606f879` handed back: **1,926 numbers, 4,437 courses** (565 to 1926 are new: the first sweep skipped a group whose title shares a word with the card's main group). Saved on this branch in `docs/session_881_files/` (the list and the ones not moved, with reasons). It read 564 to 812, then about every ninth; numbers 1 to 90 and 564 stand as Sam answered.
+- **Homes mended:** 111, 135, 136, 139, 142, 146, 169, 176, 270, 274, 362, 475, 554. **99:** seven *Songwriting II* courses were ruled to CMUS 150 X on December 27 (that ruling stands). **Before applying** 711, 794, 943, 1222, 1298, 1867: another card uses the same control number.
+- **Left out, with reasons:** 42 courses on C-ID's own list stay (two are Spanish courses on a Cantonese card); 103 cards where one college keeps its own set; about 2,600 cards with two courses of one college, counted and not read.
+- **To put to Sam:** the first 91 numbers were all yes, so thirty at a time would take 61 more rounds. Propose one yes for the numbers as sure as those, checked by reading a sample, and thirty at a time only for the rest. Read 91 to 120 first (`my_read2.py`). Nothing moves before Sam's yes.
+
 ## NEWEST STATE, 328 (Dec 29, 02:15Z): THE PHONE FIX IS LIVE AND SEEN
 
 - **#5711 live since 02:15Z:** at 390 pixels, *Request Adopt* pressed in a course's details (West Los Angeles, CIS 214) opens over them and *Close* can be pressed; nothing sent. Told to Sam in this turn.
