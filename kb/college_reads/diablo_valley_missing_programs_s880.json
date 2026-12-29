@@ -1,6 +1,9 @@
 {
  "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Diablo Valley College's 19 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The catalog is an eLumen site whose menu links departments and whose departments link each program. This read prints the catalog's opening page and the pages that lead to its programs, with every link, the pages on degrees, certificates, general education and transfer, and the six pages of the college's own program list. The next plan reads the departments and programs these name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
  "college": "Diablo Valley College",
+ "outside_hosts": {
+  "elumenapp.com": "Diablo Valley College's own 2026-2027 catalog (dvc.elumenapp.com), served on its catalog vendor's domain, with the vendor's API its pages call (api-prod.elumenapp.com)"
+ },
  "questions": {
   "index": "Every program the current catalog names, with its award, and the catalog's year.",
   "own_page": "Each program's own requirements, outcomes and careers as the page prints them, or that the page prints no such program."
