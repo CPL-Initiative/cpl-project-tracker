@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 570 (Dec 29, 20:49Z)
+
+- **A second gap in the EMT ask, built and tested:** the page heard only a question typed on the page itself; one typed in Sierra's own panel left it silent. Now `sierra/sierra.js` (`tellHost`) hands each question to the page beside her (`window.CPL_SIERRA_HEARD`, same origin only; the words stay in the browser), and `cpl_pathways.js` (`readHere`, `CPL_SIERRA_HEARD`, `sentToHer`) answers it on the page. A follow-up that names nothing leaves the answer standing; one that names the program on screen offers no way to it; the page's own question coming back is not read again; another tab's question changes nothing. Branch `claude/pathways-hears-sierra-s880` (worktree `ladders`, `558c466806`), **on top of #5790's head, so no pull request until #5790 has merged**: then `git fetch origin main; git rebase --onto origin/main aa0fb3406a`, push with lease, open it (low risk). Tests: student 43 of 43, `sierra_page` 41 of 41, each guard taken out turns its test red. **Left before the pull request:** the 107 page tests (`$S/stud/all_tests.txt`) and `$S/sierra_tests.txt`, one look in a browser with the real panel.
+- **#5790: accessibility passes** on its six program views (light, dark, student).
+- The app's task list was cleared of forty finished tasks; the notes hold them.
+
 ## NEWEST STATE, 569 (Dec 29, 20:45Z)
 
 - **Re-grounded after the 66th compact** (meter, memory list and four memories, the shared page, rulings of Dec 27 to 29, blocks 565 to 568, COBIx's comments, 9 notifications). One line on #3358 covers compacts 65 and 66.
