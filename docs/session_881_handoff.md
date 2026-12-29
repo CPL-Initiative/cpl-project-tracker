@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 356 (Dec 29, 05:27Z): THE NINTH CHECKPOINT IS IN (#5723); THE CATALOG CHANGE IS LIVE AND TOLD TO SAM
+
+- **#5723 merged 05:27Z**, before the night firing of 06:12Z. Rule 9's count starts again from it.
+- **Live looks done:** 603 Catalog rows name what comes first (05:23Z; *nurse practitioner* reads *Graduate level*, no form in the panel); 45476, 19437, 02865 and 41108 are in the live program list; *Close* keeps the place (phone 1166 to 1140, wide 591 to 591). Sam has the line. Task 29 is closed. Port 8822's server is still to stop.
+- **Told to Sam, to mend next:** on a phone, *Graduate level* is cut short in the last column of the Catalog's table (92 pixels wide; `scratchpad/catlive.js` measures it live, `catshot.js` locally). Branch `claude/catalog-narrow-panel-s880` (worktree `links`, nothing on it) can carry the mend, with the two document lines on the overlap that did not reproduce (handoff *Next* item 7, Library lane).
+- **Then:** #5722 (San Diego's 13), its load, the program pages for the 57.
+
 ## NEWEST STATE, 355 (Dec 29, 05:21Z): THE SITE BUILD IS DONE (05:21Z); THE CATALOG'S OVERLAP DOES NOT SHOW
 
 - **Site build 52451655335 ended well at 05:21:30Z** (`main` at `cd39a118f`). Pages follows in a few minutes. **Now the live looks:** the Catalog (search *nurse practitioner*: a card, the List's last cell, the panel), the 44 in the program list (`kb/status/pathways_index.json`), `closeplace.js` with no `BASE`. Then one line to Sam, task 29 closes, and port 8822's server stops.
