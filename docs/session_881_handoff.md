@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 565 (Dec 29, 20:33Z)
+
+- **Closing message sent to Sam about 12:33 PM PT** (the EMT answer in full with the search result's caveat, what is live, what waits, the deploy as the last sentence). The deploy call was repeated once as that turn's last call and refused again; Sam's answer to the app's prompt is not known. **Do not repeat it in every small turn;** once more only as the last call of a turn that did real work, while no answer has come.
+- **#5791: COBIx *No blockers* on its head** (20:28Z), merges on green. Then: the run, the live count, the receipt.
+- **Next for me while tests run:** sister colleges' outcomes on the College Courses list (`coci_lookup.js` `outcomesNode`) and Program Requirements (`program_requirements.js` `openOutcomes`), task 48, in worktree `verify` on a new branch from `main`.
+
 ## NEWEST STATE, 564 (Dec 29, 20:32Z)
 
 - **#5792** (last sign-in sentences; low risk, ready; head `a31c2865bf`). #5788 and #5790 still run their short test set (since 20:09Z and 20:19Z); #5791 (El Camino's apply) in tests, its Ready line comes from job `bw5t2c9f5`.
