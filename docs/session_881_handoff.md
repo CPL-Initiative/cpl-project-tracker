@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 598 (Dec 29, 22:23Z)
+
+- **#5804 and #5806: COBIx says No blockers on both heads** (8201750684, 8201830763); each merges once `test` is green (#5806 also needs the waiting job's Ready line). #5805 is low-risk and waits on `test`.
+- **For the next small College Collections pull request** (never a push to #5804): (1) the chip's edge is drawn by `a.ccol-chip::after`, so a plain `<span class="ccol-chip">` (a path type missing from `PATHS`, `commons_canonical_lists.js` about line 3378) has no edge: drop the `a`; (2) in `tests/canonical_lists.test.js` check that *1-300 Incident Command System* proposes nothing or exactly itself, not only that it is not repeated.
+- Told to Sam at the close, about 2:24 PM PT: the words live on four surfaces with *100% means* under *About this list*, the letters mended, the 59 records in hand, #5804 and #5805, four helpers on 281 programs, and what is left on the EMT question. The deploy call was refused a sixth time.
+
 ## NEWEST STATE, 597 (Dec 29, 22:23Z)
 
 - **The letters repair is live (run 52626099595, 22:21Z):** 83 rows changed, no broken letter left in 165,837 rows, backup `public.course_outcomes_backup_m20261229222124`. Told to Sam mid-turn. Its receipt is **#5806** (https://github.com/CPL-Initiative/cpl-project-tracker/pull/5806, head `d2d51a600a`, high-risk by its folder): the Ready line comes from a waiting job, then COBIx.
