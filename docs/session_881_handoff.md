@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 538 (Dec 29, 19:31Z)
+
+- **Merged: #5780 (CPL Pathways, a student's view), #5768 (41 records), #5778 (the queue's ranking).** #5781's Ready line is posted, its head clean: it merges next, then `supabase-migrate.yml` runs, a live count, `applied` on the receipt.
+- **To do now:** (1) load #5768's 41 records (`load76.sh`, batch `hand_filed_20261229_missing_11`: Sierra 7, Sacramento City 19, San Joaquin Delta 15) and one live SELECT; (2) look at #5780 on the live site, wide and phone, and tell Sam in one line; (3) #5767: `main` in once, both sides kept, three files rebuilt, tests, ready; (4) after #5781's apply: El Camino's load.
+- The front page's cuts are pushed (`654a9750d`, branch `claude/microcopy-front-s880`), no pull request yet: open it when `bq0jq4iig` and `bwf2haw8z` end well.
+
 ## NEWEST STATE, 537 (Dec 29, 19:30Z)
 
 - **The microcopy pass, who does which page** (brief `$S/briefs/microcopy.md`; the standard's copy for helpers `$S/words/standard/`): the Credential Catalog by helper `a90ded02c827fdc21` (worktree `ladders`, branch `claude/microcopy-catalog-s880`, folder `$S/words/catalog`); College Collections by helper `a10e240f087371856` (worktree `front`, branch `claude/microcopy-collections-s880`, folder `$S/words/collections`). Each opens a draft; I read `changes.tsv` before it leaves draft. CPL Pathways is mine after #5780.
