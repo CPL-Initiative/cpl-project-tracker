@@ -138,11 +138,17 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 388 (Dec 29, 09:13Z; after the 43rd compact): THE TITLE-CASE CORRECTION HAD NOT GONE UP; IT HAS NOW
+
+- **#5734:** the merge workflow brought `main` into the branch at 09:04Z (`df29eac12`), so my push at 09:07Z was refused, and the same check failed a second time. I had told Sam the correction was up; that was wrong, and I say so in the next message. Now merged with the workflow's commit and pushed: head `a5e053ca0083f379b6e302770e03a1777b81e875`, `ls-remote` agrees, the check passes 35 of 35. **Lesson: compare the pushed head with the local one (`git rev-parse HEAD` against `git ls-remote`), never read a hash alone as a push.**
+- **#5735** (the outcomes apply): `test` green and COBIx's no blockers on its head `92f887083`; the merge workflow takes it. After the run: the live read in 387.
+- **#5731's** newest head `cb6d74390` has COBIx's no blockers too; both catalog drafts wait for their other colleges.
+
 ## NEWEST STATE, 387 (Dec 29, 09:07Z): THE OUTCOMES REPAIR MERGED; ITS APPLY IS OPEN (#5735)
 
 - **#5732 merged 09:04Z** (`ac7bc3ca9`). Checked live at 09:06Z: the 13 and the 76 rows stand as read, none of the 41 courses has an SLO row yet, 162,173 rows in all.
 - **[#5735](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5735)** (high risk; worktree `verify`, branch `claude/apply-outcome-headings-s880`, head `92f8870837a39ff80f00da8e70dc26c462a82339`): the `.apply` for it. **Once `test` is green post *Ready for COBIx review on* and that full head;** it merges by COBIx's verdict, then the runner writes it (`scratchpad/wait_migrate.sh`, last finished run before it 52420648112). Then a live read (expect 162,187 rows: 162,173 less 27 plus 41; no line that is only a heading), rows 7477, 36815 and 26212 again, one line to Sam, and tell the headings helper (`a59dc37378aaee33d`) that it is applied so it writes the page-words migration.
-- **#5734** (title case): one Python test pinned the page's old line (`tests/pathways_index_test.py`); mended and pushed, head `df29eac12`, in tests. **Lesson:** a change to a page's file runs the Python tests that read it too (`grep -lE "<file>" tests/*.py`).
+- **#5734** (title case): one Python test pinned the page's old line (`tests/pathways_index_test.py`); mended here, but **the push was refused** (see 388). **Lesson:** a change to a page's file runs the Python tests that read it too (`grep -lE "<file>" tests/*.py`).
 
 ## NEWEST STATE, 386 (Dec 29, 09:02Z): THE THREE SPREADSHEETS ARE RIGHT ON THE LIVE SITE; THE OUTCOMES REPAIR IS READY TO MERGE
 
