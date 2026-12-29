@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 488 (Dec 29, 16:14Z)
+
+- **21 of the 23 *Waiting for a rename* rows are false work.** Sam's December 4 filing (`kb/reference/exhibits_production_2026-12-04/title_changes.csv`, *dash-to-colon only*) made *ASE A1: Engine Repair* the common title. `kb/cert_naming.py` still holds the November 11 format, reads 17 such titles as *more than one test* and proposes nothing; four Military Tactical Wheeled Vehicle titles are asked back from the colon to a dash. **Two are true:** Automotive Fuel Systems and Automotive Wheel Alignment name no test code. Fix the rule: a title that reads *ASE <one code>: <its official words>* is a finished name, and a colon stands where the official name prints a dash. The page's *Title format of this issuer* and *The ruling* follow the newer filing.
+- **Correction to block 482:** the four *(ASE A9 Standards)* titles are **not** duplicates. Sam's own edit in that filing made them (*Engine Repair (ASE A1)* to *Engine Repair (ASE A1 Standards)*), beside the certification. Do not offer a combination.
+- **The nine outcome loads are done** (task `bn777l3y4` ended with success): next the Mt. San Antonio load, `live_read` on each receipt, live counts, a line to Sam.
+
 ## NEWEST STATE, 487 (Dec 29, 16:14Z)
 
 - **#5766 merged at 16:13:15Z:** its apply runs (13 Siskiyous rows). Then the read back, `applied` on the receipt, and the load of 30 more courses.
