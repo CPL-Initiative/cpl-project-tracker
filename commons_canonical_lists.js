@@ -2848,6 +2848,8 @@
   function narrativeBlocks(row) {
     if (OUTCOME[state.tab]) return outcomeBlocks(state.tab, row);
     var n = row.narrative || {};
+    if (state.tab === "exhibits" && !n.description && ![n.slos, n.plos, n.skills].some(function (x) { return x && x.length; }))
+      return [el("p", { class: "ccol-dd ccol-long ccol-empty", text: "No description, outcomes or skills on file yet." })];
     var blocks = [];
     function lines(title, items, empty) {
       var box = el("div", { class: "ccol-block" });
@@ -4593,7 +4595,7 @@
     /* The mappers list has four columns: its shares used to add up to 110%, which left its Status none. */
     var itemDefault = tab === "ppm" ? "34%" : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
     colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
-    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || "18%") }));
+    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || (tab === "exhibits" ? "25%" : "18%")) }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:20%" }));
     if (tab === "connections") {
       colg.appendChild(el("col", { style: "width:" + px(state.widths.stands || "20%") }));
@@ -5467,8 +5469,6 @@
     else if (selected.primary) addItem("Primary subject", selected.primary);
     if (tab === "courses" && selected.code && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-course-round", href: jobTable().address("course") + "/" + encodeURIComponent(selected.code),
       text: "Confirm or change its common subject, or correct its name" }))]));
-    if (tab === "exhibits" && !selected.pending && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-title-round", href: jobTable().address("title") + "/" + encodeURIComponent(selected.title),
-      text: "Correct its name, its issuing agency or where it is taught" }))]));
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary && tab !== "exhibits") addItem("Secondary subjects", selected.secondary);
     if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));
@@ -5478,6 +5478,9 @@
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
     });
+    /* The one thing to do here stands under the facts, on a line of its own. A past name is a record, so it has none. */
+    if (tab === "exhibits" && !selected.pending && !selected.record && jobTable()) body2.appendChild(el("p", { class: "ccol-dd ccol-long" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-title-round",
+      href: jobTable().address("title") + "/" + encodeURIComponent(selected.title), text: "Correct its name, its issuing agency or where it is taught" }))]));
     if (tab === "exhibits" && selected.spacing && selected.spacing.length) addItem("Spacing to correct in MAP", "", spacingList(selected.spacing));
     if (tab === "exhibits" && selected.locals) addItem("The MAP titles under it, the least sure first", "", localTitles(selected.locals));
     /* An exhibit holds no description, outcome or skill of its own, so what it does hold comes first. */
