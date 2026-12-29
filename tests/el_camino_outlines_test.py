@@ -9,13 +9,14 @@ WHAT THIS GUARDS:
   (1) every link of the lists names its course, whatever joins it to its term, and never a term; the file of the later
       term is a course's outline, a Word file and a link that opens no file are named, and the courses only the State's
       file names, a misplaced file's own course and a course the college moved to another subject are asked for;
-  (2) the parser, on both forms the college uses: a statement and never its short name, the left column's labels and an
-      objective's assessment methods left out, a project course's note told from an empty section;
+  (2) the parser, on both forms the college uses and on the oldest: a statement and never its short name, the left
+      column's labels, the page's own notes and an assessment method left out, a project course's note told from an empty
+      section, and a second look, from the same bytes, at a PDF whose text gives no outcome;
   (3) an outline files outcomes only for the course it prints, by its code or by its number and title;
   (4) a trial files no line of the heading that may name a person, what it files parses to the same row, and a full read
       keeps the same sections beside its rows, so they settle again with no page read;
   (5) a new-only read counts the outlines of December 10 as held, and not the ones that held a label alone;
-  (6) the gate: the filed trial, parsed by the current parser, reads the same as the outcomes already held;
+  (6) the gate: the filed trial, parsed by the current parser, reads the same as the outcomes another reader filed;
   (7) the rows of the full read: each course once, every empty row with its reason, no address and no page words.
 Run: python3 tests/el_camino_outlines_test.py
 """
@@ -248,6 +249,163 @@ study = E.outline_parse("Course Acronym: SPAN\nCourse Number: 99\nStudent Learni
 check("(2) a project course's note is told from an empty section", study["study_note"] and not study["outcomes"] and study["objectives"])
 
 
+# The forms the full read printed (run 52555058458), each as its outline prints it.
+def newer(outcomes, objectives="1. Read.", head="Course Acronym: ACRP\nCourse Number: 5D\nDescriptive Title: Spray Booths\n"):
+    return E.outline_parse("%sStudent Learning Outcomes:\n%s\nCourse Objectives:\n%s\nMajor Topics:\n" % (head, outcomes, objectives))
+
+
+def older(outcomes, objectives="1. Read."):
+    return E.outline_parse(
+        "Subject and Number: Geology 32\nDescriptive Title: Field Geology\nA. COURSE STUDENT LEARNING OUTCOMES (The course student "
+        "learning outcomes are listed below,\nalong with a representative assessment method for each. Student learning outcomes are not "
+        "subject\nto review, revision or approval by the College Curriculum Committee)\n%s\nB. Course Student Learning Objectives (The "
+        "major learning objective for students enrolled in this course\nare listed below, along with a representative assessment method "
+        "for each)\n%s\nIII. OUTLINE OF SUBJECT MATTER\n" % (outcomes, objectives))
+
+
+c = newer("SLO #1 Booths\nStudents will identify paint booths.\n&nbsp;SLO #2 Chemicals & Additives\nStudents will choose an additive in the o\ufb03ce.")
+check("(2) an entity printed as text hides no outcome, and a ligature reads as its letters (ACRP 5D)",
+      c["outcomes"] == ["Students will identify paint booths.", "Students will choose an additive in the office."], c["outcomes"])
+note = ("Student Learning Outcomes are based on the scope of work described in\nthe learning objec\x00ves agreement. SLO statements and reports "
+        "for this\ncourse may be obtained in the academic division o\ufb03ce.")
+c, d = older("1.\n" + note + "\nThe above SLOs were the most recent available SLOs at the time of course review."), newer(note)
+check("(2) the note a work-experience course prints under its outcomes heading is no outcome (AJ 95, ART 96)",
+      not c["outcomes"] and c["study_note"] and not d["outcomes"] and d["study_note"] and d["objectives"], (c["outcomes"], d["outcomes"]))
+c = older("SLO #1 Nature of Science - Students can identify the scientific method.\nFor the most current SLO statements, visit the El Camino College "
+          "SLO webpage at\nhttp://www.elcamino.edu/academics/slo/.")
+check("(2) the page's closing note ends the outcomes where its first sentence is missing (GEOL 32)",
+      c["outcomes"] == ["Nature of Science - Students can identify the scientific method."], c["outcomes"])
+c = older("SLOS updated as listed in Nuventive as of 2/2/2020.\nSLO #1 Probate Forms\nDraft pleadings for probate cases.\nSLO #2 Legal Comprehension\n"
+          "Apply principles of probate law.")
+d = newer("SLO revisions are completed via the SLO Change Form available on the College Curriculum Committee website.\nStudents will write a summary.\n"
+          "Students will write a response.", head="Subject: NESL\nCourse Number: 5 3A\nDescriptive Title: Noncredit Elementary Writing and Grammar\n")
+check("(2) a line about how the outcomes are kept is no outcome (LAW 12, NESL 53A), and a number split by a space reads whole",
+      c["outcomes"] == ["Draft pleadings for probate cases.", "Apply principles of probate law."] and c["sure"]
+      and d["outcomes"] == ["Students will write a summary.", "Students will write a response."] and d["code_printed"] == "NESL 53A", (c, d))
+c = older("1.\n1. Value Contrast: A student will understand value contrast and\nkey.\n2. 2. Hue and Color Scheme: A student will understand hue.\n3.\n"
+          "3. Saturation: A student will understand saturation.")
+check("(2) a number printed twice is no part of the statement (ART 129)",
+      c["outcomes"] == ["Value Contrast: A student will understand value contrast and key.", "Hue and Color Scheme: A student will understand hue.",
+                        "Saturation: A student will understand saturation."], c["outcomes"])
+c = older("1. 6. Student will demonstrate a perfect pass 9 out of 10 times. 5. Student will\ndemonstrate a perfect pass 7 out of 10 times.\n"
+          "2. Student will demonstrate a perfect pass 1 out of 10 times. 1. Student was unable\nto demonstrate a perfect pass out of 10 tries")
+check("(2) one outcome printed as the levels of a scale stays one, whichever level opens a line (PE 110ABC)",
+      len(c["outcomes"]) == 1 and c["outcomes"][0].startswith("6. Student") and "2. Student will demonstrate a perfect pass 1" in c["outcomes"][0], c["outcomes"])
+METHODS_PRINTED = """1. Describe natural selection.
+Essay Exam
+2. Conduct research independently.
+Other: Essay Exam, Written Homework, Term or Other Papers
+3. Define the concepts of race and ethnicity.
+Other (specify) Essay exams, research assignments/papers, and/or multiple choice exams
+4. Analyze how social theories apply to sports. (Written Homework)
+5. Interpret data and results.
+Assessment method: Computer Programming Assignments (other)
+6. Create shot lists.
+No Assessment Selected
+7. Create dialogue.
+Journal (kept regularly throughout the course)
+8. Demonstrate dissection in laboratory studies.
+Lab Reports"""
+want = ["Describe natural selection.", "Conduct research independently.", "Define the concepts of race and ethnicity.",
+        "Analyze how social theories apply to sports.", "Interpret data and results.", "Create shot lists.", "Create dialogue.",
+        "Demonstrate dissection in laboratory studies."]
+c = older("SLO #1 Safety\nStudents will keep goggles on to protect their eyes.\nLab Reports\nSLO #2 Evolution\nStudents will compare species (e.g.\n"
+          "Neanderthals, H. habilis). (Active)", METHODS_PRINTED)
+check("(2) an assessment method in the singular, in parentheses, behind its label or with words of its own is no part of an objective "
+      "(ANTH 1H, ESTU 1, PE 212, CSCI 8, ARCH 199, ENGL 25B, BIOL 11)", c["objectives"] == want, c["objectives"])
+check("(2) nor is one under an outcome, or the software's status after it (CHEM 4, ANTH 1)",
+      c["outcomes"] == ["Students will keep goggles on to protect their eyes.", "Students will compare species (e.g. Neanderthals, H. habilis)."], c["outcomes"])
+c = newer("SLO #1\nUpon completion of this course, students will read a\nparagraph written in Chinese characters.\nAssessed by: Written exam\nSLO #2\n"
+          "Upon completion of this course students will write a presentation.\nPresentation")
+d = newer("SLO #1 Students will identify the\nEarth and its layers.\nSLO #2 Tools of the\nTrade.")
+check("(2) an SLO line that runs on in the next one is a sentence and no short name, whatever letter that line opens on",
+      d["outcomes"] == ["Students will identify the Earth and its layers.", "Tools of the Trade."], d["outcomes"])
+check("(2) the newer form leaves out a method behind its label (CHIN 2), and keeps a word it only might be",
+      c["outcomes"] == ["Upon completion of this course, students will read a paragraph written in Chinese characters.",
+                        "Upon completion of this course students will write a presentation. Presentation"], c["outcomes"])
+c = newer("SLO #1 Natural Selection In a written assignment, students will explain how\nnatural selection works.\nSLO #2 Fundamental Principles On examination "
+          "(e.g., m/c), students will\napply them.\nSLO #3 (No short-title was listed)\nStudents should be able to sing major scales.\nSLO #4 Relationship with "
+          "Their Environment Students recognize how the\nEarth affects lives.\nSLO #5 \u2013 Nature of Science \u2013 Students can test.")
+check("(2) a short name run into a statement that opens with its setting is left out, and so are words about a missing name (ANTH 1, PSYC 109B, "
+      "MUSI 102B, GEOG 2, GEOL 4)", c["outcomes"] == [
+          "In a written assignment, students will explain how natural selection works.", "On examination (e.g., m/c), students will apply them.",
+          "Students should be able to sing major scales.", "Students recognize how the Earth affects lives.",
+          "Nature of Science \u2013 Students can test."], c["outcomes"])
+c = older("1.\nCompute and Interpret Derivatives\nDetermine limits, classify types of continuity, and\nfind rates of change.\n2.\nIdentify the parts of an engine and\n"
+          "Diesel fuels.")
+check("(2) a short name on a line of its own above its statement is left out, and a statement's own first line is kept (MATH 165)",
+      c["outcomes"] == ["Determine limits, classify types of continuity, and find rates of change.", "Identify the parts of an engine and Diesel fuels."], c["outcomes"])
+c = newer("Student will be able to demonstrate the overhead clear to both corners of the\nbadminton\nStudents will demonstrate the drop shot from both corners.\n"
+          "The student will breathe while swimming freestyle.3.\nSLO #1 Clear\nSLO #2 Drop Shot\nSLO #3 Breathing\nSLO #3")
+check("(2) two statements that each open with the student are two, the first with no mark at its end; a name line printed twice counts once "
+      "(PE 133ABC, WELD 40C), and the next number run into a sentence is left out (PE 240B)",
+      c["outcomes"] == ["Student will be able to demonstrate the overhead clear to both corners of the badminton",
+                        "Students will demonstrate the drop shot from both corners.", "The student will breathe while swimming freestyle."] and c["sure"], c)
+OLDEST = """Subject and Number: Physical Education 57ABC
+Descriptive Title : Intercollegiate Swimming Teams
+II. COURSE OBJECTIVES
+List the major objectives of the course. These must be stated in behaviorally
+measurable terms.
+1. Comprehend the rules of swim competition.
+2. Evaluate a variety of training regimes and their effort on physiologic energy
+Page 2 of 10Form 1 - Course Outline of Record
+1/11/2011http://tep.elcamino.edu/curriculum/Form1p.aspx?id=2124
+systems and performance.
+III. OUTLINE OF SUBJECT MATTER
+"""
+c = E.outline_parse(OLDEST)
+check("(2) the form of 2011 prints objectives and no outcomes heading: they are read across the browser's own lines (PE 57ABC)",
+      c["objectives"] == ["Comprehend the rules of swim competition.", "Evaluate a variety of training regimes and their effort on physiologic energy "
+                          "systems and performance."] and not c["outcomes"] and not c["slo_heading"], c)
+
+# A second look, from the bytes already fetched, at a PDF whose text gives no outcome.
+glyphs = lambda text: "".join("(cid:%d)" % (ord(x) - 29) if " " <= x <= "~" else x for x in text)
+check("(2) a font that names no letters is read by each glyph's place in it, and a glyph past the table is marked",
+      E.by_glyph("(cid:38)(cid:50)(cid:56)(cid:53)(cid:54)(cid:40)") == "COURSE" and E.by_glyph("student(cid:182)s (cid:999)") == "student\u2019s " + E.NO_LETTER)
+
+
+class Answer:
+    def __init__(self, data):
+        self.data = data
+
+    def body(self):
+        return self.data
+
+
+looked = []
+
+
+def reads_as(text):
+    return lambda pdf: looked.append(pdf["data"]) or {"extractor": "pdfminer", "pages": [text]}
+
+
+garbled, asked = "&2856( 287/,1(", {"code": "ART 195", "title": "Portfolio Planning", "status": 200, "report": URL + "x.pdf", "extractor": "pypdf"}
+if hasattr(E, "second_look"):
+    with contextlib.redirect_stdout(io.StringIO()):
+        one, one_text = E.second_look(dict(asked), garbled, Answer(b"%PDF"), reads_as(NEWER))
+        two, two_text = E.second_look(dict(asked), garbled, Answer(b"%PDF"), reads_as(glyphs(NEWER)))
+        none, none_text = E.second_look(dict(asked), garbled, Answer(b"%PDF"), reads_as("(cid:999)"))
+    n = len(looked)
+    same = [E.second_look(dict(asked), t, Answer(b"%PDF"), reads_as(NEWER)) for t in (NEWER, "Course Acronym: ART\nStudent Learning Outcomes:\n" + note)]
+    one, two, none = E.settle(one, one_text), E.settle(two, two_text), E.settle(none, none_text)
+    check("(2) a text with no words is read again by pdfminer, from the bytes at hand", one["outcomes"] == b["outcomes"] and one["extractor"] == "pdfminer"
+          and one["confidence"] == E.CONFIDENCE and looked[:1] == [b"%PDF"], (one.get("outcomes"), one["flags"]))
+    check("(2) letters read by their glyphs' places give the same outcomes, flagged at a lower confidence", two["outcomes"] == b["outcomes"]
+          and E.GLYPH_FLAG in two["flags"] and two["confidence"] == E.LOOSE_CONFIDENCE, (two.get("outcomes"), two["flags"]))
+    check("(2) a PDF neither reader decodes says so", not none["outcomes"] and "names no letters" in none["why_none"] and none["second_look"], none)
+    check("(2) an outline that printed its outcomes, or a note in their place, gets no second look", n == len(looked) and all("second_look" not in x for x, _ in same))
+    inner = type("Reader", (), {"delay": 3, "loads": 0, "_robots_for": lambda self, url: "rules", "request": type("Request", (), {
+        "get": lambda self, url, **kw: Answer(url.encode())})()})()
+    kept = E.KeepsFile(inner)
+    kept.loads += 1
+    kept.request.get(URL + "a.pdf", timeout=5)
+    check("(2) the reader keeps the last file it fetched, and its robots rule and its delay stay its own",
+          kept.last.body() == (URL + "a.pdf").encode() and (kept.delay, kept.loads, kept._robots_for(URL)) == (3, 1, "rules"))
+    check("(2) the runner installs the second reader", "pdfminer.six" in open(os.path.join(ROOT, ".github/workflows/course-outcomes-read.yml")).read())
+else:
+    check("(2) a PDF whose text gives no outcome gets a second look from the same bytes", False)
+
+
 # (3) One outline, one course.
 def settle(text, **row):
     return E.settle({"code": "MATH 170", "title": "Trigonometry", "status": 200, "report": URL + "math/docs/x.pdf", **row}, text)
@@ -280,9 +438,15 @@ check("(3) another title under the same code is flagged at a lower confidence", 
       and r["confidence"] == E.LOOSE_CONFIDENCE, r["flags"])
 r = settle(NEWER.replace("Course Acronym: ART\nCourse Number: 195\n", ""), code="ART 195", title="Portfolio Planning", file_code="ART 195")
 check("(3) a heading whose code this parser cannot read is flagged", r["outcomes"] and E.NO_CODE_FLAG in r["flags"], r["flags"])
+r = settle(NEWER.replace("Students will build a portfolio of their\nown work.", "Students will differentiate"), code="ART 195", title="Portfolio Planning")
+check("(3) a statement the PDF ends after its verb is filed as printed and flagged (PE 402)", "Students will differentiate" in r["outcomes"]
+      and "outcome_cut_short" in r["flags"] and r["confidence"] == E.LOOSE_CONFIDENCE, (r["outcomes"], r["flags"]))
+r = settle(NEWER.replace("their\nown", "their\n\x00own"), code="ART 195", title="Portfolio Planning")
+check("(3) a character the font gives no letter for is marked and flagged, so no control character reaches the table",
+      r["outcomes"][0] == "Students will build a portfolio of their \ufffdown work." and "character_unread" in r["flags"], (r["outcomes"], r["flags"]))
 r = settle("Course Acronym: SPAN\nCourse Number: 99\nStudent Learning Outcomes are based on the scope of work.\nCourse Objectives:\n1. Read.\n"
            "Major Topics:\n", code="SPAN 99", title=None)
-check("(3) an outline with objectives and no outcome says why", not r["outcomes"] and r["objectives"] == ["Read."] and "project" in r["no_slos_why"], r)
+check("(3) an outline with objectives and no outcome says why", not r["outcomes"] and r["objectives"] == ["Read."] and "a note in place of its outcomes" in r["no_slos_why"], r)
 
 # (4) What a trial files.
 filed = R.outline_page_text(URL + "x.pdf", OLDER.replace("Prove identities.", "Prove identities."))
@@ -295,6 +459,10 @@ other = OLDER.replace("A. COURSE STUDENT LEARNING OUTCOMES (The course", "EXIT S
 check("(4) an outline with a section this parser does not find files the lines that speak of outcomes, for a better one",
       not E.outline_parse(other)["outcomes"] and "Students will solve application problems." in E.filed_text(other)
       and "Firstname" not in E.filed_text(other), E.filed_text(other)[:400])
+labels_first = "Student Learning Outcomes (SLOs)\nCourse Objectives\nMajor Topics\nSubject: ASTR\nCourse Number: 20\nDean: Firstname Lastname\n"
+check("(4) an outline that prints its labels first keeps its heading's course, and no line beside it (ASTR 20)",
+      E.outline_parse(E.filed_text(labels_first))["code_printed"] == E.outline_parse(labels_first)["code_printed"] is not None
+      and "Firstname" not in E.filed_text(labels_first), E.filed_text(labels_first))
 scan = {"code": "PE 277", "status": 200, "report": URL + "x.pdf", "shape": "none", "outcomes": [], "why_none": "the PDF printed no text pypdf could read"}
 check("(4) a scan files an empty page and its row keeps its reason", E.filed_text(" \n") == "" and E.settle(scan, "") == scan)
 
@@ -320,11 +488,13 @@ fake = {"url": URL, "host": SLUG, "index": index, "listed": listed}
 
 def flat(text):
     """A text without its spaces, its left column's labels and its lines of assessment methods."""
-    keep = [x for x in E.outline_lines(text) if x.lower() not in E.COLUMN and E.MARK.sub("", x).lower() not in E.METHODS]
+    keep = [x for x in E.outline_lines(text) if x.lower() not in E.COLUMN and not E.method_line(x, True) and not E.KEPT_NOTE.match(x)]
     return re.sub(r"\s+", "", "".join(keep))
 
 
-held = R.held_outcomes(R.OUT_DIR, SLUG, URL, [SLUG])
+with tempfile.TemporaryDirectory() as tmp:           # December's read alone, before this parser's own reads
+    os.symlink(os.path.join(R.OUT_DIR, "grok_" + SLUG), os.path.join(tmp, "grok_" + SLUG))
+    held = R.held_outcomes(tmp, SLUG, URL, [SLUG])
 december = json.load(open(glob.glob(os.path.join(R.OUT_DIR, "grok_" + SLUG, "read_*_p1of1.json"))[0]))
 label_only = [x["code"] for x in december["rows"] if x.get("outcomes") and not any(E.bare(o) for o in x["outcomes"])]
 codes = {k[0] for k in held}
@@ -340,6 +510,15 @@ check("(5) the read stops at the host's first refusal", R.refused({"report": URL
 fingerprint = R.parser_fingerprint(URL)
 gate = E.held_recall(R.OUT_DIR, fingerprint)
 check("(6) the newest trial, read by the current parser, reads the same as the outcomes already held", gate["ok"], gate)
+with tempfile.TemporaryDirectory() as tmp:
+    for name, rows in (("grok_" + SLUG, [settle(OLDER)]), (SLUG, [settle(OLDER), settle(NEWER, code="ART 195", title="Portfolio Planning")])):
+        os.makedirs(os.path.join(tmp, name))
+        path = os.path.join(tmp, name, "read_%d_p1of1.json" % len(rows))
+        json.dump({"host": URL, "complete": True, "rows": rows}, open(path, "w"), indent=1)
+        if name == SLUG:
+            E.keep_page(path, "MATH 170", OLDER)
+    check("(6) the gate counts only the outcomes another reader filed, never this parser's own full read", set(E.held_rows(tmp)) == {E.key("MATH 170")},
+          sorted(E.held_rows(tmp)))
 check("(6) another parser's trial opens no full read", not E.held_recall(R.OUT_DIR, "another parser")["ok"])
 trial = E.newest_trial(R.OUT_DIR)
 if trial:
@@ -362,9 +541,12 @@ if trial:
 reads = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(R.OUT_DIR, SLUG, "read_*_p*of*.json")))]
 rows = [r for d in reads for r in d["rows"]]
 if rows:
-    seen = [E.key(r["code"]) for r in rows]
-    before = {k for k, v in E.held_rows(R.OUT_DIR).items() if v in december["rows"]}
-    check("(7) the full read asked for each course once", len(set(seen)) == len(seen), len(seen) - len(set(seen)))
+    twice, filled = [], set()
+    for d in reads:
+        seen = [E.key(r["code"]) for r in d["rows"]]
+        twice += [c for c in seen if seen.count(c) > 1 or c in filled]
+        filled |= {E.key(r["code"]) for r in d["rows"] if r.get("outcomes")}
+    check("(7) a read asks for each course once, and a later one for none that already filled", not twice, twice[:5])
     check("(7) every row that prints nothing says why", all(r.get("outcomes") or r.get("why_none") or r.get("no_slos_why")
           or r["status"] != 200 for r in rows))
     good = [r for r in rows if r["status"] == 200 and r.get("chars")]

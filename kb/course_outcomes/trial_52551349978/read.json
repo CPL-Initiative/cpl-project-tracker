@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "cfb52450d1d2bb93200b753e584f6b7c",
+ "parser_fingerprint": "e4119f3ad5c5a7ae8745d93d98bc98e7",
  "not_read": [
   {
    "code": "JOUR 9ABCD",
@@ -111,7 +111,7 @@
    "objectives_heading": null,
    "objectives_lead": null,
    "objectives_fingerprint": null,
-   "why_none": "the outline prints no outcomes heading"
+   "why_none": "the PDF's font names no letters, so its text reads as no words"
   },
   {
    "code": "ACR 23",
@@ -5317,6 +5317,6 @@
    "objectives_fingerprint": "da5bddbf6157b1d821f10b05dae8b9ab"
   }
  ],
- "reparsed_at": "2026-12-29T15:40:47Z",
+ "reparsed_at": "2026-12-29T16:30:41Z",
  "reparsed_note": "The filed PDF text parsed again by pdf_parse, the read's own parser at the time of the reparse, and stamped with its fingerprint (S778: the content table's heading ends a list)."
 }

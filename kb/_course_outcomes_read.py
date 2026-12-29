@@ -3840,6 +3840,9 @@ def main(argv=None) -> int:
             if elumen_tenant(course["report"]) in LIST_AFTER_HEADING_TENANTS | OWN_CARDS_TENANTS:
                 # The base parse took the box's first list; the page is still open on this course.
                 row = dict(row, _html=open_page_html(reader))
+            if elcamino.on_host(course["report"]):
+                rows[-1], text = elcamino.second_look(rows[-1], row.get("_text") or "", reader.last)
+                row = dict(row, _text=text)
             page_text = settle_row(rows, row)
             if outline_reader(course["report"]):
                 r = rows[-1]
@@ -3880,6 +3883,8 @@ def main(argv=None) -> int:
             if n % SAVE_EVERY == 0:
                 save(False)
 
+        if elcamino.on_host(index["url"]):
+            reader = elcamino.KeepsFile(reader)     # a PDF whose text gives no outcome gets a second look
         if pdf_host(index["url"]):
             pdf_read_courses(reader, todo, rows, after)
         else:
