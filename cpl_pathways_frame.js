@@ -372,8 +372,8 @@
   var PERSON = /^(.{3,}?)(ers?|ors?|ists?|ians?|ants?)$/;
   var WORK = ["ings", "ing", "ions", "ion", "ements", "ement", "ism", "ics", "ity", "al", "e", "y", "s"];
   var PLAIN = /^(careers?|engineers?|labor|officers?|physicians?|specialists?)$/;   // no work inside the word: engineer is not engine
-  var NOT_BY = { nurse: /^nurser/, labor: /^laborat/ };   // a start that names another thing: nurse, nursery
-  var known = {}, pairs = {};
+  var NOT_BY = Object.assign(Object.create(null), { nurse: /^nurser/, labor: /^laborat/ });   // a start that names another thing: nurse, nursery
+  var known = Object.create(null), pairs = Object.create(null);   // no word is known before it is read: a plain object answers to "constructor"
   function fold(t) {
     t = String(t == null ? "" : t);
     return (t.normalize ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : t).toLowerCase().replace(/['\u2019]/g, "");
