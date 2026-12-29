@@ -1,0 +1,40 @@
+{
+ "_readme": "S880, 2026-12-29: does Cerritos College's own CourseLeaf catalog serve course outlines the way Long Beach City College's does (lbcc-public.courseleaf.com/courses/<subject>-<number>/, whose outlines print outcomes)? Our files name only its /degrees-certificates-courses/ pages, and nobody has asked for its /courses/ pages. Three loads and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "Cerritos College",
+ "questions": {
+  "outline": "Whether the catalog serves a course's outline at /courses/<subject>-<number>/, and whether it prints student learning outcomes.",
+  "index": "Every link the catalog's course section gives, to see whether it names an outline."
+ },
+ "keywords": [
+  "Student Learning Outcome",
+  "Outline"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/",
+   "answers": [
+    "index"
+   ],
+   "why": "the catalog's course section: does it name course outlines?",
+   "links": "course|outline|outcome|learning",
+   "links_cap": 120
+  },
+  {
+   "url": "https://cerritos-public.courseleaf.com/courses/weld-100/",
+   "answers": [
+    "outline"
+   ],
+   "why": "one course at the address Long Beach City College's outlines use"
+  },
+  {
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/course-descriptions/weld/",
+   "answers": [
+    "outline"
+   ],
+   "why": "one subject's course descriptions: does a course's entry link its outline?",
+   "links": "course|outline|outcome|weld",
+   "links_cap": 80
+  }
+ ]
+}
