@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 609 (Dec 29, 23:13Z)
+
+- **#5809 (Sierra's check), COBIx's blocker mended and pushed:** head `1144f70d4b`. An exhibit's *ASL 052* never met a list's *ASL 52* (`courseLike()` drops leading zeros; 29 colleges). Looking for more false "none"s I found one of my own: 2,253 of the 7,567 courses and areas colleges credit stand on no program list of theirs (areas of general education, elective units, renumbered courses). Those now read *not settled*, areas are named as general education or elective credit (`CREDIT_AREA`), and *does NOT count* is said only when every course the credential earns was found on some list of the college. A failed read of program names is logged. 78 of 78 checks, 55 of 55 Sierra test files, eight guards proven. A background job posts the Ready line once `test` is green.
+- **#5796 (round 13): COBIx's No blockers on `c8522b0254`** (comment 8202694807; two minor notes: derive `ANSWERED` in `kb/_program_piles_s727_persons.py` from the records, and name the catalog page 46261 cites). Its helper is still working; #5798 merges first. **#5808 is a new draft from a helper** (its lints are red until its shared files land).
+- The check-in stands at 00:01Z (`trig_016kRLN6nYp8ZgA43GFkTR1s`).
+
 ## NEWEST STATE, 608 (Dec 29, 23:09Z)
 
 - **The deploy's quick test ended red on one check, and the cause is the database, not the change:** in run 52630750660 mode 7p's negative control (a search for a nonsense phrase) came back with *canceling statement due to statement timeout* (57014). The deploy job itself is a success and the deployed bytes were verified. Mode 7c printed four warnings (*reported, not failed*); its question names no single college, so #5789's rule is not in its prompt. If 7p times out again at the next deploy, read `search_credentials_any` with a nonsense phrase and time it.
