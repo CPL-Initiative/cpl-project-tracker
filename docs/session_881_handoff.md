@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 591 (Dec 29, 22:06Z)
+
+- **The proposed-title fault is one line:** `syntheticTitle()` in `commons_canonical_lists.js` (line 605 on main at `990ab0340f`) strips `^\d+\s*[-.)]\s*`, so *2-D*, *15-Hour* and *1-300* lose their number. The mend: `^\d{1,3}(?:[.)]\s+|\s+-\s+)`, a list number with its period, parenthesis or spaced dash, and nothing else. It joins the small follow-up on College Collections (block 590, a to c) as (d), in worktree `verify`, branch `claude/proposed-title-numbers-s880` (made, empty), **after #5800 has merged** (same files). Add a test with those three titles and *1. Welding*.
+- Round 14's helper is `a7bdb336fcd75b399` (worktree `links`). Running now: CPL Pathways' words (last checks), rounds 12, 13, 14 and 15: five, the most allowed.
+- Told to Sam with the pictures: *100% means* stands under *About this list* only.
+
 ## NEWEST STATE, 590 (Dec 29, 22:06Z)
 
 - **College Collections' words helper has reported (done).** Words on the face: a college's panel 8,590 to 5,664, Collect bar 6,780 to 4,467, the full clock 2,058 to 1,112, Courses 1,226 to 1,030. **To tell Sam once #5800 is live:** the *100% means* line, Sam's ask of December 2, now stands under *About this list* alone, so a visitor no longer sees it; one word brings it back.
