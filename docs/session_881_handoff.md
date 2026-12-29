@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 503 (Dec 29, 17:16Z)
+
+- **The Exhibits list is live with Sam's six changes, looked at on the site (17:17Z):** two menus (*Show*, *CPL type*), AI Assist beside Curate, a common subject on every row but 25, *Past names* 24, *Waiting for a rename* 2, no page error. Told to Sam in this turn's closing message. Look script for the live site: `$S/exh/shot_live.js` with `BASE=`. Small, later: the list's opening words name a file (`kb/unified_titles.json`).
+- **`b515zm6wg`:** 44 of 58 done, none failed so far; then #5774 ready.
+- **Labels:** one changed line at each of 27 colleges read by eye, all right. Next the private PostgreSQL run.
+
 ## NEWEST STATE, 502 (Dec 29, 17:14Z)
 
 - **#5771 (Exhibits) merged about 17:14Z:** the site takes it in about three minutes; then the live look (`#commons/lists/exhibits`, `/renamed`: two menus, common subjects, past names, *Waiting for a rename* 2) and **one line to Sam**.
