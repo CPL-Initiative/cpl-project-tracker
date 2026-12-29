@@ -16448,7 +16448,9 @@
    "title": "Introduction to the Visual Arts and Art History",
    "course_id": "43752",
    "report": "https://www.mtsac.edu/slo/index.html?course=ARTB%201",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -20397,7 +20399,9 @@
    "title": "Introduction to the Visual Arts and Art History",
    "course_id": "43751",
    "report": "https://www.mtsac.edu/slo/index.html?course=ARTH%201",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -31189,7 +31193,9 @@
    "title": "American Law and Democracy",
    "course_id": "42738",
    "report": "https://www.mtsac.edu/slo/index.html?course=BUSL%20100",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",

@@ -1,0 +1,2877 @@
+{
+ "round": "catalog-check-s880b-2026-12-28",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Mt. San Antonio College (45) and Ohlone College (48) that held no catalog record on 2026-12-28, from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read. No program of the two colleges is here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, deleted or suspended the program (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog); set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads). Or one of the five Sam's ruling of 2026-12-16 keeps as a probable rename, in the count until a person checks it.",
+  "none": "Printed under its own title, a general education certificate retired for Cal-GETC (bar 0), or one the census itself counts as listed twice (counted_by)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (Ohlone's table and headings name no such program and its words print nowhere in the guide, or Mt. San Antonio's noncredit pages print neither the title nor the number, or the program prints under its own title). 90: the headings, the lists or the pages name none, and the words print as something else or under another number. 85: only Mt. San Antonio's list of credit programs names none. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "The batch's own load closes no tracked row. This round's verdicts answer hunt-programs-item1-ohlone in full (01250, 01285, 35797, 36533 and 42090), 24088's question on hunt-programs-item1-page-held (a noncredit listing of a title the catalog prints as a credit certificate only) and 24402 on hunt-programs-i1read-pins-not-tried-s773n (not in the catalog).",
+ "colleges": {
+  "Mt. San Antonio College": {
+   "slug": "mt_san_antonio",
+   "programs": 45,
+   "catalog": "https://catalog.mtsac.edu/",
+   "index_read": "the catalog's list of credit programs, 351 by their own codes (https://catalog.mtsac.edu/programs/programsaz/); all 115 of its noncredit pages, which print 110 of the state's control numbers (https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/); its new programs of 2026-27 and its corrections"
+  },
+  "Ohlone College": {
+   "slug": "ohlone",
+   "programs": 48,
+   "catalog": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf",
+   "index_read": "chapter 7, the curriculum guides: the table of majors, degrees and certificates, 193 programs (PDF pp.3-4), and 193 program headings (pp.5-100); every title searched on all 100 pages, on chapters 6 and 8 and in the index"
+  }
+ },
+ "reads": [
+  {
+   "run": "52388462599",
+   "plan": [
+    "kb/college_reads/ohlone_missing_programs_s880.json"
+   ],
+   "college": "Ohlone College",
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf",
+   "sha256": "c7c407c4631a2906",
+   "pages": 100,
+   "how": "Chapter 7 of the 2026-27 catalog, printed whole, and the catalog's landing page, which names it."
+  },
+  {
+   "run": "52388462599",
+   "plan": [
+    "kb/college_reads/mt_san_antonio_missing_programs_s880.json"
+   ],
+   "college": "Mt. San Antonio College",
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "sha256": "fe1501795dcd3c60",
+   "how": "The catalog's lists of credit and noncredit programs, and its site map."
+  },
+  {
+   "run": "52390356886",
+   "plan": [
+    "kb/college_reads/ohlone_missing_programs_2_s880.json"
+   ],
+   "college": "Ohlone College",
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_6-degree_certificate_and_transfer_information.pdf",
+   "sha256": "c0aa5ba513d8a8f4",
+   "pages": 12,
+   "how": "Chapter 6 with the Cal-GETC pattern (PDF p.12), chapter 8 with each course's units, and the index."
+  },
+  {
+   "run": "52390356886",
+   "plan": [
+    "kb/college_reads/mt_san_antonio_missing_programs_2_s880.json",
+    "kb/college_reads/mt_san_antonio_missing_programs_3_s880.json"
+   ],
+   "college": "Mt. San Antonio College",
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "how": "98 pages: 96 noncredit pages by address and two lists. The catalog's A to Z index is closed to readers by its robots.txt, so it was not opened and that plan's seven later pages waited for the next read."
+  },
+  {
+   "run": "52392929076",
+   "plan": [
+    "kb/college_reads/mt_san_antonio_missing_programs_4_s880.json"
+   ],
+   "college": "Mt. San Antonio College",
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/digitalmediaspecialisttext/",
+   "sha256": "9d2ecd0431997a1b",
+   "how": "25 pages: those a record is filed from, the Cal-GETC pattern, the 17 noncredit pages not opened before, the General Education page, the new programs of 2026-27 and the catalog's corrections."
+  },
+  {
+   "run": "52394066414",
+   "plan": [
+    "kb/college_reads/mt_san_antonio_missing_programs_5_s880.json"
+   ],
+   "college": "Mt. San Antonio College",
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+   "sha256": "ca688063341932ab",
+   "how": "The Adult Basic Education page with its tabs opened, for the ninth, and the address the Cal-GETC certificate's page links to."
+  }
+ ],
+ "totals": {
+  "programs": 93,
+  "answers": {
+   "a": 8,
+   "b": 15,
+   "c": 70
+  },
+  "verdicts": {
+   "CLOSE": 1,
+   "EXACT": 7,
+   "NOT LISTED": 83,
+   "RETIRED": 2
+  },
+  "letters": {
+   "A": 4,
+   "D": 66,
+   "E": 7,
+   "R": 6,
+   "none": 10
+  },
+  "records_filed": 8,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Mt. San Antonio College": {
+    "programs": 45,
+    "answers": {
+     "a": 7,
+     "b": 9,
+     "c": 29
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 6,
+     "NOT LISTED": 36,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 24,
+     "E": 7,
+     "R": 6,
+     "none": 8
+    },
+    "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Ohlone College": {
+    "programs": 48,
+    "answers": {
+     "a": 1,
+     "b": 6,
+     "c": 41
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 47
+    },
+    "letters": {
+     "A": 4,
+     "D": 42,
+     "none": 2
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "03020",
+   "title": "Electronics: Industrial Systems",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Electronics: Industrial Systems', and none of the 124 pages read prints the title. The nearest printed program is Electronics and Computer Engineering Technology (Certificate T0906, 22176), which prints all of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "22176",
+    "title": "Electronics and Computer Engineering Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/electronics/electronics-computer-engineering-technology-certificate/",
+    "shared_courses": 8,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "08050",
+   "title": "Equipment Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Equipment Technology', and none of the 124 pages read prints the title. The page an earlier title search had proposed, Electronics Engineering Technology (AS Degree S0681, 41118), is another program with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "08068",
+   "title": "Computer Programmer: C++",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Computer Programmer: C++', and none of the 124 pages read prints the title. The nearest printed programs are Computer Programming (AS Degree S7302, 19250) and the certificate Programming In C++ (N0634, 22167), each with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "19250",
+    "title": "Computer Programming",
+    "award": "A.S. Degree",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/computer-programming/computer-programming/"
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "12334",
+   "title": "Digital Systems Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Digital Systems Technology', and none of the 124 pages read prints the title. The nearest printed program is Electronics and Computer Engineering Technology (Certificate T0906, 22176), which prints all of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "22176",
+    "title": "Electronics and Computer Engineering Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/electronics/electronics-computer-engineering-technology-certificate/",
+    "shared_courses": 9,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "14039",
+   "title": "Electronic Systems Technology - Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Electronic Systems Technology - Level II', and none of the 124 pages read prints the title. The page an earlier title search had proposed, Electronics Technology - Level 1 (Certificate M0679, 41116), is another program with its own record. The nearest printed program is Computer and Networking Technology (AS Degree S0725, 12263), which prints 3 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "12263",
+    "title": "Computer and Networking Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/computer-networking-technology/computer-networking-technology/",
+    "shared_courses": 3,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "15574",
+   "title": "Radio Broadcasting On-the-Air",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Radio Broadcasting On-the-Air', and none of the 124 pages read prints the title. The nearest printed program is Audio Media (AS Degree S0949, 11120), which prints 18 of the 27 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 27,
+    "active": 8
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "11120",
+    "title": "Audio Media",
+    "award": "A.S. Degree",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/radio-broadcasting/audio-media-degree/",
+    "shared_courses": 18,
+    "listed_courses": 27
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "18233",
+   "title": "Liberal Arts and Sciences: Business",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/business/aa-liberal-arts-sciences-emphasis-business/",
+     "status": 200,
+     "sha256": "435552b4eaae8f55"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/aa-liberal-arts-sciences-emphasis-business/",
+   "evidence": "The catalog prints the program under another title, 'Business Emphasis (AA Degree A8981)'. The page's own address names the state's title (aa-liberal-arts-sciences-emphasis-business), and two sister degrees of the state's list, Communication (18234) and Information Technology (18237), print the same way. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52392929076",
+   "catalog_title": "Business Emphasis",
+   "catalog_heading": "Business Emphasis (AA Degree A8981)",
+   "our_title": "Liberal Arts and Sciences: Business",
+   "record": {
+    "batch": "hand_filed_20261228_missing_2",
+    "file": "kb/program_requirements_college/mt_san_antonio/records/18233.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "18241",
+   "title": "Associate of Arts in Liberal Arts and Sciences: Music",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Associate of Arts in Liberal Arts and Sciences: Music', and none of the 124 pages read prints the title. Its list prints 13 liberal arts degrees named for an emphasis, and none is music; of the codes A8981 to A8991, A8990 alone is missing. The nearest printed program is Commercial Music (AS Degree S0876, 42340), which prints 21 of the 37 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 37,
+    "active": 26
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "42340",
+    "title": "Commercial Music",
+    "award": "A.S. Degree",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/music/commercial-music-degree/",
+    "shared_courses": 21,
+    "listed_courses": 37
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "22151",
+   "title": "Landscape Equipment Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Landscape Equipment Technology', and none of the 124 pages read prints the title. No filed program prints more than one of the 6 courses the state lists for it.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24056",
+   "title": "Health Care Interpreting",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Health Care Interpreting' or its number, #24056, and its list of 351 credit programs has no such title.",
+   "state_courses": {
+    "listed": 8,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24070",
+   "title": "Manufacturing Technology",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/manufacturing-technology-certificate/",
+   "evidence": "The catalog prints 'Manufacturing Technology' as a credit program only, a certificate (T0918, 22179) and an AS degree (S0918, 03030), each with its own record. None of its 115 noncredit pages prints it as a noncredit program or prints the number #24070. The state lists the title more than once, and this is the noncredit listing: 15 of its 16 courses carry the college's noncredit prefix, VOC.",
+   "state_courses": {
+    "listed": 16,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "printed_under": [
+    {
+     "cn": "22179",
+     "title": "Manufacturing Technology",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/manufacturing-technology-certificate/"
+    },
+    {
+     "cn": "03030",
+     "title": "Manufacturing Technology",
+     "award": "A.S. Degree",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/manufacturing-technology-degree/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24075",
+   "title": "Sports Turf Management",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/sports-turf-management-certificate/",
+   "evidence": "The catalog prints 'Sports Turf Management' as a credit program only, a certificate (N0639, 08052) with its own record. None of its 115 noncredit pages prints it as a noncredit program or prints the number #24075. The state lists the title more than once, and this is the noncredit listing: its courses all carry the college's noncredit prefix, VOC.",
+   "state_courses": {
+    "listed": 8,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "printed_under": [
+    {
+     "cn": "08052",
+     "title": "Sports Turf Management",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/sports-turf-management-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24088",
+   "title": "Landscape Irrigation",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-irrigation-certificate/",
+   "evidence": "The catalog prints 'Landscape Irrigation' as a credit program only, a certificate (N0627, 08049) with its own record. None of its 115 noncredit pages prints it as a noncredit program or prints the number #24088. The state lists the title more than once, and this is the noncredit listing: its courses all carry the college's noncredit prefix, VOC.",
+   "state_courses": {
+    "listed": 9,
+    "active": 3
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "printed_under": [
+    {
+     "cn": "08049",
+     "title": "Landscape Irrigation",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-irrigation-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24106",
+   "title": "Medical Office Specialist",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Medical Office Specialist' or its number, #24106, and its list of 351 credit programs has no such title.",
+   "state_courses": {
+    "listed": 11,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24111",
+   "title": "Landscape Equipment Technology",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Landscape Equipment Technology' or its number, #24111, and its list of 351 credit programs has no such title.",
+   "state_courses": {
+    "listed": 9,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24113",
+   "title": "Landscape and Park Maintenance",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-park-maintenance-certificate/",
+   "evidence": "The catalog prints 'Landscape and Park Maintenance' as a credit program only, a certificate (N0623, 08047) with its own record. None of its 115 noncredit pages prints it as a noncredit program or prints the number #24113. The state lists the title more than once, and this is the noncredit listing: its courses all carry the college's noncredit prefix, VOC.",
+   "state_courses": {
+    "listed": 9,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "printed_under": [
+    {
+     "cn": "08047",
+     "title": "Landscape and Park Maintenance",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-park-maintenance-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24173",
+   "title": "Electronic Cabling and Wiring Technology Level 1",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/",
+     "status": 200,
+     "sha256": "4124bae6671793b1"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Electronic Cabling and Wiring Technology Level 1' or its number, #24173, and its list of 351 credit programs has no such title. The nearest printed program is Electronic Systems Technology - Cabling and Wiring (#35909), which prints none of the 3 courses the state lists for this one and holds its own record. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "nearest": {
+    "cn": "35909",
+    "title": "Electronic Systems Technology - Cabling and Wiring",
+    "award": "Noncredit program",
+    "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/",
+    "shared_courses": 0,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24178",
+   "title": "SurfCAM",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'SurfCAM' or its number, #24178, and its list of 351 credit programs has no such title.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24180",
+   "title": "Job Readiness Skills",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Job Readiness Skills' as a program or its number, #24180, and its list of 351 credit programs has no such title. The words print only inside other programs' outcomes and descriptions ('Students will demonstrate job readiness skills.').",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24215",
+   "title": "Tree Care and Maintenance",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/tree-care-maintenance-certificate/",
+   "evidence": "The catalog prints 'Tree Care and Maintenance' as a credit program only, a certificate (N0641, 08051) with its own record. None of its 115 noncredit pages prints it as a noncredit program or prints the number #24215. The state lists the title more than once, and this is the noncredit listing: its courses all carry the college's noncredit prefix, VOC.",
+   "state_courses": {
+    "listed": 8,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "printed_under": [
+    {
+     "cn": "08051",
+     "title": "Tree Care & Maintenance",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/tree-care-maintenance-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24248",
+   "title": "Landscape Design and Construction",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Landscape Design and Construction' or its number, #24248, and its list of 351 credit programs has no such title. The catalog prints two credit certificates near it, Landscape Construction (N0624, 33309) and Landscape Design - Level I (N0625, 02994), each with its own record. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": {
+    "listed": 9,
+    "active": 4
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "nearest": {
+    "cn": "33309",
+    "title": "Landscape Constructions",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-construction-certificate/"
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24251",
+   "title": "Parametric Solid Modeling",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Parametric Solid Modeling' or its number, #24251, and its list of 351 credit programs has no such title.",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24287",
+   "title": "Data Entry",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Data Entry' or its number, #24287, and its list of 351 credit programs has no such title.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24288",
+   "title": "Desktop Publishing",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Desktop Publishing' as a program or its number, #24288, and its list of 351 credit programs has no such title. The words print only in a course title, Basic Computing - Desktop Publishing (VOC BCDP).",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24342",
+   "title": "Interior Landscaping",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/interior-landscaping-certificate/",
+   "evidence": "The catalog prints 'Interior Landscaping' as a credit program only, a certificate (N0621, 08046) with its own record. None of its 115 noncredit pages prints it as a noncredit program or prints the number #24342. The state lists the title more than once, and this is the noncredit listing: its courses all carry the college's noncredit prefix, VOC.",
+   "state_courses": {
+    "listed": 8,
+    "active": 3
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "printed_under": [
+    {
+     "cn": "08046",
+     "title": "Interior Landscaping",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/interior-landscaping-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24370",
+   "title": "Electronic Cabling and Wiring Technology Level 2",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/",
+     "status": 200,
+     "sha256": "4124bae6671793b1"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Electronic Cabling and Wiring Technology Level 2' or its number, #24370, and its list of 351 credit programs has no such title. The nearest printed program is Electronic Systems Technology - Cabling and Wiring (#35909), which prints 2 of the 5 courses the state lists for this one and holds its own record. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "nearest": {
+    "cn": "35909",
+    "title": "Electronic Systems Technology - Cabling and Wiring",
+    "award": "Noncredit program",
+    "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-electronics/electronic_systems_technology_cabling_wiring/",
+    "shared_courses": 2,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24374",
+   "title": "Park Management",
+   "award": "",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/park-management-certificate/",
+   "evidence": "The catalog prints 'Park Management' as a credit program only, a certificate (N0629, 22150) with its own record. None of its 115 noncredit pages prints it as a noncredit program or prints the number #24374. The state lists the title more than once, and this is the noncredit listing: its courses all carry the college's noncredit prefix, VOC.",
+   "state_courses": {
+    "listed": 9,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "printed_under": [
+    {
+     "cn": "22150",
+     "title": "Park Management",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/park-management-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24400",
+   "title": "Certified Nursing and Acute Care Nursing Assistant",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/certified-nursing-assistant/",
+     "status": 200,
+     "sha256": "ddc9213126dbbb17"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Certified Nursing and Acute Care Nursing Assistant' or its number, #24400, and its list of 351 credit programs has no such title. The nearest printed program is Certified Nursing Assistant (CNA) (#36872), which prints 2 of the 3 courses the state lists for this one and holds its own record. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": {
+    "listed": 3,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "nearest": {
+    "cn": "36872",
+    "title": "Certified Nursing Assistant (CNA)",
+    "award": "Noncredit program",
+    "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-health-careers/certified-nursing-assistant/",
+    "shared_courses": 2,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "24402",
+   "title": "Computer Graphics Design/Photography",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Computer Graphics Design/Photography' or its number, #24402, and its list of 351 credit programs has no such title.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "30862",
+   "title": "Graphic Design Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/graphic-design/graphic-design-level-2-generalist/",
+   "evidence": "The catalog's list of 351 credit programs has no plain 'Graphic Design Level II'. It prints the level as four certificates, each 'Graphic Design - Level 2' with a focus: Generalist (T0683, 41228), Marketing (T0684, 41235), Motion Graphics (T0685, 41229) and UI/UX and Web Design (T0953, 41230). Each holds its own record; the state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "printed_under": [
+    {
+     "cn": "41228",
+     "title": "Graphic Design - Level 2 - Generalist",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/graphic-design/graphic-design-level-2-generalist/"
+    },
+    {
+     "cn": "41235",
+     "title": "Graphic Design - Level 2 - Marketing",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/graphic-design/graphic-design-level-2-marketing/"
+    },
+    {
+     "cn": "41229",
+     "title": "Graphic Design - Level 2 - Motion Graphics",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/graphic-design/graphic-design-level-2-motion-graphics/"
+    },
+    {
+     "cn": "41230",
+     "title": "Graphic Design - Level 2 - UI/UX and Web Design",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.mtsac.edu/programs/programsaz/graphic-design/graphic-design-level-2-web-design/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "31598",
+   "title": "Adult High School Diploma",
+   "award": "Noncredit program",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-programs/secondaryeducationtext/",
+     "status": 200,
+     "sha256": "1c8d296bcac11227"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-programs/secondaryeducationtext/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'Adult High School Diploma' as a program or its number, #31598. It prints one high school diploma, 'Secondary Education/ High School Diploma' (#36743), which prints all 21 courses the state lists for this one and holds its own record; one of its outcomes names 'Adult High School Diploma students'. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": {
+    "listed": 21,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "printed_under": [
+    {
+     "cn": "36743",
+     "title": "Secondary Education",
+     "award": "Noncredit program",
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-programs/secondaryeducationtext/"
+    }
+   ]
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "33436",
+   "title": "Landscape Design -  Level II",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Landscape Design - Level II', and none of the 124 pages read prints the title. It prints Landscape Design - Level I (Certificate N0625, 02994) and no Level II. The nearest printed program is Ornamental Horticulture (AS Degree S0119, 08045), which prints 10 of the 12 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 12,
+    "active": 9
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "08045",
+    "title": "Ornamental Horticulture",
+    "award": "A.S. Degree",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/horticulture/ornamental-horticulture-degree/",
+    "shared_courses": 10,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "36115",
+   "title": "Financial and Database Management",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+     "status": 200,
+     "sha256": "ca688063341932ab"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/adult-basic-education/",
+   "evidence": "The catalog prints the program under its own title with its own number, 'Certificate of Completion' and '#36115', on its Adult Basic Education page. The three courses the state lists all print there. It is the page's ninth tab, and the reader's view keeps the first eight, which is why an earlier read missed it.",
+   "state_courses": {
+    "listed": 3,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52394066414",
+   "catalog_title": "Financial and Database Management",
+   "record": {
+    "batch": "hand_filed_20261228_missing_2",
+    "file": "kb/program_requirements_college/mt_san_antonio/records/36115.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "36873",
+   "title": "HSE Social Studies",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+     "status": 200,
+     "sha256": "839983cacb888500"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+   "evidence": "The catalog prints the program under its own title with its own number, 'Certificate of Competency' and '#36873', on its High School Equivalency GED page. Both courses the state lists print there.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52390356886",
+   "catalog_title": "HSE Social Studies",
+   "record": {
+    "batch": "hand_filed_20261228_missing_2",
+    "file": "kb/program_requirements_college/mt_san_antonio/records/36873.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "36874",
+   "title": "HSE Science",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+     "status": 200,
+     "sha256": "839983cacb888500"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-equivalency-ged/",
+   "evidence": "The catalog prints the program under its own title with its own number, 'Certificate of Competency' and '#36874', on its High School Equivalency GED page. Both courses the state lists print there.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52390356886",
+   "catalog_title": "HSE Science",
+   "record": {
+    "batch": "hand_filed_20261228_missing_2",
+    "file": "kb/program_requirements_college/mt_san_antonio/records/36874.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "37544",
+   "title": "HS English Competency",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-programs/secondaryeducationtext/",
+     "status": 200,
+     "sha256": "1c8d296bcac11227"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/",
+   "evidence": "None of the catalog's 115 noncredit pages prints 'HS English Competency' or its number, #37544, and its list of 351 credit programs has no such title. The nearest printed program is Secondary Education/ High School Diploma (#36743), which prints all 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886, 52392929076, 52394066414",
+   "nearest": {
+    "cn": "36743",
+    "title": "Secondary Education",
+    "award": "Noncredit program",
+    "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/high-school-programs/secondaryeducationtext/",
+    "shared_courses": 5,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "38942",
+   "title": "Exhibition Concept, Design, and Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/new-programs/",
+     "status": 200,
+     "sha256": "8e7c2eb5b6fb145f"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Exhibition Concept, Design, and Production', and none of the 124 pages read prints the title. The nearest printed program is Museum Studies and Art Gallery (Certificate N0988, 46352), which prints 9 of the 11 courses the state lists for this one and holds its own record. The catalog names that certificate among its new programs of 2026-27.",
+   "state_courses": {
+    "listed": 11,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52392929076",
+   "nearest": {
+    "cn": "46352",
+    "title": "Museum Studies and Art Gallery",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/museum-and-art-gallery-exhibition-design-operation/museum-and-art-gallery-exhibition-design-operation-certificate/",
+    "shared_courses": 9,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "39518",
+   "title": "iOS Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'iOS Programming', and none of the 124 pages read prints the title. The nearest printed program is CIS Professional in Object-Oriented Design & Programming (Certificate M0813, 40188), which prints 3 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "40188",
+    "title": "CIS Professional in Object-Oriented Design and Programming",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/computer-programming/cis-professional-certificate-object-oriented-design-programming/",
+    "shared_courses": 3,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "40142",
+   "title": "CIS Professional in Excel and Acces",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'CIS Professional in Excel and Acces', and none of the 124 pages read prints the title. It prints 12 certificates named 'CIS Professional in ...', and none is for Excel or Access. The nearest printed program is Microcomputer Productivity Software (Certificate N0660, 08069), which prints 3 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 3
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "08069",
+    "title": "Microcomputer Productivity Software",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/computer-software/microcomputer-productivity-software/",
+    "shared_courses": 3,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "40187",
+   "title": "Android Programming",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Android Programming', and none of the 124 pages read prints the title. The nearest printed program is CIS Professional in Object-Oriented Design & Programming (Certificate M0813, 40188), which prints 3 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 5
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "40188",
+    "title": "CIS Professional in Object-Oriented Design and Programming",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.mtsac.edu/programs/programsaz/computer-programming/cis-professional-certificate-object-oriented-design-programming/",
+    "shared_courses": 3,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "41412",
+   "title": "California State University General Education (CSUGE) Completion",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/",
+     "status": 200,
+     "sha256": "ae86742c3d6fec6d"
+    },
+    {
+     "url": "https://catalog.mtsac.edu/programs/transferring-to-4-year-institutions/cal-getc/",
+     "status": 200,
+     "sha256": "143ae5b93520617f"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/",
+   "evidence": "The catalog's list of 351 credit programs has no 'California State University General Education (CSUGE) Completion'. Its General Education page prints one certificate, California General Education Transfer Curriculum (Cal-GETC) (Certificate T0975), which is 45046, and its pattern page says 'Students beginning Fall 2026 must follow 2026-2027 Cal-GETC requirements.'",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52392929076",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC) (Certificate T0975)"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "41413",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC) Completion",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/",
+     "status": 200,
+     "sha256": "ae86742c3d6fec6d"
+    },
+    {
+     "url": "https://catalog.mtsac.edu/programs/transferring-to-4-year-institutions/cal-getc/",
+     "status": 200,
+     "sha256": "143ae5b93520617f"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/",
+   "evidence": "The catalog's list of 351 credit programs has no 'Intersegmental General Education Transfer Curriculum (IGETC) Completion'. Its General Education page prints one certificate, California General Education Transfer Curriculum (Cal-GETC) (Certificate T0975), which is 45046, and its pattern page says 'Students beginning Fall 2026 must follow 2026-2027 Cal-GETC requirements.'",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52392929076",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC) (Certificate T0975)"
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "43777",
+   "title": "Digital Media Specialist",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/digitalmediaspecialisttext/",
+     "status": 200,
+     "sha256": "9d2ecd0431997a1b"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/digitalmediaspecialisttext/",
+   "evidence": "The catalog prints the program under its own title with its own number, 'Certificate of Completion' and '#43777', on a page of its own under Vocational Re-Entry. The six active courses the state lists all print there.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52392929076",
+   "catalog_title": "Digital Media Specialist",
+   "record": {
+    "batch": "hand_filed_20261228_missing_2",
+    "file": "kb/program_requirements_college/mt_san_antonio/records/43777.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "43999",
+   "title": "Regenerative Communities",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/regenerativecommunitiestext/",
+     "status": 200,
+     "sha256": "32d691787b404f9a"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/regenerativecommunitiestext/",
+   "evidence": "The catalog prints the program under its own title with its own number, 'Certificate of Completion' and '#43999', on a page of its own under Vocational Re-Entry. The three active courses the state lists all print there.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52392929076",
+   "catalog_title": "Regenerative Communities",
+   "record": {
+    "batch": "hand_filed_20261228_missing_2",
+    "file": "kb/program_requirements_college/mt_san_antonio/records/43999.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Antonio College",
+   "slug": "mt_san_antonio",
+   "cn": "45046",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/california-general-education-transfer-curriculum-certificate/",
+     "status": 200,
+     "sha256": "d3e42476a84a9168"
+    },
+    {
+     "url": "https://catalog.mtsac.edu/programs/transferring-to-4-year-institutions/cal-getc/",
+     "status": 200,
+     "sha256": "143ae5b93520617f"
+    }
+   ],
+   "url": "https://catalog.mtsac.edu/programs/programsaz/general-education/california-general-education-transfer-curriculum-certificate/",
+   "evidence": "The catalog's list of 351 credit programs prints the certificate under its own title, 'California General Education Transfer Curriculum (Cal-GETC) (Certificate T0975)'. Its page lists no course and sends its reader to the Cal-GETC 2026-2027 pattern page, which prints six areas and their courses. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52392929076, 52394066414",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC) (Certificate T0975)",
+   "record": {
+    "batch": "hand_filed_20261228_missing_2",
+    "file": "kb/program_requirements_college/mt_san_antonio/records/45046.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "01244",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    3,
+    5
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=5",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Accounting' as an A.A. Degree. The guide prints the title once as a program, 'Certificate of Achievement in Accounting' (PDF p.5), which is 36521 and holds its own record.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "printed_under": [
+    {
+     "cn": "36521",
+     "title": "Accounting",
+     "award": "Certificate of Achievement",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "01245",
+   "title": "Business Supervision/Management",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Business Supervision/Management' as an A.A. Degree. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "01249",
+   "title": "Administrative Assistant",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Administrative Assistant' as an A.A. Degree. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "01250",
+   "title": "Journalism",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    2,
+    3,
+    87
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=87",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Journalism' as an A.A. Degree. The guide prints the title once as a program, 'Certificate of Accomplishment in Journalism' (PDF p.87), an award the college gives without the state's approval (p.2).",
+   "state_courses": {
+    "listed": 9,
+    "active": 7
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "01251",
+   "title": "Broadcasting",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    96,
+    97
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=97",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Broadcasting' as an A.A. Degree. The word prints once, on PDF p.97, as a focus a student can choose inside a noncredit certificate, Esports Entrepreneurship and Live Production - Game Design (its section opens on p.96).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "01254",
+   "title": "Computer Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Computer Studies' as an A.A. Degree. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 13,
+    "active": 8
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "01265",
+   "title": "Interior Design",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Interior Design' as an A.A. Degree. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "01285",
+   "title": "Administration of Justice",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    6
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=5",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Administration of Justice' as an A.A. Degree. The guide prints the title once as a program, 'Associate in Science in Administration of Justice for Transfer (ADT)' (PDF p.5), which is 33549 and holds its own record; it prints 10 of the 21 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 21,
+    "active": 20
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "printed_under": [
+    {
+     "cn": "33549",
+     "title": "Administration of Justice",
+     "award": "A.S.-T",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "12550",
+   "title": "Entertainment Design & Technology: Stage Craft",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    3,
+    32,
+    34
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=34",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Entertainment Design & Technology: Stage Craft' as an A.A. Degree. The guide prints the title as a certificate, 'Certificate of Achievement in Entertainment Design and Technology: Stagecraft' (PDF p.34), which is 22211 and holds its own record. The department's one A.A. is Entertainment Design and Technology (12555, p.32).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "printed_under": [
+    {
+     "cn": "22211",
+     "title": "Entertainment Design and Technology: Stagecraft",
+     "award": "Certificate of Achievement",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "12551",
+   "title": "Entertainment Design & Technology: Costuming",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    32,
+    33
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=33",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Entertainment Design & Technology: Costuming' as an A.A. Degree. The title's words print together on none of the guide's 100 pages. The department's one A.A. is Entertainment Design and Technology (12555, PDF p.32), and its nearest certificate is Costume Design (22208, p.33); each is a different program and holds its own record.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "22208",
+    "title": "Entertainment Design & Technology: Costume Design",
+    "award": "Certificate of Achievement",
+    "page": 33
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "12552",
+   "title": "Entertainment Design & Technology: Theatrical & TV Lighting",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    32,
+    33,
+    34
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=34",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Entertainment Design & Technology: Theatrical & TV Lighting' as an A.A. Degree. The title's words print together on none of the guide's 100 pages. The department's one A.A. is Entertainment Design and Technology (12555, PDF p.32), and its nearest certificate is Lighting Design (22212, p.33); each is a different program and holds its own record.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "22212",
+    "title": "Entertainment Design and Technology: Lighting Design",
+    "award": "Certificate of Achievement",
+    "page": 33
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "12553",
+   "title": "Entertainment Design & Technology: Moving Light Technician",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    32,
+    33,
+    34
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=34",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Entertainment Design & Technology: Moving Light Technician' as an A.A. Degree. The title's words print together on none of the guide's 100 pages. The department's one A.A. is Entertainment Design and Technology (12555, PDF p.32), and its nearest certificate is Lighting Design (22212, p.33); each is a different program and holds its own record.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "22212",
+    "title": "Entertainment Design and Technology: Lighting Design",
+    "award": "Certificate of Achievement",
+    "page": 33
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "15178",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    53
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=53",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Mathematics' as an A.S. Degree. The guide prints one mathematics degree, the transfer degree 'Associate in Science in Mathematics 2.0 for Transfer (ADT)' (PDF p.53), which is 46267 and holds its own record.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "printed_under": [
+    {
+     "cn": "46267",
+     "title": "Mathematics 2.0",
+     "award": "A.S.-T",
+     "page": 53
+    }
+   ]
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "15179",
+   "title": "Geology",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    41,
+    86
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=41",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Geology' as an A.S. Degree. The guide prints one geology degree, the transfer degree 'Associate in Science in Geology for Transfer (ADT)' (PDF p.41), which is 32423 and holds its own record. Its other geology program is a Certificate of Accomplishment (p.86), an award the college gives without the state's approval (p.2).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "printed_under": [
+    {
+     "cn": "32423",
+     "title": "Geology",
+     "award": "A.S.-T",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "15545",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    22
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=22",
+   "evidence": "The guide prints 'Associate in Science in Computer Science' once (PDF p.22; the table, p.4). The state lists the title and the award twice, and the other listing, 45891, holds the record filed from that page. The census already counts this one as listed twice (counted_by), so it takes no letter here.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "counted_by": {
+    "file": "kb/_harvest_gap_census.py",
+    "reason": "listed_twice",
+    "other_listing": "45891"
+   },
+   "printed_under": [
+    {
+     "cn": "45891",
+     "title": "Computer Science",
+     "award": "A.S. Degree",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "16631",
+   "title": "Kinesiology: Athletic Training",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Kinesiology: Athletic Training' as an A.S. Degree. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "16763",
+   "title": "Administrative Assistant with Supervisory Focus",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Administrative Assistant with Supervisory Focus' as an A.A. Degree. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 12,
+    "active": 11
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "18803",
+   "title": "Biotechnology: Cell Production/Fermentation",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    13
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=13",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Biotechnology: Cell Production/Fermentation' as a Certificate of Achievement. The title's words print together on none of the guide's 100 pages. The nearest printed program is Biotechnology: Bio-Manufacturing (18806, PDF p.13), a different program with its own record.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "18806",
+    "title": "Biotechnology: Bio-Manufacturing",
+    "award": "Certificate of Achievement",
+    "page": 13
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "22192",
+   "title": "Administrative Assistant with Supervisory Focus",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Administrative Assistant with Supervisory Focus' as a Certificate of Achievement. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "22193",
+   "title": "Business Supervision/Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Business Supervision/Management' as a Certificate of Achievement. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "22196",
+   "title": "Broadcasting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    96,
+    97
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=97",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Broadcasting' as a Certificate of Achievement. The word prints once, on PDF p.97, as a focus a student can choose inside a noncredit certificate, Esports Entrepreneurship and Live Production - Game Design (its section opens on p.96).",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "22198",
+   "title": "Computer Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Computer Studies' as a Certificate of Achievement. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 14,
+    "active": 8
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "22199",
+   "title": "UNIX/Linux Systems Administrator",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    74
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=74",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'UNIX/Linux Systems Administrator' as a Certificate of Achievement. The title's words print together on none of the guide's 100 pages. The nearest printed program is the System Administration certificate (33320, PDF p.74), which prints 3 of the 19 courses the state lists for this one; it is a different program.",
+   "state_courses": {
+    "listed": 19,
+    "active": 8
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "33320",
+    "title": "System Administration",
+    "award": "Certificate of Achievement",
+    "page": 74,
+    "shared_courses": 3,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "22204",
+   "title": "Technical Support Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    48
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=48",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Technical Support Specialist' as a Certificate of Achievement. The title's words print together on none of the guide's 100 pages. The nearest printed program is the IT Service and Support certificate (22203, PDF p.48), which prints 2 of the 8 courses the state lists for this one; it is a different program.",
+   "state_courses": {
+    "listed": 8,
+    "active": 6
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "22203",
+    "title": "IT Service and Support",
+    "award": "Certificate of Achievement",
+    "page": 48,
+    "shared_courses": 2,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "22214",
+   "title": "Interior Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Interior Design' as a Certificate of Achievement. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "35797",
+   "title": "Bioengineering",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    11,
+    30
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=30",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Bioengineering' as an A.S. Degree. The word prints once, on PDF p.30, inside the text of the Engineering Technology Fundamentals certificate, which names a Bioengineering degree no heading prints. The nearest printed program is Biology for Transfer (35532, p.11), which prints 7 of the 17 courses the state lists for this one; it is a different program.",
+   "state_courses": {
+    "listed": 17,
+    "active": 16
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599",
+   "nearest": {
+    "cn": "35532",
+    "title": "Biology",
+    "award": "A.S.-T",
+    "page": 11,
+    "shared_courses": 7,
+    "listed_courses": 17
+   }
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "36533",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    2,
+    3,
+    87
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=87",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Journalism' as an A.A.-T Degree. The guide prints the title once as a program, 'Certificate of Accomplishment in Journalism' (PDF p.87), an award the college gives without the state's approval (p.2).",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "37259",
+   "title": "Customer Service Academy",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Customer Service Academy' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 11,
+    "active": 3
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "37260",
+   "title": "Customer Service: Team Building",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Customer Service: Team Building' as a noncredit certificate. The title's words print together on none of the guide's 100 pages. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 6,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "37261",
+   "title": "Customer Service: Communication and Writing",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Customer Service: Communication and Writing' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 3,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "37262",
+   "title": "Customer Service: Problem Solving",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Customer Service: Problem Solving' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "37490",
+   "title": "Computer Fundamentals",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Computer Fundamentals' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "37491",
+   "title": "Beginning Technology Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Beginning Technology Skills' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "38226",
+   "title": "Entrepreneurial Business Basics",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Entrepreneurial Business Basics' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "38441",
+   "title": "Math Applications",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Math Applications' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "38496",
+   "title": "Business Support Specialist I",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Business Support Specialist I' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "38497",
+   "title": "Math Foundations",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Math Foundations' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "38660",
+   "title": "Effective Job Search Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Effective Job Search Skills' as a noncredit certificate. The title's words print together on none of the guide's 100 pages. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "38834",
+   "title": "Business Support Specialist II",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Business Support Specialist II' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "38975",
+   "title": "Computer Aided Design Skills: AutoCAD and SolidWorks",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Computer Aided Design Skills: AutoCAD and SolidWorks' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "40371",
+   "title": "DRE Exam Preparation",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'DRE Exam Preparation' as a noncredit certificate. The title's words print together on none of the guide's 100 pages. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "40405",
+   "title": "Entrepreneurial Business Advanced Food Services (EBB)",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Entrepreneurial Business Advanced Food Services (EBB)' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "40609",
+   "title": "Green Business Entrepreneurs",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Green Business Entrepreneurs' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "41938",
+   "title": "Marketing for Entrepreneurs",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Marketing for Entrepreneurs' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "42090",
+   "title": "Entrepreneurship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    3,
+    4,
+    96,
+    98
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=98",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Entrepreneurship' as a Certificate of Achievement. The word prints as a program's title only inside those of two noncredit certificates, Esports Entrepreneurship and Live Production - Game Design (PDF p.96) and Introduction to Permaculture, Design, and Entrepreneurship (p.98).",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "42325",
+   "title": "Fundamentals of Entrepreneurial Financing",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Fundamentals of Entrepreneurial Financing' as a noncredit certificate. The title's words print together on none of the guide's 100 pages.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "42776",
+   "title": "Community Mental Health Preparation",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=3",
+   "evidence": "None of the 193 programs in the guide's table of majors, degrees and certificates (PDF pp.3-4) and none of its 193 program headings (PDF pp.5-100) names 'Community Mental Health Preparation' as a noncredit certificate. The title's words print together on none of the guide's 100 pages. The 2025-26 catalog printed it, and the college site has no page for it. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599"
+  },
+  {
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "cn": "45900",
+   "title": "Cal-GETC Certification",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    3,
+    16
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=16",
+   "evidence": "The guide prints the certificate under its own title, 'Certificate of Achievement in Cal-GETC Certification' (PDF p.16; the table, p.3), with its areas, their units and five outcomes. It refers to the Cal-GETC pattern for the courses, which prints in the catalog's chapter 6 (PDF p.12). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52388462599, 52390356886",
+   "catalog_title": "Certificate of Achievement in Cal-GETC Certification",
+   "record": {
+    "batch": "hand_filed_20261228_missing_2",
+    "file": "kb/program_requirements_college/ohlone/records/45900.json",
+    "confidence": 85
+   }
+  }
+ ]
+}

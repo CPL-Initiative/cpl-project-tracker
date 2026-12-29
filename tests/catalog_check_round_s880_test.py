@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
-"""The missing-records round (S880): City College of San Francisco's 92 and Skyline's 50 active programs with no record.
+"""The missing-records rounds (S880): the active programs of four colleges that held no catalog record.
 
-Sam, 2026-12-26: "I would like to make another run at the missing pieces of our college collections next." Each of the
-142 has one verdict from its college's 2026-27 catalog (kb/reference/programs/catalog_check_round_s880_2026-12-28.json),
-and the eight the catalog prints have a record ready to load (kb/program_requirements_college/
-hand_filed_20261228_missing.json).
+Sam, 2026-12-26: "I would like to make another run at the missing pieces of our college collections next." Each program
+has one verdict from its college's 2026-27 catalog, and each one the catalog prints has a record ready to load:
+  kb/reference/programs/catalog_check_round_s880_2026-12-28.json    City College of San Francisco (92) and Skyline (50)
+  kb/reference/programs/catalog_check_round_s880b_2026-12-28.json   Ohlone (48) and Mt. San Antonio (45)
+Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
+  0. a round's file on disk that the one list leaves out, so that no reader takes it; a program in two rounds
   1. a verdict that loses its evidence, date, reader, catalog year, page or run, or takes a letter its answer does not
      carry; a program named twice; a count that is not its rows' (problems(), which is also run on spoiled copies)
   2. a letter or verdict the bar does not read, or an earlier round's that outlives this read
   3. a program the census counts twice or not at all, a printed one it sets aside, an empty page it counts as collected
   4. a program whose own page is pinned, at any college, that a round sets aside: how three printed San Francisco
      programs came to be called not in the catalog
-  5. a record of the batch that does not post, or one the display build leaves out
+  5. a record of a batch that does not post, or one the display build leaves out
+  6. a course code, a heading, a figure, an outcome or a career in a record of the second batch that the page as the
+     reader printed it does not hold (tests/fixtures/missing_records_s880b_pages.json)
 
 Offline, no network. tests/catalog_check_round_test.py runs this file (tests/every_test_runs_test.py UNRUN).
 """
 import collections
 import copy
+import csv
+import glob
+import gzip
 import json
 import os
 import re
@@ -32,6 +39,7 @@ import _program_confidence_bar as B  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
 import _program_requirements_reconcile as R  # noqa: E402
+import _program_requirements_score as S  # noqa: E402
 
 FAILS, N = [], [0]
 
@@ -48,8 +56,13 @@ DAY = re.compile(r"^20\d\d-\d\d-\d\d$")
 SOURCE = {   # what a verdict at each college rests on, in the words its evidence must carry
     "city_of_san_francisco": re.compile(r"\b[Pp]p?\.\d"),
     "skyline": re.compile(r"list of 111 programs|comparison of catalog years|under another title"),
+    "ohlone": re.compile(r"\b[Pp]p?\.\d"),
+    "mt_san_antonio": re.compile(r"list of 351 credit programs|115 noncredit pages|its own number|under another title"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
+with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
+    RENAMES = {(r["slug"], r["cn"]) for r in json.load(fh)["programs"] if r["recommendation"] == "R"}
+RULED = os.path.relpath(B.INVENTORY_ONLY_ROUND, ROOT)
 
 
 def record_on_file(slug, cn):
@@ -102,16 +115,17 @@ def problems(d):
         answer, verdict, letter = r.get("answer"), r.get("verdict"), r.get("recommendation")
         if answer not in d["answers"]:
             say("%s: its answer is not one of a, b, c, d" % who)
-        # one program, one label: a gap the college's own file names is counted there and carries no letter here
-        own = OWN.get((r.get("college"), r.get("cn")))
+        # one program, one label: what the college's own gap file or the census's own rule counts carries no letter here
+        own = COUNTED.get((r.get("college"), r.get("cn")))
         if (r.get("counted_by") or {}).get("reason") != own:
-            say("%s: its college's own gap file says %r, and counted_by says %r" % (who, own, r.get("counted_by")))
+            say("%s: the census counts it by %r, and counted_by says %r" % (who, own, r.get("counted_by")))
         # the letter and the flag its verdict carries
         want = (None, B.RETIRED_CAL_GETC, 0) if verdict == "RETIRED" else (None, None, None)
         if verdict == "CLOSE":
             want = ("R", B.CLOSE_MATCH, r.get("bar") if (r.get("bar") or 99) <= 40 else 40)
         elif verdict == "NOT LISTED" and not own:
-            want = (letter if letter in B.SET_ASIDE_LETTERS else "D",) + B.NOT_IN_CATALOG.get(letter, (None, None))
+            kept = letter == "R" and (r["slug"], r["cn"]) in RENAMES and RULED in ev   # and its evidence names the ruling
+            want = (letter if letter in B.SET_ASIDE_LETTERS or kept else "D",) + B.NOT_IN_CATALOG.get(letter, (None, None))
         if (letter, r.get("flag"), r.get("bar")) != want:
             say("%s: %s carries letter, flag and bar %r" % (who, verdict, (letter, r.get("flag"), r.get("bar"))))
         # what each answer has to name
@@ -145,160 +159,382 @@ def problems(d):
     return out
 
 
-# ── 1. the file, and that each guard can fail ──
-with open(B.MISSING_RECORDS_ROUND, encoding="utf-8") as fh:
-    D = json.load(fh)
-P = {(r["slug"], r["cn"]): r for r in D["programs"]}
-bad = problems(D)
-check(not bad, "every verdict keeps its evidence, date, reader, year, page and run: %r" % bad[:3])
-check(len(P) == len(D["programs"]) == 142 and D["totals"]["answers"] == {"a": 10, "b": 3, "c": 129}
-      and {c: v["programs"] for c, v in D["totals"]["colleges"].items()}
-      == {"City College of San Francisco": 92, "Skyline College": 50},
-      "142 programs, each once: San Francisco 92 and Skyline 50; 10 printed, 3 printed under another number, 129 not")
-check(all(C.slug_of(r["college"]) == r["slug"] for r in D["programs"]), "each college's slug is the harvest's own")
-
-
-def spoiled(what, says, change):
-    """The guard answers a spoiled copy with the sentence that names what was lost, not with any other complaint."""
-    copy_ = copy.deepcopy(D)
-    change(copy_["programs"])
-    check(any(says in x for x in problems(copy_)), "red on %s" % what)
-
-
-def pick(rows, **want):
-    """The first row whose fields hold what is asked; True asks for any value."""
-    return next(r for r in rows if all(r.get(k) and (v is True or r[k] == v) for k, v in want.items()))
-
-
-LETTER_D = dict(recommendation="D", flag=B.NOT_IN_CATALOG["D"][0], bar=B.NOT_IN_CATALOG["D"][1])
-for field, says in (("evidence", "no evidence"), ("read_on", "no date"), ("reader", "no reader"), ("run", "no page read"),
-                    ("catalog_year", "no catalog year"), ("url", "no address"), ("confidence", "no 0-100 confidence")):
-    spoiled("a verdict that loses its %s" % field, says, lambda rows, f=field: pick(rows, answer="c").pop(f))
-spoiled("evidence that names no page", "no evidence", lambda rows: rows[0].update(evidence="It is not printed there. " * 4))
-spoiled("evidence for another title", "does not name the title",
-        lambda rows: pick(rows, answer="c", verdict="NOT LISTED").update(title="Another Program"))
-spoiled("a program named twice", "is named 2 times", lambda rows: rows.append(dict(rows[0])))
-spoiled("a program that drops out of the counts", "not the rows' own", lambda rows: rows.pop())
-spoiled("a (b) whose other number holds no record", "names no other program",
-        lambda rows: pick(rows, answer="b")["printed_under"][0].update(cn="99999"))
-for field in ("record", "held"):
-    spoiled("a printed program that loses its %s" % field, "a record on file or a ruling",
-            lambda rows, f=field: pick(rows, **{f: True}).pop(f))
-spoiled("a printed program called not in the catalog", "EXACT carries letter",
-        lambda rows: pick(rows, verdict="EXACT").update(LETTER_D))
-spoiled("a second label on a program its college's own gap file counts", "NOT LISTED carries letter",
-        lambda rows: pick(rows, counted_by=True).update(LETTER_D))
-
-# ── 2. the bar reads it first ──
-from_here = B.NOT_IN_CATALOG_ROUNDS[B.NOT_IN_CATALOG_ROUNDS.index(B.MISSING_RECORDS_ROUND):]   # a newer round may precede
-nic, checks_ = B.not_in_catalog_round(from_here), B.catalog_checks()
-older = B.not_in_catalog_round(from_here[1:], prints=None)
-check(set(from_here[1:]) >= {B.INVENTORY_ONLY_ROUND, B.CALBRIGHT_ROUND, B.NOT_IN_CATALOG_ROUND, B.CATALOG_CHECK_ROUND,
-                             B.ITEM1_ROUND_B}
-      and all((nic.get(k) or {}).get("recommendation") == r["recommendation"] for k, r in P.items()),
-      "each program carries this round's letter, or none, over every earlier round's")
-printed = [k for k, r in P.items() if r["answer"] == "a"]
-check(all((nic.get(k) or {}).get("recommendation") not in B.SET_ASIDE_LETTERS for k in printed)
-      and [k[1] for k in printed if k in older] == ["31602", "36964", "42318", "07692", "22988", "31587"],
-      "no printed program is set aside, and six of the ten were until this read")
-check(all((checks_.get(k) or {}).get("verdict") == (r["verdict"] if r["verdict"] != "NOT LISTED" else None)
-          and (checks_.get(k) or {}).get("round") != "item1" for k, r in P.items()),
-      "an earlier candidate page gives way to this read, and leaves with a program the catalog does not list")
-check(all(bool((nic.get(k) or {}).get("found_page_empty")) == bool(r.get("found_page_empty"))
-          for k, r in P.items() if r["recommendation"]), "the empty pages reach the census with their letter")
-
-# ── 3. the census counts each once ──
-cols = {s: G.read_college_dir(os.path.join(COLLEGE_DIR, s)) for s in ("city_of_san_francisco", "skyline")}
-universe = [{"college": r["college"], "control_number": r["cn"], "title": r["title"]} for r in D["programs"]]
-
-
-def census(records):
-    c = G.census(universe, cols, records, {}, parked={}, college_named=OWN, not_in_catalog=nic)
-    seen = collections.defaultdict(list)
-    for where, members in (("gap", c["programs"]), ("collected", c["collected_with_gaps"]["members"]),
-                           ("set aside", c["set_aside"]["members"])):
-        for m in members:
-            seen[(C.slug_of(m["college"]), m["control_number"])].append((where, m))
-    return c, seen
-
-
-c0, seen = census({})
-check(set(seen) == set(P) and all(len(v) == 1 for v in seen.values()) and c0["universe"] == 142
-      and c0["gap"] + c0["collected_with_gaps"]["programs"] + c0["set_aside"]["programs"] == 142 and not c0["passing"],
-      "the census lands each of the 142 in one place, once")
-place = {k: v[0][0] for k, v in seen.items() if v}
-member = {k: v[0][1] for k, v in seen.items() if v}
-check(all(place[k] == "set aside" for k, r in P.items() if r["recommendation"] in B.SET_ASIDE_LETTERS)
-      and [k for k in P if member[k].get("college_named")] == [k for k, r in P.items() if r.get("counted_by")]
-      == [("skyline", "32964")],
-      "a program not in the current catalog is set aside; the one Skyline's own gap file names is counted by that file")
+# ── 0. one list of rounds, and a round left out is seen ──
+# What each round answered: its colleges, its answers, the printed programs an earlier round had set aside, those the
+# college's own gap file or the census's listed-twice rule counts, the probable renames Sam's ruling of 2026-12-16 keeps
+# in the count, and its batch of records with how many are public (80 or more).
+PINS = {
+    "catalog_check_round_s880_2026-12-28.json": {
+        "colleges": {"City College of San Francisco": 92, "Skyline College": 50}, "answers": {"a": 10, "b": 3, "c": 129},
+        "freed": ["31602", "36964", "42318", "07692", "22988", "31587"], "own_gap": [("skyline", "32964")],
+        "renames": [], "batch": HF.MISSING, "records": 8, "public": 4},
+    "catalog_check_round_s880b_2026-12-28.json": {
+        "colleges": {"Mt. San Antonio College": 45, "Ohlone College": 48}, "answers": {"a": 8, "b": 15, "c": 70},
+        "freed": ["18233", "36115", "36873", "36874", "43777", "43999"], "own_gap": [("ohlone", "15545")],
+        "renames": ["24173", "24248", "24370", "24400", "31598"], "batch": HF.MISSING_2, "records": 8, "public": 7},
+}
+FOLDER = os.path.join("kb", "reference", "programs")
+on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
+listed = [os.path.basename(p) for p in B.MISSING_RECORDS_ROUNDS]
+check(on_disk == sorted(listed) == sorted(PINS),
+      "each round's file is in the one list its readers take, MISSING_RECORDS_ROUNDS: %r" % (sorted(set(on_disk) ^ set(listed)),))
+check(B.NOT_IN_CATALOG_ROUNDS[:len(listed)] == B.MISSING_RECORDS_ROUNDS
+      and set(B.NOT_IN_CATALOG_ROUNDS) >= {B.INVENTORY_ONLY_ROUND, B.CALBRIGHT_ROUND, B.NOT_IN_CATALOG_ROUND,
+                                           B.CATALOG_CHECK_ROUND, B.ITEM1_ROUND_B},
+      "these rounds are read before every earlier one")
+ROUNDS = {}
+for path in B.MISSING_RECORDS_ROUNDS:
+    with open(path, encoding="utf-8") as fh:
+        ROUNDS[os.path.basename(path)] = json.load(fh)
+twice = [k for k, n in collections.Counter((r["slug"], r["cn"]) for d in ROUNDS.values() for r in d["programs"]).items() if n > 1]
+check(not twice, "no program is in two of these rounds: %r" % twice[:5])
+COLS = {s: G.read_college_dir(os.path.join(COLLEGE_DIR, s)) for s in {r["slug"] for d in ROUNDS.values() for r in d["programs"]}}
+COUNTED = dict(OWN)     # and the second listing of a title and award whose other listing has the course list (named_gap)
+COUNTED.update({(r["college"], r["cn"]): "listed_twice" for d in ROUNDS.values() for r in d["programs"]
+                if (G.named_gap(COLS[r["slug"]], r["cn"], "no_closed_list", r["title"]) or ("",))[0] == "listed_twice"})
 everywhere = B.not_in_catalog_round()
+for path in B.MISSING_RECORDS_ROUNDS:
+    name, rest = os.path.basename(path), tuple(p for p in B.MISSING_RECORDS_ROUNDS if p != path)
+    P = {(r["slug"], r["cn"]): r for r in ROUNDS[name]["programs"]}
+    letters = B.not_in_catalog_round(tuple(p for p in B.NOT_IN_CATALOG_ROUNDS if p != path))
+    verdicts = B.catalog_checks(missing=rest)
+    check([k for k, r in P.items() if (letters.get(k) or {}).get("recommendation") != r["recommendation"]]
+          and [k for k, r in P.items() if r["verdict"] in ("EXACT", "CLOSE", "RETIRED") and k not in verdicts],
+          "%s: left out of the list, its letters and its verdicts are missed" % name)
+
+import _build_roep_display as SHOW  # noqa: E402
+WORK = {k: (path, filed) for k, path, filed, _ in SHOW.college_records(set())}
+
+
+def one_round(name, pin):
+    """Every guard on one round: the file, the bar, the census and the batch (WHAT GOES RED HERE, 1, 2, 3 and 5)."""
+    D = ROUNDS[name]
+    P = {(r["slug"], r["cn"]): r for r in D["programs"]}
+    size = sum(pin["colleges"].values())
+    print("\n%s" % name)
+
+    # ── 1. the file, and that each guard can fail ──
+    bad = problems(D)
+    check(not bad, "every verdict keeps its evidence, date, reader, year, page and run: %r" % bad[:3])
+    check(len(P) == len(D["programs"]) == size and D["totals"]["answers"] == pin["answers"]
+          and {c: v["programs"] for c, v in D["totals"]["colleges"].items()} == pin["colleges"],
+          "%d programs, each once: %r; %r" % (size, pin["colleges"], pin["answers"]))
+    check(all(C.slug_of(r["college"]) == r["slug"] for r in D["programs"]), "each college's slug is the harvest's own")
+
+    def spoiled(what, says, change):
+        """The guard answers a spoiled copy with the sentence that names what was lost, not with any other complaint."""
+        copy_ = copy.deepcopy(D)
+        change(copy_["programs"])
+        check(any(says in x for x in problems(copy_)), "red on %s" % what)
+
+    def pick(rows, **want):
+        """The first row whose fields hold what is asked; True asks for any value."""
+        return next(r for r in rows if all(r.get(k) and (v is True or r[k] == v) for k, v in want.items()))
+
+    LETTER_D = dict(recommendation="D", flag=B.NOT_IN_CATALOG["D"][0], bar=B.NOT_IN_CATALOG["D"][1])
+    for field, says in (("evidence", "no evidence"), ("read_on", "no date"), ("reader", "no reader"), ("run", "no page read"),
+                        ("catalog_year", "no catalog year"), ("url", "no address"), ("confidence", "no 0-100 confidence")):
+        spoiled("a verdict that loses its %s" % field, says, lambda rows, f=field: pick(rows, answer="c").pop(f))
+    spoiled("evidence that names no page", "no evidence", lambda rows: rows[0].update(evidence="It is not printed there. " * 4))
+    spoiled("evidence for another title", "does not name the title",
+            lambda rows: pick(rows, answer="c", verdict="NOT LISTED").update(title="Another Program"))
+    spoiled("a program named twice", "is named 2 times", lambda rows: rows.append(dict(rows[0])))
+    spoiled("a program that drops out of the counts", "not the rows' own", lambda rows: rows.pop())
+    spoiled("a (b) whose other number holds no record", "names no other program",
+            lambda rows: pick(rows, answer="b")["printed_under"][0].update(cn="99999"))
+    for field in ("record", "held"):
+        if D["totals"]["records_filed" if field == "record" else "held_by_ruling"]:
+            spoiled("a printed program that loses its %s" % field, "a record on file or a ruling",
+                    lambda rows, f=field: pick(rows, **{f: True}).pop(f))
+    spoiled("a printed program called not in the catalog", "EXACT carries letter",
+            lambda rows: pick(rows, verdict="EXACT").update(LETTER_D))
+    if pin["own_gap"]:
+        spoiled("a second label on a program the census already counts", "NOT LISTED carries letter",
+                lambda rows: pick(rows, counted_by=True).update(LETTER_D))
+    LETTER_R = dict(recommendation="R", flag=B.NOT_IN_CATALOG["R"][0], bar=B.NOT_IN_CATALOG["R"][1])
+    spoiled("a program called a probable rename without the ruling", "NOT LISTED carries letter",
+            lambda rows: pick(rows, answer="c", recommendation="D").update(LETTER_R))
+
+    # ── 2. the bar reads it before every earlier round ──
+    at = [os.path.basename(p) for p in B.NOT_IN_CATALOG_ROUNDS].index(name)
+    nic = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUNDS[at:])   # a newer round may precede
+    checks_ = B.catalog_checks(missing=B.MISSING_RECORDS_ROUNDS[at:])
+    older = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUNDS[at + 1:], prints=None)
+    check(all((nic.get(k) or {}).get("recommendation") == r["recommendation"] for k, r in P.items()),
+          "each program carries this round's letter, or none, over every earlier round's")
+    printed = [k for k, r in P.items() if r["answer"] == "a"]
+    freed = [k[1] for k in printed if (older.get(k) or {}).get("recommendation") in B.SET_ASIDE_LETTERS]
+    check(all((nic.get(k) or {}).get("recommendation") not in B.SET_ASIDE_LETTERS for k in printed) and freed == pin["freed"],
+          "no printed program is set aside, and %d of the %d were until this read" % (len(freed), len(printed)))
+    check(all((checks_.get(k) or {}).get("verdict") == (r["verdict"] if r["verdict"] != "NOT LISTED" else None)
+              and (checks_.get(k) or {}).get("round") != "item1" for k, r in P.items()),
+          "an earlier candidate page gives way to this read, and leaves with a program the catalog does not list")
+    check(all(bool((nic.get(k) or {}).get("found_page_empty")) == bool(r.get("found_page_empty"))
+              for k, r in P.items() if r["recommendation"]), "the empty pages reach the census with their letter")
+
+    # ── 3. the census counts each once ──
+    cols = {s: COLS[s] for s in {r["slug"] for r in D["programs"]}}
+    universe = [{"college": r["college"], "control_number": r["cn"], "title": r["title"]} for r in D["programs"]]
+
+    def census(records):
+        c = G.census(universe, cols, records, {}, parked={}, college_named=OWN, not_in_catalog=nic)
+        seen = collections.defaultdict(list)
+        for where, members in (("gap", c["programs"]), ("collected", c["collected_with_gaps"]["members"]),
+                               ("set aside", c["set_aside"]["members"])):
+            for m in members:
+                seen[(C.slug_of(m["college"]), m["control_number"])].append((where, m))
+        return c, seen
+
+    c0, seen = census({})
+    check(set(seen) == set(P) and all(len(v) == 1 for v in seen.values()) and c0["universe"] == size
+          and c0["gap"] + c0["collected_with_gaps"]["programs"] + c0["set_aside"]["programs"] == size and not c0["passing"],
+          "the census lands each of the %d in one place, once" % size)
+    check(c0["catalog_check"]["missing_records_sources"] == [os.path.relpath(p, ROOT) for p in B.MISSING_RECORDS_ROUNDS]
+          and set(c0["catalog_check"]["missing_records_sources"]) <= set(c0["not_in_catalog_round"]["sources"]),
+          "the census names every one of these rounds as its source")
+    place = {k: v[0][0] for k, v in seen.items() if v}
+    member = {k: v[0][1] for k, v in seen.items() if v}
+    check(all(place[k] == "set aside" for k, r in P.items() if r["recommendation"] in B.SET_ASIDE_LETTERS)
+          and [k for k in P if member[k].get("college_named") or member[k].get("named_gap") == "listed_twice"]
+          == [k for k, r in P.items() if r.get("counted_by")] == pin["own_gap"],
+          "a program not in the current catalog is set aside; one its college's own gap file or the listed-twice rule names is "
+          "counted there: %r" % pin["own_gap"])
+    check([k[1] for k, r in P.items() if r["verdict"] == "NOT LISTED" and r["recommendation"] == "R"] == pin["renames"]
+          and all(place[k] == "gap" for k in P if k[1] in pin["renames"]),
+          "a probable rename Sam's ruling keeps stays in the count: %r" % pin["renames"])
+    check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record")) for k in printed),
+          "a printed program waits in the gap: %d to load, %d under Sam's ruling"
+          % (D["totals"]["records_filed"], D["totals"]["held_by_ruling"]))
+    check(all(place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
+              for k, r in P.items() if r["verdict"] == "RETIRED"), "a certificate retired for Cal-GETC scores 0 and says so")
+    check(not [k for k in P if member[k].get("named_gap") == G.NCL_PAGE_FOUND],
+          "no empty page is counted as a page that prints the program (%d answer with no course)"
+          % D["totals"]["found_page_empty"])
+
+    # ── 5. the batch posts ──
+    path = HF.manifest_path(pin["batch"])
+    with open(path, encoding="utf-8") as fh:
+        M = json.load(fh)
+    batch = {(s, r["control_number"]): r for s, c in M["colleges"].items() for r in c["records"]}
+    check(not HF.check(path) and set(batch) == {k for k, r in P.items() if r.get("record")}
+          and len(batch) == M["records"] == pin["records"],
+          "the batch is the %d printed programs, and every record matches its manifest" % pin["records"])
+    check(all(P[k]["record"]["confidence"] == r["confidence"] for k, r in batch.items())
+          and all(r["public"] == (r["confidence"] >= HF.PUBLIC_AT) for r in batch.values())
+          and M["public"] == sum(1 for r in batch.values() if r["public"]) == pin["public"],
+          "each verdict names its record's confidence; %d are public, at %d or more" % (pin["public"], HF.PUBLIC_AT))
+    check(all("-f step=load" in c["load"] and c["load"].endswith("-f only=" + ",".join(r["control_number"] for r in c["records"]))
+              for c in M["colleges"].values()) and "'%s'" % pin["batch"] in M["rollback"],
+          "the manifest names each college's load line and the one line that undoes the batch")
+    posted = {}
+    for slug, col in M["colleges"].items():
+        rows, skipped = C.load_rows(col["college"])
+        ours = [x for x in rows if (slug, x["control_number"]) in batch]
+        check(sorted(x["control_number"] for x in ours) == sorted(r["control_number"] for r in col["records"])
+              and not [s for s in skipped if (slug, s["control_number"]) in batch],
+              "%s: each record of the batch posts once, none skipped" % slug)
+        posted.update({(slug, x["control_number"]): x["checks"] for x in ours})
+    check(all(posted[k]["hand_filed"] == {"batch": pin["batch"], "confidence": r["confidence"], "public": r["public"]}
+              for k, r in batch.items()),
+          "the batch, the confidence and the public mark go with each row, so one filter undoes it")
+    codes = {k: [f["code"] for f in v[B.FLAGS]] for k, v in posted.items()}
+    check(all((B.CLOSE_MATCH in codes[k]) == (P[k]["verdict"] == "CLOSE") and B.ITEM1_UNCERTAIN not in codes[k] for k in batch),
+          "a match under a new title posts flagged close match, verify; a program read under its own title posts without doubt")
+    bars = {k: SHOW.bar_of_filed(*WORK["%s_%s" % k]) for k in batch if "%s_%s" % k in WORK}
+    check(set(bars) == set(batch) and all(bars[k][B.BAR]["value"] == r["confidence"] for k, r in batch.items())
+          and all((B.READER_LOW in [f["code"] for f in bars[k][B.FLAGS]]) != r["public"] for k, r in batch.items()),
+          "all %d show with their reader's confidence, the %d under %d flagged"
+          % (len(batch), len(batch) - pin["public"], HF.PUBLIC_AT))
+    c1, after = census({k[1]: {"checks": v} for k, v in posted.items()})
+    check(c1["gap"] == c0["gap"] - len(batch) and not [k for k in batch if [w for w, _ in after.get(k) or [] if w != "collected"]],
+          "once loaded, the %d leave the gap and nothing else moves" % len(batch))
+
+
+for name in listed:
+    one_round(name, PINS[name])
+
+# ── 3 and 4, statewide ──
+print("\nstatewide")
 two = [k for k in ((C.slug_of(c), cn) for c, cn in OWN) if k in everywhere]
 check(OWN and not two,
-      "statewide, no program a college's own gap file names is in a not-in-catalog round too (%d named): %r"
-      % (len(OWN), two[:5]))
-check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record")) for k in printed),
-      "a printed program waits in the gap: eight to load, two under Sam's ruling")
-check(all(place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
-          for k, r in P.items() if r["verdict"] == "RETIRED"), "a certificate retired for Cal-GETC scores 0 and says so")
-check(not [k for k in P if member[k].get("named_gap") == G.NCL_PAGE_FOUND],
-      "no empty page is counted as a page that prints the program (%d answer with no course)"
-      % D["totals"]["found_page_empty"])
+      "no program a college's own gap file names is in a not-in-catalog round too (%d named): %r" % (len(OWN), two[:5]))
 # One made-up program whose title lookup found a page: the letter decides only where the page was read and is empty.
 page = {"control_number": "00001", "method": "no_closed_list",
         "catalog_lookup": {"result": "found", "page": {"url": "https://catalog.example.edu/old-program/"}}}
-made = dict(cols["skyline"], methods={"00001": "no_closed_list"}, sources={"00001": page}, records={}, filed={})
+made = dict(G.read_college_dir(os.path.join(COLLEGE_DIR, "skyline")), methods={"00001": "no_closed_list"},
+            sources={"00001": page}, records={}, filed={})
 where = {}
 for empty in (True, False):
-    entry = dict(nic[next(k for k, v in nic.items() if v["recommendation"] == "D")], found_page_empty=empty)
+    entry = dict(next(v for v in everywhere.values() if v["recommendation"] == "D"), found_page_empty=empty)
     c = G.census([{"college": "Skyline College", "control_number": "00001", "title": "Old Program"}], {"skyline": made},
                  {}, {}, parked={}, college_named={}, not_in_catalog={("skyline", "00001"): entry})
     where[empty] = (c["set_aside"]["programs"], c["named_gaps"][G.NCL_PAGE_FOUND]["programs"])
 check(where == {True: (1, 0), False: (0, 1)},
       "a found page keeps a program out of the letters until a read finds it empty: %r" % where)
-
-# ── 4. a program whose page is pinned is never called not in the catalog ──
 pinned = [(C.slug_of(college), str(cn)) for college, e in R.load_steps().items() if isinstance(e, dict)
           for kind in ("pdf_pages", "site_pages") for cn in e.get(kind) or {}]
 wrong = [k for k in pinned if k in everywhere]
 check(pinned and not wrong,
-      "no pinned program is in a not-in-catalog round, statewide (%d pins); one that is belongs in %s: %r"
+      "no pinned program is in a not-in-catalog round (%d pins); one that is belongs in %s: %r"
       % (len(pinned), os.path.relpath(B.CATALOG_PRINTS, ROOT), wrong[:5]))
 
-# ── 5. the batch posts ──
-path = HF.manifest_path(HF.MISSING)
-with open(path, encoding="utf-8") as fh:
-    M = json.load(fh)
-batch = {(s, r["control_number"]): r for s, c in M["colleges"].items() for r in c["records"]}
-check(not HF.check(path) and set(batch) == {k for k, r in P.items() if r.get("record")} and len(batch) == M["records"] == 8,
-      "the batch is the eight printed programs, and every record matches its manifest")
-check(all(P[k]["record"]["confidence"] == r["confidence"] for k, r in batch.items())
-      and all(r["public"] == (r["confidence"] >= HF.PUBLIC_AT) for r in batch.values())
-      and M["public"] == sum(1 for r in batch.values() if r["public"]) == 4,
-      "each verdict names its record's confidence; four are public, at %d or more" % HF.PUBLIC_AT)
-posted = {}
-for slug, col in M["colleges"].items():
-    rows, skipped = C.load_rows(col["college"])
-    ours = [x for x in rows if (slug, x["control_number"]) in batch]
-    check(sorted(x["control_number"] for x in ours) == sorted(r["control_number"] for r in col["records"])
-          and not [s for s in skipped if (slug, s["control_number"]) in batch],
-          "%s: each record of the batch posts once, none skipped" % slug)
-    posted.update({(slug, x["control_number"]): x["checks"] for x in ours})
-check(all(posted[k]["hand_filed"] == {"batch": HF.MISSING, "confidence": r["confidence"], "public": r["public"]}
-          for k, r in batch.items()),
-      "the batch, the confidence and the public mark go with each row, so one filter undoes it")
-codes = {k: [f["code"] for f in v[B.FLAGS]] for k, v in posted.items()}
-check(all((B.CLOSE_MATCH in codes[k]) == (P[k]["verdict"] == "CLOSE") and B.ITEM1_UNCERTAIN not in codes[k] for k in batch),
-      "a match under a new title posts flagged close match, verify; a program read under its own title posts without doubt")
-import _build_roep_display as SHOW  # noqa: E402
-work = {k: (path, filed) for k, path, filed, _ in SHOW.college_records(set())}
-bars = {k: SHOW.bar_of_filed(*work["%s_%s" % k]) for k in batch if "%s_%s" % k in work}
-check(set(bars) == set(batch) and all(bars[k][B.BAR]["value"] == r["confidence"] for k, r in batch.items())
-      and all((B.READER_LOW in [f["code"] for f in bars[k][B.FLAGS]]) != r["public"] for k, r in batch.items()),
-      "all eight show with their reader's confidence, the four under %d flagged" % HF.PUBLIC_AT)
-c1, after = census({k[1]: {"checks": v} for k, v in posted.items()})
-check(c1["gap"] == c0["gap"] - 8 and not [k for k in batch if [w for w, _ in after.get(k) or [] if w != "collected"]],
-      "once loaded, the eight leave the gap and nothing else moves")
+# ── 6. every word of the second batch's records stands in the text the reader printed ──
+print("\nthe second batch's words")
+with open(os.path.join("tests", "fixtures", "missing_records_s880b_pages.json"), encoding="utf-8") as fh:
+    PRINTED = json.load(fh)["programs"]
+COURSE = re.compile(r"^(?:or )?((?:VOC|BS) [A-Z0-9]+|[A-Z][A-Z\-]{1,4} [A-Z]?\d+[A-Z]*)(?:\t[^\t]*(?:\t(\d+(?:\.\d+)?))?)?$")
+OPENS = ("Program Learning Outcomes ---", "Program Learning Outcomes", "students will be prepared to:",
+         "a student will be able to:", "STUDENT LEARNING OUTCOMES")   # what stands before a page's outcomes, and after them
+CLOSES = ("Review Student Learning Outcomes (SLOs) for this program.", "CAL-GETC AREA")
+
+
+def flat(lines):
+    """The lines as one, without the number Ohlone prints at the end of an outcome's first line."""
+    return re.sub(r"\s+", " ", " ".join(re.sub(r" \d\.$", "", x) for x in lines)).strip()
+
+
+def carried(text):
+    """The codes of a list that prints a subject once: 'ART 101, 127; ARTH 103C' is ART 101, ART 127 and ARTH 103C."""
+    subject, out = None, set()
+    for word in re.findall(r"[A-Z]{2,5}(?= [A-Z]?\d)|[A-Z]?\d{3,4}[A-Z0-9]*", text):
+        if word.isalpha():
+            subject = word
+        elif subject:
+            out.add("%s %s" % (subject, word))
+    return out
+
+
+def ends(figure):
+    """'18.5-22.5' as its two ends; '3' as the same end twice."""
+    a, _, b = figure.partition("-")
+    return {"min": float(a), "max": float(b or a)}
+
+
+def stated(block):
+    """A block's or a program's figure as its two ends, or None where the record holds none."""
+    return None if block["min"] is None else {k: float(block[k]) for k in ("min", "max")}
+
+
+def rows_of(block):
+    return [(e["code"], e["units"], e["units_max"]) for c in block["courses"] for e in [c] + c["alternatives"]]
+
+
+def by_list(rec, lines):
+    """A page that prints its courses one a line: each block's opening line, then the courses under it, in order."""
+    out, at, starts = [], 0, []
+    for b in rec["blocks"]:
+        words = [b["name"]] + b["name"].split(", ", 1)[1:]       # 'Area 1: ..., Group A: ...' opens on 'Group A: ...'
+        i = next((i for i in range(at, len(lines)) if any(lines[i] in (w, "[Tab: %s]" % w) or lines[i].startswith(w + " which ")
+                                                         for w in words)), None)
+        if i is None:
+            return ["no line opens the list %r" % b["name"]]
+        starts.append(i)
+        at = i + 1
+    for b, i, j in zip(rec["blocks"], starts, starts[1:] + [len(lines)]):
+        printed = [(m.group(1), float(m.group(2)) if m.group(2) else None, None) for m in map(COURSE.match, lines[i + 1:j]) if m]
+        if printed != rows_of(b):
+            out.append("the courses under %r are not the record's: %r"
+                       % (b["name"], sorted(set(printed) ^ set(rows_of(b)), key=str)[:4]))
+        figure = stated(b["stated"])
+        if figure and figure not in [ends(x.split("\t")[1]) for x in lines[i:j] if re.search(r"\t\d+(\.\d+)?(-\d+(\.\d+)?)?$", x)
+                                     and not COURSE.match(x)]:
+            out.append("no line under %r prints %r" % (b["name"], figure))
+    return out
+
+
+def by_area(rec, page):
+    """Ohlone's certificate: an area and its figure here, its courses in the pattern, a course's units in its own entry."""
+    out, lists, at, text = [], collections.defaultdict(list), None, flat(page["lines"])
+    for x in page["pattern"]:
+        m = re.match(r"^(?:AREA )?(\d[A-C]?) [A-Z]{2}", x)
+        at = None if x.startswith("(Optional)") else m.group(1) if m else at
+        if at:
+            lists[at].append(x)
+    for b in rec["blocks"]:
+        area = re.match(r"Area (\d[A-C]?) ", b["name"])
+        if not area or {c for c, _, _ in rows_of(b)} != carried(" ".join(lists[area.group(1)])):
+            out.append("the courses of %r are not the pattern's" % b["name"])
+        m = re.search(re.escape(b["name"]) + r" (\d+\.\d(?:-\d+\.\d)?)(?= |$)", text)
+        if not m or ends(m.group(1)) != stated(b["stated"]):
+            out.append("%r and its figure do not print together" % b["name"])
+        for code, low, high in rows_of(b):
+            entry = page["courses"].get(code) or ["", ""]
+            m = re.match(r"^Units: (\d+\.\d\d)(?:\s*[-–]\s*(\d+\.\d\d))?$", entry[-1])
+            if entry[0] != code.replace(" ", "-") or not m or (float(m.group(1)), m.group(2) and float(m.group(2))) != (low, high):
+                out.append("%s: its own entry does not print %r" % (code, (low, high)))
+    return out
+
+
+def unread(filed, page):
+    """Every heading, course, figure, outcome and career of a filed record that the printed lines do not hold, in either way."""
+    rec, text = filed["record"], flat(page["lines"])
+    p, out = rec["program"], []
+    out += ["the heading %r" % h for h in p["section_heading"].split(" / ") if h not in page["lines"]]
+    total = [ends(m.group(1)) for x in page["lines"] for m in [re.match(r"^Total (?:Required )?Units:?\s+([\d.\-]+)$", x)] if m]
+    out += [] if total == [x for x in [stated(p["total_units"])] if x] else ["the total %r" % total]
+    said = " ".join(re.sub(r"\s+", " ", x) for x in p["outcomes"])
+    if p["outcomes"] and not any("%s %s %s" % (a, said, b) in text for a in OPENS for b in CLOSES):
+        out.append("the outcomes, whole and in their printed order")
+    if not p["outcomes"] and any(a in text for a in OPENS):
+        out.append("outcomes the record leaves out")
+    out += ["the career %r" % c for c in p["careers"] if c not in text]
+    return out + (by_area(rec, page) if "pattern" in page else by_list(rec, page["lines"]))
+
+
+SECOND = {}
+with open(HF.manifest_path(HF.MISSING_2), encoding="utf-8") as fh:
+    for slug, col in json.load(fh)["colleges"].items():
+        SECOND.update({r["control_number"]: (slug, record_on_file(slug, r["control_number"])) for r in col["records"]})
+VERDICT = {r["cn"]: r for r in ROUNDS[os.path.basename(B.MISSING_RECORDS_ROUNDS[0])]["programs"]}
+READS = {x["run"] for x in ROUNDS[os.path.basename(B.MISSING_RECORDS_ROUNDS[0])]["reads"]}
+check(set(PRINTED) == set(SECOND) and all(
+          PRINTED[cn]["pages"][0]["url"] == filed["source_url"] and set(PRINTED[cn]["run"].split(", ")) <= READS
+          and set(PRINTED[cn]["run"].split(", ")) <= set(VERDICT[cn]["run"].split(", "))
+          and all(x in PRINTED[cn]["pages"] for x in ({"url": y["url"], "sha256": y["sha256"]} for y in VERDICT[cn]["pages"]
+                                                      if isinstance(y, dict)))
+          for cn, (_, filed) in SECOND.items()),
+      "each of the %d has its printed lines on file, from the page and the run its verdict names" % len(SECOND))
+wrong = {cn: unread(filed, PRINTED[cn]) for cn, (_, filed) in SECOND.items()}
+size = collections.Counter()
+for _, filed in SECOND.values():
+    size.update(courses=sum(len(rows_of(b)) for b in filed["record"]["blocks"]), outcomes=len(filed["record"]["program"]["outcomes"]),
+                careers=len(filed["record"]["program"]["careers"]))
+check(not any(wrong.values()) and size == {"courses": 585, "outcomes": 36, "careers": 3},
+      "every heading, course, figure, outcome and career stands in the printed text, and nothing the lists print is lost "
+      "(%d courses, %d outcomes, %d careers): %r"
+      % (size["courses"], size["outcomes"], size["careers"], {k: v[:3] for k, v in wrong.items() if v}))
+SPOILS = {   # what a copy loses or gains, and the records it can be tried on
+    "another course code": (lambda r: r["blocks"][0]["courses"][0].update(code="ZZZ 999"), lambda r: True),
+    "a course left out": (lambda r: r["blocks"][-1]["courses"].pop(), lambda r: True),
+    "units no line prints": (lambda r: r["blocks"][0]["courses"][0].update(units=99.0), lambda r: True),
+    "a total no line prints": (lambda r: r["program"]["total_units"].update(min=99, max=99), lambda r: True),
+    "another heading": (lambda r: r["program"].update(section_heading="Another Program"), lambda r: True),
+    "another list name": (lambda r: r["blocks"][0].update(name="Core Courses"), lambda r: True),
+    "an outcome in other words": (lambda r: r["program"]["outcomes"].append("Learn more."), lambda r: True),
+    "an outcome left out": (lambda r: r["program"]["outcomes"].pop(), lambda r: r["program"]["outcomes"]),
+    "a career the page does not name": (lambda r: r["program"]["careers"].append("astronauts"), lambda r: True),
+}
+for what, (change, tried) in SPOILS.items():
+    kept, n = [], 0
+    for cn, (_, filed) in SECOND.items():
+        if tried(filed["record"]):
+            copy_ = copy.deepcopy(filed)
+            change(copy_["record"])
+            n += 1
+            kept += [] if unread(copy_, PRINTED[cn]) else [cn]
+    check(n and not kept, "red on %s, in each of the %d records it can be tried on: %r" % (what, n, kept))
+state = collections.defaultdict(dict)
+with gzip.open(os.path.join("kb", "reference", "coci_program_course_file.csv.gz"), "rt", encoding="utf-8-sig", newline="") as fh:
+    for r in csv.DictReader(fh):
+        if r["ProgramControlNumber"].strip() in SECOND:
+            state[r["ProgramControlNumber"].strip()][r["CrsId"].strip()] = {"code": r["CrsId"].strip(), "units": None}
+other = []
+for cn, (slug, filed) in SECOND.items():
+    page = PRINTED[cn]
+    again = S.score(filed["record"], list(state[cn].values()), "\n".join(page["lines"] + page.get("pattern", [])), filed["award"],
+                    R.prefix_aliases(filed["college"], year="2026-2027"), R.packed_codes(filed["college"]))
+    other += [] if json.loads(json.dumps(again)) == filed["score"] else [cn]
+check(not other, "the scorer, run again on the printed lines, gives each record the score it was filed with: %r" % other)
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)

@@ -1555,7 +1555,9 @@
    "title": "Introduction to Native American Studies",
    "course_id": "43682",
    "report": "https://www.mtsac.edu/slo/index.html?course=NAIS%201",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",
@@ -33215,7 +33217,9 @@
    "title": "Financial and Database Management 2",
    "course_id": "38629",
    "report": "https://www.mtsac.edu/slo/index.html?course=VOC%20FDB2",
-   "named_by": [],
+   "named_by": [
+    "mt_san_antonio"
+   ],
    "college": "Mt. San Antonio College",
    "college_from_file": true,
    "college_slug": "mt_san_antonio",

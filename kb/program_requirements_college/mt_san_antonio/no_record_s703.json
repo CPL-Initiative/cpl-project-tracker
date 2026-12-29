@@ -1,5 +1,5 @@
 {
- "_readme": "S703 (worker levers for SkyDovekie), census lever 9 (Mt. San Antonio College, page not found, 28). Capture 44744647809 read these programs as not_found or page_claimed. Free page read 45029764686 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S759 (2026-12-01): 24284 Computer Systems Technology left this file. Capture 46590016735 binds it to its own page, so the filed capture no longer reads it with no page; it has no record yet and waits for a read. 27 programs remain. S773n (2026-12-04): 22161 Radio Broadcasting: On-Air left this file. Item 1's paid read 47108482082 filed a record for it from its pinned page (load 47110736784, live at bar 10: it places 0 of the 8 listed courses), so it is a low record with its flags, no longer a named gap. 26 programs remain.",
+ "_readme": "S703 (worker levers for SkyDovekie), census lever 9 (Mt. San Antonio College, page not found, 28). Capture 44744647809 read these programs as not_found or page_claimed. Free page read 45029764686 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S759 (2026-12-01): 24284 Computer Systems Technology left this file. Capture 46590016735 binds it to its own page, so the filed capture no longer reads it with no page; it has no record yet and waits for a read. 27 programs remain. S773n (2026-12-04): 22161 Radio Broadcasting: On-Air left this file. Item 1's paid read 47108482082 filed a record for it from its pinned page (load 47110736784, live at bar 10: it places 0 of the 8 listed courses), so it is a low record with its flags, no longer a named gap. 26 programs remain. S880 (2026-12-28): 36115 Financial and Database Management, 43777 Digital Media Specialist and 43999 Regenerative Communities left this file. The college's 2026-27 catalog prints each of them with the state's own number (36115 on the ninth tab of its Adult Basic Education page, the other two on their own pages), and each has its hand-read record (batch hand_filed_20261228_missing_2; the round is kb/reference/programs/catalog_check_round_s880b_2026-12-28.json). 23 programs remain, each with its verdict in that round.",
  "college": "Mt. San Antonio College",
  "written": "2026-12-04T06:40:00Z",
  "capture": "44744647809",
@@ -7,7 +7,6 @@
  "reasons": {
   "no_own_page": "No page in the catalog is the program's own.",
   "own_page_coverage_low": "The program's own page (its title); it prints few of the state's listed courses.",
-  "own_page_not_reached": "The program's own page exists, and the capture's page list never reached it (a reader change: the page list, never a pin).",
   "page_held_by_another_program": "The page the capture reached holds another program the state lists, which the capture placed there; this one is an older or sibling listing."
  },
  "programs": [
@@ -233,20 +232,6 @@
    "why": "The page is 02996 Park and Sports Turf Management's, a program the state lists beside this one, which holds it."
   },
   {
-   "control_number": "36115",
-   "title": "Financial and Database Management",
-   "award": "Noncredit program",
-   "capture_method": "not_found",
-   "page": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-business-management-financial-systems/",
-   "page_title": "Business Management and Financial Systems",
-   "coarse_net": "0 of 1",
-   "page_coverage": 0.0,
-   "reason": "page_held_by_another_program",
-   "held_by": "46371",
-   "held_by_title": "Business Management and Financial Systems",
-   "why": "The page is 46371 Business Management and Financial Systems's, a program the state lists beside this one, which holds it."
-  },
-  {
    "control_number": "37544",
    "title": "HS English Competency",
    "award": "Noncredit program",
@@ -303,24 +288,6 @@
    "page_coverage": 0.143,
    "reason": "no_own_page",
    "why": "The nearest page is another program's (CIS Professional in C++ Programming (Certificate E0714)), and no page the capture or this read reached is this one's."
-  },
-  {
-   "control_number": "43777",
-   "title": "Digital Media Specialist",
-   "award": "Noncredit program",
-   "capture_method": "not_found",
-   "reason": "own_page_not_reached",
-   "why": "The Short-Term Vocational index links 'Digital Media Specialist' to its own page under voc-vocational-re-entry (college-page-read run 45029764686); capture 44744647809 never read it.",
-   "page": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/digitalmediaspecialisttext/"
-  },
-  {
-   "control_number": "43999",
-   "title": "Regenerative Communities",
-   "award": "Noncredit program",
-   "capture_method": "not_found",
-   "reason": "own_page_not_reached",
-   "why": "The Short-Term Vocational index links 'Regenerative Communities' to its own page under voc-vocational-re-entry (college-page-read run 45029764686); capture 44744647809 never read it.",
-   "page": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-vocational-re-entry/regenerativecommunitiestext/"
   }
  ]
 }

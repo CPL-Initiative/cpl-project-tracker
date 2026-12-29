@@ -1,0 +1,43 @@
+{
+ "_readme": "S880, 2026-12-28, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second round, read 2 at Ohlone College. Read 1 (run 52388462599) printed the curriculum guides whole: of the 48 programs with no record, one prints under its own title, the certificate in Cal-GETC Certification (PDF p.16), and it sends the reader to the catalog's Cal-GETC pattern for its courses. This read prints chapter 6 whole, where that pattern is, the course chapter for each listed course's title and units, and the catalog's index, so all 48 titles are searched in those too. Three loads and robots.txt, 4 s between loads, no model call, nothing written. The chapters on staff and committees are not read. A refusal ends the read.",
+ "college": "Ohlone College",
+ "questions": {
+  "own_page": "Which courses the Cal-GETC pattern lists in each area, with each course's title and units, so the certificate's record can name them.",
+  "names": "Whether any of the 48 titles prints outside the curriculum guides."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page",
+    "names"
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_6-degree_certificate_and_transfer_information.pdf",
+   "why": "the degree, general education, certificate and transfer chapter, whole: the Cal-GETC pattern"
+  },
+  {
+   "answers": [
+    "own_page",
+    "names"
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_8-announcement_of_courses.pdf",
+   "why": "the course chapter, whole: each course's title and units"
+  },
+  {
+   "answers": [
+    "names"
+   ],
+   "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/index.pdf",
+   "why": "the catalog's index, for the 48 titles"
+  }
+ ],
+ "pdf_span": [
+  1,
+  400
+ ],
+ "pdf_page_cap": 400,
+ "pdf_unfolded": true
+}

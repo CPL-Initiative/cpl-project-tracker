@@ -293,7 +293,9 @@ check(ret[B.BAR]["value"] == 0 and [f["code"] for f in ret[B.FLAGS]][-1:] == [B.
       and ret["refused"] is None and "retired" not in " ".join(B.HARD_RULES),
       "RETIRED: the old title scores 0 and is flagged, never refused; HARD_RULES is unchanged")
 check(B.retired_record({"verdict": "RETIRED"})[B.BAR]["value"] == 0, "a retired certificate with no record is 0")
-NIC = B.not_in_catalog_round((B.NOT_IN_CATALOG_ROUND, B.CATALOG_CHECK_ROUND))   # the two 11-28 rounds (item 1 adds D)
+# The two 11-28 rounds as filed (item 1 adds D). prints=None: a program the current catalog prints stays in its round's
+# file and leaves the letters by CATALOG_PRINTS (S880: Mt. San Antonio 36115, one of the 309).
+NIC = B.not_in_catalog_round((B.NOT_IN_CATALOG_ROUND, B.CATALOG_CHECK_ROUND), prints=None)
 letters = {}
 for v in NIC.values():
     letters[v["recommendation"]] = letters.get(v["recommendation"], 0) + 1
@@ -303,8 +305,11 @@ check(letters == {"A": 27, "B": 78, "C": 309} and all(NIC[k]["recommendation"] =
 f = B.not_in_catalog_fields(NIC[nl[0]])
 check(f == {"not_in_catalog": "B", "bar": 25, "flags": ["not_in_current_catalog"]},
       "a NOT LISTED row carries the B flag and bar 25, never a status: %r" % f)
-r385 = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUND)
+r385 = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUND, prints=None)
 check(len(r385) == 385 and not (set(r385) & set(nl)), "the 385 round reads alone, and shares no program with the 28")
+left = set(r385) - set(B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUND))
+check(left == set(r385) & B.catalog_prints() == {("mt_san_antonio", "36115")},
+      "a program of the 385 the current catalog prints takes no letter: %r" % sorted(left))
 
 
 # ── 7. the census ──
@@ -360,7 +365,7 @@ check(all(real[cn] == pin for cn, pin in entry.items())
       and {e["cn"] for e in P if e["slug"] == "el_camino"} <= set(real),
       "site_pin_entries keeps the entry's pins and adds the round's where the entry names none")
 
-# The missing-records round (S880): its own file, run here so the step that names this test runs both.
+# The missing-records rounds (S880): their own test, run here so the step that names this test runs both.
 import subprocess  # noqa: E402
 s880 = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                                     "catalog_check_round_s880_test.py")])

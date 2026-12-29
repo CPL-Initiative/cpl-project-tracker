@@ -133,8 +133,9 @@ if os.path.exists(I.OUT_B):
     mine = {(e["slug"], e["cn"]) for e in b["programs"]} - B.catalog_prints()
     # Less the inventory-only round (S819), read first: its own letter stands for a program both name.
     inv = {(e["slug"], e["cn"]) for e in json.load(open(B.INVENTORY_ONLY_ROUND, encoding="utf-8"))["programs"]}
-    # Less the missing-records round (S880), read first: its own verdict stands for a program both name.
-    s880 = {(e["slug"], e["cn"]) for e in json.load(open(B.MISSING_RECORDS_ROUND, encoding="utf-8"))["programs"]}
+    # Less the missing-records rounds (S880), read first: their own verdict stands for a program both name.
+    s880 = {(e["slug"], e["cn"]) for path in B.MISSING_RECORDS_ROUNDS
+            for e in json.load(open(path, encoding="utf-8"))["programs"]}
     d, mine = d - inv - s880, mine - inv - s880
     check(d == mine - {k for k, v in nic.items() if v["recommendation"] != "D"},
           "the census reads every bucket b program as letter D (%d), an earlier round's letter kept" % len(d))
