@@ -2,7 +2,7 @@
  "round": "catalog-check-s880e-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Santa Barbara City College (38) and Orange Coast College (37) that held no catalog record on 2026-12-29 (the database's list, read at 06:02 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Santa Barbara City College (38), Orange Coast College (37) and Saddleback College (37) that held no catalog record on 2026-12-29 (the database's list, read at 06:02 UTC), from the college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: a sentence of the catalog still names the program, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row. Orange Coast College's verdicts answer its three programs on hunt-programs-item1-other-college-page (08641 has a record of its own page now; 08662 and 22433 are not in the college's catalog) and 03963 on hunt-programs-job4-item4-shared-pages (not in the catalog).",
+ "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row. Orange Coast College's verdicts answer its three programs on hunt-programs-item1-other-college-page (08641 has a record of its own page now; 08662 and 22433 are not in the college's catalog) and 03963 on hunt-programs-job4-item4-shared-pages (not in the catalog). Saddleback College's verdicts answer seven of its ten programs on hunt-programs-filed-not-live-places-none (04054, 22844, 22895, 22896, 22897, 36224 and 36225 are not in the college's catalog).",
  "colleges": {
   "Santa Barbara City College": {
    "slug": "santa_barbara_city",
@@ -32,6 +32,12 @@
    "programs": 37,
    "catalog": "https://catalog.cccd.edu/orange-coast/",
    "index_read": "the catalog's A to Z list of 328 programs (https://catalog.cccd.edu/orange-coast/programs/) and the own page of every one of them, 293 of which print the state's control number; its front page, addendum, pathways and adult education lists, and its general education patterns: 337 pages"
+  },
+  "Saddleback College": {
+   "slug": "saddleback",
+   "programs": 37,
+   "catalog": "https://saddleback.curriqunet.com/catalog/iq/45443",
+   "index_read": "the lists behind the catalog's Credit Programs A-Z (290 programs, https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776) and its Noncredit Programs A-Z (41, https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569), its two program indexes, its page on what is new for Spring 2027, and the entries of the programs that a title or a course list pointed to: 30 pages. None of them prints a control number."
   }
  },
  "reads": [
@@ -122,29 +128,62 @@
    "sha256": "f8c72600ffcae6bc",
    "pages": 2,
    "how": "2 pages: the college's own A.S. and A.A. general education patterns, for the lists that Imaging Assistant (43421) names."
+  },
+  {
+   "run": "52465509799",
+   "plan": [
+    "kb/college_reads/saddleback_missing_programs_s880.json"
+   ],
+   "college": "Saddleback College",
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "sha256": "61abf3c59770f538",
+   "pages": 6,
+   "how": "6 pages: the one catalog the site lists (Saddleback 2026-2027 Spring), its sections, the list behind Credit Programs A-Z, the noncredit page, the catalog's own addresses and its opening page."
+  },
+  {
+   "run": "52467174895",
+   "plan": [
+    "kb/college_reads/saddleback_missing_programs_s880_entries.json"
+   ],
+   "college": "Saddleback College",
+   "url": "https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569",
+   "sha256": "759eb2532ec209ad",
+   "pages": 20,
+   "how": "20 pages: the list behind Noncredit Programs A-Z, the page on what is new for Spring 2027, the two program indexes, the page about programs, and 15 credit entries nearest to the titles the lists do not name."
+  },
+  {
+   "run": "52471500608",
+   "plan": [
+    "kb/college_reads/saddleback_missing_programs_s880_noncredit.json"
+   ],
+   "college": "Saddleback College",
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48392",
+   "sha256": "0bf069866f23e4fd",
+   "pages": 4,
+   "how": "4 pages: the noncredit entries nearest to four of the titles, two of which print the program itself."
   }
  ],
  "totals": {
-  "programs": 75,
+  "programs": 112,
   "answers": {
-   "a": 23,
-   "b": 9,
-   "c": 43
+   "a": 25,
+   "b": 18,
+   "c": 69
   },
   "verdicts": {
    "CLOSE": 8,
-   "EXACT": 15,
-   "NOT LISTED": 49,
+   "EXACT": 17,
+   "NOT LISTED": 84,
    "RETIRED": 3
   },
   "letters": {
    "A": 1,
-   "D": 46,
+   "D": 73,
    "E": 2,
    "R": 8,
-   "none": 18
+   "none": 28
   },
-  "records_filed": 23,
+  "records_filed": 25,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -190,6 +229,25 @@
      "none": 3
     },
     "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Saddleback College": {
+    "programs": 37,
+    "answers": {
+     "a": 2,
+     "b": 9,
+     "c": 26
+    },
+    "verdicts": {
+     "EXACT": 2,
+     "NOT LISTED": 35
+    },
+    "letters": {
+     "D": 27,
+     "none": 10
+    },
+    "records_filed": 2,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -3113,6 +3171,1611 @@
     "batch": "hand_filed_20261229_missing_5",
     "file": "kb/program_requirements_college/orange_coast/records/43421.json",
     "confidence": 85
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "04054",
+   "title": "Retailing and Selling",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Retailing and Selling' as an A.S. Degree. The title's words print together on none of the 30 pages read. The nearest printed program is Marketing (A.S., 04053), which prints all 25 courses the state lists for this one and holds its own record. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 25,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "counted_by": {
+    "file": "kb/program_requirements_college/saddleback/named_gaps_s721.json",
+    "reason": "not_in_catalog"
+   },
+   "nearest": {
+    "cn": "04053",
+    "title": "Marketing",
+    "award": "A.S. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_mktg_as",
+    "shared_courses": 25,
+    "listed_courses": 25
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "04070",
+   "title": "Marine Science Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Marine Science Technician' as an A.S. Degree. The title's words print together on none of the 30 pages read. The nearest printed program is General Studies - Natural Sciences (A.A., 18211), which prints 4 of the 12 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 12,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "18211",
+    "title": "GENERAL STUDIES - NATURAL SCIENCES",
+    "award": "A.A. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_stud_nat_aa",
+    "shared_courses": 4,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "04091",
+   "title": "Human Development",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48334",
+     "status": 200,
+     "sha256": "80f2ea1e3d656799"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Human Development' as an A.A. Degree. The words print once, inside a course's title, HS 120 Human Development in the Social Environment. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608"
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "04105",
+   "title": "GEOLOGY",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48421",
+     "status": 200,
+     "sha256": "a18e819b86b97c86"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48421",
+   "evidence": "The catalog's list of 290 credit programs has no 'GEOLOGY' as an A.S. Degree. It has the title as the A.S.-T 32072, 'GEOLOGY - AS-T Degree', which prints 6 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "printed_under": [
+    {
+     "cn": "32072",
+     "title": "Geology",
+     "award": "A.S.-T",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_geol_ast"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "04108",
+   "title": "Community Based Corrections",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48354",
+     "status": 200,
+     "sha256": "d64453fd8de43d65"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Community Based Corrections' as an A.S. Degree. It prints the title once, as 'COMMUNITY-BASED CORRECTIONS - Occupational Skills Award', 12 units: neither the degree nor the certificate the state lists. The nearest printed program is Alcohol and Drug Studies (Certificate of Achievement, 22912), which prints 12 of the 18 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 18,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "22912",
+    "title": "Alcohol and Drug Studies",
+    "award": "Certificate of Achievement",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Alcohol_CA",
+    "shared_courses": 12,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "04111",
+   "title": "Social Sciences",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48437",
+     "status": 200,
+     "sha256": "684137d663c16744"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Social Sciences' as an A.A. Degree. The words print in the outcomes of 'GENERAL STUDIES-SOCIAL & BEHAVIORAL SCIENCES - A.A. Degree' (18212), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608"
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "09782",
+   "title": "Tax Preparation",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Tax Preparation' as an A.S. Degree. The title's words print together on none of the 30 pages read. The nearest printed program is Accounting (A.S., 04049), which prints 6 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "04049",
+    "title": "ACCOUNTING",
+    "award": "A.S. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-accounting-as",
+    "shared_courses": 6,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "09831",
+   "title": "Screen Acting and Voice Performance",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48434",
+     "status": 200,
+     "sha256": "0e17ba63eb6e2445"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48434",
+   "evidence": "The catalog's list of 290 credit programs has no 'Screen Acting and Voice Performance' as a Certificate of Achievement. It prints 'Screen Acting and Voice Performance Specialty' as one of the six specialties inside 'CINEMA-TELEVISION-RADIO - Certificate of Achievement', which is 30207 and holds its own record. That record has 11 of the 14 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 14,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "printed_under": [
+    {
+     "cn": "30207",
+     "title": "Cinema-Television-Radio",
+     "award": "Certificate of Achievement",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_ca"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "09836",
+   "title": "Geographic Information Systems",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Geographic Information Systems' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608"
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "09851",
+   "title": "Seamanship",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Seamanship' as an A.S. Degree. The title's words print together on none of the 30 pages read. None of the college's 312 records that hold courses has any of the 9 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608"
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "13870",
+   "title": "Cinema/Television/Radio: Critical Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48434",
+     "status": 200,
+     "sha256": "0e17ba63eb6e2445"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48434",
+   "evidence": "The catalog's list of 290 credit programs has no 'Cinema/Television/Radio: Critical Studies' as a Certificate of Achievement. It prints 'Critical Studies Specialty' as one of the six specialties inside 'CINEMA-TELEVISION-RADIO - Certificate of Achievement', which is 30207 and holds its own record. That record has 14 of the 17 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 17,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "printed_under": [
+    {
+     "cn": "30207",
+     "title": "Cinema-Television-Radio",
+     "award": "Certificate of Achievement",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_ca"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "16045",
+   "title": "Early Childhood Education",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48401",
+     "status": 200,
+     "sha256": "09457491697d6160"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48401",
+   "evidence": "The catalog's list of 290 credit programs has no 'Early Childhood Education' as an A.S. Degree. It has the title as the A.S.-T 31216, 'EARLY CHILDHOOD EDUCATION - AS-T Degree', which prints 7 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "printed_under": [
+    {
+     "cn": "31216",
+     "title": "Early Childhood Education",
+     "award": "A.S.-T",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_early_child_ast"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "17992",
+   "title": "Physical Sciences",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Physical Sciences' as an A.A. Degree. The title's words print together on none of the 30 pages read. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608"
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "19594",
+   "title": "Screen Acting and Voice Performance",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48438",
+     "status": 200,
+     "sha256": "73fbe69cbbfd5753"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48438",
+   "evidence": "The catalog's list of 290 credit programs has no 'Screen Acting and Voice Performance' as an A.S. Degree. It prints 'Screen Acting and Voice Performance Specialty' as one of the six specialties inside 'CINEMA-TELEVISION-RADIO - A.S. Degree', which is 30206 and holds its own record. That record has 11 of the 14 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 14,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "printed_under": [
+    {
+     "cn": "30206",
+     "title": "Cinema-Television-Radio",
+     "award": "A.S. Degree",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_as"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "19595",
+   "title": "Cinema/Television/Radio: Critical Studies",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48438",
+     "status": 200,
+     "sha256": "73fbe69cbbfd5753"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48438",
+   "evidence": "The catalog's list of 290 credit programs has no 'Cinema/Television/Radio: Critical Studies' as an A.S. Degree. It prints 'Critical Studies Specialty' as one of the six specialties inside 'CINEMA-TELEVISION-RADIO - A.S. Degree', which is 30206 and holds its own record. That record has 14 of the 17 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 17,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "printed_under": [
+    {
+     "cn": "30206",
+     "title": "Cinema-Television-Radio",
+     "award": "A.S. Degree",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_as"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "22844",
+   "title": "Retailing and Selling",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Retailing and Selling' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Marketing (A.S., 04053), which prints all 14 courses the state lists for this one and holds its own record. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 14,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "counted_by": {
+    "file": "kb/program_requirements_college/saddleback/named_gaps_s721.json",
+    "reason": "not_in_catalog"
+   },
+   "nearest": {
+    "cn": "04053",
+    "title": "Marketing",
+    "award": "A.S. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_mktg_as",
+    "shared_courses": 14,
+    "listed_courses": 14
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "22877",
+   "title": "Marine Science Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Marine Science Technician' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is General Studies - Natural Sciences (A.A., 18211), which prints 4 of the 12 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 12,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "18211",
+    "title": "GENERAL STUDIES - NATURAL SCIENCES",
+    "award": "A.A. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_gen_stud_nat_aa",
+    "shared_courses": 4,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "22878",
+   "title": "Seamanship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Seamanship' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. None of the college's 312 records that hold courses has any of the 9 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608"
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "22895",
+   "title": "SCHOOL AGE CARE AND RECREATION",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'SCHOOL AGE CARE AND RECREATION' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Early Childhood Teacher (Certificate of Achievement, 22898), which prints 25 of the 41 courses the state lists for this one and holds its own record. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 41,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "counted_by": {
+    "file": "kb/program_requirements_college/saddleback/named_gaps_s721.json",
+    "reason": "not_in_catalog"
+   },
+   "nearest": {
+    "cn": "22898",
+    "title": "Early Childhood Teacher",
+    "award": "Certificate of Achievement",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_early_teach_ca",
+    "shared_courses": 25,
+    "listed_courses": 41
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "22896",
+   "title": "Early Childhood Master Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Early Childhood Master Teacher' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Early Childhood Teacher (Certificate of Achievement, 22898), which prints 27 of the 39 courses the state lists for this one and holds its own record. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 39,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "counted_by": {
+    "file": "kb/program_requirements_college/saddleback/named_gaps_s721.json",
+    "reason": "not_in_catalog"
+   },
+   "nearest": {
+    "cn": "22898",
+    "title": "Early Childhood Teacher",
+    "award": "Certificate of Achievement",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_early_teach_ca",
+    "shared_courses": 27,
+    "listed_courses": 39
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "22897",
+   "title": "Site Supervisor",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Site Supervisor' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Early Childhood Teacher (Certificate of Achievement, 22898), which prints 27 of the 34 courses the state lists for this one and holds its own record. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 34,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "counted_by": {
+    "file": "kb/program_requirements_college/saddleback/named_gaps_s721.json",
+    "reason": "not_in_catalog"
+   },
+   "nearest": {
+    "cn": "22898",
+    "title": "Early Childhood Teacher",
+    "award": "Certificate of Achievement",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_early_teach_ca",
+    "shared_courses": 27,
+    "listed_courses": 34
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "22913",
+   "title": "Community Based Corrections",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48354",
+     "status": 200,
+     "sha256": "d64453fd8de43d65"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Community Based Corrections' as a Certificate of Achievement. It prints the title once, as 'COMMUNITY-BASED CORRECTIONS - Occupational Skills Award', 12 units: neither the degree nor the certificate the state lists. The nearest printed program is Alcohol and Drug Studies (Certificate of Achievement, 22912), which prints 13 of the 19 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 19,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "22912",
+    "title": "Alcohol and Drug Studies",
+    "award": "Certificate of Achievement",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Alcohol_CA",
+    "shared_courses": 13,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "30205",
+   "title": "Tax Preparation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Tax Preparation' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Accounting (A.S., 04049), which prints 6 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "04049",
+    "title": "ACCOUNTING",
+    "award": "A.S. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-accounting-as",
+    "shared_courses": 6,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "30208",
+   "title": "Post Production",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48434",
+     "status": 200,
+     "sha256": "0e17ba63eb6e2445"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48434",
+   "evidence": "The catalog's list of 290 credit programs has no 'Post Production' as a Certificate of Achievement. It prints 'Post Production Specialty' as one of the six specialties inside 'CINEMA-TELEVISION-RADIO - Certificate of Achievement', which is 30207 and holds its own record. That record has 8 of the 11 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 11,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "printed_under": [
+    {
+     "cn": "30207",
+     "title": "Cinema-Television-Radio",
+     "award": "Certificate of Achievement",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_ca"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "30209",
+   "title": "Post Production",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48438",
+     "status": 200,
+     "sha256": "73fbe69cbbfd5753"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45431/48776/48438",
+   "evidence": "The catalog's list of 290 credit programs has no 'Post Production' as an A.S. Degree. It prints 'Post Production Specialty' as one of the six specialties inside 'CINEMA-TELEVISION-RADIO - A.S. Degree', which is 30206 and holds its own record. That record has 8 of the 11 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 11,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "printed_under": [
+    {
+     "cn": "30206",
+     "title": "Cinema-Television-Radio",
+     "award": "A.S. Degree",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_ctvr_as"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "30697",
+   "title": "HEALTH INFORMATION TECHNOLOGY",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'HEALTH INFORMATION TECHNOLOGY' as an A.S. Degree. The title's words print together on none of the 30 pages read. The nearest printed program is Business Data Analytics and Database (A.S., 42559), which prints 6 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "42559",
+    "title": "Business Data Analytics and Database",
+    "award": "A.S. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_data_analytics",
+    "shared_courses": 6,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "36224",
+   "title": "Business Information Worker I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Business Information Worker I' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Administrative Assistant (Certificate of Achievement, 22851), which prints 3 of the 8 courses the state lists for this one and holds its own record. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 8,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "counted_by": {
+    "file": "kb/program_requirements_college/saddleback/named_gaps_s721.json",
+    "reason": "not_in_catalog"
+   },
+   "nearest": {
+    "cn": "22851",
+    "title": "Administrative Assistant",
+    "award": "Certificate of Achievement",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Admin_Asst_CA",
+    "shared_courses": 3,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "36225",
+   "title": "Business Information Worker II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Business Information Worker II' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Administrative Assistant (Certificate of Achievement, 22851), which prints 7 of the 14 courses the state lists for this one and holds its own record. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 14,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "counted_by": {
+    "file": "kb/program_requirements_college/saddleback/named_gaps_s721.json",
+    "reason": "not_in_catalog"
+   },
+   "nearest": {
+    "cn": "22851",
+    "title": "Administrative Assistant",
+    "award": "Certificate of Achievement",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Admin_Asst_CA",
+    "shared_courses": 7,
+    "listed_courses": 14
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "36627",
+   "title": "Healthcare Technology Optimization Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Healthcare Technology Optimization Specialist' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Business Data Analytics and Database (A.S., 42559), which prints 4 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "42559",
+    "title": "Business Data Analytics and Database",
+    "award": "A.S. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_data_analytics",
+    "shared_courses": 4,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "36751",
+   "title": "Medical Coding Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Medical Coding Specialist' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Paramedic (A.S., 04044), which prints 2 of the 14 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 14,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "04044",
+    "title": "Paramedic",
+    "award": "A.S. Degree",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_par_as",
+    "shared_courses": 2,
+    "listed_courses": 14
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "37182",
+   "title": "Professional Development for Preschool/TK Educator",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45453",
+     "status": 200,
+     "sha256": "6d6aa7919af0652a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+   "evidence": "The catalog's list of 290 credit programs has no 'Professional Development for Preschool/TK Educator' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Early Childhood Education (A.S.-T, 31216), which prints 6 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "31216",
+    "title": "Early Childhood Education",
+    "award": "A.S.-T",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_early_child_ast",
+    "shared_courses": 6,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "38781",
+   "title": "Basic Culinary Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569",
+     "status": 200,
+     "sha256": "759eb2532ec209ad"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45454",
+     "status": 200,
+     "sha256": "811f3e584f1f0c52"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569",
+   "evidence": "The catalog's list of 41 noncredit programs has no 'Basic Culinary Skills' as a noncredit certificate. The title's words print together on none of the 30 pages read. None of the 41 names a culinary program. None of the college's 312 records that hold courses has any of the 4 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608"
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "38796",
+   "title": "High School Equivalency for Language Arts Success",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569",
+     "status": 200,
+     "sha256": "759eb2532ec209ad"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45454",
+     "status": 200,
+     "sha256": "811f3e584f1f0c52"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48180",
+     "status": 200,
+     "sha256": "831c5abad0535d8a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569",
+   "evidence": "The catalog's list of 41 noncredit programs has no 'High School Equivalency for Language Arts Success' as a noncredit certificate. The title's words print together on none of the 30 pages read. It prints one equivalency certificate, 'HIGH SCHOOL EQUIVALENCY - Certificate of Competency (Noncredit)', for every subject of the exam. The nearest printed program is High School Equivalency (noncredit certificate, 45760), which prints 2 of the 4 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 4,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "45760",
+    "title": "High School Equivalency",
+    "award": "Noncredit program",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm-highschool-equiv-nc",
+    "shared_courses": 2,
+    "listed_courses": 4
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "38797",
+   "title": "High School Equivalency for Mathematics Success",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569",
+     "status": 200,
+     "sha256": "759eb2532ec209ad"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45454",
+     "status": 200,
+     "sha256": "811f3e584f1f0c52"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48180",
+     "status": 200,
+     "sha256": "831c5abad0535d8a"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569",
+   "evidence": "The catalog's list of 41 noncredit programs has no 'High School Equivalency for Mathematics Success' as a noncredit certificate. The title's words print together on none of the 30 pages read. It prints one equivalency certificate, 'HIGH SCHOOL EQUIVALENCY - Certificate of Competency (Noncredit)', for every subject of the exam. The nearest printed program is High School Equivalency (noncredit certificate, 45760), which prints 1 of the 4 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "nearest": {
+    "cn": "45760",
+    "title": "High School Equivalency",
+    "award": "Noncredit program",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm-highschool-equiv-nc",
+    "shared_courses": 1,
+    "listed_courses": 4
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "38809",
+   "title": "Certified Nurse Assistant",
+   "award": "Noncredit program",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/Catalog/_getNavigation?id=4420&parentId=45569",
+     "status": 200,
+     "sha256": "759eb2532ec209ad"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45454",
+     "status": 200,
+     "sha256": "811f3e584f1f0c52"
+    },
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48396",
+     "status": 200,
+     "sha256": "0b44be2fcc47bb4e"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48396",
+   "evidence": "The catalog's list of 41 noncredit programs has 'CERTIFIED NURSE ASSISTANT - Certificate of Completion (Noncredit)' once. The state lists the title and the award twice, and the other listing, 43273, holds the record filed from that page. The census already counts this one as listed twice (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52467174895, 52471500608",
+   "counted_by": {
+    "file": "kb/_harvest_gap_census.py",
+    "reason": "listed_twice",
+    "other_listing": "43273"
+   },
+   "printed_under": [
+    {
+     "cn": "43273",
+     "title": "Certified Nurse Assistant",
+     "award": "Noncredit program",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_noncredit_AtoZ/pgrm_CNA"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "43591",
+   "title": "Adult Education ESL Digital Literacy",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48298",
+     "status": 200,
+     "sha256": "0ba6c99408fdc117"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48298",
+   "evidence": "The catalog's list of 41 noncredit programs has 'ADULT EDUCATION ESL DIGITAL LITERACY - Certificate of Competency (Noncredit)', and its entry prints the two courses the state lists, 99.6 hours in all.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/saddleback/records/43591.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "43732",
+   "title": "Acute Care Nursing Assistant",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48392",
+     "status": 200,
+     "sha256": "0bf069866f23e4fd"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48392",
+   "evidence": "The catalog's list of 41 noncredit programs has 'ACUTE CARE NURSING ASSISTANT - Certificate of Completion (Noncredit)', and its entry prints the three courses the state lists, 141.1 hours in all.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52471500608",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/saddleback/records/43732.json",
+    "confidence": 90
    }
   }
  ]

@@ -7,7 +7,7 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
   kb/reference/programs/catalog_check_round_s880b_2026-12-28.json   Ohlone (48) and Mt. San Antonio (45)
   kb/reference/programs/catalog_check_round_s880c_2026-12-29.json   Golden West and Los Angeles Southwest (41 each)
   kb/reference/programs/catalog_check_round_s880d_2026-12-29.json   Glendale and San Diego Continuing Education (41 each)
-  kb/reference/programs/catalog_check_round_s880e_2026-12-29.json   Santa Barbara City (38) and Orange Coast (37)
+  kb/reference/programs/catalog_check_round_s880e_2026-12-29.json   Santa Barbara City (38), Orange Coast and Saddleback (37 each)
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -69,6 +69,7 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "san_diego_of_continuing_education": re.compile(r"114 certificate headings|a Certificate of Completion \(PDF pp?\.\d"),
     "santa_barbara_city": re.compile(r"list of 231 credit programs|School of Extended Learning's"),
     "orange_coast": re.compile(r"list of 328 programs|with the state's own control number"),
+    "saddleback": re.compile(r"list of (?:290 credit|41 noncredit) programs"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -192,8 +193,9 @@ PINS = {
         "answers": {"a": 13, "b": 8, "c": 61}, "freed": ["35140", "39774"], "own_gap": [], "renames": [], "batch": HF.MISSING_4,
         "records": 13, "public": 13, "replaced": []},
     "catalog_check_round_s880e_2026-12-29.json": {
-        "colleges": {"Santa Barbara City College": 38, "Orange Coast College": 37}, "answers": {"a": 23, "b": 9, "c": 43}, "freed": [],
-        "own_gap": [], "renames": [], "batch": HF.MISSING_5, "records": 23, "public": 15, "replaced": []},
+        "colleges": {"Santa Barbara City College": 38, "Orange Coast College": 37, "Saddleback College": 37}, "answers": {"a": 25, "b": 18, "c": 69},
+        "freed": [], "own_gap": [("saddleback", cn) for cn in ("04054", "22844", "22895", "22896", "22897", "36224", "36225", "38809")],
+        "renames": [], "batch": HF.MISSING_5, "records": 25, "public": 17, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -412,20 +414,21 @@ WORDS = {   # the round, its printed lines, and how many courses, outcomes and c
     "catalog_check_round_s880b_2026-12-28.json": ("missing_records_s880b_pages.json", {"courses": 585, "outcomes": 36, "careers": 3}),
     "catalog_check_round_s880c_2026-12-29.json": ("missing_records_s880c_pages.json", {"courses": 680, "outcomes": 162, "careers": 23}),
     "catalog_check_round_s880d_2026-12-29.json": ("missing_records_s880d_pages.json", {"courses": 33, "outcomes": 0, "careers": 41}),
-    "catalog_check_round_s880e_2026-12-29.json": ("missing_records_s880e_pages.json", {"courses": 1337, "outcomes": 83, "careers": 32}),
+    "catalog_check_round_s880e_2026-12-29.json": ("missing_records_s880e_pages.json", {"courses": 1342, "outcomes": 96, "careers": 33}),
 }
 COURSE = re.compile(r"^(or )?((?:VOC|BS) [A-Z0-9]+|[A-Z][A-Z\-]{1,4} [A-Z]?\d+[A-Z]*)(?:\t[^\t]*(?:\t(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?)?)?$")
 OPENS = ("Learning Outcomes ---", "Program Learning Outcomes", "students will be prepared to:",
-         "a student will be able to:", "STUDENT LEARNING OUTCOMES")   # what stands before a page's outcomes, and after them
+         "a student will be able to:", "STUDENT LEARNING OUTCOMES", "Learning Outcome(s):")   # what stands before a page's outcomes, and after them
 CLOSES = ("Review Student Learning Outcomes (SLOs) for this program.", "CAL-GETC AREA", "Potential Careers",
           "Potential careers students may enter upon completion are as follows:", "[Tab: REQUIREMENTS]",
-          "--- a tab panel the capture leaves out: Recommended Sequence ---", "(end)")
+          "--- a tab panel the capture leaves out: Recommended Sequence ---", "Course List", "(end)")
 TOTALS = (   # the lines that print a program's figures, and the field each one is
     (re.compile(r"^Total (?:Required )?Units:?\s+([\d.\-]+)$"), "total_units"), (re.compile(r"^Major Total\t([\d.\-]+)$"), "total_units"),
     (re.compile(r"a minimum of (\d+) units of Cal-GETC requirements"), "total_units"),
     (re.compile(r"A minimum of (\d+) semester or \d+ quarter units required for Cal-GETC"), "total_units"),
     (re.compile(r"^Cal-GETC requires a minimum of (\d+) semester units across "), "total_units"),
     (re.compile(r"^GE Pattern \([^)]+\)\t([\d.\-]+)$"), "ge_units"),
+    (re.compile(r"^Total : (\d+\.\d\d)$"), "total_units"),
     (re.compile(r"^(?:Program|Total) Major Units\t([\d.\-]+)$"), "total_units"), (re.compile(r"^Total Minimum Degree Units - [^\t]+\t(\d+)$"), "degree_total"),
     (re.compile(r"^OCC A[AS] General Education[^\t]*\t(\d+\.\d)$"), "ge_units"), (re.compile(r"^OCC A[AS] General Education[^\t]*\t[Uu]p to (\d+)$"), "ge_most"),
     (re.compile(r"^Transfer elective units needed to satisfy \d+-unit degree requirement\t(\d+\.\d)$"), "degree_elective_units"))
@@ -475,6 +478,24 @@ def printed_rows(lines, once):
         if not (once and len(pair) == 2 and pair in seen):
             out += g
         seen.add(pair)
+    return out
+
+
+def on_one_line(lines):
+    """Saddleback prints a list's hours under its name, and a row's code, title and hours on three lines. Here each is one line, as the
+    other colleges print it, and every other line stays as it is."""
+    out, i = [], 0
+    while i < len(lines):
+        code, hours = re.match(r"^([A-Z]{2,5} \d+[A-Z]*)(?: \*)?$", lines[i]), re.match(r"^Hours (\d+\.\d\d)$", (lines[i + 1:] or [""])[0])
+        if code and re.match(r"^\d+\.\d\d$", (lines[i + 2:] or [""])[0]):
+            out.append("\t".join([code.group(1), lines[i + 1], lines[i + 2]]))
+            i += 3
+        elif lines[i].endswith(":") and hours:
+            out.append(lines[i] + " hours\t" + hours.group(1))
+            i += 2
+        else:
+            out.append(lines[i])
+            i += 1
     return out
 
 
@@ -733,6 +754,8 @@ def unread(filed, page):
         out.append("the careers, whole and in their printed order")
     if "pattern" in page:
         return out + by_area(rec, page)
+    if page["slug"] == "saddleback":
+        return out + by_list(rec, on_one_line(lines))
     return out + (by_table if page["slug"] in TABLES else by_list if not pdf else by_number if pattern else by_section)(rec, lines)
 
 

@@ -1,9 +1,9 @@
 {
- "what": "Programs a not-in-catalog round set aside as letter D (COCI-only, not in the current catalog) that the current catalog does print. Each leaves the set-aside: kb/_program_confidence_bar.py not_in_catalog_round() drops it. Its COCI status is never changed (Sam, 2026-12-09, r-set-aside-not-in-catalog-ad-sam-2026-12-09).",
+ "what": "Programs a not-in-catalog round set aside as letter D (COCI-only, not in the current catalog), or marked as letter C (not in the current catalog, to verify), that the current catalog does print. Each leaves its round: kb/_program_confidence_bar.py not_in_catalog_round() drops it. Its COCI status is never changed (Sam, 2026-12-09, r-set-aside-not-in-catalog-ad-sam-2026-12-09).",
  "ruling": "Sam, 2026-12-14: unblock the programs \"Not complete yet\" wherever possible (relayed by the S811 conductor).",
  "found_by": "COBIx's Programs bot, plain GETs of the live 2026-27 catalogs (handoff cobix/handoff-20261214, commit fae1860, report.md sections 4 and 9)",
  "filed_by": "S811 (SkyPlover's worker)",
- "added": "S880, 2026-12-28: City College of San Francisco 31602, 36964 and 42318, read from the college's 2026-27 catalog (catalog_check_round_s880_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing). The same day, Mt. San Antonio College 36115, 36873, 36874, 43777 and 43999, read from the college's 2026-27 catalog (catalog_check_round_s880b_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing_2). S880, 2026-12-29: San Diego College of Continuing Education 35140 and 39774, read from the college's 2026-27 catalog (catalog_check_round_s880d_2026-12-29.json beside this file) and staged at confidence 90 (batch hand_filed_20261229_missing_4).",
+ "added": "S880, 2026-12-28: City College of San Francisco 31602, 36964 and 42318, read from the college's 2026-27 catalog (catalog_check_round_s880_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing). The same day, Mt. San Antonio College 36115, 36873, 36874, 43777 and 43999, read from the college's 2026-27 catalog (catalog_check_round_s880b_2026-12-28.json beside this file) and staged at confidence 90 (batch hand_filed_20261228_missing_2). S880, 2026-12-29: San Diego College of Continuing Education 35140 and 39774, read from the college's 2026-27 catalog (catalog_check_round_s880d_2026-12-29.json beside this file) and staged at confidence 90 (batch hand_filed_20261229_missing_4). The same day, Saddleback College 43591 and 43732, which the round of November 28 had marked as letter C, read from the noncredit list of the college's 2026-27 catalog (catalog_check_round_s880e_2026-12-29.json beside this file) and staged at confidence 90 (batch hand_filed_20261229_missing_5).",
  "rule": "Only a program whose hand-read record was staged at confidence 80 or more from the page named here. Barstow 39718 (staged at 30) stays set aside.",
  "programs": [
   {"slug": "american_river", "cn": "40545", "title": "Electrical Apprenticeship Level III", "letter": "D", "confidence": 90,
@@ -47,6 +47,12 @@
    "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=77"},
   {"slug": "san_diego_of_continuing_education", "cn": "39774", "title": "Motion and Video Production", "letter": "D", "confidence": 90,
    "evidence": "its title and its course list, printed as a Certificate of Completion, on the 2026-27 catalog's PDF p.61",
-   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=61"}
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=61"},
+  {"slug": "saddleback", "cn": "43591", "title": "Adult Education ESL Digital Literacy", "letter": "C", "confidence": 90,
+   "evidence": "its title and its two courses, printed as a Certificate of Competency, in the 2026-27 catalog's noncredit list",
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48298"},
+  {"slug": "saddleback", "cn": "43732", "title": "Acute Care Nursing Assistant", "letter": "C", "confidence": 90,
+   "evidence": "its title and its three courses, printed as a Certificate of Completion, in the 2026-27 catalog's noncredit list",
+   "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48392"}
  ]
 }

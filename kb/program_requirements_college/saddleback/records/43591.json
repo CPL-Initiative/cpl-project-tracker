@@ -1,0 +1,157 @@
+{
+ "college": "Saddleback College",
+ "control_number": "43591",
+ "shape": "noncredit",
+ "title": "Adult Education ESL Digital Literacy",
+ "award": "Noncredit program",
+ "source_url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48298",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    99.6,
+    99.6
+   ],
+   "stated": [
+    99.6,
+    99.6
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "ADULT EDUCATION ESL DIGITAL LITERACY - Certificate of Competency (Noncredit)",
+   "measure": "hours",
+   "total_units": {
+    "min": 99.6,
+    "max": 99.6
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Acquire and demonstrate the use of the vocabulary necessary for computer and Internet literacy.",
+    "Use a computer and/or mobile device to develop language skills.",
+    "Use word processing, spreadsheet, and presentation applications to complete personal, professional and academic tasks in speaking and writing.",
+    "Demonstrate improved language skills in reading, writing, listening, and speaking through diverse digital projects.",
+    "Demonstrate research skills using appropriate Internet resources while adhering to Internet safety rules.",
+    "Identify websites, mobile apps and other digital resources for independent online language learning.",
+    "Demonstrate the ability to collaborate and communicate effectively with people from diverse backgrounds."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 99.6,
+     "max": 99.6
+    },
+    "courses": [
+     {
+      "code": "AESL 760NC",
+      "units": 49.8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AESL 761NC",
+      "units": 49.8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Noncredit program counted in hours: the course hours and their total are the requirements table's, not the weekly hours of the course list."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48298",
+  "retrieved": "2026-12-28 23:41 PT",
+  "match_confidence": 95,
+  "match_why": "the noncredit entry prints the same title, 'ADULT EDUCATION ESL DIGITAL LITERACY - Certificate of Competency (Noncredit)', and the two courses it prints are the two the state lists; none of the pages read prints a control number",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52471500608, 52475925053",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "ce1321f3ef97f639c9aef1f4483c62b4be8a37f615d4c385606c105dd473e051",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

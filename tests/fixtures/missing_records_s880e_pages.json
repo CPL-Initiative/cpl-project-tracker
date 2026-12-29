@@ -2720,6 +2720,111 @@
     "SOC A200\tIntroduction to Research Methods\t3",
     "Total Units\t16.5-17.5"
    ]
+  },
+  "43591": {
+   "slug": "saddleback",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48298",
+     "sha256": "0ba6c99408fdc117"
+    }
+   ],
+   "lines": [
+    "ADULT EDUCATION ESL DIGITAL LITERACY - Certificate of Competency (Noncredit)",
+    "Requirements",
+    "Required Core:",
+    "Hours 99.60",
+    "AESL 760NC",
+    "ADULT EDUCATION ESL DIGITAL LITERACY I",
+    "49.80",
+    "AESL 761NC *",
+    "ADULT EDUCATION ESL DIGITAL LITERACY II",
+    "49.80",
+    "Total : 99.60",
+    "*",
+    "Course has a prerequisite, corequisite, limitation, or recommended preparation; see course description.",
+    "Summary",
+    "The Adult Education ESL Digital Literacy program is designed for English learners to gain the related language skills and vocabulary needed to perform personal, professional, and educational digital tasks. The program introduces vocabulary relating to basic computer hardware, software, mobile applications and Internet resources that relate to learning ESL. Students will learn to perform language tasks in common software, email applications, websites, and apps on mobile devices while adhering to Internet safety rules. No prior computer experience is required. There are no enrollment limitations or prerequisites for the courses and this is a non-credit, open-entry/open-exit program.",
+    "Learning Outcome(s):",
+    "Acquire and demonstrate the use of the vocabulary necessary for computer and Internet literacy.",
+    "Use a computer and/or mobile device to develop language skills.",
+    "Use word processing, spreadsheet, and presentation applications to complete personal, professional and academic tasks in speaking and writing.",
+    "Demonstrate improved language skills in reading, writing, listening, and speaking through diverse digital projects.",
+    "Demonstrate research skills using appropriate Internet resources while adhering to Internet safety rules.",
+    "Identify websites, mobile apps and other digital resources for independent online language learning.",
+    "Demonstrate the ability to collaborate and communicate effectively with people from diverse backgrounds.",
+    "Course List",
+    "AESL 760NC ADULT EDUCATION ESL DIGITAL LITERACY I",
+    "0.0 Unit 3.00 hours Lecture",
+    "Designed for English learners to gain the language skills and vocabulary relating to basic computer skills needed to perform digital tasks in personal, work, and educational settings. The course introduces vocabulary about basic computer hardware, mouse skills, location of keys on the keyboard, basic level keyboarding, etc. Students will perform basic language activities in word processing, email applications, websites and apps on mobile devices. No prior computer experience is required. Non-credit, open-entry/open-exit course.",
+    "Grading Method: SP - Noncredit Graded Pass/SP/No Pass",
+    "R-E-99",
+    "AESL 761NC ADULT EDUCATION ESL DIGITAL LITERACY II",
+    "0.0 Unit 3.00 hours Lecture",
+    "Recommended Preparation: AESL 760NC",
+    "Designed for English learners to gain the language skills and vocabulary relating to computer skills needed to perform digital tasks in personal, work, and educational settings. Builds on basic computer skills and introduces terminology about communication, spreadsheet and word processing software, and learning management system used in college. Students will perform language activities in word processing, email applications, websites, and apps on mobile devices while adhering to Internet safety rules. Non-credit, open-entry/open-exit course.",
+    "Grading Method: SP - Noncredit Graded Pass/SP/No Pass",
+    "R-E-99"
+   ]
+  },
+  "43732": {
+   "slug": "saddleback",
+   "run": "52471500608",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/iq/45433/45569/48392",
+     "sha256": "0bf069866f23e4fd"
+    }
+   ],
+   "lines": [
+    "ACUTE CARE NURSING ASSISTANT - Certificate of Completion (Noncredit)",
+    "Requirements",
+    "Required Core:",
+    "Hours 141.10",
+    "CNA 425NC *",
+    "ACUTE CARE NURSING ASSISTANT THEORY",
+    "49.80",
+    "CNA 426NC *",
+    "ACUTE CARE NURSING ASSISTANT SKILLS LAB",
+    "24.90",
+    "CNA 427NC *",
+    "ACUTE CARE NURSING ASSISTANT CLINICAL LAB",
+    "66.40",
+    "Total : 141.10",
+    "*",
+    "Course has a prerequisite, corequisite, limitation, or recommended preparation; see course description.",
+    "Summary",
+    "The Acute Care Nursing Assistant Certificate of Completion focuses on the application of principles of nursing assistant care necessary to meet the hygiene, comfort, and safety needs of patients in an acute care environment. Current CNA state certification is required or a recent graduate of the Saddleback College CNA program pending certification. The Acute Care Nursing Assistant Certificate prepares students to work safely as nursing assistants in acute care settings such as in hospitals, rehabilitation centers, clinics, or post-acute facilities.",
+    "Learning Outcome(s):",
+    "Implement safe and competent patient care in an acute care facility.",
+    "Demonstrate professional competencies including legal and ethical principles.",
+    "Demonstrate techniques used to assist the healthcare team on a medical-surgical, telemetry or emergency room setting.",
+    "Perform nursing assistant skills required in an acute care environment.",
+    "Demonstrate effective and therapeutic communication skills in an acute care environment.",
+    "Demonstrate safety concepts including body mechanics, environmental safety, and infection control in an acute care environment.",
+    "Course List",
+    "CNA 425NC ACUTE CARE NURSING ASSISTANT THEORY",
+    "0.0 Unit 3.00 hours Lecture",
+    "Corequisite: CNA 426NC",
+    "Limitation on Enrollment: Applicants must have an active Certified Nursing Assistant California Certification.",
+    "Course focuses on the principles of nursing care necessary to meet the hygiene, comfort, and safety needs of patients in an acute care environment. Current CNA state certification is required for a recent graduate of the Saddleback College CNA program pending certification. Application and related forms are provided at the information session.",
+    "Grading Method: SP - Noncredit Graded Pass/SP/No Pass",
+    "R-E-1",
+    "CNA 426NC ACUTE CARE NURSING ASSISTANT SKILLS LAB",
+    "0.0 Unit 1.50 hours Lab",
+    "Corequisite: CNA 425NC",
+    "Limitation on Enrollment: Applicants must have an active Certified Nursing Assistant California Certification.",
+    "Course focuses on the practice of skills prior to a clinical rotation in an acute care environment. Focuses on professional behavior, dress, and communication.",
+    "Grading Method: SP - Noncredit Graded Pass/SP/No Pass",
+    "R-E-1",
+    "CNA 427NC ACUTE CARE NURSING ASSISTANT CLINICAL LAB",
+    "0.0 Unit 4.00 hours Lab",
+    "Limitation on Enrollment: Applicants must have an active Certified Nursing Assistant California Certification.",
+    "Clinical application of basic nursing care required to provide for the hygiene, comfort, and safety needs of clients in acute-care health care settings. Focus on roles and responsibilities, knowledge of and adherence to federal and state regulations and demonstration of safe and competent nursing skills and practice in communication.",
+    "Grading Method: SP - Noncredit Graded Pass/SP/No Pass",
+    "R-E-1"
+   ]
   }
  }
 }
