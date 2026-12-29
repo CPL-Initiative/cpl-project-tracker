@@ -290,16 +290,37 @@ def fill_cards(courses, memberships, singletons, mjs, coci, active, local):
     return counts, rows, skips
 
 
-def refill(courses, ids, memberships, mjs, coci, active, local):
+def member_titles(path=MEMBERS_JS):
+    """card id -> {control number: title}, from the same file."""
+    if not os.path.exists(path):
+        return {}
+    return {k: {str(e.get("cn") or "").upper(): e.get("t") or "" for e in v if e.get("cn")} for k, v in (_loadjs(path).get("members") or {}).items()}
+
+
+def of_the_common_title(here, titles):
+    """The courses on a card that carry its commonest title. One odd course must not speak for the card: on a tie the longest text won, so *Principles
+    of Horticulture II* took the text of a winter internship (S880)."""
+    import common_title
+    keys = {cn: common_title.title_key(titles[cn]) for _, cn in here if titles.get(cn)}
+    if not keys:
+        return here
+    n = Counter(keys.values())
+    return [x for x in here if n[keys.get(x[1])] == max(n.values())]
+
+
+def refill(courses, ids, memberships, mjs, coci, active, local, titles=None):
     """The named cards, whose text came from a course that has since left: pick it again from the courses the page shows
-    on each card now, its own first. Returns the receipt rows; a card with no other text to show keeps what it has."""
+    on each card now, its own first, the ones with the card's commonest title before the rest. Returns the receipt rows; a card with no
+    other text to show keeps what it has."""
     rows, unknown = [], [c for c in ids if c not in courses]
     if unknown:          # Sam, 2026-12-27: a C-ID or a common course number always shows its official text
         raise SystemExit("--refill takes M-ID cards; these are not one, and a C-ID always shows its official text: %s" % ", ".join(unknown))
     for cid in ids:
         rec, here = courses[cid], mjs.get(cid) or []
         own = {str(x.get("control_number") or "").strip().upper() for x in memberships.get(cid) or []}
-        new = describe([x for x in here if x[1] in own], coci, active, local) or describe(here, coci, active, local)
+        ours, common = [x for x in here if x[1] in own], of_the_common_title(here, (titles or {}).get(cid) or {})
+        tries = ([x for x in ours if x in common], common, ours, here) if titles else (ours, here)
+        new = next((d for d in (describe(t, coci, active, local) for t in tries) if d), None)
         if not new or new["description"] == rec.get("description"):
             print(f"  {cid}: kept, {'it is the text of a course on the card' if new else 'no course on it has a text'}")
             continue
@@ -345,7 +366,7 @@ def main(argv=None):
     singletons = (_load(SINGLETONS) or {}).get("courses") or {}
     if a.refill:
         rows = refill(courses, [c.strip() for c in a.refill.split(",")], memberships, members_js(), coci_descriptions(),
-                      active_controls(), local_rows())
+                      active_controls(), local_rows(), member_titles())
         counts, skips = Counter(r["flag"] for r in rows), Counter()
     else:
         counts, rows, skips = fill_cards(courses, memberships, singletons, members_js(), coci_descriptions(),
