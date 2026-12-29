@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 369 (Dec 29, 06:26Z): THE ADULT ED BRANCH IS READY FOR SAM'S YES
+
+- **Adult ed** (`claude/pathways-adult-ed-noncredit-s880`, `bb548ff33d6c`, up to date with `main`, 39 of 39 CPL Pathways tests pass): the counts read *to adopt* like the chips, and the two *Ask Sierra* buttons are mended by #5726. On Sam's yes: the whole suite, the accessibility check of the tab, the pull request, then the vault's page patch (`scratchpad/adulted/adult_ed_page_one_credential_address.patch`).
+- **The load of the 13** waits for a free runner only (its group is its own); nothing to mend.
+- **Next while waiting:** the plan for the 277 groups on a branch, nothing applied (`kb/_two_course_moves.py`, numbers under `ok` in `scratchpad/twocourse/surest.json`), so a yes goes straight to its pull request.
+
 ## NEWEST STATE, 368 (Dec 29, 06:24Z): #5725 MERGED BEFORE THE SITE BUILD; THE CATALOG'S COLUMN IS LIVE; THE PROGRAM PAGES ARE #5727
 
 - **#5725 merged 06:22:42Z**, before tonight's site build started (at 06:24Z none had begun; the cron is 06:17Z and often late). That build publishes the 78 descriptions. When it has ended: `python3 scratchpad/stale/shown.py` for the count, then REAL M1044, LEGL M1030 and ASTR M1004 on the live site, then one line to Sam (and that 8 courses fall back to a college's own text). If no build has started by 07:15Z: `scratchpad/build_when_idle.sh`.
