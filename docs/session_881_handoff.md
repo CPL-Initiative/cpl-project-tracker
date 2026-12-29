@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 608 (Dec 29, 23:09Z)
+
+- **The deploy's quick test ended red on one check, and the cause is the database, not the change:** in run 52630750660 mode 7p's negative control (a search for a nonsense phrase) came back with *canceling statement due to statement timeout* (57014). The deploy job itself is a success and the deployed bytes were verified. Mode 7c printed four warnings (*reported, not failed*); its question names no single college, so #5789's rule is not in its prompt. If 7p times out again at the next deploy, read `search_credentials_any` with a nonsense phrase and time it.
+- **Load list for round 12 is ready:** `$S/door/load_12.json` (14 records at four colleges). After #5798 merges: `cd $S/door && bash load76.sh load_12.json > load_12.log` in the background, then the display step (`$S/missing4/display57.sh` pattern), live counts, the recount.
+- #5798 is clean and ready, not merged at 23:09Z; the merge workflow sweeps on the next tests run or its cron. `main`'s newest finished test run is a success (22:19Z), two later ones run.
+
 ## NEWEST STATE, 607 (Dec 29, 23:09Z)
 
 - **Round 12's helper has finished; #5798 is marked ready** (head `0dc30417a9`, COBIx's No blockers on it, all checks green; it merges by itself). I read three of its 14 records against their pages: Santa Rosa 35878 (11 of 11 courses), Napa Valley 45286 (170 of 170), Cuesta 45182 (173 of 173; its page's text needs the markup removed before matching). The 14: Santa Rosa 35878, 36080 at 90, 13898 at 85, 37014, 37016 at 80; Napa Valley 45286 at 80, 03698, 12909, 35806 at 75, 19947 at 70, 11495 at 60; Diablo Valley 45039 at 80; Cuesta 45182 at 80, 37255 at 75. Of the 81 programs 64 are not in their catalogs and 3 stand under another number.
