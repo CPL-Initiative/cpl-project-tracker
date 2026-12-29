@@ -103,13 +103,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-29T05:15:30Z",
+  "written_at": "2026-12-29T09:22:01Z",
   "project": "course",
   "next_step": {
     "title": "The surest groups of courses on the wrong card",
     "text": "Some cards hold two courses under one title. As of December 28 the list holds 1,926 groups, 4,437 courses. The 291 surest are read by hand against the descriptions: 277 groups, 759 courses at 108 colleges, are ready to move to the card of the course they teach, once approved, and 14 wait for a better home. The rest follow 30 at a time."
   },
   "changes": [
+    {
+      "at": "2026-12-29T07:38:00Z",
+      "text": "78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725)."
+    },
     {
       "at": "2026-12-29T04:28:00Z",
       "text": "SkyView's map holds the 278 moved courses, each beside its new card (PR 5719)."

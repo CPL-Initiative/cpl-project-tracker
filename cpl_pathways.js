@@ -1366,10 +1366,10 @@
     var t = String(title == null ? "" : title);
     if (/[a-z]/.test(t) || !/[A-Z]{2}/.test(t)) return t;
     var opens = true;   // the first word, or the first after a colon, a dash or a parenthesis
-    return t.replace(/ AS$/, " A.S.").replace(/[A-Z0-9\u00C0-\u00DE'\u2019+.]+|[^A-Z0-9\u00C0-\u00DE'\u2019+.]+/g, function (w) {
+    return t.replace(/ AS$/, " A.S.").replace(/[A-Z0-9\u00C0-\u00DE'\u2019+.]+|[^A-Z0-9\u00C0-\u00DE'\u2019+.]+/g, function (w, at, all) {
       if (!/[A-Z0-9]/.test(w)) { if (/[:(\u2013\u2014]|\s-/.test(w)) opens = true; return w; }
       var first = opens; opens = false;
-      if (/\d/.test(w) || /^A\.S\.$/.test(w) || TITLE_KEPT.test(w)) return w;
+      if (/\d/.test(w) || /^A\.S\.$/.test(w) || TITLE_KEPT.test(w) && all.substr(at, 9) !== "STEM CELL") return w;
       return TITLE_SMALL.test(w) && !first ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase();
     });
   }
@@ -1483,6 +1483,12 @@
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
+  // Each title in a college's file reads by shownTitle(): its pathways', their awards', and those of the programs they lead
+  // to or come from. The front page, the college's page and a program's page all read the file from here.
+  function titled(x) {
+    if (x && typeof x === "object") Object.keys(x).forEach(function (k) { if (k === "title") x[k] = shownTitle(x[k]); else titled(x[k]); });
+    return x;
+  }
   // The college's ladder file, or null: read once a visit per college, a failed read kept as null. The front page asks
   // for several at once, so a read in flight is shared.
   function stackFor(college) {
@@ -1493,7 +1499,7 @@
       var slug = map && map[college];
       if (!slug || !/^[a-z0-9_]+$/.test(slug)) return null;
       return stackJson(slug + ".json");
-    }).then(function (d) {
+    }).then(titled).then(function (d) {
       var v = d && d.programs && typeof d.programs === "object" ? d.programs : null;
       stackCache.colleges[college] = v;
       stackCache.ways[college] = v && Array.isArray(d.pathways) ? d.pathways : [];

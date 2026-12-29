@@ -94,7 +94,7 @@ async function open(file, changes) {
   const said = [["PK \u2013 3 PATHWAY FOR ELEMENTARY EDUCATORS", "PK \u2013 3 Pathway for Elementary Educators"], ["NONCREDIT ENGLISH AS A SECOND LANGUAGE - LEVEL IV", "Noncredit English as a Second Language - Level IV"],
     ["PHYSICAL THERAPIST ASSISTANT AS", "Physical Therapist Assistant A.S."], ["CAD/BIM TECHNICIAN - BUILDING DESIGN & ENVIRONMENT - LEVEL 1", "CAD/BIM Technician - Building Design & Environment - Level 1"],
     ["COMMERCIAL DRIVER'S LICENSE", "Commercial Driver's License"], ["COMPUTER INFORMATION SYSTEMS (CIS)", "Computer Information Systems (CIS)"], ["GOOGLE IT SUPPORT PROFESSIONAL", "Google IT Support Professional"],
-    ["C++ PROGRAMMING", "C++ Programming"], ["LVN-RN", "LVN-RN"], ["ESL", "ESL"], ["CAF\u00c9 SERVICE: THE BASICS", "Caf\u00e9 Service: The Basics"],
+    ["C++ PROGRAMMING", "C++ Programming"], ["BIOLOGICAL TECHNOLOGY - STEM CELL CULTURE", "Biological Technology - Stem Cell Culture"], ["STEM TRANSFER PATHWAY", "STEM Transfer Pathway"], ["LVN-RN", "LVN-RN"], ["ESL", "ESL"], ["CAF\u00c9 SERVICE: THE BASICS", "Caf\u00e9 Service: The Basics"],
     ["HiSET Preparation", "HiSET Preparation"], ["Welding", "Welding"], ["", ""]];
   const wrong = said.filter((x) => loud.w.CPL_PATHWAYS_TAB._shownTitle(x[0]) !== x[1]).map((x) => [x[1], loud.w.CPL_PATHWAYS_TAB._shownTitle(x[0])]);
   check("\u2b50 (i) initials, levels and joining words read right, and a title already in mixed case is left alone", !wrong.length, wrong);

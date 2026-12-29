@@ -1,0 +1,41 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Shasta College's 29 active programs with no catalog record (live count 2026-12-29 06:43 UTC). Its 2026-27 catalog is one PDF of 265 pages. This read prints the links of the college's opening page that name the catalog, to see that the file is still the current one, then every page of the PDF, line for line, so each of the 29 is judged against the whole text and against a program printed under a new title. Two loads and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "Shasta College",
+ "outside_hosts": {
+  "amazonaws.com": "the college's own file store, scmainweb.s3.us-west-1.amazonaws.com, where the college's site keeps its catalog PDF; every record of the college on file was read from it"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the 29 is among them.",
+  "own_page": "Whether the catalog prints the program: its heading, its award, its requirement list with units or hours, its outcomes, and the page; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.shastacollege.edu/",
+   "why": "the college's opening page: where it links its catalog",
+   "links": "catalog|addend|bulletin",
+   "links_cap": 60,
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf",
+   "why": "the catalog, whole"
+  }
+ ],
+ "pdf_span": [
+  1,
+  400
+ ],
+ "pdf_page_cap": 400,
+ "pdf_unfolded": true
+}

@@ -1,0 +1,192 @@
+{
+ "college": "San Jose City College",
+ "control_number": "10838",
+ "shape": "certificate",
+ "title": "CNC Machine Operator",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-machine-operator-day-accelerated-program-certificate-achievement-level-2/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 4,
+   "codes": [
+    "MACH120",
+    "MACH123",
+    "MACH126",
+    "MACH129"
+   ],
+   "flagged": [
+    "MACH120",
+    "MACH123",
+    "MACH126",
+    "MACH129"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 8,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Machine Technology: CNC Machine Operator - Certificate of Achievement Level 2",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the proper use of machine tools, methods, recognition of different type of materials; and follow safety practices and procedures used in the industry.",
+    "Demonstrate understanding of machine technology vocabulary, and be able to apply concepts in a practical manner. Students will solve problems related to set up applications.",
+    "Read and interpret blueprints, sketches, ANSI specifications, shop drawings, and communicate with various groups the practical application of such interpretations.",
+    "Apply and use new technologies that emerge in this changing field."
+   ],
+   "careers": [
+    "Mechanic Shop Deburr/Detail Person",
+    "Manual Machinist",
+    "CNC Operator",
+    "CNC Programmer",
+    "CNC Setup Operator/Programmer",
+    "Tool and Die Inspector",
+    "QA/QC Inspector",
+    "Expeditor"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MACH 120",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 123",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 126",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH 129",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_6",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/cnc-machine-operator-day-accelerated-program-certificate-achievement-level-2/",
+  "retrieved": "2026-12-28 22:52-23:01 PT",
+  "match_confidence": 95,
+  "match_why": "the page's heading prints the state's title (Machine Technology: CNC Machine Operator - Certificate of Achievement Level 2) with the award and its level; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-6-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52466978463 and 52467824847",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "07ece680628131394719917f9cf66aa99392c1ff4c9fa5749c09af33c7def997",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
