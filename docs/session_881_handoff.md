@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 478 (Dec 29, 16:02Z)
+
+- **SAM, typed Dec 29 at about 8:02 AM PT, on the Exhibits view of College Collections (with a screenshot):** *"poking around college collections now and things looks great. a few changes for exhibits view on there:"* 1. *"make "AI assist for the filtered list" a typical button and put it next to Curate button"* 2. *"are there  really no common subjects for these?"* 3. *"make the cpl type chips more subtle, smaller regular font on clear background more squarish border"* 4. *"for the different filter buttons, what do you think about putting them all in a multi-select drop down?"* 5. *"same for CPL type filters"* 6. *"Side bar details could be tidied up a bit--keeping title and sort data on same line where possible--just making it generally more readable."*
+- The screenshot: the *AI Assist for this list* link at the far right moves beside *Curate (249)*; *Common subject* reads a dash on every row shown (10-Key Data Entry to Accounting for Small Business); the CPL type chips are beige pills; the filter words run over two lines, the CPL types on a third; the side panel (10-Key Data Entry) prints each name above its value.
+- **This comes first now.** The label rule stands committed on `claude/outcome-labels-s880` (worktree `plan`, wip commits): left to do there are the no-break space inside a label (`ES\xa0121\xa0SLO1`), `MAT_138`, `NC SLO1`, and *(Honors only)*; then its checks, the loader's report and the live repair.
+
 ## NEWEST STATE, 477 (Dec 29, 15:58Z)
 
 - **COBIx's question on #5757 is answered** (8191356693): the titles come from the site's own course list.
