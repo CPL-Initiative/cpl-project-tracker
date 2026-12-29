@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 384 (Dec 29, 08:47Z): TWO SMALL CPL PATHWAYS FIXES WHILE THE HELPERS READ
+
+- **[#5733](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5733)** (ready, low risk, merges by itself): the program list's spreadsheet opens on the state's control number instead of the list's own key; credentials and colleges name each row once. After it merges: one look at the live download.
+- **In hand, worktree `front`, branch `claude/pathways-titles-title-case-s880`:** `shownTitle()` in `cpl_pathways.js` shows the 568 program titles COCI prints in capitals (Cuesta 159, Los Angeles City 148, Pasadena 94, Saddleback 71 and others) in title case; the record keeps COCI's print (Sam, 2026-11-21: "make sure all titles are saved in Title case, not all caps"). Left: a test, every `cpl_pathways*` test, a look, its pull request.
+
 ## NEWEST STATE, 383 (Dec 29, 08:40Z): 42ND COMPACT, RE-GROUNDED; THREE DRAFTS OPEN, ALL BY HELPERS
 
 - **Re-read:** the rules, the vault's shared page, four memories, these notes, the rulings of Dec 27 to 28, COBIx's newest comments (no blocker). Line on #3358: comment 8179744477.
