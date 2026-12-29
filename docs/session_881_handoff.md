@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 573 (Dec 29, 20:56Z)
+
+- **Checkpoint 15 is written** (worktree `links`, branch `claude/checkpoint-15-s880`, `5ffaacf92f`, no pull request yet). Live counts on it: 16,015 complete at 118 colleges, 71,908 of 88,735 courses with outcomes, 17,859 programs with careers. **Left:** its 58 test files (job `btpn761c1`, logs `$S/cp15_py.log`, `$S/cp15_js.log`), then `CPL_VAULT_ROOT=/home/user/CPLBrain timeout 900 bash scripts/check_generated.sh` (it changes `kb/status/`), then its pull request, the vault's session note with one line on the page and Sierra giving one answer (also in `wiki/concepts/shared-memory.md`), merged at once.
+- **#5793 merged.** #5794 in tests. #5795 is a draft; its local run stood at 101 of 155 files with no failure at 20:56Z (155, not 154 as block 572 says).
+
 ## NEWEST STATE, 572 (Dec 29, 20:53Z)
 
 - **#5795 opened as a draft** (the page hears a question typed in Sierra's own panel; low risk; head `97eb504db5`, on today's main; the branch in worktree `verify` is named `hears-sierra-rebased`). Looked at in a browser with her real panel: Sam's own question gives the right line (`$S/stud/20261229_Paramedic_typed_in_panel.png`, not sent; her own answer reads *Sorry* there, because this container cannot reach her). **Mark it ready** when its `test` is green and the local run (`$S/hear_all.log`, job `bgteiy6t5`, 154 files, slow) shows no failure.
