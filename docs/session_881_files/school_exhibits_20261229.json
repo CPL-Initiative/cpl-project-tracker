@@ -340,28 +340,6 @@
 ]
 },
 {
-"e": "MAPCXH-FOB--1-001",
-"t": "Fundamentals of Business - Valley High School (Ms. Santiago)",
-"u": "Fundamentals of Business",
-"c": [
-"Santa Ana College"
-],
-"k": [
-"BUS 100"
-]
-},
-{
-"e": "MAPCXH-FOB-1-1-001",
-"t": "Fundamentals of Business - Valley High School (Mr. Scanlon)",
-"u": "Fundamentals of Business",
-"c": [
-"Santa Ana College"
-],
-"k": [
-"BUS 100"
-]
-},
-{
 "e": "MAPOH-ITEH-1-001",
 "t": "Intro to Entrepreneurship High School to College Articulatio",
 "u": "Introduction to Entrepreneurship",
@@ -1018,17 +996,6 @@
 "e": "MAPCXH-HAWH1-1-001",
 "t": "HS-061 Articulation with Hanford West High School (FA25-SU27)",
 "u": "Nurse Assistant Training",
-"c": [
-"Lemoore College"
-],
-"k": [
-"HS 61"
-]
-},
-{
-"e": "MAPCXH-LFAC-1-001",
-"t": "LC Faculty: Ana Carrizales. HWHS: Bobby Peters. Approved end of course assessment: Passing the State Nurse Assistant examination with a 75% or higher per LC Faculty",
-"u": "Certified Nurse Assistant (CNA)",
 "c": [
 "Lemoore College"
 ],
