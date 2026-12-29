@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 525 (Dec 29, 18:14Z)
+
+- **#5780 is ready** (head `97e613b5bb175534d85327f1abcceed202a00715`): 41 of 41 accessibility views pass, student test 30/30. It merges by itself when `test` is green; then look at it live (home, *I have a post cert and want to go to chaffey college*, Chaffey 20739 *Before college*, a phone) and one line to Sam.
+- **The reply on Sam's five points goes out now** with four pictures (`$S/walk_mock/pathways/20261229_1_…` to `4_…`). Told: the POST picture shows one program because this computer holds one of Chaffey's justice programs; the site lists them all.
+- **Next, in order:** #5775 labels (Ready line by `bpno08cin`, COBIx, merge, `.apply` pull request, live count); #5773 El Camino merges, then load `host=el_camino`; #5779 merges, then the display step for every record; #5768 three samples, ready, merge, load; #5778 before 06:12Z; the vault's session note and the braindump on landing pages; `sam_rulings.md` rows for Dec 29 at the next checkpoint; one line on #3358 for the 54th to 60th compacts.
+
 ## NEWEST STATE, 524 (Dec 29, 18:11Z)
 
 - **#5780 is open as a draft: Sam's five points on CPL Pathways** (branch `claude/pathways-student-view-s880`, head `67d8592a4c4496d1060ddafde65025de8fb6e2db`, low risk). Every place a student is told to ask now names the college's own page first (a ticked certificate, the list to take along); the list's test 30/30, way 125/125. **Before ready:** the 41 accessibility views (`$S/stud/a11y_all.log`, job `bdv5uhqm4`). It merges by itself once ready and green; then look at it live.
