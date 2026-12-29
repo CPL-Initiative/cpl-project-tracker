@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 434 (Dec 29, 12:20Z): THE DRAFTS' SUBSCRIPTIONS ARE DROPPED UNTIL EACH IS READY
+
+- Sam's rule of Dec 10: subscribe only to a pull request that waits on a COBIx verdict. #5747, #5748, #5749 and #5750 are drafts their helpers still push to, so their subscriptions are dropped; **subscribe to each again when it is marked ready** (`subscribe_pr_activity`), and read COBIx's comments once a turn meanwhile.
+- #5749 holds Fresno City and Butte (26 answered, 21 records); Gavilan and El Camino follow. The check-in stands at 13:08Z.
+
 ## NEWEST STATE, 433 (Dec 29, 12:15Z): CHECKPOINT 11 IS IN (#5744)
 
 - **#5744** merged; Rule 9's count starts again there. Next checkpoint: above 6 human commits.
