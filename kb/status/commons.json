@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-29T00:02:54Z",
+ "written_at": "2026-12-29T00:37:12Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15840,
+     "n": 15845,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2646,
+     "n": 2649,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1796,
+     "n": 1788,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15840,
-    "failing": 2646,
-    "unread": 1796,
-    "records": 20101,
+    "complete": 15845,
+    "failing": 2649,
+    "unread": 1788,
+    "records": 20109,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -1202,7 +1202,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2646,
+    "n": 2649,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1210,7 +1210,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1796,
+    "n": 1788,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1238,7 +1238,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2646,
+    "n": 2649,
     "was": 2640,
     "since": "2026-12-22",
     "words": "active programs whose record fails a check",
