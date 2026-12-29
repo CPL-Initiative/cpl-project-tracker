@@ -1,9 +1,0 @@
-{"schema":1,"college":"San Joaquin Delta College","slug":"san_joaquin_delta","basis":"live","census_at":"2026-12-29 17:22Z","correction_rules":true,"programs":[
-{"cn":"17714","title":"Computer Networking - Essentials","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"17715","title":"Computer Programming - Essentials","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"19693","title":"Transportation","award":"A.A. Degree","cause":"no_closed_list","lever":"reader_title_lookup","url":null},
-{"cn":"33038","title":"Art History","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":"https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3226&print"},
-{"cn":"05593","title":"Computer Operations","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
-{"cn":"35073","title":"Electrical Technology - General Electrician Trainee","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":"https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3328&print"},
-{"cn":"33197","title":"Music","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":"https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3237&print"}
-]}
