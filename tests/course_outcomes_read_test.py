@@ -897,6 +897,7 @@ STATEMENTS = ["Restate course SLOs.", "Evaluate outcomes", "Explain student lear
               "Base Course: Course Objectives", "Part 2: Objectives"]
 SISKIYOUS = os.path.join(ROOT, "kb", "course_outcomes", "trial_44477390239")
 REDWOODS = os.path.join(ROOT, "kb", "course_outcomes", "trial_43817157271")
+SEQUOIAS = os.path.join(ROOT, "kb", "course_outcomes", "trial_48489860497")
 
 
 def module(name, *path):
@@ -970,9 +971,10 @@ def _():
     import tempfile
     roads = [reader.settle_row, reader.reparse, reader.reparse_pdf, reader.chaffey_main, reader.reparse_chaffey]
     assert not [f.__name__ for f in roads if "settle_lists(" not in inspect.getsource(f)]
-    for source, codes in ((SISKIYOUS, ("ECONC 2001", "ADHS 1001")), (REDWOODS, ("ENVSC 10",))):
+    stale = {k: {"slo": ["an older record"]} for k in reader.SETTLE_KEYS}
+    for source, codes in ((SISKIYOUS, ("ECONC 2001", "ADHS 1001")), (REDWOODS, ("ENVSC 10",)), (TAHOE, ("ANT 101",))):
         d = json.load(open(os.path.join(source, "read.json")))
-        d["rows"] = [r for r in d["rows"] if r["code"] in codes]
+        d["rows"] = [{**r, **stale} for r in d["rows"] if r["code"] in codes]
         with tempfile.TemporaryDirectory() as folder:
             for r in d["rows"]:
                 for end in (".html.gz", ".txt"):
@@ -984,8 +986,20 @@ def _():
                     reader.reparse(folder)
                 for r in json.load(open(os.path.join(folder, "read.json")))["rows"]:
                     want = read_again(source, r["code"])[1]
-                    keys = ("outcomes", "objectives", "fingerprint", "objectives_fingerprint", "heading_rule", "page_words")
+                    keys = ("outcomes", "objectives", "fingerprint", "objectives_fingerprint") + reader.SETTLE_KEYS
                     assert {k: r.get(k) for k in keys} == {k: want.get(k) for k in keys}, (r["code"], r.get("heading_rule"))
+    # The PDF road drops an older record too (College of the Sequoias, whose lists hold no such line).
+    with tempfile.TemporaryDirectory() as folder:
+        shutil.copytree(SEQUOIAS, folder, dirs_exist_ok=True)
+        path = os.path.join(folder, "read.json")
+        d = json.load(open(path))
+        d["rows"] = [{**r, **stale} for r in d["rows"]]
+        with open(path, "w") as f:
+            json.dump(d, f)
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert reader.reparse(folder) == 0
+        rows = [r for r in json.load(open(path))["rows"] if r["status"] == 200]
+        assert rows and not any(k in r for r in rows for k in reader.SETTLE_KEYS), [r["code"] for r in rows]
 
 
 @check("a numbered SLO list inside an objective list ends where its numbers end, and only an SLO heading moves lines")
@@ -1327,6 +1341,51 @@ def _():
     assert reader.host_list_after_heading(row, "") is row, "a page that could not be read again leaves the row as parsed"
 
 
+@check("a full read of Lake Tahoe, with a stand-in browser open on a filed page, files the outcomes and not the approvals")
+def _():
+    import contextlib
+    import io
+    import tempfile
+    from types import ModuleType, SimpleNamespace
+    page_html, text = filed(TAHOE, next(reader.page_stem(r) for r in json.load(open(os.path.join(TAHOE, "read.json")))["rows"]
+                                        if r["code"] == "ANT 101"))
+
+    class Page:
+        content = staticmethod(lambda: page_html)
+        evaluate = staticmethod(lambda js: text if js == reader.FULL_BODY_JS else "HeadlessChrome")
+        close = staticmethod(lambda: None)
+    context = SimpleNamespace(new_page=Page, request=None)
+    browser = SimpleNamespace(new_page=Page, new_context=lambda **_: context, close=lambda: None)
+    stand_in = ModuleType("playwright.sync_api")
+    stand_in.sync_playwright = lambda: contextlib.nullcontext(SimpleNamespace(chromium=SimpleNamespace(launch=lambda: browser)))
+    held = {k: sys.modules.get(k) for k in ("playwright", "playwright.sync_api")}
+    kept = reader.OUT_DIR, reader.census.Reader, reader.cor.load_full
+    with tempfile.TemporaryDirectory() as d:
+        sys.modules.update({"playwright": ModuleType("playwright"), "playwright.sync_api": stand_in})
+        reader.OUT_DIR, reader.census.Reader = d, lambda page, request, delay: SimpleNamespace(page=page)
+        reader.cor.load_full = lambda _reader, url: {"status": 200, "final_url": url, "body": text, "html": page_html}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                # One course of the catalog: the page is ANT 101's, whichever course it asks.
+                assert reader.main(["--catalog", "lake_tahoe_community", "--part", "1", "--of", "9000"]) == 0
+        finally:
+            reader.OUT_DIR, reader.census.Reader, reader.cor.load_full = kept
+            for k, v in held.items():
+                sys.modules.pop(k) if v is None else sys.modules.update({k: v})
+        (path,) = glob.glob(os.path.join(d, "ltcc", "read_*.json"))
+        doc = json.load(open(path))
+        (row,) = doc["rows"]
+    assert row["outcomes"] == printed(page_html, "Student Learning Outcomes", "li") and len(row["outcomes"]) == 5, row["outcomes"]
+    assert doc["complete"] and doc["summary"]["outcomes"] == 5 and not {"_html", "_text", "page_words"} & set(row), sorted(row)
+
+    # A page that is moving on gives no HTML, and the read goes on.
+    def moving():
+        raise RuntimeError("Execution context was destroyed\nbecause of a navigation")
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        assert reader.open_page_html(SimpleNamespace(page=SimpleNamespace(content=moving))) == ""
+    assert out.getvalue().strip() == "the page's HTML could not be read again: Execution context was destroyed", out.getvalue()
+
+
 @check("only Lake Tahoe's parser moved, and a new-only read asks again for each course whose filed list was its approvals")
 def _():
     base = reader.parser_fingerprint("https://outlines.example.edu/")
@@ -1374,6 +1433,10 @@ def _():
         assert lists_after([weld, "Course Development Options", "Grade Options"], (), url)[2] is None, url
     for url in (ELUMEN_URL, OTHER_URL, FOOTHILL_URL, MADERA_URL):
         assert lists_after(["INSERT", "DELETE"], ["DELETE"], url)[2] is None, url
+    # A mark is the whole line: an outcome can open with its word.
+    for line, url in (("Description of a weld in a report.", FOOTHILL_URL), ("Course Development Options for a shop.", MADERA_URL),
+                      ("DELETE rows from a table with a query.", VENTURA_URL)):
+        assert lists_after([weld, line], [line], url) == ([weld, line], [line], None), line
     # Each form of the approvals the table held, whole; and the same lines on another host's page, or beside an outcome.
     whole = [["Area 5: Physical Science"], ["Computer Science", "Approved"], ["Area 3a: Fine Arts", "Approved"],
              ["Area B3: Laboratory Activity", "Pending", "Area B2. Life Forms", "Approved"],
@@ -1407,16 +1470,28 @@ def _():
     for lines in (["Weld a joint.", "outcome."], ["outcome."], ["Create works in", "sculpture."],
                   ["Weld a joint to a desired", "Outcome."], ["Name each course", "outcome"]):
         assert lists_after(lines, lines)[:2] == (lines, lines), lines
-    lines = ["Weld to a desired", "outcome."]
+    # Beside a broken "outcome.", a name and a word with no period still stay.
+    lines = ["Weld to a desired", "outcome.", "Study the work of", "Rodin.", "Name each", "tool"]
+    assert lists_after(lines, lines)[:2] == (["Weld to a desired outcome."] + lines[2:],) * 2, lists_after(lines, lines)
+    lines = lines[:2]
     row = {"outcomes": lines, "shape": "list", "maps_to": ["ILO 1", None], "report": OTHER_URL}
     assert reader.settle_lists(row) is row
     # The mark of an empty field between a sentence and its end leaves first.
     row = reader.settle_lists({"outcomes": [lines[0], "N/A", lines[1]], "shape": "list", "maps_to": None, "report": OTHER_URL})
     assert (row["outcomes"], row["shape"]) == (["Weld to a desired outcome."], "paragraph"), row
+    assert row["ends_joined"] == {"slo": ["outcome."]} and row["fingerprint"] == reader.fingerprint(row["outcomes"]), row
+    # A page that prints a list for each college: each list is settled, and each keeps its own record.
+    group = {"outcomes": lines, "shape": "list", "maps_to": None}
+    row = reader.settle_lists({"outcomes": [], "shape": "none", "maps_to": None, "report": OTHER_URL,
+                               "groups": [group, {**group, "outcomes": ["Weld a joint."]}]})
+    assert [g["outcomes"] for g in row["groups"]] == [["Weld to a desired outcome."], ["Weld a joint."]], row["groups"]
+    assert [g.get("ends_joined") for g in row["groups"]] == [{"slo": ["outcome."]}, None], row["groups"]
 
 
 @check("the load files the settled lists from reads filed before these rules, and prints each count and each emptied list")
 def _():
+    import contextlib
+    import io
     load = module("load_sections", "kb", "_course_outcomes_load.py")
     paths = lambda folder, run: sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", folder, "read_%s_p*.json" % run)))
     got, skipped = load.rows_from(paths("ltcc", "42346413202"), "ltcc")
@@ -1432,6 +1507,10 @@ def _():
     assert load.ends_joined_lines() == [
         "sentence ends joined, %s: 2 line(s) in 1 objective list(s), each to the line it finishes" % c for c in
         ("Moreno Valley College", "Norco College", "Riverside City College")], load.ends_joined_lines()
+    with contextlib.redirect_stdout(io.StringIO()) as out:
+        assert load.main(["--host", "grok_cerro_coso_community", "--dry"]) == 0
+    assert "\nsentence ends joined, Cerro Coso Community College: 4 line(s) in 1 objective list(s), each to the line it " \
+        "finishes\n" in out.getvalue(), out.getvalue()[-900:]
 
 
 @check("the page-words migration, its undo and its receipt agree line by line, and the load files the same rows from the committed reads")

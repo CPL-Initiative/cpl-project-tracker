@@ -279,8 +279,8 @@ def _elumen(url: str | None) -> bool:
 
 def approvals_only(said: list[str]) -> bool:
     """True when every line of a list is an approval status, the name right above one, or a general education area."""
-    return bool(said) and all(APPROVAL_STATUS.fullmatch(line) or APPROVAL_AREA.fullmatch(line)
-                              or APPROVAL_STATUS.fullmatch(below) for line, below in zip(said, said[1:] + [""]))
+    return all(APPROVAL_STATUS.fullmatch(line) or APPROVAL_AREA.fullmatch(line) or APPROVAL_STATUS.fullmatch(below)
+               for line, below in zip(said, said[1:] + [""]))
 
 
 def foreign_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:

@@ -3502,7 +3502,7 @@ def open_page_html(reader) -> str:
     try:
         return reader.page.content() or ""
     except Exception as e:  # playwright's Error: "Execution context was destroyed", a closed page
-        print("     the page's HTML could not be read again: %s" % str(e).splitlines()[0][:160], flush=True)
+        print("     the page's HTML could not be read again: %s" % (str(e) or repr(e)).splitlines()[0][:160], flush=True)
         return ""
 
 
