@@ -5827,7 +5827,7 @@
             here = rs.filter(function (r) { return college ? r.st === "Earns credit here" : !r.ask; }).length;
             return statNum(rs.length) + " of " + many(credRows().length, "credential") + ". " + (here ? statNum(here) + " of them already earn" + (here === 1 ? "s" : "") + " credit" + at + "." : "None of them earns credit" + at + " yet.");
           }
-          here = [many(c.here.length, "credential") + (c.here.length === 1 ? " earns" : " earn") + " credit" + at].concat(college ? statNum(c.could.length) + " more could be added" : [],
+          here = [many(c.here.length, "credential") + (c.here.length === 1 ? " earns" : " earn") + " credit" + at].concat(college ? statNum(c.could.length) + " more to adopt" : [],
             T && T.asks.length ? "adult schools and noncredit programs teach toward " + statNum(T.asks.length) + " more" : []);
           return here.slice(0, -1).join(", ") + (here.length > 1 ? ", and " : "") + here[here.length - 1] + ".";
         }
@@ -5918,7 +5918,7 @@
         if (!c) return adoptState.error ? "Credentials" : "Credentials (reading…)";
         if (found) return "Credentials (" + statNum(matching(credRows()).length) + ")";
         return state ? "Credentials (" + statNum(c.here.length) + " earn credit)"
-          : "Credentials (" + statNum(c.here.length) + " earn credit here, " + statNum(c.could.length) + " could be added)";
+          : "Credentials (" + statNum(c.here.length) + " earn credit here, " + statNum(c.could.length) + " to adopt)";
       }
       var credL = L.credL || (L.credL = {});
       var credEngine = null, taughtAsked = false;
