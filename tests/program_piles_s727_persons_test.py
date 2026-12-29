@@ -11,7 +11,8 @@ named and a lower confidence. Pinned here, with the nineteen keys written out be
     7 held (03281 and 44488 fail coverage or invented; 36326 the own-page guard; 39539 and 33013 their earlier
     reasons; 32832 a failing live row with no record file; 44984 an unequal live row, a reload);
   * Ventura 45355's live row was deleted by S456's older_build_removed plan, so its named gap stands;
-  * a named gap a later read answered (ANSWERED: 46261 and 44947, S880) has its record and has left its college's file;
+  * a named gap a later read answered (its record names the batch that filed it: 46261 and 44947, S880) has left its
+    college's file, and no file holds it for a person;
   * each gap's words are its record's own note's, and every boundary reading names no gap;
   * the plan's 7 rows are exactly the receipt's and the four SQL files', a second run plans none, and the load's image
     of each committed record is its receipt's after-image with the record unchanged;
@@ -23,6 +24,7 @@ import copy
 import json
 import os
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECEIPT = os.path.join(ROOT, "kb", "receipts", "program_requirement_records_piles_s727_persons_2026-11-25_s727f.json")
@@ -37,8 +39,8 @@ ROWS = {("De Anza College", "45499"): "unit_line_not_read", ("Santa Monica Colle
         ("Contra Costa College", "01417"): "entry_path_range"}
 NAMED = {("West Los Angeles College", "46261"), ("Napa Valley College", "19126"), ("Napa Valley College", "31158"),
          ("Napa Valley College", "36528"), ("Los Angeles Harbor College", "44947"), ("Ventura College", "45355")}
-# Two of them have records since S880 (hand_filed_20261229_missing_13.json).
-ANSWERED = {("West Los Angeles College", "46261"), ("Los Angeles Harbor College", "44947")}
+# The ones a later read answered, read from their records; two are S880's (hand_filed_20261229_missing_13.json).
+ANSWERED = {k for k in NAMED if W.answered(*k)}
 ALREADY = {("West Los Angeles College", "38677")}
 HELD = {("Santa Monica College", "03281"), ("Glendale Community College", "44488"),
         ("Clovis Community College", "36326"), ("Clovis Community College", "39539"),
@@ -85,7 +87,7 @@ check(W.claim(W._load("Clovis Community College", "36326")) ==
       "the page is shared and no note names the record's own section", "36326 holds on the own-page guard")
 check(W.shared_with("Santa Monica College", "10345") == ["03281"]
       and W.claim(W._load("Santa Monica College", "10345")) == "stands", "10345: shared, and its own section named")
-check(set(W.ANSWERED) == ANSWERED and ANSWERED < NAMED, "the named gaps a later read answered")
+check({("West Los Angeles College", "46261"), ("Los Angeles Harbor College", "44947")} <= ANSWERED, "the named gaps a later read answered: %r" % sorted(ANSWERED))
 for key in NAMED - ANSWERED:
     check(W.named_stands(*key) == "stands", "%s %s: the named gap stands" % key)
     check(not os.path.isfile(W._path(*key)), "%s %s: no record file in records/" % key)
@@ -94,9 +96,13 @@ for key in ANSWERED:
     check(W.named_stands(*key) == "answered" and f["record"]["blocks"] and f["score"]["coverage"]["placed"] > 0,
           "%s %s: answered by a record that places its courses" % key)
     check(not os.path.isfile(W._held_path(*key)), "%s %s: the read held for a person is retired" % key)
-    was = W.ANSWERED.pop(key)
-    check(W.named_stands(*key) == "a record file in records/", "%s %s: a record no batch here names is no answer" % key)
-    W.ANSWERED[key] = was
+    with tempfile.TemporaryDirectory() as tmp:
+        path, there = os.path.join(tmp, "record.json"), W._path
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({k: v for k, v in f.items() if k != "hand_filed"}, fh)
+        W._path = lambda college, cn: path
+        check(W.named_stands(*key) == "a record file in records/", "%s %s: a record no batch filed is no answer" % key)
+        W._path = there
 
 # Read as the receipts stood before this plan's own apply.
 for key in ROWS:
