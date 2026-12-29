@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 589 (Dec 29, 22:05Z)
+
+- **#5800 (College Collections' words) is ready, green and reviewed: it merges by itself.** Four before and after pictures sent to Sam (`$S/walk_mock/20261229_College_Collections_words_1..4_*.png`). Then a live look (Courses, Exhibits, Collect detail, a college's panel) and my small follow-up (block 587).
+- **#5802 (CPL Pathways' words):** its pictures are with Sam; mark it ready when `test` is green on `effcbf916e` and its helper has reported.
+- **#5801 (broken letters):** green, the Ready line for COBIx posted 22:01Z (8201287884).
+- **A wrong rule seen in the pictures, not mended yet:** on Courses, *Proposed title* drops a number the title opens with: *2-D Computer-Aided Drafting* is proposed as *D Computer-Aided Drafting*, *15-Hour National Uniform Standards...* as *Hour National...*, *2-Dimensional Art Studio Lab* as *Dimensional Art Studio Lab*. Find the rule that strips a leading item number (in the proposal builder of the Courses list), let it strip only a list number followed by a period or a parenthesis, and count how many proposals change.
+
 ## NEWEST STATE, 588 (Dec 29, 21:57Z)
 
 - **#5801 (broken letters) is ready for review:** the generated-files check says all current, 33 of 35 Python tests pass here, the two long ones run alone (job `bq0rt8z5u`) and in its own checks. Job `bv7nyzjo3` posts the Ready line for COBIx on `542f13cc1f` once `test` is green. **Then:** COBIx, the merge, the `.apply` pull request (`file=kb/migrations/2026-12-29_s880_outcome_letters.sql`, `name=outcome_letters_s880`), the receipt's `applied` and one live read (no `â€` left in `course_outcomes`), one line to Sam.
