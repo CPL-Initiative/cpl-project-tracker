@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## SAM, typed Dec 29, about 5:19 AM PT (13:19Z)
+
+- *"Can you show me some examples of entries taken out with no outcomes or objectives"* (on the 346 rows the outline repair removed). Answer with real rows from the backup `public.course_outcomes_backup_m20261229130237`: two or three each at Lake Tahoe, Foothill and Madera, what each held, its page, and whether the course has outcomes or objectives now.
+
+## NEWEST STATE, 443 (Dec 29, 13:19Z): THE 31 RECORDS ARE LIVE
+
+- Loads 52528658519, 52528662813, 52528666251: Marin 3, Contra Costa 23, Rio Hondo 5; read back 13:19Z: 20,258 records, 1,615 active programs without one. **#5754** (page file, low-risk) merges by itself; then `bash $S/missing4/display57.sh`, the recount, one line to Sam.
+
 ## NEWEST STATE, 442 (Dec 29, 13:15Z): LAKE TAHOE IS LIVE, #5747 IS MERGED, ITS 31 RECORDS LOAD NEXT
 
 - **Lake Tahoe live 13:11Z:** 162,035 outline rows; 439 SLO rows and 1,548 outcomes there, 236 and 908 of them new (load 52527199438). Pull request **#5753** (head `f1526889f`, branch `claude/outcomes-lake-tahoe-reread-s880`), high-risk; `$S/ready_when_green.sh` posts its Ready line. Tracked row for the 11 empty pages: `hunt-courses-lake-tahoe-11-empty-pages-s880`.
