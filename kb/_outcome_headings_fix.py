@@ -443,21 +443,22 @@ def problems(rec: dict, forward_text: str, undo_text: str) -> list[str]:
     return out
 
 
-def load_problems(rec: dict, colleges=tuple(FOLDERS)) -> tuple[int, int, list[str]]:
+def load_problems(rec: dict, folders: dict[str, str] = FOLDERS) -> tuple[int, int, list[str]]:
     """(rows compared, rows whose page was read again later, what differs) between the receipt's rows and the ones
-    kb/_course_outcomes_load.py files from the committed reads: the same list and marks on each page, and no SLO row
-    for a list that held only its heading. The load files a page's newest read, so an older wording has no match."""
+    kb/_course_outcomes_load.py files from the committed reads: the same list and marks on each page, and no row for a
+    list that held no outcome. `folders` names each college to compare with the folder that holds its reads. The load
+    files a page's newest read, so an older wording has no match."""
     filed: dict[tuple, list] = defaultdict(list)
-    for host in sorted({FOLDERS[c] for c in colleges}):
+    for host in sorted(set(folders.values())):
         for r in rows_from(read_files(host), host)[0]:
             filed[tuple(r[k] for k in PAGE)].append(r)
     want = [(e, e["after"]) for e in rec["updated"]] + [
         (e["row"], {k: e["row"][k] for k in ("fingerprint", "shape", "heading", "lead", "confidence", "flags")})
-        for e in rec["inserted"]]
-    want += [(e["row"], None) for e in rec["deleted"] if e["why"] == ONLY_HEADING]
+        for e in rec.get("inserted") or []]
+    want += [(e["row"], None) for e in rec["deleted"] if e["why"] != LATER_READ]
     compared, later, out = 0, 0, []
     for row, marks in want:
-        if row["college"] not in colleges:
+        if row["college"] not in folders:
             continue
         page = filed.get(tuple(row[k] for k in PAGE)) or []
         got = next((r for r in page if marks and r["fingerprint"] == marks["fingerprint"]), None)

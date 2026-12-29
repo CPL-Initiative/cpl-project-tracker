@@ -713,6 +713,21 @@ def _():
     assert "missing_slos" in made["flags"] and made["heading_rule"] == {"slo": ["Expected SLO Performance"]}, made
 
 
+@check("a field that holds only the mark of an empty field is an empty list, flagged as one, on both roads (S880)")
+def _():
+    # Southwest files "To be determined" as a course's one SLO or one objective.
+    made = R.row_of(item(23, "pierce", "A S L", "001", outline("CCC000000002", "American Sign Language I", "A S L", "001",
+                                                               ["To be determined"], ["1 - Recognize shapes."])),
+                    COLLEGES, ACTIVE, COCI)
+    guest = R.guest_row_of({"uuid": "u2", "code": "A S L 001", "name": "American Sign Language I", "csloList": [{"name": "To be determined"}],
+                            "courseObjectiveList": [{"name": "Recognize shapes.", "seq": 1}]},
+                           "pierce", COLLEGES["pierce"], ACTIVE, COCI, "https://x.example.edu/u2")
+    for r in (made, guest):
+        assert r["outcomes"] == [] and r["shape"] == "none" and r["fingerprint"] is None and r["heading"] is None, r
+        assert r["objectives"] == ["Recognize shapes."] and "missing_slos" in r["flags"] and not r["why_none"], r
+        assert r["page_words"] == {"slo": {"empty": ["To be determined"]}} and "missing_objectives" not in r["flags"], r
+
+
 def main():
     failed = 0
     for name, fn in checks:
