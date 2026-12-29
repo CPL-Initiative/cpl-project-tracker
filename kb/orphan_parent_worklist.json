@@ -3,10 +3,10 @@
   "_generated_by": "kb/_build_orphan_parent_worklist.py",
   "_read_this_first": "`decidable` is the column that matters. A false there means the payload holds nothing to check a proposed discipline against — the members disagree, or every signal rests on a one or two character subject code, or the row carries an approved identifier. Filling those from the modal member would reproduce the `ES`-reads-Ethnic-Studies error in reverse. ⚠ And `members_say` is what the colleges typed, never a verdict on the parent: AUTD M1040 Medium and Heavy Truck Drivetrain Service is recorded Diesel Mechanics while its members read Automotive Technology, and Diesel Mechanics is arguably the better answer. A decidable row is one a curator can settle from what is here, whichever way they settle it.",
   "_counts": {
-    "orphan_parents": 130,
-    "decidable": 20,
-    "undecidable": 110,
-    "members_disagree": 107,
+    "orphan_parents": 129,
+    "decidable": 21,
+    "undecidable": 108,
+    "members_disagree": 105,
     "short_codes_only": 3,
     "carries_an_approved_identifier": 0
   },
@@ -138,6 +138,29 @@
       "decidable": true,
       "why": "every member that resolves on a code longer than 2 characters reads Welding (1 of them)",
       "members_say": "Welding"
+    },
+    {
+      "id": "HLTH M1186",
+      "title": "Legal and Ethical Aspects of Health Information",
+      "id_system": "M-ID",
+      "recorded_discipline": "Health",
+      "members": 5,
+      "subject_codes": [
+        "DH",
+        "DMS",
+        "MA"
+      ],
+      "member_disciplines": {
+        "Dental Technology": 1,
+        "Diagnostic Medical Technology": 1,
+        "Health Care Ancillaries": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Diagnostic Medical Technology": 1
+      },
+      "decidable": true,
+      "why": "every member that resolves on a code longer than 2 characters reads Diagnostic Medical Technology (1 of them)",
+      "members_say": "Diagnostic Medical Technology"
     },
     {
       "id": "KINE M2021",
@@ -440,7 +463,7 @@
       "title": "Adaptive Physical Education",
       "id_system": "M-ID",
       "recorded_discipline": "Physical Education Disabled Students",
-      "members": 195,
+      "members": 194,
       "subject_codes": [
         "ES",
         "EXSC",
@@ -647,6 +670,28 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Automotive Technology and Electronics), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
+      "members_say": null
+    },
+    {
+      "id": "RLST M1110",
+      "title": "World Religions",
+      "id_system": "M-ID",
+      "recorded_discipline": "Religious Studies",
+      "members": 11,
+      "subject_codes": [
+        "HUMAN",
+        "PHIL"
+      ],
+      "member_disciplines": {
+        "Humanities": 1,
+        "Philosophy": 1
+      },
+      "member_disciplines_on_long_codes": {
+        "Humanities": 1,
+        "Philosophy": 1
+      },
+      "decidable": false,
+      "why": "the members disagree among themselves (Humanities and Philosophy), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {
@@ -915,28 +960,6 @@
       "members_say": null
     },
     {
-      "id": "RLST M1110",
-      "title": "World Religions",
-      "id_system": "M-ID",
-      "recorded_discipline": "Religious Studies",
-      "members": 10,
-      "subject_codes": [
-        "HUMAN",
-        "PHIL"
-      ],
-      "member_disciplines": {
-        "Humanities": 1,
-        "Philosophy": 1
-      },
-      "member_disciplines_on_long_codes": {
-        "Humanities": 1,
-        "Philosophy": 1
-      },
-      "decidable": false,
-      "why": "the members disagree among themselves (Humanities and Philosophy), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
-      "members_say": null
-    },
-    {
       "id": "THTR M1291",
       "title": "Introduction to Recording and Sound Reinforcement",
       "id_system": "M-ID",
@@ -1010,28 +1033,6 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Health and Public Safety), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
-      "members_say": null
-    },
-    {
-      "id": "DIES M1027",
-      "title": "Manual and Automatic Transmissions, Transaxles and Drive Trains",
-      "id_system": "M-ID",
-      "recorded_discipline": "Diesel Mechanics",
-      "members": 9,
-      "subject_codes": [
-        "AUTO",
-        "CAT"
-      ],
-      "member_disciplines": {
-        "Automotive Technology": 1,
-        "Office Technologies": 1
-      },
-      "member_disciplines_on_long_codes": {
-        "Automotive Technology": 1,
-        "Office Technologies": 1
-      },
-      "decidable": false,
-      "why": "the members disagree among themselves (Automotive Technology and Office Technologies), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {
@@ -1408,32 +1409,6 @@
       },
       "decidable": false,
       "why": "the members disagree among themselves (Health Care Ancillaries and Health Information Technology), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
-      "members_say": null
-    },
-    {
-      "id": "HLTH M1186",
-      "title": "Legal and Ethical Aspects of Health Information",
-      "id_system": "M-ID",
-      "recorded_discipline": "Health",
-      "members": 7,
-      "subject_codes": [
-        "DH",
-        "DMS",
-        "HIT",
-        "MA"
-      ],
-      "member_disciplines": {
-        "Dental Technology": 1,
-        "Diagnostic Medical Technology": 1,
-        "Health Information Technology": 1,
-        "Health Care Ancillaries": 1
-      },
-      "member_disciplines_on_long_codes": {
-        "Diagnostic Medical Technology": 1,
-        "Health Information Technology": 1
-      },
-      "decidable": false,
-      "why": "the members disagree among themselves (Diagnostic Medical Technology and Health Information Technology), so this is a question rather than a correction — a cross-list candidate once the parent is settled",
       "members_say": null
     },
     {

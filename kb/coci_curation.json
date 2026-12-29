@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-28T18:45:46Z",
-  "count": 31333,
+  "_synced_at": "2026-12-29T01:39:04Z",
+  "count": 31376,
   "curations": {
     "ACCT M1110": {
       "cross_listed_disciplines": "Business",
@@ -2903,9 +2903,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ANTH M10CI": {
-      "merge_into": "ANTH M1113",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ANTH M1102",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ANTH M10CN": {
       "merge_into": "ANTH M1114",
@@ -3719,9 +3719,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARAB M10AY": {
-      "merge_into": "RUSS M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ARAB M1006",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ARAB M10AZ": {
       "merge_into": "ARAB M1014",
@@ -3759,14 +3759,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARAB M10BI": {
-      "merge_into": "RUSS M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ARAB M1006",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ARAB M10BJ": {
-      "merge_into": "RUSS M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ARAB M1006",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ARAB M10BK": {
       "merge_into": "ARAB M1014",
@@ -10781,9 +10781,9 @@
       "reviewed_at": "2026-06-12T20:31:51.123456+00:00"
     },
     "ATHL M1018": {
-      "merge_into": "KINE M1002",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
+      "merge_into": "ATHL M1257",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00",
       "unified_title": "Intercollegiate Badminton I (Women)"
     },
     "ATHL M1019": {
@@ -11099,9 +11099,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M10CP": {
-      "merge_into": "KINE M1854",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1150",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10CT": {
       "merge_into": "ATHL M1370",
@@ -11384,9 +11384,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ATHL M10IU": {
-      "merge_into": "KINE M1890",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1444",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10JB": {
       "merge_into": "ATHL M1072",
@@ -11394,14 +11394,14 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M10JD": {
-      "merge_into": "KINE M1610",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M10NT",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10JE": {
-      "merge_into": "KINE M1610",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M10NT",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10JF": {
       "merge_into": "KINE M1028",
@@ -11604,9 +11604,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M10NQ": {
-      "merge_into": "KINE M1312",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1455",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10NR": {
       "merge_into": "ATHL M1455",
@@ -11619,9 +11619,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ATHL M10NT": {
-      "merge_into": "KINE M1610",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Off-Season Training for Women's Intercollegiate Flag Football",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10NU": {
       "merge_into": "ATHL M1131",
@@ -11629,14 +11629,14 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M10NV": {
-      "merge_into": "KINE M1610",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M10NT",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10NW": {
-      "merge_into": "KINE M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1455",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10NX": {
       "merge_into": "ATHL M1418",
@@ -12024,9 +12024,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ATHL M10SX": {
-      "merge_into": "KINE M1890",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1444",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10SY": {
       "merge_into": "ATHL M1436",
@@ -12079,9 +12079,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ATHL M10UB": {
-      "merge_into": "KINE M1854",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1150",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10UC": {
       "merge_into": "ATHL M1399",
@@ -12129,9 +12129,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ATHL M10UQ": {
-      "merge_into": "KINE M1854",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1150",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10UU": {
       "merge_into": "ATHL M1193",
@@ -12184,9 +12184,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M10VK": {
-      "merge_into": "ATHL M1202",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "merge_into": "ATHL M1444",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M10VL": {
       "merge_into": "ATHL M1202",
@@ -12545,9 +12545,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1154": {
-      "merge_into": "KINE M1271",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M11BT",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M1155": {
       "unified_title": "Intercollegiate Swimming I (Men & Women)",
@@ -12575,9 +12575,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M1160": {
-      "merge_into": "KINE M1854",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1150",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M1161": {
       "merge_into": "ATHL M1158",
@@ -13966,14 +13966,14 @@
       "reviewed_at": "2026-07-03T16:02:02.853159+00:00"
     },
     "ATHL M13KJ": {
-      "merge_into": "KINE M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1455",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M13KL": {
-      "merge_into": "KINE M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1455",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M13LI": {
       "merge_into": "ATHL M1139",
@@ -14418,14 +14418,14 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ATHL M14GL": {
-      "merge_into": "KINE M1890",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1444",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATHL M14HC": {
-      "merge_into": "KINE M1890",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1444",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ATXX M1001": {
       "unified_title": "Introduction Flight Attendant Training",
@@ -16518,9 +16518,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M10SP": {
-      "merge_into": "DIES M1027",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "AUTO 130 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "AUTO M10SQ": {
       "merge_into": "DIES M1027",
@@ -22774,14 +22774,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BRDC M10DK": {
-      "merge_into": "JOUR M1016",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE 110",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "BRDC M10DL": {
-      "merge_into": "JOUR M1016",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE 110",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "BRDC M10DN": {
       "merge_into": "BRDC M1042",
@@ -22794,9 +22794,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BRDC M10DP": {
-      "merge_into": "JOUR M1016",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE 110",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "BRDC M10DQ": {
       "merge_into": "BRDC M1006",
@@ -24390,9 +24390,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M1155": {
-      "merge_into": "BSOT M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HTEC M1069",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "BSOT M1168": {
       "unified_title": "Microsoft Excel: Spreadsheet",
@@ -31712,9 +31712,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CDEV M11GU": {
-      "merge_into": "FCSH M1020",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "merge_into": "CDEV M1185",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CDEV M11GZ": {
       "merge_into": "CDEV M1281",
@@ -32677,14 +32677,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CHEM M10CI": {
-      "merge_into": "CHEM M1021",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CHEM 102",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CHEM M10CK": {
-      "merge_into": "CHEM M1021",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CHEM 102",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CHEM M10CP": {
       "merge_into": "CHEM M1021",
@@ -33306,6 +33306,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000018988": {
+      "merge_into": "REAL M1044",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000038984": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33351,10 +33356,20 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000145570": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000149801": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000150779": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000154200": {
       "merge_into": "PEDS M1029",
@@ -33371,6 +33386,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000183131": {
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000187474": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33386,15 +33406,35 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000200940": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000201693": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000214312": {
+      "merge_into": "HUMA M1121",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000221445": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000225166": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000251860": {
+      "merge_into": "EDUC M1045",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000263468": {
       "merge_into": "PEDS M1029",
@@ -33406,15 +33446,30 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000274578": {
+      "merge_into": "AG-EH 104 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000279243": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000279604": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000279611": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000280628": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000288594": {
       "merge_into": "PEDS M1029",
@@ -33425,6 +33480,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000291246": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000292082": {
       "merge_into": "PEDS M1029",
@@ -33461,6 +33521,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000336458": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000338321": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33471,15 +33536,30 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000344848": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000348013": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000351834": {
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000361599": {
+      "merge_into": "DENT M1063",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000367528": {
-      "merge_into": "PEDS M1029",
-      "reviewed_by": "gather-adapt-s726@bot",
-      "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+      "merge_into": "IDST M1016",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000368078": {
       "merge_into": "PEDS M1029",
@@ -33491,15 +33571,40 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000375032": {
+      "merge_into": "EDUC M1045",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000376643": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000376645": {
+      "merge_into": "REAL M1044",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000381079": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000391361": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000391553": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000393100": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000403278": {
       "merge_into": "PEDS M1029",
@@ -33536,6 +33641,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000457418": {
+      "merge_into": "WELD 103 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000459150": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33545,6 +33655,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000468836": {
+      "merge_into": "MUSC M10AE",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000497826": {
       "merge_into": "PEDS M1029",
@@ -33581,6 +33696,16 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000518855": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000522068": {
+      "merge_into": "DENT M1063",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000525109": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33601,6 +33726,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000531903": {
+      "merge_into": "CDEV M1185",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000533359": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33610,6 +33740,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000545258": {
+      "merge_into": "HUMA M1121",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000549508": {
       "merge_into": "PEDS M1029",
@@ -33681,6 +33816,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000555126": {
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000556350": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33695,6 +33835,21 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000559051": {
+      "merge_into": "WELD 103 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000559331": {
+      "merge_into": "CDEV M1185",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000562292": {
+      "merge_into": "ATHL M1150",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000564979": {
       "merge_into": "PEDS M1029",
@@ -33720,6 +33875,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000570763": {
+      "merge_into": "DENT M1063",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000571814": {
       "merge_into": "PEDS M1029",
@@ -33841,6 +34001,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000583046": {
+      "merge_into": "MUSC M10AE",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000583286": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "a curator",
@@ -33871,6 +34036,16 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000594233": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000594235": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000594432": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33896,6 +34071,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000608250": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000611977": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33905,6 +34085,16 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000615945": {
+      "merge_into": "AG-EH 104 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000616514": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000621907": {
       "merge_into": "PEDS M1029",
@@ -33935,6 +34125,21 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000622289": {
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000624701": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000624706": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000625789": {
       "merge_into": "FIRE M1219",
@@ -33976,6 +34181,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000638669": {
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "CN:CCC000640606": {
       "merge_into": "FIRE M1219",
       "reviewed_by": "a curator",
@@ -34005,6 +34215,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000651130": {
+      "merge_into": "REAL M1044",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CN:CCC000654393": {
       "merge_into": "PEDS M1029",
@@ -36822,14 +37037,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COMP M10DT": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1089",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COMP M10DV": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1197",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COMP M10DY": {
       "merge_into": "ITIS M1105",
@@ -39051,9 +39266,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "COUN M1078": {
-      "merge_into": "COUN M1155",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COUN M1088": {
       "merge_into": "HUMA M1057",
@@ -39111,9 +39326,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COUN M10AY": {
-      "merge_into": "CRIM M1016",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ADS 180 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COUN M10BB": {
       "merge_into": "CRIM M1016",
@@ -39212,19 +39427,19 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COUN M10DG": {
-      "merge_into": "ADDS M1166",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ADS 180 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COUN M10DH": {
-      "merge_into": "ADDS M1166",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ADS 180 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COUN M10DJ": {
-      "merge_into": "ADDS M1166",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ADS 180 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COUN M10DM": {
       "merge_into": "ADDS M1015",
@@ -40192,9 +40407,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COUN M1153": {
-      "merge_into": "COUN M1155",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COUN M1155": {
       "unified_title": "College Success: Funding Your University Transfer Plan",
@@ -40202,9 +40417,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COUN M1161": {
-      "merge_into": "COUN M1155",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COUN M1162": {
       "unified_title": "Field Instruction and Seminar 1",
@@ -40514,15 +40729,15 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M1008": {
-      "merge_into": "CRIM M1101",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
+      "merge_into": "CRIM M1007",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00",
       "unified_title": "PC 832 Arrest, Search and Seizure"
     },
     "CRIM M1009": {
-      "merge_into": "CRIM M1004",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CRIM M1010",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CRIM M1010": {
       "unified_title": "Firearms: 832 PC",
@@ -40891,9 +41106,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M10CJ": {
-      "merge_into": "CRIM M1101",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CRIM M1007",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CRIM M10CK": {
       "merge_into": "CRIM M1007",
@@ -40911,9 +41126,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "CRIM M10CN": {
-      "merge_into": "CRIM M1101",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CRIM M1007",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CRIM M10CO": {
       "merge_into": "CRIM M1007",
@@ -40926,9 +41141,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M10CQ": {
-      "merge_into": "CRIM M1010",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CRIM M1007",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CRIM M10CR": {
       "merge_into": "CRIM M1008",
@@ -40951,9 +41166,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M10CV": {
-      "merge_into": "CRIM M1010",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CRIM M1007",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CRIM M10CW": {
       "merge_into": "CRIM M1010",
@@ -41566,9 +41781,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CRIM M10NQ": {
-      "merge_into": "CRIM M1101",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CRIM M1007",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "CRIM M10NS": {
       "merge_into": "CRIM M1417",
@@ -50946,9 +51161,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DENT M10ES": {
-      "merge_into": "DENT M1062",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "DENT M1063",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "DENT M10EU": {
       "merge_into": "DENT M1023",
@@ -53113,9 +53328,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DRAF M10JP": {
-      "merge_into": "INTD M1044",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "INTD M1016",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "DRAF M10JQ": {
       "merge_into": "DRAF M1057",
@@ -57346,9 +57561,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EMST M10JM": {
-      "merge_into": "EMST M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "EMST M1056",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "EMST M10JO": {
       "merge_into": "EMST M1041",
@@ -58537,9 +58752,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M10QD": {
-      "merge_into": "ENGL M1126",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENGL M10DU",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ENGL M10QE": {
       "merge_into": "ENGL M1409",
@@ -59808,9 +60023,9 @@
       "reviewed_at": "2026-05-29T20:41:44.880094+00:00"
     },
     "ENGL M11HW": {
-      "merge_into": "ENGL M1369",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENGL M1293",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ENGL M11HY": {
       "merge_into": "ENGL M1375",
@@ -59988,9 +60203,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENGL M11LU": {
-      "merge_into": "ENGL M1369",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENGL M1293",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ENGL M11LX": {
       "merge_into": "ENGL M1374",
@@ -76177,9 +76392,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHS M10CB": {
-      "merge_into": "KINE M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ATHL M1455",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ETHS M10CD": {
       "merge_into": "KINE M2030",
@@ -79203,9 +79418,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FCSH M1001": {
-      "merge_into": "CDEV M1108",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CDEV M1152",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FCSH M1003": {
       "unified_title": "Admin 2: Personnel and Leadership in Early Childhood Education",
@@ -83060,9 +83275,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "FIRE M11FF": {
-      "merge_into": "FIRE M1317",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FIRE 251 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FIRE M11FH": {
       "merge_into": "FIRE M1061",
@@ -83130,9 +83345,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FIRE M11GV": {
-      "merge_into": "FIRE M1317",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FIRE 251 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FIRE M11GW": {
       "merge_into": "FIRE M1317",
@@ -84022,11 +84237,6 @@
     },
     "FIRE M1386": {
       "unified_title": "Personal Watercraft Rescue Operations",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "FIRE M1388": {
-      "merge_into": "FIRE M1258",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -85245,9 +85455,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "FMS M10AA": {
-      "merge_into": "FTVE M1056",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE M1074",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FMS M10AB": {
       "merge_into": "BRDC M1053",
@@ -85285,9 +85495,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FREN M1032": {
-      "unified_title": "Third Course in Japanese",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FREN M1003",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00",
+      "unified_title": "Third Course in Japanese"
     },
     "FREN M1040": {
       "merge_into": "FREN M1003",
@@ -85576,14 +85787,14 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "FREN M10DQ": {
-      "merge_into": "RUSS M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FREN M1036",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FREN M10DR": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FREN M1003",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FREN M10DS": {
       "merge_into": "FREN M1061",
@@ -85591,9 +85802,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FREN M10DT": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FREN M1003",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FREN M10DU": {
       "merge_into": "FREN M1048",
@@ -85769,9 +85980,7 @@
       "discipline": "Film and Media Studies",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-12-27T13:38:05.298+00:00",
-      "unified_title": "Film Genres",
-      "validated_at": "2026-12-27T13:38:05.298+00:00",
-      "validated_by": "a curator"
+      "unified_title": "Film Genres"
     },
     "FTVE M1076": {
       "merge_into": "FMS M1001",
@@ -85839,9 +86048,9 @@
       "unified_title": "Advanced Sound Recording - Mixing and Mastering"
     },
     "FTVE M1097": {
-      "merge_into": "FTVE M1054",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE 150",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FTVE M10AB": {
       "merge_into": "FTVE M1123",
@@ -86156,9 +86365,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FTVE M10GB": {
-      "merge_into": "JOUR M1016",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE 110",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "FTVE M10GE": {
       "merge_into": "BRDC M1063",
@@ -88239,9 +88448,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "GERM M1013": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "GERM M1001",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "GERM M1018": {
       "merge_into": "GERM M1001",
@@ -88404,9 +88613,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "GERM M10CF": {
-      "merge_into": "RUSS M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "GERM M1016",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "GERM M10CG": {
       "merge_into": "FREN M1061",
@@ -88414,9 +88623,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "GERM M10CH": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "GERM M1001",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "GERO M1004": {
       "unified_title": "Dying and Death",
@@ -89529,9 +89738,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HEIT M10BA": {
-      "merge_into": "HLTH M1186",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HIT 102 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HEIT M10BD": {
       "merge_into": "HLTH M1043",
@@ -90181,9 +90390,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M10EP": {
-      "merge_into": "HIST M1108",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HIST M1107",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HIST M10EQ": {
       "merge_into": "HIST M1108",
@@ -90346,9 +90555,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M10GL": {
-      "merge_into": "HIST M1210",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HIST M10GG",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HIST M10GM": {
       "merge_into": "HIST M1101",
@@ -90356,9 +90565,9 @@
       "reviewed_at": "2026-06-12T19:56:22.170829+00:00"
     },
     "HIST M10GO": {
-      "merge_into": "HIST M1210",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HIST M10GG",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HIST M10GP": {
       "merge_into": "HIST M1210",
@@ -90366,9 +90575,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M10GQ": {
-      "merge_into": "HIST M1210",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HIST M10GG",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HIST M10GR": {
       "merge_into": "ETHS M1012",
@@ -90381,9 +90590,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M10GX": {
-      "merge_into": "HIST M1210",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HIST M10GG",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HIST M10GZ": {
       "merge_into": "HIST M1211",
@@ -92005,9 +92214,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M1060": {
-      "merge_into": "EMST M1042",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HIT 103 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HLTH M1064": {
       "unified_title": "Intro to Therapy and Career Exploration of Rehabilitation",
@@ -92418,9 +92627,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10IN": {
-      "merge_into": "HLTH M1186",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HIT 102 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HLTH M10IO": {
       "merge_into": "HLTH M1187",
@@ -95961,9 +96170,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M10CL": {
-      "merge_into": "HLTH M1052",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HTEC M1019",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HTEC M10CR": {
       "merge_into": "HTEC M1020",
@@ -97063,9 +97272,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HUMA M10JY": {
-      "merge_into": "PHIL M1056",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HUMA M1121",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HUMA M10JZ": {
       "merge_into": "HUMA M1124",
@@ -97078,9 +97287,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HUMA M10KB": {
-      "merge_into": "PHIL M1056",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HUMA M1121",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HUMA M10KD": {
       "merge_into": "ENGL M1234",
@@ -97114,9 +97323,9 @@
       "reviewed_at": "2026-06-25T20:22:01.54349+00:00"
     },
     "HUMA M10KW": {
-      "merge_into": "FTVE M1056",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE M1074",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HUMA M10LA": {
       "merge_into": "HUMA M1120",
@@ -98188,9 +98397,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HVAC M10PO": {
-      "merge_into": "HVAC M1058",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HVAC M1008",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "HVAC M10PP": {
       "merge_into": "HVAC M1107",
@@ -99263,9 +99472,9 @@
       "honors_of": "COUN M1155"
     },
     "IDST M10RR": {
-      "merge_into": "COUN M1155",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "IDST M10RS": {
       "merge_into": "IDST M1201",
@@ -99416,9 +99625,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M10VX": {
-      "merge_into": "COUN M1155",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "IDST M10VY": {
       "merge_into": "LSKL M1005",
@@ -99436,9 +99645,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IDST M10WO": {
-      "merge_into": "COUN M1155",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "IDST M10WT": {
       "merge_into": "LSKL M1008",
@@ -99476,9 +99685,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "IDST M1104": {
-      "merge_into": "LSKL M1020",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "IDST M10VG",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "IDST M1105": {
       "unified_title": "Group Interaction for Students with Disabilities",
@@ -99606,9 +99815,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "IDST M1166": {
-      "merge_into": "COUN M1155",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "COUN M1154",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "IDST M1170": {
       "unified_title": "Human Awareness and Relational Skills 1",
@@ -103453,9 +103662,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INTD M10GG": {
-      "merge_into": "INTD M1044",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "INTD M1016",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "INTD M10GH": {
       "merge_into": "INTD M1050",
@@ -103609,9 +103818,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITAL M1018": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITAL M1026",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITAL M1019": {
       "unified_title": "Introduction to Italian Culture",
@@ -103769,9 +103978,9 @@
       "reviewed_at": "2026-06-12T19:56:28.736083+00:00"
     },
     "ITAL M10CI": {
-      "merge_into": "RUSS M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITAL M1022",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITAL M10CJ": {
       "merge_into": "FREN M1061",
@@ -103779,9 +103988,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITAL M10CK": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITAL M1026",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITAL M10CL": {
       "merge_into": "ITAL M1035",
@@ -103854,9 +104063,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1027": {
-      "merge_into": "ITIS M1003",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS 166",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M1029": {
       "unified_title": "Data Analytics (Advanced Excel and Acccess)",
@@ -103949,9 +104158,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1067": {
-      "merge_into": "ITIS M1445",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1068",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M1068": {
       "unified_title": "Advanced Programming in C++",
@@ -104279,14 +104488,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M10EZ": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1141",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M10FA": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1197",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M10FB": {
       "merge_into": "ITIS M1502",
@@ -104927,9 +105136,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M10OM": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1089",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M10ON": {
       "merge_into": "ITIS M1090",
@@ -104942,24 +105151,24 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M10OQ": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS 171",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M10OR": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1199",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M10OS": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS 172",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M10OT": {
-      "merge_into": "ITIS M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1197",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M10OU": {
       "merge_into": "ITIS M1090",
@@ -105205,9 +105414,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M10SX": {
-      "merge_into": "ITIS M1239",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1113",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M10SY": {
       "merge_into": "MULT M1128",
@@ -105926,9 +106135,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M11CE": {
-      "merge_into": "ITIS M1003",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS 166",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M11CF": {
       "merge_into": "ITIS M1504",
@@ -106484,9 +106693,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M11OQ": {
-      "merge_into": "ITIS M1114",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ITIS M1174",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M11OU": {
       "merge_into": "ITIS M1535",
@@ -107069,9 +107278,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M11YZ": {
-      "merge_into": "BSOT M1209",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HTEC M1069",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "ITIS M11ZA": {
       "merge_into": "ITIS M1605",
@@ -107160,8 +107369,9 @@
     },
     "ITIS M1209": {
       "discipline": "Computer Information Systems",
-      "reviewed_by": "trailcrew-ccr3-s112@bot",
-      "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00",
+      "merge_into": "ITIS 171",
       "unified_title": "Amazon Web Services (AWS) Academy: Introduction to the Cloud"
     },
     "ITIS M1217": {
@@ -109427,9 +109637,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "JAPN M10CN": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "JAPN M1021",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "JAPN M10CP": {
       "honors_of": "JAPN M1015"
@@ -109530,19 +109740,19 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "JAPN M10DX": {
-      "merge_into": "RUSS M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "JAPN M1018",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "JAPN M10DY": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "JAPN M1021",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "JAPN M10DZ": {
-      "merge_into": "FREN M1032",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "JAPN M1021",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "JAPN M10EA": {
       "merge_into": "JAPN M1031",
@@ -112210,9 +112420,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M11CO": {
-      "merge_into": "KINE M1178",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "KINE M1680",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "KINE M11CP": {
       "merge_into": "KINE M1178",
@@ -113320,9 +113530,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M11WX": {
-      "merge_into": "ATHL M1150",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "KINE M1271",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "KINE M11XB": {
       "merge_into": "KINE M1669",
@@ -116014,9 +116224,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M13MZ": {
-      "merge_into": "KINE M1808",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "KINE M1735",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "KINE M13NA": {
       "merge_into": "KINE M1972",
@@ -116279,9 +116489,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M13RW": {
-      "merge_into": "ATHL M1150",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "KINE M1271",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "KINE M13SA": {
       "merge_into": "KINE M1345",
@@ -121712,9 +121922,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MANU M10FP": {
-      "merge_into": "MACH M1063",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MACH M10FO",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MANU M10FR": {
       "merge_into": "MACH M1030",
@@ -122003,9 +122213,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M1042": {
-      "merge_into": "MATH M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1052",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M1048": {
       "unified_title": "College Algebra for STEM with Support",
@@ -122393,9 +122603,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MATH M10HJ": {
-      "merge_into": "MATH M1113",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1190",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M10HM": {
       "merge_into": "MATH M1323",
@@ -122498,9 +122708,9 @@
       "reviewed_at": "2026-06-16T17:23:23.259963+00:00"
     },
     "MATH M10KN": {
-      "merge_into": "MATH M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1084",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M10KT": {
       "merge_into": "MATH M1080",
@@ -122681,14 +122891,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M10OC": {
-      "merge_into": "MATH M1113",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1004",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M10OE": {
-      "merge_into": "MATH M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1175",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M10OJ": {
       "merge_into": "MULT M1335",
@@ -123054,9 +123264,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M10XI": {
-      "merge_into": "MATH M1240",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1231",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M10XK": {
       "merge_into": "MATH M1311",
@@ -123350,9 +123560,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MATH M1163": {
-      "merge_into": "MATH M1113",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1004",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M1165": {
       "unified_title": "Calculus for Life Sciences 1",
@@ -123370,9 +123580,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MATH M1173": {
-      "merge_into": "MATH M1028",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1175",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M1177": {
       "merge_into": "MATH M1014",
@@ -123385,14 +123595,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M1179": {
-      "merge_into": "MATH M1113",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1190",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M1180": {
-      "merge_into": "MATH M1113",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1004",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M1188": {
       "unified_title": "Support for Pathway to Calculus",
@@ -123421,14 +123631,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MATH M11AS": {
-      "merge_into": "MATH M1240",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH M1231",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M11AT": {
-      "merge_into": "MATH M1240",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH 120",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M11AX": {
       "merge_into": "MATH M1240",
@@ -123650,9 +123860,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MATH M11FH": {
-      "merge_into": "MATH M1297",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MATH 110",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MATH M11FI": {
       "merge_into": "MATH M1297",
@@ -126694,9 +126904,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MULT M10ZB": {
-      "merge_into": "FTVE M1013",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE 115",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MULT M10ZC": {
       "merge_into": "MULT M1159",
@@ -127232,9 +127442,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSC M10AE": {
-      "merge_into": "MUSC M1002",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Intermediate Pro Tools",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MUSC M10AF": {
       "merge_into": "MUSC M1009",
@@ -127593,9 +127803,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M10BO": {
-      "merge_into": "MUSC M1002",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MUSC M10AE",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MUSI M10BP": {
       "merge_into": "MUSC M1027",
@@ -128133,9 +128343,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M10TK": {
-      "merge_into": "MUSI M1117",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MUSI M1470",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MUSI M10TL": {
       "merge_into": "MUSI M1140",
@@ -128438,9 +128648,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M10ZQ": {
-      "merge_into": "MUSI M1117",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MUSI M1470",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MUSI M10ZY": {
       "merge_into": "MUSI M1603",
@@ -128503,9 +128713,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MUSI M1139": {
-      "merge_into": "MUSI M1117",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MUSI M1379",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MUSI M1140": {
       "unified_title": "Beginning Band Instruments: Woodwind",
@@ -128568,9 +128778,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "MUSI M11AA": {
-      "merge_into": "MUSI M1470",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MUSI M1117",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MUSI M11AB": {
       "merge_into": "MUSI M1553",
@@ -129984,6 +130194,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "MUSI M12KN": {
+      "merge_into": "MUSC M10AE",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
     "MUSI M12KO": {
       "merge_into": "THTR M1291",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -130135,9 +130350,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MUSI M12PH": {
-      "merge_into": "PHO M1003",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "MUSC M10CI",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "MUSI M12PK": {
       "merge_into": "MUSI M1626",
@@ -132032,9 +132247,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M10EW": {
-      "merge_into": "NRSR M1010",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "NRSR M1100",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "NRSR M10EX": {
       "merge_into": "NRSR M1010",
@@ -133999,9 +134214,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "NRSR M11OM": {
-      "merge_into": "NRSR M1081",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "NRSR M1057",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "NRSR M11ON": {
       "merge_into": "NRSR M1177",
@@ -136020,15 +136235,10 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "PARA M1042": {
-      "merge_into": "LEGL M1030",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "PARA M1043": {
-      "merge_into": "LEGL M1030",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PARA M1042",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "PARA M1046": {
       "unified_title": "Landlord Tenant Law",
@@ -136426,9 +136636,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PARA M10GK": {
-      "merge_into": "LEGL M1030",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PARA M1042",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "PARA M10GQ": {
       "merge_into": "PARA M1047",
@@ -137770,9 +137980,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHIL M10FQ": {
-      "merge_into": "PHIL M1056",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "RLST M1110",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "PHIL M10FS": {
       "honors_of": "HUMA M1125"
@@ -139832,9 +140042,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PHYS M1023": {
-      "merge_into": "ASTR M1004",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PHYS M1022",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "PHYS M1024": {
       "unified_title": "Descriptive Physics in the Laboratory",
@@ -139842,9 +140052,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PHYS M1025": {
-      "merge_into": "ASTR M1004",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PHYS M1022",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "PHYS M1036": {
       "unified_title": "The Ideas and Events of Physics",
@@ -142785,9 +142995,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PUBS M10OA": {
-      "merge_into": "FIRE M1317",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FIRE 251 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "PUBS M10OG": {
       "merge_into": "FIRE M1133",
@@ -142943,6 +143153,11 @@
       "merge_into": "ENVS M1106",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "PUBS M10RG": {
+      "merge_into": "FIRE M1388",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "PUBS M10RK": {
       "merge_into": "CRIM M1310",
@@ -143822,9 +144037,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "RADT M10MZ": {
-      "merge_into": "RADT M1046",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "RADT M1015",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "RADT M10NA": {
       "merge_into": "RADT M1075",
@@ -144384,14 +144599,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "REAL M10AJ": {
-      "merge_into": "REAL M1036",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "merge_into": "REAL M1043",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "REAL M10AT": {
-      "merge_into": "REAL M1012",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "REAL M1044",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "REAL M10AW": {
       "merge_into": "REAL M1019",
@@ -144489,9 +144704,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "REAL M10BU": {
-      "merge_into": "REAL M1012",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "REAL M1044",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "REAL M10BV": {
       "merge_into": "REAL M1021",
@@ -144654,9 +144869,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "REAL M10EC": {
-      "merge_into": "REAL M1044",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "LEGL M1030",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "REAL M10ED": {
       "merge_into": "REAL M1030",
@@ -144795,9 +145010,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "RECR M10AB": {
-      "merge_into": "RECR M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "EDUC M1045",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "RECR M10AC": {
       "merge_into": "RECR M1005",
@@ -144885,14 +145100,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "RECR M10BE": {
-      "merge_into": "RECR M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "EDUC M1045",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "RECR M10BF": {
-      "merge_into": "RECR M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "EDUC M1045",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "RECR M10BI": {
       "merge_into": "RECR M1006",
@@ -145983,9 +146198,10 @@
       "unified_title": "First Course in Russian"
     },
     "RUSS M1005": {
-      "unified_title": "Second Course in Russian",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "RUSS M1007",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00",
+      "unified_title": "Second Course in Russian"
     },
     "RUSS M1006": {
       "merge_into": "RUSS M1002",
@@ -146181,9 +146397,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "RUSS M10BH": {
-      "merge_into": "RUSS M1005",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "RUSS M1007",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "RUSS M10BI": {
       "merge_into": "RUSS M1016",
@@ -149621,9 +149837,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "TH M10AK": {
-      "merge_into": "FTVE M1101",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "FTVE 100",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "THAR M10AA": {
       "merge_into": "THES M1019",
@@ -151209,9 +151425,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "THTR M1190": {
-      "merge_into": "THTR M1037",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENGL M1330",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "THTR M11AA": {
       "merge_into": "MUSI M1229",
@@ -154674,14 +154890,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10IA": {
-      "merge_into": "WELD M1037",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "WELD 103 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "WELD M10IB": {
-      "merge_into": "WELD M1037",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "WELD 103 X",
+      "reviewed_by": "two-course-moves-s880@bot",
+      "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "WELD M10IC": {
       "merge_into": "WELD M1140",

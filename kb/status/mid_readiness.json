@@ -6,7 +6,7 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-28 18:47",
+  "members": "unified_courses_members.js generated 2026-12-29 01:41",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
@@ -20,8 +20,23 @@
   "outcomes_stale_mids": 0
  },
  "folds_not_applied": {
-  "n": 0,
-  "examples": []
+  "n": 2,
+  "examples": [
+   {
+    "college": "Chabot College",
+    "course": "HIT 46",
+    "from_mid": "HLTH M1186",
+    "target": "HIT 102 X",
+    "why": "the course is no longer under HLTH M1186"
+   },
+   {
+    "college": "Cypress College",
+    "course": "MATH 126 C",
+    "from_mid": "MATH M1297",
+    "target": "MATH 110",
+    "why": "the course is no longer under MATH M1297"
+   }
+  ]
  },
  "scopes": {
   "aed": {

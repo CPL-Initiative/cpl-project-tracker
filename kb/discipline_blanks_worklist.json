@@ -3,17 +3,17 @@
   "_generated_by": "kb/_build_discipline_blanks_worklist.py",
   "_read_this_first": "`corroboration` is the column that matters. Where it says none, or a single row, there is nothing in the payload to check a proposed discipline against — that is why these are here.",
   "_counts": {
-    "blank_after_fill": 79,
+    "blank_after_fill": 78,
     "subject_codes": 42,
     "codes_with_no_corroboration": 31,
-    "codes_corroborated_by_one_row": 5,
+    "codes_corroborated_by_one_row": 4,
     "filled_from_the_subject_map": 0,
     "filled_from_the_identifier_reference": 0
   },
   "subjects": [
     {
       "subj4": "ADS",
-      "identities_blank": 11,
+      "identities_blank": 10,
       "ids": [
         "ADS 140 X",
         "ADS 130 X",
@@ -21,7 +21,6 @@
         "ADS 190 X",
         "ADS 120 X",
         "ADS 160 X",
-        "ADS 180 X",
         "ADS 170 X",
         "ADS 210 X",
         "ADS 195 X",
@@ -34,16 +33,15 @@
         "Co-occurring Disorders",
         "Basic Counseling Skills",
         "Law and Ethics",
-        "Family and Addiction",
         "Case Management",
         "Addiction Studies Internship Seminar",
         "Diverse Populations",
         "Field Work/Internship in Addiction Studies"
       ],
-      "same_prefix_identities": 1,
+      "same_prefix_identities": 2,
       "they_are_filed_under": "Counseling",
-      "how_many_agree": 1,
-      "corroboration": "a single row, which is not a vote"
+      "how_many_agree": 2,
+      "corroboration": "2 of 2 identities"
     },
     {
       "subj4": "HOSP",
@@ -113,14 +111,14 @@
       "subj4": "AG-EH",
       "identities_blank": 3,
       "ids": [
+        "AG-EH 104 X",
         "AG-EH 108 108 L",
-        "AG-EH 112 112 L",
-        "AG-EH 104 X"
+        "AG-EH 112 112 L"
       ],
       "titles": [
+        "Introduction to Environmental Horticulture",
         "Plant Materials and Usage I",
-        "Plant Materials and Usage II",
-        "Introduction to Environmental Horticulture"
+        "Plant Materials and Usage II"
       ],
       "same_prefix_identities": 7,
       "they_are_filed_under": "Ornamental Horticulture",

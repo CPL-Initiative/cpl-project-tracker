@@ -12,15 +12,15 @@
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
-"sha256":"9e3ec956240bccb58e1ec494ff8313f96d83e196c93d46901d2d3c3eb58df7c6"
+"sha256":"69b44fffcd3264c7e252b388b2e3efd834570c002b6a2bd6deb4470d99f62e56"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"dcc3642866ea39823bf0388bac2d058fc0d078f6dfed3c75ea6c00d9706b17a9"
+"sha256":"6d1b70840e020ccebe3b4f93f4b2d5780f0c03bab17b32494498ce8b529bb4d3"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"1002ee3c5e3a266ef97a1183b0351b5e305b6b326d4fd82c510b5367eb48e677"
+"sha256":"6299ae894a4f96916c5641f7e9feeacf21f7331d75c05d80a0f8f3ba59319f7c"
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
@@ -11179,7 +11179,7 @@
 "Shasta College",
 "CCC000367528",
 [
-"PEDS M1029"
+"IDST M1016"
 ]
 ]
 ],

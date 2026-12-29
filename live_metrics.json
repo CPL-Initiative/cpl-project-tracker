@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-28T18:43:39.131Z",
+  "scraped_at": "2026-12-29T01:25:18.508Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -533,14 +533,14 @@
         },
         {
           "college": "Cypress College",
-          "students": 642,
+          "students": 643,
           "units": 2323.5,
-          "avgUnits": 3.619158878504673,
+          "avgUnits": 3.6135303265940903,
           "transcriptionRate": 5.6,
-          "avgTranscribed": 0.20404984423676012,
+          "avgTranscribed": 0.20373250388802489,
           "criteriaMetCount": 1,
           "militaryStudents": 387,
-          "nonMilitaryStudents": 255,
+          "nonMilitaryStudents": 256,
           "apprenticeStudents": 1,
           "savings": 3130342.5,
           "yearImpact": 12547062,
@@ -1772,7 +1772,7 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,875",
+      "value": "64,876",
       "breakdowns": [
         {
           "label": "Military",
@@ -1780,7 +1780,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "29,359"
+          "value": "29,360"
         },
         {
           "label": "Apprentice",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64875,
+    "Students": 64876,
     "Units": 316843.4,
     "TranscribedUnits": 153922.65000000002,
     "Savings": 486176777.75,
     "YearImpact": 1984133498.6499999,
     "MilitaryStudents": 35649,
-    "NonMilitaryStudents": 29359,
+    "NonMilitaryStudents": 29360,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.8839059730250485,
-    "TranscribedAverage": 2.372603468208093
+    "AverageUnits": 4.883830692397805,
+    "TranscribedAverage": 2.3725668968493747
   }
 }
