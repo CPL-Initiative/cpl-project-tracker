@@ -224,7 +224,8 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   const tick = async (t) => { const l = [...side(p).querySelectorAll(".cplpy-ticks label")].find((x) => t.test(txt(x))), b = l.querySelector("input"); b.checked = !b.checked; b.dispatchEvent(new p.w.Event("change", { bubbles: true })); await p.settle(); return b; };
   check("(e) nothing is counted before a student says anything", p.root.querySelector(".cplpy-have .left").hidden && !marked());
   await click(p, word(p, "Add what you have"));
-  check("⭐ (e) the list opens beside the courses, its count over it", !!side(p) && have() === "5courses left", have());
+  const rest = () => txt(p.root.querySelector(".cplpy-have .rest"));
+  check("⭐ (e) the list opens beside the courses, its count over it", !!side(p) && have() === "5courses left" && !/approved/.test(rest()), [have(), rest()]);
   check("⭐ (e) each credential once, with the courses it matches here", [...side(p).querySelectorAll(".cplpy-ticks label")].map(txt).join("|") === "OSHA 30Matches 2 courses here|CLEP College MathematicsMatches MAT 5", [...side(p).querySelectorAll(".cplpy-ticks label")].map(txt));
   await tick(/OSHA 30/);
   check("⭐ (e) one credential marks every course it earns, and the count follows", marked() === "WEL 10,WEL 20" && have() === "3courses left", [marked(), have()]);
@@ -236,7 +237,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   await (async () => { pick.value = "ENG 2"; await click(p, word(p, "Add", side(p))); })();
   check("⭐ (e) a second of the same choice takes no required course off the count", have() === "2courses left", have());
   check("⭐ (e) credit from another college is marked Planned, and sends the student to the college until then", /^Planned Ask your college to review it\.$/.test(txt(side(p).querySelector(".cplpy-far"))), txt(side(p).querySelector(".cplpy-far")));
-  check("(e) the list says who decides, and the count says what is left", /Your college decides each one\./.test(txt(side(p))) && /^2 required/.test(txt(p.root.querySelector(".cplpy-have .rest"))), [txt(side(p)).slice(0, 200), txt(p.root.querySelector(".cplpy-have .rest"))]);
+  check("(e) the list says who decides, and the count says what is left", /Your college decides each one\./.test(txt(side(p))) && /^once your credit is approved\. 2 required/.test(rest()), [txt(side(p)).slice(0, 200), rest()]);
   await click(p, word(p, "Done", side(p)));
   check("(e) the list closes and the marks stay", !side(p) && /WEL 10,WEL 20/.test(marked()) && have() === "2courses left", [marked(), have()]);
   await click(p, parts(p).stops[1]);
@@ -246,6 +247,9 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   p.w.location.hash = at(NORCO, "50003"); await V.tick(20); await p.settle();
   await click(p, word(p, "Clear"));
   check("⭐ (e) Clear takes every mark away", !marked() && p.root.querySelector(".cplpy-have .left").hidden, [marked(), have()]);
+  await click(p, word(p, "Add what you have"));
+  side(p).querySelector("select").value = "WEL 10"; await click(p, word(p, "Add", side(p)));
+  check("(e) a course finished there waits on nobody, and the count says no more", marked() === "WEL 10" && !p.root.querySelector(".cplpy-have .left").hidden && !/approved/.test(rest()), [marked(), have(), rest()]);
   check("⭐ (e) nothing is stored in the browser, and every read is a read", !Object.keys(p.local).length && !Object.keys(p.per).some((k) => /tick|mine|have/i.test(k)) && !JSON.stringify([p.local, p.per]).match(/OSHA|WEL 10|ENG 1/) && p.asked.every((a) => a.method === "GET" && !a.body), [p.local, p.per, p.asked.filter((a) => a.method !== "GET")]);
   check("⭐ (e) and none of it names what the student ticked", p.asked.slice(sent).every((a) => !/OSHA|CLEP/i.test(decodeURIComponent(a.url))), p.asked.slice(sent).map((a) => a.url));
   p.w.close();

@@ -774,11 +774,13 @@
     if (on) {
       now.count.appendChild(el("b", null, num(l.n)));
       now.count.appendChild(document.createTextNode(l.n === 1 ? "course left" : "courses left"));
+      // The count takes for granted that the college credits what is ticked. A course finished there needs no such word.
+      if (t.groups.length) now.rest.appendChild(document.createTextNode("once your credit is approved" + (l.rest ? ". " : "")));
       if (l.rest) now.rest.appendChild(el("span", "more", l.rest));
     }
     now.rest.hidden = !now.rest.firstChild;
     if (now.adding) now.box.style.setProperty("--cplpy-top", now.have.offsetHeight + "px");
-    if (tell) now.live.textContent = many(l.n, "course") + " left " + l.goal + ".";
+    if (tell) now.live.textContent = many(l.n, "course") + " left " + l.goal + (t.groups.length ? " once your credit is approved" : "") + ".";
     if (now.drawn && k.said) k.said();
     Array.prototype.forEach.call(now.main.querySelectorAll("[data-code]"), function (li) {
       var c = li._row || { code: li.getAttribute("data-code") }, yes = !!met(c, g), chips = li.querySelector(".cplpw-rchips"), mark = li.querySelector(".cplpw-rgot");
@@ -867,7 +869,7 @@
   }
   function before(add, k, h, s) {
     var cards = h ? ways(h.ways) : schoolCards(k, s.school || schoolCredit(k.rec));
-    add(h2("Before college"), big(h ? h.lead : k.student ? "Tick the class you took."
+    add(h2("Before college"), big(h ? h.lead : k.student ? "Tick the class you took. It can earn credit at " + k.rec.college + "."
       : "High school and adult school classes that earn credit here."));
     add(cards, opening(k, h && h.opening));
   }

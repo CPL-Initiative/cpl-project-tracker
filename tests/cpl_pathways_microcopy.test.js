@@ -9,7 +9,9 @@
 //   (c) a cut sentence that comes back in the page's files;
 //   (d) a short name typed in small letters that titles its page as a word: POST, never Post, once the credentials that
 //       carry it are read, and never in a word of another meaning (Post tensioning);
-//   (e) a heading the catalog ends in a colon, read with a comma after it.
+//   (e) a heading the catalog ends in a colon, read with a comma after it;
+//   (f) a cut that goes too far: Before college says that the class can earn credit, and where. (That the courses left
+//       wait on the college's approval is held by tests/cpl_pathways_way.test.js.)
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_microcopy.test.js`).
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -124,6 +126,14 @@ const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.t
   await p.settle();
   const said = txt(p.root.querySelector(".grp"));
   check("(e) a heading that ends in a colon keeps it out of the course's line", said === "Requirements for the Certificate of Achievement (CA), all of these", said);
+  p.w.close();
+
+  // (f) the two lines that change what a student does next, back in their short form (2026-12-29)
+  const HS = V.record("Cerritos College", "41001", "Welding", "Certificate of Achievement", [V.all("Required", [V.course("FIR 1", 3)])], { "FIR 1": { here: V.earns("Baldy View Regional Occupational Program Firefighting Technology", "MAPCXH-1", "Credit by Exam") } });
+  p = await V.open({ hash: CERR + "/record/41001/before/public", records: { "Cerritos College|41001": HS } });
+  await p.settle();
+  const lead = txt(p.root.querySelector(".cplpy-main .cplpf-big"));
+  check("(f) Before college says what the class can earn, and where", lead === "Tick the class you took. It can earn credit at Cerritos College.", lead);
   p.w.close();
 
   let bad = 0;

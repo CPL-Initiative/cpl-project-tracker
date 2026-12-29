@@ -71,7 +71,7 @@ const COUNTS = [
   check("(c) no page is offered for a question that names none, and the field is empty again", p.strip().querySelector(".cplpf-goffer").hidden && p.strip().querySelector("input").value === "");
   await p.ask("I have an OSHA 30 card and want to go to Cerritos College");
   const offer = p.strip().querySelector(".cplpf-goffer"), way = offer.querySelector("button");
-  check("⭐ (c) one that names a credential and a college stays too, and offers the page that fits", p.at() === "#cpl-pathways/college/Norco%20College" && !offer.hidden && txt(way) === "See where it counts" && /^You said: \u201cI have an OSHA 30 card/.test(txt(offer)), txt(offer));
+  check("⭐ (c) one that names a credential and a college stays too, and offers the page that fits", p.at() === "#cpl-pathways/college/Norco%20College" && !offer.hidden && txt(way) === "See where OSHA 30 counts at Cerritos College" && /^You said: \u201cI have an OSHA 30 card/.test(txt(offer)), txt(offer));
   way.click(); await p.settle(); await p.settle();
   check("⭐ (c) which opens it", p.at() === "#cpl-pathways/college/Cerritos%20College/search/OSHA%2030", p.at());
   check("(c) and the offer is spent", p.strip().querySelector(".cplpf-goffer").hidden, txt(p.strip()));
