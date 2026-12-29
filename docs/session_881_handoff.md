@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 588 (Dec 29, 21:57Z)
+
+- **#5801 (broken letters) is ready for review:** the generated-files check says all current, 33 of 35 Python tests pass here, the two long ones run alone (job `bq0rt8z5u`) and in its own checks. Job `bv7nyzjo3` posts the Ready line for COBIx on `542f13cc1f` once `test` is green. **Then:** COBIx, the merge, the `.apply` pull request (`file=kb/migrations/2026-12-29_s880_outcome_letters.sql`, `name=outcome_letters_s880`), the receipt's `applied` and one live read (no `â€` left in `course_outcomes`), one line to Sam.
+- Free worktrees: `verify`, `links`, `ladders`. Round 14 may take `plan` only after #5801 has merged; give it `links` instead (change the path in the brief first).
+
 ## NEWEST STATE, 587 (Dec 29, 21:53Z)
 
 - **#5800 (College Collections' words): COBIx says No blockers on `572cc4774d`** (comment 8201068962), all 41 page tests green there. Its helper was told to push nothing more, make the before and after pictures and report. **Then:** look at the pictures, send them to Sam, mark it ready. **A follow-up of mine, small:** in `commons_front.js` four links still open the old view (`#coci-lookup/courses`: the *M-ID card … is in Courses* line and the `foldretire`, `foldlook`, `misfile` jobs, about lines 1135 to 1158); point them at `#commons/lists/courses` after checking that it opens the same card; keep the failed count's `error_class` as that line's hover.
