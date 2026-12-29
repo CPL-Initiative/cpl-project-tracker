@@ -1,0 +1,30 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), third round: Glendale Community College, second read. The first read (run 52430618297) found that the catalog's list shows 20 of its 259 programs a page, and that its opening page offers the whole 2026-2027 catalog as one PDF (Download Catalog as PDF, made November 18, 2026). This read prints that PDF, line for line, so the college's site is asked nothing more than it has to be: each of the 41 is judged against the whole text and against a program printed under a new title. One load and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "Glendale Community College",
+ "outside_hosts": {
+  "amazonaws.com": "Coursedog's public bucket for generated catalog PDFs (coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com), linked from the catalog's opening page as Download Catalog as PDF."
+ },
+ "questions": {
+  "own_page": "Whether the catalog prints the program: its heading, its award, its requirement list with units, its outcomes, and the page; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "delay_ms": 12000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf",
+   "why": "the catalog, whole"
+  }
+ ],
+ "pdf_span": [
+  1,
+  1000
+ ],
+ "pdf_page_cap": 1000,
+ "pdf_unfolded": true
+}
