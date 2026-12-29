@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 368 (Dec 29, 06:24Z): #5725 MERGED BEFORE THE SITE BUILD; THE CATALOG'S COLUMN IS LIVE; THE PROGRAM PAGES ARE #5727
+
+- **#5725 merged 06:22:42Z**, before tonight's site build started (at 06:24Z none had begun; the cron is 06:17Z and often late). That build publishes the 78 descriptions. When it has ended: `python3 scratchpad/stale/shown.py` for the count, then REAL M1044, LEGL M1030 and ASTR M1004 on the live site, then one line to Sam (and that 8 courses fall back to a college's own text). If no build has started by 07:15Z: `scratchpad/build_when_idle.sh`.
+- **The Catalog's last column is live and seen 06:24Z:** no word cut at 390, 768, 1,024, 1,280 and 1,440 pixels. Told to Sam. Worktree `links` is free of #5724.
+- **#5727** (program pages for the 57, head `2265b74a5592ded3a757d05e7aa6e25622b536e2`, low-risk, ready; 28 test files pass; subscribed). After its merge **and** the load of the 13: the display step for every program, then a live look at two new pages.
+- **The load of the 13** (run 52463396711) still queued at 06:24Z; `scratchpad/missing4/wait_load.sh` waits in the background up to 42 minutes and prints the receipt.
+- #5726 (one *Ask Sierra*) is in its tests.
+
 ## NEWEST STATE, 367 (Dec 29, 06:23Z): #5725 IS READY; THE PROGRAM PAGES ARE BUILT, THEIR TESTS RUN
 
 - **#5725** (drafted descriptions) went from draft to ready at 06:22Z with every check green, because tonight's site build had not started: it merges by itself, and that build then publishes it. If the build starts first and the pull request reads `dirty`, see block 364 for the mend. After the build: the live look (REAL M1044, LEGL M1030, ASTR M1004) and one line to Sam.
