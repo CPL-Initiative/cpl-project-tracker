@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 474 (Dec 29, 15:54Z)
+
+- **Running in the background, each says when it is done:** the nine loads (`$S/rl/chain.sh`), the Ready lines for #5749 and #5766, the wait for #5765 on the site (`$S/sister/wait_live.sh`), the label measure (`$S/labels/measure.py` → `m.log`: labels by college, the ones that carry another course's code, a label alone, two numbers, a small letter after a space).
+- **The label rule's place in the code:** a third step in `settle_lists` (`kb/_course_outcomes_headings.py`), after `buttons` and before `_ends_joined`: `_labels_off(row)`, on outcomes and groups only, never on objectives; its record under a new key `labels_off` (add it to `RECORD_KEYS`), read by the loader's report beside `page_words` (`kb/_course_outcomes_load.py` lines 584, 703, 821). `_course_outcomes_read.py` takes the rule from the module, so no parser fingerprint moves. The live repair: `kb/_outcome_labels_fix.py`, after the shape of `_outcome_rows_fix.py`, tested on a private PostgreSQL as `$S/sisk/pgtest.sh` does.
+- **Asked of Sam at the end of this turn:** the two-part question (the two new CPL Pathways pages with about $3 of scoring; the 277 groups of courses).
+
 ## NEWEST STATE, 473 (Dec 29, 15:52Z)
 
 - **#5766 is open: the Siskiyous repair with its read** (head `f5a73648a6`, high risk; a background script posts the Ready line when `test` is green). Both SQL files ran on a private PostgreSQL holding the same 401 rows (`$S/sisk/pgtest.sh`): 11 updated, 2 deleted, a second run refused, the undo exact. **Its merge applies it** (`.apply` is in it). Then: read back (13 rows), `applied` on its receipt, the load `host=siskiyous slugs=college_of_the_siskiyous`, 30 more courses, a line to Sam with the true number (13 lists on 12 pages).
