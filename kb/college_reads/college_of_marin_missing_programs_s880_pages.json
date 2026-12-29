@@ -1,0 +1,74 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): College of Marin's 26 active programs with no catalog record. The first two reads (runs 52505372624 and 52506587167) printed the catalog's lists. Three of the 26 print: Automotive Master Repair Technician A.S. (03382), Physical Sciences A.S. (19787) and the Cal-GETC certificate (45592). This read prints their pages. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of Marin",
+ "questions": {
+  "degree": "The requirements, units and outcomes each degree's page prints, line for line.",
+  "getc": "What the catalog says of its Cal-GETC certificate, and each area of the pattern with its courses."
+ },
+ "keywords": [
+  "Total",
+  "Units",
+  "Outcomes"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "College of Marin's own 2026-2027 catalog (marin.elumenapp.com), served by its catalog vendor's API (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "degree"
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+   "why": "03382: Automotive Master Repair Technician A.S., its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "degree"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit?tenant=marin.elumenapp.com",
+   "why": "03382: Automotive Master Repair Technician A.S., the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "degree"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,physical-science-degree?tenant=marin.elumenapp.com",
+   "why": "19787: Physical Sciences A.S., the content call of the page the first read printed",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "getc"
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/calgetc",
+   "why": "45592: the Cal-GETC page, with the address of its 2026-2027 Course List",
+   "capture_view": true,
+   "links": "GETC|Course List",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "getc"
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+   "why": "45592: the page that prints \"Certificate of Achievement, Cal-GETC\"",
+   "capture_view": true,
+   "links": "GETC",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "getc"
+   ],
+   "url": "https://ss.marin.edu/sites/default/files/documents/Cal-GETC%20Worksheet%20COM%202026-2027%20Final%20Fillable.pdf",
+   "why": "45592: the 2026-2027 Cal-GETC course list both pages link: its areas and their courses",
+   "capture_view": true
+  }
+ ]
+}
