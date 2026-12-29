@@ -1,0 +1,1927 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "sdccd",
+ "load_run": "52536923440",
+ "reads": [
+  "kb/course_outcomes/sdccd/read_43566273142_p1of4.json",
+  "kb/course_outcomes/sdccd/read_43566273142_p2of4.json",
+  "kb/course_outcomes/sdccd/read_43566273142_p3of4.json",
+  "kb/course_outcomes/sdccd/read_43566273142_p4of4.json"
+ ],
+ "kind": "slo",
+ "held_back": 2532,
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 2382,
+ "inserted": 155,
+ "kept": 2227,
+ "skipped": 138,
+ "skipped_rows": [
+  {
+   "course_code": "AAPI 124",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20839,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 106",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18068,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 208B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16932,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 212",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16822,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CACM 221",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20313,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CBTE 151",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16638,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHIC 250",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13734,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHIL 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17056,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHIL 193",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16970,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 180B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16637,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DIES 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13489,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DRAM 127",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17333,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DRAM 153",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19974,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DSGN 216A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17039,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ELDT 225",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20352,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EMGM 50A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 21025,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EXSC 234B",
+   "status": null,
+   "shape": "none",
+   "course_id": 13853,
+   "why": "the outline answered HTTP nothing, so nothing was read"
+  },
+  {
+   "course_code": "EXSC 251",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20459,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 18 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EXSC 393A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18729,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FACD 171",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17622,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIPT 322F",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12483,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIPT 324E",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20443,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 14 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIPT 332E",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12484,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FJMP 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17094,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FJMP 124",
+   "status": 200,
+   "shape": "none",
+   "course_id": 15009,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FJMP 242B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 15014,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HOSP 190",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18709,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "INWT 125",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17083,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "INWT 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17178,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MFET 215L",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20440,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAIS 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20462,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAIS 240",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20466,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NRSE 108",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17016,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PHIL 290",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13991,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "POLI 205",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19884,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 410",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17862,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 430",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18061,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 15 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 450",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18062,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 470",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18063,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 490",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17867,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 304",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19763,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 322",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19770,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 93",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19766,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SOCO 410",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18081,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 202A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16206,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 207A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13119,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AUDI 201",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17886,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AUTO 180T",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17901,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CACM 270",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17198,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHIL 120",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16969,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHIL 163",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20378,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DRAM 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19934,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DRAM 128",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17710,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DSGN 216B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17164,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ELDT 225L",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6247,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 14 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 402",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20381,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 14 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EXSC 144D",
+   "status": 200,
+   "shape": "none",
+   "course_id": 15204,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FACD 172",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17623,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FERM 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17904,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIPT 332A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12485,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FJMP 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": 15008,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FJMP 134",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19970,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HOSP 112",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18598,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HOSP 162",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18599,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HOSP 270",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20174,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MFET 107D",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13195,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MFET 114",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13609,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MFET 205",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13608,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSC 220B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 14740,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAIS 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20463,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAIS 260",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17743,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NRSE 206",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16675,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PADM 270",
+   "status": 200,
+   "shape": "none",
+   "course_id": 21112,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 415",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17863,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 435",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18588,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 455",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17871,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 475",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18064,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 310",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19765,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 90",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18732,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 94",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19768,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SERV 277E",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16197,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARAB 201A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17388,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 179A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 10889,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 202B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16491,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 207B",
+   "status": 200,
+   "shape": "none",
+   "course_id": 12809,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "AUDI 204",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17883,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHIC 140",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13711,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CMGT 115",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19941,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CRES 276",
+   "status": 200,
+   "shape": "none",
+   "course_id": 8491,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DSGN 216C",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17165,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "EXSC 292A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16820,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FACD 100F",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18640,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FACD 173",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18634,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FERM 140",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17905,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HUMS 121",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11812,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MATH 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20695,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 22 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MFET 107G",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20411,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAIS 200",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20464,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PADM 420",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17864,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 401",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17816,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 20 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 420",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17865,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 440",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17870,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 15 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 460",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17873,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 480",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18065,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 312",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19767,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 91",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19762,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 95",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19771,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 104",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13877,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 156A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 10229,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ARTF 208A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16933,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CHIL 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16968,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 13 objective(s) load as their own row"
+  },
+  {
+   "course_code": "COMS 290",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20545,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANC 180A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16636,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DRAM 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": 14509,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DSGN 122",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20314,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGL 238",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11973,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FACD 170",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17608,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FACD 174",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18651,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FERM 110",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17902,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIPT 332D",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20414,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FJMP 142",
+   "status": 200,
+   "shape": "none",
+   "course_id": 15042,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FJMP 242A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 15013,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "GEOL 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18657,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 9 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HUMS 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11809,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HUMS 122",
+   "status": 200,
+   "shape": "none",
+   "course_id": 11814,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MFET 107H",
+   "status": 200,
+   "shape": "none",
+   "course_id": 13626,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MFET 215",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20439,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 10 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSI 248A",
+   "status": 200,
+   "shape": "none",
+   "course_id": 20163,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "NAIS 220",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17716,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 405",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17860,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 425",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17866,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 21 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 445",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17869,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 465",
+   "status": 200,
+   "shape": "none",
+   "course_id": 17874,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSMA 485",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18066,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 302",
+   "status": 200,
+   "shape": "none",
+   "course_id": 18731,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 320",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19769,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SDGE 92",
+   "status": 200,
+   "shape": "none",
+   "course_id": 19764,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "SERV 277C",
+   "status": 200,
+   "shape": "none",
+   "course_id": 16168,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 193120,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 195"
+  },
+  {
+   "id": 193121,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 211"
+  },
+  {
+   "id": 193124,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 103C"
+  },
+  {
+   "id": 193125,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 104C"
+  },
+  {
+   "id": 193131,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 250"
+  },
+  {
+   "id": 193221,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CISC 450"
+  },
+  {
+   "id": 193234,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 410"
+  },
+  {
+   "id": 193235,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 450"
+  },
+  {
+   "id": 193236,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 520"
+  },
+  {
+   "id": 193237,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 560"
+  },
+  {
+   "id": 193260,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 118"
+  },
+  {
+   "id": 193261,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 139"
+  },
+  {
+   "id": 193264,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 82L"
+  },
+  {
+   "id": 193447,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "HEIT 136"
+  },
+  {
+   "id": 193449,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "HEIT 266"
+  },
+  {
+   "id": 193534,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 131"
+  },
+  {
+   "id": 193535,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 150"
+  },
+  {
+   "id": 193536,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 143"
+  },
+  {
+   "id": 193537,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 147"
+  },
+  {
+   "id": 193538,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 241"
+  },
+  {
+   "id": 193539,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 245"
+  },
+  {
+   "id": 193567,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 210"
+  },
+  {
+   "id": 193568,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 225L"
+  },
+  {
+   "id": 193569,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 260"
+  },
+  {
+   "id": 193570,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 264L"
+  },
+  {
+   "id": 193571,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 291"
+  },
+  {
+   "id": 193588,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 121"
+  },
+  {
+   "id": 193589,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 190L"
+  },
+  {
+   "id": 193590,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 210"
+  },
+  {
+   "id": 193591,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 231"
+  },
+  {
+   "id": 193592,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 256A"
+  },
+  {
+   "id": 193593,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 257B"
+  },
+  {
+   "id": 193594,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 86"
+  },
+  {
+   "id": 193614,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 125"
+  },
+  {
+   "id": 193615,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 145"
+  },
+  {
+   "id": 193616,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 205"
+  },
+  {
+   "id": 193617,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 227"
+  },
+  {
+   "id": 193618,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 270"
+  },
+  {
+   "id": 193702,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 195L"
+  },
+  {
+   "id": 193703,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 211L"
+  },
+  {
+   "id": 193704,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 270"
+  },
+  {
+   "id": 193708,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 106B"
+  },
+  {
+   "id": 193710,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 110B"
+  },
+  {
+   "id": 193712,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 241"
+  },
+  {
+   "id": 193713,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 253"
+  },
+  {
+   "id": 193747,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "BUSE 440"
+  },
+  {
+   "id": 193819,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 420"
+  },
+  {
+   "id": 193820,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 460"
+  },
+  {
+   "id": 193821,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 530"
+  },
+  {
+   "id": 193822,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 570"
+  },
+  {
+   "id": 193846,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 118L"
+  },
+  {
+   "id": 193848,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 58"
+  },
+  {
+   "id": 193849,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 62"
+  },
+  {
+   "id": 193850,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 83A"
+  },
+  {
+   "id": 194046,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "HEIT 140"
+  },
+  {
+   "id": 194047,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "HEIT 220"
+  },
+  {
+   "id": 194141,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 133"
+  },
+  {
+   "id": 194142,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 203"
+  },
+  {
+   "id": 194143,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 140"
+  },
+  {
+   "id": 194144,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 144"
+  },
+  {
+   "id": 194145,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 242"
+  },
+  {
+   "id": 194146,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 246"
+  },
+  {
+   "id": 194173,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 215"
+  },
+  {
+   "id": 194174,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 230"
+  },
+  {
+   "id": 194175,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 260L"
+  },
+  {
+   "id": 194176,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 276"
+  },
+  {
+   "id": 194177,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 295"
+  },
+  {
+   "id": 194203,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 121C"
+  },
+  {
+   "id": 194204,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 192"
+  },
+  {
+   "id": 194205,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 210L"
+  },
+  {
+   "id": 194206,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 240"
+  },
+  {
+   "id": 194207,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 256B"
+  },
+  {
+   "id": 194208,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 257C"
+  },
+  {
+   "id": 194228,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 100A"
+  },
+  {
+   "id": 194229,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 125L"
+  },
+  {
+   "id": 194230,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 145L"
+  },
+  {
+   "id": 194231,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 215"
+  },
+  {
+   "id": 194232,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 229"
+  },
+  {
+   "id": 194309,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 196L"
+  },
+  {
+   "id": 194310,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 215L"
+  },
+  {
+   "id": 194312,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 103A"
+  },
+  {
+   "id": 194313,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 104A"
+  },
+  {
+   "id": 194316,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 109C"
+  },
+  {
+   "id": 194317,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 110C"
+  },
+  {
+   "id": 194319,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 242"
+  },
+  {
+   "id": 194320,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 254"
+  },
+  {
+   "id": 194424,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 430"
+  },
+  {
+   "id": 194425,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 500"
+  },
+  {
+   "id": 194426,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 540"
+  },
+  {
+   "id": 194450,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 138"
+  },
+  {
+   "id": 194451,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 54"
+  },
+  {
+   "id": 194452,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 58L"
+  },
+  {
+   "id": 194453,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 62L"
+  },
+  {
+   "id": 194454,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 83B"
+  },
+  {
+   "id": 194746,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 101"
+  },
+  {
+   "id": 194747,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 135"
+  },
+  {
+   "id": 194748,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 250"
+  },
+  {
+   "id": 194749,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 141"
+  },
+  {
+   "id": 194750,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 145"
+  },
+  {
+   "id": 194751,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 235"
+  },
+  {
+   "id": 194752,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 243"
+  },
+  {
+   "id": 194753,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 270"
+  },
+  {
+   "id": 194776,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 220"
+  },
+  {
+   "id": 194777,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 240"
+  },
+  {
+   "id": 194778,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 263"
+  },
+  {
+   "id": 194779,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 276L"
+  },
+  {
+   "id": 194780,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 298"
+  },
+  {
+   "id": 194802,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 101"
+  },
+  {
+   "id": 194803,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 131"
+  },
+  {
+   "id": 194804,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 201"
+  },
+  {
+   "id": 194805,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 221"
+  },
+  {
+   "id": 194806,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 241"
+  },
+  {
+   "id": 194807,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 256C"
+  },
+  {
+   "id": 194808,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 60"
+  },
+  {
+   "id": 194828,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 100B"
+  },
+  {
+   "id": 194829,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 135"
+  },
+  {
+   "id": 194830,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 155"
+  },
+  {
+   "id": 194831,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 215L"
+  },
+  {
+   "id": 194832,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 260"
+  },
+  {
+   "id": 194912,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 101L"
+  },
+  {
+   "id": 194914,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 161L"
+  },
+  {
+   "id": 194915,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 201"
+  },
+  {
+   "id": 194916,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIA 216L"
+  },
+  {
+   "id": 194920,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "AVIM 105B"
+  },
+  {
+   "id": 195027,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 400"
+  },
+  {
+   "id": 195028,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 440"
+  },
+  {
+   "id": 195029,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 510"
+  },
+  {
+   "id": 195030,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "CYDA 550"
+  },
+  {
+   "id": 195055,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 138L"
+  },
+  {
+   "id": 195056,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 54L"
+  },
+  {
+   "id": 195058,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "DENA 82"
+  },
+  {
+   "id": 195249,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "HEIT 258"
+  },
+  {
+   "id": 195332,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 121"
+  },
+  {
+   "id": 195333,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 140"
+  },
+  {
+   "id": 195334,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "NDTE 260"
+  },
+  {
+   "id": 195335,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 142"
+  },
+  {
+   "id": 195336,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 146"
+  },
+  {
+   "id": 195337,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 240"
+  },
+  {
+   "id": 195338,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "NRSE 244"
+  },
+  {
+   "id": 195367,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 225"
+  },
+  {
+   "id": 195368,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 250"
+  },
+  {
+   "id": 195369,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 264"
+  },
+  {
+   "id": 195370,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "PHYR 280"
+  },
+  {
+   "id": 195395,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 110"
+  },
+  {
+   "id": 195396,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 190"
+  },
+  {
+   "id": 195397,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 201L"
+  },
+  {
+   "id": 195398,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 230"
+  },
+  {
+   "id": 195399,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 242"
+  },
+  {
+   "id": 195400,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 257A"
+  },
+  {
+   "id": 195401,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "RADT 70L"
+  },
+  {
+   "id": 195418,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 115"
+  },
+  {
+   "id": 195419,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 140"
+  },
+  {
+   "id": 195420,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 155L"
+  },
+  {
+   "id": 195421,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 225"
+  },
+  {
+   "id": 195422,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "VTAH 260L"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (193120, 193121, 193124, 193125, 193131, 193221, 193234, 193235, 193236, 193237, 193260, 193261, 193264, 193447, 193449, 193534, 193535, 193536, 193537, 193538, 193539, 193567, 193568, 193569, 193570, 193571, 193588, 193589, 193590, 193591, 193592, 193593, 193594, 193614, 193615, 193616, 193617, 193618, 193702, 193703, 193704, 193708, 193710, 193712, 193713, 193747, 193819, 193820, 193821, 193822, 193846, 193848, 193849, 193850, 194046, 194047, 194141, 194142, 194143, 194144, 194145, 194146, 194173, 194174, 194175, 194176, 194177, 194203, 194204, 194205, 194206, 194207, 194208, 194228, 194229, 194230, 194231, 194232, 194309, 194310, 194312, 194313, 194316, 194317, 194319, 194320, 194424, 194425, 194426, 194450, 194451, 194452, 194453, 194454, 194746, 194747, 194748, 194749, 194750, 194751, 194752, 194753, 194776, 194777, 194778, 194779, 194780, 194802, 194803, 194804, 194805, 194806, 194807, 194808, 194828, 194829, 194830, 194831, 194832, 194912, 194914, 194915, 194916, 194920, 195027, 195028, 195029, 195030, 195055, 195056, 195058, 195249, 195332, 195333, 195334, 195335, 195336, 195337, 195338, 195367, 195368, 195369, 195370, 195395, 195396, 195397, 195398, 195399, 195400, 195401, 195418, 195419, 195420, 195421, 195422);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
