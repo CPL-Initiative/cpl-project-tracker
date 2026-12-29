@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 333,
-    "frees": 20199,
+    "rows": 332,
+    "frees": 20179,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 20199,
+      "courses": 20179,
       "credentials": 847,
       "other": 5003,
       "programs": 2536
@@ -39,8 +39,8 @@
         "frees": 942
       },
       "outline_reread": {
-        "rows": 66,
-        "frees": 6635
+        "rows": 65,
+        "frees": 6615
       },
       "outline_source_found": {
         "rows": 1,
@@ -2266,7 +2266,7 @@
       "kind": "outline_read_fault",
       "college": "Foothill College",
       "source": "Course outlines, read run 49742113829",
-      "reason": "a new-only reread asks for 20 courses (the records name 1317 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1297); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 114 courses (the records name 1317 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1203); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-16",
       "frees": {
         "n": 91,
@@ -4174,33 +4174,6 @@
         "No source"
       ],
       "key": "outline_reread|Barstow Community College"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "Merritt College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and index 52238075606 of 2026-12-28 holds an outline for 466 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 466, and the index is newer than the newest read (run 45031089800), so a fresh index has nothing to add yet",
-      "found_on": "2026-12-27",
-      "frees": {
-        "n": 20,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ADJUS 021",
-        "ADJUS 022",
-        "ADJUS 023"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Merritt College"
     },
     {
       "area": "exhibits",

@@ -1,0 +1,25 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 03685 Digital Design Graphics Technology A.S.: the area page prints no degree. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Napa Valley College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.napavalley.edu/areas-of-study/",
+   "why": "03685: the areas of study the catalog lists",
+   "capture_view": true,
+   "links": "areas-of-study/.|degree|certificate",
+   "links_cap": 200
+  }
+ ]
+}

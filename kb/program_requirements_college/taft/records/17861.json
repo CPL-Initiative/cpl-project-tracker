@@ -1,0 +1,277 @@
+{
+ "college": "Taft College",
+ "control_number": "17861",
+ "shape": "degree",
+ "title": "Direct Support Education",
+ "award": "A.S. Degree",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/direct-support-education/disability-services-education-associate-in-science",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "DS1501",
+    "DS1502",
+    "DS1503",
+    "DS1504",
+    "DS1505",
+    "DS1506"
+   ],
+   "flagged": [
+    "DS1501",
+    "DS1502",
+    "DS1503",
+    "DS1504",
+    "DS1505",
+    "DS1506"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Direct Support Education: Associate of Science",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Develop cultural awareness and understand how to work with people who have a wide variety of personal perspectives, cultures, and life circumstances.",
+    "Learn methods of working with people who engage in challenging behaviors in ways that are fair, safe, humane, and effective in reducing their use of problem behaviors.",
+    "Recognize the general guidelines for documentation, recording effective documentation, and the importance of confidentiality and the rights and issues as they relate to individuals with disabilities.",
+    "Understand how to support people effectively and safely when managing their medications.",
+    "Understand the history, language, and the basic concepts of services for persons with disabilities.",
+    "Understand what abuse, neglect, and exploitation are, how to identify suspected cases, how to protect the person who has been the victim of these situations, and how to document these situations effectively."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "DS 1501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DS 1502",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DS 1503",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DS 1504",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DS 1505",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DS 1506",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The outcomes stand on the page of the degree's section, one level above the page of its courses; they were added on Dec 16, 2026 and stay."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "52507846769",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/direct-support-education/disability-services-education-associate-in-science",
+  "retrieved": "2026-12-29 04:10 PT",
+  "match_confidence": 98,
+  "match_why": "exact title and award",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "596a8ce038d9d506d8ff43c43c3648d1821563b258645c0082f3316f10d16aa3",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (0 listed)"
+ },
+ "plo_handover": {
+  "session": "S819",
+  "batch": "taft_plo_handover_20261216",
+  "flag": "source_handover_taft_catalog_2026_27",
+  "confidence": 92,
+  "application": "own_block",
+  "action": "outcomes_only_no_record_yet",
+  "source": {
+   "document": "Taft College 2026-2027 Catalog (Word file handed over by Sam on Dec 15, 2026)",
+   "docx_sha256": "5895bc99e10b3539ab9019e3aec9a9107056cb1c3dc6e263c121a25430c22e2e",
+   "text_sha256": "05859f2bb3822b9b33ea61044b9e601b4b428fd0ec9fa7a8dd042a7057981b4e",
+   "text_file": "handoffs/20261215/taft-plo/taft-2026-27-catalog.txt",
+   "branch": "cobix/handoff-20261215-commons-cards",
+   "commit": "aa56ff5d782f47af287d5e732a244ca9de0f1479",
+   "handover": "kb/program_requirements_handover/taft_2026-27/",
+   "by": "COBIx's Programs bot (cobi-cto)",
+   "filed_by": "S819 (SkyYellowlegs's worker)",
+   "section": "Direct Support Education: Associate of Science",
+   "award_heading_in_catalog": "Direct Support Education:  Associate of Science",
+   "heading": "Program Learning Outcomes",
+   "block_number": 15,
+   "docx_paragraph_index": 5482,
+   "text_file_line": 3019,
+   "block_lead_in": "After completing the Direct Support Education major, a student will be able to:"
+  },
+  "before": null,
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop cultural awareness and understand how to work with people who have a wide variety of personal perspectives, cultures, and life circumstances.",
+    "text_file_lines": [
+     3021
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Learn methods of working with people who engage in challenging behaviors in ways that are fair, safe, humane, and effective in reducing their use of problem behaviors.",
+    "text_file_lines": [
+     3022
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Recognize the general guidelines for documentation, recording effective documentation, and the importance of confidentiality and the rights and issues as they relate to individuals with disabilities.",
+    "text_file_lines": [
+     3023
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Understand how to support people effectively and safely when managing their medications.",
+    "text_file_lines": [
+     3024
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Understand the history, language, and the basic concepts of services for persons with disabilities.",
+    "text_file_lines": [
+     3025
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Understand what abuse, neglect, and exploitation are, how to identify suspected cases, how to protect the person who has been the victim of these situations, and how to document these situations effectively.",
+    "text_file_lines": [
+     3026
+    ]
+   }
+  ]
+ }
+}

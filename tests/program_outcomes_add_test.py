@@ -159,7 +159,7 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
         left = [s for s in skipped if s["control_number"] in on_disk]
         check(all("plo_handover" not in on_disk[s["control_number"]] or on_disk[s["control_number"]]["plo_handover"]["batch"]
                   != A.batch_of(slug) for s in left)
-              and all(len(A.held(on_disk[s["control_number"]])) == s["holds"] for s in left),
+              and all(len(A.held(A.at_round(slug, on_disk[s["control_number"]]))) == s["holds"] for s in left),
               "%s: a record that holds outcomes keeps exactly what it held" % name)
         load, _ = C.load_rows(name)
         by = {r["control_number"]: r for r in load}
@@ -817,10 +817,10 @@ batches = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.j
 check(len(batches) >= 5 and batches == set(A.BY_HAND) and len(A.BY_HAND) == len(batches),
       "every batch of the missing-records rounds is read for its records without outcomes, by its manifest in the folder", batches ^ set(A.BY_HAND))
 none = {}
-for batch in sorted(batches):
+for batch in sorted(batches | {A.READ_AGAIN.BATCH}):
     with open(os.path.join(A.COLLEGE_DIR, batch + ".json"), encoding="utf-8") as fh:
         for slug, c in json.load(fh)["colleges"].items():
-            none.update({(slug, r["control_number"]): re.sub(r"^hand_filed_(\d{4})(\d\d)(\d\d)_.*$", r"\1-\2-\3", batch) for r in c["records"] if not r["outcomes"]})
+            none.update({(slug, r["control_number"]): re.sub(r"^(?:hand_filed|reread)_(\d{4})(\d\d)(\d\d)_.*$", r"\1-\2-\3", batch) for r in c["records"] if not r["outcomes"]})
 SD_13 = {"24082", "24085", "24309", "30382", "30383", "31485", "33870", "33949", "35140", "35141", "35222", "35839", "39774"}
 check(waiting == A.by_hand() and {(r["slug"], r["control_number"]): r["looked"] for r in waiting} == none and len(waiting) == len(none)
       and {cn for slug, cn in none if slug == A.SD} == SD_13 and all(r["look_again"] == A.NEXT_CATALOG for r in waiting),

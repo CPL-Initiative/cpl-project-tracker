@@ -146,20 +146,37 @@ kept = sorted(s["control_number"] for s in receipt["skipped"] if s["action"].sta
 check(kept == ["30014", "30016", "36178", "40806"] and not (set(kept) & set(rows)),
       "the 4 programs that already hold their outcomes are left as they are")
 
-# Outcomes-only files stay out of records/, so the college load never posts one as a requirements record.
+# Outcomes-only files stay out of records/, so the college load never posts one as a requirements record. A record of one
+# of these programs comes from a later read of its own page, which keeps the outcomes and the cohort key of this batch and
+# names the outcomes-only file as what it replaced (kb/_program_records_read_again.py, S880).
+import _program_records_read_again as RA  # noqa: E402
 only = sorted(cn for cn, r in rows.items() if r["write"] == "insert")
+
+
+def read_since(cn):
+    """The program's record, where a later read filed one with courses, this batch's outcomes and its cohort key."""
+    path, first = os.path.join(M.RECORDS, cn + ".json"), json.load(open(os.path.join(M.OUTCOMES_ONLY, cn + ".json"), encoding="utf-8"))
+    if not os.path.isfile(path):
+        return None
+    rec = json.load(open(path, encoding="utf-8"))
+    return rec if ((RA.replaced(M.SLUG, cn) or {}).get("path") == os.path.relpath(os.path.join(M.OUTCOMES_ONLY, cn + ".json"), M.ROOT)
+                   and any(b["courses"] for b in rec["record"]["blocks"]) and rec["plo_handover"] == first["plo_handover"]
+                   and rec["record"]["program"]["outcomes"] == first["record"]["program"]["outcomes"]) else None
+
+
+since = {cn for cn in only if read_since(cn)}
 check(len(only) == 6 and all(os.path.isfile(os.path.join(M.OUTCOMES_ONLY, cn + ".json"))
-                             and not os.path.isfile(os.path.join(M.RECORDS, cn + ".json")) for cn in only),
-      "the 6 outcomes-only programs are filed under outcomes_only/, never records/")
+                             and (cn in since or not os.path.isfile(os.path.join(M.RECORDS, cn + ".json"))) for cn in only),
+      "the 6 outcomes-only programs are filed under outcomes_only/; a record of one keeps its outcomes and its cohort key: %d of 6" % len(since))
 import _program_requirements_college as C  # noqa: E402
 load_rows, skipped = C.load_rows(M.COLLEGE)
 by = {r["control_number"]: r for r in load_rows}
 appended = sorted(cn for cn, r in rows.items() if r["write"] == "append")
-check(not (set(only) & set(by)) and all(
+check((set(only) & set(by)) == since and all(
     by[cn]["checks"].get("plo_handover") == {"batch": M.BATCH, "flag": M.FLAG, "confidence": rows[cn]["confidence"],
                                              "application": rows[cn]["application"]} for cn in appended),
-    "the college load posts the cohort key (batch, flag, confidence, application) on the %d records, and no "
-    "outcomes-only program" % len(appended))
+    "the college load posts the cohort key (batch, flag, confidence, application) on the %d records, and of the "
+    "outcomes-only programs those with a record of their own" % len(appended))
 check(all(0 <= r["confidence"] <= 100 for r in rows.values()) and re.fullmatch(r"[a-z0-9_]+", M.FLAG) is not None,
       "a bare snake_case flag and a 0-100 confidence on every row")
 
@@ -188,10 +205,10 @@ if "s819_taft_plo_handover" in trig:
 check(receipt["live_select_result"] is None or isinstance(receipt["live_select_result"], dict),
       "the receipt carries the live SELECT and its result once a session has run it")
 
-# The outcomes other colleges print (S880) follow this load's rules; no workflow step names their two tests, so a red one
+# The outcomes other colleges print and the records read again (S880) follow this load's rules; no workflow step names their tests, so a red one
 # fails this file (tests/every_test_runs_test.py, "run by").
 import subprocess  # noqa: E402
-for name in ("program_outcomes_add_test.py", "elumen_guest_programs_test.py"):
+for name in ("program_outcomes_add_test.py", "elumen_guest_programs_test.py", "program_records_read_again_test.py"):
     ran = subprocess.run([sys.executable, os.path.join(ROOT, "tests", name)])
     check(ran.returncode == 0, "tests/%s passes" % name)
 

@@ -1,0 +1,408 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Contra Costa College's 25 active programs with no catalog record. The first two reads (runs 52505372624 and 52506587167) printed the catalog's lists. The departments' pages name 23 of the 25, each with its award. This read prints the page of each. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Contra Costa College",
+ "questions": {
+  "program": "The requirements, units, outcomes and careers each program's page prints, line for line."
+ },
+ "keywords": [
+  "Total",
+  "Units",
+  "Outcomes"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-science-fall-2022",
+   "why": "01389: Computer Science Associate in Science Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,computer-science-fall-2022?tenant=ccc.elumenapp.com",
+   "why": "01389: Computer Science Associate in Science Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/chemistry-fall-2020",
+   "why": "01433: Chemistry Associate in Science Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,chemistry-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "01433: Chemistry Associate in Science Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-spring-2022",
+   "why": "01438: Administration of Justice: Corrections Associate in Science Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,administration-of-justice-corrections-spring-2022?tenant=ccc.elumenapp.com",
+   "why": "01438: Administration of Justice: Corrections Associate in Science Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/anthropology-fall-2026",
+   "why": "01442: Anthropology Associate of Arts Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,anthropology-fall-2026?tenant=ccc.elumenapp.com",
+   "why": "01442: Anthropology Associate of Arts Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/economics-fall-2026v2",
+   "why": "01444: Economics Associate of Arts Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,economics-fall-2026v2?tenant=ccc.elumenapp.com",
+   "why": "01444: Economics Associate of Arts Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/history-fall-2026v2",
+   "why": "01445: History Associate of Arts Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,history-fall-2026v2?tenant=ccc.elumenapp.com",
+   "why": "01445: History Associate of Arts Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/geography-fall-2026",
+   "why": "01446: Geography Associate of Arts Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,geography-fall-2026?tenant=ccc.elumenapp.com",
+   "why": "01446: Geography Associate of Arts Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020",
+   "why": "01449: Culinary Arts: Classical/Modern Food Preparation and Restaurant Training Associate of Science Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "01449: Culinary Arts: Classical/Modern Food Preparation and Restaurant Training Associate of Science Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020",
+   "why": "07615: Culinary Arts: Training in Pastry and Baking Skills Associate in Science Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,culinary-arts-training-in-pastry-and-baking-skills-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "07615: Culinary Arts: Training in Pastry and Baking Skills Associate in Science Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020v2",
+   "why": "16849: Health and Human Services: Human Services Associate in Arts Degree (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,health-and-human-services-human-services-fall-2020v2?tenant=ccc.elumenapp.com",
+   "why": "16849: Health and Human Services: Human Services Associate in Arts Degree (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-dual-diagnosis-specialization-fall-2025",
+   "why": "16850: Health and Human Services: Dual Diagnosis Specialization Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,health-and-human-services-dual-diagnosis-specialization-fall-2025?tenant=ccc.elumenapp.com",
+   "why": "16850: Health and Human Services: Dual Diagnosis Specialization Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+   "why": "20835: Business Administration Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,business-administration-fall-2026v2?tenant=ccc.elumenapp.com",
+   "why": "20835: Business Administration Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020",
+   "why": "20840: Business Office Technology: Administrative Assistant Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,business-office-technology-administrative-assistant-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "20840: Business Office Technology: Administrative Assistant Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020v2",
+   "why": "20867: Culinary Arts: Training in Pastry and Baking Skills Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,culinary-arts-training-in-pastry-and-baking-skills-fall-2020v2?tenant=ccc.elumenapp.com",
+   "why": "20867: Culinary Arts: Training in Pastry and Baking Skills Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020",
+   "why": "20883: Health and Human Services: Human Services Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,health-and-human-services-human-services-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "20883: Health and Human Services: Human Services Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-law-enforcement-fall-2020",
+   "why": "20884: Administration of Justice: Law Enforcement Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,administration-of-justice-law-enforcement-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "20884: Administration of Justice: Law Enforcement Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-fall-2020",
+   "why": "20886: Administration of Justice: Corrections Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,administration-of-justice-corrections-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "20886: Administration of Justice: Corrections Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-damage-estimator-fall-2025",
+   "why": "30199: Automotive Collision Repair Damage Estimator Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,automotive-collision-repair-damage-estimator-fall-2025?tenant=ccc.elumenapp.com",
+   "why": "30199: Automotive Collision Repair Damage Estimator Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-introductory-level-fall-2020",
+   "why": "30224: Early Childhood Education: Montessori Education-Introductory Level Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,early-childhood-education-montessori-education-introductory-level-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "30224: Early Childhood Education: Montessori Education-Introductory Level Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-school-age-children-fall-2020",
+   "why": "30225: Early Childhood Education: Associate Teacher School Age Children Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,early-childhood-education-associate-teacher-school-age-children-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "30225: Early Childhood Education: Associate Teacher School Age Children Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-preschool-fall-2020",
+   "why": "30243: Early Childhood Education: Associate Teacher-Preschool Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,early-childhood-education-associate-teacher-preschool-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "30243: Early Childhood Education: Associate Teacher-Preschool Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-violence-intervention-and-counseling-fall-2020",
+   "why": "30244: Early Childhood Education: Violence Intervention and Counseling Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,early-childhood-education-violence-intervention-and-counseling-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "30244: Early Childhood Education: Violence Intervention and Counseling Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/digital-film-production-fall-2020",
+   "why": "31966: Digital Film Production Certificate of Achievement (Credit), its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "program"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,digital-film-production-fall-2020?tenant=ccc.elumenapp.com",
+   "why": "31966: Digital Film Production Certificate of Achievement (Credit), the content call its public page draws",
+   "capture_view": true
+  }
+ ]
+}

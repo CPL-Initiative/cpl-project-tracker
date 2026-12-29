@@ -1,0 +1,98 @@
+{
+ "college": "Pasadena City College",
+ "reread_run": "52541176082",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52467824847",
+ "at": "2026-12-29T14:27:53Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 1,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "31599"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 1,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Pasadena City College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52467824847;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "list_incomplete",
+      "words": "The page prints 0 of the 31 courses the state lists for this program, so its course list may be incomplete."
+     }
+    ],
+    "listed": 31,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "unstated",
+    "confidence_bar": {
+     "value": 10,
+     "factors": {
+      "source": 100,
+      "catalog_year": 100,
+      "unit_arithmetic": 30,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "hours",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "ADULT HIGH SCHOOL DIPLOMA (AHSD)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "hours",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://curriculum.pasadena.edu/noncredit-courses/ahsd/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39061730187,
+   "program_title": "Adult High School Diploma",
+   "control_number": "31599"
+  }
+ ]
+}

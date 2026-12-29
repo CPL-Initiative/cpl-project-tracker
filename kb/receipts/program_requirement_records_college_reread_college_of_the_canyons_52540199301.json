@@ -1,0 +1,105 @@
+{
+ "college": "College of the Canyons",
+ "reread_run": "52540199301",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52466978463",
+ "at": "2026-12-29T14:22:24Z",
+ "posted": 1,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 1,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "45284"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'College of the Canyons' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52466978463;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     },
+     {
+      "code": "text_truncated",
+      "words": "The page's text ran past the reader's limit, so the end of the program's section may be missing from the record."
+     }
+    ],
+    "listed": 242,
+    "placed": 0,
+    "coverage": false,
+    "invented": true,
+    "arithmetic": "incomplete",
+    "confidence_bar": {
+     "value": 9,
+     "factors": {
+      "source": 80,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 20,
+      "course_list_match": 10
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {
+      "text_truncated": 0.9
+     }
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": null,
+      "min": null
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "No CalGETC certificate section in the supplied text (pages hold PARALEGAL: Paralegal Studies A.A./Certificate, 2026 – 2027 PARALEGAL ASSOCIATE DEGREE GENERAL EDUCATION, and AA-T Law, Public Policy, and Society)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242",
+   "catalog_year": "2026-2027",
+   "extracted_run": 44769429877,
+   "program_title": "CalGETC",
+   "control_number": "45284"
+  }
+ ]
+}

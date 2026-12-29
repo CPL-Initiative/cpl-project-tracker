@@ -13,6 +13,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       records: tests/missing_records_s880f_test.py
   kb/reference/programs/catalog_check_round_s880g_2026-12-29.json   College of the Canyons (30) and Shasta (29); the words of
       its records: tests/missing_records_s880g_test.py
+  kb/reference/programs/catalog_check_round_s880i_2026-12-29.json   College of Marin and Rio Hondo (26 each), and Contra Costa (25);
+      the words of its records: tests/missing_records_s880i_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -24,7 +26,8 @@ WHAT GOES RED HERE.
   4. a program whose own page is pinned, at any college, that a round sets aside: how three printed San Francisco
      programs came to be called not in the catalog
   5. a record of a batch that does not post, or one the display build leaves out; an earlier read's file the batch
-     replaced and did not keep whole
+     replaced and did not keep whole; a row that still says it keeps an earlier read after a later batch's record took that
+     file's place (College of the Desert's 36139, kb/_program_records_read_again.py)
   6. a course code, a heading, a figure, an outcome or a career in a record of the second batch or a later one that the
      page as the reader printed it does not hold (tests/fixtures/missing_records_s880b_pages.json, ..._s880c_, ..._s880d_, ..._s880e_)
 
@@ -46,6 +49,7 @@ os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _harvest_gap_census as G  # noqa: E402
 import _program_confidence_bar as B  # noqa: E402
+import _program_records_read_again as READ_AGAIN  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
 import _program_requirements_reconcile as R  # noqa: E402
@@ -80,6 +84,9 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "san_jose_city": re.compile(r"A to Z list"),
     "college_of_the_canyons": re.compile(r"PDF pp?\.\d"),
     "shasta": re.compile(r"PDF pp?\.\d"),
+    "college_of_marin": re.compile(r"List of Programs|on a page of its own|The catalog's transfer page prints|the one A\.S\. degree of its .+ page"),
+    "rio_hondo": re.compile(r"A to Z list|list of (?:39 )?noncredit programs|under its Bachelor of Science Degrees|table of programs"),
+    "contra_costa": re.compile(r"department's list of degrees and certificates|53 departments"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -111,11 +118,11 @@ def totals(rows):
             **({"earlier_read_kept": sum(1 for r in rows if r.get("kept"))} if any(r.get("kept") for r in rows) else {})}
 
 
-def kept_as_said(r):
+def kept_as_said(r, filed=None):
     """An earlier read the filer does not replace, because it holds something: the program's own file is on disk, was not filed by hand,
-    is not empty, and holds what the row says of it."""
+    is not empty, and holds what the row says of it. filed stands in for the file on disk."""
     kept, path = r["kept"], "kb/program_requirements_college/%s/records/%s.json" % (r["slug"], r["cn"])
-    filed = record_on_file(r["slug"], r["cn"]) or {}
+    filed = filed or record_on_file(r["slug"], r["cn"]) or {}
     program = (filed.get("record") or {}).get("program") or {}
     return (kept.get("file") == path and filed and not filed.get("hand_filed") and not HF.empty_read(filed) and kept.get("hunt_row") in HUNTS
             and kept.get("holds") == {"course_lists": len(filed["record"].get("blocks") or []), "outcomes": len(program.get("outcomes") or []),
@@ -203,7 +210,10 @@ def problems(d):
 # What each round answered: its colleges, its answers, the printed programs an earlier round had set aside, those the
 # college's own gap file or the census's listed-twice rule counts, the probable renames Sam's ruling of 2026-12-16 keeps
 # in the count, its batch of records with how many are public (80 or more), and the empty earlier reads the batch replaced.
+# retired_c, where a round has them: the certificates retired for Cal-GETC that an earlier round had marked C.
 # ge_patterns, where a round has them: the archived IGETC and CSU-GE certificates the census already counts as patterns.
+# since, where a round has one: a program whose earlier read the round kept, because it held something, and which a later
+# batch gave a record with its courses; its tracked row, and the outcomes and careers that earlier read held.
 PINS = {
     "catalog_check_round_s880_2026-12-28.json": {
         "colleges": {"City College of San Francisco": 92, "Skyline College": 50}, "answers": {"a": 10, "b": 3, "c": 129},
@@ -226,6 +236,7 @@ PINS = {
         "answers": {"a": 38, "b": 21, "c": 89},
         "freed": [], "own_gap": [("saddleback", cn) for cn in ("04054", "22844", "22895", "22896", "22897", "36224", "36225", "38809")],
         "renames": [], "batch": HF.MISSING_5, "records": 37, "public": 29,
+        "since": {("college_of_the_desert", "36139"): ("hunt-programs-desert-agriculture-technician-read-kept-s880", 2, 6)},
         "replaced": [("college_of_the_desert", cn) for cn in ("18834", "31538", "35811", "38979", "39017", "39023", "39024")]},
     "catalog_check_round_s880f_2026-12-29.json": {
         "colleges": {"Pasadena City College": 33, "San Jose City College": 33}, "answers": {"a": 35, "b": 8, "c": 23},
@@ -237,6 +248,9 @@ PINS = {
         "colleges": {"College of the Canyons": 30, "Shasta College": 29}, "answers": {"a": 41, "b": 2, "c": 16},
         "freed": ["30837", "31356", "45336", "45882", "18083", "18088", "18089", "18096", "18097", "18157", "18158", "18160"],
         "own_gap": [("shasta", "18153")], "renames": [], "batch": HF.MISSING_7, "records": 41, "public": 35, "replaced": []},
+    "catalog_check_round_s880i_2026-12-29.json": {
+        "colleges": {"College of Marin": 26, "Rio Hondo College": 26, "Contra Costa College": 25}, "answers": {"a": 31, "b": 7, "c": 39},
+        "freed": ["03382", "19787"], "own_gap": [], "retired_c": ["44296", "44299", "35257", "38492"], "renames": [], "batch": HF.MISSING_9, "records": 31, "public": 30, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -319,6 +333,22 @@ def one_round(name, pin):
                     lambda rows, c=change: pick(rows, kept=True)["kept"]["holds"].update(c))
         spoiled("a kept earlier read with no tracked row", "not on file as the row says",
                 lambda rows: pick(rows, kept=True)["kept"].update(hunt_row="hunt-of-no-one"))
+    # A record filed since the round over an earlier read it had kept: the row names the record and its batch, whose manifest
+    # says what it replaced. The row as it was answers for the earlier read alone, and is red against the file on disk now.
+    since = {k: r["record"] for k, r in P.items() if r.get("record") and r["record"]["batch"] != pin["batch"]}
+    check(set(since) == set(pin.get("since", {})) and all(
+              rec["batch"] == READ_AGAIN.BATCH and rec["confidence"] == record_on_file(*k)["hand_filed"]["confidence"] for k, rec in since.items()),
+          "%d of the records were filed after the round, over an earlier read it had kept: %r" % (len(since), sorted(since)))
+    for (slug, cn), (hunt, outcomes, careers) in pin.get("since", {}).items():
+        was = READ_AGAIN.replaced(slug, cn)
+        holds = {"course_lists": 0, "outcomes": outcomes, "careers": careers}
+        before = {"slug": slug, "cn": cn, "kept": {"file": was["path"], "holds": holds, "hunt_row": hunt}}
+        read_then = {"record": {"program": {"outcomes": was["outcomes"], "careers": was["careers"]}, "blocks": []}}
+        check(was["courses"] == 0 and kept_as_said(before, read_then) and not any(kept_as_said(dict(before, kept={**before["kept"], **x}), read_then) for x in (
+                  {"holds": {**holds, "outcomes": 0}}, {"holds": {**holds, "course_lists": 1}}, {"hunt_row": "hunt-of-no-one"})),
+              "%s %s: the read it kept held %d outcomes, %d careers and no course list, and a row that said otherwise was red" % (slug, cn, outcomes, careers))
+        spoiled("a program said to keep the read that a later record replaced", "not on file as the row says",
+                lambda rows, c=cn, k=before["kept"]: pick(rows, cn=c).update(record=None, kept=k))
     spoiled("a printed program called not in the catalog", "EXACT carries letter",
             lambda rows: pick(rows, verdict="EXACT").update(LETTER_D))
     if pin["own_gap"]:
@@ -333,8 +363,12 @@ def one_round(name, pin):
     nic = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUNDS[at:])   # a newer round may precede
     checks_ = B.catalog_checks(missing=B.MISSING_RECORDS_ROUNDS[at:])
     older = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUNDS[at + 1:], prints=None)
-    check(all((nic.get(k) or {}).get("recommendation") == r["recommendation"] for k, r in P.items()),
-          "each program carries this round's letter, or none, over every earlier round's")
+    # A retired certificate carries no letter here. Where an earlier round had marked it C (not in the current catalog, to
+    # verify), that stays true and stays on its college's page (retired_c, by number).
+    retired = [k for k, r in P.items() if r["verdict"] == "RETIRED" and (nic.get(k) or {}).get("recommendation") == "C"]
+    check([k[1] for k in retired] == pin.get("retired_c", []), "a retired certificate keeps an earlier letter C: %r" % [k[1] for k in retired])
+    check(all((nic.get(k) or {}).get("recommendation") == r["recommendation"] for k, r in P.items() if k not in retired),
+          "each other program carries this round's letter, or none, over every earlier round's")
     printed = [k for k, r in P.items() if r["answer"] == "a"]
     freed = [k[1] for k in printed if (older.get(k) or {}).get("recommendation") in B.SET_ASIDE_LETTERS]
     check(all((nic.get(k) or {}).get("recommendation") not in B.SET_ASIDE_LETTERS for k in printed) and freed == pin["freed"],
@@ -393,7 +427,7 @@ def one_round(name, pin):
     with open(path, encoding="utf-8") as fh:
         M = json.load(fh)
     batch = {(s, r["control_number"]): r for s, c in M["colleges"].items() for r in c["records"]}
-    check(not HF.check(path) and set(batch) == {k for k, r in P.items() if r.get("record")}
+    check(not HF.check(path) and set(batch) == {k for k, r in P.items() if r.get("record")} - set(since)
           and len(batch) == M["records"] == pin["records"],
           "the batch is the %d printed programs, and every record matches its manifest" % pin["records"])
     check(all(P[k]["record"]["confidence"] == r["confidence"] for k, r in batch.items())

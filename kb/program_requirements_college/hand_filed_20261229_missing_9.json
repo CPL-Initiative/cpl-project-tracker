@@ -1,0 +1,466 @@
+{
+ "batch": "hand_filed_20261229_missing_9",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-9-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52505372624, 52506587167, 52509952224",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 31,
+ "public": 30,
+ "not_public": 1,
+ "refused": [],
+ "with_outcomes": 28,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_9';",
+ "colleges": {
+  "college_of_marin": {
+   "college": "College of Marin",
+   "records": [
+    {
+     "control_number": "03382",
+     "title": "Automotive Master Repair Technician",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-automotive-technology-master-repair-technician-fall-2025-credit-noncredit",
+     "outcomes": 3,
+     "sha256": "5c51714fd01ca408a7c952b445d28980cfc438cc2226768a76d212227e44abf3"
+    },
+    {
+     "control_number": "19787",
+     "title": "Physical Sciences",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://marin.elumenapp.com/catalog/current/physical-science-degree",
+     "outcomes": 3,
+     "sha256": "28147556d366b56c9e3ab81a4546f3978d3637296aa48eb29d460b0681e2a950"
+    },
+    {
+     "control_number": "45592",
+     "title": "Cal-GETC for CSU and UC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://marin.elumenapp.com/catalog/current/university-of-california-transfer-information",
+     "outcomes": 0,
+     "sha256": "2c199597579566b05beef2dd72219db06395e54b83ae10ca9fe7f46eb882453e"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of Marin\" -f only=03382,19787,45592"
+  },
+  "contra_costa": {
+   "college": "Contra Costa College",
+   "records": [
+    {
+     "control_number": "01389",
+     "title": "Computer Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/computer-science-fall-2022",
+     "outcomes": 3,
+     "sha256": "5b38925321193a36911178d25227c2ef3d83986fc39f50b29568aa8cf1d2d618"
+    },
+    {
+     "control_number": "01433",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/chemistry-fall-2020",
+     "outcomes": 3,
+     "sha256": "97278010ea1c748a3de7b6e13f4b8335a43de01ecbbe623663d0bc48e05309d2"
+    },
+    {
+     "control_number": "01438",
+     "title": "Administration of Justice: Corrections",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-spring-2022",
+     "outcomes": 5,
+     "sha256": "a508a2e8ce1143b962fe22f49c03581de413d31910be639c211129527afd9567"
+    },
+    {
+     "control_number": "01442",
+     "title": "Anthropology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/anthropology-fall-2026",
+     "outcomes": 4,
+     "sha256": "37db9b3aa7170b2aa86d92888899ee83497c521332cc34e7a255688d828b3807"
+    },
+    {
+     "control_number": "01444",
+     "title": "Economics",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/economics-fall-2026v2",
+     "outcomes": 3,
+     "sha256": "ae463ef6377c2629db91278ab5100d1df14b1489dbe5a51346ced8463348761b"
+    },
+    {
+     "control_number": "01445",
+     "title": "History",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/history-fall-2026v2",
+     "outcomes": 5,
+     "sha256": "4171df8fcc292ebc8755dd705924fa99604943a6f69f0661fe31bbe85589d170"
+    },
+    {
+     "control_number": "01446",
+     "title": "Geography",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/geography-fall-2026",
+     "outcomes": 5,
+     "sha256": "79fbb41444da9287a5261e55ce7dfb3f3d1d193e35c74186b52b0b53e6fbb8c7"
+    },
+    {
+     "control_number": "01449",
+     "title": "Culinary Arts: Classical/Modern Food Preparation & Restaurant Training",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-classical-modern-food-preparation-and-restaurant-training-fall-2020",
+     "outcomes": 1,
+     "sha256": "f3457b266c3dc892903007d17515dcfb7895e2aece4b00772f9850f2f03cfd44"
+    },
+    {
+     "control_number": "07615",
+     "title": "Training in Pastry & Baking Skills",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020",
+     "outcomes": 1,
+     "sha256": "8bdb2ab02d28aed3d10d1cbbb6d8a755bf2aed1de0ca57d59ff4f5e467301502"
+    },
+    {
+     "control_number": "16849",
+     "title": "Health & Human Services: Human Services",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020v2",
+     "outcomes": 3,
+     "sha256": "2a2a0dee9e101de04b7eb254bddea33349e0487fc7485d59a3e26833cebdc492"
+    },
+    {
+     "control_number": "16850",
+     "title": "Health & Human Services: Dual Diagnosis Specialization",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-dual-diagnosis-specialization-fall-2025",
+     "outcomes": 3,
+     "sha256": "9855cba5589fab75d86f49ec02572bfc05ebb57b300086406508bf4bf521c280"
+    },
+    {
+     "control_number": "20835",
+     "title": "Business Administration",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+     "outcomes": 0,
+     "sha256": "d235a1937c1fe3c159a71152c99e4e76e2e76691e852503614395021f6684488"
+    },
+    {
+     "control_number": "20840",
+     "title": "Business Office Technology: Administrative Assistant",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020",
+     "outcomes": 1,
+     "sha256": "c9a0692f0ed42a4b9dca991fde38a6ed1762f0a1d45ea63c66546ecde3bf7952"
+    },
+    {
+     "control_number": "20867",
+     "title": "Training in Pastry & Baking Skills",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/culinary-arts-training-in-pastry-and-baking-skills-fall-2020v2",
+     "outcomes": 1,
+     "sha256": "71ad5888da49915cc1d5e54c8c0a4ad31580f92c7c79b2db5adf5c16b520f511"
+    },
+    {
+     "control_number": "20883",
+     "title": "Health & Human Services: Human Services",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/health-and-human-services-human-services-fall-2020",
+     "outcomes": 3,
+     "sha256": "1197db92a26a35582d782d41384bf5d1bc0380b39a1c4bc94985e6aacc1a9d29"
+    },
+    {
+     "control_number": "20884",
+     "title": "Administration of Justice: Law Enforcement",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-law-enforcement-fall-2020",
+     "outcomes": 5,
+     "sha256": "d7f47821575e9259909d32f7d42f1203e8e49cba6b15e2710a2de646e3d4b53a"
+    },
+    {
+     "control_number": "20886",
+     "title": "Administration of Justice: Corrections",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/administration-of-justice-corrections-fall-2020",
+     "outcomes": 5,
+     "sha256": "4759dff558dd8babe768889baf8bd4bfddd2d943a69fb415297d15a0b4042c13"
+    },
+    {
+     "control_number": "30199",
+     "title": "Automotive Collision Repair - Damage Estimator",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/automotive-collision-repair-damage-estimator-fall-2025",
+     "outcomes": 1,
+     "sha256": "c81694d4a98fe5bd35f8ba7ef46c6c786d2c65729c5c02b48280cb22de628f65"
+    },
+    {
+     "control_number": "30224",
+     "title": "Early Childhood Education: Montessori Education Introductory Level",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-montessori-education-introductory-level-fall-2020",
+     "outcomes": 1,
+     "sha256": "b4b1256c6bd3622a42404ee91d4c5609250c69c58eca1159aa28d3b9b71b6539"
+    },
+    {
+     "control_number": "30225",
+     "title": "Early Childhood Education: Associate Teacher School Age Children",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-school-age-children-fall-2020",
+     "outcomes": 1,
+     "sha256": "30a38f20f62d954e3f53c1b47b182b5535d991aa561dbe4cc9407b73577340ec"
+    },
+    {
+     "control_number": "30243",
+     "title": "Early Childhood Education: Associate Teacher-Preschool",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-associate-teacher-preschool-fall-2020",
+     "outcomes": 2,
+     "sha256": "85019f1194b464376307cfafd73b1d4aecaaf6a84d342f89f45e0bf425886cf6"
+    },
+    {
+     "control_number": "30244",
+     "title": "Early Childhood Education: Violence Intervention and Counseling",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/early-childhood-education-violence-intervention-and-counseling-fall-2020",
+     "outcomes": 1,
+     "sha256": "38c76b356e7bedc03bdfecebee6bc47f183d24fc09feb34220f060a624abfe5d"
+    },
+    {
+     "control_number": "31966",
+     "title": "Digital Film Production",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/digital-film-production-fall-2020",
+     "outcomes": 6,
+     "sha256": "d0da076671f182a205de1a488f6e5b2e16beb14ab562fbb0e663b60d15174560"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Contra Costa College\" -f only=01389,01433,01438,01442,01444,01445,01446,01449,07615,16849,16850,20835,20840,20867,20883,20884,20886,30199,30224,30225,30243,30244,31966"
+  },
+  "rio_hondo": {
+   "college": "Rio Hondo College",
+   "records": [
+    {
+     "control_number": "34004",
+     "title": "Automotive Technology",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/24323",
+     "outcomes": 52,
+     "sha256": "48e0e8aae40f37906b74aeed0c39bf95ed71d4d61997a6e9624e7d986ed9b9e9"
+    },
+    {
+     "control_number": "37723",
+     "title": "American Sign Language",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24134",
+     "outcomes": 3,
+     "sha256": "5773a1db9173bdc356306cd7a04763f8be7172fa072aa5dbc796537d8305bc9f"
+    },
+    {
+     "control_number": "42032",
+     "title": "Secondary Education Social Science II",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24018",
+     "outcomes": 0,
+     "sha256": "3df930935c8b96af8e8b6397a7841a881a08cd747575de5a7682f82a948086cb"
+    },
+    {
+     "control_number": "45099",
+     "title": "General Education/Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/23850",
+     "outcomes": 4,
+     "sha256": "a583036dacda73660511c8b85c2eb7b4c452ba25036c8e0c58b20ad98e7baae3"
+    },
+    {
+     "control_number": "45631",
+     "title": "Electronic Digital Instrument",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/23778",
+     "outcomes": 5,
+     "sha256": "5499661f91c7009f6995a3bd7c9f0a24ca4300566ac3b6e6a7c2823b1d5ec3fb"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Rio Hondo College\" -f only=34004,37723,42032,45099,45631"
+  }
+ },
+ "at_or_over_public_line": 30,
+ "held_from_public_by_flag": 0
+}

@@ -1,0 +1,118 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 30465 Early Childhood Education: Assistant Teacher was read from another certificate's entry. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program.",
+  "index": "Whether the catalog's own list of programs names the program, and at what address."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519",
+   "why": "30465: the entries of the child development section",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "reedley.curriqunet.com"
+   ],
+   "network_find": [
+    "Assistant Teacher",
+    "Early Childhood Education",
+    "Child Development"
+   ],
+   "links": "teacher|childhood|child",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3269",
+   "why": "30465: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3270",
+   "why": "30465: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3271",
+   "why": "30465: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3272",
+   "why": "30465: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3274",
+   "why": "30465: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3275",
+   "why": "30465: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3276",
+   "why": "30465: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3277",
+   "why": "30465: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  }
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ }
+}

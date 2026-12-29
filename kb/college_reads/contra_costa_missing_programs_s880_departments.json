@@ -1,0 +1,677 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Contra Costa College's 25 active programs with no catalog record. The first read (run 52505372624) printed the catalog's menu: 53 departments and 6 career pathways, and no list of programs on one page. This read prints each department's page through the catalog's own content call, with the link of every program, the six pathways, the general education and transfer pages and the addendum. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Contra Costa College",
+ "questions": {
+  "lists": "What the catalog prints of Cal-GETC, CSU GE-Breadth and IGETC, which programs each pathway names, and what its addendum changes.",
+  "departments": "Every program each department's page names, with its award and its page's address, and whether one of the 25 is among them."
+ },
+ "keywords": [
+  "Associate",
+  "[Cc]ertificate"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/graduation-requirements-for-the-associate",
+   "why": "CCC Graduation Requirements for the Associate, rendered, with every link: the addresses of the general education and Cal-GETC pages",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program-degrees-certificates?tenant=ccc.elumenapp.com",
+   "why": "CCC Program Degrees and Certificates",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,graduation-requirements-for-the-associate?tenant=ccc.elumenapp.com",
+   "why": "CCC Graduation Requirements for the Associate",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,transfer-four-year-college-university?tenant=ccc.elumenapp.com",
+   "why": "Transfer to a Four Year College or University",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,other-academic-credit?tenant=ccc.elumenapp.com",
+   "why": "Other Academic Credit",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,addendum?tenant=ccc.elumenapp.com",
+   "why": "Catalog Addendum",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,archives?tenant=ccc.elumenapp.com",
+   "why": "Catalog Archives",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,career-pathway,business-applied-technology?tenant=ccc.elumenapp.com",
+   "why": "Career pathway: Business + Applied Technology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,career-pathway,fine-media-visual-culinary-arts?tenant=ccc.elumenapp.com",
+   "why": "Career pathway: Fine, Media, Visual + Culinary Arts",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,career-pathway,health-wellness?tenant=ccc.elumenapp.com",
+   "why": "Career pathway: Health + Wellness",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,career-pathway,language-communications?tenant=ccc.elumenapp.com",
+   "why": "Career pathway: Language + Communications",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,career-pathway,people-culture-social-sciences?tenant=ccc.elumenapp.com",
+   "why": "Career pathway: People, Culture + Social Sciences",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "lists"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,career-pathway,science-technology-engineering-mathematics?tenant=ccc.elumenapp.com",
+   "why": "Career pathway: Science, Technology, Engineering + Mathematics",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,administration-justice?tenant=ccc.elumenapp.com",
+   "why": "Administration of Justice",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,african-american-studies?tenant=ccc.elumenapp.com",
+   "why": "African American Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,anthropology?tenant=ccc.elumenapp.com",
+   "why": "Anthropology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,art?tenant=ccc.elumenapp.com",
+   "why": "Art",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,astronomy-1?tenant=ccc.elumenapp.com",
+   "why": "Astronomy",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,automotive-services?tenant=ccc.elumenapp.com",
+   "why": "Automotive Services",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,biological-science?tenant=ccc.elumenapp.com",
+   "why": "Biological Science",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,business?tenant=ccc.elumenapp.com",
+   "why": "Business",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,business-office-technology?tenant=ccc.elumenapp.com",
+   "why": "Business Office Technology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,chemistry?tenant=ccc.elumenapp.com",
+   "why": "Chemistry",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,chinese?tenant=ccc.elumenapp.com",
+   "why": "Chinese",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,comm-studies-speech?tenant=ccc.elumenapp.com",
+   "why": "Communication Studies/Speech",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,computer-and-communications-technology?tenant=ccc.elumenapp.com",
+   "why": "Computer and Communications Technology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,computer-information-systems?tenant=ccc.elumenapp.com",
+   "why": "Computer Information Systems",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,computer-science?tenant=ccc.elumenapp.com",
+   "why": "Computer Science",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,counseling?tenant=ccc.elumenapp.com",
+   "why": "Counseling",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,culinary-arts?tenant=ccc.elumenapp.com",
+   "why": "Culinary Arts",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,dance?tenant=ccc.elumenapp.com",
+   "why": "Dance",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,dramatic-arts?tenant=ccc.elumenapp.com",
+   "why": "Dramatic Arts",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,early-childhood-education?tenant=ccc.elumenapp.com",
+   "why": "Early Childhood Education",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,economics?tenant=ccc.elumenapp.com",
+   "why": "Economics",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,emergency-medical-sciences?tenant=ccc.elumenapp.com",
+   "why": "Emergency Medical Sciences",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,engineering?tenant=ccc.elumenapp.com",
+   "why": "Engineering",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,english?tenant=ccc.elumenapp.com",
+   "why": "English",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,english-as-a-second-language?tenant=ccc.elumenapp.com",
+   "why": "English as a Second Language",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,ethnic-studies?tenant=ccc.elumenapp.com",
+   "why": "Ethnic Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,geography?tenant=ccc.elumenapp.com",
+   "why": "Geography",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,health-and-human-services?tenant=ccc.elumenapp.com",
+   "why": "Health and Human Services",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,health-education?tenant=ccc.elumenapp.com",
+   "why": "Health Education",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,history?tenant=ccc.elumenapp.com",
+   "why": "History",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,humanities?tenant=ccc.elumenapp.com",
+   "why": "Humanities",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,industrial-technology?tenant=ccc.elumenapp.com",
+   "why": "Industrial Technology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,interdisciplinary-studies?tenant=ccc.elumenapp.com",
+   "why": "Interdisciplinary Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,japanese?tenant=ccc.elumenapp.com",
+   "why": "Japanese",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,journalism?tenant=ccc.elumenapp.com",
+   "why": "Journalism",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,la-raza-studies?tenant=ccc.elumenapp.com",
+   "why": "La Raza Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,liberal-arts?tenant=ccc.elumenapp.com",
+   "why": "Liberal Arts",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,library-studies?tenant=ccc.elumenapp.com",
+   "why": "Library Studies",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,mathematics?tenant=ccc.elumenapp.com",
+   "why": "Mathematics",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,media?tenant=ccc.elumenapp.com",
+   "why": "Media",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,medical-assisting?tenant=ccc.elumenapp.com",
+   "why": "Medical Assisting",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,music?tenant=ccc.elumenapp.com",
+   "why": "Music",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,nursing?tenant=ccc.elumenapp.com",
+   "why": "Nursing",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,philosophy?tenant=ccc.elumenapp.com",
+   "why": "Philosophy",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,physical-education-kinesiology?tenant=ccc.elumenapp.com",
+   "why": "Physical Education/Kinesiology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,physics?tenant=ccc.elumenapp.com",
+   "why": "Physics",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,political-science?tenant=ccc.elumenapp.com",
+   "why": "Political Science",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,psychology?tenant=ccc.elumenapp.com",
+   "why": "Psychology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,real-estate?tenant=ccc.elumenapp.com",
+   "why": "Real Estate",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,sociology?tenant=ccc.elumenapp.com",
+   "why": "Sociology",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,spanish?tenant=ccc.elumenapp.com",
+   "why": "Spanish",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,tutoring?tenant=ccc.elumenapp.com",
+   "why": "Tutoring",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "departments"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,work-experience?tenant=ccc.elumenapp.com",
+   "why": "Work Experience",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 100
+  }
+ ]
+}

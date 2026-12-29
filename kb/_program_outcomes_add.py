@@ -23,13 +23,15 @@ THE COHORT KEY. Every row carries checks.plo_handover = {batch, flag, confidence
 checks->'plo_handover'->>'batch' finds one college's batch, and one statement takes it back. load_rows carries the same
 block from the record file, so a later college load posts it again.
 
-THE RECHECKS. A record left with none keeps its reason in its college's receipt and a row in rechecks, in
+THE RECHECKS. A record left with none keeps its reason in its college's receipt and, until a later read fills it, a row in rechecks, in
 kb/program_outcomes_leads.json, so the college's next catalog year brings it back into view.
 A record filed by hand from a catalog that prints no outcomes for it has a row there too (BY_HAND; COBIx, #5722).
 
 A CLOSED ROUND. Once a college's round is read back live (LIVE_RESULT), its receipt and its statement stay as they were
 applied. A record filed by hand on a later day is outside it (filed_after): the round neither counts, fills nor skips it,
 and a later round takes it up. San Diego's Continuing Education gained 13 such records on 2026-12-29.
+A record that a later read was put in place of (kb/_program_records_read_again.py) stays inside its round, as the read it
+replaced (at_round): five colleges had such a record by 2026-12-29.
 
 WHAT A ROUND WRITES (ROUNDS: a few colleges, one migration)
   records   kb/program_requirements_college/<slug>/records/<cn>.json   the outcomes, and a plo_handover block
@@ -57,6 +59,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import _program_records_read_again as READ_AGAIN  # noqa: E402  (a record a later read was put in place of)
 import _program_outcomes_pairs as PAIRS  # noqa: E402
 import _program_outcomes_printed as P  # noqa: E402
 import _program_requirements_hand_filed as HAND  # noqa: E402
@@ -165,9 +168,23 @@ def batch_of(slug: str) -> str:
     return "plo_%s_%s" % (slug, DAY)
 
 
+def at_round(slug: str, rec: dict) -> dict:
+    """A record as its round found it. Where a later read was put in its place (kb/_program_records_read_again.py), it comes
+    back with the page and the outcomes of the read it replaced, which are what the round looked at."""
+    was = READ_AGAIN.replaced(slug, str(rec.get("control_number")))
+    if not was:
+        return rec
+    out = copy.deepcopy(rec)
+    out.pop("hand_filed", None)
+    out["source_url"], out["record"]["program"]["outcomes"] = was["source_url"], list(was["outcomes"])
+    return out
+
+
 def filed_after(slug: str, rec: dict) -> bool:
     """True for a record filed by hand on a later day than its college's round was read back live. A record no hand filed
-    is never outside the round, so one that appears without a batch still fails the count."""
+    is never outside the round, so one that appears without a batch still fails the count; nor is one that a later read
+    was put in place of, since the round counted the read it replaced (at_round)."""
+    rec = at_round(slug, rec)
     day = re.search(r"\d{8}", (rec.get("hand_filed") or {}).get("batch") or "")
     read = (LIVE_RESULT.get(slug) or {}).get("read_at", "")[:10].replace("-", "")
     return bool(day and read and day.group() > read)
@@ -180,7 +197,7 @@ def records(slug: str) -> dict[str, dict]:
     out = {cn: {"college": COLLEGES[slug]["college"], "control_number": cn, "title": title, "award": award, "live_only": True,
                 "record": {"program": {"outcomes": []}}} for cn, (title, award) in PAIRS.LIVE_ONLY.get(slug, {}).items()}
     for f in sorted(glob.glob(os.path.join(COLLEGE_DIR, slug, "records", "*.json"))):
-        rec = _json(f)
+        rec = at_round(slug, _json(f))
         if filed_after(slug, rec):
             continue
         h = rec.get("plo_handover")
@@ -1130,8 +1147,9 @@ LEADS = os.path.join(HERE, "program_outcomes_leads.json")
 NEXT_CATALOG = "2027-28"
 LOOKED = {slug: "2026-12-28" for slug in BY_DEPARTMENT}          # the day a college's pages were read, where it is not the first day
 # The batches filed by hand whose records without outcomes get a row (COBIx's notes on #5722 and #5730): every batch of the
-# missing-records rounds that the filer lists, so a new round needs no edit here. The catalog each record was read from prints
-# none for it. Such a record says nothing of the college's other pages, so its reason has a name of its own.
+# missing-records rounds that the filer lists, so a new round needs no edit here. by_hand() reads the records read again
+# (READ_AGAIN.BATCH, a manifest of the same shape) with them. The catalog each record was read from prints none for it. Such
+# a record says nothing of the college's other pages, so its reason has a name of its own.
 BY_HAND = tuple(b for b in HAND.BATCHES if "_missing" in b)
 CATALOG_NONE = ("catalog_prints_none", "the 2026-27 catalog its record was read from prints no outcomes for it")
 
@@ -1152,9 +1170,10 @@ def recheck_reason(slug: str, cn: str, why: str) -> str | None:
 
 
 def by_hand() -> list[dict]:
-    """The records of BY_HAND that hold no outcome, in the manifests' order. A later round that fills one takes its row out."""
+    """The records of BY_HAND and of the batch read again that hold no outcome, in the manifests' order. A later round that
+    fills one takes its row out."""
     out = []
-    for batch in BY_HAND:
+    for batch in (*BY_HAND, READ_AGAIN.BATCH):
         day = re.search(r"(\d{4})(\d\d)(\d\d)", batch)
         for slug, c in _json(os.path.join(COLLEGE_DIR, batch + ".json"))["colleges"].items():
             for cn in (r["control_number"] for r in c["records"]):
@@ -1165,12 +1184,18 @@ def by_hand() -> list[dict]:
     return out
 
 
+def filled_since(slug: str, cn: str) -> bool:
+    """True where a later read was put in place of the record (kb/_program_records_read_again.py) and its page prints outcomes."""
+    return bool(READ_AGAIN.replaced(slug, cn)) and bool(held(_json(os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"))))
+
+
 def rechecks() -> list[dict]:
-    """One row a record its college's batch left with none, from the receipts, then one a record filed by hand with none."""
+    """One row a record its college's batch left with none, from the receipts, less those a later read filled, then one a
+    record filed by hand with none."""
     out = []
     for slug in (s for r in sorted(ROUNDS) for s in ROUNDS[r]):
         for s in _json(receipt_path(slug))["skipped"]:
-            reason = None if s["holds"] else recheck_reason(slug, s["control_number"], s["why"])
+            reason = None if s["holds"] or filled_since(slug, s["control_number"]) else recheck_reason(slug, s["control_number"], s["why"])
             if reason:
                 out.append({"college": COLLEGES[slug]["college"], "slug": slug, "control_number": s["control_number"], "title": s["title"],
                             "award": s["award"], "reason": reason, "why": s["why"], "looked": LOOKED.get(slug, DASHED), "look_again": NEXT_CATALOG})
@@ -1191,8 +1216,9 @@ def files(rnd: int) -> tuple[dict[str, str], list[dict]]:
         load, skips = plan(slug)
         recs = build_records(slug, load)
         built[slug] = (load, skips, recs)
+        # A record that a later read was put in place of is that batch's file: its manifest pins it, outcomes included.
         want.update({os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"): dump(r) for cn, r in recs.items()
-                     if not r.get("live_only")})
+                     if not r.get("live_only") and not READ_AGAIN.replaced(slug, cn)})
         receipts.append(receipt(slug, rnd, load, skips))
         want[receipt_path(slug)] = dump(receipts[-1])
     want[paths(rnd)["migration"]], want[paths(rnd)["rollback"]] = migration_sql(rnd, built), rollback_sql(rnd, built)

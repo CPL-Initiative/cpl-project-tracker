@@ -1,0 +1,501 @@
+{
+ "college": "Rio Hondo College",
+ "control_number": "45631",
+ "shape": "degree",
+ "title": "Electronic Digital Instrument",
+ "award": "Baccalaureate of Science (B.S.) Degree.",
+ "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/23778",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 21,
+   "listed": 44,
+   "share": 0.477,
+   "missing": [
+    "ANTH101",
+    "ARTHC1100",
+    "COMMC1000",
+    "EGSS110",
+    "ENGLC1000",
+    "GEOL150",
+    "GEOL151",
+    "HIST143",
+    "KINA130",
+    "MUST101",
+    "MUST105",
+    "MUST111",
+    "MUST112",
+    "MUST115",
+    "MUST121",
+    "MUST122",
+    "MUST151",
+    "MUST161",
+    "MUST200A",
+    "MUST200B",
+    "POLSC1000",
+    "PSYCC1000",
+    "STATC1000"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    54.0,
+    54.0
+   ],
+   "stated": [
+    54.0,
+    54.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Electronic Digital Instrument",
+   "measure": "units",
+   "total_units": {
+    "min": 54,
+    "max": 54
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will demonstrate advanced proficiency in solo and ensemble performance, assuming integrated melodic, harmonic, rhythmic, and textural functions, while executing complex real-time compositional processes, live arranging, mixing, and remixing with full command of their Electronic Digital Instrument (EDI) system across diverse performance environments.",
+    "Graduates will exhibit expert-level application and critical evaluation of music technology, including multitrack production, advanced studio engineering, live sound system design, and real-time signal processing, integrating creative and technical fluency within diverse production contexts.",
+    "Graduates will develop and execute original songwriting and electronic music production strategies that demonstrate deep conceptual insight, genre-fluid creativity, and technical precision, integrating advanced sequencing, synthesis, sampling, and arrangement techniques.",
+    "Graduates will critically analyze electronic music through historical, cultural, socio-economic, political, and technological lenses, producing original research or creative works that articulate the complex dynamics shaping global electronic music practices.",
+    "Graduates will demonstrate a strategic and entrepreneurial understanding of the music industry, synthesizing knowledge of business models, intellectual property, distribution platforms, and professional roles to navigate and shape careers in electronic music performance and production."
+   ],
+   "careers": [
+    "the performance and production of electronic popular music"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "EDI Performance Techniques",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "MUST 300A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 300B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 400A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 400B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "EDI Performance Ensembles: Any combination of the following courses to complete a total of 8 units",
+    "rule": "choose_units",
+    "minimum": 8,
+    "option_group": null,
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "MUST 361",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 365",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Music Theory for Electronic Popular Music",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 5,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "MUST 312",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 305",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Music Business for Electronic Popular Music",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "MUST 397",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 398",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Electronic Popular Music Songwriting and Production",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "MUST 316",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 441",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 421",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 422",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Senior Project and Recital",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "MUST 497",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 498",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Upper Division General Education Courses: Required Course",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL 325",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Upper Division General Education Courses: Choose two courses from the following",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "GEOG 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST 325",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUST 351",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL 325",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "MUST 105",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 121",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 111",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 112",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 151",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 161",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 200A",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 200B",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 122",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 101",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "MUST 115",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "ENGL C1000",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "HIST 143",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "KINA 130",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "STAT C1000",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "GEOL 150",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "GEOL 151",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "POLS C1000",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "COMM C1000",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "ARTHC1100",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "PSYC C1000",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "EGSS 110",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   },
+   {
+    "code": "ANTH 101",
+    "why": "a lower division course; the entry lists the upper division's alone"
+   }
+  ],
+  "notes": [
+   "The entry's heading is the title, with 'Bachelor of Science Degree' on a line of its own below it.",
+   "The 54 units are the upper division's alone. The catalog's page of admission requirements says: 'Students admitted to a Bachelor of Science upper division degree program must have completed lower division major and general education coursework requirements.' The entry prints no total for the degree.",
+   "Nine of the 54 units are upper division general education: ENGL 325, and two of four courses.",
+   "MUST 361 and MUST 365 print 2 units each, and the list asks for 8 units in any combination of the two.",
+   "The catalog prints the outcomes on its page of program outcomes (section 11), numbered 1 to 5.",
+   "The state's list names 44 courses and its file gives 78 units. The 23 courses the entry leaves out are lower division."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_9",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22176/23778",
+  "retrieved": "2026-12-29 03:24-03:32 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award type (Electronic Digital Instrument, Bachelor of Science Degree); 21 of the 44 courses the state lists, every upper division one",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-9-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52505372624, 52506587167, 52509952224",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "5dee6d4661139b33a15c3745b512cc949e413163d2e9788e0849dd2e6e77502c",
+  "parser_notes": [
+   "The entry's eight lists, 21 courses. Rio Hondo prints its bachelor's degrees in a section of their own (section 10), read through the catalog's own page call."
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (44 listed)"
+ }
+}
