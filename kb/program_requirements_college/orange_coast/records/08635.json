@@ -1,0 +1,300 @@
+{
+ "college": "Orange Coast College",
+ "control_number": "08635",
+ "shape": "degree",
+ "title": "Manufacturing Technology: CNC Machine Programmer",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-associate-science-degree/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 12,
+   "codes": [
+    "MACHA100",
+    "MACHA105",
+    "MACHA110",
+    "MACHA115",
+    "MACHA120",
+    "MACHA121",
+    "MACHA125",
+    "MACHA126",
+    "MACHA130",
+    "MACHA134",
+    "MACHA141",
+    "MACHA142"
+   ],
+   "flagged": [
+    "MACHA100",
+    "MACHA105",
+    "MACHA110",
+    "MACHA115",
+    "MACHA120",
+    "MACHA121",
+    "MACHA125",
+    "MACHA126",
+    "MACHA130",
+    "MACHA134",
+    "MACHA141",
+    "MACHA142"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    35.5,
+    35.5
+   ],
+   "stated": [
+    35.5,
+    35.5
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     56.5,
+     56.5
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     21.0,
+     21.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": [
+     3.5,
+     3.5
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "CNC Machine Programmer, Associate in Science Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 35.5,
+    "max": 35.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "OCC AS General Education",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": 21
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Machine precision manufactured parts using conventional lathes and milling machines and perform necessary measurements.",
+    "Set-up and operate CNC Lathes and Milling Machines.",
+    "Write part machine programs for controlling CNC lathes and milling machines.",
+    "Manufacture precision tooling for Dies, Molds, and Prototype tooling.",
+    "Write advanced CAD/CAM programs for CNC LATHE and Milling Machines.",
+    "Write part machine programs for controlling CNC lathes and milling machines.\""
+   ],
+   "careers": [
+    "CNC machine programmer"
+   ],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Machinist Certificate of Achievement (24 Units)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "MACH A100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A105",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A110",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A115",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MACH A125",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A126",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A134",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A141",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MACH A142",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints the Machinist certificate's seven courses, 24 units, as required prerequisites and counts them in its total of 35.5 major units.",
+   "The page prints the college's A.S. general education as 'up to 21' units, takes Cal-GETC in its place, and prints 'varies' beside the transferable electives that fill the degree.",
+   "The page prints its third outcome again as its sixth; both are kept as printed."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-associate-science-degree/",
+  "retrieved": "2026-12-28 23:17 PT",
+  "match_confidence": 90,
+  "match_why": "the page prints the state's own control number, 08635, and the same award (Associate in Science); its title is 'CNC Machine Programmer' where the state's is 'Manufacturing Technology: CNC Machine Programmer'",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52475925053",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "993b1470e24b886d0bb1f55aea35820555f563ce1be4660c18be9675f96ce6dd",
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

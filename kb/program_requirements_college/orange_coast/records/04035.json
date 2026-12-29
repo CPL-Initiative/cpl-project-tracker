@@ -1,0 +1,336 @@
+{
+ "college": "Orange Coast College",
+ "control_number": "04035",
+ "shape": "degree",
+ "title": "Geography",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 13,
+   "listed": 29,
+   "share": 0.448,
+   "missing": [
+    "BIOLA100",
+    "BIOLA100H",
+    "BIOLA185",
+    "CHEMA180",
+    "ECONC2001",
+    "ECONC2001H",
+    "ECONC2002",
+    "ECONC2002H",
+    "GEOLA105",
+    "GEOLA105H",
+    "MATHA180",
+    "MATHA180H",
+    "POLSC1000",
+    "POLSC1000H",
+    "PSYCA160",
+    "STATC1000"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     45.0,
+     45.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     27.0,
+     27.0
+    ],
+    "why": [],
+    "minimum": true,
+    "fill": [
+     15.0,
+     15.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Geography, Associate in Arts Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "OCC AA General Education and Multicultural Requirements",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": 27
+   },
+   "electives_fill_degree": true,
+   "outcomes": [],
+   "careers": [],
+   "degree_total_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Required Courses - Select 18 units from the following",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "ANTH A100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ANTH A100H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG A100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOG A100H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG A130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG A150",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG A180",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOG A180H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG A180L",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG A185",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG A190",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG A198",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL A110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "GEOLA105",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "GEOLA105H",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "BIOLA185",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "BIOLA100H",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "BIOLA100",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "ECONC2002H",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "ECONC2002",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "ECONC2001H",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "ECONC2001",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "POLSC1000",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "POLSC1000H",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "MATHA180H",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "MATHA180",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "PSYCA160",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "STATC1000",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CHEMA180",
+    "why": "not printed on the program's page"
+   }
+  ],
+  "notes": [
+   "The list prints no units beside its courses, so theirs are null.",
+   "The page prints the college's A.A. general education and multicultural requirements as 'Up to 27' units, takes Cal-GETC in its place, and prints 'Varies' beside the electives that fill the degree.",
+   "The page prints no outcomes."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_5",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree/",
+  "retrieved": "2026-12-28 23:18 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the state's own control number, 04035, the same title and the same award (Associate in Arts)",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-5-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52475925053",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "08a2c1f138d895556737bbeb58f69e5495f612e14929c257c3c085430375c3d4",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (29 listed)"
+ }
+}

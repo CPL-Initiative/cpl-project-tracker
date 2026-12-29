@@ -7,7 +7,7 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
   kb/reference/programs/catalog_check_round_s880b_2026-12-28.json   Ohlone (48) and Mt. San Antonio (45)
   kb/reference/programs/catalog_check_round_s880c_2026-12-29.json   Golden West and Los Angeles Southwest (41 each)
   kb/reference/programs/catalog_check_round_s880d_2026-12-29.json   Glendale and San Diego Continuing Education (41 each)
-  kb/reference/programs/catalog_check_round_s880e_2026-12-29.json   Santa Barbara City (38)
+  kb/reference/programs/catalog_check_round_s880e_2026-12-29.json   Santa Barbara City (38) and Orange Coast (37)
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -68,6 +68,7 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "glendale_community": re.compile(r"259 program headings"),
     "san_diego_of_continuing_education": re.compile(r"114 certificate headings|a Certificate of Completion \(PDF pp?\.\d"),
     "santa_barbara_city": re.compile(r"list of 231 credit programs|School of Extended Learning's"),
+    "orange_coast": re.compile(r"list of 328 programs|with the state's own control number"),
 }
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
 with open(B.INVENTORY_ONLY_ROUND, encoding="utf-8") as fh:   # Sam, 2026-12-16: a probable rename stays in the count
@@ -191,8 +192,8 @@ PINS = {
         "answers": {"a": 13, "b": 8, "c": 61}, "freed": ["35140", "39774"], "own_gap": [], "renames": [], "batch": HF.MISSING_4,
         "records": 13, "public": 13, "replaced": []},
     "catalog_check_round_s880e_2026-12-29.json": {
-        "colleges": {"Santa Barbara City College": 38}, "answers": {"a": 16, "b": 6, "c": 16}, "freed": [], "own_gap": [], "renames": [],
-        "batch": HF.MISSING_5, "records": 16, "public": 12, "replaced": []},
+        "colleges": {"Santa Barbara City College": 38, "Orange Coast College": 37}, "answers": {"a": 23, "b": 9, "c": 43}, "freed": [],
+        "own_gap": [], "renames": [], "batch": HF.MISSING_5, "records": 23, "public": 15, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -411,7 +412,7 @@ WORDS = {   # the round, its printed lines, and how many courses, outcomes and c
     "catalog_check_round_s880b_2026-12-28.json": ("missing_records_s880b_pages.json", {"courses": 585, "outcomes": 36, "careers": 3}),
     "catalog_check_round_s880c_2026-12-29.json": ("missing_records_s880c_pages.json", {"courses": 680, "outcomes": 162, "careers": 23}),
     "catalog_check_round_s880d_2026-12-29.json": ("missing_records_s880d_pages.json", {"courses": 33, "outcomes": 0, "careers": 41}),
-    "catalog_check_round_s880e_2026-12-29.json": ("missing_records_s880e_pages.json", {"courses": 1117, "outcomes": 66, "careers": 25}),
+    "catalog_check_round_s880e_2026-12-29.json": ("missing_records_s880e_pages.json", {"courses": 1337, "outcomes": 83, "careers": 32}),
 }
 COURSE = re.compile(r"^(or )?((?:VOC|BS) [A-Z0-9]+|[A-Z][A-Z\-]{1,4} [A-Z]?\d+[A-Z]*)(?:\t[^\t]*(?:\t(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?)?)?$")
 OPENS = ("Learning Outcomes ---", "Program Learning Outcomes", "students will be prepared to:",
@@ -424,7 +425,11 @@ TOTALS = (   # the lines that print a program's figures, and the field each one 
     (re.compile(r"a minimum of (\d+) units of Cal-GETC requirements"), "total_units"),
     (re.compile(r"A minimum of (\d+) semester or \d+ quarter units required for Cal-GETC"), "total_units"),
     (re.compile(r"^Cal-GETC requires a minimum of (\d+) semester units across "), "total_units"),
-    (re.compile(r"^GE Pattern \([^)]+\)\t([\d.\-]+)$"), "ge_units"))
+    (re.compile(r"^GE Pattern \([^)]+\)\t([\d.\-]+)$"), "ge_units"),
+    (re.compile(r"^(?:Program|Total) Major Units\t([\d.\-]+)$"), "total_units"), (re.compile(r"^Total Minimum Degree Units - [^\t]+\t(\d+)$"), "degree_total"),
+    (re.compile(r"^OCC A[AS] General Education[^\t]*\t(\d+\.\d)$"), "ge_units"), (re.compile(r"^OCC A[AS] General Education[^\t]*\t[Uu]p to (\d+)$"), "ge_most"),
+    (re.compile(r"^Transfer elective units needed to satisfy \d+-unit degree requirement\t(\d+\.\d)$"), "degree_elective_units"))
+MAJOR_UNITS = re.compile(r"^(?:Program|Total) Major Units\t")       # Orange Coast's degrees: the major's total under its own name
 FIGURE = re.compile(r"\t(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)$|^(?:One|Two) courses?, .*?(\d+(?:-\d+)?) semester units")   # a list's own
 
 
@@ -688,14 +693,16 @@ def numbered(lines):
 
 def figures(p, lines):
     """The program's own figures: its courses' total and, where the page prints them, general education's and the degree's."""
-    seen, major = collections.defaultdict(list), any(x.startswith("Major Total") for x in lines)
+    seen, major, named = collections.defaultdict(list), any(x.startswith("Major Total") for x in lines), any(map(MAJOR_UNITS.match, lines))
     for x in lines:
         for pattern, field in TOTALS:
             m = pattern.search(x)
-            if m:       # where the major has a total of its own, 'Total Units' is the degree's
+            if m and not (named and x.startswith("Total Units")):       # beside 'Total Major Units' it is the list's above it, and by_table reads it there
+                # where the major has a total of its own, 'Total Units' is the degree's
                 seen["degree_total" if major and x.startswith("Total") else field].append(ends(m.group(1)))
-    want = {f: [x for x in [stated(p[f])] if x] for f in ("total_units", "degree_total", "ge_units")}
-    return ["the %s %r" % (f.replace("_", " "), seen[f]) for f in want if seen[f] != want[f] and (f == "total_units" or major)]
+    want = {f: [x for x in [stated(p[f])] if x] for f in ("total_units", "degree_total", "ge_units", "degree_elective_units")}
+    want["ge_most"] = [] if p["ge_units"]["max"] is None or p["ge_units"]["min"] is not None else [ends(str(p["ge_units"]["max"]))]     # 'up to 21'
+    return ["the %s %r" % (f.replace("_", " "), seen[f]) for f in want if seen[f] != want[f] and (f == "total_units" or major or named)]
 
 
 def career_list(lines):
@@ -729,16 +736,18 @@ def unread(filed, page):
     return out + (by_table if page["slug"] in TABLES else by_list if not pdf else by_number if pattern else by_section)(rec, lines)
 
 
-TABLES = ("santa_barbara_city",)      # the colleges whose pages by_table reads
+TABLES = ("santa_barbara_city", "orange_coast")      # the colleges whose pages by_table reads
 SPOILS = {   # what a copy loses or gains, and the records it can be tried on
     "another course code": (lambda r: r["blocks"][0]["courses"][0].update(code="ZZZ 999"), lambda r, page: True),
     "a course left out": (lambda r: r["blocks"][-1]["courses"].pop(), lambda r, page: True),
     "units no line prints": (lambda r: r["blocks"][0]["courses"][0].update(units=99.0), lambda r, page: True),
     "a total no line prints": (lambda r: r["program"]["total_units"].update(min=99, max=99), lambda r, page: True),
     "a degree total no line prints": (lambda r: r["program"]["degree_total"].update(min=99, max=99),
-                                      lambda r, page: any(x.startswith("Major Total") for x in page["lines"])),
+                                      lambda r, page: any(x.startswith(("Major Total", "Total Minimum Degree Units")) for x in page["lines"])),
+    "a general education figure no line prints": (lambda r: r["program"]["ge_units"].update(max=99),
+                                                  lambda r, page: any(map(MAJOR_UNITS.match, page["lines"])) and r["program"]["ge_units"]["max"]),
     "another heading": (lambda r: r["program"].update(section_heading="Another Program"), lambda r, page: True),
-    "another list name": (lambda r: r["blocks"][0].update(name="Core Courses"), lambda r, page: True),
+    "another list name": (lambda r: r["blocks"][0].update(name="A List No Page Prints"), lambda r, page: True),
     "an outcome in other words": (lambda r: r["program"]["outcomes"].append("Learn more."), lambda r, page: True),
     "an outcome left out": (lambda r: r["program"]["outcomes"].pop(), lambda r, page: r["program"]["outcomes"]),
     "a career the page does not name": (lambda r: r["program"]["careers"].append("astronauts"), lambda r, page: True),

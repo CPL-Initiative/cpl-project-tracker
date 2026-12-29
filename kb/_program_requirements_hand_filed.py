@@ -57,8 +57,8 @@ Education (41) that had no record and that its 2026-27 catalog prints. Glendale'
 own title and award, so it has no record here. All 82 carry their verdict in
 kb/reference/programs/catalog_check_round_s880d_2026-12-29.json.
 
-A SEVENTH BATCH (S880, the same ask at the next college). MISSING_5 holds the programs of Santa Barbara City (38) that had
-no record and that the 2026-27 catalog prints. All 38 carry their verdict in
+A SEVENTH BATCH (S880, the same ask at the next colleges). MISSING_5 holds the programs of Santa Barbara City (38) and Orange
+Coast (37) that had no record and that the 2026-27 catalog prints. All 75 carry their verdict in
 kb/reference/programs/catalog_check_round_s880e_2026-12-29.json.
 
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
@@ -117,7 +117,7 @@ MISSING_2 = "hand_filed_20261228_missing_2"
 MISSING_3 = "hand_filed_20261229_missing_3"
 # The ones of San Diego College of Continuing Education's 41 missing programs whose current catalog prints them (S880).
 MISSING_4 = "hand_filed_20261229_missing_4"
-# The ones of Santa Barbara City's 38 missing programs whose current catalog prints them (S880).
+# The ones of Santa Barbara City's 38 and Orange Coast's 37 missing programs whose current catalog prints them (S880).
 MISSING_5 = "hand_filed_20261229_missing_5"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}

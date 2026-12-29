@@ -5,17 +5,123 @@
  "handoff": {
   "branch": "claude/missing-records-5-s880",
   "folder": "kb/college_reads",
-  "reads": "college-page-read runs 52465509799, 52466440978",
+  "reads": "college-page-read runs 52465509799, 52466440978, 52466599236, 52469356234, 52475925053",
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 16,
- "public": 12,
- "not_public": 4,
+ "records": 23,
+ "public": 15,
+ "not_public": 8,
  "refused": [],
- "with_outcomes": 12,
+ "with_outcomes": 18,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_5';",
  "colleges": {
+  "orange_coast": {
+   "college": "Orange Coast College",
+   "records": [
+    {
+     "control_number": "04035",
+     "title": "Geography",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree/",
+     "outcomes": 0,
+     "sha256": "5110ebe91180d88f464c5a737215c942ab2a9b2df42ab85bd611653ff8a173de"
+    },
+    {
+     "control_number": "08634",
+     "title": "Manufacturing Technology: CNC Machine Operator",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-operator-associate-science-degree/",
+     "outcomes": 4,
+     "sha256": "905188ebfa43194929bdea63ed7f1e52b200d0c7886d0341393b364d590722d9"
+    },
+    {
+     "control_number": "08635",
+     "title": "Manufacturing Technology: CNC Machine Programmer",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-associate-science-degree/",
+     "outcomes": 6,
+     "sha256": "f8f2edba40592ec997359173ddfd8168117de42a5122aaabdcebe60093bf694b"
+    },
+    {
+     "control_number": "08641",
+     "title": "Music: MIDI Applications",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/midi-applications-associate-arts-degree/",
+     "outcomes": 3,
+     "sha256": "b1515adbd7334ad44bf0aa949c9e12cf2ddb30dde7ee80d742c762ade9274b2f"
+    },
+    {
+     "control_number": "22396",
+     "title": "Construction Technology: Master Construction Specialist",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/master-construction-specialist-certificate-achievement/",
+     "outcomes": 2,
+     "sha256": "1bd94958009185a7894a007c9c24b30772436b73842d80ba5926b6eab8d2ece3"
+    },
+    {
+     "control_number": "40981",
+     "title": "Non-Profit Accounting Competency",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/non-profit-accounting-competency-certification-specialization/",
+     "outcomes": 1,
+     "sha256": "e17433a69e6e42ffde731dcbc205599a48223ce9fb7fb846d42c07c6c1f53527"
+    },
+    {
+     "control_number": "43421",
+     "title": "Imaging Assistant",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "source_url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/radiologic-technology/imaging-assistant-coa/",
+     "outcomes": 1,
+     "sha256": "9812563ec183c8d93c61c044b10d120e597bce556eb8080a148ffaae52f07fc6"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Orange Coast College\" -f only=04035,08634,08635,08641,22396,40981,43421"
+  },
   "santa_barbara_city": {
    "college": "Santa Barbara City College",
    "records": [
@@ -30,7 +136,7 @@
      ],
      "source_url": "https://catalog.sbcc.edu/academic-departments/engineering/engineering-aa/",
      "outcomes": 4,
-     "sha256": "1e8d472fcf4400587eb89407b507da39a4a12e36233e5ce466bbc794d9b96fb6"
+     "sha256": "d488b2f41398ca36c5e43323a44c41dc86ce774738c5fa9b744277b8e2797ad1"
     },
     {
      "control_number": "05931",
@@ -41,7 +147,7 @@
      "flags": [],
      "source_url": "https://catalog.sbcc.edu/academic-departments/physics/physics-aa/",
      "outcomes": 7,
-     "sha256": "cc86cc89498453df05ce1a86801e66b1d7da510f1a4d4fa92e24e99f688740a1"
+     "sha256": "ffc35eacaa83b6947d2ada1f8b84d25db81aefbfde385d9a1711e1cfdcfe9b8b"
     },
     {
      "control_number": "05935",
@@ -52,7 +158,7 @@
      "flags": [],
      "source_url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-as-law-enforcement-emphasis/",
      "outcomes": 6,
-     "sha256": "f57a10ca9c4e0fd80932e379cc13685e31a0cb0439ca52a5cd4ec684106c59d6"
+     "sha256": "6ea7d2b513975ae2bd409aaddd5ee5ecba104beff974334a8f8d8a895f0f12ad"
     },
     {
      "control_number": "07093",
@@ -63,7 +169,7 @@
      "flags": [],
      "source_url": "https://catalog.sbcc.edu/academic-departments/accounting-education/as/",
      "outcomes": 7,
-     "sha256": "c27082dc25601acaf70d11c5eef60c26fe5e74cf47b34799e20fb6295df64f6b"
+     "sha256": "8cad6b51725218bbdaaa9176a7f6501615180e85bed11d17dabc281dcb5a0304"
     },
     {
      "control_number": "19677",
@@ -74,7 +180,7 @@
      "flags": [],
      "source_url": "https://catalog.sbcc.edu/academic-departments/justice-studies/administration-justice-criminology-emphasis/",
      "outcomes": 6,
-     "sha256": "775d2eb3c27e69dab3e196ca5edd4d9ec7da1984eec634aae5f7c2a08c4b89f6"
+     "sha256": "6b7d9d3093e043650ff8f14381063ded00eea4205aa72a8783b56d53ae28b7cf"
     },
     {
      "control_number": "32675",
@@ -88,7 +194,7 @@
      ],
      "source_url": "https://catalog.sbcc.edu/academic-departments/philosophy/philosophy-aat/",
      "outcomes": 6,
-     "sha256": "bc5c5f843ef252e2b61d670cb42c597c072b843ee58ee5792e6dd53268f3bf6c"
+     "sha256": "72ddfebc7f26ca8716ed35fec0dce133b4a92b6a89de948c5e75c46a1da09649"
     },
     {
      "control_number": "35241",
@@ -102,7 +208,7 @@
      ],
      "source_url": "https://catalog.sbcc.edu/academic-departments/biological-sciences/biological-sciences-as-t/",
      "outcomes": 10,
-     "sha256": "c1710f0599b18cdc10d7f4c0e2fae66c0003a00d52d41ba2d6f9423c81a2858a"
+     "sha256": "0a95a1255c44d3601ec4d00e1434772eb8cbaa61382196a3505d7d220a6830b7"
     },
     {
      "control_number": "35643",
@@ -113,7 +219,7 @@
      "flags": [],
      "source_url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-media-studies-c/",
      "outcomes": 2,
-     "sha256": "1d659479a8d5b79f61841aa3b1a1bf0b903aff7900a7ec2094abab9dbf581ccd"
+     "sha256": "8a2a368e2d52781da5d99a16f16e1321fd5492736f7a8bdcf7c1a6843bb0d269"
     },
     {
      "control_number": "36395",
@@ -128,7 +234,7 @@
      ],
      "source_url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-essential-bilingual-certificate-completion/",
      "outcomes": 6,
-     "sha256": "0ffb464f093b4a4dab09f8c5a4091ce17ad7cb2fae58e7606d0e7e246758ad29"
+     "sha256": "47ce38d51764c00c48baa5ec422ee0116984fd668ee9bba54bdd9e7ac7af844e"
     },
     {
      "control_number": "36970",
@@ -142,7 +248,7 @@
      ],
      "source_url": "https://catalog.sbcc.edu/sel/ahs-ged/",
      "outcomes": 0,
-     "sha256": "56e1753ad9e287710f655a10461567d63c314117289a80ed793fc39219bf141a"
+     "sha256": "e9104a4a7532e07851397184a92bd0f9d79e684bcb6cfcf49def4c586f762b82"
     },
     {
      "control_number": "36971",
@@ -156,7 +262,7 @@
      ],
      "source_url": "https://catalog.sbcc.edu/sel/ahs-ged/",
      "outcomes": 0,
-     "sha256": "e7a6a6478db1b725e0d8ac920f491708261521cd1555a1b0f19a01cf19aa2f7f"
+     "sha256": "6a95c12b07cc1c09c56e7e0b304d86854ebbdd5c091f20f0f70a8d3ea559be84"
     },
     {
      "control_number": "38145",
@@ -167,7 +273,7 @@
      "flags": [],
      "source_url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/screenwriting-c/",
      "outcomes": 5,
-     "sha256": "bbc9d1f1947d5f99f0092a8d27be9b0dd4176adc442664077a83f9251cd4ad1c"
+     "sha256": "3bb33057cbb1ee60698492833821704a9072628d5bba337ac2b99a0daba5b6f6"
     },
     {
      "control_number": "38147",
@@ -178,7 +284,7 @@
      "flags": [],
      "source_url": "https://catalog.sbcc.edu/academic-departments/political-science-economics/middle-east-studies-c/",
      "outcomes": 3,
-     "sha256": "de04beaaee3da931069063d099a2ed856242c72545498f3bb22efadd562c56b4"
+     "sha256": "50a2b36d8fbbdcaeffdc46e0b94267f1a3d485569d5c6f7e3b06b24b8874e346"
     },
     {
      "control_number": "38315",
@@ -193,7 +299,7 @@
      ],
      "source_url": "https://catalog.sbcc.edu/sel/ahs-ged/",
      "outcomes": 0,
-     "sha256": "efd006c5a5b4bc998d80dc3252194e49a70bf719109649ea4f5c632b006a8cc8"
+     "sha256": "29e7cb57871e99f2083daffe81814e901b12b38bb2c73fa56fb704770a34fd53"
     },
     {
      "control_number": "38583",
@@ -207,7 +313,7 @@
      ],
      "source_url": "https://catalog.sbcc.edu/academic-departments/film-media-studies/film-television-electronic-media-ast/",
      "outcomes": 4,
-     "sha256": "5aad842451a041cc75a5ff212e99b4143757b4d4f80a4f805e6b488616bfe5b4"
+     "sha256": "47172ae467731f33b27264ae9e89e6e8a666d0c6274188d8c3aff6c56e13fc39"
     },
     {
      "control_number": "45037",
@@ -222,12 +328,12 @@
      ],
      "source_url": "https://catalog.sbcc.edu/transfer-curricula/",
      "outcomes": 0,
-     "sha256": "980f5773271b07e39c355c936fa5eac7a0c74ad47cecb77f4bbc2c044df2cc92"
+     "sha256": "5c8efba27b2edb4ff491857a963a1f2d50f097625faea3b0a08d59e9138ae445"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Santa Barbara City College\" -f only=05914,05931,05935,07093,19677,32675,35241,35643,36395,36970,36971,38145,38147,38315,38583,45037"
   }
  },
- "at_or_over_public_line": 12,
+ "at_or_over_public_line": 15,
  "held_from_public_by_flag": 0
 }

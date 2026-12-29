@@ -2,7 +2,7 @@
  "round": "catalog-check-s880e-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Santa Barbara City College (38) that held no catalog record on 2026-12-29 (the database's list, read at 06:02 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Santa Barbara City College (38) and Orange Coast College (37) that held no catalog record on 2026-12-29 (the database's list, read at 06:02 UTC), from the college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -17,15 +17,21 @@
   "none": "Printed under its own title, or a general education certificate retired for Cal-GETC (bar 0)."
  },
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
- "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. A close match takes its record's confidence.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: a sentence of the catalog still names the program, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row.",
+ "when_loaded": "Santa Barbara City College's verdicts and the load of its records close no tracked row. Orange Coast College's verdicts answer its three programs on hunt-programs-item1-other-college-page (08641 has a record of its own page now; 08662 and 22433 are not in the college's catalog) and 03963 on hunt-programs-job4-item4-shared-pages (not in the catalog).",
  "colleges": {
   "Santa Barbara City College": {
    "slug": "santa_barbara_city",
    "programs": 38,
    "catalog": "https://catalog.sbcc.edu/",
    "index_read": "the catalog's A to Z list of 231 credit programs (https://catalog.sbcc.edu/programs/a-z/), its lists by type and by department, its site map of 548 addresses, the School of Extended Learning's career skills, English as a second language and Adult High School pages, its transfer page, and the own page of every program that a title or a course list pointed to: 44 pages"
+  },
+  "Orange Coast College": {
+   "slug": "orange_coast",
+   "programs": 37,
+   "catalog": "https://catalog.cccd.edu/orange-coast/",
+   "index_read": "the catalog's A to Z list of 328 programs (https://catalog.cccd.edu/orange-coast/programs/) and the own page of every one of them, 293 of which print the state's control number; its front page, addendum, pathways and adult education lists, and its general education patterns: 337 pages"
   }
  },
  "reads": [
@@ -50,29 +56,95 @@
    "sha256": "15fc9470cd6dc46e",
    "pages": 35,
    "how": "35 pages: the A to Z list and the list by type, the degree and transfer pages, and the program pages that the 38 titles pointed to."
+  },
+  {
+   "run": "52465509799",
+   "plan": [
+    "kb/college_reads/orange_coast_missing_programs_s880.json"
+   ],
+   "college": "Orange Coast College",
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "sha256": "757f8235a1bbe20a",
+   "pages": 5,
+   "how": "5 pages: the catalog's front page, its A to Z list of programs, its pathways and adult education lists and its addendum. One address answered 404, and two carried an anchor the reader does not follow."
+  },
+  {
+   "run": "52466599236",
+   "plan": [
+    "kb/college_reads/orange_coast_missing_programs_s880_pages1.json"
+   ],
+   "college": "Orange Coast College",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english/academic-preparation-english-certificate-competency/",
+   "sha256": "c05229c6cf23d93c",
+   "pages": 131,
+   "how": "131 pages: the list again, and the first 130 of the 328 program pages."
+  },
+  {
+   "run": "52469356234",
+   "plan": [
+    "kb/college_reads/orange_coast_missing_programs_s880_pages2.json"
+   ],
+   "college": "Orange Coast College",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/adapted-kinesiology-certificate-specialization/",
+   "sha256": "3ca4f79af76bc404",
+   "pages": 130,
+   "how": "130 program pages."
+  },
+  {
+   "run": "52471500608",
+   "plan": [
+    "kb/college_reads/orange_coast_missing_programs_s880_pages3.json"
+   ],
+   "college": "Orange Coast College",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/environmental-science/environmental-science-associate-science-degree/",
+   "sha256": "06f67cdf8bffbde0",
+   "pages": 69,
+   "how": "69 pages: the last 68 program pages, and the list of general education patterns."
+  },
+  {
+   "run": "52474636359",
+   "plan": [
+    "kb/college_reads/orange_coast_missing_programs_s880_general_education.json"
+   ],
+   "college": "Orange Coast College",
+   "url": "https://catalog.cccd.edu/orange-coast/general-education-patterns/associate-degree-general-education-calgetc/",
+   "sha256": "3de83a71ba8f1bd9",
+   "pages": 1,
+   "how": "1 page: the college's Cal-GETC pattern."
+  },
+  {
+   "run": "52475925053",
+   "plan": [
+    "kb/college_reads/orange_coast_missing_programs_s880_own_patterns.json"
+   ],
+   "college": "Orange Coast College",
+   "url": "https://catalog.cccd.edu/orange-coast/general-education-patterns/associate-science-general-education-option-1/",
+   "sha256": "f8c72600ffcae6bc",
+   "pages": 2,
+   "how": "2 pages: the college's own A.S. and A.A. general education patterns, for the lists that Imaging Assistant (43421) names."
   }
  ],
  "totals": {
-  "programs": 38,
+  "programs": 75,
   "answers": {
-   "a": 16,
-   "b": 6,
-   "c": 16
+   "a": 23,
+   "b": 9,
+   "c": 43
   },
   "verdicts": {
-   "CLOSE": 4,
-   "EXACT": 12,
-   "NOT LISTED": 19,
+   "CLOSE": 8,
+   "EXACT": 15,
+   "NOT LISTED": 49,
    "RETIRED": 3
   },
   "letters": {
    "A": 1,
-   "D": 16,
+   "D": 46,
    "E": 2,
-   "R": 4,
-   "none": 15
+   "R": 8,
+   "none": 18
   },
-  "records_filed": 16,
+  "records_filed": 23,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -97,6 +169,27 @@
      "none": 15
     },
     "records_filed": 16,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Orange Coast College": {
+    "programs": 37,
+    "answers": {
+     "a": 7,
+     "b": 3,
+     "c": 27
+    },
+    "verdicts": {
+     "CLOSE": 4,
+     "EXACT": 3,
+     "NOT LISTED": 30
+    },
+    "letters": {
+     "D": 30,
+     "R": 4,
+     "none": 3
+    },
+    "records_filed": 7,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -1502,6 +1595,1524 @@
     "batch": "hand_filed_20261229_missing_5",
     "file": "kb/program_requirements_college/santa_barbara_city/records/45037.json",
     "confidence": 80
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "03963",
+   "title": "Display and Visual Presentation",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/fashion-styling-visual-display-as-degree/",
+     "status": 200,
+     "sha256": "48e5e21a519ab14c"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Display and Visual Presentation' as an A.S. Degree, and no program page prints the state's control number, 03963. The words print only inside a course's title, FASH A119 Introduction to Display and Visual Presentation. The nearest printed program is Fashion Styling & Visual Display (A.S., 44121), which prints 5 of the 12 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 12,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "44121",
+    "title": "Fashion Styling & Visual Display",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/fashion-styling-visual-display-as-degree/",
+    "shared_courses": 5,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "03975",
+   "title": "Electronics Engineering Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-as/",
+     "status": 200,
+     "sha256": "8380f657872e9e4a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Electronics Engineering Technician' as an A.S. Degree, and no program page prints the state's control number, 03975. The title's words print together on none of the 337 pages read. The nearest printed program is Industrial PLC Technician (A.S., 41480), which prints 2 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "41480",
+    "title": "Industrial PLC Technician",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-as/",
+    "shared_courses": 2,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "04035",
+   "title": "Geography",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree/",
+     "status": 200,
+     "sha256": "63d5e4e1989daec4"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree/",
+   "evidence": "The catalog prints 'Geography, Associate in Arts Degree' with the state's own control number, 04035. Its page asks for 18 units from one list and places 13 of the 29 courses the state lists.",
+   "state_courses": {
+    "listed": 29,
+    "active": 29
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52469356234",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/orange_coast/records/04035.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08634",
+   "title": "Manufacturing Technology: CNC Machine Operator",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-operator-associate-science-degree/",
+     "status": 200,
+     "sha256": "8bce49761cd96112"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-operator-associate-science-degree/",
+   "evidence": "The catalog prints the program under another title, 'CNC Machine Operator', with the state's own control number, 08634. The award is the same, an Associate in Science. The page drops the state's words 'Manufacturing Technology'. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52469356234",
+   "catalog_title": "CNC Machine Operator",
+   "catalog_heading": "CNC Machine Operator, Associate in Science Degree",
+   "our_title": "Manufacturing Technology: CNC Machine Operator",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/orange_coast/records/08634.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08635",
+   "title": "Manufacturing Technology: CNC Machine Programmer",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-associate-science-degree/",
+     "status": 200,
+     "sha256": "bd303e07943a04c1"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-associate-science-degree/",
+   "evidence": "The catalog prints the program under another title, 'CNC Machine Programmer', with the state's own control number, 08635. The award is the same, an Associate in Science. The page drops the state's words 'Manufacturing Technology'. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52469356234",
+   "catalog_title": "CNC Machine Programmer",
+   "catalog_heading": "CNC Machine Programmer, Associate in Science Degree",
+   "our_title": "Manufacturing Technology: CNC Machine Programmer",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/orange_coast/records/08635.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08641",
+   "title": "Music: MIDI Applications",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/midi-applications-associate-arts-degree/",
+     "status": 200,
+     "sha256": "2d9ca257d3ca21d4"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/midi-applications-associate-arts-degree/",
+   "evidence": "The catalog prints the program under another title, 'MIDI Applications', with the state's own control number, 08641. The award is the same, an Associate in Arts. The page drops the state's word 'Music'. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52469356234",
+   "catalog_title": "MIDI Applications",
+   "catalog_heading": "MIDI Applications, Associate in Arts Degree",
+   "our_title": "Music: MIDI Applications",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/orange_coast/records/08641.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08642",
+   "title": "Music: Musical Entertainer-Instrumental",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+     "status": 200,
+     "sha256": "f1aa39e0b63ca861"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Music: Musical Entertainer-Instrumental' as an A.A. Degree, and no program page prints the state's control number, 08642. The title's words print together on none of the 337 pages read. The nearest printed program is Music (A.A.-T, 32231), which prints 14 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "32231",
+    "title": "Music",
+    "award": "A.A.-T",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+    "shared_courses": 14,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08643",
+   "title": "Music: Music Entertainer-Vocal",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+     "status": 200,
+     "sha256": "f1aa39e0b63ca861"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Music: Music Entertainer-Vocal' as an A.A. Degree, and no program page prints the state's control number, 08643. The title's words print together on none of the 337 pages read. The nearest printed program is Music (A.A.-T, 32231), which prints 12 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "32231",
+    "title": "Music",
+    "award": "A.A.-T",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+    "shared_courses": 12,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08645",
+   "title": "Music: Studio Guitar Performer",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+     "status": 200,
+     "sha256": "f1aa39e0b63ca861"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Music: Studio Guitar Performer' as an A.A. Degree, and no program page prints the state's control number, 08645. The title's words print together on none of the 337 pages read. The nearest printed program is Music (A.A.-T, 32231), which prints 9 of the 23 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 23,
+    "active": 22
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "32231",
+    "title": "Music",
+    "award": "A.A.-T",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+    "shared_courses": 9,
+    "listed_courses": 23
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08648",
+   "title": "Photography",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/",
+     "status": 200,
+     "sha256": "1384f28dba4d67e6"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-certificate-achievement/",
+     "status": 200,
+     "sha256": "d327b7cdfd45f8f4"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/",
+   "evidence": "The catalog's list of 328 programs has no 'Photography' as an A.A. Degree, and no program page prints the state's control number, 08648. It prints one photography degree, Photography-Still (A.S., 03995), and the certificate of the same name (22408). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "printed_under": [
+    {
+     "cn": "03995",
+     "title": "Photography: Still",
+     "award": "A.S. Degree",
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/"
+    },
+    {
+     "cn": "22408",
+     "title": "Photography: Still",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-certificate-achievement/"
+    }
+   ]
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08661",
+   "title": "Early Childhood Administration",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-lead-teacher-as/",
+     "status": 200,
+     "sha256": "62fb039076aac23b"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-administration-specialization-coa/",
+     "status": 200,
+     "sha256": "d0eafed379bc944a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Early Childhood Administration' as an A.S. Degree, and no program page prints the state's control number, 08661. The words print once, inside a course's title, CDE A275 Early Childhood Administration Program. The state still lists its child development courses under the older codes EC and HMDV, and the catalog prints them under CDE. By number, the nearest printed programs are Child Development Lead Teacher (A.S., 42117), all 12 of whose courses the state lists for this one, and Child Development Administration Specialization (Certificate of Achievement, 42081), 5 of whose 6 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 28,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053"
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08662",
+   "title": "Food and Nutrition",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Food and Nutrition' as an A.S. Degree, and no program page prints the state's control number, 08662. The words print once, in a sentence about the work of dietary managers. Its nutrition degrees are Nutrition Education (A.S., 08668), Nutrition and Dietetics Technician (A.S., 08667) and Nutrition and Dietetics (A.S.-T, 35524), and each holds its own record. The page an earlier round found for it is Coastline College's, in the same district catalog. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053"
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "08673",
+   "title": "Public Health",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/public-health/public-health-coa/",
+     "status": 200,
+     "sha256": "650a9a27f9c046f2"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/public-health/public-health-coa/",
+   "evidence": "The catalog's list of 328 programs has no 'Public Health' as an A.A. Degree, and no program page prints the state's control number, 08673. It has the title as the certificate 39515, which prints 17 of the 23 courses the state lists for this one and holds its own record, and as an A.S.-T, whose page prints 44152.",
+   "state_courses": {
+    "listed": 23,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "printed_under": [
+    {
+     "cn": "39515",
+     "title": "Public Health",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/public-health/public-health-coa/"
+    }
+   ]
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "11641",
+   "title": "Early Childhood Education: Preschool Teacher",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-lead-teacher-as/",
+     "status": 200,
+     "sha256": "62fb039076aac23b"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-associate-teacher-as/",
+     "status": 200,
+     "sha256": "2221c3576caca9bb"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Early Childhood Education: Preschool Teacher' as an A.S. Degree, and no program page prints the state's control number, 11641. The title's words print together on none of the 337 pages read. The state still lists its child development courses under the older codes EC and HMDV, and the catalog prints them under CDE. By number, the nearest printed degrees are Child Development Lead Teacher (A.S., 42117), 11 of whose 12 courses the state lists for this one, and Child Development Associate Teacher (A.S., 42132), all 10 of whose courses the state lists for this one. The page an earlier round found for it is Early Childhood Education (A.S.-T), which is 31217.",
+   "state_courses": {
+    "listed": 21,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053"
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "17033",
+   "title": "Industrial Automation Technician",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-as/",
+     "status": 200,
+     "sha256": "8380f657872e9e4a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Industrial Automation Technician' as an A.S. Degree, and no program page prints the state's control number, 17033. The title's words print together on none of the 337 pages read. The nearest printed program is Industrial PLC Technician (A.S., 41480), which prints 3 of the 16 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 16,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "41480",
+    "title": "Industrial PLC Technician",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-as/",
+    "shared_courses": 3,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "17649",
+   "title": "Spa Management",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/hotel-management-associate-science-degree/",
+     "status": 200,
+     "sha256": "a855a789d458bce5"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+     "status": 200,
+     "sha256": "b14a68d0d7c47f82"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Spa Management' as an A.S. Degree, and no program page prints the state's control number, 17649. One sentence of the Hotel Management page still names a Spa Management program, and no page read prints its requirements. The nearest printed program is Sales and Marketing Specialist (A.S., 10278), which prints 12 of the 17 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 17,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "10278",
+    "title": "Sales and Marketing Specialist",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+    "shared_courses": 12,
+    "listed_courses": 17
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "18196",
+   "title": "Electronics Technology:Industrial Automation Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-coa/",
+     "status": 200,
+     "sha256": "cd8a7f097667d1f1"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Electronics Technology:Industrial Automation Technician' as a Certificate of Achievement, and no program page prints the state's control number, 18196. The title's words print together on none of the 337 pages read. The nearest printed program is Industrial PLC Technician (Certificate of Achievement, 41431), which prints 3 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "41431",
+    "title": "Industrial PLC Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-coa/",
+    "shared_courses": 3,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "18197",
+   "title": "Electronics Technology: Electronics Engineering Technician",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-coa/",
+     "status": 200,
+     "sha256": "cd8a7f097667d1f1"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Electronics Technology: Electronics Engineering Technician' as a Certificate of Achievement, and no program page prints the state's control number, 18197. The title's words print together on none of the 337 pages read. The page an earlier round found for it is Industrial Electronics Technician's, which is 41469. The nearest printed program is Industrial PLC Technician (Certificate of Achievement, 41431), which prints 3 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "41431",
+    "title": "Industrial PLC Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-coa/",
+    "shared_courses": 3,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "18436",
+   "title": "Music: Musical Entertainer-Instrumental",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+     "status": 200,
+     "sha256": "f1aa39e0b63ca861"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Music: Musical Entertainer-Instrumental' as a Certificate of Achievement, and no program page prints the state's control number, 18436. The title's words print together on none of the 337 pages read. The nearest printed program is Music (A.A.-T, 32231), which prints 12 of the 19 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 19,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "32231",
+    "title": "Music",
+    "award": "A.A.-T",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+    "shared_courses": 12,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22379",
+   "title": "Display and Visual Presentation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/fashion-styling-visual-display-coa/",
+     "status": 200,
+     "sha256": "ed2f923ab388be88"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Display and Visual Presentation' as a Certificate of Achievement, and no program page prints the state's control number, 22379. The words print only inside a course's title, FASH A119 Introduction to Display and Visual Presentation. The nearest printed program is Fashion Styling & Visual Display (Certificate of Achievement, 44120), which prints 6 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "44120",
+    "title": "Fashion Styling & Visual Display",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/fashion-styling-visual-display-coa/",
+    "shared_courses": 6,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22390",
+   "title": "Electronic-Mechanical Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-coa/",
+     "status": 200,
+     "sha256": "cd8a7f097667d1f1"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Electronic-Mechanical Technician' as a Certificate of Achievement, and no program page prints the state's control number, 22390. The title's words print together on none of the 337 pages read. The nearest printed program is Industrial PLC Technician (Certificate of Achievement, 41431), which prints 5 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "41431",
+    "title": "Industrial PLC Technician",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-coa/",
+    "shared_courses": 5,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22396",
+   "title": "Construction Technology: Master Construction Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/master-construction-specialist-certificate-achievement/",
+     "status": 200,
+     "sha256": "944305680162f76c"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/master-construction-specialist-certificate-achievement/",
+   "evidence": "The catalog prints the program under another title, 'Master Construction Specialist', with the state's own control number, 22396. The award is the same, a Certificate of Achievement. The page drops the state's words 'Construction Technology'. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52469356234",
+   "catalog_title": "Master Construction Specialist",
+   "catalog_heading": "Master Construction Specialist, Certificate of Achievement",
+   "our_title": "Construction Technology: Master Construction Specialist",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/orange_coast/records/22396.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22404",
+   "title": "Music: Music Entertainer-Vocal",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+     "status": 200,
+     "sha256": "f1aa39e0b63ca861"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Music: Music Entertainer-Vocal' as a Certificate of Achievement, and no program page prints the state's control number, 22404. The title's words print together on none of the 337 pages read. The nearest printed program is Music (A.A.-T, 32231), which prints 12 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "32231",
+    "title": "Music",
+    "award": "A.A.-T",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+    "shared_courses": 12,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22406",
+   "title": "Music: Studio Guitar Performer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+     "status": 200,
+     "sha256": "f1aa39e0b63ca861"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Music: Studio Guitar Performer' as a Certificate of Achievement, and no program page prints the state's control number, 22406. The title's words print together on none of the 337 pages read. The nearest printed music program is Music (A.A.-T, 32231), which prints 8 of the 22 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 22,
+    "active": 22
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "32231",
+    "title": "Music",
+    "award": "A.A.-T",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+    "shared_courses": 8,
+    "listed_courses": 22
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22423",
+   "title": "Early Childhood Education: Preschool Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-lead-teacher-coa/",
+     "status": 200,
+     "sha256": "5745328d7bd9b765"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-associate-teacher-coa/",
+     "status": 200,
+     "sha256": "3e62b5bbd14047c9"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Early Childhood Education: Preschool Teacher' as a Certificate of Achievement, and no program page prints the state's control number, 22423. The title's words print together on none of the 337 pages read. The state still lists its child development courses under the older codes EC and HMDV, and the catalog prints them under CDE. By number, the nearest printed certificates are Child Development Lead Teacher (Certificate of Achievement, 42115), all 12 of whose courses the state lists for this one, and Child Development Associate Teacher (Certificate of Achievement, 42131), all 10 of whose courses the state lists for this one.",
+   "state_courses": {
+    "listed": 19,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053"
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22424",
+   "title": "Early Childhood Administration",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-lead-teacher-coa/",
+     "status": 200,
+     "sha256": "5745328d7bd9b765"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-administration-specialization-coa/",
+     "status": 200,
+     "sha256": "d0eafed379bc944a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Early Childhood Administration' as a Certificate of Achievement, and no program page prints the state's control number, 22424. The words print once, inside a course's title, CDE A275 Early Childhood Administration Program. The state still lists its child development courses under the older codes EC and HMDV, and the catalog prints them under CDE. By number, the nearest printed programs are Child Development Lead Teacher (Certificate of Achievement, 42115), all 12 of whose courses the state lists for this one, and Child Development Administration Specialization (Certificate of Achievement, 42081), 5 of whose 6 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 28,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053"
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22425",
+   "title": "Early Childhood Education: Infant & Toddler",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-lead-teacher-coa/",
+     "status": 200,
+     "sha256": "5745328d7bd9b765"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/infant-toddler-specialization-coa/",
+     "status": 200,
+     "sha256": "2ed27f4019ffe7e4"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Early Childhood Education: Infant & Toddler' as a Certificate of Achievement, and no program page prints the state's control number, 22425. The title's words print together on none of the 337 pages read. The state still lists its child development courses under the older codes EC and HMDV, and the catalog prints them under CDE. By number, the nearest printed certificates are Child Development Lead Teacher (Certificate of Achievement, 42115), 9 of whose 12 courses the state lists for this one, and Infant and Toddler Specialization (Certificate of Achievement, 42109), all 3 of whose courses the state lists for this one.",
+   "state_courses": {
+    "listed": 18,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053"
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22433",
+   "title": "Hotel Management: Room Operations Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Hotel Management: Room Operations Specialist' as a Certificate of Achievement, and no program page prints the state's control number, 22433. The title's words print together on none of the 337 pages read. Its hotel programs are Hotel Management (A.S., 04016) and Front Office Specialist (Certificate of Achievement, 16884), and each holds its own record. The page an earlier round found for it is Coastline College's, in the same district catalog. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053"
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "22434",
+   "title": "Spa Management",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/hotel-management-associate-science-degree/",
+     "status": 200,
+     "sha256": "a855a789d458bce5"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+     "status": 200,
+     "sha256": "b14a68d0d7c47f82"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Spa Management' as a Certificate of Achievement, and no program page prints the state's control number, 22434. One sentence of the Hotel Management page still names a Spa Management program, and no page read prints its requirements. The nearest printed program is Sales and Marketing Specialist (A.S., 10278), which prints 11 of the 16 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 16,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "10278",
+    "title": "Sales and Marketing Specialist",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+    "shared_courses": 11,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "30921",
+   "title": "Hospitality, Travel & Tourism - Meeting & Event Management",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/hotel-management-associate-science-degree/",
+     "status": 200,
+     "sha256": "a855a789d458bce5"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+     "status": 200,
+     "sha256": "b14a68d0d7c47f82"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Hospitality, Travel & Tourism - Meeting & Event Management' as a Certificate of Achievement, and no program page prints the state's control number, 30921. The title's words print together on none of the 337 pages read. One sentence of the Hotel Management page still names a 'Meeting/Event' program, and no page read prints its requirements. The nearest printed program is Sales and Marketing Specialist (A.S., 10278), which prints 10 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "10278",
+    "title": "Sales and Marketing Specialist",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+    "shared_courses": 10,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "31075",
+   "title": "Food Service Management Commercial: Catering",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinary-arts/advanced-culinary-arts-certificate-achievement/",
+     "status": 200,
+     "sha256": "74c62d804a293534"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Food Service Management Commercial: Catering' as a Certificate of Achievement, and no program page prints the state's control number, 31075. The title's words print together on none of the 337 pages read. The nearest printed program is Advanced Culinary Arts (Certificate of Achievement, 22430), which prints 8 of the 16 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 16,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "22430",
+    "title": "Advanced Culinary Arts",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/culinary-arts/advanced-culinary-arts-certificate-achievement/",
+    "shared_courses": 8,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "37914",
+   "title": "Associate Preschool Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-associate-teacher-coa/",
+     "status": 200,
+     "sha256": "3e62b5bbd14047c9"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-associate-teacher-coa/",
+   "evidence": "The catalog's list of 328 programs has no 'Associate Preschool Teacher' as a Certificate of Achievement, and no program page prints the state's control number, 37914. It prints that level as Child Development Associate Teacher (Certificate of Achievement, 42131), which holds its own record. The state still lists this one's ten courses under the older codes EC and HMDV; the catalog prints the same ten numbers, now under CDE, on that page.",
+   "state_courses": {
+    "listed": 10,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "printed_under": [
+    {
+     "cn": "42131",
+     "title": "Child Development Associate Teacher",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-associate-teacher-coa/"
+    }
+   ]
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "38181",
+   "title": "Speaking about Reading",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/english-language-support-parents-certificate-competency/",
+     "status": 200,
+     "sha256": "52cc2fb6269cc9da"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Speaking about Reading' as a noncredit program, and no program page prints the state's control number, 38181. The title's words print together on none of the 337 pages read. Both courses the state lists for it print in three English Language Learning certificates: Workplace (36921), for Parents (38182) and for U.S. Citizenship (38178). Each holds its own record.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "38182",
+    "title": "English Language Learning for Parents",
+    "award": "Noncredit program",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/english-language-learning/english-language-support-parents-certificate-competency/",
+    "shared_courses": 2,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "38242",
+   "title": "Meeting and Event Management",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/hotel-management-associate-science-degree/",
+     "status": 200,
+     "sha256": "a855a789d458bce5"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+     "status": 200,
+     "sha256": "b14a68d0d7c47f82"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Meeting and Event Management' as an A.S. Degree, and no program page prints the state's control number, 38242. The title's words print together on none of the 337 pages read. One sentence of the Hotel Management page still names a 'Meeting/Event' program, and no page read prints its requirements. The nearest printed program is Sales and Marketing Specialist (A.S., 10278), which prints 10 of the 19 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 19,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "10278",
+    "title": "Sales and Marketing Specialist",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/hospitality-travel/sales-marketing-specialist-associate-science-degree/",
+    "shared_courses": 10,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "38587",
+   "title": "Integrative Health Coach",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/programs/",
+     "status": 200,
+     "sha256": "757f8235a1bbe20a"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-dietetics-technician-associate-science-degree/",
+     "status": 200,
+     "sha256": "2834d8459fa9a769"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/programs/",
+   "evidence": "The catalog's list of 328 programs has no 'Integrative Health Coach' as an A.S. Degree, and no program page prints the state's control number, 38587. The title's words print together on none of the 337 pages read. The nearest printed program is Nutrition and Dietetics Technician (A.S., 08667), which prints 5 of the 19 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 19,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52465509799, 52466599236, 52469356234, 52471500608, 52474636359, 52475925053",
+   "nearest": {
+    "cn": "08667",
+    "title": "Nutrition and Dietetics Technician",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/nutrition-dietetics/nutrition-dietetics-technician-associate-science-degree/",
+    "shared_courses": 5,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "40981",
+   "title": "Non-Profit Accounting Competency",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/non-profit-accounting-competency-certification-specialization/",
+     "status": 200,
+     "sha256": "713c84afd39298da"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/accounting/non-profit-accounting-competency-certification-specialization/",
+   "evidence": "The catalog prints 'Non-Profit Accounting Competency, Certificate of Achievement' with the state's own control number, 40981. Its page prints four courses, 14 units, and they are the four the state lists.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466599236",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/orange_coast/records/40981.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Orange Coast College",
+   "slug": "orange_coast",
+   "cn": "43421",
+   "title": "Imaging Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/radiologic-technology/imaging-assistant-coa/",
+     "status": 200,
+     "sha256": "aa8781dbd3a51321"
+    },
+    {
+     "url": "https://catalog.cccd.edu/orange-coast/general-education-patterns/associate-science-general-education-option-1/",
+     "status": 200,
+     "sha256": "f8c72600ffcae6bc"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/radiologic-technology/imaging-assistant-coa/",
+   "evidence": "The catalog prints 'Imaging Assistant, Certificate of Achievement' with the state's own control number, 43421. Its page prints five required courses and asks for any course of Area 1 and any of Area 4. With those two lists from the college's own A.S. general education page it prints 49 of the 51 courses the state lists.",
+   "state_courses": {
+    "listed": 51,
+    "active": 47
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52466599236, 52475925053",
+   "record": {
+    "batch": "hand_filed_20261229_missing_5",
+    "file": "kb/program_requirements_college/orange_coast/records/43421.json",
+    "confidence": 85
    }
   }
  ]
