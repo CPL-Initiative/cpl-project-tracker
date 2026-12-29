@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 296 (Dec 29, 00:12Z): COBI'S NEW FRONT PAGE IS LIVE FOR EVERYONE
+
+- **Live at the plain address since 00:12Z Dec 29 (4:12 PM PT).** Looked at by day, at night and on a phone: right in all three, no page error, nothing spills. Sam is told in this turn, with the one question still open: *May the helper make the slow-connection fix in `cobi_front.js` with the file editor?* (block 285). On a yes: tell `ac2efbceaac1da660`, its plan is in block 286, its own pull request. The old front stays behind `?front=old` until January 4, 2027 at least.
+- **Next:** #5700 merges, then its loads (block 290); the chips' hand-back with Sam's three words; the moves' pull request; the list for 91 to 120; the line on #3358; a light checkpoint.
+
 ## NEWEST STATE, 295 (Dec 29, 00:10Z): THE STUCK UPDATE IS CANCELLED ON SAM'S WORD
 
 - **Sam, typed Dec 28 about 4:10 PM PT:** *"Cancel the stuck one"*. Run 52412156511 cancelled at 00:10Z, still in *Checkout* when I looked. The next run (52413514651, `aca2dbe04`, the switch included) is queued. A background job waits for the new front, then runs `scratchpad/live22/live4.js`; I look at `now_day.png`, `now_night.png` and `now_phone.png` and tell Sam in one line.
