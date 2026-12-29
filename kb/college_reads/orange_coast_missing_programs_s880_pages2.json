@@ -1,0 +1,1055 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fourth round: Orange Coast College's 37 active programs with no catalog record, part 2 of 3 of the program pages. Part 1 (run 52466599236) read the pathways from A to H and printed the addresses of the other 198. Each program page prints the state's control number, so a program printed under another title is found by its number. This part reads 130 of them, the ones no record names first. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Orange Coast College",
+ "questions": {
+  "own_page": "The page's control number, title, award, courses, figures and outcomes."
+ },
+ "keywords": [
+  "Control Number"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/adapted-kinesiology-certificate-specialization/",
+   "why": "Adapted Kinesiology, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/advanced-welding-fcaw-certificate-specialization/",
+   "why": "Advanced I Welding (FCAW), Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/advanced-ii-welding-fcaw-certificate-specialization/",
+   "why": "Advanced II Welding (FCAW), Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/horticulture/advanced-landscape-design-landscape-specialist-certificate-specialization/",
+   "why": "Advanced Landscape Design and Landscape Specialist, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/advanced-welding-smaw-certificate-specialization/",
+   "why": "Advanced Welding (SMAW), Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/airline-transport-pilot-certificate-specialization/",
+   "why": "Airline Transport Pilot, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/apparel-industry-sustainability-certificate-specialization/",
+   "why": "Apparel Industry Sustainability, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/marine-science/aquaculture-cos/",
+   "why": "Aquaculture, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/air-traffic-control-as/",
+   "why": "Aviation and Aerospace Sciences: Air Traffic Control, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/basic-welding-smaw-skill-certificate/",
+   "why": "Basic Welding (SMAW), Skill Certificate",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/art/ceramics-certificate-specialization/",
+   "why": "Ceramics, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-lead-teacher-as/",
+   "why": "Child Development Lead Teacher, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-lead-teacher-coa/",
+   "why": "Child Development Lead Teacher, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-operator-associate-science-degree/",
+   "why": "CNC Machine Operator, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-associate-science-degree/",
+   "why": "CNC Machine Programmer, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-programmer-coa/",
+   "why": "CNC Programmer, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/commercial-pilot-certificate-specialization/",
+   "why": "Commercial Pilot, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/environmental-resource-management-certificate-specialization/",
+   "why": "Environmental Resource Management, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/fine-woodworking-certificate-specialization/",
+   "why": "Fine Woodworking, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/fitness-specialist-associate-science-degree/",
+   "why": "Fitness Specialist: Health Fitness Instructor/Personal Trainer, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/fitness-specialist-certificate-achievement/",
+   "why": "Fitness Specialist: Health Fitness Instructor/Personal Trainer, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/framecad-steel-design-certificate-specialization/",
+   "why": "FrameCAD Steel Design, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/framecad-steel-production-certificate-specialization/",
+   "why": "FrameCAD Steel Production, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/gas-metal-arc-welding-gmaw-certificate-specialization/",
+   "why": "Gas Metal Arc Welding (GMAW), Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/gas-tungsten-arc-welding-gtaw-certificate-specialization/",
+   "why": "Gas Tungsten Arc Welding (GTAW), Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree/",
+   "why": "Geography, Associate in Arts Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-maintenance-technology/helicopter-theory-maintenance-certificate-specialization/",
+   "why": "Helicopter Theory and Maintenance, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/industrial-sewing-certificate-specialization/",
+   "why": "Industrial Sewing, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/instrument-pilot-certificate-specialization/",
+   "why": "Instrument Pilot, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/interior-design/kitchen-bath-advanced-cos/",
+   "why": "Interior Design - Kitchen and Bath Advanced, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/intermediate-welding-smaw-skill-certificate/",
+   "why": "Intermediate Welding (SMAW), Skill Certificate",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/master-construction-specialist-certificate-achievement/",
+   "why": "Master Construction Specialist, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/mathematics/mathematics-associate-science-degree-transfer-ast/",
+   "why": "Mathematics 2.0, Associate in Science for Transfer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/midi-applications-associate-arts-degree/",
+   "why": "MIDI Applications, Associate in Arts Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/orbital-welding-certificate-specialization/",
+   "why": "Orbital Welding, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/pipe-certificate-specialization/",
+   "why": "Pipe, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/private-pilot-certificate-specialization/",
+   "why": "Private Pilot, Certificate of Specialization",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/aircraft-dispatcher-certificate-achievement/",
+   "why": "Aircraft Dispatcher, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/automation-fundamentals-certificate-achievement/",
+   "why": "Automation Fundamentals, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-administration-specialization-coa/",
+   "why": "Child Development Administration Specialization, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-assistant-teacher-coa/",
+   "why": "Child Development Assistant Teacher, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-associate-teacher-as/",
+   "why": "Child Development Associate Teacher, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-associate-teacher-coa/",
+   "why": "Child Development Associate Teacher, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-core-coa/",
+   "why": "Child Development Core, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/child-development-curriculum-specialization-coa/",
+   "why": "Child Development Curriculum Specialization, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-operator-certificate-achievement/",
+   "why": "CNC Machine Operator, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-certificate-achievement/",
+   "why": "CNC Machine Programmer, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-operator-coa/",
+   "why": "CNC Operator, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/digital-slr-photography-videography-technician-certificate-achievement/",
+   "why": "Digital SLR Photography and Videography Technician, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/drone-photography-certificate-achievement/",
+   "why": "Drone Photography, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/early-childhood-education-ast/",
+   "why": "Early Childhood Education, Associate in Science Degree for Transfer (AS-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/elementary-teacher-education-integrated-programs-aat/",
+   "why": "Elementary Teacher Education: Integrated Programs, Associate in Arts Degree for Transfer",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/embedded-systems-technician-certificate-achievement/",
+   "why": "Embedded Systems Technician, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/embedded-systems-associate-science/",
+   "why": "Embedded Systems, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/fashion-styling-visual-display-as-degree/",
+   "why": "Fashion Styling & Visual Display, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/fashion-styling-visual-display-coa/",
+   "why": "Fashion Styling & Visual Display, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/geography/geography-associate-arts-degree-transfer-aat/",
+   "why": "Geography, Associate in Arts Degree for Transfer (AA-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-electronics-technician-certificate-achievement/",
+   "why": "Industrial Electronics Technician, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-as/",
+   "why": "Industrial PLC Technician, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/industrial-plc-technician-coa/",
+   "why": "Industrial PLC Technician, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/infant-toddler-specialization-coa/",
+   "why": "Infant and Toddler Specialization, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/machinist-associate-science-degree/",
+   "why": "Machinist, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/machinist-certificate-achievement/",
+   "why": "Machinist, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/master-construction-specialist-associate-science-degree/",
+   "why": "Master Construction Specialist, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/midi-applications-certificate-achievement/",
+   "why": "MIDI Applications, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree/",
+   "why": "Music, Associate in Arts Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree-transfer-aat/",
+   "why": "Music, Associate in Arts Degree for Transfer (AA-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-digital-technician-certificate-achievement/",
+   "why": "Photography Digital Technician, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/",
+   "why": "Photography-Still, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-certificate-achievement/",
+   "why": "Photography-Still, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/electronics/robotics-technician-certificate-achievement/",
+   "why": "Robotics Technician, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/foreign-languages/spanish-associate-arts-degree-transfer-aat/",
+   "why": "Spanish, Associate in Arts Degree for Transfer (AA-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/working-with-exceptional-children-specialization-coa/",
+   "why": "Working with Exceptional Children Specialization, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/heating-ventilation-air-conditioning-refrigeration/air-conditioning-heating-service-installation-coa/",
+   "why": "Air Conditioning and Heating Service and Installation, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-maintenance-technology/airframe-powerplant-associate-science-degree/",
+   "why": "Airframe & Powerplant, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-maintenance-technology/airframe-powerplant-certificate-achievement/",
+   "why": "Airframe & Powerplant, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-maintenance-technology/airframe-associate-science-degree/",
+   "why": "Airframe, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-maintenance-technology/airframe-certificate-achievement/",
+   "why": "Airframe, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/digital-media-arts-design/animation-associate-science-degree/",
+   "why": "Animation, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/digital-media-arts-design/animation-certificate-achievement/",
+   "why": "Animation, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/anthropology/anthropology-associate-arts-degree/",
+   "why": "Anthropology, Associate in Arts Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/anthropology/anthropology-associate-arts-degree-transfer-aat/",
+   "why": "Anthropology, Associate in Arts Degree for Transfer (AA-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/apparel-construction-associate-science-degree/",
+   "why": "Apparel Construction, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/apparel-construction-certificate-achievement/",
+   "why": "Apparel Construction, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/marine-science/applied-ocean-science-and-technology-associate-science-degree/",
+   "why": "Applied Ocean Science and Technology, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/marine-science/aquarium-science-certificate-achievement/",
+   "why": "Aquarium Science, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architectural-design-1-associate-science-degree/",
+   "why": "Architectural Design 1, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architectural-design-1-certificate-achievement/",
+   "why": "Architectural Design 1, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architectural-design-2-associate-science-degree/",
+   "why": "Architectural Design 2, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architectural-design-2-certificate-achievement/",
+   "why": "Architectural Design 2, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architecture-associate-science-degree/",
+   "why": "Architecture, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/art/art-history-associate-arts-degree-transfer-aat/",
+   "why": "Art History, Associate in Arts Degree for Transfer (AA-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/astronomy/astronomy-associate-science-degree/",
+   "why": "Astronomy, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/athletic-training-level-1-certificate-achievement/",
+   "why": "Athletic Training Level 1, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/athletic-training-level-2-certificate-achievement/",
+   "why": "Athletic Training Level 2, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/kinesiology/athletics-coaching-certificate-achievement/",
+   "why": "Athletics Coaching, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/kinesiology-fitness-wellness-sports-athletic-performance/athletics/athletics-certificate-achievement/",
+   "why": "Athletics, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/aviation-science-associate-science-degree/",
+   "why": "Aviation Science, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/aviation-science-certificate-achievement/",
+   "why": "Aviation Science, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-maintenance-technology/avionics-certificate-achievement/",
+   "why": "Avionics, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/basic-drone-imaging-skills-certificate-achievement/",
+   "why": "Basic Drone Imaging Skills, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/horticulture/basic-landscape-design-coa/",
+   "why": "Basic Landscape Design, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/biology/biology-associate-science-degree/",
+   "why": "Biology, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/biology/biology-associate-science-degree-transfer-ast/",
+   "why": "Biology, Associate in Science Degree for Transfer (AS-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/residential-construction-development-second-award-certificate-achievement/",
+   "why": "Building Construction Second Award, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/residential-construction-development-third-award-certificate-achievement/",
+   "why": "Building Construction Third Award, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/residential-construction-development-first-award-associate-science-degree/",
+   "why": "Building Construction, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/residential-construction-development-first-award-certificate-achievement/",
+   "why": "Building Construction, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/business-employee-associate-arts-degree/",
+   "why": "Business Employee, Associate in Arts Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/business-employee-certificate-achievement/",
+   "why": "Business Employee, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/carpentry-coa/",
+   "why": "Carpentry, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/chemistry/chemistry-associate-science-degree/",
+   "why": "Chemistry, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/dance/commercial-dance-coa/",
+   "why": "Commercial Dance, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/communication-studies/communications-studies-2-aat/",
+   "why": "Communications Studies 2.0, Associate in Arts Degree for Transfer (AA-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/dance/comprehensive-pilates-instructor-coa/",
+   "why": "Comprehensive Pilates Instructor, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/concrete-masonry-coa/",
+   "why": "Concrete & Masonry, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-associate-science-degree/",
+   "why": "Construction Technology, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-certificate-achievement/",
+   "why": "Construction Technology, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/dance/dance-instructor-certificate-achievement/",
+   "why": "Dance Instructor, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/dance/dance-associate-arts-degree/",
+   "why": "Dance, Associate in Arts Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/design-build-certificate-achievement/",
+   "why": "Design/Build, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/digital-fabrication-architecture-certificate-achievement/",
+   "why": "Digital Fabrication for Architecture, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/drone-videography-certificate-achievement/",
+   "why": "Drone Videography, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/geology/earth-science-associate-science-degree/",
+   "why": "Earth Science, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/elementary-education-specialization-coa/",
+   "why": "Elementary Education Specialization, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/engineering/engineering-associate-science-degree/",
+   "why": "Engineering, Associate in Science Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/english/english-associate-arts-degree/",
+   "why": "English, Associate in Arts Degree",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/english/english-associate-arts-degree-transfer-aat/",
+   "why": "English, Associate in Arts Degree for Transfer (AA-T)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/art/entertainment-art-certificate-achievement/",
+   "why": "Entertainment Art, Certificate of Achievement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/environmental-science/environmental-science-associate-arts-degree/",
+   "why": "Environmental Science, Associate in Arts Degree",
+   "capture_view": true
+  }
+ ]
+}
