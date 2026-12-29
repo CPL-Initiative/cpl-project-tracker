@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 309 (Dec 29, 00:52Z): THE PROGRAM PAGES' DISPLAY RUNS
+
+- **#5707 merged 00:52Z;** the display job runs (52420406689, the whole build `c62bd9b033cb`). When it is done: a live SELECT (the eight hold a `display`; `display->>'build'` reads `c62bd9b033cb`), then one line to Sam. **#5708** still in tests; a background wait (`bbofyapyo`) reports its run.
+
 ## NEWEST STATE, 308 (Dec 29, 00:44Z): THE CHIPS ARE ON MAIN; THE APPLY IS CLEARED
 
 - **#5706 merged about 00:44Z** (certification chips; Sam: *"Put the chips live"*). They show the approved ones and *Adopt* once Pages has deployed; the *Request* chips need `library/adopt/fields`, which one daily run builds.
