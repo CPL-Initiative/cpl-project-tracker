@@ -25,7 +25,8 @@ THE NINETEEN KEYS (HAND below, each a hand reading of the record's own notes and
 
   NAMED GAP, NO RECORD (kb/program_requirements_college/<slug>/named_gaps_s727.json; no row, no write),
   no_own_page_found: West Los Angeles 46261, Napa Valley 19126, 31158, 36528, Los Angeles Harbor 44947, Ventura 45355
-  (S456's older_build_removed plan deleted its live row).
+  (S456's older_build_removed plan deleted its live row). A program a later read answers leaves its college's file for a
+  record of its own: ANSWERED names it and the batch that filed the record (S880: 46261 and 44947).
 
   ALREADY COLLECTED, no write: West Los Angeles 38677 (passes; its load inserted it).
 
@@ -159,6 +160,13 @@ NAMED = {
                 "the 240 listed courses. S456's older_build_removed plan deleted the live row the load 38842159685 "
                 "had inserted at run 38756014587, so no live row holds it.",
         "deleted_by": "program_requirement_records_older_build_removed_2026-10-23_s456.sql"},
+}
+
+# A named gap a later read answered: the program has a record in records/, filed by the batch named here, and has left its
+# college's named_gaps_s727.json. The hand reading above stays as it was written.
+ANSWERED = {
+    ("West Los Angeles College", "46261"): "hand_filed_20261229_missing_13",
+    ("Los Angeles Harbor College", "44947"): "hand_filed_20261229_missing_13",
 }
 
 _HELD_CI = ("held: a gap collects only where coverage and invented pass (collected_with_gaps, "
@@ -462,7 +470,7 @@ def outcome(filed: dict, src: dict | None = None) -> tuple[str, str | None, str]
 
 def named_stands(college: str, cn: str) -> str:
     """A named gap with no record stands where no live row holds the key (a posted row a committed delete removed
-    counts as none) and the committed record places none of its courses."""
+    counts as none) and the committed record places none of its courses. One a later batch gave a record is answered."""
     e = NAMED.get((college, cn))
     if not e:
         return "not named"
@@ -470,7 +478,8 @@ def named_stands(college: str, cn: str) -> str:
     if f is None:
         return "no record file"
     if os.path.isfile(_path(college, cn)):
-        return "a record file in records/"
+        batch = (f.get("hand_filed") or {}).get("batch")
+        return "answered" if batch and batch == ANSWERED.get((college, cn)) else "a record file in records/"
     if posted_runs(college).get(cn):
         d = e.get("deleted_by")
         if not d or not os.path.isfile(os.path.join(NG.RECEIPTS, d)):
@@ -494,7 +503,7 @@ def precision() -> dict:
         out["read"] += 1
         out["by_answer"][truth] += 1
         if (college, cn) in NAMED:
-            got = "named: " + NAMED[(college, cn)]["reason"] if named_stands(college, cn) == "stands" else "none"
+            got = "named: " + NAMED[(college, cn)]["reason"] if named_stands(college, cn) in ("stands", "answered") else "none"
         else:
             f = _load(college, cn)
             got = "none" if f is None else outcome(f)[0]
@@ -641,7 +650,7 @@ def named_file(college: str, written: str) -> dict:
     slug = COLLEGES[college]
     progs = []
     for (c, cn), e in sorted(NAMED.items()):
-        if c != college:
+        if c != college or (c, cn) in ANSWERED:
             continue
         progs.append({"control_number": cn, "title": e["title"], "award": e["award"], "reason": e["reason"],
                       "note": e["note"]})
