@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 349 (Dec 29, 04:49Z): GLENDALE IS READ, SAN DIEGO'S 13 RECORDS COME NEXT (#5722, DRAFT)
+
+- **#5722** (`claude/missing-records-4-s880`, head `3a6846ded`, draft, the helper's): Glendale's 41 programs: none printed under its own title and award, 8 print under a number that holds a record, 33 not in the catalog (1,116 pages read), so nothing to load. COBIx's two notes from #5716 are in it. **San Diego College of Continuing Education: 13 printed, 28 not in the catalog**, in its second push, about 05:30Z; batch `hand_filed_20261229_missing_4`. **When it hands back:** read it, mark ready, then load the 13, read them live, then one rebuild of the program pages for all 57 (44 and 13).
+- Of the 164 programs at the four colleges: 57 records, 11 under another number, 94 not in their catalogs, 2 at Los Angeles Southwest to look up in #5716.
+
 ## NEWEST STATE, 348 (Dec 29, 04:45Z): #5721 IS UP; ONE RUNNER OF #5720 COULD NOT FETCH THE CODE
 
 - **#5721** (Close keeps the reader's place, head `4ef3ea8f9`, low-risk, ready): https://github.com/CPL-Initiative/cpl-project-tracker/pull/5721. All 36 `cpl_pathways` test files pass here. **Told to Sam**, with the 44 records and #5720.
