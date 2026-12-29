@@ -283,7 +283,7 @@ def approvals_only(said: list[str]) -> bool:
                               or APPROVAL_STATUS.fullmatch(below) for line, below in zip(said, said[1:] + [""]))
 
 
-def foreign_lines(lines: list[str], url: str | None = None, kind: str = "slo") -> dict[int, str]:
+def foreign_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
     """{place: why} for the lines a list took from outside itself, by the page it was read from. The whole of a list
     that is an eLumen page's approvals. Another section's: each line after the page's button or from another section's
     first line on, up to the next heading of outcomes or objectives, whose lines are a list again. An editor's note. An
@@ -318,12 +318,12 @@ def foreign_lines(lines: list[str], url: str | None = None, kind: str = "slo") -
     return out
 
 
-def buttons(lines: list[str], url: str | None = None, kind: str = "slo") -> dict[int, str]:
+def buttons(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
     """{place: why} for the page's button."""
     return {i: BUTTON for i, line in enumerate(_said(lines)) if line == PAGE_BUTTON} if _elumen(url) else {}
 
 
-def page_places(lines: list[str], url: str | None, kind: str = "slo") -> dict[int, str]:
+def page_places(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
     """{place: why} for every line of a list that is the page's own word, for a list that holds no heading."""
     return {**foreign_lines(lines, url, kind), **buttons(lines, url, kind)}
 

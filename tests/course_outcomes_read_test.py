@@ -1483,6 +1483,65 @@ def _():
         raise AssertionError("the plan went on: %s" % rows)
 
 
+@check("the outcome-rows migration, its three undo files and its receipt agree line by line, and the load files the same rows from the committed reads")
+def _():
+    fix = module("rows_fix", "kb", "_outcome_rows_fix.py")
+    rec = json.loads(fix.read(fix.RECEIPT))
+    up, undo = fix.read(fix.FORWARD), [fix.read(x) for x in fix.UNDO]
+    assert not fix.problems(rec, up, undo), fix.problems(rec, up, undo)[:3]
+    declared = [int(re.match(r"-- declared-rows: public\.course_outcomes (\d+)\n", x).group(1)) for x in [up] + undo]
+    assert declared[0] == rec["rows"]["updated"] + rec["rows"]["deleted"] == sum(declared[1:]), declared
+    # No file is larger than the largest the runner has applied (474,994 bytes).
+    assert max(len(x.encode()) for x in [up] + undo) < 475000, [len(x) for x in [up] + undo]
+    # The check itself fails on a changed place, a changed join, a deleted row that holds an outcome and a changed file.
+    for e in (rec["updated"][0], next(e for e in rec["updated"] if fix.joins(e))):
+        bent = json.loads(json.dumps(rec))
+        next(x for x in bent["updated"] if x["id"] == e["id"])["places"][0] -= 1
+        assert "row %d: a fingerprint is not its list's" % e["id"] in fix.problems(bent, up, undo), e["id"]
+    for i, path in enumerate(fix.UNDO):
+        assert fix.problems(rec, up, undo[:i] + [undo[i].replace("the", "a", 1)] + undo[i + 1:]) == [
+            "%s is not what the receipt gives" % path], path
+    if "applied" not in rec:   # after the apply the receipt is a record, and the rule may grow
+        bent = json.loads(json.dumps(rec))
+        bent["deleted"][0]["row"]["outcomes"] = ["Weld a joint."]
+        assert "row %d holds an outcome and would leave the table" % bent["deleted"][0]["row"]["id"] in fix.problems(bent, up, undo)
+        compared, later, differs = fix.load_problems(rec, fix.FOLDERS)
+        assert not differs and compared == declared[0] and not later, (compared, later, differs[:3])
+
+
+@check("the outcome-rows plan names each row it changes, deletes or leaves, and stops at a case its SQL has no answer for")
+def _():
+    fix = module("rows_plan", "kb", "_outcome_rows_fix.py")
+
+    def row(i, code, lines, url, kind="slo", run=1, **more):
+        return {**dict.fromkeys(fix.COLUMNS), "id": i, "college": "Mission College", "course_code": code, "outcomes": lines,
+                "shape": fix.shape(lines), "fingerprint": reader.fingerprint(lines), "kind": kind, "read_run": run,
+                "source_url": url, "loaded_at": "2026-12-01 00:00:00+00", **more}
+    weld, about = "Weld a joint.", ["Description", "Students weld."]
+    p = fix.plan([row(9, "A", [weld] + about, FOOTHILL_URL), row(8, "B", about, FOOTHILL_URL),
+                  row(7, "A", [weld] + about, FOOTHILL_URL, "objective"), row(6, "C", ["Area 1: Science", "Approved"], ELUMEN_URL),
+                  row(5, "D", [weld], ELUMEN_URL), row(4, "E", [weld, "DELETE"], VENTURA_URL, "objective"),
+                  row(3, "F", ["Weld to a desired", "outcome."], OTHER_URL), row(2, "G", ["Course Development Options"], MADERA_URL)])
+    assert [(e["id"], e["places"], e["why"]) for e in p["updated"]] == [
+        (3, [1], ["joined"]), (4, [1], ["editor"]), (9, [1, 2], ["section"] * 2)], p["updated"]
+    assert p["updated"][0]["after"] == {"fingerprint": reader.fingerprint(["Weld to a desired outcome."]), "shape": "paragraph"}
+    assert [(e["row"]["id"], e["why"]) for e in p["deleted"]] == [
+        (2, ["section"]), (6, ["approvals"] * 2), (8, ["section"] * 2)], p["deleted"]
+    assert [(e["kind"], e["rows"], e["ids"]) for e in p["left"]] == [("objective", 1, [7]), ("slo", 1, [5])], p["left"]
+    assert [(c["kind"], c["change"], c["rows"]) for c in fix.counts(p)] == [
+        ("objective", "left", 1), ("objective", "updated", 1), ("slo", "deleted", 3), ("slo", "left", 1), ("slo", "updated", 2)]
+    for rows in ([row(1, "A", [weld] + about, FOOTHILL_URL, maps_to=["ILO 1", None, None])],                       # a mapping
+                 [row(1, "A", [weld] + about, FOOTHILL_URL), row(2, "A", [weld], FOOTHILL_URL, run=2)],            # two reads of one page
+                 [row(1, "A", [weld, "SLO:"] + about, FOOTHILL_URL)],                                              # a heading
+                 [row(1, "A", ["Weld to a desired", "outcome."] + about, FOOTHILL_URL)],                           # two repairs in one list
+                 [row(1, "A", [weld] + about, FOOTHILL_URL, fingerprint="0" * 32)]):                               # not the list it names
+        try:
+            fix.plan(rows)
+        except SystemExit:
+            continue
+        raise AssertionError("the plan went on: %s" % rows)
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
