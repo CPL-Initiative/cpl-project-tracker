@@ -3641,7 +3641,7 @@
       if (!B || typeof B.ask !== "function") return;
       e.preventDefault();
       closePanel();
-      B.ask(question, ask);
+      askSierra(question, ask);
     });
     return ask;
   }
@@ -5134,15 +5134,28 @@
   /* A question typed at a step goes to her with the page it was asked on, and the page stays. When it names a college, or a
      credential or program that is not what is on screen, her line offers the page that fits, one press away. */
   function askHere(text, from) {
+    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
+    readHere(text);
+  }
+  // heard: typed in her own panel. One that names nothing there goes on with what was asked before, so the line stays.
+  function readHere(text, heard) {
     var key = hereKey();
     function read() {
-      var r = readSaid(text);
-      saidLast = r.college || r.have || r.want ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: key } : null;
+      var r = readSaid(text), named = r.college || r.have || r.want;
+      if (heard && !named) return;
+      saidLast = named ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: key, heard: heard } : null;
       sierraBeside();
     }
-    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
     loadAdopt().then(read, read);   // the credentials' list says which of the words name one
   }
+  /* A question typed in Sierra's own panel is answered on the page beside it too (Sam, 2026-12-29). Her page hands each one
+     over as it goes out (sierra/sierra.js, tellHost). The page's own question comes back the same way and is read already. */
+  var sentToHer = "";
+  function plainWords(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  window.CPL_SIERRA_HEARD = function (question) {
+    var T = window.CPL_TABS, q = plainWords(question), elsewhere = T && typeof T.current === "function" && T.current() !== "cpl-pathways";
+    if (q && !elsewhere && plainWords(sentToHer).indexOf(q) !== 0) readHere(q, true);
+  };
   /* What a credential the reader named earns at the college on screen, beside one of its programs (Sam, 2026-12-29: "answer
      in sidebar is yes, I can get credit for emt toward paramedic, but in the main view I don't see anywhere emt gets credit").
      Moreno Valley credits an EMT with EMS 50 and EMS 51, and its Paramedic program begins at EMS 60, so the page says both.
@@ -5169,10 +5182,12 @@
   function askedOffer() {
     var a = saidLast, words = a && (a.have || a.want);
     if (!a || a.key !== hereKey()) return null;
+    var up = shownIdent !== "none" && shownItem ? shownItem.prog || shownItem : null;
+    if (up && words && !a.have && a.college === pickedCollege && carries(words)({ t: up.title || up.name || "" })) return null;   // it names the program on screen
     var here = a.have && (a.college === pickedCollege || !a.college) ? earnsHere(a.have) : "";
     if (here) return { said: a.said, answer: here, label: "See where it counts", go: function () { goTo({ college: page.rec.college, words: a.have }); a.key = hereKey(); sierraBeside(); } };
     if (a.college === pickedCollege && (!words || viewUp() === "search" && listMem.L.q === words)) {
-      return askBeside() ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
+      return askBeside() || a.heard ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
     }
     var at = a.college ? " at " + a.college : "";
     return { said: a.said, label: a.have ? "See where " + words + " counts" + at : words ? "Open the pathways for \u201C" + words + "\u201D" + at : "Open " + a.college, go: function () {
@@ -5188,6 +5203,7 @@
   function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
   function askSierra(question, from) {
     var B = window.CPL_SIERRA_BAR;
+    sentToHer = question;
     if (B && typeof B.ask === "function") { B.ask(question, from); return true; }
     window.open("sierra/?ask=" + encodeURIComponent(question), "_blank", "noopener");
     return false;
