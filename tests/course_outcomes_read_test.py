@@ -1287,6 +1287,7 @@ def _():
         (2, [0, 2], ["no_letter", "empty"]), (5, [1], ["button"])], p["updated"]
     assert [(e["row"]["id"], e["why"]) for e in p["deleted"]] == [(4, ["empty"])], p["deleted"]
     assert p["updated"][1]["after"] == {"fingerprint": reader.fingerprint([weld]), "shape": "paragraph"}, p["updated"][1]
+    assert [len(v) for v in fix.plan([row(1, "D", ["None"])]).values()] == [0, 1], "a plan of deletions alone"
     for rows in ([row(1, "A", [weld, "Toggle"], maps_to=["ILO 1", None])],                      # a mapping
                  [row(1, "A", [weld, "Toggle"]), row(2, "A", [weld], run=2)],                   # two reads of one page
                  [row(1, "A", [weld, "SLO:", read_print])],                                     # a heading

@@ -105,7 +105,7 @@ def plan(rows: list[dict]) -> dict:
                 "id": r["id"], **{k: r[k] for k in PAGE}, "read_run": r["read_run"], "places": places, "why": reasons,
                 "before": {"outcomes": r["outcomes"], "fingerprint": r["fingerprint"], "shape": r["shape"]},
                 "after": {"fingerprint": fingerprint(lines), "shape": shape(lines)}})
-    if max(keys.values()) > 1:
+    if max(keys.values(), default=0) > 1:
         raise SystemExit("two rows of one page would hold the same list, which the table's unique key refuses")
     out["updated"].sort(key=lambda e: e["id"])
     out["deleted"].sort(key=lambda e: e["row"]["id"])
