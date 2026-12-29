@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 494 (Dec 29, 16:45Z)
+
+- **Exhibits: https://github.com/CPL-Initiative/cpl-project-tracker/pull/5771 is open as a draft** (branch `claude/exhibits-view-s880`, worktree `paths`, head 31b50913ac, low risk: it merges by itself once ready and green). All 44 page tests and 42 Python tests pass (four mended to the new layout), accessibility passes by day and night. **`check_generated.sh` runs as `bm16kg6ka` (log `$S/exh/gen.log`): on exit 0 mark the PR ready;** then the live look (`#commons/lists/exhibits`, `/renamed`) and one line to Sam.
+- **Told to Sam with three pictures (16:50Z):** the six answers, the past names, 3,167 with a common subject and 25 without (the earlier 3,170 and 22 corrected), and that points 1 and 6 reach every list. Both rulings are filed in `cpl_memory` (`r-exhibits-view-six-changes-sam-2026-12-29`, `r-past-exhibit-names-are-a-record-sam-2026-12-29`); they go into `sam_rulings.md` at the next checkpoint. **Told too:** the 56 programs have their pages; 17 ASE names were already kept on Nov 11.
+- **Counts today:** All 3,232 = Curated 3,004 + Not curated 228; Waiting for a rename 2.
+
 ## NEWEST STATE, 493 (Dec 29, 16:40Z)
 
 - **The ASE name question is answered, never ask it: a person kept all 17 names (*ASE A1: Engine Repair* ...) on Nov 11, 2026** (`cert_rename_kept` in `kb_curation`, each against the very name the rule proposes). The rule in `kb/cert_naming.py` did not read the colon, so it proposed nothing, called them *more than one test* and lost the keep. Mended on the branch (71 checks); `kb/exhibits_related.json` rebuilt: *Waiting for a rename* goes from 23 to 2 (Automotive Fuel Systems, Automotive Wheel Alignment); four *Military Tactical Wheeled Vehicle:* titles fit too. Not curated falls with them (249 to about 228): read it live before saying it.
