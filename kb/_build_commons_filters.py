@@ -45,7 +45,7 @@ def named(titles, is_one):
 
 def exhibit_subjects(titles, reference):
     """{title: the common subjects of the courses that give credit for it, the most used first}. A C-ID's own subject is
-    turned to the common one (AJ to ADJU) by the reference the nightly subject fill uses, and a code it does not hold is
+    turned to the common one (AJ to CRIM) by the reference the nightly subject fill uses, and a code it does not hold is
     left out, never shown as a common subject."""
     out = {}
     for t in titles.get("unified_titles") or []:
