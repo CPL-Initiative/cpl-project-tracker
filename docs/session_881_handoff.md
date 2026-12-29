@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 331 (Dec 29, 02:22Z): THE PROGRAM PAGES CARRY THE MOVES; ONE QUESTION WITH SAM
+
+- **Display run 52431518966 ended with success 02:22Z.** Read back: 20,031 records on build `140a55451d35`, 18 older, 8 with none (as before); West Los Angeles 37839 shows the California Real Estate Salesperson License on REAL ES 014. Told to Sam in this turn.
+- **The one question open with Sam (asked at about 02:20Z, three pictures sent):** *Should I put both live on CPL Pathways, the request page and the adult ed and noncredit credentials, and spend about $3 on the scoring?* On a yes: (1) adult ed: mend the two overlapping *Ask Sierra* buttons, run every test, the pull request; (2) the request page's pull request; (3) the sample of about 60 pairs, read by hand, then the 10,877.
+- **Mine next:** read 91 to 120 of the two-course list (block 330), then the proposal; then SkyView's map and the rest of `goes_stale`.
+
 ## NEWEST STATE, 330 (Dec 29, 02:19Z): THE REQUEST'S PICTURES SHOW ONE RULE; THEY GO TO SAM
 
 - `claude/request-evidence-s880` at `ef3edc187`, no pull request: SecurityX 76, PenTest+ 58, the same in every picture (`scratchpad/req/20261228_Request_evidence_*.png`). It holds the phone fix's commit (#5711 is merged, so it joins cleanly). **After Sam's yes:** the pull request; and the scoring run, first a sample of about 60 pairs read by hand, then 10,877 (about $3 on the small model).
