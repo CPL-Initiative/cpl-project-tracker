@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 322 (Dec 29, 01:59Z): THE REQUEST'S EVIDENCE PAGE IS DRAWN; PICTURES GO TO SAM ONCE THEY SHOW ONE RULE
+
+- **Told to Sam at about 01:58Z:** all 278 courses are on their new cards; the chips are live with all three kinds; the nurse practitioner fault is being looked into.
+- **The evidence page** (`claude/request-evidence-s880`, `603873561`, no pull request): each skill of the certification beside the outline's own words, a bar and a reason per row, one score for the whole. **My choice, recorded:** the score says how much of what the course asks for the certification covers (SecurityX in AJ 162: 76), not a mark down for going deeper (50). The helper retakes five pictures by that rule (`scratchpad/req/20261228_Request_evidence_*.png`); then they go to Sam.
+- **For Sam then:** may a scoring run start, first a sample of about 60 read by hand, then the 10,877 strong pairs (about $3 on the small model, about $54 on the middle one; the standing limit is $40 a run)? Nothing paid before that yes. Today a request sends the college nothing: the person puts the page's link in their own message; next, a Letters draft beside each request in the Commons.
+- **Helper `a25d2bb85b202377f`, in order:** a pull request for the live phone fault (*Request* opens behind the course's details), the one rule and the pictures, then `claude/request-no-graduate-certs-s880` (about 55 certifications that need a graduate degree leave *Request*).
+- **#5710:** the handoff is edited in the worktree `fold`, not yet pushed; tests that read it are being run. `tests/commons_data_status_build_test.py` timed out at 60 seconds here, not a failure.
+
 ## NEWEST STATE, 321 (Dec 29, 01:55Z): ALL 278 COURSES STAND ON THEIR NEW CARDS ON THE LIVE SITE
 
 - **278 of 278** in the live course file (269 by the first pass, three Cypress codes written with spaces, six at Cañada by hand); none on the old card. Not yet told to Sam: one line with the *Request* chips' live look. The new cards: FIRE M1388, ATHL M10NT, MUSC M10AE, PARA M1042.
