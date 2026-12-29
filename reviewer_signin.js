@@ -354,7 +354,7 @@
     var sub = document.createElement("p");
     sub.className = "cobi-rsi-sub";
     sub.textContent = m.blurb
-      || "A personal one-time link, for the tabs the team phrase does not open (Admin, Team Phrases). Your address must be on the reviewer list.";
+      || "For Admin and Team Phrases. Reviewers only.";
     box.appendChild(sub);
 
     var row = document.createElement("div");
@@ -373,7 +373,7 @@
     go.type = "button";
     go.className = "cobi-rsi-go";
     go.setAttribute("data-rsi-send", "");
-    go.textContent = m.sendLabel || "Email me a link";
+    go.textContent = m.sendLabel || "Email a link";
 
     var out = document.createElement("div");
     out.className = "cobi-rsi-msg" + (m.msgKind ? " " + m.msgKind : "");
@@ -744,7 +744,7 @@
     }
     return mountInto(host, {
       title: "Admin sign-in",
-      blurb: "A personal one-time link, for the tabs the team phrase does not open (Admin, Team Phrases). Your address must be on the reviewer list."
+      blurb: "For Admin and Team Phrases. Reviewers only."
     });
   }
 

@@ -349,11 +349,11 @@
     }
     s.ask = o.ask || null;
     s.querySelector(".cplpf-gask").hidden = !o.ask;
-    var who = s.querySelector("b"), said = s.querySelector("p").lastChild, offer = s.querySelector(".cplpf-goffer"), key = o.offer ? o.offer.said + "|" + o.offer.label : "";
+    var who = s.querySelector("b"), said = s.querySelector("p").lastChild, offer = s.querySelector(".cplpf-goffer"), key = o.offer ? o.offer.said + "|" + (o.offer.answer || "") + o.offer.label : "";
     if (said.nodeValue !== " " + line || !who.firstChild) { who.textContent = line ? "Sierra." : "Ask Sierra"; said.nodeValue = " " + line; }
     if (offer.key !== key) {
       offer.key = key; offer.textContent = "";
-      if (o.offer) offer.appendChild(document.createTextNode("You said: \u201C" + o.offer.said + "\u201D "));
+      if (o.offer) offer.appendChild(document.createTextNode(o.offer.answer ? o.offer.answer + " " : "You said: \u201C" + o.offer.said + "\u201D "));
       if (o.offer) offer.appendChild(word(o.offer.label, function () { s.offered(); }));
     }
     offer.hidden = !o.offer; s.offered = o.offer ? o.offer.go : null;
@@ -399,11 +399,20 @@
     }
     return pairs[k];
   }
+  /* The short names people type for what a title writes out (Sam, 2026-12-29: "can i get credit for my emt for a paramedic
+     program"; the credential is titled Emergency Medical Technician at 37 colleges, and EMT found none of them). One is met
+     where a title holds every word of one of its long names. */
+  var SHORT = { emt: ["emergency medical technician"], aemt: ["advanced emergency medical technician"], cna: ["nursing assistant", "nurse assistant"], lvn: ["vocational nursing", "vocational nurse", "practical nursing"],
+    rn: ["registered nursing", "registered nurse"], hha: ["home health aide"], rda: ["registered dental assistant", "registered dental assisting"], cpr: ["cardiopulmonary resuscitation"], cdl: ["commercial driver"],
+    post: ["peace officer"], hvac: ["heating ventilation", "air conditioning"], ece: ["early childhood education"] };
+  function longName(w, row) {
+    return Object.prototype.hasOwnProperty.call(SHORT, w) && SHORT[w].some(function (l) { return l.split(" ").every(function (x) { return row.words.indexOf(x) >= 0; }); });
+  }
   function seek(typed) {
     var said = String(typed || "").split(/\s+/).filter(Boolean);
     var asks = said.map(function (t) { return wordsOf(t).filter(function (w) { return !SMALL.test(w); }); });
     var any = asks.some(function (a) { return a.length; });
-    function has(w, row) { return row.whole.indexOf(w) >= 0 || row.words.some(function (x) { return named(w, x); }); }
+    function has(w, row) { return row.whole.indexOf(w) >= 0 || row.words.some(function (x) { return named(w, x); }) || longName(w, row); }
     function kept(row) {
       return any ? said.filter(function (t, i) { return asks[i].every(function (w) { return has(w, row); }); }) : [];
     }

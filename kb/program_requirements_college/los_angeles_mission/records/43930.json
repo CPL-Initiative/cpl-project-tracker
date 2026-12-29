@@ -1,0 +1,272 @@
+{
+ "college": "Los Angeles Mission College",
+ "control_number": "43930",
+ "shape": "certificate",
+ "title": "ESL Pathway to Health Occupations Careers",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=79",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 12,
+   "listed": 13,
+   "share": 0.923,
+   "missing": [
+    "ESL7B"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "ALDHTH21",
+    "HLTHOCC64"
+   ],
+   "flagged": [
+    "ALDHTH21",
+    "HLTHOCC64"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "CERTIFICATE OF ACHIEVEMENT ESL Pathway to Health Occupations Careers (M043930D)",
+   "measure": "units",
+   "total_units": {
+    "min": 21,
+    "max": 21
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Produce English that is appropriate for college-level coursework.",
+    "Understand spoken and written English common in college-level coursework.",
+    "Demonstrate competence and success in the Biotechnology Certificate coursework."
+   ],
+   "careers": [
+    "health occupations"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ALD HTH 021",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ALD HTH 100",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HLTHOCC 062",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HLTHOCC 063",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HLTHOCC 064",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HLTHOCC 065",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select twelve (12) units:",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "E.S.L. 005A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 005B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 005C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 006A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 006B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 006C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 008",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "E.S.L. 110",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "E.S.L. 007B",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "Units are not printed beside the courses of a list that asks for a choice; the figure beside its heading is recorded.",
+   "The page titles E.S.L. 005C and E.S.L. 006C 'Reading and Vocabulary', the title of 005B and 006B. The state's file and the college's certificate for child development careers call them 'Listening and Speaking'.",
+   "The third outcome names 'the Biotechnology Certificate coursework', as printed; the college's certificate for biotechnology careers prints the same three outcomes."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=79",
+  "retrieved": "2026-12-29 07:32-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement), and the section prints the state's own control number; 14 of the 15 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "d722df8fed2bfab70a402159ceaa2682524fd3a2215eb77665195f383b616b78",
+  "parser_notes": [
+   "2 lists, 14 course rows, catalog PDF page 79"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (15 listed)"
+ }
+}

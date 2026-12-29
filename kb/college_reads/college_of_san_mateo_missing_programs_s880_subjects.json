@@ -1,0 +1,63 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): College of San Mateo, fourth plan. Five programs ask for units from a subject and print no list of its courses. The third plan (run 52562041312) read the index of course descriptions, which names each subject's page. This one opens the six subjects those programs name, so each record can list the courses the program allows. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of San Mateo",
+ "questions": {
+  "courses": "Each course the subject's page prints: its number, its title and its units."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 20000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "courses"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/courses/accounting/",
+   "why": "05746 and 21837: any other ACTG courses",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "courses"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/courses/business/",
+   "why": "05746 and 21837: any BUS. courses",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "courses"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/",
+   "why": "05755: CIS courses numbered 110 or higher",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "courses"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/courses/literature/",
+   "why": "05783: Literature courses in the 100 series, the 200 series, and/or LIT. 430",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "courses"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/courses/architecture/",
+   "why": "21963: one course from ARCH",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "courses"
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/courses/digital-media/",
+   "why": "21963: one course from DGME",
+   "capture_view": true
+  }
+ ]
+}

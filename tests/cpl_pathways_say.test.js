@@ -31,6 +31,14 @@ const CASES = [
   ["my mission is to become a teacher", "", "mission", "teacher"],
   ["I took automotive in high school and want to go to Fresno City College", "Fresno City College", "automotive", ""],
   ["I have ASE A1 and plan to study at West Los Angeles College", "West Los Angeles College", "ase a1", ""],
+  // No word such as want or going: "for" or "toward" a program says where they are headed (Sam's own question, 2026-12-29).
+  ["can i get credit for my emt for a paramedic program at moreno valley?", "Moreno Valley College", "emt", "paramedic"],
+  ["does my POST certificate count toward a fire degree at Chaffey", "Chaffey College", "post", "fire"],
+  ["can I use my CNA for the LVN program at Mt. SAC", "Mt. San Antonio College", "cna", "lvn"],
+  ["can my EMT count toward paramedic at Moreno Valley College", "Moreno Valley College", "emt", "paramedic"],
+  ["can I apply my EMT to a paramedic program", "", "emt", "paramedic"],
+  ["can i get credit for my welding certificate at Cerritos", "Cerritos College", "welding", ""],
+  ["what is my EMT worth for credit at Moreno Valley College", "Moreno Valley College", "emt worth", ""],
   ["Chaffey College", "Chaffey College", "", ""],
   ["", "", "", ""]
 ];

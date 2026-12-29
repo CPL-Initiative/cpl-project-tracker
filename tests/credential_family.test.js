@@ -101,12 +101,12 @@ function loadCatalog() {
   const d = w.document;
   const cards = Array.from(d.querySelectorAll("#ad-list .cred"));
   const famLine = (t) => { const c = cards.find((x) => x.querySelector("h3").textContent === t); const p = c && c.querySelector(".meta.fam"); return p ? p.textContent : ""; };
-  check("catalog: a member shows its family and the count of titles in it, in words", /^One of 3 titles in the family ASE Certificate Bundles\. Show the family$/.test(famLine(A45)));
+  check("catalog: a member shows its family and the count of titles in it, in words", /^ASE Certificate Bundles, 3 titles\. Show all$/.test(famLine(A45)));
   check("catalog: a title in no family shows no family line", famLine("Engine Repair (ASE A1)") === "" && cards.length === 4);
   const btn = cards.find((x) => x.querySelector("h3").textContent === A45).querySelector(".meta.fam button");
   btn.click();
   await new Promise((r) => setTimeout(r, 60));
-  check("catalog: Show the family searches for it and lists its three members",
+  check("catalog: Show all searches for the family and lists its three members",
     d.getElementById("ad-q").value === FAM && Array.from(d.querySelectorAll("#ad-list .cred h3")).length === 3);
   check("catalog: the family line is plain words, no glyph", !/[←-⯿\u{1F300}-\u{1FAFF}]/u.test(famLine(A45)));
 

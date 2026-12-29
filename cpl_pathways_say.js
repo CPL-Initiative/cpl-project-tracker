@@ -56,12 +56,22 @@
   // The words that say where the reader is headed. What stands before the first of them is what the reader has.
   var HEADED = /(^| )(?:(?:i|and|but|so|we|he|she|they)(?:'d|'m| am| would)? )?(?:want|wants|wanting|would like|like to|hope|hoping|plan|planning|looking|trying|going|need|interested|thinking|become|becoming|study|studying|transfer|transferring|enroll|enrolling|go to|get into|work as|be an?)(?= |$)/;
   var HAS = /(^| )(?:i have|i've|i got|i hold|i earned|i took|i finished|i completed|i passed|i was|i am an?|i'm an?|i served|i worked|i work|my|with an?|have an?|has an?|holds?|already have|from my)(?= |$)/;
-  var FILLER = ("many much unit units bring brings brought long cost costs a an the and or but so to at in on of for from with my your our their his her me i i'm i've i'd im ive am is are was were be been do does did can could will would should how what where when which who why if it its this that there here some any " +
+  var FILLER = ("toward towards many much unit units bring brings brought long cost costs a an the and or but so to at in on of for from with my your our their his her me i i'm i've i'd im ive am is are was were be been do does did can could will would should how what where when which who why if it its this that there here some any " +
     "have has had got get gets getting hold holds earned earn took take taking finished finish completed complete passed pass served serve worked work working want wants wanting like hope hoping plan planning looking look trying try going go goes need needs interested thinking think become becoming study studying transfer transferring enroll enrolling start starting use count counts apply help please hi hello hey sierra thanks thank " +
     "college colleges community school credit credits cpl prior learning class classes course courses program programs degree degrees major career job jobs field pathway pathways certificate certificates cert certs certification certifications certified license licenses licensed licence card cards training trained experience years year ago last already now also about into as well just really currently new old high next near nearby closest years' " +
     "one two three four five six seven eight nine ten s t re ve ll d m").split(" ");
   var DROP = {};
   FILLER.forEach(function (w) { DROP[w] = true; });
+  /* "Credit for my EMT for a paramedic program" (Sam, 2026-12-29): with no word such as want or going, what follows the last
+     "for", "into" or "to" and names a program, or any "toward", is where the reader is headed, and what stands before it is
+     what they have. "Credit for my welding certificate" is one thing, since nothing they have stands before it. */
+  var GOAL = /(^| )(?:(?:for|into|to|in) (?:(?:an?|the|my|your|their|our|his|her) )?(?=[^|]*?(?:^| )(?:programs?|degrees?|majors?|pathways?|academy|academies)(?= |$))|towards? )/g;
+  function goalAt(text) {
+    var m, at = -1;
+    GOAL.lastIndex = 0;
+    while ((m = GOAL.exec(text))) { if (keep(text.slice(0, m.index)).length) at = m.index; GOAL.lastIndex = m.index + 1; }
+    return at;
+  }
   // A number stays with the word it numbers (Firefighter 1), and a word said twice counts once.
   function keep(text) {
     var out = [], held = false;
@@ -90,6 +100,7 @@
     var h = HEADED.exec(rest), has = HAS.exec(rest), head = rest, tail = "";
     if (h && (!has || has.index < h.index)) { head = rest.slice(0, h.index); tail = rest.slice(h.index); }
     else if (h && has) { tail = rest.slice(0, has.index); head = rest.slice(has.index); }   // "I want nursing and I have an LVN license"
+    else if (has) { var g = goalAt(rest); if (g > has.index) { head = rest.slice(0, g); tail = rest.slice(g); } }
     head = head.replace(/\|/g, " "); tail = tail.replace(/\|/g, " ");
     var college = c ? c.college : "", have = keep(head), want = keep(tail);
     var asks = !has && !h && (/\?$/.test(said) || QUESTION.test(t));                        // "How many units can I bring?" is hers to answer

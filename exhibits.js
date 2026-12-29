@@ -538,7 +538,7 @@
       var mount = el("div", { cls: "exh-signin" });
       wrap.appendChild(mount);
       window.CPL_REVIEWER_SIGNIN.mountInto(mount, { title: "Sign in to decide",
-        blurb: "A reviewer's sign-in turns a rule sent to the routine on or discards it.", returnTab: "exhibits" });
+        blurb: "Reviewers only.", returnTab: "exhibits" });
     }
   }
 
@@ -546,7 +546,7 @@
   function renderRequests(wrap) {
     wrap.appendChild(viewsNav());
     wrap.appendChild(el("p", { cls: "exh-muted", text: "What the public asked the Initiative to prioritize for review, from the Credential Catalog's "
-      + "Ask us to prioritize this credential. A ruling of 2026-11-06 (Open Asks Sheet 162): a request helps the Initiative prioritize its work; "
+      + "Request review. A ruling of 2026-11-06 (Open Asks Sheet 162): a request helps the Initiative prioritize its work; "
       + "it promises no one an evaluation, which rests with each college's faculty, and no reply is owed. Route a credential to a college that "
       + "already teaches for it, or to the statewide list, and the count beside it is the order." }));
     var groups = state.pq.rows ? requestGroups() : [];

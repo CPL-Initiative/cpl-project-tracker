@@ -8,16 +8,16 @@
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 36,
-  "mids": 32,
-  "candidate_mids": 32,
+  "listed": 34,
+  "mids": 30,
+  "candidate_mids": 30,
   "skipped": {
    "not an M-ID": 562,
    "not CTE": 40416,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5975,
-   "already comparable": 1121
+   "already comparable": 1123
   }
  },
  "courses": [
@@ -279,22 +279,6 @@
   },
   {
    "rank": 17,
-   "college": "El Camino College",
-   "college_read": true,
-   "code": "ETEC 18",
-   "course_title": "Engineering Design and Development",
-   "units": 3,
-   "mid": "ENGR M1033",
-   "mid_title": "Engineering Design and Development",
-   "discipline": "Engineering",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 18,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 160",
@@ -310,7 +294,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 18,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -326,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 19,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -342,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 20,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1510",
@@ -358,7 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
+   "rank": 21,
    "college": "El Camino College",
    "college_read": true,
    "code": "CIS 140",
@@ -374,23 +358,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 23,
-   "college": "El Camino College",
-   "college_read": true,
-   "code": "CIS 136",
-   "course_title": "Building Mobile Apps",
-   "units": 3,
-   "mid": "ITIS M1122",
-   "mid_title": "Building Mobile Apps",
-   "discipline": "Computer Information Systems",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 24,
+   "rank": 22,
    "college": "Las Positas College",
    "college_read": true,
    "code": "CIS 82B",
@@ -406,7 +374,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 25,
+   "rank": 23,
    "college": "San Joaquin Delta College",
    "college_read": true,
    "code": "BUS 83J",
@@ -422,7 +390,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
+   "rank": 24,
    "college": "Clovis Community College",
    "college_read": true,
    "code": "ART 42B",
@@ -438,7 +406,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 27,
+   "rank": 25,
    "college": "Lake Tahoe Community College",
    "college_read": true,
    "code": "ART 135B",
@@ -454,7 +422,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 28,
+   "rank": 26,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -470,7 +438,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 29,
+   "rank": 27,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 205",
@@ -486,7 +454,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 30,
+   "rank": 28,
    "college": "Hartnell College",
    "college_read": true,
    "code": "JFS 700",
@@ -502,7 +470,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 31,
+   "rank": 29,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -518,7 +486,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 32,
+   "rank": 30,
    "college": "Riverside City College",
    "college_read": true,
    "code": "AUT 53A",
@@ -534,7 +502,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 33,
+   "rank": 31,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -550,7 +518,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 34,
+   "rank": 32,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -566,7 +534,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 35,
+   "rank": 33,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1102",
@@ -582,7 +550,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 36,
+   "rank": 34,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9007",

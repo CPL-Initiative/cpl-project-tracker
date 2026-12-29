@@ -128,7 +128,7 @@ function oldMenu(p) {
 function newMenu(p) {
   const groups = {};
   p.$('.cfr-menu [data-cfr-open="all"]').click();
-  p.$$("#cfr-panel-views .cfr-group").forEach((g) => { groups[words(p.$("h2", g))] = p.$$("li", g).map((li) => { const a = p.$("a", li), more = p.$(".cfr-vh", a); return { name: words(a).replace(more ? words(more) : "", "").trim(), href: a.getAttribute("href"), target: a.getAttribute("target") || "", line: words(p.$(":scope > span", li)) || "" }; }); });
+  p.$$("#cfr-panel-views .cfr-group").forEach((g) => { groups[words(p.$("h2", g))] = p.$$("li", g).map((li) => { const a = p.$("a", li), more = p.$(".cfr-vh", a); return { name: words(a).replace(more ? words(more) : "", "").trim(), href: a.getAttribute("href"), target: a.getAttribute("target") || "", line: a.getAttribute("title") || "" }; }); });
   p.$('.cfr-menu [data-cfr-open="all"]').click();
   return groups;
 }
@@ -249,7 +249,8 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   check("B ⭐ every view of the old menu is in the new one: same name, address, group and order", !bad.length && Object.values(newMenu(p)).flat().length > 35, bad.join("; "));
   const all = Object.values(newMenu(p)).flat(), made = all.find((v) => v.name === "A View Made Up");
   check("B a view with no written line shows by its name", made && made.line === "" && made.href === "#made-up-view", JSON.stringify(made));
-  check("B every other view has a line on what it holds", all.filter((v) => !v.line && v !== made).length === 0, all.filter((v) => !v.line).map((v) => v.name).join(", "));
+  check("B every other view has a line on what it holds, on its hover", all.filter((v) => !v.line && v !== made).length === 0, all.filter((v) => !v.line).map((v) => v.name).join(", "));
+  check("B ⭐ the panel shows names alone: no line stands under a view", !p.$("#cfr-panel-views li span:not(.cfr-vh)") && p.$$("#cfr-panel-views li").every((li) => words(li).split(" ").length <= 10), words(p.$("#cfr-panel-views li")));
   const before = p.$$('nav.cpl-tabs a[target="_blank"]').map((x) => x.getAttribute("href")), apart = p.$$('a.cfr-w[target="_blank"]');
   check("B no link opens a separate tab that did not before, and one that does says so", before.length > 3 && apart.length >= before.length && apart.every((x) => before.includes(x.getAttribute("href"))) && apart.filter((x) => !x.closest("[aria-hidden]")).every((x) => /opens in a new tab/.test(x.textContent)), apart.map((x) => x.getAttribute("href")).join(", "));
   const tabs = all.filter((v) => v.href[0] === "#").map((v) => v.href.slice(1)), missed = [], lost = [];
@@ -283,11 +284,12 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   check("C the theme still changes from its new place", p.d.documentElement.getAttribute("data-theme") === "dark", value);
   p.$("#cobiAboutBtn").click();
   check("C About still opens its panel, and the account stays open around it", p.$("#cobiAboutPanel").classList.contains("open") && !p.$("#cfr-panel-me").hidden);
-  p.$("#cfr-panel-me .cfr-note").click();
-  check("C a click on a line of the panel leaves it open", !p.$("#cfr-panel-me").hidden);
+  p.$("#cfr-panel-me .cfr-row").click();
+  check("C a click on a row of the panel leaves it open", !p.$("#cfr-panel-me").hidden);
   await wait(5);
   check("C signed out, the account opens on the sign-in", p.$(".cobi-ident-btn").getAttribute("aria-expanded") === "true");
-  check("C Manually Refresh COBI keeps its own handler", /cobiTriggerRefresh/.test(p.$("#refreshBtn").getAttribute("onclick")));
+  check("C Refresh figures keeps its own handler, and its hover says what it reads", /cobiTriggerRefresh/.test(p.$("#refreshBtn").getAttribute("onclick")) && words(p.$("#refreshBtn")) === "Refresh figures" && /MAP platform/.test(p.$("#refreshBtn").title));
+  check("C ⭐ the account panel explains none of its controls", !p.$("#cfr-panel-me .cfr-note"));
   check("C the page's own date is the one shown", /^Dashboard last updated: /.test(words(p.$("#cfr-panel-me .last-updated"))));
   press(p, "Escape");
   check("F Escape closes a panel and gives focus back to its word", p.$("#cfr-panel-me").hidden && p.d.activeElement === p.$('.cfr-bar [data-cfr-open="me"]'));
@@ -316,7 +318,11 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   check("C on paper the band keeps its blue, or its white words would be lost, and what acts is left out", /\.header\{[^}]*print-color-adjust:exact\}/.test(paper) && [".cfr-range", ".cfr-cap", ".cfr-menu", ".cfr-dock", ".cfr-me", "#cobiQsSlot", ".cfr-yr"].every((c) => paper.includes(c)), paper.slice(0, 200));
 
   const lead = p.$$(".cfr-fig").map(lines);
-  check("D ⭐ the three figures are the page's own, with the workplan's goals", same(lead, ["65,000 students served, by college | Students served | 26% of the way to 250,000 by 2030", "300,000 units of credit applied, by college | Units of credit applied | 40% of at least 750,000 by 2030", "150,000 units of credit transcribed, by college | Units of credit transcribed | 20% of the way to 750,000 by 2030"]), JSON.stringify(lead));
+  /* the microcopy standard (Sam, 2026-12-29: "Stop overexplaining in COBI's UI") */
+  const long = p.$$(".cfr button, .cfr-menu button, .cfr-panel button").filter((n) => !n.matches("[data-cfr-college]")).map((n) => words(n)).filter((t) => t.split(" ").length > 4 && !["Credit for Prior Learning Initiative", "Claude + KB Cheat Sheet"].includes(t));
+  check("D ⭐ no button on the front page runs past four words, a name aside", long.length === 0, long.join(" | "));
+  check("D ⭐ the page does not explain its own picture, controls or counts", !/In front, students served|keeps it for your next visit|Each change compares|An empty place means|the way to \d/.test(p.$$(".header, .cfr").map((n) => n.textContent).join(" ")));
+  check("D ⭐ the three figures are the page's own, with the workplan's goals", same(lead, ["65,000 students served, by college | Students served | 26% of 250,000 by 2030", "300,000 units of credit applied, by college | Units of credit applied | 40% of at least 750,000 by 2030", "150,000 units of credit transcribed, by college | Units of credit transcribed | 20% of 750,000 by 2030"]), JSON.stringify(lead));
   const sizes = css.match(/\.cfr-big\{[^}]*font[^}]*\}/g) || [];
   check("D the three stand at one size: one class, no size of their own", p.$$(".cfr-fig .cfr-big").length === 3 && p.$$(".cfr-big,.cfr-big *").every((n) => !n.hasAttribute("style")) && sizes.length === 2 && !/cfr-fig:(?:nth|first|last)/.test(css), sizes.join(" "));
   p.$("[data-cfr-ahead]").click();
@@ -326,13 +332,14 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   check("D ⭐ growth counts from the first day kept: a fall in the middle that is later made up does not move it", start.date === "2026-06-01" && HISTORY.some((r, i) => i && r.students < HISTORY[i - 1].students * 0.9) && HISTORY[HISTORY.length - 1].students > HISTORY[0].students, start.date);
   check("D the label names the month, and its year once today is in another one", p.F._monthName("2026-04-14", "2026-12-28") === "April" && p.F._monthName("2026-04-14", "2027-01-02") === "April 2026");
   const grown = p.$$(".cfr-figs > div").map(lines);
-  check("D ⭐ growth is today less that day, dated", same(grown, ["Students since June | +5,000 | At 110 colleges, 10 more than in June.", "Units applied since June | +60,000 | 4.6 units for each student, up from 4.0.", "Units transcribed since June | +30,000 | 50% of all applied credit is now on a transcript.", "Savings since June | +$186M | $486M in all. $2.0 billion over 20 years."]), JSON.stringify(grown));
+  check("D ⭐ growth is today less that day, dated", same(grown, ["Students since June | +5,000 | 110 colleges, up from 100", "Units applied since June | +60,000 | 4.6 per student, up from 4.0", "Units transcribed since June | +30,000 | 50% of units applied", "Savings since June | +$186M | $486M in all, $2.0 billion over 20 years"]), JSON.stringify(grown));
   check("D the plus stands clear of the dollar sign", p.$$(".cfr-figs .cfr-plus").length === 1 && /\.cfr-plus\{margin-right:\.\d+em\}/.test(css));
-  const note = words(p.$("#cfr-figures .cfr-note"));
-  check("D ⭐ the note says a change counts every record loaded in it, and calls none a month's work", /A college may load many records in one day, and a change counts them all\. Growth is counted from June 1, 2026, the first day kept\.$/.test(note) && !/month/i.test(words(p.$("#cfr-figures"))), note);
+  const heads = p.$$("#cfr-figures thead th[title]").map((t) => t.title);
+  check("D ⭐ the method stands on the columns' hover, off the page, and calls no change a month's work", heads.length === 3 && /^December \d+, 2026, less the last figure kept 1 day before$/.test(heads[0]) && /30 days before$/.test(heads[2]) && !p.$("#cfr-figures .cfr-note") && !/month/i.test(words(p.$("#cfr-figures"))), heads.join(" | "));
+  check("D growth names the first day kept on its hover", p.$$(".cfr-figs h2").every((h) => h.title === "Counted from June 1, 2026"), p.$$(".cfr-figs h2").map((h) => h.title).join(" | "));
   const table = Object.fromEntries(p.$$(".cfr-table tbody tr").map((r) => [words(p.$("th", r)), p.$$("td", r).map(words)]));
   check("D ⭐ every change is today less the last day kept 1, 7 and 30 days back", same(table["Students served"], ["65,000", "+10", "+1,000", "+4,000"]) && same(table["Estimated savings"], ["$486M", "+$186M", "+$186M", "+$186M"]) && same(table["Colleges with a Veteran Star"], ["93", "+3", "no change", "+3"]), JSON.stringify(table["Students served"]) + JSON.stringify(table["Colleges with a Veteran Star"]));
-  check("D a figure COBI had not begun to keep has an empty place, never a zero", same(table["College pathways with CPL"], ["2,663", "", "", ""]), JSON.stringify(table["College pathways with CPL"]));
+  check("D a figure COBI had not begun to keep reads new, never a zero", same(table["College pathways with CPL"], ["2,663", "new", "new", "new"]), JSON.stringify(table["College pathways with CPL"]));
   const C = p.F._colleges(), by = (n) => C.find((c) => c.name === n);
   const PLACES = { "Napa Valley College": "Napa Valley", "Irvine Valley College": "Irvine Valley", "Imperial Valley College": "Imperial Valley", "San Bernardino Valley College": "San Bernardino Valley", "Monterey Peninsula College": "Monterey Peninsula", "Los Angeles Trade Technical College": "LA Trade Technical", "College of the Siskiyous": "College of the Siskiyous", "MiraCosta College": "MiraCosta" };
   const cut = C.filter((c) => c.name.split(" ").some((w) => !/^(?:College|Community)$/.test(w) && !c.short.replace("LA", "Los Angeles").split(" ").includes(w))).map((c) => c.name + ": " + c.short);
@@ -398,7 +405,7 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   const thin = JSON.parse(JSON.stringify(DATA)); delete thin.kpis.transcripted_units; thin.kpis.statewide_exhibits.value = ""; thin.kpis.veteran_sprint = "TBA"; thin.workplan_goals = thin.workplan_goals.slice(0, 1);
   const s = await open({ data: thin, files: { "kb/status/front_week.json": Object.assign({}, WEEK, { since: null, moved: 0 }), "kpi_history.json": HISTORY.map((r) => { const q = Object.assign({}, r); delete q.transcribed_units; return q; }) } });
   const two = s.$$(".cfr-fig").map(lines);
-  check("D ⭐ a figure the page does not have is left out, never zero", two.length === 2 && !/transcribed/i.test(two.join(" ")) && !s.$$(".cfr-table tbody th").some((t) => /transcribed|Statewide|Veteran/.test(t.textContent)) && !/statewide exhibits|colleges with a star/.test(s.$(".cfr-also").textContent) && s.$$(".cfr-figs > div").length === 3, JSON.stringify(two) + words(s.$(".cfr-also")));
+  check("D ⭐ a figure the page does not have is left out, never zero", two.length === 2 && !/transcribed/i.test(two.join(" ")) && !s.$$(".cfr-table tbody th").some((t) => /transcribed|Statewide|Veteran/.test(t.textContent)) && !/statewide exhibits|Veteran Star colleges/.test(s.$(".cfr-also").textContent) && s.$$(".cfr-figs > div").length === 3, JSON.stringify(two) + words(s.$(".cfr-also")));
   check("D with a goal missing, that figure stands alone and nothing offers a year", two[1] === "300,000 units of credit applied, by college | Units of credit applied" && !s.$("[data-cfr-ahead]"), two[1]);
   check("E with no day a week back the section stays out", s.$(".cfr-week").hidden === true);
   s.close();

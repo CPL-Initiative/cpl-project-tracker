@@ -1,0 +1,3534 @@
+{
+ "round": "catalog-check-s880j-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Mt. San Jacinto College (25), Victor Valley College (23), College of San Mateo (23) and Los Angeles Mission College (23) that held no catalog record on 2026-12-29 (the database's list, read at 15:23 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "The batch's own load closes no tracked row of Mt. San Jacinto College. Victor Valley's verdicts answer its programs on two tracked rows: 04942, 07532 and 10798 on hunt-programs-i1read-pins-no-text, and 38575 on hunt-programs-item1-weak-heading. The catalog prints none of the four as a program it offers. Once College of San Mateo's records are loaded, hunt-programs-san-mateo-21963-needs-a-person-s819 can close: 21963 then holds a record read from the page of the one drafting certificate the catalog prints, as a close match a person still has to verify. The batch's own load closes no tracked row of Los Angeles Mission College.",
+ "colleges": {
+  "Mt. San Jacinto College": {
+   "slug": "mt_san_jacinto",
+   "programs": 25,
+   "catalog": "https://catalog.msjc.edu/",
+   "index_read": "the catalog's list of 130 degrees and certificates (https://catalog.msjc.edu/degrees-certificates-curricula/awards/), its pages of associate degrees, transfer degrees and certificates, its Continuing Education page with the 11 noncredit certificates, and its addendum of 2026-2027"
+  },
+  "Victor Valley College": {
+   "slug": "victor_valley",
+   "programs": 23,
+   "catalog": "https://catalog.vvc.edu/",
+   "index_read": "the catalog's list of 208 programs of study (https://catalog.vvc.edu/programs/), its Teach Out page with the programs deactivated in the last six academic years, the departments that would print these programs, its CalGETC pages, and its addendum of 2026-2027"
+  },
+  "College of San Mateo": {
+   "slug": "college_of_san_mateo",
+   "programs": 23,
+   "catalog": "https://catalog.collegeofsanmateo.edu/current/",
+   "index_read": "the catalog's list of 155 degrees and certificates (https://catalog.collegeofsanmateo.edu/current/programs/) and the college's comparison of catalog years, which marks the programs this edition removed"
+  },
+  "Los Angeles Mission College": {
+   "slug": "los_angeles_mission",
+   "programs": 23,
+   "catalog": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf",
+   "index_read": "the catalog's table of contents (PDF pp.8-9), which lists 160 degrees and certificates by the state's control number, its program sections (PDF pp.18-86) and its two general education plans (PDF pp.221 and 226)"
+  }
+ },
+ "reads": [
+  {
+   "run": "52553219799",
+   "plan": [
+    "kb/college_reads/mt_san_jacinto_missing_programs_s880.json",
+    "kb/college_reads/mt_san_jacinto_missing_programs_s880_pdf.json"
+   ],
+   "college": "Mt. San Jacinto College",
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "sha256": "0fd2cd78b1055f5e",
+   "pages": 35,
+   "how": "35 pages of the 2026-2027 catalog, as a visitor sees them: its lists of awards, its noncredit pages, its general education pages and the departments that would print these programs. Its robots.txt closes two addresses the plan asked for, the contents page and the catalog's PDF, so neither was opened."
+  },
+  {
+   "run": "52553219799",
+   "plan": "kb/college_reads/victor_valley_missing_programs_s880.json",
+   "college": "Victor Valley College",
+   "url": "https://catalog.vvc.edu/degrees-certificates/",
+   "sha256": "d4bfdac001175171",
+   "pages": 23,
+   "how": "23 pages of the 2026-2027 catalog, as a visitor sees them: its degrees and certificates by department, the Teach Out page, the departments that would print these programs, its general education pages and its addendum. The panels a visitor opens on a page (requirements, courses, learning outcomes) are read with it."
+  },
+  {
+   "run": "52558881028",
+   "plan": "kb/college_reads/victor_valley_missing_programs_s880_pages.json",
+   "college": "Victor Valley College",
+   "url": "https://catalog.vvc.edu/programs/",
+   "sha256": "a7761d6161f9b4ee",
+   "pages": 4,
+   "how": "4 more pages of the 2026-2027 catalog, as a visitor sees them: its list of programs of study and three programs' own pages."
+  },
+  {
+   "run": "52553219799",
+   "plan": "kb/college_reads/college_of_san_mateo_missing_programs_s880.json",
+   "college": "College of San Mateo",
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/",
+   "sha256": "2e4515d4fd174902",
+   "pages": 22,
+   "how": "22 pages of the 2026-2027 catalog, as a visitor sees them: its list of degrees and certificates and the programs' own pages."
+  },
+  {
+   "run": "52558881028",
+   "plan": "kb/college_reads/college_of_san_mateo_missing_programs_s880_pages.json",
+   "college": "College of San Mateo",
+   "url": "https://catalog.collegeofsanmateo.edu/current/_compare.new.programs.php",
+   "sha256": "e921392ffb801b06",
+   "pages": 8,
+   "how": "8 more pages of the 2026-2027 catalog, as a visitor sees them: programs the list prints under another title, and the college's comparison of catalog years. One old address, Social Science A.A., answers 404."
+  },
+  {
+   "run": "52562041312",
+   "plan": "kb/college_reads/college_of_san_mateo_missing_programs_s880_courses.json",
+   "college": "College of San Mateo",
+   "url": "https://catalog.collegeofsanmateo.edu/current/courses/",
+   "sha256": "9b21935ece8d323c",
+   "pages": 1,
+   "how": "One page of the 2026-2027 catalog, as a visitor sees them: the list of subjects with each subject's address."
+  },
+  {
+   "run": "52562429450",
+   "plan": "kb/college_reads/college_of_san_mateo_missing_programs_s880_subjects.json",
+   "college": "College of San Mateo",
+   "url": "https://catalog.collegeofsanmateo.edu/current/courses/accounting/",
+   "sha256": "43c6075ac774a7bf",
+   "pages": 6,
+   "how": "6 pages of the 2026-2027 catalog, as a visitor sees them: the course listings of the subjects that five programs name without a list of courses."
+  },
+  {
+   "run": "52553219799",
+   "plan": "kb/college_reads/los_angeles_mission_missing_programs_s880.json",
+   "college": "Los Angeles Mission College",
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf",
+   "sha256": "9833aeb08a345eae",
+   "pages": 238,
+   "how": "The 2026-2027 catalog's PDF, printed whole."
+  }
+ ],
+ "totals": {
+  "programs": 94,
+  "answers": {
+   "a": 61,
+   "b": 1,
+   "c": 32
+  },
+  "verdicts": {
+   "CLOSE": 4,
+   "EXACT": 57,
+   "NOT LISTED": 30,
+   "RETIRED": 3
+  },
+  "letters": {
+   "A": 15,
+   "D": 15,
+   "R": 4,
+   "none": 60
+  },
+  "records_filed": 61,
+  "held_by_ruling": 0,
+  "found_page_empty": 1,
+  "colleges": {
+   "Mt. San Jacinto College": {
+    "programs": 25,
+    "answers": {
+     "a": 11,
+     "b": 1,
+     "c": 13
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 10,
+     "NOT LISTED": 12,
+     "RETIRED": 2
+    },
+    "letters": {
+     "A": 2,
+     "D": 10,
+     "R": 1,
+     "none": 12
+    },
+    "records_filed": 11,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Victor Valley College": {
+    "programs": 23,
+    "answers": {
+     "a": 6,
+     "c": 17
+    },
+    "verdicts": {
+     "EXACT": 6,
+     "NOT LISTED": 16,
+     "RETIRED": 1
+    },
+    "letters": {
+     "A": 11,
+     "D": 5,
+     "none": 7
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "College of San Mateo": {
+    "programs": 23,
+    "answers": {
+     "a": 21,
+     "c": 2
+    },
+    "verdicts": {
+     "CLOSE": 3,
+     "EXACT": 18,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "A": 2,
+     "R": 3,
+     "none": 18
+    },
+    "records_filed": 21,
+    "held_by_ruling": 0,
+    "found_page_empty": 1
+   },
+   "Los Angeles Mission College": {
+    "programs": 23,
+    "answers": {
+     "a": 23
+    },
+    "verdicts": {
+     "EXACT": 23
+    },
+    "letters": {
+     "none": 23
+    },
+    "records_filed": 23,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "04392",
+   "title": "Business, Clerical",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+     "status": 200,
+     "sha256": "71608ab8d51d648c"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/office-administration-as/",
+     "status": 200,
+     "sha256": "856ddb85d2e8c0ad"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Business, Clerical' as a Certificate of Achievement. No line of the 35 pages read prints the word clerical. The one program of its Office Administration page is the A.S. Degree Office Administration (08675), which prints 6 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "nearest": {
+    "cn": "08675",
+    "title": "Office Administration",
+    "award": "A.S. Degree",
+    "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/office-administration-as/",
+    "shared_courses": 6,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "12877",
+   "title": "Horticulture",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/associate-degrees/",
+     "status": 200,
+     "sha256": "76519dce180d7ad5"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Horticulture' as an A.S. Degree. No line of the 35 pages read prints the word. None of the college's 116 other records holds any of the 9 courses the state lists for it.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "18192",
+   "title": "Horticulture",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/certificates/",
+     "status": 200,
+     "sha256": "c4f82e4b20e6b7fa"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Horticulture' as a Certificate of Achievement. No line of the 35 pages read prints the word. None of the college's 116 other records holds any of the 9 courses the state lists for it.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "24030",
+   "title": "Light Duty Automotive Service",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints it as 'Light Duty Automotive Services Certificate of Completion' (NC.AUME) with three courses. The title ends in Services where the state's ends in Service. Its courses include both that the state lists as active for this one.",
+   "state_courses": {
+    "listed": 6,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "catalog_title": "Light Duty Automotive Services Certificate of Completion",
+   "our_title": "Light Duty Automotive Service",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/24030.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "24376",
+   "title": "ESL Multi-level",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'ESL - Multi-Level Certificate of Competency' (NC.ESL.MULTI) with two courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 4,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/24376.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "24448",
+   "title": "ESL General",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'ESL - General Certificate of Competency' (NC.ESL.GEN) with three courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 6,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/24448.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "24450",
+   "title": "ABE-GED Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'ABE-GED Preparation Certificate of Competency' (NC.GED) with two courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 4,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/24450.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "32553",
+   "title": "Interpreter Preparation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/certificates/",
+     "status": 200,
+     "sha256": "c4f82e4b20e6b7fa"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/world-languages/",
+     "status": 200,
+     "sha256": "7218e0e4fd7b3349"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Interpreter Preparation' as a Certificate of Achievement. No line of the 35 pages read prints the title. The 2025-26 catalog still printed its subject, Interpreter Preparation (IPP), and the college site has no page for the program. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "32823",
+   "title": "Interpreter Preparation",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/associate-degrees/",
+     "status": 200,
+     "sha256": "76519dce180d7ad5"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/world-languages/",
+     "status": 200,
+     "sha256": "7218e0e4fd7b3349"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Interpreter Preparation' as an A.S. Degree. No line of the 35 pages read prints the title. The 2025-26 catalog still printed its subject, Interpreter Preparation (IPP), and the college site has no page for the program. (Read by the 2026-11-28 round, kb/reference/not_in_catalog_round_2026-11-28.json.)",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "35093",
+   "title": "ESL-Advanced",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'ESL - Advanced Certificate of Competency' (NC.ESL.ADVANCED) with two courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 4,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/35093.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "36274",
+   "title": "Foundations of Math",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/non-credit-courses/",
+     "status": 200,
+     "sha256": "215db5e612ae4c63"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/mathematics/",
+     "status": 200,
+     "sha256": "2e8af6554a586605"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page names 11 noncredit certificates, and none is 'Foundations of Math'. No line of the 35 pages read prints the title, and the page of noncredit courses has no mathematics. The state lists all 8 of its courses as inactive.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "38818",
+   "title": "Construction Technology",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Construction Technology Certificate of Completion' (NC.CT) with three courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/38818.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "38819",
+   "title": "Culinary Arts",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Culinary Arts Certificate of Completion' (NC.CA) with two courses and 5 outcomes, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/38819.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "38820",
+   "title": "Digital Communication",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Digital Communication Certificate of Completion' (NC.DC) with two courses and 6 outcomes, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/38820.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "39068",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+     "status": 200,
+     "sha256": "18044c9e2bc04454"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/general-education-breadth-calgetc/",
+     "status": 200,
+     "sha256": "f0fa0fe5d982eb26"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'CSU GE-Breadth' as a Certificate of Achievement. Its one general education certificate is 'General Education Breadth, Cal-GETC Certificate' (44847), which has its own record here. The General Education page says: 'For transfer students who begin in Fall 2025 or later, the California General Education Transfer Curriculum (Cal-GETC) is the required pathway to fulfill lower-division general education requirements for transfer to both the California State University (CSU) and the University of California (UC).'",
+   "state_courses": {
+    "listed": 361,
+    "active": 306
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "39079",
+   "title": "Intersegmental GE Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+     "status": 200,
+     "sha256": "18044c9e2bc04454"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/general-education-breadth-calgetc/",
+     "status": 200,
+     "sha256": "f0fa0fe5d982eb26"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/general-education-breadth/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Intersegmental GE Transfer Curriculum (IGETC)' as a Certificate of Achievement. Its one general education certificate is 'General Education Breadth, Cal-GETC Certificate' (44847), which has its own record here. The General Education page says: 'For transfer students who begin in Fall 2025 or later, the California General Education Transfer Curriculum (Cal-GETC) is the required pathway to fulfill lower-division general education requirements for transfer to both the California State University (CSU) and the University of California (UC).'",
+   "state_courses": {
+    "listed": 253,
+    "active": 226
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "39949",
+   "title": "Health Careers",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Health Careers Certificate of Completion' (NC.HC) with two courses, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/39949.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "40010",
+   "title": "Chemistry",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/chemistry/",
+     "status": 200,
+     "sha256": "870425233b4fcd87"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/chemistry/chemistry-ast/",
+     "status": 200,
+     "sha256": "05e934657e83dc62"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/associate-degrees-transfer/",
+     "status": 200,
+     "sha256": "bd05f2a7d439a172"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/chemistry/chemistry-ast/",
+   "evidence": "The catalog's list of 130 degrees and certificates still names 'Chemistry' as an A.S.-T Degree, and its page prints no requirements. The department's page says: 'Note: The Chemistry, A.S.-T is being revised and is not available to new students in the 2026-2027 academic year.'",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "40534",
+   "title": "Aviation Science",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/associate-degrees/",
+     "status": 200,
+     "sha256": "76519dce180d7ad5"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Aviation Science' as an A.S. Degree. No line of the 35 pages read prints the words aviation, pilot or flight instructor. None of the college's 116 other records holds any of the 6 courses the state lists for it.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "40535",
+   "title": "Certified Flight Instructor",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/certificates/",
+     "status": 200,
+     "sha256": "c4f82e4b20e6b7fa"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Certified Flight Instructor' as a Certificate of Achievement. No line of the 35 pages read prints the words aviation, pilot or flight instructor. None of the college's 116 other records holds any of the 6 courses the state lists for it.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "40549",
+   "title": "Commercial Pilot",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/certificates/",
+     "status": 200,
+     "sha256": "c4f82e4b20e6b7fa"
+    },
+    {
+     "url": "https://catalog.msjc.edu/addendum/",
+     "status": 200,
+     "sha256": "e5b1df58470ae6ab"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Commercial Pilot' as a Certificate of Achievement. No line of the 35 pages read prints the words aviation, pilot or flight instructor. None of the college's 116 other records holds any of the 5 courses the state lists for it.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "43810",
+   "title": "Basic Principles and Occupational Skills for Early Childhood Educators",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Basic Principles and Occupational Skills for Early Childhood Educators Certificate of Completion' (NC.ECE) with two courses and 7 outcomes, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/43810.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "45127",
+   "title": "Truck Driver Training and Occupational Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/continuing-education/",
+     "status": 200,
+     "sha256": "39bff699d9e5b302"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/continuing-education/",
+   "evidence": "The catalog's Continuing Education page prints 'Truck Driver Training and Occupational Skills Certificate of Completion' (NC.TDT) with two courses and 6 outcomes, every active course the state lists for it among them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/mt_san_jacinto/records/45127.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "46231",
+   "title": "Administrative Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+     "status": 200,
+     "sha256": "71608ab8d51d648c"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/office-administration-as/",
+     "status": 200,
+     "sha256": "856ddb85d2e8c0ad"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Administrative Professional' as a Certificate of Achievement. No line of the 35 pages read prints the title. The one program of its Office Administration page is the A.S. Degree Office Administration (08675), which prints 8 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "nearest": {
+    "cn": "08675",
+    "title": "Office Administration",
+    "award": "A.S. Degree",
+    "url": "https://catalog.msjc.edu/instructional-programs/business-office-administration/office-administration-as/",
+    "shared_courses": 8,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "46232",
+   "title": "Culinary Arts & Hospitality",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/",
+     "status": 200,
+     "sha256": "20e07ff49a7f3f2b"
+    },
+    {
+     "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/culinary-arts--hospitality-certificate/",
+     "status": 200,
+     "sha256": "836ea69be835bb96"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Culinary Arts & Hospitality' as an A.A. Degree. It prints the title once, as 'Culinary Arts & Hospitality Certificate', which is 40550, holds its own record and prints 8 of the 14 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "printed_under": [
+    {
+     "cn": "40550",
+     "title": "Culinary Arts",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.msjc.edu/instructional-programs/culinary-arts/culinary-arts--hospitality-certificate/"
+    }
+   ]
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "04942",
+   "title": "Basic Business Real Estate",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Basic Business Real Estate' as a Certificate of Achievement. The college deactivated it: its Teach Out page prints 'Basic Business Real Estate Certificate of Achievement' with its control number, 04942, among the programs deactivated in the academic year 2023-2024.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "07532",
+   "title": "Horticulture Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/agriculture-natural-resources/",
+     "status": 200,
+     "sha256": "2ea8f713bf784ccf"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/agriculture-natural-resources/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Horticulture Specialist' as a Certificate of Achievement. No line of the 27 pages read prints the title. The Agriculture and Natural Resources page lists 8 programs of its own, and the nearest are 'Environmental Horticulture, AS' (04938) and 'Environmental Horticulture and Landscaping Certificate of Achievement' (38574). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "nearest": {
+    "cn": "04938",
+    "title": "Environmental Horticulture",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/agriculture-natural-resources/environmental-horticulture-as/"
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "07547",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/computer-information-systems-as/",
+     "status": 200,
+     "sha256": "f589a36f9b5bb696"
+    },
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/",
+     "status": 200,
+     "sha256": "20a5d1e546ecad70"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/computer-information-science/computer-information-systems-as/",
+   "evidence": "The catalog prints 'Computer Information Systems, AS' on a page of its own, with the state's own control number, 07547, and asks for 18 units of CIS courses numbered 50-299, except 138. The discipline's own page prints 20 courses of those numbers.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/victor_valley/records/07547.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "07550",
+   "title": "Productivity Software Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/business-education-technologies/",
+     "status": 200,
+     "sha256": "8f6539013a917758"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/business-education-technologies/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Productivity Software Specialist' as a Certificate of Achievement. No line of the 27 pages read prints the title. The Business Education Technologies page lists 8 programs of its own, and the nearest are 'Computer Systems II Certificate of Achievement' (10791) and 'Office Services Certificate of Achievement' (42603). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "nearest": {
+    "cn": "10791",
+    "title": "Computer Systems II",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.vvc.edu//degrees-certificates/business-education-technologies/computer-systems-ca/"
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "07557",
+   "title": "Electronics Engineering Technology: Electronics",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Electronics Engineering Technology: Electronics' as an A.S. Degree. The college deactivated it: its Teach Out page prints 'Electronics Engineering Technology: Electronics, AS' among the programs deactivated in the academic year 2024-2025. The page gives it the control number 07757, which none of the college's 186 other records holds.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "07558",
+   "title": "Electronics and Computer Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+     "status": 200,
+     "sha256": "df0afb2fada58d45"
+    },
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/",
+     "status": 200,
+     "sha256": "de7937dc9cb5d1d1"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+   "evidence": "The catalog prints 'Electronics and Computer Technology, AS' on a page of its own, with the state's own control number, 07558, and asks for 18 units of ELCT courses numbered 50-299, except 138. The discipline's own page prints 26 courses of those numbers.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/victor_valley/records/07558.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "07589",
+   "title": "Level II: Teacher (pre-school)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/child-development/teacher-pre-school-ca/",
+     "status": 200,
+     "sha256": "e5b5493d6c6fd460"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/child-development/teacher-pre-school-ca/",
+   "evidence": "The catalog prints 'Level II: Teacher (Pre School) Certificate of Achievement' on a page of its own, with the state's own control number, 07589, with 9 required courses, 18 units of general education and a total of 47 units.",
+   "state_courses": {
+    "listed": 31,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52558881028",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/victor_valley/records/07589.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "07594",
+   "title": "Fire Prevention Officer",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/fire-technology/",
+     "status": 200,
+     "sha256": "7bec27b5c47f84b6"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/fire-technology/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Fire Prevention Officer' as a Certificate of Achievement. No line of the 27 pages read prints the title. The Fire Technology page lists 5 programs of its own, and the nearest are 'Fire Technology, AS' (10809) and 'Fire Fighter Certificate of Achievement' (04969). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "nearest": {
+    "cn": "10809",
+    "title": "Fire Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/fire-technology/fire-technology-as/"
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "10788",
+   "title": "Business Real Estate and Escrow",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Business Real Estate and Escrow' as an A.S. Degree. The college deactivated it: its Teach Out page prints 'Business Real Estate and Escrow, AS' with its control number, 10788, among the programs deactivated in the academic year 2023-2024.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "10798",
+   "title": "Electronics Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/",
+     "status": 200,
+     "sha256": "de7937dc9cb5d1d1"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/electronics-computer-technology/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Electronics Technology' as a Certificate of Achievement. The Electronics and Computer Technology page lists 3 programs of its own, and the nearest are 'Electronics Technician I Certificate of Achievement' (43177) and 'Electronics Technician II Certificate of Achievement' (43176). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "nearest": {
+    "cn": "43177",
+    "title": "Electronics Technician I",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.vvc.edu//degrees-certificates/electronics-computer-technology/electronics-technician-I-ca/"
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "10799",
+   "title": "Building Construction",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Building Construction' as a Certificate of Achievement. The college deactivated it: its Teach Out page prints 'Building Construction Certificate of Achievement' with its control number, 10799, among the programs deactivated in the academic year 2021-2022.",
+   "state_courses": {
+    "listed": 25,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "10800",
+   "title": "Drafting",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/engineering/",
+     "status": 200,
+     "sha256": "4b1b46f7fd5bb94a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/engineering/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Drafting' as an A.S. Degree. The Engineering page lists 3 programs of its own, and the nearest are 'Engineering Drafting and Design, AS' (37138) and 'Drafting Technician I Certificate of Achievement' (37136). Each holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "nearest": {
+    "cn": "37138",
+    "title": "Engineering Drafting and Design",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/engineering/engineering-drafting-design-as/"
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "20545",
+   "title": "Nursing Licensure",
+   "award": "Certificate of Achievement requiring 60+S/90+Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Nursing Licensure' as a Certificate of Achievement. The college deactivated it: its Teach Out page prints 'Nursing Licensure Certificate of Achievement' with its control number, 20545, among the programs deactivated in the academic year 2025-2026.",
+   "state_courses": {
+    "listed": 17,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "33082",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/english/english-aat/",
+     "status": 200,
+     "sha256": "46037a6e5bdfc73a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/english/",
+     "status": 200,
+     "sha256": "37f661b53e6baf62"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/english/english-aat/",
+   "evidence": "The catalog prints 'English, AA-T' on a page of its own, with the state's own control number, 33082, with four lists of courses and a total of 19-21 units.",
+   "state_courses": {
+    "listed": 35,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/victor_valley/records/33082.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "36902",
+   "title": "California State University (CSU) General Education (GE) Requirements",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    },
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/calgetc/",
+     "status": 200,
+     "sha256": "a0637f87725e196c"
+    },
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/calgetc/calgetc-ca/",
+     "status": 200,
+     "sha256": "e0e5e3313e32a2d1"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'California State University (CSU) General Education (GE) Requirements' as a Certificate of Achievement. The college deactivated it: its Teach Out page prints 'California State University, General Education Breadth Certificate of Achievement' with its control number, 36902, among the programs deactivated in the academic year 2024-2025. The one general education certificate the list still names is 'Cal-GETC (California General Education Transfer Curriculum) Certificate of Achievement' (45047), and the CalGETC page says: 'Cal-GETC (usually pronounced “Cal-GET-see”) is a new general education pattern beginning Fall 2025.'",
+   "state_courses": {
+    "listed": 169,
+    "active": 111
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "37010",
+   "title": "Pathway to Law",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/law/pathway-law-ca/",
+     "status": 200,
+     "sha256": "49c8602b9230263f"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/law/pathway-law-ca/",
+   "evidence": "The catalog prints 'Pathway to Law Certificate of Achievement' on a page of its own, with the state's own control number, 37010, with three lists of courses and a total of 22-23 units.",
+   "state_courses": {
+    "listed": 18,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52558881028",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/victor_valley/records/37010.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "37514",
+   "title": "Agricultural Animal Science",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Agricultural Animal Science' as an A.S.-T Degree. The college deactivated it: its Teach Out page prints 'Agricultural Animal Sciences, AS-T' with its control number, 37514, among the programs deactivated in the academic year 2025-2026.",
+   "state_courses": {
+    "listed": 25,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "38575",
+   "title": "Basic Firefighter",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Basic Firefighter' as a Certificate of Achievement. The college deactivated it: its Teach Out page prints 'Basic Firefighter Certificate of Achievement' with its control number, 38575, among the programs deactivated in the academic year 2024-2025.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "38852",
+   "title": "Irrigation and Water Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Irrigation and Water Management' as a Certificate of Achievement. The college deactivated it: its Teach Out page prints 'Irrigation and Water Management Certificate of Achievement' with its control number, 38852, among the programs deactivated in the academic year 2020-2021.",
+   "state_courses": {
+    "listed": 16,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "40656",
+   "title": "Advanced Paralegal",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Advanced Paralegal' as a Certificate of Achievement. The college deactivated it: its Teach Out page prints 'Advanced Paralegal Studies Certificate of Achievement' with its control number, 40656, among the programs deactivated in the academic year 2024-2025.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "42301",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Elementary Teacher Education' as an A.A.-T Degree. The college deactivated it: its Teach Out page prints 'Elementary Teacher Education, AA-T' with its control number, 42301, among the programs deactivated in the academic year 2024-2025.",
+   "state_courses": {
+    "listed": 21,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "43115",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+     "status": 200,
+     "sha256": "b73847c09765585a"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+   "evidence": "The catalog's list of 208 programs of study names no 'Physics' as an A.S.-T Degree. The college deactivated it: its Teach Out page prints 'Physics, AS-T' with its control number, 43115, among the programs deactivated in the academic year 2025-2026. The Physics program it still lists is the A.S. Degree (38197), which holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "Victor Valley College",
+   "slug": "victor_valley",
+   "cn": "45047",
+   "title": "Full Cal-GETC Certification",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/calgetc/calgetc-ca/",
+     "status": 200,
+     "sha256": "e0e5e3313e32a2d1"
+    },
+    {
+     "url": "https://catalog.vvc.edu/degrees-certificates/calgetc/",
+     "status": 200,
+     "sha256": "a0637f87725e196c"
+    },
+    {
+     "url": "https://catalog.vvc.edu/programs/",
+     "status": 200,
+     "sha256": "a7761d6161f9b4ee"
+    }
+   ],
+   "url": "https://catalog.vvc.edu/degrees-certificates/calgetc/calgetc-ca/",
+   "evidence": "The catalog prints its pattern as 'Cal-GETC (California General Education Transfer Curriculum) Certificate of Achievement', and its CalGETC page calls the award 'the Full Cal-GETC Certificate of Achievement'. The pattern's page holds 206 course entries in six areas and a total of 34-42 units. It prints 41089 as its control number, which is the number of the college's Biology A.S.-T.",
+   "state_courses": {
+    "listed": 155,
+    "active": 105
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/victor_valley/records/45047.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05746",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/accounting-aa.php",
+     "status": 200,
+     "sha256": "e7fb101992926b71"
+    },
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/courses/accounting/",
+     "status": 200,
+     "sha256": "43c6075ac774a7bf"
+    },
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/courses/business/",
+     "status": 200,
+     "sha256": "8cdf4963bfa78927"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/accounting-aa.php",
+   "evidence": "The catalog prints 'Accounting Associate in Arts Degree Program' on a page of its own, with two lists of courses and a total of 23.5 units, and its list of 155 degrees and certificates names it as 'Accounting', AA. The page names ACTG and BUS. courses by subject, and the college's own course listings of the same catalog print them.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52562429450",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05746.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05755",
+   "title": "Computer & Information Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/computer-and-information-science-as.php",
+     "status": 200,
+     "sha256": "86c28170426a6f66"
+    },
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/courses/computer-and-information-science/",
+     "status": 200,
+     "sha256": "b05416dadc5570a5"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/computer-and-information-science-as.php",
+   "evidence": "The catalog prints 'Computer and Information Science Associate in Science Degree Program' on a page of its own, with three lists of courses and a total of 31 units, and its list of 155 degrees and certificates names it as 'Computer and Information Science', AS. The page names CIS courses by subject, and the college's own course listing of the same catalog prints them.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52562429450",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05755.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05758",
+   "title": "Major in Engineering",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/engineering-as.php",
+     "status": 200,
+     "sha256": "8f9c0cde60edf809"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/engineering-as.php",
+   "evidence": "The catalog prints the program under another title, 'Engineering Associate in Science Degree Program', on a page of its own, with three lists of courses and a total of 18 units. It is the only engineering degree the catalog lists. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "catalog_title": "Engineering",
+   "catalog_heading": "Engineering Associate in Science Degree Program",
+   "our_title": "Major in Engineering",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05758.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05764",
+   "title": "Apprenticeship: Electrical Technology: Inside Wireman",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/apprenticeship-electrical-technology-inside-wireman-as.php",
+     "status": 200,
+     "sha256": "e37aeb5fabfca930"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/apprenticeship-electrical-technology-inside-wireman-as.php",
+   "evidence": "The catalog prints 'Apprenticeship: Electrical Technology: Inside Wireman Associate in Science Degree Program' on a page of its own, with one list of courses and a total of 35 units, and its list of 155 degrees and certificates names it as 'Apprenticeship: Electrical Technology: Inside Wireman', AS.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05764.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05771",
+   "title": "Fine Arts: General Studio Art",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/fine-arts-general-studio-art-aa.php",
+     "status": 200,
+     "sha256": "da2d37890cb4454e"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/fine-arts-general-studio-art-aa.php",
+   "evidence": "The catalog prints 'Fine Arts: General Studio Art Associate in Arts Degree Program' on a page of its own, with three lists of courses and a total of 30-30.5 units, and its list of 155 degrees and certificates names it as 'Fine Arts: General Studio Art', AA.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05771.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05782",
+   "title": "Dental Assisting",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/dental-assisting-as.php",
+     "status": 200,
+     "sha256": "edf2889b0afdfc85"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/dental-assisting-as.php",
+   "evidence": "The catalog prints 'Dental Assisting Associate in Science Degree Program' on a page of its own, with one list of courses and a total of 37.5 units, and its list of 155 degrees and certificates names it as 'Dental Assisting', AS.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05782.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05783",
+   "title": "English",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/english-aa.php",
+     "status": 200,
+     "sha256": "935b956ed291b9f5"
+    },
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/courses/literature/",
+     "status": 200,
+     "sha256": "9e0c2f4c5d738412"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/english-aa.php",
+   "evidence": "The catalog prints 'English Associate in Arts Degree Program' on a page of its own, with three lists of courses and a total of 18 units, and its list of 155 degrees and certificates names it as 'English', AA. The page names LIT. courses by subject, and the college's own course listing of the same catalog prints them.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52562429450",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05783.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05787",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php",
+     "status": 200,
+     "sha256": "59b1df0a047a759d"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/mathematics-as.php",
+   "evidence": "The catalog prints 'Mathematics Associate in Science Degree Program' on a page of its own, with three lists of courses and a total of 21-22 units, and its list of 155 degrees and certificates names it as 'Mathematics', AS.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05787.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05788",
+   "title": "Physical Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/physical-science-as.php",
+     "status": 200,
+     "sha256": "81a66345fa7dffb8"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/physical-science-as.php",
+   "evidence": "The catalog prints 'Physical Science Associate in Science Degree Program' on a page of its own, with five lists of courses and a total of 18 units, and its list of 155 degrees and certificates names it as 'Physical Science', AS.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05788.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05790",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/chemistry-as.php",
+     "status": 200,
+     "sha256": "153e7b4d000ee2ca"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/chemistry-as.php",
+   "evidence": "The catalog prints 'Chemistry Associate in Science Degree Program' on a page of its own, with one list of courses and a total of 24-25 units, and its list of 155 degrees and certificates names it as 'Chemistry', AS.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05790.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05793",
+   "title": "Geological Sciences",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/geology-as.php",
+     "status": 200,
+     "sha256": "33468d089eb1f006"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/geology-as.php",
+   "evidence": "The catalog prints the program under another title, 'Geology Associate in Science Degree Program', on a page of its own, with two lists of courses and a total of 18 units. Its overview begins 'An Associate degree in Geological Science prepares the student'. The only other geology degree the catalog lists is the transfer degree (31254). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "catalog_title": "Geology",
+   "catalog_heading": "Geology Associate in Science Degree Program",
+   "our_title": "Geological Sciences",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05793.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05796",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/fire-technology-as.php",
+     "status": 200,
+     "sha256": "efec4315706f0963"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/fire-technology-as.php",
+   "evidence": "The catalog prints 'Fire Technology Associate in Science Degree Program' on a page of its own, with two lists of courses and a total of 29-35 units, and its list of 155 degrees and certificates names it as 'Fire Technology', AS.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05796.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05797",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/social-science-aa.php",
+     "status": 404,
+     "sha256": null
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/_compare.new.programs.php",
+   "evidence": "The college's comparison of catalog years marks 'Social Science, AA' Removed. The catalog's list of 155 degrees and certificates names no 'Social Science' as an A.A. Degree, and its old address answers 404. The one title there with the words is 'Interdisciplinary Studies: Language Arts and Social Sciences' (45246), which holds its own record.",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028"
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "05799",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/ethnic-studies-aa.php",
+     "status": 200,
+     "sha256": "9094678043f1bb74"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/ethnic-studies-aa.php",
+   "evidence": "The catalog prints 'Ethnic Studies Associate in Arts Degree Program' on a page of its own, with two lists of courses and a total of 18 units, and its list of 155 degrees and certificates names it as 'Ethnic Studies', AA.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/05799.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "09111",
+   "title": "Film",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/film-aa.php",
+     "status": 200,
+     "sha256": "c3b900007919ca8c"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/film-aa.php",
+   "evidence": "The catalog prints 'Film Associate in Arts Degree Program' on a page of its own, with two lists of courses and a total of 24-27 units, and its list of 155 degrees and certificates names it as 'Film', AA.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/09111.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "19388",
+   "title": "Apprenticeship: Electrical Technology: Inside Wireman",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/apprenticeship-electrical-technology-inside-wireman-ca.php",
+     "status": 200,
+     "sha256": "b42136942a228253"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/apprenticeship-electrical-technology-inside-wireman-ca.php",
+   "evidence": "The catalog prints 'Apprenticeship: Electrical Technology: Inside Wireman Certificate of Achievement' on a page of its own, with one list of courses and a total of 35 units, and its list of 155 degrees and certificates names it as 'Apprenticeship: Electrical Technology: Inside Wireman', CA.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/19388.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "19389",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/fire-technology-ca.php",
+     "status": 200,
+     "sha256": "9dfa507c9216e6d3"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/fire-technology-ca.php",
+   "evidence": "The catalog prints 'Fire Technology Certificate of Achievement' on a page of its own, with two lists of courses, 3 to 5 units of general education English and a total of 32-40 units, and its list of 155 degrees and certificates names it as 'Fire Technology', CA.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/19389.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "19390",
+   "title": "Dental Assisting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/dental-assisting-ca.php",
+     "status": 200,
+     "sha256": "e4103c87b3b8663b"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/dental-assisting-ca.php",
+   "evidence": "The catalog prints 'Dental Assisting Certificate of Achievement' on a page of its own, with one list of courses and a total of 37.5 units, and its list of 155 degrees and certificates names it as 'Dental Assisting', CA.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/19390.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "21837",
+   "title": "Accounting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/accounting-ca.php",
+     "status": 200,
+     "sha256": "4f87f2029c24f2a0"
+    },
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/courses/accounting/",
+     "status": 200,
+     "sha256": "43c6075ac774a7bf"
+    },
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/courses/business/",
+     "status": 200,
+     "sha256": "8cdf4963bfa78927"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/accounting-ca.php",
+   "evidence": "The catalog prints 'Accounting Certificate of Achievement' on a page of its own, with two lists of courses and a total of 23.5 units, and its list of 155 degrees and certificates names it as 'Accounting', CA. The page names ACTG and BUS. courses by subject, and the college's own course listings of the same catalog print them.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52562429450",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/21837.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "21963",
+   "title": "Computer Aided Drafting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/cad-drafting-technology-ca.php",
+     "status": 200,
+     "sha256": "21e26b941c6273d6"
+    },
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/courses/architecture/",
+     "status": 200,
+     "sha256": "d15150e85132a9da"
+    },
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/courses/digital-media/",
+     "status": 200,
+     "sha256": "92cfd2d795500d8e"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/cad-drafting-technology-ca.php",
+   "evidence": "The catalog prints the program under another title, 'CAD/Drafting Technology Certificate of Achievement', on a page of its own, with two lists of courses and a total of 18 units. It is the only drafting Certificate of Achievement the catalog lists. The page names ARCH and DGME courses by subject, and the college's own course listings of the same catalog print them. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028, 52562429450",
+   "catalog_title": "CAD/Drafting Technology",
+   "catalog_heading": "CAD/Drafting Technology Certificate of Achievement",
+   "our_title": "Computer Aided Drafting",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/21963.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "22217",
+   "title": "Addiction Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/addiction-studies-ca.php",
+     "status": 200,
+     "sha256": "e172669267363b99"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/addiction-studies-ca.php",
+   "evidence": "The catalog prints 'Addiction Studies Certificate of Achievement' on a page of its own, with five lists of courses and a total of 39 units, and its list of 155 degrees and certificates names it as 'Addiction Studies', CA. The comparison of catalog years marks 'Addiction Studies, CA' Removed and New, '(updated family)': it moved to another group of programs and still prints.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/22217.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "30818",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/mathematics-as-t.php",
+     "status": 200,
+     "sha256": "73c7b2a6a37ecd29"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/_compare.new.programs.php",
+   "evidence": "The college's comparison of catalog years marks 'Mathematics, AS-T' Removed. The catalog's list of 155 degrees and certificates names no 'Mathematics' as an A.S.-T Degree. The page at its old address is empty: 'Total Required Units: N/A' and no course. The catalog prints Mathematics as an A.S. Degree (05787).",
+   "state_courses": {
+    "listed": 8,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799, 52558881028",
+   "found_page_empty": true
+  },
+  {
+   "college": "College of San Mateo",
+   "slug": "college_of_san_mateo",
+   "cn": "45354",
+   "title": "University Transfer Option A: California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofsanmateo.edu/current/programs/university-transfer-option-a-california-general-education-transfer-curriculum-cal-getc-ca.php",
+     "status": 200,
+     "sha256": "75cc7813498e75d7"
+    }
+   ],
+   "url": "https://catalog.collegeofsanmateo.edu/current/programs/university-transfer-option-a-california-general-education-transfer-curriculum-cal-getc-ca.php",
+   "evidence": "The catalog prints the pattern as 'University Transfer Option A: California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement' on a page of its own, with 209 course entries in six areas and a total of 34 units. The catalog's list of 155 degrees and certificates names it once.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/college_of_san_mateo/records/45354.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "03359",
+   "title": "Child Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    41
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=41",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT Child Development (M003359D)' (PDF p.41). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/03359.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "07069",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    30
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=30",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF SCIENCE (AS) Administration of Justice (M007069C)' (PDF p.30). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/07069.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "18463",
+   "title": "General Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    21,
+    59,
+    221,
+    226
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=59",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF ARTS (AA) General Studies Arts and Humanities (M018463C)' (PDF p.59). The catalog's table of contents lists it with that number (PDF p.8). The same section also stands on PDF p.21. The section prints no list of its own and names areas of the catalog's two general education plans, which stand on PDF pp.221 and 226. Those areas print 22 of the 25 courses the state lists.",
+   "state_courses": {
+    "listed": 25,
+    "active": 18
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/18463.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "18465",
+   "title": "General Studies: Natural Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    74,
+    221,
+    226
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=74",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF ARTS (AA) General Studies Natural Sciences (M018465C)' (PDF p.74). The catalog's table of contents lists it with that number (PDF p.9). The section prints no list of its own and names areas of the catalog's two general education plans, which stand on PDF pp.221 and 226. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/18465.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "18466",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    59,
+    221,
+    226
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=59",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF ARTS (AA) General Studies Social and Behavioral Sciences (M018466C)' (PDF p.59). The catalog's table of contents lists it with that number (PDF p.8). The section prints no list of its own and names areas of the catalog's two general education plans, which stand on PDF pp.221 and 226. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/18466.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "21764",
+   "title": "Multimedia: Animation and 3D Design",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    26
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=26",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT Multimedia: Animation & 3D Design (M021764D)' (PDF p.26). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/21764.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "31977",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    38
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=38",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE IN SCIENCE FOR TRANSFER (AS-T) Early Childhood Education (M031977H)' (PDF p.38). The catalog's table of contents lists it with that number (PDF p.8). It prints all 8 courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/31977.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "35042",
+   "title": "CULINARY ARTS",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    47
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=47",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'ASSOCIATE OF ARTS (AA) Culinary Arts (M035042C)' (PDF p.47). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/35042.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "35616",
+   "title": "Accounting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    32
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=32",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT Accounting (M035616D)' (PDF p.32). The catalog's table of contents lists it with that number (PDF p.8). It prints all 8 courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/35616.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "35617",
+   "title": "Child Development Core",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    42
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=42",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT Child Development Core (M035617D)' (PDF p.42). The catalog's table of contents lists it with that number (PDF p.8). It prints all 4 courses the state lists.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/35617.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "36193",
+   "title": "Job Readiness Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    35
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=35",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPLETION Job Readiness Skills (M036193E)' (PDF p.35). The catalog's table of contents lists it with that number (PDF p.8). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/36193.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "40788",
+   "title": "English for Academic Purposes Intermediate 2",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    63
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY English for Academic Purposes Intermediate 2 (M040788F)' (PDF p.63). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/40788.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "40789",
+   "title": "English for Academic Purposes Intermediate 1",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    63
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY English for Academic Purposes Intermediate 1 (M040789F)' (PDF p.63). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/40789.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "40790",
+   "title": "English for Academic Purposes Advanced 1",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    62
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=62",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY English for Academic Purposes Advanced 1 (M040790F)' (PDF p.62). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/40790.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "40791",
+   "title": "English for Academic Purposes Advanced 2",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    63
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY English for Academic Purposes Advanced 2 (M040791F)' (PDF p.63). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/40791.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "41606",
+   "title": "Digital Media Production & Streaming",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    27
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=27",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY Digital Media Production & Streaming (M041606F)' (PDF p.27). The catalog's table of contents lists it with that number (PDF p.8). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/41606.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "42632",
+   "title": "Foundational ESL and Computer Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    63
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY Foundational ESL and Computer Skills (M042632F)' (PDF p.63). The catalog's table of contents lists it with that number (PDF p.9). It prints 2 of the 3 courses the state lists. ESL NC 040CE prints in the place of ESL NC 048CE.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/42632.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "42633",
+   "title": "Beginning Level ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    62
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=62",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY Beginning Level ESL (M042633F)' (PDF p.62). The catalog's table of contents lists it with that number (PDF p.9). It prints all 4 courses the state lists. The hours of its four courses add up to 216, and the page prints a total of 234.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/42633.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "42634",
+   "title": "High-Beginning Level ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    64
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=64",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY High-Beginning Level ESL (M042634F)' (PDF p.64). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/42634.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "43167",
+   "title": "Intermediate Level ESL",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    64
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=64",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF COMPETENCY Intermediate Level ESL (M043167F)' (PDF p.64). The catalog's table of contents lists it with that number (PDF p.9). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/43167.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "43929",
+   "title": "ESL Pathway to Biotechnology Careers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    79
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=79",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT ESL Pathway to Biotechnology Careers (M043929D)' (PDF p.79). The catalog's table of contents lists it with that number (PDF p.9). It prints 11 of the 13 courses the state lists.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/43929.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "43930",
+   "title": "ESL Pathway to Health Occupations Careers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    9,
+    79
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=79",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT ESL Pathway to Health Occupations Careers (M043930D)' (PDF p.79). The catalog's table of contents lists it with that number (PDF p.9). It prints 14 of the 15 courses the state lists.",
+   "state_courses": {
+    "listed": 15,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/43930.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Mission College",
+   "slug": "los_angeles_mission",
+   "cn": "44777",
+   "title": "ESL Pathway to Child Development Careers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    8,
+    43
+   ],
+   "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=43",
+   "evidence": "The catalog prints the program under its own title, award and state control number, 'CERTIFICATE OF ACHIEVEMENT ESL Pathway to Child Development Careers (M044777D)' (PDF p.43). The catalog's table of contents lists it with that number (PDF p.8). It prints all 12 courses the state lists.",
+   "state_courses": {
+    "listed": 12,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52553219799",
+   "record": {
+    "batch": "hand_filed_20261229_missing_10",
+    "file": "kb/program_requirements_college/los_angeles_mission/records/44777.json",
+    "confidence": 90
+   }
+  }
+ ]
+}

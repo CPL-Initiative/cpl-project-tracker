@@ -4777,7 +4777,7 @@
     var el = root.querySelector("#cbReportsSignin");
     if (!el || !window.CPL_REVIEWER_SIGNIN || typeof window.CPL_REVIEWER_SIGNIN.mountInto !== "function") return;
     window.CPL_REVIEWER_SIGNIN.mountInto(el, { title: "Sign in to read your college's reports",
-      blurb: "A one-time link, sent to the address MAP lists as your college's CPL coordinator or primary CPL contact.",
+      blurb: "For the CPL contact MAP lists for your college.",
       returnTab: returnTab || "college-briefing" });
   }
 

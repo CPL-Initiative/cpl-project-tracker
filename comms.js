@@ -757,7 +757,7 @@
         root.appendChild(window.CPL_TEAM_PHRASE.lockedBanner({ what: "The register" }));
       } else {
         var p = document.createElement("p"); p.className = "cm-meta";
-        p.textContent = "The register stays hidden until you unlock with the team phrase, at the top right of the page (Account on a phone).";
+        p.textContent = "Team only. Unlock with the team phrase, at the top right (Account on a phone).";
         root.appendChild(p);
       }
       root.insertAdjacentHTML("beforeend", earlierHtml());

@@ -84,6 +84,7 @@ def differs(filed, page, reader):
         out += ["%s under %r: the record says %r, the page %r" % (k, a["name"], a[k], b[k])
                 for k in ("rule", "minimum", "figure", "group", "courses") if a[k] != b[k]]
     text = " ".join(page["lines"])
+    text += "\n" + re.sub(r"(?<=[a-z])- (?=[a-z])|(?<=[a-z]/) (?=[a-z])", "", text)      # a word, or a pair of words, that breaks at a line's end
     return out + ["the career %r stands on no line" % c for c in filed["record"]["program"]["careers"] if c not in text]
 
 

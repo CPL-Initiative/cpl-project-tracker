@@ -170,8 +170,8 @@
     // This line is what lets the box live inside the identity pane without
     // implying the phrase is scoped the way a personal sign-in is.
     wrap.appendChild(el("p", "cobi-tph-sub", sc
-      ? "Opens the " + label + " tabs, plus every shared team tab."
-      : "Opens the shared team tabs. Tabs belonging to one site only (Government Relations, Finance) ask for their own phrase."));
+      ? "Opens " + label + " and the shared team tabs."
+      : "Opens the shared team tabs. Government Relations and Finance have their own."));
 
     var row = el("div", "cobi-tph-row");
     var input = el("input", "cobi-tph-in");

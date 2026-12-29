@@ -5117,9 +5117,34 @@
     askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
     loadAdopt().then(read, read);   // the credentials' list says which of the words name one
   }
+  /* What a credential the reader named earns at the college on screen, beside one of its programs (Sam, 2026-12-29: "answer
+     in sidebar is yes, I can get credit for emt toward paramedic, but in the main view I don't see anywhere emt gets credit").
+     Moreno Valley credits an EMT with EMS 50 and EMS 51, and its Paramedic program begins at EMS 60, so the page says both.
+     The courses are the Credential Catalog's; which of them the program asks for is read from the program's own page. "" where
+     the college awards credit for nothing of that name. */
+  function earnsHere(words) {
+    var rec = shownIdent !== "none" && shownItem && shownItem.kind === "roep" ? page.rec : null, D = rec && rec.display, C = D && D.courses && words && credSet(rec.college);
+    var fit = C && C.here.filter(carries(words)).sort(function (x, y) { return y.n - x.n || x.t.length - y.t.length; })[0];
+    if (!fit) return "";
+    var own = fit.t.toLowerCase(), said = String(fit.course), more = /; and (\d+) more$/.exec(said), ids = (fit.ex || []).map(function (e) { return e.exhibit; }),
+      codes = said.split("; ").map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); }).sort(), keys = codes.map(statKey);
+    // By the course itself, by the exhibit's number (a page may still carry the credential's older name), or by its name.
+    var mine = Object.keys(D.courses).filter(function (c) {
+      return keys.indexOf(statKey(c)) >= 0 || ((D.courses[c].here || {}).exhibits || []).some(function (e) {
+        return e.exhibit && ids.indexOf(e.exhibit) >= 0 || [e.credential, e.title].some(function (t) { return String(t || "").toLowerCase() === own; });
+      });
+    });
+    if (mine.length) return fit.t + " can earn " + (mine.length > 3 ? mine.length + " courses" : andList(mine)) + " in this program.";
+    // A list cut short ("and 3 more") says what the credential earns; it cannot say that none of it is in this program.
+    return !codes.length ? "" : more ? fit.t + " can earn " + (codes.length + Number(more[1])) + " courses at " + rec.college + "."
+      : fit.t + " can earn " + andList(codes) + " at " + rec.college + ". " + (codes.length === 1 ? "It is not" : "None is") + " in this program.";
+  }
+  function andList(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
   function askedOffer() {
     var a = saidLast, words = a && (a.have || a.want);
     if (!a || a.key !== hereKey()) return null;
+    var here = a.have && (a.college === pickedCollege || !a.college) ? earnsHere(a.have) : "";
+    if (here) return { said: a.said, answer: here, label: "See where it counts", go: function () { goTo({ college: page.rec.college, words: a.have }); a.key = hereKey(); sierraBeside(); } };
     if (a.college === pickedCollege && (!words || viewUp() === "search" && listMem.L.q === words)) {
       return askBeside() ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
     }

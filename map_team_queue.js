@@ -714,7 +714,7 @@
       var gate = root.querySelector(".mtq");
       if (window.CPL_TEAM_PHRASE && gate) {
         gate.appendChild(window.CPL_TEAM_PHRASE.lockedBanner({
-          what: "This page is internal working material — who owes what, and which colleges cannot route a student's CPL request. It"
+          what: "This queue"
         }));
       } else if (gate) {
         // FAIL-SAFE. If the shared helper has not loaded, still say what is
@@ -722,7 +722,7 @@
         // worse than the copy this replaced, which at least named a tab.
         var p = document.createElement("p");
         p.setAttribute("data-tp-locked", "");
-        p.textContent = "You are not signed in. Unlock with the team phrase, at the top right of the page (Account on a phone).";
+        p.textContent = "Team only. Unlock with the team phrase, at the top right (Account on a phone).";
         gate.appendChild(p);
       }
       return;

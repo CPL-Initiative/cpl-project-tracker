@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): the same 25 programs and 08688, against the whole catalog. The catalog's own menu links its 2026-2027 edition as one PDF; this read prints every page of it, line for line, so a program is judged against the whole text and against a program printed under a new title. One load and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "Mt. San Jacinto College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.msjc.edu/pdf/MSJC%202026-2027%20Catalog%20082026.pdf",
+   "why": "the catalog, whole"
+  }
+ ],
+ "pdf_span": [
+  1,
+  900
+ ],
+ "pdf_page_cap": 900,
+ "pdf_unfolded": true
+}

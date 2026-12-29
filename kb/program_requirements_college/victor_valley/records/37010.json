@@ -1,0 +1,373 @@
+{
+ "college": "Victor Valley College",
+ "control_number": "37010",
+ "shape": "certificate",
+ "title": "Pathway to Law",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.vvc.edu/degrees-certificates/law/pathway-law-ca/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 7,
+   "listed": 18,
+   "share": 0.389,
+   "missing": [
+    "COMMC1000",
+    "ENGL104H",
+    "ENGLC1000",
+    "ENGLC1000H",
+    "ENGLC1001",
+    "HISTC1001",
+    "HISTC1001H",
+    "HISTC1002",
+    "HISTC1002H",
+    "POLSC1000",
+    "STATC1000"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 11,
+   "codes": [
+    "CMST109",
+    "ENGL101",
+    "ENGL101H",
+    "ENGL104",
+    "ENGLH104",
+    "HIST117",
+    "HIST117H",
+    "HIST118",
+    "HISTH118",
+    "MATH120",
+    "POLS102"
+   ],
+   "flagged": [
+    "CMST109",
+    "ENGL101",
+    "ENGL101H",
+    "ENGL104",
+    "ENGLH104",
+    "HIST117",
+    "HIST117H",
+    "HIST118",
+    "HISTH118",
+    "MATH120",
+    "POLS102"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    22.0,
+    23.0
+   ],
+   "stated": [
+    22.0,
+    23.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Pathway to Law Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 22,
+    "max": 23
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CMST 104",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CMST 109",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL 101.0",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 101H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PAL 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 215",
+      "units": 3,
+      "units_max": 4,
+      "alternatives": [
+       {
+        "code": "MATH 120",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Complete one course from the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL 104",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL H104",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 109",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL 207",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "RLST 207",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Complete one course from the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "HIST 117",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST 117H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 118",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST H118",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 155",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "HIST C1002",
+    "why": "the page prints HIST 118 in this place"
+   },
+   {
+    "code": "HIST C1001",
+    "why": "the page prints HIST 117 in this place"
+   },
+   {
+    "code": "HIST C1002H",
+    "why": "the page prints HIST H118 in this place"
+   },
+   {
+    "code": "POLS C1000",
+    "why": "the page prints POLS 102 in this place"
+   },
+   {
+    "code": "HIST C1001H",
+    "why": "the page prints HIST 117H in this place"
+   },
+   {
+    "code": "STAT C1000",
+    "why": "the page prints the same title as MATH 120"
+   },
+   {
+    "code": "ENGL C1000",
+    "why": "the page prints its former number, ENGL 101.0, in this place"
+   },
+   {
+    "code": "ENGL C1000H",
+    "why": "the page prints its former number, ENGL 101H, in this place"
+   },
+   {
+    "code": "COMM C1000",
+    "why": "the page prints CMST 109 in this place"
+   },
+   {
+    "code": "ENGL 104H",
+    "why": "the page prints ENGL H104 in this place"
+   },
+   {
+    "code": "ENGL C1001",
+    "why": "the page prints its former number, ENGL 104, in this place"
+   }
+  ],
+  "notes": [
+   "The page prints a figure for each of the two choices and none beside their courses.",
+   "The page prints numbers the state's list no longer has. By the catalog's English page, ENGL 101.0 is now ENGL C1000, ENGL 101H is ENGL C1000H and ENGL 104 is ENGL C1001. CMST 109, HIST 117, HIST 117H, HIST 118, HIST H118, POLS 102 and MATH 120 stand where the state lists COMM C1000, HIST C1001, HIST C1001H, HIST C1002, HIST C1002H, POLS C1000 and STAT C1000. Every number is copied as printed.",
+   "The program's page prints no outcomes; the discipline's page prints them."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_10",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.vvc.edu/degrees-certificates/law/pathway-law-ca/",
+  "retrieved": "2026-12-29 08:03-08:04 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement), and the page prints the state's own control number; the page still prints older numbers for courses the state lists under common course numbers",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-10-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52553219799, 52558881028, 52562041312, 52562429450",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "c523c90e51cba23d9613178e7a7eb4e25d187a90a737da5851f6e1d2d990f2af",
+  "parser_notes": [
+   "3 lists of the program page, 11 course rows"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (18 listed)"
+ }
+}
