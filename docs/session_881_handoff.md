@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 364 (Dec 29, 06:10Z, after the 39th compact): THE DRAFTS ARE UP AS #5725; THE ADULT ED MEND IS IN HAND
+
+- Re-grounded; the line on #3358 is comment 8176331927 (39th). Main is green (`a38916867`). No new typed word from Sam; the two-part question is still open (no nagging).
+- **#5725** (drafted descriptions, head `255243b1966f674b94197300c9cb12de495fd12f`, low-risk) is a **draft on purpose**: tonight's site build (06:17Z, often late) writes `mid_readiness.json`, `outline_hunt.json` and more of its files. When that build has ended and `test` is green: mark it ready. If it reads `dirty`: merge `main` once, rebuild (`_statewide_subject_codes.py`, `_outline_hunt.py`, `_build_side_by_side.py`, `_mid_readiness.py` over 2 minutes, `prototype/build_ccr_atlas.py`), test, push. Then a site build (`scratchpad/build_when_idle.sh`), the live look (REAL M1044, LEGL M1030, ASTR M1004) and one line to Sam.
+- **#5722** cleared, in its tests; **#5724** in its tests; both merge by themselves.
+- **Adult ed** (worktree `plo`, branch rebased on `origin/main` at `dd83d4d3f`, not pushed): the request bar opens the Catalog's own form in a frame, and that page brings its own *Ask Sierra* button, so two stand over each other at the bottom right. The mend: the framed Catalog page shows no button of its own (or the tab's own button steps aside while the bar is open). Then "could be added" to the word *Adopt*, every test, and wait for Sam's yes.
+
 ## NEWEST STATE, 363 (Dec 29, 06:04Z): #5722 IS CLEARED BY COBIX; THE DRAFTS' BRANCH WAITS ON ITS LAST REBUILD
 
 - **#5722:** COBIx's *No blockers on 05d1410704a0308d5885add0a9d73ad3d4cb3aa4* (8176111959); merges by itself when `test` is green. Then the load of the 13, a live read, one rebuild of the program pages for the 57. His note for later: a rechecks row for the 13 in `kb/program_outcomes_leads.json` (it is in the next helper's brief).
