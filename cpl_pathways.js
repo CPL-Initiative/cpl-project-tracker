@@ -67,7 +67,7 @@
   var CSS_ID = "cpl-pathways-css";
   var PAGE_WORDS = [".cplpw-pdfbtn", ".cplpw-oppact", ".cplpw-dsrc a", ".cplpw-outword", ".cplpw-panel-close", ".cplpw-panel-body a", ".cplpw-outsrc a", ".cplpw-qa .go", ".cplpw .cpladp-chip", ".cplccr .ccr-vt:not(.on)"];
   // The Lists' words: a row's title in each of the three, the shared table's words, and the ones around the table.
-  var LIST_WORDS = [".cplpw-list .cplpwl-open", ".cplpw-list .cplpwc-open", ".cplpw-list .cplpwk-open", ".cplpw-list button.cl-w:not(.cl-on)",
+  var LIST_WORDS = [".cplpw-list .cplpwl-open", ".cplpw-list .cplpwc-open", ".cplpw-list .cplpwc-act", ".cplpw-list .cplpwk-open", ".cplpw-list button.cl-w:not(.cl-on)",
     ".cplpw-lens button:not([aria-pressed='true'])", ".cplpw-more", ".cplpw-hero-pause", ".cplpw-colstat .go", ".cplpw-card-n"];
   var CSS = [
     ".cplpw { color: var(--text-body); max-width: none; margin: 0; }",
@@ -257,6 +257,11 @@
        be the same blue as the programs listview"). */
     ".cplpw-list .cplpwc-open { color: var(--cobalt); font-weight:600; text-underline-offset:3px; text-align:left; }",
     ".cplpw-list .cplpwk-open { color: var(--cobalt); font-weight:600; text-underline-offset:3px; text-align:left; }",
+    // A word in a credential's row, or beside its programs, that opens something: Adopt, Request, what else teaches it.
+    ".cplpw-list .cplpwc-act { display:inline-block; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; font-weight:600; color: var(--cobalt); text-underline-offset:3px; text-align:left; white-space:normal; cursor:pointer; }",
+    ".cplpw-list .cplpwc-act:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
+    ".cplpw-list .cplpwc-right { display:block; }",
+    ".cplpw-list .cplpwc-nowrap td { vertical-align:middle; }",   // one line a row: its words to press stand level with the rest
     ".cplpw-backrow { margin:14px 0 6px; }",
     /* Programs or Credentials, and the recommended credentials a college could adopt (Sam, 2026-11-06, the mock). */
     ".cplpw-lens { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 24px; margin:6px 0 4px; padding-bottom:8px; border-bottom:1px solid var(--border); }",
@@ -1738,6 +1743,7 @@
   function openGetCreditBar(o) {
     var host = getBar.host;
     if (!host) return null;
+    ensureRoepCss();   // a list opens it too, before any program's page has
     var swapped = getBar.closed;
     getBar.closed = null;
     if (swapped) swapped();
@@ -4627,6 +4633,8 @@
   }
   /* The List's state for one college: a new college, or a new visit, starts it fresh (tabs never remember a filter). */
   var listMem = { college: null, L: {} };
+  // The filter a List stands on: the credentials keep theirs with their own List.
+  function filterOn(L) { return (L.lens === "creds" && L.credL ? L.credL.f : L.f) || ""; }
   function listStateFor(college) {
     if (listMem.college !== college) listMem = { college: college, L: {} };
     return listMem.L;
@@ -4975,16 +4983,17 @@
      college have views of their own. */
   function openList(college, to, keep) {
     var words = String(to.words || "").replace(/\s+/g, " ").trim(), L = listMem.L, list = !!(to.list || to.f || to.lens);
-    if (keep && listMem.college === college && (L.found ? L.q : "") === words && (L.f || "") === (to.f || "") && (to.lens === undefined || (L.lens || "programs") === (to.lens || "programs")) && (!viewOf("college") || !!L.list === list)) return;
-    listMem = { college: college, L: { f: to.f || "", q: words, found: !!words, lens: to.lens || null, list: list } };
-    if (college && to.lens === "creds" && !words) listMem.L.credL = { sort: [{ col: 4, dir: -1 }] };   // what earns credit here first
+    if (keep && listMem.college === college && (L.found ? L.q : "") === words && filterOn(L) === (to.f || "") && (to.lens === undefined || (L.lens || "programs") === (to.lens || "programs")) && (!viewOf("college") || !!L.list === list)) return;
+    listMem = { college: college, L: { f: to.lens === "creds" ? "" : to.f || "", q: words, found: !!words, lens: to.lens || null, list: list } };
+    if (to.lens === "creds") listMem.L.credL = { f: to.f || "" };
+    if (college && to.lens === "creds" && !words) listMem.L.credL.sort = [{ col: 4, dir: -1 }];   // what earns credit here first
   }
   /* The search or the list of every college that a college or a pathway was opened from: { words, f, lens, list }, or
      null. The trail keeps it, and so does the step in the browser's history. */
   var through = null;
   function cameBy() {
     var L = listMem.L;
-    return listMem.college === "" && spot === "list" ? { words: L.found ? L.q : "", f: L.f || "", lens: L.lens === "programs" ? "" : L.lens || "", list: !!L.list } : through;
+    return listMem.college === "" && spot === "list" ? { words: L.found ? L.q : "", f: filterOn(L), lens: L.lens === "programs" ? "" : L.lens || "", list: !!L.list } : through;
   }
   /* Every way from one view to another: a step in the browser's history, its address, and the top of the page.
      to: { view: "front" | "guide" }, or { college, id | control }, or { college, words, f, lens, list } for a search, a
@@ -5023,13 +5032,15 @@
     }
     if (by) steps("", by, true);
     if (pickedCollege) add(pickedCollege, { college: pickedCollege });
-    if (!by || listMem.college) steps(pickedCollege, { words: L.found ? L.q : "", f: L.f || "", lens: L.lens === "programs" ? "" : L.lens || "", list: !!L.list }, open);
+    if (!by || listMem.college) steps(pickedCollege, { words: L.found ? L.q : "", f: filterOn(L), lens: L.lens === "programs" ? "" : L.lens || "", list: !!L.list }, open);
     return trail;
   }
   // A List by what it shows.
   var LISTS = { degree: "Degrees", cert: "Certificates", noncredit: "Noncredit programs", map: "Course maps", here: "Programs where credit counts", adopt: "Programs with a course to open",
     consider: "Programs for consideration", conf: "Confirmed programs", fail: "Programs that fail a check" };
-  function listTitle(L) { return { creds: "Every credential", colleges: "Every college" }[L.lens] || LISTS[L.f] || "Every program"; }
+  var CREDS = { "adult-ed": "Credentials adult schools teach toward", noncredit: "Credentials noncredit programs teach toward" };
+  var CRED_FILTERS = [["", "All credentials"], ["adult-ed", "Adult ed"], ["noncredit", "Noncredit"]];
+  function listTitle(L) { return L.lens === "creds" ? CREDS[filterOn(L)] || "Every credential" : L.lens === "colleges" ? "Every college" : LISTS[L.f] || "Every program"; }
   /* A view just opened starts at the top, with its title, or its way back, in the keyboard's hands. A List opened on some
      of its rows starts at the figure or the word that names them, so the rows are in sight. */
   function arrived() {
@@ -5067,7 +5078,7 @@
     var L = listMem.L, it = shownIdent !== "none" ? shownItem : null;
     if (it) return it.kind === "roep" && wayUp() ? wayPage().line(wayK()) : "Each stop on this pathway shows the courses it asks for and the credit that counts.";
     if (/^(search|college)$/.test(viewUp())) return viewOf(viewUp()).line();
-    if (L.lens === "creds") return "Each row is one credential, with the credit a college awards for it.";
+    if (L.lens === "creds") return "Each row is one credential, with the credit a college awards for it" + (taught() ? " and the programs that teach toward it." : ".");
     if (L.lens === "colleges") return "Each row is one college. Open one to see its programs.";
     if (L.found) return "Each row is one program. The one with the most credit comes first.";
     if (L.f === "here") return "These programs already count what people know. Open one to see its courses.";
@@ -5081,8 +5092,8 @@
   /* ── the tab's address (every view has an address, 2026-11-04) ──
      The tab reads an address as a visit starts, writes the one on screen as the reader moves (writeAddress), and
      reports it, so a sign-in link returns to it:
-       #cpl-pathways, the front page; /guide, Sierra's guide; /programs[/<filter>], /credentials and /colleges, the
-       lists of the whole state; /search/<words>, a search, and /search/<words>/programs or /credentials, its lists;
+       #cpl-pathways, the front page; /guide, Sierra's guide; /programs[/<filter>], /credentials[/adult-ed | /noncredit]
+       and /colleges, the lists of the whole state; /search/<words>, a search, and /search/<words>/programs or /credentials, its lists;
        /college/<name>, the college's page, and
        /college/<name>[/pathway/<id> | /record/<control number>[/<stop>] | /none | any list or search part above][/term][/public][/curate][/mine]
        and, after a record: /course/<code>, a course beside the page; /credit, Get credit, for that course or for the whole
@@ -5095,8 +5106,8 @@
      open, and the Student side. curate: the CCR and membership views' college side. mine: the My College section open. */
   function listParts() {
     var L = listMem.college === pickedCollege ? listMem.L : {}, q = L.found ? String(L.q || "").trim() : "";
-    if (q) return ["search", q].concat(L.lens === "creds" ? ["credentials"] : L.list && viewOf("search") ? ["programs"] : []);
-    if (L.lens === "creds") return ["credentials"];
+    if (L.lens === "creds") return (q ? ["search", q] : []).concat("credentials", filterOn(L) || []);
+    if (q) return ["search", q].concat(L.list && viewOf("search") ? ["programs"] : []);
     if (L.lens === "colleges") return ["colleges"];
     return L.f && filterShown(L.f) ? ["programs", L.f] : pickedCollege && !(L.list && viewOf("college")) ? [] : ["programs"];
   }
@@ -5133,7 +5144,7 @@
      credit and the list to take along are steps from the page they open on; one course to the next rewrites the step in
      hand. A pathway still waited for keeps the address it came by. */
   function placeOf(h) {
-    h = h.replace(/\/(none|term|public|curate|mine)(?=\/|$)/g, "").replace(/\/course\/[^\/]+/, "/course").replace(/\/(search\/[^\/]+|programs(\/[^\/]+)?|credentials|colleges)(?=\/|$)/g, "/~");
+    h = h.replace(/\/(none|term|public|curate|mine)(?=\/|$)/g, "").replace(/\/course\/[^\/]+/, "/course").replace(/\/(search\/[^\/]+|(programs|credentials)(\/[^\/]+)?|colleges)(?=\/|$)/g, "/~");
     return h.replace(/(\/~)+$/, /\/college\//.test(h) ? "" : "/~");
   }
   // The program an address names, without the part, the fold and the side it names besides.
@@ -5197,7 +5208,7 @@
       }
       if (/^(before|apprenticeship|bachelor|career)$/.test(w) && plan.record) plan.at = w;
       if (/^(guide|programs|credentials|colleges|none|term|public|curate|mine)$/.test(w)) { plan.words[w] = true; plan.any = true; }
-      if (w === "programs" && v && filterShown(v)) { plan.f = v; i++; }
+      if (w === "programs" && v && filterShown(v) || w === "credentials" && CREDS.hasOwnProperty(v)) { plan.f = v; i++; }
     }
     return plan;
   }
@@ -5292,6 +5303,18 @@
     if (window.CPL_ADOPT_PANEL) window.CPL_ADOPT_PANEL.useLoading(adoptState.loading.then(function () { return adoptState.data; }));
     return adoptState.loading;
   }
+  /* What adult schools, ROPs and noncredit programs teach toward (cpl_pathways_taught.js; Sam, 2026-12-28), asked for when
+     a list of credentials first opens. Its column stands from the start and fills as it lands; where it never comes, the
+     list stands without it. */
+  var taughtState = { loading: null, read: false };
+  function loadTaught() {
+    if (!taughtState.loading) taughtState.loading = new Promise(function (done) {
+      if (window.CPL_PATHWAYS_TAUGHT || !(window.CPL_TABS && window.CPL_TABS.loadScript)) done();
+      else window.CPL_TABS.loadScript("cpl_pathways_taught.js", "CPL_PATHWAYS_TAUGHT", done);
+    }).then(function () { return window.CPL_PATHWAYS_TAUGHT && window.CPL_PATHWAYS_TAUGHT.read(); }).then(function () { taughtState.read = true; });
+    return taughtState.loading;
+  }
+  function taught() { var T = window.CPL_PATHWAYS_TAUGHT; return T && adoptState.data ? T.of(adoptState.data) : null; }
   /* { here: [...], could: [...], recs: [...] } for a college, or every college when college is "". */
   function credSet(college) {
     var D = adoptState.data;
@@ -5314,7 +5337,7 @@
       if (mine) { row.st = "Earns credit here"; row.u = mine[1] != null ? Number(mine[1]) : row.u; row.course = mine[2] || ""; here.push(row); return; }
       var cc = (c.c || []).filter(function (x) { return x[0] === at; })[0];
       if (!cc) return;
-      row.st = "Could be added"; row.course = cc[1] || "";
+      row.st = "Adopt"; row.course = cc[1] || "";
       could.push(row);
       if ((row.sw || row.ai) && a.length) recs.push(row);
     });
@@ -5322,35 +5345,66 @@
     adoptState.sets[k] = { here: here, could: could, recs: recs, known: !college || at >= 0 };
     return adoptState.sets[k];
   }
-  function credSpec(college, set, state, repaint, hay) {
-    var rows = college ? set.here.concat(set.could) : set.here;
-    var units = function (u) { return u == null ? "" : String(Math.round(u * 10) / 10); };
-    return {
+  /* The Credentials list. rows() hands every row; redraw draws the table again where it stands. */
+  var CRED_RANK = { "Earns credit here": 3, Adopt: 2 };
+  function credSpec(college, rows, state, repaint, redraw, hay) {
+    var bar = { college: college, bar: openGetCreditBar }, off = taughtState.read && !taught();
+    var units = function (u) { return u == null ? null : Math.round(u * 10) / 10; };   // unknown is blank, never 0
+    // A status to act on is a word (Sam, 2026-12-28: "Could Adopt should be Adopt", "could Request=Request"), and opens
+    // what the credential's own name opens.
+    function act(r, el) {
+      if (!/^(Adopt|Request)$/.test(r.st)) return [r.st];
+      var b = el("button", { type: "button", cls: "cplpwc-act", "aria-label": r.st + ": " + r.t }, [r.st]);
+      b.addEventListener("click", function () { spec.open(r, b); });
+      return [b];
+    }
+    // The programs behind a credential open beside the list from its label, and close from it. from: where the label stands,
+    // in its column or, on a phone, under the credential's name.
+    function beside(r, from) {
+      var L = state(), on = L.panel !== r.t, at;
+      L.panel = on ? r.t : null; L.open = null;
+      redraw();
+      at = on ? document.getElementById("cplpwc-panel-t") : document.querySelector("#cplpwc-host " + from + '[data-of="' + r.t.replace(/["\\]/g, "\\$&") + '"]');
+      if (at) at.focus();
+      at = on && at && at.closest("#cplpwc-panel");   // on a phone they stand below the list: from their top, not their first line
+      if (at && at.scrollIntoView && at.getBoundingClientRect().top > window.innerHeight / 2) at.scrollIntoView();
+    }
+    var spec = {
       prefix: "cplpwc-", frPrefix: "cplpwc-fr-",
-      noun: { many: "credentials", region: (college || "Every college") + ": credentials that earn credit", keyHeader: "Credential",
+      noun: { many: "credentials", region: (college || "Every college") + ": credentials", keyHeader: "Credential",
         file: "cpl-credentials-" + (college ? college.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "statewide"),
         placeholder: "Credential, issuer or field", findLabel: "Find a credential" },
-      state: state, rows: function () { return rows; }, render: repaint, findWords: true,
+      state: state, rows: rows, render: repaint, findWords: true,
       key: function (r) { return r.t; }, title: function (r) { return r.t; },
       hay: hay || function (r) { return (r.t + " " + r.i + " " + r.f + " " + (r.course || "")).toLowerCase(); },
       cols: function () {
-        var c = [{ h: "Credential", w: 22, v: function (r) { return r.t; } },
-          { h: "Issuer", w: 18, v: function (r) { return r.i; } },
-          { h: "Field", w: 16, v: function (r) { return r.f; } },
-          { h: "Recommended", w: 15, v: function (r) { return r.rw; } }];
-        if (college) return c.concat([{ h: "Credit status", w: 11, v: function (r) { return r.st; } },
-          { h: "Course", w: 10, v: function (r) { return r.course || ""; } },
-          { h: "Units", w: 5, n: true, v: function (r) { return units(r.u); } }]);
-        return c.concat([{ h: "Colleges", w: 6, n: true, v: function (r) { return r.n; } },
-          { h: "Median units", w: 7, n: true, v: function (r) { return units(r.u); } },
-          { h: "Could adopt", w: 7, n: true, v: function (r) { return r.could; } }]);
+        var c = [{ h: "Credential", w: 18.6, v: function (r) { return r.t; } },
+          { h: "Issuer", w: off ? 16 : 11, v: function (r) { return r.i; } },
+          { h: "Field", w: off ? 14 : college ? 7.7 : 9, v: function (r) { return r.f; } },
+          { h: "Recommended", w: off ? 13 : college ? 8 : 9, v: function (r) { return r.rw; } }];
+        c = c.concat(college ? [{ h: "Credit status", w: 7.5, v: function (r) { return r.st; }, sortBy: function (r) { return CRED_RANK[r.st] || 1; }, firstDir: -1, cell: act },
+          { h: "Course", w: 6.6, v: function (r) { return r.course || ""; } },
+          { h: "Units", w: 4.6, n: true, v: function (r) { return units(r.u); } }]
+        : [{ h: "Colleges", w: 5.2, n: true, v: function (r) { return r.n; } },
+          { h: "Median units", w: 5.3, n: true, v: function (r) { return units(r.u); } },
+          // Its words filter it too: Request finds the ones no college gives credit for.
+          { h: "Could adopt", w: 5.5, v: function (r) { return r.ask ? r.st : String(r.could); }, sortBy: function (r) { return r.could; }, out: function (r) { return r.ask ? r.st : r.could; },
+            cell: function (r, el) { return [el("span", { cls: "cplpwc-n cplpwc-right" }, r.ask ? act(r, el) : [statNum(r.could)])]; } }]);
+        return off ? c : c.concat([{ h: "Also taught in", w: 14, firstDir: -1, v: function (r) { var T = taught(); return T ? T.label(r) : ""; },
+          sortBy: function (r) { var T = taught(); return T ? T.sum(r) : null; }, cell: function (r, el) { var T = taught(); return T ? T.cell(r, state().panel === r.t, beside) : null; } }]);
       },
+      titleSubs: function (r, L) { var T = taught(); return T ? T.under(r, L.panel === r.t, beside) : []; },
+      filters: off ? [] : CRED_FILTERS, filterPass: function (r, L) { var T = taught(); return !T || T.passes(r, L.f); }, uncounted: function () { return !taught(); },
+      sortFor: function (L) { return L.f ? [{ col: 7, dir: -1 }] : null; },   // a filter: what the most programs teach toward first
+      panel: { label: function () { return "Also taught in"; }, body: function (r, h) { var T = taught(); return T ? T.panel(r, h, bar) : []; } },
       openLabel: college ? "open it in a bar below the list" : "open it in the Credential Catalog",
       /* A credential opens in the bottom bar below the list, never a new tab (Sam, 2026-11-27): one that earns credit
          here opens the college's MAP landing page on the exhibits the college built; one it could add, the Credential
-         Catalog for the college. Statewide (no college, so no bar host) it opens the Catalog as before. */
-      open: function (r) {
-        var opener = document.activeElement;
+         Catalog for the college. Statewide it opens the Catalog as before. One no college gives credit for yet opens the
+         Catalog's request, in the bar from either list. */
+      open: function (r, by) {
+        var opener = by || document.activeElement;
+        if (r && r.ask) { taught().request(r, bar, opener); return; }
         if (college && getBar.host && r && r.st === "Earns credit here") {
           openGetCreditBar({ college: college, what: r.t, exhibits: r.ex || [], opener: opener, listTitle: "Exhibits for this credential" });
           return;
@@ -5365,6 +5419,7 @@
         if (typeof window.open === "function") window.open(url, "_blank", "noopener");
       }
     };
+    return spec;
   }
   /* The recommended credentials a college could adopt: four, then Show all N in place (Sam, 2026-11-06). */
   var recsOpen = {};
@@ -5696,7 +5751,7 @@
       // a degree from the state's list, are under Course maps.
       function programsIn(rs) { return alone ? rs.filter(function (r) { return r.kind === "roep"; }) : rs; }
       function passes(r, L) { return !alone ? cplpwFilterPass(r, L) : L.f === "map" ? r.kind !== "roep" : r.kind === "roep" && cplpwFilterPass(r, L); }
-      function credRows() { var c = credSet(college); return c ? c.here.concat(c.could) : []; }
+      function credRows() { var c = credSet(college), T = taught(); return c ? c.here.concat(c.could, T ? T.asks : []) : []; }
       // A record whose confidence is low shows its bar here too (Sam, 2026-11-28: a bar and a public flag, nothing hidden).
       // What its checks found is a pointer away, and in words on the program's own page.
       function recordCell(r) {
@@ -5741,15 +5796,22 @@
         if (searched().length) { L.lens = "programs"; return; }
         if (adoptState.data || adoptState.error) L.lens = matching(credRows()).length ? "creds" : "programs";
       }
+      // The credentials a search keeps, and which of them earn credit: no college awards it yet for the ones to request.
+      function credsFound(none, at) {
+        var rs = matching(credRows()), n = rs.length, yes = rs.filter(function (r) { return !r.ask; }).length;
+        return statNum(n) + (n === 1 ? " credential" : " credentials") + (none ? (n === 1 ? " is" : " are") + ", " : college ? at + ", " : ". ") +
+          (college ? "earning credit now or ready to add" + (yes < n ? " or request." : ".")
+            : n && !yes ? (none ? "and no" : "No") + " college awards credit for " + (n === 1 ? "it" : "them") + " yet."
+            : (none ? "and colleges" : "Colleges") + " award credit for " + (yes < n ? statNum(yes) + " of them." : n === 1 ? "it." : "each."));
+      }
       /* The search's own title, and its lead counted from the rows it keeps. */
       function paintFound() {
         if (!found) return;
         var rs = programsIn(searched()), here = rs.filter(function (r) { return r.h > 0; }).length, seen = {}, at = college ? " at " + college : "";
         rs.forEach(function (r) { seen[r.col] = true; });
-        var n = Object.keys(seen).length, cs = L.lens === "creds" ? matching(credRows()).length : 0, none = !rs.length && !!typed();
+        var n = Object.keys(seen).length, none = !rs.length && !!typed();
         header(typed() ? sentence(typed()) : listTitle(L), reading ? readingLine
-          : L.lens === "creds" ? (none ? "No program" + at + " is named \u201c" + typed() + "\u201d. " : "") + statNum(cs) + (cs === 1 ? " credential" : " credentials") + (none ? (cs === 1 ? " is" : " are") + ", " : college ? at + ", " : ". ") +
-            (college ? "earning credit now or ready to add." : (none ? "and colleges" : "Colleges") + " award credit for " + (cs === 1 ? "it." : "each."))
+          : L.lens === "creds" ? (none ? "No program" + at + " is named \u201c" + typed() + "\u201d. " : "") + credsFound(none, at)
           : !rs.length ? "" : statNum(rs.length) + (rs.length === 1 ? " program" : " programs") + (college ? at : " at " + statNum(n) + (n === 1 ? " college" : " colleges")) + "." +
             (here ? " Credit for prior learning already counts in " + (here === rs.length ? (here === 1 ? "it." : "all of them.") : statNum(here) + " of them.") : " None counts credit for prior learning yet."));
       }
@@ -5757,7 +5819,18 @@
       function listLead() {
         var of = college ? " at " + college : "", c = L.lens === "creds" && credSet(college), rs = programsIn(rows()), n, here;
         function many(k, one) { return statNum(k) + " " + one + (k === 1 ? "" : "s"); }
-        if (L.lens === "creds") return !c ? (adoptState.error ? "" : "Reading the credentials…") : many(c.here.length, "credential") + (c.here.length === 1 ? " earns" : " earn") + " credit" + (of || " at a California community college") + (college ? ", and " + statNum(c.could.length) + " more could be added." : ".");
+        if (L.lens === "creds") {
+          var T = taught(), f = filterOn(L), at = of || " at a California community college";
+          if (!c || f && !T) return adoptState.error || taughtState.read ? "" : "Reading the credentials…";
+          if (f) {
+            rs = credRows().filter(function (r) { return T.passes(r, f); });
+            here = rs.filter(function (r) { return college ? r.st === "Earns credit here" : !r.ask; }).length;
+            return statNum(rs.length) + " of " + many(credRows().length, "credential") + ". " + (here ? statNum(here) + " of them already earn" + (here === 1 ? "s" : "") + " credit" + at + "." : "None of them earns credit" + at + " yet.");
+          }
+          here = [many(c.here.length, "credential") + (c.here.length === 1 ? " earns" : " earn") + " credit" + at].concat(college ? statNum(c.could.length) + " more could be added" : [],
+            T && T.asks.length ? "adult schools and noncredit programs teach toward " + statNum(T.asks.length) + " more" : []);
+          return here.slice(0, -1).join(", ") + (here.length > 1 ? ", and " : "") + here[here.length - 1] + ".";
+        }
         if (reading) return readingLine;
         if (roepTable.error || !rs.length) return "";   // the pilot's rows are not the list: the note below says so
         n = collegeRows().length;
@@ -5848,26 +5921,37 @@
           : "Credentials (" + statNum(c.here.length) + " earn credit here, " + statNum(c.could.length) + " could be added)";
       }
       var credL = L.credL || (L.credL = {});
-      var credEngine = null;
+      var credEngine = null, taughtAsked = false;
+      // What is taught fills its column where the list stands: nothing moves, and a word being typed stays.
+      function taughtLanded() {
+        if (!host.isConnected || L.lens !== "creds") return;
+        if (!taught() || credL.f || !document.getElementById("cplpwc-host")) { credEngine = null; paintList(); return; }
+        if (found) paintFound(); else header(alone ? listTitle(L) : "", alone ? listLead() : "");
+        paintLens(); credEngine.redraw();
+      }
       function paintCreds() {
-        var c = credSet(college);
-        if (!c) {
+        var c = credSet(college), T = taught(), p;
+        if (!taughtAsked && !taughtState.read) { taughtAsked = true; loadTaught().then(function () { onRelease(taughtLanded); }); }
+        if (!c || credL.f && !T) {
           listHost.appendChild(el("p", "cplpw-nopath", adoptState.error ? "The credentials could not be read just now (" + adoptState.error + ")." : "Reading the credentials…"));
           return;
         }
-        if (!credEngine && window.CPL_COMMONS_LIST) credEngine = window.CPL_COMMONS_LIST.create(credSpec(college, c, function () { return credL; }, paintList, found ? hayOf : null));
+        if (!credEngine && window.CPL_COMMONS_LIST) credEngine = window.CPL_COMMONS_LIST.create(credSpec(college, found ? function () { return matching(credRows()); } : credRows, function () { return credL; }, paintList, function () { credEngine.redraw(); }, found ? hayOf : null));
         if (found && !credL.sort) credL.sort = [{ col: 4, dir: -1 }];   // the most colleges first, or what earns credit here
         // One search over both lists: the words typed over either are the search's.
         if (found) { if (credL.typed && credL.q !== credL.typed) L.q = credL.q; credL.q = credL.typed = L.q; }
         if (credEngine) credEngine.render(listHost);
         else listHost.appendChild(el("p", "cplpw-nopath", "The List could not be loaded on this page."));
+        p = T && credL.f && !found ? T.foot(credL.f, { college: college, bar: openGetCreditBar }) : null;
+        if (p) listHost.appendChild(p);
       }
       function paintList() {
         clearNode(listHost);
+        if (credL.f && taughtState.read && adoptState.data && !taught()) { credL.f = ""; writeAddress(true); }   // no file, so nothing to filter by
         if (found) { settle(); paintFound(); } else if (alone) header(listTitle(L), listLead()); else header();
         paintLens();
         if (!alone) paintRecs(recsHost, college, credSet(college));
-        if (L.lens === "creds") { if (!state) getBar.host = listBarHost; paintCreds(); paintCards(); return; }
+        if (L.lens === "creds") { getBar.host = listBarHost; paintCreds(); paintCards(); return; }
         if (reading) listHost.appendChild(el("p", "cplpw-nopath", readingLine));
         if (L.lens === "colleges" && !reading && window.CPL_COMMONS_LIST) { paintColleges(); paintCards(); return; }
         if (!idxs.length) {
