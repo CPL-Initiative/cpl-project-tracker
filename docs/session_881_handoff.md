@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 545 (Dec 29, 19:54Z)
+
+- **The fourteenth checkpoint is written** (worktree `links`, branch `claude/checkpoint-14-s880`, script `$S/cp14.py`, first commit `c7524b593`): handoff, two lanes, plan, lessons, index, progress file with the headline stamped (20,282 active, 15,987 complete, 118 colleges, 19:52Z). **Left on it:** commit the stamp; the harvest stamp (`python3 scripts/queue_status.py --harvest-sql`, run through Supabase, then `--harvest '<row>'`); the 58 test files (`bgt4mlm2o`, log `$S/cp14_run.log`); `python3 kb/_build_docs_index.py --check`; its pull request (low risk); then the vault: a session note, one line on the microcopy standard in `wiki/concepts/shared-memory.md`, one line on #3358 for compacts 62 and 63.
+- **#5785 opened as a draft:** the sign-in and unlock boxes (head `a64d6b70cd28553b96dea3a4ff9e3367ec8f5c32`). Mark ready once `b349k4cet` (143 files; `$S/words/signin/js_run2.log`) shows nothing but the comms fallback, which is mended; then its Ready line (`ready_when_green.sh 5785 <head>`). Before and after pictures: `$S/words/signin/before_*.png`, `after_*.png`.
+
 ## NEWEST STATE, 544 (Dec 29, 19:50Z)
 
 - **#5782 merged:** the microcopy skill and the rules are on `main`. #5783 (front page) is in tests; its three figures are corrected (56 words; 31 to 25; the count of views is out of the text).
