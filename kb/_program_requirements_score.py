@@ -143,6 +143,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _program_requirements_pilot import norm_code  # noqa: E402
@@ -247,10 +248,15 @@ def _listed_key(code: str | None, listed: dict) -> str:
     THART/S 124X2, S414); that reading is tried only when the first finds none. A code
     that prints its common course number in parentheses after the local one ("PSYC 1000
     (PSYC C1000)") is the listed common number, only where the list holds it and not the
-    code as written (S713)."""
+    code as written (S713). An accented letter is the plain one the list holds (College of
+    the Canyons prints NC.DINÉ-001, the file lists NC.DINE 1; S880)."""
     k = norm_code(code)
     if k in listed:
         return k
+    if not k.isascii():
+        plain = norm_code("".join(c for c in unicodedata.normalize("NFKD", code) if not unicodedata.combining(c)))
+        if plain in listed:
+            return plain
     cn = common_number_in_parens(code)
     if cn and cn in listed:
         return cn

@@ -1,0 +1,102 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), third round: Golden West College's 41 active programs with no catalog record (live count 2026-12-29 02:00 UTC). The catalog is shared by the district's three colleges, so this read stays in Golden West's own section. It prints the section's opening page, its pathways page, its noncredit page and its general education page, each with every link; the catalog's site map around Golden West's own pages, so every program page it publishes is named with its address; and, line for line, the four pages an earlier capture (run 47648641736) matched to 11432, 18418 and 18419, and the general education page 17961 and 45476 were matched to. Nine loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Golden West College",
+ "questions": {
+  "index": "Every program the current catalog's Golden West section names, with its address, and whether one of the 41 is among them.",
+  "own_page": "The program's heading, award, requirement list with units, outcomes and careers, as the page prints them."
+ },
+ "keywords": [
+  "/golden-west/(?:pathways|adult-education|general-education|degree|program|certificate|graduation|transfer|a-?z)"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/",
+   "why": "the section's opening page, every link",
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/",
+   "why": "the pathways, every link",
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/",
+   "why": "the noncredit programs, every link",
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.cccd.edu/sitemap.xml",
+   "why": "the catalog's own list of its pages: Golden West's programs"
+  },
+  {
+   "answers": [
+    "own_page",
+    "index"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/general-education/associate-degree/",
+   "capture_view": true,
+   "rows": ".",
+   "links": "general-education|getc|igetc|transfer",
+   "links_cap": 60,
+   "why": "17961 and 45476: the page an earlier capture matched them to"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-chassis-drivetrain-specialist-aa/",
+   "capture_view": true,
+   "rows": ".",
+   "why": "11432, Automotive Technology: Chassis & Drive Train Specialist"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+   "capture_view": true,
+   "rows": ".",
+   "why": "18418 and 18419, the Criminal Justice degrees"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/",
+   "capture_view": true,
+   "rows": ".",
+   "links": "/golden-west/pathways/",
+   "links_cap": 200,
+   "why": "18420 and 19384: the department and the programs it lists"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+   "capture_view": true,
+   "rows": ".",
+   "links": "/golden-west/pathways/",
+   "links_cap": 200,
+   "why": "18418, 18419, 18420 and 19384: the department and the programs it lists"
+  }
+ ]
+}

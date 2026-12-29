@@ -2,27 +2,59 @@
  "_what": "The course outlines of record worth finding by hand, so kb/_mid_outcomes_compare.py can read the most-shared CTE M-IDs it cannot read today. Written by kb/_outline_hunt.py, read by the Commons SLOs and objectives view (commons_data.js). Sam's ask, 2026-11-23 (S711).",
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-28 18:47",
+  "members": "unified_courses_members.js generated 2026-12-29 07:23",
   "compare": "kb/status/mid_outcomes_compare_2026-12-28.json.gz",
   "compare_date": "2026-12-28",
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 37,
-  "mids": 33,
-  "candidate_mids": 33,
+  "listed": 43,
+  "mids": 36,
+  "candidate_mids": 36,
   "skipped": {
    "not an M-ID": 562,
-   "not CTE": 40418,
+   "not CTE": 40416,
    "not credit": 1325,
    "shell title": 16,
-   "few districts": 5974,
-   "already comparable": 1120
+   "few districts": 5975,
+   "already comparable": 1117
   }
  },
  "courses": [
   {
    "rank": 1,
+   "college": "Cerritos College",
+   "college_read": true,
+   "code": "LAW 150",
+   "course_title": "Intellectual Property Law",
+   "units": 3,
+   "mid": "PARA M1042",
+   "mid_title": "Intellectual Property Law",
+   "discipline": "Legal Assisting",
+   "districts": 12,
+   "members": 14,
+   "districts_with_text": 0,
+   "class_now": "Not enough text",
+   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
+  },
+  {
+   "rank": 2,
+   "college": "De Anza College",
+   "college_read": true,
+   "code": "PARA 85",
+   "course_title": "Intellectual Property Law",
+   "units": 4,
+   "mid": "PARA M1042",
+   "mid_title": "Intellectual Property Law",
+   "discipline": "Legal Assisting",
+   "districts": 12,
+   "members": 14,
+   "districts_with_text": 0,
+   "class_now": "Not enough text",
+   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
+  },
+  {
+   "rank": 3,
    "college": "Grossmont College",
    "college_read": true,
    "code": "AOJ 249A",
@@ -38,7 +70,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 2,
+   "rank": 4,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "LE 357",
@@ -54,7 +86,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 3,
+   "rank": 5,
    "college": "Santa Rosa Junior College",
    "college_read": true,
    "code": "AJ 363",
@@ -70,7 +102,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 4,
+   "rank": 6,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "EMT 5005",
@@ -86,7 +118,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 5,
+   "rank": 7,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1562",
@@ -102,7 +134,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 6,
+   "rank": 8,
    "college": "Cerro Coso Community College",
    "college_read": true,
    "code": "FFT C054",
@@ -118,7 +150,23 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 7,
+   "rank": 9,
+   "college": "Citrus College",
+   "college_read": true,
+   "code": "ITIS 180C",
+   "course_title": "Compute Engines in Amazon Web Services",
+   "units": 3,
+   "mid": "ITIS M1089",
+   "mid_title": "Compute Engines in Amazon Web Services",
+   "discipline": "Computer Information Systems",
+   "districts": 6,
+   "members": 8,
+   "districts_with_text": 1,
+   "class_now": "Split",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 10,
    "college": "Foothill College",
    "college_read": true,
    "code": "C S 030A",
@@ -134,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 8,
+   "rank": 11,
    "college": "Cerritos College",
    "college_read": true,
    "code": "PTA 245",
@@ -150,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 9,
+   "rank": 12,
    "college": "Rio Hondo College",
    "college_read": true,
    "code": "RDIO 104",
@@ -166,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 10,
+   "rank": 13,
    "college": "College of Marin",
    "college_read": true,
    "code": "BOS 114",
@@ -182,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 11,
+   "rank": 14,
    "college": "Moorpark College",
    "college_read": true,
    "code": "CD M25",
@@ -198,7 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
+   "rank": 15,
    "college": "City College of San Francisco",
    "college_read": true,
    "code": "CNST 130B",
@@ -214,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 16,
    "college": "Lassen College",
    "college_read": true,
    "code": "AJ 65",
@@ -230,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 17,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -246,7 +294,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 18,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 155S",
@@ -262,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 19,
    "college": "Cerritos College",
    "college_read": true,
    "code": "DA 86",
@@ -278,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 17,
+   "rank": 20,
    "college": "Chabot College",
    "college_read": true,
    "code": "DHYG 40",
@@ -294,7 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 18,
+   "rank": 21,
    "college": "El Camino College",
    "college_read": true,
    "code": "ETEC 18",
@@ -310,7 +358,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 22,
    "college": "Cabrillo College",
    "college_read": true,
    "code": "FT 160",
@@ -326,7 +374,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 23,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -342,7 +390,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 24,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -358,7 +406,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 22,
+   "rank": 25,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1510",
@@ -374,23 +422,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 23,
-   "college": "Crafton Hills College",
-   "college_read": true,
-   "code": "FIRET 205",
-   "course_title": "Ethical Leadership in Organizations",
-   "units": 3,
-   "mid": "FIRE M1317",
-   "mid_title": "Ethical Leadership in Organizations",
-   "discipline": "Fire Technology",
-   "districts": 5,
-   "members": 6,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 24,
+   "rank": 26,
    "college": "El Camino College",
    "college_read": true,
    "code": "CIS 136",
@@ -406,7 +438,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 25,
+   "rank": 27,
    "college": "Las Positas College",
    "college_read": true,
    "code": "CIS 82B",
@@ -422,7 +454,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 26,
+   "rank": 28,
    "college": "San Joaquin Delta College",
    "college_read": true,
    "code": "BUS 83J",
@@ -438,7 +470,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 27,
+   "rank": 29,
    "college": "Clovis Community College",
    "college_read": true,
    "code": "ART 42B",
@@ -454,7 +486,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 28,
+   "rank": 30,
    "college": "Lake Tahoe Community College",
    "college_read": true,
    "code": "ART 135B",
@@ -470,7 +502,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 29,
+   "rank": 31,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -486,7 +518,71 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 30,
+   "rank": 32,
+   "college": "Allan Hancock College",
+   "college_read": true,
+   "code": "DA 330",
+   "course_title": "Coronal Polish",
+   "units": 1,
+   "mid": "DENT M1063",
+   "mid_title": "Coronal Polishing",
+   "discipline": "Dental Technology",
+   "districts": 8,
+   "members": 8,
+   "districts_with_text": 0,
+   "class_now": "Not enough text",
+   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
+  },
+  {
+   "rank": 33,
+   "college": "City College of San Francisco",
+   "college_read": true,
+   "code": "DENT 110A",
+   "course_title": "Coronal Polish",
+   "units": 0.5,
+   "mid": "DENT M1063",
+   "mid_title": "Coronal Polishing",
+   "discipline": "Dental Technology",
+   "districts": 8,
+   "members": 8,
+   "districts_with_text": 0,
+   "class_now": "Not enough text",
+   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
+  },
+  {
+   "rank": 34,
+   "college": "Bakersfield College",
+   "college_read": true,
+   "code": "FIRE B72P",
+   "course_title": "Rope Rescue Technician",
+   "units": 2.5,
+   "mid": "FIRE M1388",
+   "mid_title": "Rope Rescue Technician",
+   "discipline": "Fire Technology",
+   "districts": 7,
+   "members": 8,
+   "districts_with_text": 0,
+   "class_now": "Not enough text",
+   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
+  },
+  {
+   "rank": 35,
+   "college": "College of the Canyons",
+   "college_read": true,
+   "code": "FIRET 77",
+   "course_title": "Rope Rescue Technician",
+   "units": 1,
+   "mid": "FIRE M1388",
+   "mid_title": "Rope Rescue Technician",
+   "discipline": "Fire Technology",
+   "districts": 7,
+   "members": 8,
+   "districts_with_text": 0,
+   "class_now": "Not enough text",
+   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
+  },
+  {
+   "rank": 36,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 205",
@@ -502,7 +598,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 31,
+   "rank": 37,
    "college": "Hartnell College",
    "college_read": true,
    "code": "JFS 700",
@@ -518,7 +614,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 32,
+   "rank": 38,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -534,7 +630,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 33,
+   "rank": 39,
    "college": "Riverside City College",
    "college_read": true,
    "code": "AUT 53A",
@@ -550,7 +646,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 34,
+   "rank": 40,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -566,7 +662,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 35,
+   "rank": 41,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -582,7 +678,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 36,
+   "rank": 42,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1102",
@@ -598,7 +694,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 37,
+   "rank": 43,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9007",

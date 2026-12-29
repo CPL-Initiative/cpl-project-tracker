@@ -933,3 +933,22 @@ the trial. #5592: a press on a program always counts. What stands and what is ne
 - **Replace a view one piece at a time, and keep every old link working.** The page's words and drawing merged beside the
   earlier page, then the router handed over, then the tests moved. *Get credit* and *Request Adopt* still open the earlier
   versions from the new page.
+
+## S880, December 28, 2026: certifications by name, and a place that was lost
+
+- **Offer a request only where a student could hold the credential.** *Request* listed a nurse practitioner's certification on
+  a Vocational Nursing program. A certification that needs a graduate degree first leaves *Request* by its issuer, its title or
+  its profession, each with a reason in `kb/cert_graduate_first.json`: 391 of 3,342 ([#5714](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5714)), and 603 of 7,308 in the
+  Credential Catalog ([#5718](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5718)). 63 titles are in doubt, and no guess is written for them: they say *Likely* or keep the request.
+- **The browser announces a step back twice, and the page may move between the two.** On *Close* the tab heard `popstate`
+  first, opened itself again and went to its top; the reader's place was read later, on `hashchange`, when it was already 0.
+  It is read on `popstate` now ([#5721](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5721)). A trace of every scroll found it; a first mend by reading the code did not.
+- **A panel that opens on a phone needs its own way to close,** tested at 390 pixels ([#5711](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5711)).
+
+## S880, December 29, 2026: every control pressed, and what the download said
+
+- **A press of every kind of control on the live site** found what no test had: *Clear the selection* was missing once a row was ticked (#5728), a college with no checked ASSIST number got a link that led nowhere (#5729), and a page of ours framed in another brought a second *Ask Sierra* (#5726).
+- **Open the file a button gives.** The program list's spreadsheet named its rows `roep:Cerritos College|42158`; it now opens on the state's control number ([#5733](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5733)). The shared table takes `keyOut(r)`, and an empty `keyHeader` leaves the column out.
+- **A title in capitals is a print habit, not a name.** 555 program titles read in title case on the pages while the record keeps COCI's print ([#5734](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5734)); a general education pattern such as *IGETC* stays as printed, read from the published mark and never from a list of our own.
+- **A page's file has readers in two languages.** 49 browser tests passed and a Python test still failed: it pins the page's own line. Search `tests/*.py` for the file's name too.
+- **A push can be refused in silence.** The merge workflow had brought `main` into the branch, so the correction did not go up, and a branch hash alone looked like proof. Compare `git rev-parse HEAD` with `git ls-remote`.

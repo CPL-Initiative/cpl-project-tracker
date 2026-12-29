@@ -4,31 +4,31 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 58218,
-  "pa": 52649,
-  "ppa": 128,
-  "p2": 6892,
-  "p3": 23590,
-  "pp": 7,
-  "ppe": 139,
-  "pac": 11013,
-  "ptc": 10268,
-  "pe_u": 1800895.2,
-  "pa_u": 316014.4,
-  "ppa_u": 826.0,
-  "ppe_u": 7650.0,
-  "pac_u": 94394.2,
-  "ptc_u": 87951.95,
-  "p3_u": 153844.15,
-  "pp_u": 78.5,
+  "pe": 58322,
+  "pa": 52753,
+  "ppa": 129,
+  "p2": 6895,
+  "p3": 23695,
+  "pp": 8,
+  "ppe": 140,
+  "pac": 11118,
+  "ptc": 10373,
+  "pe_u": 1801227.2,
+  "pa_u": 316346.4,
+  "ppa_u": 830.0,
+  "ppe_u": 7654.0,
+  "pac_u": 94725.2,
+  "ptc_u": 88279.95,
+  "p3_u": 154177.15,
+  "pp_u": 82.5,
   "nc_exh": 546,
   "nc_course": 0,
   "nc_cdcp": 7134,
-  "nc_transition": 39,
+  "nc_transition": 41,
   "nc_transition_coci": 0
  },
  "colleges": {
@@ -379,7 +379,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 1,
    "nc_course": 0,
    "nc_cdcp": 76,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "Chaffey": {
@@ -1114,7 +1114,7 @@ window.CPL_FUNDING_PERF = {
    "nc_exh": 0,
    "nc_course": 0,
    "nc_cdcp": 161,
-   "nc_transition": 0,
+   "nc_transition": 1,
    "nc_transition_coci": 0
   },
   "LA Harbor": {
@@ -2300,23 +2300,24 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "Santa Ana": {
-   "pe": 573,
-   "pe_u": 17771.0,
-   "pa": 567,
-   "pa_u": 2480.7,
-   "ppa": 12,
-   "ppa_u": 47.0,
-   "p2": 11,
-   "p3": 65,
-   "p3_u": 514.2,
-   "pp": 0,
-   "pp_u": 0.0,
-   "ppe": 12,
-   "ppe_u": 94.0,
-   "pac": 102,
-   "pac_u": 644.2,
-   "ptc": 65,
-   "ptc_u": 514.2,
+   "pe": 677,
+   "pe_u": 18103.0,
+   "pa": 671,
+   "pa_u": 2812.7,
+   "ppa": 13,
+   "ppa_u": 51.0,
+   "p2": 14,
+   "p3": 170,
+   "p3_u": 847.2,
+   "pp": null,
+   "pp_suppressed": true,
+   "pp_u": 4.0,
+   "ppe": 13,
+   "ppe_u": 98.0,
+   "pac": 207,
+   "pac_u": 975.2,
+   "ptc": 170,
+   "ptc_u": 842.2,
    "nc_exh": 29,
    "nc_course": 0,
    "nc_cdcp": 216,
@@ -4504,9 +4505,9 @@ window.CPL_FUNDING_PERF = {
   },
   "Santa Ana": {
    "Credit By Exam": {
-    "pe": 147,
-    "pa": 147,
-    "p3": 48
+    "pe": 251,
+    "pa": 251,
+    "p3": 152
    },
    "Credit By Exam | Industry Certification": {
     "pe": null,
@@ -4521,7 +4522,8 @@ window.CPL_FUNDING_PERF = {
     "pe_suppressed": true,
     "pa": null,
     "pa_suppressed": true,
-    "p3": 0
+    "p3": null,
+    "p3_suppressed": true
    },
    "Industry Certification": {
     "pe": 17,
@@ -4550,8 +4552,8 @@ window.CPL_FUNDING_PERF = {
     "p3": 0
    },
    "Military": {
-    "pe": 396,
-    "pa": 396,
+    "pe": 395,
+    "pa": 395,
     "p3": 0
    },
    "Portfolio Review": {
@@ -4806,9 +4808,9 @@ window.CPL_FUNDING_PERF = {
  },
  "cpl_types_statewide": {
   "Credit By Exam": {
-   "pe": 13882,
-   "pa": 13729,
-   "p3": 13242
+   "pe": 13986,
+   "pa": 13833,
+   "p3": 13346
   },
   "Credit By Exam | Industry Certification": {
    "pe": 56,
@@ -4855,9 +4857,9 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Credit By Exam | Military": {
-   "pe": 34,
-   "pa": 34,
-   "p3": 27
+   "pe": 35,
+   "pa": 35,
+   "p3": 28
   },
   "Credit By Exam | Other": {
    "pe": null,
@@ -4944,8 +4946,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 34707,
-   "pa": 30720,
+   "pe": 34706,
+   "pa": 30719,
    "p3": 3129
   },
   "Military | Other": {
@@ -5001,14 +5003,14 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1800895.2,
-   "pa_u": 316014.4,
-   "p3_u": 153844.15
+   "pe_u": 1801227.2,
+   "pa_u": 316346.4,
+   "p3_u": 154177.15
   },
   "map": {
-   "pe_u": 1808545.2,
-   "pa_u": 316840.4,
-   "p3_u": 153922.65
+   "pe_u": 1808881.2,
+   "pa_u": 317176.4,
+   "p3_u": 154259.65
   },
   "ratio": {
    "pe_u": 1.0042,
@@ -5042,9 +5044,9 @@ window.CPL_FUNDING_PERF = {
   "Mt San Antonio": true,
   "San Bernardino": false,
   "Desert": true,
+  "Santa Ana": true,
   "Modesto": true,
   "Barstow": true,
-  "Santa Ana": true,
   "Mt. San Jacinto": true,
   "Cypress": true,
   "Solano": true,
@@ -5133,7 +5135,7 @@ window.CPL_FUNDING_PERF = {
   "Folsom Lake": false,
   "Cosumnes River": false
  },
- "vet_star_as_of": "2026-12-28",
+ "vet_star_as_of": "2026-12-29",
  "vet_star_threshold": 0.75,
  "vet_star_n": 93,
  "vet_jst": {
@@ -5262,6 +5264,11 @@ window.CPL_FUNDING_PERF = {
    "jst": 437,
    "pct": 1.6553
   },
+  "Santa Ana": {
+   "vets": 392,
+   "jst": 399,
+   "pct": 1.0179
+  },
   "Modesto": {
    "vets": 223,
    "jst": 173,
@@ -5271,11 +5278,6 @@ window.CPL_FUNDING_PERF = {
    "vets": 103,
    "jst": 186,
    "pct": 1.8058
-  },
-  "Santa Ana": {
-   "vets": 392,
-   "jst": 399,
-   "pct": 1.0179
   },
   "Mt. San Jacinto": {
    "vets": 639,

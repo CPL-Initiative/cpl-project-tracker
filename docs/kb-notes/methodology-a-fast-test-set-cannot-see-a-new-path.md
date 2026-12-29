@@ -1,7 +1,7 @@
 ---
 title: A fast test set cannot see a new path, and a new CI mode needs one run per fault class
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-29
 tags: [methodology, ci, testing, merge]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -13,6 +13,8 @@ artifacts:
   - scripts/ci_fast_select.py
   - .github/workflows/js-tests.yml
   - tests/pages_allowlist.test.js
+  - tests/hunt_rows_no_rewrite_test.py
+  - kb/hunt_rows.py
 ---
 
 # A fast test set cannot see a new path, and a new CI mode needs one run per fault class
@@ -44,6 +46,20 @@ builder read STALE, #4052), the runner has no vault (the open-asks line failed, 
 retry that passed only under `tests/run.js` because the fast job runs files directly (#4054). Each surfaced on a
 different PR. Before a mode carries real PRs, run it once per kind of change: code, data-only, docs-only, a new
 folder, a migration, and a test edited alone.
+
+### Naming the class in a note does not run the check: put the check on a list the picker always adds
+
+The paragraph above named the cure on December 1, and the picker never took it. On December 28 the same fault came back:
+[#5714](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5714) added one file under `kb/`, passed its short run, and turned `main` red ([#5717](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5717) withheld the file). Since
+[#5720](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5720) the picker holds `ALWAYS`, the checks that read the whole repository in seconds, and adds them to every short run.
+A test on the picker fails when one leaves the list.
+
+### A guard that compares with a base must find the base, or fail
+
+The short run checks out one commit and passes no arguments. `tests/hunt_rows_no_rewrite_test.py` compares each tracked row
+with `main`; with no base to read it printed a note and passed, so an owner change went through unrecorded (#5644). It now
+takes the base from the merge commit GitHub tests (its first parent), fetches that one commit, and requires the
+comparison. Its own test builds a small repository, clones it one commit deep, and sees the change caught.
 
 ## How we got here
 

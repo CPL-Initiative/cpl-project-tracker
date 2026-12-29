@@ -1,0 +1,198 @@
+{
+ "batch": "hand_filed_20261229_missing_4",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-4-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read run 52430618297",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 13,
+ "public": 13,
+ "not_public": 0,
+ "refused": [],
+ "with_outcomes": 0,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_4';",
+ "colleges": {
+  "san_diego_of_continuing_education": {
+   "college": "San Diego College of Continuing Education",
+   "records": [
+    {
+     "control_number": "24082",
+     "title": "Sewn Product Business Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=56",
+     "outcomes": 0,
+     "sha256": "8c10d98570b105db76ccb930e9ad6c80476c7f080eb05f5fdb23d4e073eca45a"
+    },
+    {
+     "control_number": "24085",
+     "title": "Graphic Reproduction Program",
+     "award": null,
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=79",
+     "outcomes": 0,
+     "sha256": "7f470f2062a73b5c3b5dd872c23b03c1da79c1883604e43bea0f4e3b726ce93a"
+    },
+    {
+     "control_number": "24309",
+     "title": "Account Clerk Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=46",
+     "outcomes": 0,
+     "sha256": "21f3ccbdce01a0b4d17c7d0709413fdd1a658f2df39fe561569b06c60e759038"
+    },
+    {
+     "control_number": "30382",
+     "title": "Air Conditioning and Heating Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=43",
+     "outcomes": 0,
+     "sha256": "1cfe7f928e7dc06738c6cfdac95b8ac57f4d372682569edbd0d0a7e575873b66"
+    },
+    {
+     "control_number": "30383",
+     "title": "Plumbing Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=80",
+     "outcomes": 0,
+     "sha256": "3dc89523ebb2defed46cbfdf950865623af87509e95c5cd3ddc13c741d257fa0"
+    },
+    {
+     "control_number": "31485",
+     "title": "Pipe Welding Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=80",
+     "outcomes": 0,
+     "sha256": "02525175baf3d8159e617c800595311697fb0682a30fd9202f7289be127ade04"
+    },
+    {
+     "control_number": "33870",
+     "title": "Culinary Arts Advanced Program",
+     "award": null,
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=72",
+     "outcomes": 0,
+     "sha256": "aa56beb55b0b68dcf1fe87c5aa1819b15dd11ce6c8cb99da137c1d7813d4acf8"
+    },
+    {
+     "control_number": "33949",
+     "title": "Small Business Planning Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=49",
+     "outcomes": 0,
+     "sha256": "6fbe6b59e2bc1d0d33185c61c948bda3c30f3022541d84e8528d0cb5f9d967e9"
+    },
+    {
+     "control_number": "35140",
+     "title": "Windows System Administration",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=77",
+     "outcomes": 0,
+     "sha256": "32331a0475a8d24ebcbe48f135b2980112ab33c0cf4eca8f607027f7efb7c0e8"
+    },
+    {
+     "control_number": "35141",
+     "title": "Web Server Technologies and Applications Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=77",
+     "outcomes": 0,
+     "sha256": "a70cb8765e9c659809a20fcb0a52f0cc1b3f84844bb253a7cdc06f121ac38f4b"
+    },
+    {
+     "control_number": "35222",
+     "title": "Mobile Application Development Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=60",
+     "outcomes": 0,
+     "sha256": "85e83f24ce65ac986bd149173621d743f614d3539638bbc7d073c59a5baa499f"
+    },
+    {
+     "control_number": "35839",
+     "title": "Fashion Retail Business Program",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=54",
+     "outcomes": 0,
+     "sha256": "226914e70cb34d190c04528e61b5793060cc498ef781c1849b9fdf4cd32e9d53"
+    },
+    {
+     "control_number": "39774",
+     "title": "Motion and Video Production",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=61",
+     "outcomes": 0,
+     "sha256": "753bd72ddd869616244b3e8bba76f8c5d6ef04e1984b59b84b77b6e6b082f270"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"San Diego College of Continuing Education\" -f only=24082,24085,24309,30382,30383,31485,33870,33949,35140,35141,35222,35839,39774"
+  }
+ },
+ "at_or_over_public_line": 13,
+ "held_from_public_by_flag": 0
+}

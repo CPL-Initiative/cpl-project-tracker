@@ -253,6 +253,17 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   check("(j) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_college.js"));
   p.w.close();
 
+  // ── (z) COCI prints some colleges' programs in capitals; the college's own file reads in title case on its page (S880).
+  // #5734 and #5737 each mended one reader and left this page in capitals, so this opens the page itself. ──
+  {
+    const loud = JSON.parse(JSON.stringify(WAYS["norco.json"])), said = new Set();
+    (function up(x) { if (x && typeof x === "object") for (const k of Object.keys(x)) if (k === "title") { x[k] = x[k].toUpperCase(); said.add(x[k]); } else up(x[k]); })(loud);
+    const q = await V.open({ hash: at(NORCO), ladders: Object.assign({}, WAYS, { "norco.json": loud }) }), found = [];
+    for (const side of ["Student", "College"]) { await q.press(side); found.push([side, [...said].filter((t) => q.root.textContent.includes(t)), q.root.textContent.includes("Construction Technology")]); }
+    check("⭐ (z) a college's file in capitals reads in title case on its page, for a student and for the college", said.size === 3 && found.every((f) => !f[1].length && f[2]), found);
+    q.w.close();
+  }
+
   let wrong = 0;
   for (const [n, ok, why] of results) { if (!ok) wrong++; console.log((ok ? "PASS  " : "FAIL  ") + n + (!ok && why !== undefined ? "  — " + JSON.stringify(why).slice(0, 900) : "")); }
   console.log("\n" + (results.length - wrong) + "/" + results.length + " checks passed: a college's page in CPL Pathways");

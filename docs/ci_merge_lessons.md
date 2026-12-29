@@ -412,3 +412,15 @@ job writes: give it its own fixture, and print the ledger's `N/N checks passed` 
   CI's quick check; import `kb/credential_aliases.py`, the one resolver.
 - The privacy plugin refuses some Bash commands that read `excel_to_dashboard.py` or `index.html`, or append with a
   heredoc; the Read, Grep, Edit and Write tools work.
+
+## S880 (2026-12-28): two checks the short run skipped ([#5720](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5720))
+
+- **The Pages list was never picked for a new file.** [#5714](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5714) added `kb/cert_graduate_first.json`; its short run was green and
+  `main` went red. `tests/pages_allowlist.test.js` (5 seconds) now runs on every pull request, by the picker's `ALWAYS` list.
+- **A comparison with no base passed.** The tracked rows' test reads its base from the merge commit's first parent now, and a
+  pull request's run fails when it cannot find one.
+- **One suite sat on *setup-node* for 45 minutes** while the other thirteen parts of `main`'s run finished in 20. The 60-minute
+  limit in `js-tests.yml` is what frees `main`'s queue. The merges behind it waited.
+- **A failed checkout is not a red test.** GitHub answered HTTP 408 to one part's fetch. Read the job's log to the first error,
+  wait until the whole run has finished, and run the failed jobs again once.
+- The how and why, for any repository: [`methodology-a-fast-test-set-cannot-see-a-new-path`](kb-notes/methodology-a-fast-test-set-cannot-see-a-new-path.md).

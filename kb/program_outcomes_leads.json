@@ -1171,7 +1171,7 @@
   }
  ],
  "rechecks_by_reason": {
-  "college_prints_none": 157,
+  "college_prints_none": 158,
   "only_another_programs_set_is_printed": 7,
   "department_not_known": 4,
   "only_an_assessment_plan_prints_them": 1
@@ -3034,6 +3034,17 @@
    "reason": "college_prints_none",
    "why": "its department's page prints no outcomes",
    "looked": "2026-12-28",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "College of the Canyons",
+   "slug": "college_of_the_canyons",
+   "control_number": "30837",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "reason": "college_prints_none",
+   "why": "its section of the 2026-2027 catalog prints no outcomes",
+   "looked": "2026-12-29",
    "look_again": "2027-28"
   }
  ]

@@ -1,7 +1,7 @@
 ---
 title: "Roadmap Archive, part 12"
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [roadmap, archive]
 kb-status: internal
 ---
@@ -677,3 +677,69 @@ were not rebuilt; the next `kb/_build_ccr_universe.py` run after the daily regen
 ## Moved from INDEX.md, *Update history* (S880, seventh checkpoint)
 
 - **2026-12-27 (Sky 879, a light saving checkpoint):** one SLOs card and one PLOs card, the Credit Recs share, the nightly database check, the Exhibits tab without its Queue and Progress pages, the December 26 Courses rulings as a file that waits for approval, and `main` mended after a missed test count ([handoff](session_880_handoff.md)).
+
+## Moved from lanes/my-college-action-page.md (S880, eighth checkpoint)
+
+**RULED (Sam, Dec 27, 7:58 AM PT): the live pages are built to match the mock** (`r-build-the-live-pathways-pages-sam-2026-12-27`), and at 11:36 AM PT, on the updated pictures: *"all the mocks with new headers looks wonderful!"* The mock's source, every view as a student and as a college: `prototype/cpl_pathways_every_view/` on `claude/cpl-pathways-run-s880`. It carries **Credit for Being You**, the CO's student portal, as one journey: CPL Pathways shows where a credential leads, and *Get credit* hands the student to the portal, where the request is made. The plan for the views after the front page: [`cpl_pathways_live_build`](plans/cpl_pathways_live_build.md) (#5660).
+
+*The first item of its NEXT, before #5706:* Certification chips on a program's header and its course cards, approved ones and good candidates, with the certifications to request (`r-certification-chips-on-program-header-and-course-cards-sam-2026-12-28`): `library/adopt/adopt_more.json` holds 7,292 not yet evaluated, `adopt_ai.json` 63 that CPL-AI rated. Pictures go to Sam before a pull request.
+
+**LIVE: a pathway opens on one page, drawn from start to end ([#5650](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5650), 1:39 AM PT, Dec 28; looked at live seven minutes later, wide and on a phone).** *Before college* comes first, then the apprenticeship, certificates, the associate degree, the bachelor's degree and the career. Each stop says what a student earns there and what carries on to the next, and none carries a number. The next step stands beside the drawing, with the credit the student's own training can earn and what to bring to the college. Any other program opens on the same page, with its courses, the credentials that count in them, and local general education under its own heading. Detail opens in a sidebar or a bottom bar, and each stop has its own link. **A course, *Get credit* and the list to take along are live too ([#5665](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5665), 5:14 AM PT, Dec 28; all three opened live three minutes later):** what the course teaches, the credentials that earn it and where else it is taught; what to bring and the last steps, Credit for Being You among them; one page to print for a counselor. With the live record out of reach a page says it shows a saved copy. Pay shows only on the ironworkers' page; a program nobody counted says so. Files: `cpl_pathways_way.js`, `cpl_pathways_course.js`, `cpl_pathways_list.js`, `kb/_build_program_ladders.py`; guards `tests/cpl_pathways_way.test.js`, `tests/program_ladders_test.py`.
+
+## Moved from lanes/program-requirements-harvest.md (S880, eighth checkpoint)
+
+- **Counted again (live, 19:05Z, Dec 28, `kb/status/commons_data.json`), before round 5:** program outcomes on 17,011 of 20,282 active programs, from 15,317; course outcomes on 70,079 of 88,735 courses, from 56,686 when the run began; catalog records on 18,458 programs. With round 5, 18,975 of the table's 20,049 records hold outcomes (19:28Z). Fifteen colleges hold no course outcomes, from 26. By college: the plan.
+- **EIGHT CATALOG RECORDS are LIVE ([#5651](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5651); read back at 2:27 AM PT, Dec 28, #5658):** four at San Francisco and four at Skyline. San Francisco's 45768 (Cal-GETC) left the program count with 54 more general education patterns (#5670, [CPL Pathways](reference/lanes/my-college-action-page.md)). All 142 programs with no record there have a verdict (`kb/reference/programs/catalog_check_round_s880_2026-12-28.json`): 129 are not in the current catalog. **NEXT:** the same check at Ohlone (48) and Mt. San Antonio (45).
+
+## Moved from lanes/common-subjects-reference.md (S880, eighth checkpoint): the statewide MUSC, VNRS and ACCT moves
+
+**OPEN (S793): Sam's statewide MUSC, VNRS and ACCT moves, one PR per subject in that order** (Sam in session, 2026-12-11, confirming the Dec 10 list, `APPROVED_MOVES.md`, and, directly for the first time, the unfold rule that had only been relayed; `kb/reference/subjects_statewide_acct_vnrs_musc_2026-12-10.csv`). Scope: every CLEAR row except Citrus MUS, plus only the 16 MIXED rows named; never file by local code alone; the plain-"Music" MUSC colleges stay out; unfold and await the re-mint, exempting the top 500, the pinned-ready and C-ID/CCN members; net out the Nov 28 re-mint; check WEXP members against the WEXP holds; never change a local subject code; COBIx reviews each PR.
+- **MUSC:** the 16 college decisions and the unfold are live (#4578, #4581, S795): verbatim in [`common_subject_code_tab_lessons`](common_subject_code_tab_lessons.md), *Moved from the lane (S850)*; its second apply is NEXT (2) below.
+- **VNRS:** #4579 merged (`5b709ab9`; 25 decision rows, md5 `b76d5b8d196c584a226da3cbea803470`; `kb/migrations/2026-12-11_s793_subjects_vnrs_moves.sql`, not yet applied). #4594's dry run: 70 to unfold, 0 held, 55 exempt (125 courses sit in other-discipline folds because `merge_into` is followed to the root).
+- **ACCT:** last; #4594 (merged 2026-12-11) carries the full 567-id top-500 union and its dry run, 191 to unfold, 46 held, 249 exempt; its 31 WEXP members are checked against `kb/subject_title_hunt/20261207_common_picks_sam_rulings_wexp.csv` (it carries out the Dec 1 Accounting ruling, S744 item 3 below).
+**NEXT, one `.apply` file at a time:** (1) done: `daily-dashboard` run 48855776356 passed, and all 54 Commercial Music M-IDs read MUSC, so `_build_disc_to_modal_subj4` omits the discipline (one code, no collision) and the test's `in (None, "MUSC")` stays as written; (2) a second MUSC apply for the 5 new unfolds #4594 found, on a fresh live read, with a hunt row carrying a recheck date; (3) VNRS's `.apply`, then its unfold per #4594; (4) ACCT's PR. The VNRS header on Crafton Hills VNUR/N is in (#4608, from `kb/_subject_unfold.py`); ACCT's PR rebuilds its stale outputs.
+
+## Moved from lanes/cobi-dark-mode.md (S880, eighth checkpoint)
+
+**S507 swept all 131 targets on main 157c3b39 (2026-10-28): 125 pass.** The six that failed shared one node, the funding tab's priorities title holding its statute link inside its `<summary>`; the link moved to the section's first line (Sheet 139 card 1).
+
+## Moved from lanes/map-custom-reports.md (S880, eighth checkpoint): the August 2026 drop as it stood
+
+**The August 2026 drop is one college (S651, plan v2 Q3 on #3111, comment 6875161191; `august-2026-transcribed-drop-pierce-s651`).** Statewide transcribed units fell on Aug 6 and Aug 7, 2026 (102,591, 93,289, 76,262 in `live_metrics.json` at `484e3242`, `2eb8a5e2`, `9ca3d9af`). Los Angeles Pierce College alone accounts for it (about 27,700, 17,943, about 1,400 transcribed units; students 1,787 to 332; apprentice students 163 to 0; loss 26,555 against a statewide net of 26,330); Workforce and Other and Apprentice fell, Military held flat. Our code and API parameters did not change. **NEXT:** the MAP team or Pierce can say whether it was a re-upload, a deduplication or a correction.
+
+## Moved from INDEX.md, *Update history* (S880, eighth checkpoint)
+
+- **2026-12-27 (S879, close):** the plan for the missing pieces run (catalogs, course outlines, written descriptions) and the closing handoff for Sky 880.
+
+## Moved from lanes/my-college-action-page.md (S880, ninth checkpoint)
+
+From *LIVE, AND VERIFIED BY SAM IN A BROWSER (2026-08-25)*. The first is superseded: since October 21 a pick lasts the visit and nothing is stored.
+
+- ⭐ **A remembered choice is a NAMED SHORTCUT, never a destination** — true of the COLLEGE and of the ROLE, whose localStorage key is SHARED with the public page and the Fact Sheet drawer, so one pick steered every answer. Remembered, but CONFIRMED per browser-tab session.
+- *The host owns the questions, the anchor and the thread* — owning only the questions is what made Sierra answer an LACCD page about RCCD: `convo` is module-level by design and `finish()` wipes the visible log, so the reader saw a clean conversation while eight stale turns still shipped.
+
+## Moved from lanes/program-requirements-harvest.md (S880, ninth checkpoint)
+
+From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San Antonio, Ohlone): All 235 programs with no record at the four have a verdict (`kb/reference/programs/catalog_check_round_s880*_2026-12-28.json`): 199 are not in the current catalog. The three Cal-GETC certificates are general education patterns, outside the program count (#5670).
+
+## Moved from lanes/library.md (S880, ninth checkpoint)
+
+**S848 (2026-12-21): the public Library hero follows the photo's curve (#5192 merged).** The Library's story had no hug, so its lines ended at one straight edge, 7 to 122px off the curve; it now uses the shared hug in `library/story_hero.js` (36 to 40px at 950 to 2000px), and the white ring and edge fade left the Library and the Credential Catalog to match the funding hero (Sam: *"Match funding on all"*, the hero header type only). #5190 (S847, the hero's units follow Sierra's bar) merged in S850 after a one-line regex update in `tests/cpl_stories_frame_fit.test.js`; it keeps the shared hug and no ring.
+
+## Moved from INDEX.md, *Update history* (S880, ninth checkpoint)
+
+- **2026-12-27 (Sky 880, a full checkpoint that saves):** the missing pieces run is under way (outlines read, or being read, at eleven more colleges, none loaded yet), CPL Pathways is walked part by part and four breaks are mended, the deck gains its bridge and an interactive schema, 754 more Courses rulings wait for approval, and eight of Sam's rulings are filed ([handoff](session_881_handoff.md)).
+
+## Moved from lanes/program-requirements-harvest.md (S880, tenth checkpoint)
+
+- **PROGRAM OUTCOMES, four rounds, are LIVE: 1,888 records and 6,822 outcomes at 17 colleges** (files #5621, #5633; applies #5626, #5627, #5637, #5648; by college: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880, fifth checkpoint*). A round only adds, and its `_rollback.sql` takes it back. San Diego's 100 say *Set by the department for all its programs* (`outcomes_set_by_the_department`).
+- **ROUND 5 IS LIVE (#5686, read back 19:28Z, Dec 28; files #5674, #5683):** 549 of the 585 records at the five colleges that set one list for a department (Victor Valley, El Camino, Mt. San Jacinto, Sierra, Cañada), 2,666 outcomes, most at confidence 50 or 75. Undo: `kb/migrations/2026-12-27_s880_plo_round_5_rollback.sql`. Its other 36 wait in `rechecks` (`kb/program_outcomes_leads.json`) with the 133 whose college prints none of their own, for the 2027-28 catalogs. None found at Mt. San Antonio (125); Southwestern (51) and Clovis (44) refuse the read, and nobody asks again; North Orange's 81 stay Sam's.
+- **SIXTY CATALOG RECORDS are LIVE, in three rounds:** eight at San Francisco and Skyline (#5651, #5658), then seven at Mt. San Antonio and one at Ohlone ([#5700](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5700); undo in `kb/program_requirements_college/hand_filed_20261228_missing_2.json`). Every program there with no record has a verdict (`kb/reference/programs/catalog_check_round_s880*`). **Round three ([#5716](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5716), read back 04:39Z, Dec 29):** 5 at Golden West, 39 at Los Angeles Southwest (undo in `hand_filed_20261229_missing_3.json`); Glendale has none to load. **NEXT:** [#5722](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5722), a draft: San Diego College of Continuing Education's 13, then their load and one rebuild of the program pages for the 57; Ohlone's catalog prints outcomes for the nine records there that hold none.
+
+## Moved from lanes/my-college-action-page.md (S880, tenth checkpoint)
+
+⑤ The parts the walk never pressed (a course's outcomes chip, a row under Credentials, a hand-mapped bachelor's degree past its opening, the downloads, dark, a phone past three pages, the signed-in views), one by one;
+
+## Moved from INDEX.md, *Update history* (S880, tenth checkpoint)
+
+- **2026-12-27 (Sky 880, a second full checkpoint that saves):** all of Sam's Courses rulings are live (3,184, then his 40 moves), course outlines are live at eleven more colleges (8,305 outlines), 22 colleges' program outcomes are found, the College Collections header is on 26 public pages, and his rulings on official course text, C-ID approval and the evidence for an M-ID are filed ([handoff](session_881_handoff.md)).

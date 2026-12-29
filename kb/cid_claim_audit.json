@@ -1,10 +1,27 @@
 {
  "_about": "Find COCI C-ID claims that a course's own content calls a mis-entry (SkyHarbor, 2026-11-06).",
  "_generated_by": "kb/_audit_cid_claims.py",
- "found": 0,
- "not_held": 0,
+ "found": 1,
+ "not_held": 1,
  "holds_in_force": 47,
  "approved_elsewhere_unread": [],
  "groups_following_a_held_claim": [],
- "findings": []
+ "findings": [
+  {
+   "claimed_cid": "FTVE 100",
+   "college": "Ohlone College",
+   "course": "BRDC 148",
+   "title": "Beginning Live Streaming and Broadcast",
+   "top": "0604.20",
+   "control_number": "CCC000016430",
+   "signals": [
+    "no ASCCC approval for FTVE 100",
+    "title shares no word with any other member",
+    "description best overlap 0.065, the group's members 0.475"
+   ],
+   "approved_as": [],
+   "held": false,
+   "cpl_articulations_in_group": 0
+  }
+ ]
 }

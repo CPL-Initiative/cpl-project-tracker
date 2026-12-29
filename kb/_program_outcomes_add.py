@@ -24,7 +24,12 @@ checks->'plo_handover'->>'batch' finds one college's batch, and one statement ta
 block from the record file, so a later college load posts it again.
 
 THE RECHECKS. A record left with none keeps its reason in its college's receipt and a row in rechecks, in
-kb/program_outcomes_leads.json, so the college's next catalog year brings it back into view.
+kb/program_outcomes_leads.json, so the college's next catalog year brings it back into view. A record filed by hand
+whose catalog prints none has its row from its batch (rechecks_by_hand).
+
+A CLOSED ROUND. Once a college's round is read back live (LIVE_RESULT), its receipt and its statement stay as they were
+applied. A record filed by hand on a later day is outside it (filed_after): the round neither counts, fills nor skips it,
+and a later round takes it up. San Diego's Continuing Education gained 13 such records on 2026-12-29.
 
 WHAT A ROUND WRITES (ROUNDS: a few colleges, one migration)
   records   kb/program_requirements_college/<slug>/records/<cn>.json   the outcomes, and a plo_handover block
@@ -159,13 +164,24 @@ def batch_of(slug: str) -> str:
     return "plo_%s_%s" % (slug, DAY)
 
 
+def filed_after(slug: str, rec: dict) -> bool:
+    """True for a record filed by hand on a later day than its college's round was read back live. A record no hand filed
+    is never outside the round, so one that appears without a batch still fails the count."""
+    day = re.search(r"\d{8}", (rec.get("hand_filed") or {}).get("batch") or "")
+    read = (LIVE_RESULT.get(slug) or {}).get("read_at", "")[:10].replace("-", "")
+    return bool(day and read and day.group() > read)
+
+
 def records(slug: str) -> dict[str, dict]:
-    """The college's committed records by control number, each as it stood before this batch, and a stub for each live row
-    with no committed record (PAIRS.LIVE_ONLY): its outcomes go into the SQL and the receipt, and no record file."""
+    """The round's records by control number, each as it stood before this batch: the college's committed ones, less those
+    filed after the round was read back live (filed_after), and a stub for each live row with no committed record
+    (PAIRS.LIVE_ONLY): its outcomes go into the SQL and the receipt, and no record file."""
     out = {cn: {"college": COLLEGES[slug]["college"], "control_number": cn, "title": title, "award": award, "live_only": True,
                 "record": {"program": {"outcomes": []}}} for cn, (title, award) in PAIRS.LIVE_ONLY.get(slug, {}).items()}
     for f in sorted(glob.glob(os.path.join(COLLEGE_DIR, slug, "records", "*.json"))):
         rec = _json(f)
+        if filed_after(slug, rec):
+            continue
         h = rec.get("plo_handover")
         if isinstance(h, dict) and h.get("batch") == batch_of(slug):
             rec["record"]["program"]["outcomes"] = list(h["before"]["outcomes"])
@@ -1138,6 +1154,19 @@ def rechecks() -> list[dict]:
             if reason:
                 out.append({"college": COLLEGES[slug]["college"], "slug": slug, "control_number": s["control_number"], "title": s["title"],
                             "award": s["award"], "reason": reason, "why": s["why"], "looked": LOOKED.get(slug, DASHED), "look_again": NEXT_CATALOG})
+    return out + rechecks_by_hand("hand_filed_20261229_missing_7")
+
+
+def rechecks_by_hand(batch: str) -> list[dict]:
+    """The same row for each record of a hand-filed batch whose section in the current catalog prints no outcomes."""
+    day, out = "%s-%s-%s" % re.search(r"(\d{4})(\d\d)(\d\d)", batch).groups(), []
+    for slug, col in _json(os.path.join(COLLEGE_DIR, batch + ".json"))["colleges"].items():
+        for cn in (r["control_number"] for r in col["records"]):
+            rec = _json(os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"))
+            if not held(rec):
+                out.append({"college": rec["college"], "slug": slug, "control_number": cn, "title": rec["title"], "award": rec["award"],
+                            "reason": "college_prints_none", "why": "its section of the %s catalog prints no outcomes" % rec["catalog_year"],
+                            "looked": day, "look_again": NEXT_CATALOG})
     return out
 
 

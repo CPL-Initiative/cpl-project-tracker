@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-28T18:43:39.131Z",
+  "scraped_at": "2026-12-29T07:07:08.418Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -412,6 +412,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Santa Ana College",
+          "students": 762,
+          "units": 2863.7,
+          "avgUnits": 3.758136482939632,
+          "transcriptionRate": 29.7,
+          "avgTranscribed": 1.1170603674540682,
+          "criteriaMetCount": 2,
+          "militaryStudents": 399,
+          "nonMilitaryStudents": 365,
+          "apprenticeStudents": 13,
+          "savings": 4032431,
+          "yearImpact": 15873820.600000001,
+          "transcribedUnits": 851.2
+        },
+        {
           "college": "College of the Desert",
           "students": 486,
           "units": 2850.5,
@@ -517,30 +532,15 @@
           "transcribedUnits": 0
         },
         {
-          "college": "Santa Ana College",
-          "students": 658,
-          "units": 2527.7,
-          "avgUnits": 3.8414893617021275,
-          "transcriptionRate": 20.3,
-          "avgTranscribed": 0.7814589665653496,
-          "criteriaMetCount": 1,
-          "militaryStudents": 399,
-          "nonMilitaryStudents": 260,
-          "apprenticeStudents": 13,
-          "savings": 3708191,
-          "yearImpact": 14283196.600000001,
-          "transcribedUnits": 514.2
-        },
-        {
           "college": "Cypress College",
-          "students": 642,
+          "students": 643,
           "units": 2323.5,
-          "avgUnits": 3.619158878504673,
+          "avgUnits": 3.6135303265940903,
           "transcriptionRate": 5.6,
-          "avgTranscribed": 0.20404984423676012,
+          "avgTranscribed": 0.20373250388802489,
           "criteriaMetCount": 1,
           "militaryStudents": 387,
-          "nonMilitaryStudents": 255,
+          "nonMilitaryStudents": 256,
           "apprenticeStudents": 1,
           "savings": 3130342.5,
           "yearImpact": 12547062,
@@ -1772,7 +1772,7 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,875",
+      "value": "64,980",
       "breakdowns": [
         {
           "label": "Military",
@@ -1780,7 +1780,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "29,359"
+          "value": "29,465"
         },
         {
           "label": "Apprentice",
@@ -1828,7 +1828,7 @@
     },
     {
       "title": "SAVINGS",
-      "value": "$486M",
+      "value": "$487M",
       "breakdowns": [
         {
           "label": "Military",
@@ -1836,7 +1836,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "$273M"
+          "value": "$274M"
         },
         {
           "label": "Apprentice",
@@ -1846,7 +1846,7 @@
     },
     {
       "title": "20-YEAR IMPACT",
-      "value": "$1.98B",
+      "value": "$1.99B",
       "breakdowns": [
         {
           "label": "Military",
@@ -1854,7 +1854,7 @@
         },
         {
           "label": "Workforce/Other",
-          "value": "$1.11B"
+          "value": "$1.12B"
         },
         {
           "label": "Apprentice",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64875,
-    "Units": 316843.4,
-    "TranscribedUnits": 153922.65000000002,
-    "Savings": 486176777.75,
-    "YearImpact": 1984133498.6499999,
+    "Students": 64980,
+    "Units": 317179.4,
+    "TranscribedUnits": 154259.65000000002,
+    "Savings": 486501017.75,
+    "YearImpact": 1985724122.6499999,
     "MilitaryStudents": 35649,
-    "NonMilitaryStudents": 29359,
+    "NonMilitaryStudents": 29465,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.8839059730250485,
-    "TranscribedAverage": 2.372603468208093
+    "AverageUnits": 4.8811849799938445,
+    "TranscribedAverage": 2.3739558325638663
   }
 }

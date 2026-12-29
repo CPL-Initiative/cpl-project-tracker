@@ -1627,7 +1627,9 @@
      "governs": [
       "scripts/ci_fast_select.py",
       ".github/workflows/js-tests.yml",
-      "tests/pages_allowlist.test.js"
+      "tests/pages_allowlist.test.js",
+      "tests/hunt_rows_no_rewrite_test.py",
+      "kb/hunt_rows.py"
      ],
      "path": "docs/kb-notes/methodology-a-fast-test-set-cannot-see-a-new-path.md",
      "status": "published",
@@ -1639,7 +1641,7 @@
      ],
      "title": "A fast test set cannot see a new path, and a new CI mode needs one run per fault class",
      "type": "methodology",
-     "updated": "2026-12-01"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-09-11",
@@ -16578,7 +16580,7 @@
      ],
      "title": "Roadmap Archive, part 12",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-06-10",
@@ -17368,7 +17370,7 @@
      ],
      "title": "Admin tab / the side menu as data \u2014 lane state",
      "type": null,
-     "updated": "2026-12-25"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-10-12",
@@ -17411,7 +17413,7 @@
      ],
      "title": "COBI dark mode / the one theme control \u2014 lane state",
      "type": null,
-     "updated": "2026-10-24"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-08-28",
@@ -17468,7 +17470,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-08-28",
@@ -17676,7 +17678,7 @@
      ],
      "title": "MAP Custom Reports (3 new) / ITPI automation \u2014 lane state",
      "type": null,
-     "updated": "2026-12-17"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-08-28",
@@ -17729,7 +17731,7 @@
      ],
      "title": "My College (college action page) / MAP-team queue \u2014 lane state",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-12-12",
@@ -17757,7 +17759,7 @@
      ],
      "title": "NC / Learning Partners \u2014 lane state",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-08-28",
@@ -17810,7 +17812,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-08-28",
@@ -18412,7 +18414,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-10-04",
@@ -18602,7 +18604,7 @@
      ],
      "title": "Session 881 handoff (from Sky 880)",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-12-25",

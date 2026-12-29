@@ -92,14 +92,21 @@ def drafted(path=DRAFTS):
     if path not in _drafted:
         doc, now = _read(*os.path.split(path)), {}
         for i, one in _today(doc).items():
-            now[i] = {"d": (one["d"] + " " + (one.get("also") or "")).strip(), "s": DRAFT % len(one["from"])}
+            now[i] = {"d": (one["d"] + " " + (one.get("also") or "")).strip(), "s": DRAFT % len(one["from"]), "from": one["from"]}
         _drafted[path] = now
     return _drafted[path]
 
 
-def choose(course_id, id_system, table, fallback, drafts=None):
+def stands(numbers, here):
+    """A draft speaks for a card while two thirds of the courses it was written from are still on it. A move can take them away: a card that kept
+    only its appraisal courses read *the management of real property* until its draft was written again (S880, 2026-12-29)."""
+    return not numbers or 3 * sum(n in here for n in numbers) >= 2 * len(numbers)
+
+
+def choose(course_id, id_system, table, fallback, drafts=None, here=None):
     """What a course shows: the official text; on an M-ID a description a person saved, then the draft; else `fallback` ({"d", "s"} or None) with its
-    codes and opening lines off, relabeled when the course carries an official number."""
+    codes and opening lines off, relabeled when the course carries an official number. `here`: a call that names the control numbers on the card
+    now; a draft whose courses have left it waits for `python3 kb/draft_descriptions.py pages DIR stale`."""
     said = official(course_id, table)
     if said:
         return said
@@ -107,6 +114,6 @@ def choose(course_id, id_system, table, fallback, drafts=None):
         said = description_text.show(course_id, fallback)
         return said and {"d": said["d"], "s": NO_OFFICIAL}
     draft = (drafted() if drafts is None else drafts).get(course_id) if id_system == "M-ID" else None
-    if draft and not (fallback and fallback.get("s") == CURATED):
-        return dict(draft)
+    if draft and not (fallback and fallback.get("s") == CURATED) and (here is None or stands(draft.get("from"), here())):
+        return {"d": draft["d"], "s": draft["s"]}
     return description_text.show(course_id, fallback)   # a person's text comes back as it was saved

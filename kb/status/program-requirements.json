@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-28T21:11:05Z",
+  "written_at": "2026-12-29T09:40:09Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "Certification chips on every pathway, then the next catalogs",
-    "text": "CPL Pathways gets chips that name the certifications a program and its courses can bring in: approved, ready to adopt, or worth a request. Adult ed and noncredit credentials then join its Credentials table. After that come the programs with no catalog record at the next colleges, Ohlone and Mt. San Antonio first."
+    "title": "Eight more colleges' catalogs, in two parts",
+    "text": "Programs with no catalog record are read against each college's current catalog. As of December 29, 1,759 of 20,282 active programs have none, and most of those are not in their college's catalog. Santa Barbara, Pasadena and San Jose City are read and filed; Orange Coast, Saddleback, College of the Desert, College of the Canyons and Shasta are being read. Each load is read back on the live site."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,42 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-29T09:15:00Z",
+      "text": "Section headings that a college prints inside its outcomes list no longer show as outcomes: 715 lines left 700 course outlines at 13 colleges, and 41 courses have their own outcomes list back (PRs 5732 and 5735)."
+    },
+    {
+      "at": "2026-12-29T09:02:00Z",
+      "text": "The spreadsheets of CPL Pathways open on the state's control number and name each row once (PR 5733)."
+    },
+    {
+      "at": "2026-12-29T07:22:00Z",
+      "text": "57 programs that had no record show on the public program list with their courses and credit counts, the last 13 at San Diego College of Continuing Education (PRs 5722 and 5727)."
+    },
+    {
+      "at": "2026-12-29T07:14:00Z",
+      "text": "In CPL Pathways, a college with no checked ASSIST number gets one link to ASSIST that works, and a ticked row brings Clear the selection (PRs 5728 and 5729)."
+    },
+    {
+      "at": "2026-12-29T04:58:00Z",
+      "text": "In CPL Pathways, closing a course's details keeps your place on the program page (PR 5721)."
+    },
+    {
+      "at": "2026-12-29T04:39:00Z",
+      "text": "44 programs that had no record have one, read from their college's 2026-27 catalog: 5 at Golden West College and 39 at Los Angeles Southwest College (PR 5716). Three of them score under 80 and show a low confidence bar."
+    },
+    {
+      "at": "2026-12-29T04:26:00Z",
+      "text": "In the public Credential Catalog, a certification that needs a graduate degree first says so and offers no request: 603 of the 7,308 that no college has evaluated yet (PR 5718)."
+    },
+    {
+      "at": "2026-12-29T03:58:00Z",
+      "text": "In CPL Pathways, a certification that needs a graduate degree first is no longer offered as a request: 391 of 3,342 left the list, a nurse practitioner's among them (PR 5714)."
+    },
+    {
+      "at": "2026-12-29T00:47:00Z",
+      "text": "CPL Pathways names certifications on a program's header and on its course cards: a green check where the college credits one, Adopt where another college does, Request where none does yet (PR 5706)."
+    },
     {
       "at": "2026-12-28T20:59:00Z",
       "text": "In CPL Pathways the CVC and Adopt chips show on a course card at rest, in the College and Student views, and the way to see all of a college's programs is a button (PR 5693)."
@@ -1927,21 +1963,21 @@
     {
       "day": "2026-12-29",
       "active": 20282,
-      "complete": 15850,
+      "complete": 15917,
       "colleges": 118,
-      "gaps_noted": 2835,
-      "set_aside": 489,
+      "gaps_noted": 2898,
+      "set_aside": 566,
       "duplicate_in_coci": 18,
-      "tail": 1108
+      "tail": 901
     }
   ],
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-29T06:12:00Z"
+    "at": "2026-12-29T10:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-28",
+    "day": "2026-12-29",
     "gaps": 2876,
     "parts": {
       "links": {
@@ -1963,21 +1999,21 @@
         20282
       ],
       "coci": [
-        18458,
+        18523,
         20282
       ],
       "outcomes": {
         "slo": [
-          70079,
+          70098,
           88735
         ],
         "plo": [
-          18458,
+          18523,
           20282
         ]
       },
       "careers": [
-        17484,
+        17549,
         20282
       ]
     }

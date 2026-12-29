@@ -596,3 +596,11 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
   still lists those 129 as active, so reading alone cannot bring the count of programs with no record to zero.
 - **Join the rows again right before each apply.** Both rounds were built hours before they ran. Each apply read the live
   rows by college and control number first and found every record still empty, 515 and then 585.
+
+## S880, the small hours of December 29 (2026): a heading is not an outcome ([#5732](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5732), #5735)
+
+- **A reader that takes every line of a list takes the list's own title too.** 715 lines such as *Course Outcomes*, *SLO:* and *Upon completion* labels stood as outcomes on 700 outlines at 13 colleges. The colleges' own templates print a heading inside the list, and each reader had met only some of them.
+- **Read the distinct lines, not a sample.** The helper read all 992 different short lines that could be headings: 25 are, 967 stay, none was wrong. That number is small enough to read, and it made the rule exact.
+- **A heading in the middle of a list says what follows it.** In 187 rows the lines after it were the course's SLOs filed as objectives: 76 repeated the SLO row and left, 41 became the SLO row the course lacked, and in 70 only the heading left, because the lines after it belong to a prerequisite.
+- **The guard counts, then writes.** The file refuses whole unless exactly 673, 27 and 41 rows match by id and fingerprint, so an outline load in between stops it. The 89 related rows were read again two minutes before its pull request opened.
+- **Reading three finished rows beside the live table found the next fault:** the website's own button word, *Toggle*, stood after one course's outcomes, and a count found it on about 850 outlines.

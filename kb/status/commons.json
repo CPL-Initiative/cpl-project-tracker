@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-29T00:37:12Z",
+ "written_at": "2026-12-29T10:27:40Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15845,
+     "n": 15912,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2649,
+     "n": 2714,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1788,
+     "n": 1656,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 15845,
-    "failing": 2649,
-    "unread": 1788,
-    "records": 20109,
+    "complete": 15912,
+    "failing": 2714,
+    "unread": 1656,
+    "records": 20241,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -144,7 +144,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-28T18:45:52Z",
+    "at": "2026-12-29T07:21:49Z",
     "every_hours": 24
    },
    "facts": {
@@ -161,7 +161,7 @@
     "records": 3615,
     "records_stamped": 2813,
     "saved_at": "2026-12-24T15:11:47Z",
-    "fold_at": "2026-12-28T18:45:52Z",
+    "fold_at": "2026-12-29T07:21:49Z",
     "map_titles": 5914,
     "unclassified": 0,
     "left_map": 1,
@@ -211,9 +211,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 12112,
-     "of": 15996,
-     "words": "cards the auditor scores 0.85 or better; 3,696 at needs review, 188 at needs repair, 0 not ready",
+     "n": 12118,
+     "of": 16020,
+     "words": "cards the auditor scores 0.85 or better; 3,709 at needs review, 192 at needs repair, 1 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -222,7 +222,7 @@
    ],
    "issues": [
     {
-     "n": 93,
+     "n": 94,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -237,7 +237,7 @@
      "error": null
     },
     {
-     "n": 3208,
+     "n": 3209,
      "words": "common courses (cards) with a unit anomaly",
      "owner": "a curator (an identity keeps its unit range)",
      "carry": "no_procedure",
@@ -253,8 +253,8 @@
    ],
    "procedures": [
     {
-     "n": 16474,
-     "words": "identities and 33,395 stand-alone courses on the canvas (the 2026-12-28 layout); 33,399 stand-alone in today's build",
+     "n": 16481,
+     "words": "identities and 33,387 stand-alone courses on the canvas (the 2026-12-28 layout); 33,391 stand-alone in today's build",
      "open": "https://cpl-initiative.github.io/cpl-project-tracker/prototype/skyview.html",
      "error": null
     },
@@ -265,47 +265,47 @@
      "words": "Re-mints follow the playbook, one cron window each"
     },
     {
-     "n": 3900,
-     "words": "cards kept for the record and left out of these counts: 2,814 merged, 7 retired, 1,051 inactive, 28 not applicable",
+     "n": 3901,
+     "words": "cards kept for the record and left out of these counts: 2,815 merged, 7 retired, 1,051 inactive, 28 not applicable",
      "open": "#coci-lookup/courses"
     }
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-28T19:22:17+00:00",
+    "at": "2026-12-29T07:48:40+00:00",
     "every_hours": 24
    },
    "facts": {
-    "total": 15996,
-    "ready": 12112,
-    "needs_review": 3696,
-    "needs_repair": 188,
-    "not_ready": 0,
+    "total": 16020,
+    "ready": 12118,
+    "needs_review": 3709,
+    "needs_repair": 192,
+    "not_ready": 1,
     "cap": 0.79,
-    "at_90": 6081,
+    "at_90": 6083,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 12112,
-      "at_90": 6081,
-      "needs_repair": 188
+      "at_85": 12118,
+      "at_90": 6083,
+      "needs_repair": 192
      },
      "without": {
-      "at_85": 4545,
-      "at_90": 2539,
-      "needs_repair": 501
+      "at_85": 4551,
+      "at_90": 2546,
+      "needs_repair": 505
      },
-     "cards_up": 11758,
+     "cards_up": 11752,
      "cards_down": 0,
      "credited": {
       "person": 2096,
-      "ai_checked": 1054,
-      "bulk_confirm": 9044
+      "ai_checked": 1056,
+      "bulk_confirm": 9042
      }
     },
     "kept_not_counted": {
-     "merged": 2814,
+     "merged": 2815,
      "inactive": 1051,
      "not_applicable": 28,
      "retired": 7
@@ -316,12 +316,12 @@
      "merged": 350
     },
     "to_confirm": {
-     "cards": 43,
+     "cards": 44,
      "ruled_elsewhere": 50,
-     "disciplines": 25,
+     "disciplines": 26,
      "batch1": 0,
      "batch1_ids": [],
-     "batch1_of": 640,
+     "batch1_of": 639,
      "batch1_below_ready": 63,
      "batch_source": "kb/status/remint_evidence.json",
      "lift": 0.21,
@@ -356,8 +356,8 @@
        "batch1": 0,
        "pending": 0,
        "lifts_to_ready": 3,
-       "first": "DENT M1141",
-       "courses": "DENT M1141:72;DENT M1063:80;DENT M1132:80"
+       "first": "DENT M1063",
+       "courses": "DENT M1063:71;DENT M1141:72;DENT M1132:80"
       },
       {
        "discipline": "Music",
@@ -520,6 +520,16 @@
        "courses": "JOUR M1095:72"
       },
       {
+       "discipline": "Legal Assisting",
+       "code": "PARA",
+       "cards": 1,
+       "batch1": 0,
+       "pending": 0,
+       "lifts_to_ready": 0,
+       "first": "PARA M1042",
+       "courses": "PARA M1042:97"
+      },
+      {
        "discipline": "Machine Tool Technology",
        "code": "MACH",
        "cards": 1,
@@ -593,7 +603,7 @@
         "discipline": "Kinesiology",
         "at": "2026-12-18"
        },
-       "cards": 695,
+       "cards": 698,
        "to_confirm": 7,
        "remint_held": 58
       },
@@ -611,7 +621,7 @@
        },
        "cards": 643,
        "to_confirm": 1,
-       "remint_held": 85
+       "remint_held": 84
       },
       {
        "local_code": "CHICANO",
@@ -650,9 +660,9 @@
      "blank_description": 537,
      "discipline_title_mismatch": 893,
      "blank_discipline": 69,
-     "seed_untouched_discipline": 93,
+     "seed_untouched_discipline": 94,
      "top_discipline_disagreement": 1052,
-     "unit_anomaly": 3208
+     "unit_anomaly": 3209
     }
    },
    "sources": [
@@ -726,7 +736,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-28T14:56:51Z",
+    "at": "2026-12-28T18:16:52Z",
     "every_hours": null
    },
    "facts": {
@@ -852,7 +862,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-28T18:45:47Z",
+    "at": "2026-12-29T07:21:47Z",
     "every_hours": 24
    },
    "facts": {
@@ -865,7 +875,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-28",
+    "scanned_at": "2026-12-29",
     "procedures_on": 6
    },
    "sources": [
@@ -1102,7 +1112,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 93,
+      "n": 94,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -1110,7 +1120,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 3208,
+      "n": 3209,
       "words": "common courses (cards) with a unit anomaly",
       "owner": "a curator (an identity keeps its unit range)",
       "open": "#coci-lookup/list/units"
@@ -1202,7 +1212,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2649,
+    "n": 2714,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1210,7 +1220,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1788,
+    "n": 1656,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1238,7 +1248,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2649,
+    "n": 2714,
     "was": 2640,
     "since": "2026-12-22",
     "words": "active programs whose record fails a check",
@@ -1620,7 +1630,7 @@
   "eleven": 115,
   "max": 88,
   "lines": 4271,
-  "at": "2026-12-28T18:48:27+00:00",
+  "at": "2026-12-29T07:24:25+00:00",
   "source": "credential_reference_data.js",
   "colleges_from": "kb/exhibits_adoption.json"
  },

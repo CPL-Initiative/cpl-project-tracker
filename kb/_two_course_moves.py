@@ -541,6 +541,10 @@ AFTER = (
      "kb/coci_articulations.json, then python3 kb/_identities_rebuild.py --apply"),
     ("a card that reads Verified today and takes its first merged course (the `verified_marks_that_go` of dry_run.json)",
      "a person's Verify on the card: a merged card reads Verified only after someone looks at it"))
+# Found after a day's receipt was applied, which stays as it was written: a later day's receipt names it.
+SINCE = {"2026-12-29": (
+    ("drafted descriptions: a draft written from courses that left, on the card they left and on the one they joined; the page shows a draft first",
+     "python3 kb/draft_descriptions.py stale, after that build; then its `pages`, `check` and `store` with the word stale"),)}
 
 
 def plan_text(p, src):
@@ -698,7 +702,7 @@ def migration(p, approved, day):
                              "'still_folded_away', (select count(*) from public.kb_curation where field = 'merge_into' and course_id "
                              "in (%s)))" % (lit(COHORT), ", ".join(map(lit, freed)) or "null"),
                       "expect": {"ours": len(rows) - len(freed), "still_folded_away": 0}},
-        "goes_stale": [{"what": a, "rebuild": b} for a, b in AFTER],
+        "goes_stale": [{"what": a, "rebuild": b} for a, b in AFTER + tuple(x for d in sorted(SINCE) if d <= day for x in SINCE[d])],
         "applied": None}
     pairs = [{"row": r["course_id"], "field": r["field"], "before": r["before"], "after": r["after"]} for r in rows]
     return sql, back, lined(receipt, before_and_after=pairs)

@@ -1,0 +1,213 @@
+{
+ "college": "San Jose City College",
+ "control_number": "18738",
+ "shape": "certificate",
+ "title": "Residential Carpentry Technology",
+ "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+ "source_url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 1,
+   "listed": 4,
+   "share": 0.25,
+   "missing": [
+    "CNSTR107",
+    "CNSTR138",
+    "FMT100"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "CNSTR101A",
+    "CNSTR101B",
+    "CNSTR117"
+   ],
+   "flagged": [
+    "CNSTR101A",
+    "CNSTR101B",
+    "CNSTR117"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    9.0,
+    9.0
+   ],
+   "stated": [
+    9.0,
+    9.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 16,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Construction technology: Residential Carpentry Technology - Certificate of Achievement Level 1",
+   "measure": "units",
+   "total_units": {
+    "min": 9,
+    "max": 9
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate appropriate use of construction tools, methods, and materials, follow safety practices and procedures used in the industry.",
+    "Demonstrate understanding of construction terms, concepts, and hands-on applications.",
+    "Read and interpret building codes, blueprints, manuals, specifications, shop drawings.",
+    "Apply effective use of emerging technologies in the construction trades including green application and energy efficiency."
+   ],
+   "careers": [
+    "Building Information Modeling (BIM)",
+    "Building Inspector",
+    "Carpenter",
+    "Concrete Form Setter",
+    "Construction Worker",
+    "Construction Management",
+    "Contractor",
+    "Drywall Hanger, Taper, and Texturing",
+    "Electrician",
+    "Estimator",
+    "Home Improvement Material Retail Sales",
+    "Insulation Installer",
+    "Painter",
+    "Plumber",
+    "Residential Maintenance",
+    "Roofer"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CNSTR 101A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNSTR 101B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CNSTR 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CNSTR 117",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "CNSTR 107",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CNSTR 138",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "FMT 100",
+    "why": "not printed on the program's page"
+   }
+  ],
+  "notes": [
+   "The state's list for this certificate is an older one: 15 of its 19 courses are inactive. Of the 4 active ones the page prints one, CNSTR 110 Building Information Modeling (BIM) 101. It also prints Residential Construction Framing (CNSTR 101B), which the state lists as inactive.",
+   "The state's award is 12 to fewer than 18 units. The page prints 9."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_6",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
+  "retrieved": "2026-12-28 22:52-23:01 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Residential Carpentry Technology - Certificate of Achievement Level 1); the state's list is an older one, and the page prints one of its 4 active courses",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-6-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52466978463 and 52467824847",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "96b48d5cd07ffad7b08356096733e2a1e589ce7ad69102046de812141cb35afc",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
+}

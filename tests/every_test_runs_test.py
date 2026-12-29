@@ -61,6 +61,8 @@ UNRUN = {
         "drives a real Chromium through playwright; js-tests.yml skips the browser download, so a session runs it",
     "cobi_front_contrast.js":
         "drives a real Chromium through playwright, which js-tests.yml does not install; npm run a11y -- cobi-front runs it",
+    "cobi_front_still.js":
+        "drives a real Chromium through playwright, which js-tests.yml does not install; npm run a11y -- cobi-front runs it",
     "kb_curation_guarded_sql_proof.py":
         "needs a live Postgres (PGHOST/PGPORT); a session runs it before a guarded kb_curation apply",
     "statewide_catalog_build_test.py":
@@ -85,6 +87,12 @@ UNRUN = {
         "run by tests/harvest_gap_census_test.py",
     "catalog_check_round_s880_test.py":
         "run by tests/catalog_check_round_test.py",
+    "missing_records_s880f_test.py":
+        "run by tests/catalog_check_round_test.py",
+    "missing_records_s880g_test.py":
+        "run by tests/catalog_check_round_test.py",
+    "missing_records_common.py":
+        "a helper, not a test: the guards the words test of each missing-records round calls (tests/missing_records_s880f_test.py runs it)",
     "cert_fields_build_test.py":
         "run by tests/cpl_pathways_certs_match.test.js",
 }

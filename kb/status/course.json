@@ -103,13 +103,25 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-28T15:49:28Z",
+  "written_at": "2026-12-29T09:22:01Z",
   "project": "course",
   "next_step": {
-    "title": "Courses that sit on the wrong card",
-    "text": "287 M-IDs took the title most of their courses use on December 28, each one approved, and 14 stay as they were. Next are the courses that sit on the wrong card, in real estate, English and astronomy first. 78 more M-IDs wait for their course outlines. Five courses and two empty M-IDs still need a ruling. The renumbering of the misfiled courses, with 83 retirements, waits for approval."
+    "title": "The surest groups of courses on the wrong card",
+    "text": "Some cards hold two courses under one title. As of December 28 the list holds 1,926 groups, 4,437 courses. The 291 surest are read by hand against the descriptions: 277 groups, 759 courses at 108 colleges, are ready to move to the card of the course they teach, once approved, and 14 wait for a better home. The rest follow 30 at a time."
   },
   "changes": [
+    {
+      "at": "2026-12-29T07:38:00Z",
+      "text": "78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725)."
+    },
+    {
+      "at": "2026-12-29T04:28:00Z",
+      "text": "SkyView's map holds the 278 moved courses, each beside its new card (PR 5719)."
+    },
+    {
+      "at": "2026-12-29T01:55:00Z",
+      "text": "278 courses that sat on the wrong card stand on the card of the course they teach, on every page: 91 groups, each approved (PRs 5705 and 5708). No M-ID was made or retired, and one step takes them back."
+    },
     {
       "at": "2026-12-28T15:13:00Z",
       "text": "114 M-ID titles are approved, read 30 at a time, and 12 stay as they are. No title has changed on the site yet. A FIRE M-ID never changes its title, and a title with adaptive or adapted keeps the word."

@@ -1,0 +1,541 @@
+{
+ "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261229_missing_4.json (run names the reader's run of 2026-12-29 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else. Read by tests/catalog_check_round_s880_test.py.",
+ "programs": {
+  "24082": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=56",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Sewn Product Business",
+    "This certificate of completion provides the student",
+    "with instruction regarding the progression of a sewn",
+    "product from conception to the consumer. The",
+    "student will learn the entrepreneurial aspect of the",
+    "sewn product business and develop a feasibility and",
+    "marketing plan related to the student’s conceptual",
+    "sewn product. Sewn product manufacturing in the",
+    "industrial and home-based environment will be",
+    "covered as will employment preparation.",
+    "Required Courses",
+    "CLTX 651 Sewn Product Business I",
+    "CLTX 652 Sewn Product Business II",
+    "CLTX 653 Sewn Product Business III"
+   ]
+  },
+  "24085": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=79",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Graphic Reproduction",
+    "Program",
+    "The Graphic Reproduction program consists of",
+    "two courses, Electronic Prepress Operations and",
+    "Commercial Printing Operations. Either course can",
+    "be completed in approximately 7 months.",
+    "These courses are designed to prepare individuals",
+    "for employment with entry-level skills in the",
+    "printing and graphics industry. As part of their",
+    "training, students have the opportunity to work",
+    "in a real-world environment, producing actual",
+    "projects for the district and non-profit organizations.",
+    "This provides students with realistic production",
+    "experience as they prepare to enter the graphics",
+    "industry.",
+    "Students learn a variety of skills",
+    "Safety procedures, stocks and materials, bidding and",
+    "estimating, work orders, layout, platemaking/CTP,",
+    "use of bindery equipment, and working with clients",
+    "are included in both courses as they relate to the",
+    "primary instructional area. Workplace skills including",
+    "math, communications, and business ethics are",
+    "integrated into the curriculum. All students prepare",
+    "a portfolio of their completed work.",
+    "Commercial Printing students will learn to set up,",
+    "operate, and perform basic maintenance on various",
+    "types of offset presses and supporting equipment.",
+    "They will also learn supportive skills in prepress",
+    "operations and basic computer literacy.",
+    "Students receiving a Certificate of Course",
+    "Completion for Commercial Printing will be prepared",
+    "for entry-level employment in the graphics industry,",
+    "for positions such as small and medium press",
+    "operator, large press feeder, bookletmaker operator,",
+    "cutter operator, folder operator, platemaker/CTP,",
+    "proofer, or small bindery machine operator.",
+    "Electronic Prepress students will learn to prepare",
+    "digital prepress files using industry-standard",
+    "software and hardware. Students also learn",
+    "supportive skills in related printing operations.",
+    "Students receiving a Certificate of Course",
+    "Completion for Electronic Prepress will be prepared",
+    "for entry-level employment in the graphics industry,",
+    "for positions such as electronic prepress technician,",
+    "scanner operator, platemaker/CTP, proofer,",
+    "bookletmaker operator, cutter operator, folder",
+    "operator, or small bindery machine operator.",
+    "Required Courses",
+    "ARTC 517 Electronic Prepress Operations",
+    "ARTC 518 Commercial Printing Operations"
+   ]
+  },
+  "24309": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=46",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Account Clerk",
+    "The Account Clerk Certificate Program is designed",
+    "to provide students with the basic skills necessary",
+    "to achieve success in the accounting field. Students",
+    "follow a prescribed course of study, which includes",
+    "successful completion of Step One core curriculum",
+    "prior to entry into the Account Clerk Certificate",
+    "Program.",
+    "Students learn a variety of skills",
+    "Type at a minimum of 35 nwpm; use the accounting",
+    "equation; post to journals and ledgers; understand",
+    "adjusting and closing entries; develop worksheets",
+    "and financial statements; understand payroll",
+    "accounting; taxes, and reports; work with sole",
+    "proprietorships, partnerships, and corporations;",
+    "use automated accounting software; and complete",
+    "reports using spreadsheet software.",
+    "To learn more about this certificate and for",
+    "enrollment instructions, visit https://sdcce.edu/",
+    "job-training/business",
+    "Required Courses",
+    "ACCT 502 Computerized Accounting",
+    "ACCT 511 Accounting: Beginning",
+    "ACCT 512 Accounting: Intermediate",
+    "OFSY 500 Basic Business Math 1",
+    "OFSY 501 Basic Business Math 2",
+    "OFSY 577 Spreadsheets: Advanced"
+   ]
+  },
+  "30382": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=43",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Air Conditioning/Heating",
+    "The Air Conditioning and Heating Program is",
+    "designed to provide instruction and practical",
+    "application of occupational knowledge and skills in",
+    "the Heating and Air Conditioning (HVAC) industry",
+    "and to provide students with a working knowledge",
+    "of the tools and equipment associated with the",
+    "modern HVAC industry. The open-entry/open-",
+    "exit program requires completion of MECT 431",
+    "and MECT 432. The courses include instruction in",
+    "diagnostic techniques, the use of testing equipment",
+    "and the principles of mechanics, electricity, and",
+    "electronics as they relate to the repair of heating, air",
+    "conditioning and refrigeration systems. Integrated",
+    "throughout the courses are career preparation",
+    "standards, which include communication,",
+    "interpersonal skills, problem solving, safety,",
+    "technology, and other employment skills. Students",
+    "who successfully complete the program will be",
+    "qualified for entry-level positions in the heating,",
+    "air conditioning, ventilation and refrigeration",
+    "maintenance trades. Jobs in the field include air",
+    "conditioning installer and repair helper, refrigeration",
+    "installer and furnace installer.",
+    "Required Courses",
+    "MECT 431 Air Conditioning/Heating I",
+    "MECT 432 Air Conditioning/Heating II"
+   ]
+  },
+  "30383": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=80",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Plumbing",
+    "The Plumbing Program is designed to provide",
+    "instruction and practical application of occupational",
+    "knowledge skills in the plumbing industry and",
+    "to provide students with a working knowledge of",
+    "the tools, materials, systems, installation methods,",
+    "and codes associated with the modern plumbing",
+    "trade. The open-entry/open-exit program requires",
+    "completion of MECT 421, MECT 422, and MECT",
+    "423. These courses include instruction in source",
+    "determination, water distribution, waster removal,",
+    "pressure adjustment, basic physics, technical",
+    "mathematics, blueprint reading, pipe installation,",
+    "pumps, welding and soldering, plumbing inspection,",
+    "and applicable codes and standards. Integrated",
+    "throughout the course are career preparation",
+    "standards, which include communication,",
+    "interpersonal skills, problem solving, safety,",
+    "technology, and other employment skills. Students",
+    "who successfully complete the program will be",
+    "qualified for entry-level positions in the plumbing",
+    "trade. Jobs in the field include plumber, estimator,",
+    "pipe fitter and plumber apprentice.",
+    "Required Courses",
+    "MECT 421 Plumbing I",
+    "MECT 422 Plumbing II",
+    "MECT 423 Plumbing III"
+   ]
+  },
+  "31485": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=80",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Pipe Welding",
+    "The Pipe Welding Program is designed to provide",
+    "instruction and practical application of occupational",
+    "knowledge skills in the pipe welding industry and to",
+    "provide students with a working knowledge of the",
+    "tools, equipment, materials and codes associated",
+    "with the modern welding trade. The open-entry/",
+    "open-exit program requires completion of INDT 611",
+    "and INDT 612. These courses include instruction in",
+    "safety, equipment, measuring tools, ferrous materials,",
+    "print reading, material cutting and preparation,",
+    "shielded metal arc welding practices and procedures",
+    "utilized on tubes and pipes. Integrated throughout",
+    "the course are career preparation standards, which",
+    "include communication, interpersonal skills,",
+    "problem solving, safety, technology, and other",
+    "employment skills. Students who successfully",
+    "complete the program will be qualified for entry-",
+    "level positions in the pipe welding trade. Jobs in the",
+    "field include entry-level positions in pipe welding,",
+    "manufacturing, and construction.",
+    "Required Courses",
+    "INDT 611 Pipe Welding I",
+    "INDT 612 Pipe Welding II"
+   ]
+  },
+  "33870": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=72",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Culinary Arts Advanced",
+    "The Culinary Arts Advanced Program provides an",
+    "overview of current trends in the culinary industry,",
+    "restaurant operations, and the basic knowledge",
+    "required to design and open a food service",
+    "business. The program includes sustainable food",
+    "systems, food and beverage management, font end",
+    "operations and professional table service. Topics",
+    "include molecular culinary terminology, molecular",
+    "product identification, flavor affinities, business",
+    "plan development, marketing, restaurant law, and",
+    "restaurant concept development. The program",
+    "courses also cover farm-to-table concepts, food",
+    "and beverage pairing, purchasing and cost control,",
+    "human resources and restaurant leadership and",
+    "management. Students who successfully complete",
+    "the program can use the skills learned in a variety of",
+    "industries and jobs including cooks, chefs, caterers",
+    "and food service managers. This program also serves",
+    "as a foundation for additional training towards an",
+    "associate degree in culinary arts at a community",
+    "college.",
+    "Required Courses",
+    "FDNT 683 Culinary Arts Advanced I",
+    "FDNT 684 Culinary Arts Advanced II"
+   ]
+  },
+  "33949": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=49",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Small Business Planning",
+    "The Small Business Planning Program is designed to",
+    "provide students with the practical application skills",
+    "and knowledge to start and manage a small business.",
+    "The program courses include instruction in the",
+    "essentials of starting a small business, recognizing the",
+    "requirements of local, state and federal organizations,",
+    "identifying best practices in hiring, as well as sales",
+    "and marketing strategies. In a capstone written",
+    "business plan project, students demonstrate a",
+    "business model concept that creates customer value",
+    "in a product or service and identifies how a student",
+    "may successfully create self-employment by creating",
+    "their own small business. Students who successfully",
+    "complete the program can use the skills learned to",
+    "start their own small business for self-employment",
+    "or obtain a job in the field of business management,",
+    "market analysis, business development or sales.",
+    "Enrollment",
+    "To learn more about this certificate and for enrollment",
+    "instructions, visit https://sdcce.edu/job-training/",
+    "business",
+    "Required Courses",
+    "BUSN 630 Small Business Essentials",
+    "BUSN 631 Small Business Planning"
+   ]
+  },
+  "35140": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=77",
+     "sha256": "172015252aba64c7"
+    },
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=78",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Windows System",
+    "Administration",
+    "The Windows System Administration Program is",
+    "designed to provide students with the knowledge",
+    "and skills needed to administer Windows Operating",
+    "Systems. The program provides students with",
+    "both the practical and analytical skills needed",
+    "to install, configure and manage both client and",
+    "server computers. The program courses provide",
+    "instruction in a variety of Windows environments",
+    "and include planning and installation of the",
+    "appropriate operating systems, configuration of",
+    "system components and peripherals, and computer",
+    "virtualization platforms. Topics include managing",
+    "file systems, applications and roles, network",
+    "configurations, and the use of administrative tools",
+    "and the control panel. Students will learn about",
+    "command line processing, user accounts and",
+    "permissions, and system security. Students who",
+    "successfully complete the program can use the skills",
+    "learned in a variety of industries and jobs including",
+    "network and computer systems administrator,",
+    "computer user support specialist and computer",
+    "operator. This program also serves as a foundation",
+    "for additional training in information technology.",
+    "Enrollment",
+    "To learn more about this certificate and for",
+    "enrollment instructions, visit  https://sdcce.edu/job-",
+    "training/information-technology",
+    "Required Courses",
+    "COMP 640 Windows Operating Systems",
+    "COMP 642 Server Admin Fundamentals"
+   ]
+  },
+  "35141": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=77",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Web Server Technologies",
+    "and Applications",
+    "The Web Server Technologies and Applications",
+    "program is designed to provide students with",
+    "the knowledge and skills needed to develop and",
+    "manage a web application on a Linux server. The",
+    "program provides students with both the practical",
+    "and analytical skills needed to install, configure and",
+    "ensure both the operation of a Linux server and",
+    "a web application. The program courses provide",
+    "instruction in the Linux server environment, web",
+    "server applications, client and server side scripting",
+    "languages, and databases. Topics include server",
+    "roles and web server software, server configurations,",
+    "and the components of a web application, including",
+    "server modules. Students will learn about command",
+    "line processing, developing web pages, and",
+    "computer programming. Students who successfully",
+    "complete the program can use the skills learned in",
+    "a variety of industries and jobs including network",
+    "and computer systems administrator, web developer,",
+    "database administrator, computer support specialist",
+    "and computer operator. This program also serves as",
+    "a foundation for additional training in information",
+    "technology.",
+    "Required Courses",
+    "COMP 643 Linux Server Technologies",
+    "COMP 644 Server Side Web Development"
+   ]
+  },
+  "35222": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=60",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Mobile Application",
+    "Development",
+    "The Mobile Application Development Program is",
+    "designed to provide students with the knowledge",
+    "and skills needed to develop and publish cross-",
+    "platform mobile applications. The program provides",
+    "students with both the practical and analytical skills",
+    "needed to develop, publish and market mobile",
+    "applications for multiple platforms. The program",
+    "courses provide instruction in common markup,",
+    "styling, and programming languages including open",
+    "source frameworks. Topics include construction",
+    "of content screens, database storage of user input,",
+    "and geolocation services. Students will learn about",
+    "Software Development Kits (SDKs), application",
+    "testing, and publication. Students who successfully",
+    "complete the program can use the skills learned",
+    "in a variety of industries and jobs including web",
+    "application development and software application",
+    "development. This program also serves as a",
+    "foundation for additional training in information",
+    "technology.",
+    "Enrollment",
+    "To learn more about this certificate and for",
+    "enrollment instructions, visit https://sdcce.edu/job-",
+    "training/digital-media",
+    "Required Courses",
+    "COMP 645 Mobile App HTML Development",
+    "COMP 646 Mobile Software Dev Platform",
+    "COMP 647 Mobile App Publication"
+   ]
+  },
+  "35839": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=54",
+     "sha256": "172015252aba64c7"
+    },
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=55",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Fashion Retail Business",
+    "The Fashion Retail Business Program provides",
+    "the theory and hands-on training for entry-level",
+    "positions in the fashion retail profession. The",
+    "program provides an overview of the fashion",
+    "industry, fashion industry terminology, industry",
+    "history, careers, entrepreneurship, employability",
+    "skills product identification, consumer behavior,",
+    "sales, customer service and soft skills. Topics include",
+    "segments of the fashion industry, following fashion",
+    "trends, fashion retailers, global impact of fashion",
+    "retail industry, consumer demographics, retail sales",
+    "techniques, ethics in sales and solving customer",
+    "service issues. The program also covers how to",
+    "obtain employment in the fashion retail industry.",
+    "Students who successfully complete the program",
+    "can use the skills learned in a variety of fashion jobs",
+    "including retail sales associate and customer service",
+    "representative. It also prepares students for national",
+    "retail certification assessments. This program serves",
+    "as a foundation for additional training in advanced",
+    "retail sales/management certificate programs and",
+    "an associate degree in Fashion Merchandising at a",
+    "community college.",
+    "Required Courses",
+    "CLTX 670 Intro to Fashion Industry",
+    "CLTX 671 Fashion Retail Basics"
+   ]
+  },
+  "39774": {
+   "slug": "san_diego_of_continuing_education",
+   "run": "52430618297",
+   "pages": [
+    {
+     "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=61",
+     "sha256": "172015252aba64c7"
+    }
+   ],
+   "lines": [
+    "Certificate of Completion:",
+    "Motion and Video",
+    "Production",
+    "The Motion and Video Production program is",
+    "designed to provide students with the knowledge",
+    "and foundational skills needed to evaluate and",
+    "appropriate software, principles and best practices",
+    "employed in the audio, motion graphics and video",
+    "production industry using audio, motion and",
+    "video applications. The course provides a hands-",
+    "on approach to planning, designing, and creating",
+    "motion and video documents for the development",
+    "of a portfolio. This can benefit students for future",
+    "employment and possible internships within the",
+    "industry. Students who successfully complete the",
+    "program can use the skills learned in a variety of",
+    "introductory motion and video production positions.",
+    "Enrollment",
+    "To learn more about this certificate and for",
+    "enrollment instructions, visit https://sdcce.edu/job-",
+    "training/digital-media",
+    "Required Courses",
+    "COMM 667 Motion Graphics",
+    "COMM 668 Video Production"
+   ]
+  }
+ }
+}

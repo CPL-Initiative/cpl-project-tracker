@@ -216,6 +216,7 @@ window.COBI_ADMIN_SURFACE = {
         "cpl_funding.js",
         "cpl_pathways.js",
         "cpl_pathways_ccr_data.js",
+        "cpl_pathways_certs.js",
         "cpl_pathways_college.js",
         "cpl_pathways_course.js",
         "cpl_pathways_data.js",

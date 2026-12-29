@@ -1,0 +1,366 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Pasadena City College, second read. The first read (run 52466978463) printed the catalog's own lists. This one reads the pages those lists name for the 33 programs: the program's own page where one is named, and where none is, the department or section it would stand in and the program that may have taken its place; the general education patterns; and the catalog's addendum. 39 loads and robots.txt, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Pasadena City College",
+ "questions": {
+  "own_page": "The page's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/",
+   "why": "the catalog's table of programs, each with its award (rows only; the page was read whole by the first read)",
+   "capture_view": false,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/nursing/nursing-vn-as-cert-achievement/",
+   "why": "03140 and 22636, Nursing - Vocational Nursing",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/fashion/fashion-design-as-cert-achievement/",
+   "why": "22640, Fashion",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/fashion/",
+   "why": "22640: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/fire-technology/",
+   "why": "03163 and 22652, Fire Technology: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/fire-technology/fire-academy-preparation-as-cert-of-achieve/",
+   "why": "03163 and 22652: the program that may stand in their place",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/building-construction/",
+   "why": "09352, Construction Inspection: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/building-construction/building-construction-inspection-cert-achievement/",
+   "why": "09352: the inspection program the catalog prints",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/medical-assisting/",
+   "why": "09361, 09362, 22632 and 22633, two Medical Assisting options: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/medical-assisting/medical-assisting-administrative-clinical-as-cert-achievement/",
+   "why": "09361, 09362, 22632 and 22633: the program the catalog prints",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/child-development/child-development--music--movement-education-young-children-occupational-skills-cert/",
+   "why": "11544 and 22644, Preschool Music Education",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/child-development/child-development--special-education-assistant-occupational-skills-cert/",
+   "why": "39026, Special Education Assistant - Level 1",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/cosmetology/",
+   "why": "16745, Instructional Techniques in Cosmetology: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/communication-studies/communication-arts-aa/",
+   "why": "10335, Applied Arts Divisional Major: the page an earlier look named",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/engineering/mechanical-engineering-technician-cert-achievement/",
+   "why": "36463, Manufacturing Engineering Technician",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/kinesiology/yoga-teacher-training-cert-achievement/",
+   "why": "36784 and 41034, the yoga programs",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/library/archives-digital-collections-assistant-cert-achievement/",
+   "why": "42972, Digitization Skills",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/library/",
+   "why": "42972: the department and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/",
+   "why": "24043, 33408, 33409, 33414, 33423, 33559 and 33696: the noncredit career programs the section names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/business-office-systems-cert-completion/",
+   "why": "24043, Business Office Systems Program",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/child-care-provider-cert-completion/",
+   "why": "33408 and 33409, Family Home Child Care Provider",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/introduction-starting-small-business-cert-completion/",
+   "why": "33414, Introduction to Starting a Small Business - BI",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/construct-trades-readiness-cert-completion/",
+   "why": "33423, Pre-Apprenticeship in Building Trades and Construction Industry",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/carpentry-fundamentals-cert-of-completion/",
+   "why": "33423: the other building trades program",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/introduction-medical-interpretation-translation-cert-completion/",
+   "why": "33559, Introduction to Medical Interpretation and Translation",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/introduction-legal-interpretation-translation-cert-completion/",
+   "why": "33696, Introduction to Legal Interpretation and Translation",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/workplace-readiness-cert-completion/",
+   "why": "33406, Basic Workforce Readiness: the workplace readiness program",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/education-persons-substantial-disabilities/",
+   "why": "33406, Basic Workforce Readiness for Developmentally Disabled Adults: the section and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/education-persons-substantial-disabilities/workplace-employability-skills-for-students-with-developmental-differences-cert-completion/",
+   "why": "33406: the program that may stand in its place",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/elementary-secondary-basic-skills/",
+   "why": "32764, 33410 and 33411: the section and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/elementary-secondary-basic-skills/high-school-equivalency-prep/",
+   "why": "33410 and 33411, General Education Diploma",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/elementary-secondary-basic-skills/adult-high-school-diploma/",
+   "why": "32764, Certificate of Completion in Secondary Education",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/",
+   "why": "42197, ESLN Beginning - Intermediate Condensed (Levels 1-3): the section and the programs it names",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-condensed-levels-2-3-cert-competency/",
+   "why": "42197: the condensed program of levels 2 and 3",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-condensed-levels-literacy-1-cert-competency/",
+   "why": "42197: the condensed program of literacy and level 1",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/degree-certificate-requirements/",
+   "why": "33361, IGETC, and 33362, CSU-BREADTH: the general education patterns",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/transfer-information/general-requirements-for-transfer/",
+   "why": "33361 and 33362: the transfer patterns",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/addendum/",
+   "why": "the changes made to this catalog after it was published",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://curriculum.pasadena.edu/noncredit-courses/chdn/",
+   "why": "39026: the noncredit child development courses the state lists for it",
+   "capture_view": true,
+   "rows": "."
+  }
+ ]
+}

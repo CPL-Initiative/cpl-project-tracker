@@ -11883,7 +11883,8 @@ def export_unified_courses():
             if rd:
                 kept = {"d": rd, "s": "local catalog (COCI)"}
                 _filled_raw += 1
-        said = _choose_desc(cid, r.get("id_system"), official_text, kept)
+        said = _choose_desc(cid, r.get("id_system"), official_text, kept,
+                            here=(lambda: {e.get("cn") for e in _row_ents(r)}) if _have_raw else None)
         if said:
             details[cid] = said
 

@@ -1,8 +1,8 @@
-// COBI's front (cobi_front.js; docs/plans/cobi_front_end_live_build.md, pull requests 2 and 3).
+// COBI's front (cobi_front.js; docs/plans/cobi_front_end_live_build.md, pull requests 2 to 4).
 //
 // The real page, index.html, with the real scripts that own its header, menu, sites, sign-in and search, on made-up
 // figures. What only a browser can see (contrast over the sky, sizes, sideways scroll) is measured by the cobi-front
-// targets of `npm run a11y`, which also run tests/cobi_front_contrast.js.
+// targets of `npm run a11y`, which also run tests/cobi_front_still.js and tests/cobi_front_contrast.js.
 //
 // Guards:
 //   A. The switch: on for everyone; ?front=old holds for the visit and leaves the page exactly as it was; never inside a
@@ -22,6 +22,9 @@
 //      from a link, and the search box finds every view and every college.
 //   G. The files: both pages alike, the script and the icon in place, every color a token, no word in capitals, no
 //      internal name on the page, and a picture for each place on the wall.
+//   H. The first moments: until the scripts have arrived, the sky, the logo and the three figures stand still, with nothing
+//      that acts; the front takes them away as it draws, and so does a failure. That none of it moves is measured in a
+//      browser (tests/cobi_front_still.js).
 //
 // Run: node tests/cobi_front.test.js
 const fs = require("fs");
@@ -101,7 +104,7 @@ async function open(o) {
     if (o.before) o.before(w);
   } });
   const w = dom.window;
-  await new Promise((ok) => { if (w.document.readyState === "complete") ok(); else w.addEventListener("load", ok); });
+  await new Promise((ok) => { if (w.letGo || w.document.readyState === "complete") ok(); else w.addEventListener("load", ok); });   // a page held in H never says it is complete
   await wait(120);
   return { w, d: w.document, errors, F: w.COBI_FRONT, $: (s, r) => (r || w.document).querySelector(s), $$: (s, r) => Array.from((r || w.document).querySelectorAll(s)), close: () => w.close() };
 }
@@ -198,6 +201,46 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   const after = firstDifference(whole(without), whole(failed));
   check("A after a failure the search box and the old menu go on alone", failed.w.CPL_QS_MORE === undefined && failed.w.CPL_TABS.current() === "vision-2030" && !after, after);
   failed.close(); without.close();
+
+  // ── H. the first moments: the page has arrived, and no script has set itself up yet ──
+  const hold = (w) => {
+    const d = w.document, add = d.addEventListener.bind(d), waiting = []; let at = "loading";
+    Object.defineProperty(d, "readyState", { configurable: true, get: () => at });
+    d.addEventListener = (kind, f, how) => { if (kind === "DOMContentLoaded") waiting.push(f); else add(kind, f, how); };
+    w.letGo = () => { at = "complete"; waiting.splice(0).forEach((f) => f.call(d, new w.Event("DOMContentLoaded"))); return wait(120); };
+  };
+  const CARDS = [["cplHeadcount", "65,000", "Students served"], ["appliedUnits", "300,000", "Units of credit applied"], ["transcribedUnits", "150,000", "Units of credit transcribed"]], inCard = (i) => new RegExp('(data-card-key="' + CARDS[i][0] + '">\\s*<div class="kpi-number">)[^<]*');
+  const cards = (h) => CARDS.reduce((s, c, i) => s.replace(inCard(i), (m, tag) => tag + c[1]), h), these = (...i) => i.map((n) => CARDS[n].slice(1));
+  const stood = (q) => q.$$(".header > .cfr-still .cfr-fig").map((f) => [words(q.$(".cfr-big", f)), words(q.$(".cfr-say", f))]);
+  const slow = await open({ before: hold, body: cards }), quick = await open({ body: cards });
+  check("H ⭐ while the page loads, the sky, the logo and the three figures stand in the band, the numbers read from the old cards",
+    slow.$$(".cfr-still").length === 1 && slow.$(".header > .cfr-still > .cfr-sky") && /cobi_logo_on_blue/.test(slow.$(".cfr-still .cfr-mark img").src) && same(stood(slow), these(0, 1, 2)), JSON.stringify(stood(slow)));
+  check("H nothing in it acts, and a screen reader passes over it",
+    !slow.$(".cfr-still :is(a,button,input,select,summary,[href],[tabindex],[role],[onclick],[data-cfr-home])") && slow.$(".cfr-still").getAttribute("aria-hidden") === "true" && /\.cfr-still\{[^}]*pointer-events:none/.test(SOURCE));
+  /* after every step that changes the band, a reader sees the still or the front's own figures: never both, never neither */
+  const steps = [];
+  new slow.w.MutationObserver(() => steps.push((slow.$(".cfr-still") ? "the still" : "no still") + ", " + slow.$$(".header > .cfr-lead .cfr-fig").length)).observe(slow.$(".header"), { childList: true });
+  await slow.w.letGo();
+  const later = firstDifference(whole(quick), whole(slow));
+  check("H ⭐ the front takes it away in the same step that draws the three figures, and leaves no trace of it", steps.includes("no still, 3") && steps.every((s) => s === "the still, 0" || s === "no still, 3") && isNew(slow) && !later, steps.join(" | ") + " " + later);
+  [slow, quick].forEach((q) => q.close());
+  /* the page has come as far as the middle of the third number */
+  const partly = await open({ before: hold, body: (h) => { const all = cards(h), m = inCard(2).exec(all); return all.slice(0, m.index + m[1].length + 4); } }), first = stood(partly), third = partly.$('[data-card-key="' + CARDS[2][0] + '"] .kpi-number');
+  third.textContent = CARDS[2][1]; third.insertAdjacentHTML("afterend", "<div>The next line</div>"); await wait(60);
+  check("H ⭐ a number that is still arriving waits until it is whole", same(first, these(0, 1)) && same(stood(partly), these(0, 1, 2)), JSON.stringify([first, stood(partly)]));
+  partly.close();
+  const lacking = await open({ before: hold, body: (h) => cards(h).replace(inCard(1), "$1TBA") });
+  check("H a number that is not there is left out, never zero", same(stood(lacking), these(0, 2)), JSON.stringify(stood(lacking)));
+  lacking.close();
+  const unfronted = await open({ without: ["cobi_front.js"] }), broken = await open({ before: hold, fails: "kpi_history.json" }), was = stood(broken).length;
+  await broken.w.letGo();
+  const trace = firstDifference(whole(unfronted), whole(broken));
+  check("H ⭐ a failure while drawing takes it away too, and the old front shows", was === 3 && broken.F.on === false && !trace, was + " " + trace);
+  [unfronted, broken].forEach((q) => q.close());
+  const cannot = await open({ before: (w) => { hold(w); w.eval("Number.prototype.asWas = Number.prototype.toLocaleString; Number.prototype.toLocaleString = function () { throw new Error('made up'); };"); } }), noStill = !cannot.$(".cfr-still");
+  cannot.w.eval("Number.prototype.toLocaleString = Number.prototype.asWas; delete Number.prototype.asWas;"); await cannot.w.letGo();
+  check("H a failure in the still itself leaves the plain band, and the front is drawn as ever", noStill && isNew(cannot) && cannot.$$(".cfr-fig").length === 3 && !cannot.errors.length, cannot.errors.join(" "));
+  cannot.close();
 
   // ── B. the menu, C. the controls, D. the figures: the code's own arrangement ──
   const p = await open({ body: (h) => h.replace('data-tab="activities-projects">Activities</button>', '$&<button class="cpl-tab" data-tab="made-up-view">A View Made Up</button>').replace('<div class="cpl-tab-pane active" id="tab-dashboard"', '<div class="cpl-tab-pane" data-tab="made-up-view"><p>Made up</p></div>$&') });

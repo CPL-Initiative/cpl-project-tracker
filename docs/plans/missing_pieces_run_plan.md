@@ -1,7 +1,7 @@
 ---
 title: "Missing pieces run: catalogs, course outlines and written descriptions (plan)"
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [plan, commons, college-collections, harvest]
 kb-status: internal
 related:
@@ -18,22 +18,22 @@ pieces of our college collections next. Maybe there are untried options to get t
 data needed as well as new procedures to write all the synthetic disrupters still needed."* (By voice: *synthetic
 disrupters* are the synthesized descriptions.)
 
-**State (S880, December 28, 2:00 AM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
+**State (S880, December 28, 9:20 PM PT): eleven colleges are loaded, 8,305 outlines,** College of the Canyons among them
 (out of Step 2). San Diego Continuing Education's outlines print no course outcomes. Step 3 has put program outcomes on
-1,888 more records at 17 colleges, and it has a verdict for each of the 142 programs with no record at San Francisco and
-Skyline. Step 4 is live: 2,510 drafted descriptions, each labeled a draft. The *Dec 27* column of Step 1 says what
+2,437 more records in five rounds, and it has a verdict for each of the 399 programs with no record at eight colleges: San Francisco, Skyline, Ohlone,
+Mt. San Antonio, Golden West, Los Angeles Southwest, Glendale and San Diego College of Continuing Education (the last two in #5722). Step 4 is live: 2,510 drafted descriptions, each labeled a draft. The *Dec 27* column of Step 1 says what
 happened; the live state and each load's command are in the lanes, [`program-requirements-harvest`](../reference/lanes/program-requirements-harvest.md) for the
 outlines and [`commons`](../reference/lanes/commons.md) for the descriptions.
 
 Both columns count COCI's active programs and their courses, read live: *At the start* on 2026-12-27 between 01:23Z and
-01:30Z, *Now* on 2026-12-28 at 10:03Z (`kb/status/commons_data.json`, which each harvest census writes again).
+01:30Z, *Now* on 2026-12-29 at 00:21Z (`kb/status/commons_data.json`, which each harvest census writes again).
 
 ## Counts
 
 | Piece | At the start | Now | Missing now | The largest gaps now |
 |---|---|---|---|---|
-| Catalog records of active programs | 18,450 of 20,282 | 18,450, before the eight of #5651 | 1,832 | San Francisco 92, Skyline 50, Ohlone 48, Mt. San Antonio 45, then Glendale, Golden West, Los Angeles Southwest and San Diego Continuing Education with 41 each |
-| Program learning outcomes | 15,317 of 20,282 | 17,003 (84%) | 3,279 | 1,832 have no record; 1,447 have a record that holds no outcomes (Victor Valley 173, El Camino 160, Mt. San Jacinto 108, Mt. San Antonio 96, Rio Hondo 83, North Orange Continuing Education 79, Sierra 73, Cañada 51) |
+| Catalog records of active programs | 18,450 of 20,282 | 18,523 (09:18Z, December 29) | 1,759 | Read already, what is left there is not in the current catalog or prints under another number: San Francisco 88, Ohlone 47, Skyline 46, Glendale 41, Mt. San Antonio 38, Golden West 36, San Diego Continuing Education 28. **In two drafts:** Santa Barbara 38 (16 filed), Pasadena 33 (3 filed) and San Jose City 33 (32 filed), with Orange Coast 37, Saddleback 37, College of the Desert 36, College of the Canyons 30 and Shasta 29 being read. **After them:** Fresno City 28, El Camino 27, then Butte, Marin, Gavilan and Rio Hondo 26 each (Southwestern 32 is held by its firewall; North Orange 28 is Sam's hunt) |
+| Program learning outcomes | 15,317 of 20,282 | 17,548 (87%) | 2,734 | 1,817 had no record then; 917 have a record that holds no outcomes (Mt. San Antonio 97, Rio Hondo 83, North Orange Continuing Education 79, Southwestern 48, Clovis 42) |
 | Student learning outcomes of courses | 56,686 of 88,735 | 70,079 (79%) | 18,656 | 15 colleges hold none, 9,750 courses (Fullerton 1,409, Santa Monica 1,343, Pasadena 1,318, Cypress 1,070, Citrus 1,007); the other 8,906 are at colleges that hold some (Cerritos 573, Mt. San Antonio 541, Santa Rosa 471, El Camino 443) |
 | Course objectives | 44,341 of 88,735 | 56,641 (64%) | 32,094 | not split by college yet |
 | Descriptions of common courses | 15,363 of 15,920 joined by two or more local courses | not counted again | 557 at the start | 14,871 of them showed one college's own words at the start. Since then 539 courses show the official text and 2,510 M-IDs show a labeled draft |
@@ -84,12 +84,18 @@ led by Cerritos 573 and Mt. San Antonio 541.
 
 ## Step 3. Catalogs and program outcomes
 
-1. List the 1,832 programs by the reason on file and open three real ones per reason. `collect_hunts.json` holds 25
+1. List the 1,817 programs by the reason on file and open three real ones per reason. `collect_hunts.json` holds 25
    rows held for a person, 18 pages not found, 7 wrong sections and 6 tool gaps.
 2. Start with San Francisco (92) and Skyline (50). **Done December 28:** each of the 142 has a verdict
    (`kb/reference/programs/catalog_check_round_s880_2026-12-28.json`). 129 are not in the current catalog, 3 print under
    a number that holds a record, and 10 print. Eight of the ten have a record in #5651, four at each college, and Sam
-   keeps the other two out (09178, 17952).
+   keeps the other two out (09178, 17952). **Ohlone and Mt. San Antonio, done the same day** (#5700,
+   `catalog_check_round_s880b_2026-12-28.json`): of 93 programs, 8 print and are live, 15 print under a number that holds
+   a record, and 70 are not in the 2026-27 catalog. **Golden West, Los Angeles Southwest, Glendale
+   and San Diego College of Continuing Education, done that night** ([#5716](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5716), [#5722](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5722);
+   `catalog_check_round_s880c_2026-12-29.json`): of 164 programs, 57 print (44 are live, two of them Cal-GETC, which is outside
+   the program count; 13 come with #5722), 11 print under a number that holds a record, and 96 are not in the 2026-27
+   catalog. San Diego's 13 are live too. **Next:** two drafts, #5730 and #5731, eight colleges.
 3. For the 3,133 records with no outcomes, open two program pages at each college. Either the catalog prints none, or
    the reader misses the heading. A reader fix frees a whole college. **Found December 27** at 22 of the 25 colleges
    that lack the most, for 2,606 of 2,826 records: 15 print them on the record's own page, 7 on another page of theirs

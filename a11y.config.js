@@ -320,8 +320,9 @@ async function seedOldFront(page) {
    styles, so that none of it crowds a real loss out of the six the check lists. Every target that opens COBI takes these, at
    the foot of this file; the cobi-front targets measure what stands in their place. */
 const FRONT_HIDES = ["script", "style", ".cobi-orgswitch", ".cfr-panel .cfr-site", ".cfr-dock", ".cfr-menu", ".cfr-menu *", ".cfr-bar > .cfr-w", ".cfr-shelf", ".cfr-shelf *", ".cfr-lg", ".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"];
-/* What the front must do for a keyboard, then the words over its sky (tests/cobi_front_contrast.js), which is why this
-   target takes longer than most: thirteen states, each opened and measured from its own pixels. */
+/* What the front must do for a keyboard, then the first moments of a visit (tests/cobi_front_still.js), then the words over
+   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: thirteen states, each opened and
+   measured from its own pixels. */
 async function cobiFrontChecks(page) {
   const out = [], say = (name, ok, detail) => out.push({ name, ok, detail: JSON.stringify(detail) });
   /* opened again, with the day greeted: a greeting that has just been shut leaves the Tab key at the foot of the page */
@@ -367,7 +368,7 @@ async function cobiFrontChecks(page) {
   await page.keyboard.press("Escape");
   s = Object.assign(await at('.cfr-dock [data-cfr-open="all"]'), { fits: s.fits, sideways: s.sideways });
   say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
-  return out.concat(await require("./tests/cobi_front_contrast.js")(page));
+  return out.concat(await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
 }
 /* Opens a view of CPL Pathways by its address. The bare address is its front page (Sam, 2026-12-27); the whole state's List,
    where the College select stands, is cpl-pathways/programs. */

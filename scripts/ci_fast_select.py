@@ -42,6 +42,11 @@ MIN_BASENAME = 8
 # set ran the new file alone and passed, the census failed on main's full run, and main was red for 3 hours 43 minutes
 # (hunt-queue-new-test-file-passes-pr-test-then-reddens-main-s836n). #4925 failed the same way on Dec 17.
 CENSUS = "tests/every_test_runs_test.py"
+# Two checks read every file in the repository, so no changed file's name leads to them. The Pages list is one: a new
+# file fails it until someone decides whether the file is public. #5714 added kb/cert_graduate_first.json with no line in
+# .github/pages_allowlist.txt; its fast set passed and main went red for an hour (S880, 2026-12-29). It takes 5 seconds,
+# so every pull request runs it. (The census of test files, above, is the other.)
+ALWAYS = ("tests/pages_allowlist.test.js",)
 SHARED_FOLDERS = {"kb/status", "kb/reference", "kb/receipts", "kb/migrations", "kb/receipts/index"}
 # A data file a kb builder reads also selects the tests that name that builder (friction #5445: #5435 moved one record
 # in kb/coci_articulations.json, the fast set skipped tests/ccr_cpl_payload_test.py, which imports _build_ccr_cpl and
@@ -137,6 +142,7 @@ def select(paths: list[str], root: str = ".") -> dict:
                 chosen.add(name)
     if any(p.startswith("tests/") and p.count("/") == 1 for p in paths):
         chosen.add(CENSUS)
+    chosen.update(ALWAYS)
     chosen = sorted(c for c in chosen if os.path.exists(os.path.join(root, c)))
     unread = [p for p in paths if p.startswith(INDIRECT) and not any(p in T[c] for c in chosen if c in T)]
     if unread:

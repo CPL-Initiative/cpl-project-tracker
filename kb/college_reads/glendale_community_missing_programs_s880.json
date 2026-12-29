@@ -1,0 +1,51 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), third round: Glendale Community College's 41 active programs with no catalog record (live count 2026-12-29 02:00 UTC). Its 2026-27 catalog is a Coursedog site that answers a bot check when pages come fast, so this read goes at 12 s a page (docs/reference/blocked_sources.md) and ends at the first one. It prints the catalog's own list of programs with every link, the list its own page fetches, and its site map. Three loads and robots.txt, no model call, nothing written. The next plan reads the pages the list names.",
+ "college": "Glendale Community College",
+ "questions": {
+  "index": "Every program the current catalog's own list names, with its address, and whether one of the 41 is among them."
+ },
+ "keywords": [
+  "/programs/"
+ ],
+ "stop_on_refusal": true,
+ "delay_ms": 12000,
+ "outside_hosts": {
+  "app.coursedog.com": "the catalog's own page fetches its program list from this host while it loads; the reader prints what the page fetched and asks for nothing itself"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.glendale.edu/programs",
+   "why": "the list of programs, every link",
+   "links": "/programs",
+   "links_cap": 400,
+   "network": true,
+   "network_hosts": [
+    "app.coursedog.com"
+   ],
+   "network_find": [
+    "\"longName\"",
+    "recordsTotal",
+    "listLength"
+   ]
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.glendale.edu/sitemap.xml",
+   "why": "the catalog's own list of its pages, if it publishes one"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.glendale.edu/",
+   "why": "the catalog's opening page, every link",
+   "links": ".",
+   "links_cap": 200
+  }
+ ]
+}

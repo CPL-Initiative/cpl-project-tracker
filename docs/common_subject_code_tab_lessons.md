@@ -1279,3 +1279,13 @@ M1143 and CNST M1188/M1189; the islands did not move). The KIN, ART and CHICANO 
   fifths again and one wrong accept (KINE M1663) came and went. It now holds out a single card and names each it gets wrong.
 - **Rehearse the next build before a scoring change merges.** #5645 mended `main` after about seven hours of red tests.
   Before #5646 merged, a copy of the tree took the build it would cause, and the tests ran there first.
+
+## S880, the two-course cards (2026-12-28): 278 moved, 291 more read ([#5705](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5705), [#5708](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5708), [#5719](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5719))
+
+- **A move of a course is a row, not a new id.** The 278 moves are 205 rows of `kb_curation`, the row a person's own Move
+  writes. No M-ID is minted or retired, and one undo stands beside the SQL.
+- **Read the surest ones by hand before asking.** Of the 291 groups the sweep scored 90 or over, 14 were not ready: four
+  needed a better home or a card of their own, two would have emptied a card, two share a control number with another card,
+  and six hold a course that a person placed. A person's save stands.
+- **After a move four things go stale:** the C-ID folds, the descriptions drawn from the courses that left, the titles only
+  those courses used, and SkyView's map. The receipt lists them (`goes_stale`), so none is found by a reader.

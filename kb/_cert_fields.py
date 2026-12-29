@@ -20,7 +20,9 @@ index.json is read once, when the first pathway opens. A field's certifications 
 LEFT OUT, each counted and printed by main(): a retired or retiring certification, under either of its listings; an exam
 (AP and IB are not certifications); a training school's own program and another state's license (NOT_OURS, below); one with
 no field code; one MAP holds under another name (held(), below); a second listing of one already in; one in a field no
-program is in; and one whose words match no program's courses.
+program is in; and one whose words match no program's courses. Also left out, and printed by name: one whose issuer asks for a
+graduate or professional degree first, or for the license that comes from one (asks_first(), below). No community college's
+faculty would weigh a nurse practitioner's certification for a vocational nursing course.
 
 THE MATCH. A field code alone is right about four times in ten (measure(), below), so a certification is read beside the
 program's own courses: how many of its own words one course title holds, that title read with the program's. fits() names the
@@ -28,8 +30,7 @@ kind of match, and the page's 0 to 100 bar is that kind's own measured share, ne
   all    every word of the certification's own        most   half of them or more, and at least two
   part   two or more, under half; or one of two       one    one of three or more
 Words every certification carries (certified, technician, level) are no word of its own, and a match on soft words alone
-(system, management, design) counts for nothing. A board that certifies doctors reads as the last kind whatever its words
-say, so a police academy is offered Police and Public Safety Psychology last and never as a chip.
+(system, management, design) counts for nothing.
 
 THE SELF-RECALL TEST. measure() puts the rule to the certifications MAP already holds: each takes a field code by the
 catalog's own rule, and the answer, which the rule never sees, is the programs whose own courses the crediting college's
@@ -39,6 +40,7 @@ tests/cpl_pathways_certs_match.test.js runs that test and puts the page's own co
 """
 import csv
 import html
+import json
 import os
 import re
 import sys
@@ -53,6 +55,7 @@ from _build_program_ladders import EXPORT  # noqa: E402  (the state's program ex
 SCHEMA = 1
 MEMBERS = "unified_courses_members.js"
 CATALOG = "kb/it_ai_credential_catalog.json"
+GRADUATE = "kb/cert_graduate_first.json"    # read title by title; its _about says how to change a line
 OVER = ("retired", "retiring")
 FLOOR = 25          # a kind of match measured under this stays off the page
 LEAST = 30          # pairs a kind needs before its share is worth printing
@@ -60,7 +63,7 @@ KINDS = ("all", "most", "part", "one")
 WHY = {"retired": "retired or retiring", "exam": "an exam, not a certification", "no field": "no field code",
        "school": "a training school's own program", "state": "another state's license",
        "in MAP": "MAP holds it under this name", "held": "MAP holds it under another name",
-       "twice": "a second listing of one already in", "no program": "in a field no program is in",
+       "twice": "a second listing of one already in", "graduate": "needs a graduate or professional degree first", "no program": "in a field no program is in",
        "no match": "its words match no program's courses"}
 
 # ── The words ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -342,6 +345,35 @@ NOT_OURS = {"Bell-Brown Medical Institute": "school", "National Latino Education
 DOCTORS = re.compile(r"^(?:the )?american (?:\w+ )?board of (?!.*\bnurs).*\b(?:\w*medicine|surg\w+|physicians?|psych\w+|\w+olog(?:y|ists?)|"
                      r"pediatrics?|orthodontics|podiatry|optometry|clinical chemistry|medical (?:physics|genetics|examiners)|nutrition)\b|"
                      r"^american osteopathic|^board of pharmacy specialties|\bphysician certification\b", re.I)
+# The technologists who work with them: some of the same boards certify them, and they need no such license.
+HELPERS = re.compile(r"\b(?:technologist|technician|assistant)s?(?: certification| exam(?:ination)?)?$", re.I)
+# A title that names a profession only a graduate or professional degree opens, and what it asks for. A certification that
+# needs one and does not say so in its title is in GRADUATE.
+FIRST = tuple((re.compile(pattern, re.I), needs) for pattern, needs in (
+    (r"\bnurse (?:practitioner|anesthetist|midwife)|\bclinical nurse specialist|\badvanced? practice|\bAPRN\b", "an advanced practice nurse's license"),
+    (r"\bphysician assistant", "a physician assistant's license"), (r"\banesthesiologist assistant", "a master's degree"),
+    (r"\bpharmacist\b", "a pharmacy degree"), (r"\b(?:certified|ringside) physician\b|- physician$|\bfor the physician\b", "a physician's license"),
+    (r"\bschool psychologist", "a graduate degree in school psychology"), (r"\bmaster'?s (?:level|drug)", "a master's degree")))
+
+
+def graduate_first(root):
+    """{(certification, issuer): what the issuer asks for first}, from the list read by hand."""
+    with open(os.path.join(root, GRADUATE), encoding="utf-8") as f:
+        return {(clean(r["name"]), clean(r["issuer"])): r["needs"] for r in json.load(f)["certifications"]}
+
+
+def not_read(root):
+    """The certifications on that list whose issuer's page is still to be read: the public Catalog says "likely" beside them."""
+    with open(os.path.join(root, GRADUATE), encoding="utf-8") as f:
+        return {(clean(r["name"]), clean(r["issuer"])) for r in json.load(f)["certifications"] if r.get("page") == "not read"}
+
+
+def asks_first(name, issuer, reviewed):
+    """What a certification's issuer asks for before anyone may sit for it, where that is a graduate or professional degree or
+    the license that comes from one; "" where it is not."""
+    if DOCTORS.search(issuer or "") and not HELPERS.search(name or ""):
+        return "a doctor's license"
+    return reviewed.get((clean(name), clean(issuer))) or next((needs for pattern, needs in FIRST if pattern.search(name or "")), "")
 
 
 # ── The inputs ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -471,9 +503,10 @@ def known_first(x):
             int(old.group()) if old else 10 ** 6, clean(x.get("name")).lower())
 
 
-def candidates(catalog, listed, taken):
-    """The catalog's certifications nobody has evaluated, best known first, and why each other row is left out. listed: the
-    adoption page's Not yet evaluated rows by (title, issuer), so every row has a card to open. taken: MAP's names."""
+def candidates(catalog, listed, taken, reviewed):
+    """The catalog's certifications nobody has evaluated, best known first; why each other row is left out; and the ones that
+    need a graduate degree first. listed: the adoption page's Not yet evaluated rows by (title, issuer), so every row has a
+    card to open. taken: MAP's names. reviewed: graduate_first()."""
     out, left, over = [], {}, {}
     for c in catalog:
         if c.get("status") in OVER and c.get("name"):
@@ -504,14 +537,12 @@ def candidates(catalog, listed, taken):
                 drop("twice")
             else:
                 out.append({"row": x, "code": x["cip"]["code"], "own": own(x["name"]), "name": name, "card": card,
-                            "doctors": bool(DOCTORS.search(x.get("issuer") or ""))})
-    return out, left
-
-
-def reads(x, titles):
-    """The kind of match a candidate makes with a program's titles: a doctors' board never more than the last."""
-    kind = fits(x["own"], titles)[0]
-    return "one" if kind and x["doctors"] else kind
+                            "first": asks_first(x["name"], x.get("issuer"), reviewed)})
+    # Split off last, so a second listing of one that leaves here is still read as a second listing.
+    gone = [o for o in out if o["first"]]
+    if gone:
+        left["graduate"] = len(gone)
+    return [o for o in out if not o["first"]], left, gone
 
 
 def line(x, issuers):
@@ -656,14 +687,17 @@ def certifications(ai, data, more, agrees, lines, taken=()):
     return list(out.values())
 
 
-def ratings(ai, data, more, agrees, asked=None, adoption=None, taken=()):
+def ratings(ai, data, more, agrees, asked=None, adoption=None, taken=(), reviewed=None):
     """CPL-AI's tier 1 and 2 ratings by college and course, each certification once: "certification.tier.areas matched.areas",
     and ".1" after them where other colleges credit it and the course teaches it. What the college credits already, and what
     the course could already adopt, are left out. agrees(code, issuer): the adoption page's own check that an issuer is the
     one a CPL-AI code names. asked: {college: the courses its programs' records ask for}; a course outside them is on no page."""
     columns, names, kept = ai.get("colleges") or [], [], {}
     left = {"credited": 0, "adoptable": 0, "limited": 0, "asked": 0, "taught": 0, "elsewhere": 0, "new": 0}
-    for n, x in enumerate(certifications(ai, data, more, agrees, credit_lines(adoption or {}), taken)):
+    every = certifications(ai, data, more, agrees, credit_lines(adoption or {}), taken)
+    open_ = [x for x in every if not asks_first(x["shown"], x["issuer"], reviewed or {})]
+    left["graduate"] = len(every) - len(open_)
+    for n, x in enumerate(open_):
         card, who = x["card"], sorted(x["lines"])
         names.append([x["shown"], x["issuer"], issuer_short(x["issuer"]), card["t"] if card and card["t"] != x["shown"] else "", x["see"], who or ""])
         while names[-1][-1] == "":
@@ -703,7 +737,6 @@ def ratings(ai, data, more, agrees, asked=None, adoption=None, taken=()):
 def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
     """({file name: its data}, what said() prints). issuers_of: {MAP title: issuer}; agrees: see ratings(). No files where the
     match cannot be measured, and main() keeps the last ones."""
-    import json
     path = os.path.join(root, CATALOG)
     catalog = (json.load(open(path, encoding="utf-8")).get("credentials") or []) if os.path.exists(path) else []
     programs = read_programs(root)
@@ -711,7 +744,8 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
     bars = confidence(measured)
     listed = {(h.get("t"), h.get("i")): h for h in more.get("harvested") or [] if h.get("ms") != "inmap"}
     taken = [Name(t, i) for t, i in issuers_of.items() if OURS not in i]
-    rows, left = candidates(catalog, listed, taken)
+    reviewed = graduate_first(root)
+    rows, left, gone = candidates(catalog, listed, taken, reviewed)
     here, reached, asked = {}, {}, {}
     for p in programs:
         asked.setdefault(p["college"], set()).update(p["courses"])
@@ -720,7 +754,7 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
     kept = []
     for x in rows:
         near = here.get(x["code"][:5]) or []
-        hits = [p for p in near if reads(x, p["titles"]) in bars["same" if p["code"] == x["code"] else "near"]]
+        hits = [p for p in near if fits(x["own"], p["titles"])[0] in bars["same" if p["code"] == x["code"] else "near"]]
         if not hits:
             left["no program" if not near else "no match"] = left.get("no program" if not near else "no match", 0) + 1
             continue
@@ -734,15 +768,16 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
     for x in kept:
         f = families.setdefault(x["code"][:2], ({}, {}))
         f[1].setdefault(x["code"], []).append(line(x, f[0]))
-    rated, off = ratings(ai, data, more, agrees, asked, adoption, taken)
+    rated, off = ratings(ai, data, more, agrees, asked, adoption, taken, reviewed)
     theirs = held(issuers_of, issuers)
 
     def listed_issuers(at):
-        return [[i, short_of.get(i) or "", 1] if DOCTORS.search(i) else [i, short_of[i]] if short_of.get(i) else [i]
-                for i, _ in sorted(at.items(), key=lambda kv: kv[1])]
+        return [[i, short_of[i]] if short_of.get(i) else [i] for i, _ in sorted(at.items(), key=lambda kv: kv[1])]
     lines = credit_lines(adoption)
     told = {"measured": measured, "certs": certs, "bars": bars, "left": left, "off": off, "kept": len(kept), "held": len(theirs),
             "gone": sorted({t for t in RENAMED.values() if not lines.get(folded(t))}),
+            "first": [(clean(x["row"]["name"]), clean(x["row"].get("issuer")), x["first"]) for x in gone],
+            "unlisted": sorted(n for n, i in set(reviewed) - {(clean(c.get("name")), clean(c.get("issuer"))) for c in catalog}),
             "programs": sum(len(v) for v in reached.values()), "courses": sum(len(v) for v in rated["colleges"].values())}
     if not bars["same"]:
         return None, told
@@ -753,8 +788,8 @@ def build(root, data, more, ai, adoption, issuers_of, agrees, stamp):
         "_about": "Certifications a program's page can offer to request (kb/_cert_fields.py, written by kb/_build_adopt_page.py, "
                   "read by cpl_pathways_certs.js). Each two-digit file: fields = {six-digit field code: [[name, issuer index, "
                   "short form, the issuer's page, the card's title where it differs]]}, best known first, the catalog's "
-                  "certifications no California community college has evaluated; issuers = [[name, short name, 1 where it "
-                  "certifies doctors, whose match never reads above the last kind]]. Here: "
+                  "certifications no California community college has evaluated, less those that need a graduate or professional "
+                  "degree first; issuers = [[name, short name]]. Here: "
                   "programs = {field code: the control numbers of its programs}. rule = the word lists the match reads; "
                   "measured = [right, wrong] per kind of match on the certifications MAP already holds, in the same field and "
                   "a near one (four digits); confidence = each kind's share. rated = CPL-AI's certifications ([name, issuer, "
@@ -782,10 +817,16 @@ def said(told):
     out.append("%d certifications to request reach %d programs; %d courses carry a CPL-AI rating; MAP holds %d with an outside issuer"
                % (told["kept"], told["programs"], told["courses"], told["held"]))
     out.append("  left out: " + ", ".join("%d %s" % (n, WHY[k]) for k, n in sorted(told["left"].items(), key=lambda kv: -kv[1])))
+    by = {}
+    for name, issuer, needs in told["first"]:
+        by.setdefault(needs, []).append("%s (%s)" % (name, issuer))
+    out += ["    first %s, %d: %s" % (needs, len(v), "; ".join(v)) for needs, v in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0]))]
+    if told["unlisted"]:
+        out.append("  check %s, the catalog no longer lists %s" % (GRADUATE, "; ".join(told["unlisted"])))
     out.append("  ratings in: %(taught)d other colleges credit and the course teaches, %(elsewhere)d other colleges credit for other "
                "courses, %(new)d no college credits" % told["off"])
     out.append("  ratings left out: %(limited)d limited evidence, %(credited)d the college credits already, "
-               "%(adoptable)d the course could already adopt, %(asked)d on a course no program's record asks for" % told["off"])
+               "%(adoptable)d the course could already adopt, %(asked)d on a course no program's record asks for; %(graduate)d certifications that need a graduate degree first" % told["off"])
     if told["gone"]:
         out.append("  check RENAMED, no college credits " + "; ".join(told["gone"]))
     for where, words_ in (("same", "same field, six digits"), ("near", "near field, four digits")):

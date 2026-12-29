@@ -256,6 +256,9 @@ check("(4) one that a row of its own took away is back on its card when that row
       rows(p) == {("return", "CN:X1"): None, ("return", "CN:X2"): None, ("release", "BOAT M10AB"): None} and not p["wrong"], p)
 doc = {"answers": [{"batch": 1, "from": 1, "to": 1, "words": "y", "typed": "2026-12-28T21:55Z"}], "numbers": [each], "kept_back": []}
 sql, back, receipt = M.migration(p, doc, "2026-12-28")
+said = [json.dumps(json.loads(M.migration(p, doc, d)[2])["goes_stale"]) for d in ("2026-12-28", "2026-12-29")]
+check("(4) a receipt from December 29 on also names the drafted descriptions; the applied one of December 28 stays as it was written",
+      ["draft_descriptions.py stale" in x for x in said] == [False, True], said)
 check("(4) and the files written from it agree", M.problems(doc, p, sql, back, json.loads(receipt)) == [], M.problems(doc, p, sql, back, json.loads(receipt)))
 
 own = ask(1, ["C1", "C2"], "BOAT M1002", card="BOAT M1003")

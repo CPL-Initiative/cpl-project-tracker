@@ -6,15 +6,15 @@
    "desc": [
     [
      "Physical Education Disabled Students",
-     0.2612
+     0.2611
     ],
     [
      "Older Adults: Noncredit",
-     0.26
+     0.2599
     ],
     [
      "Kinesiology",
-     0.2349
+     0.2348
     ]
    ],
    "desc_kind": "desc_differs_thin",
@@ -95,7 +95,7 @@
     ],
     [
      "Women’s Studies",
-     0.1523
+     0.1522
     ],
     [
      "Kinesiology",
@@ -118,7 +118,7 @@
    "desc": [
     [
      "Recreation Administration",
-     0.2183
+     0.2184
     ],
     [
      "Kinesiology",
@@ -148,7 +148,7 @@
   "top_only": 0
  },
  "discipline": "Kinesiology",
- "generated_at": "2026-12-28T18:59:07Z",
+ "generated_at": "2026-12-29T07:33:35Z",
  "schema": 1,
  "settled": [
   {

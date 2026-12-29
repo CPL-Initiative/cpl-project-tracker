@@ -184,15 +184,19 @@ const hrefs = (n) => [...n.querySelectorAll("a")].map((a) => a.getAttribute("hre
     allHrefs.length > 0 && allHrefs.every((h) => /^https:\/\/assist\.org\/(transfer\/results\?|$)/.test(h) && !/\/api\/|assistng/.test(h)), allHrefs.filter((h) => !/^https:\/\/assist\.org\//.test(h)).join("|"));
   check("nothing requested assist.org or prod.assistng.org", !r.asked.concat(r.scripts).some((u) => /assist\.org|assistng/.test(u)), r.asked.concat(r.scripts).filter((u) => /assist/.test(u)).join("|"));
 
-  // a college whose sending id is not checked -> landing page
+  // a college whose sending id is not checked -> one link to ASSIST, and no list of campuses that all open the same page
   const u = await render("Riverside City College", ["WELD B1A"]);
   await tick();
   chip(u, "WELD B1A").click();
   await tick(); await tick();
   const pu = pop(u, "WELD B1A");
   check("unchecked sending college: the chip click opens no tab", u.opened.length === 0, u.opened.join("|"));
-  check("unchecked sending college: popover says why, campus links go to the landing page",
-    /has not been checked on a public ASSIST page/.test(pu.textContent) && hrefs(pu).every((h) => h === "https://assist.org/"), hrefs(pu).join("|"));
+  check("⭐ unchecked sending college: one link to ASSIST, no list of campuses, and the words say what to choose there",
+    hrefs(pu).join("|") === "https://assist.org/" && pu.querySelectorAll("ul").length === 0
+      && /Open ASSIST, then choose Riverside City College and the campus a student has in mind\./.test(pu.textContent), pu.textContent);
+  check("unchecked sending college: whether the course transfers still shows, with no list promised after it",
+    /CB05 [AB]: transferable to (UC and CSU|CSU only)\.(?! *(UC|CSU))/.test(pu.textContent) || /CB05 (C|transfer status)/.test(pu.textContent), pu.textContent);
+  check("unchecked sending college: nothing speaks of an institution id", !/institution id|landing page/i.test(pu.textContent));
 
   // cerritos sending id checked
   // A Cerritos course with CB05 A or B, so the campus list is drawn.

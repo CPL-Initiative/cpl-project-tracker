@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 329,
+    "rows": 330,
     "frees": 20195,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -24,7 +24,7 @@
       },
       "outline_source": {
         "rows": 12,
-        "frees": 9244
+        "frees": 9254
       },
       "programs_tool_gap": {
         "rows": 6,
@@ -40,7 +40,7 @@
       },
       "outline_reread": {
         "rows": 66,
-        "frees": 6619
+        "frees": 6631
       },
       "outline_source_found": {
         "rows": 1,
@@ -123,8 +123,8 @@
         "frees": 244
       },
       "outline_reread_404": {
-        "rows": 2,
-        "frees": 113
+        "rows": 1,
+        "frees": 91
       },
       "outline_held": {
         "rows": 1,
@@ -234,10 +234,6 @@
         "rows": 1,
         "frees": 9
       },
-      "outline_no_objectives": {
-        "rows": 1,
-        "frees": 6
-      },
       "programs_item1_places_none": {
         "rows": 2,
         "frees": 10
@@ -259,8 +255,8 @@
         "frees": 5
       },
       "outline_by_hand": {
-        "rows": 25,
-        "frees": 37
+        "rows": 29,
+        "frees": 43
       },
       "contacts_leader_changed": {
         "rows": 1,
@@ -357,10 +353,6 @@
       "run_left_no_record": {
         "rows": 1,
         "frees": 1
-      },
-      "outline_waits_on_api": {
-        "rows": 1,
-        "frees": 0
       },
       "programs_page_robots": {
         "rows": 1,
@@ -466,7 +458,7 @@
       "found_on": "2026-12-27",
       "path_state": "blocked",
       "frees": {
-        "n": 1498,
+        "n": 1508,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -945,6 +937,42 @@
       "key": "outline_reread|Santa Rosa Junior College"
     },
     {
+      "kind": "outline_reread",
+      "college": "El Camino College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 456,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2026-12-13",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACR 21",
+        "ACR 23",
+        "ACR 25"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|El Camino College",
+      "also": [
+        {
+          "key": "hunt-courses-el-camino-grossmont-pages-not-read-s796n",
+          "source": "The skipped_rows of kb/receipts/course_outcomes_grok_el_camino_48720928723.json and course_outcomes_grok_grossmont_48720928723.json (reads read_20261210194601_p1of1.json; #4625)",
+          "reason": "The COR wave w2b reads did not read 68 outline pages. At El Camino College 65 pages answered HTTP 404 and 1 answered HTTP 0; at Grossmont College 2 answered HTTP 0. Nothing was read from them, so those courses hold no outcomes from this wave. A 404 may be a course the college retired or an address the reader built wrong: outcome not recorded. It leaves when each page is asked for again and loads, or carries a recorded reason.",
+          "owner": "The CPL queue (nightly)",
+          "recheck_on": "2026-12-13"
+        }
+      ]
+    },
+    {
       "area": "credentials",
       "id": "hunt-credentials-issuer-review",
       "key": "hunt-credentials-issuer-review",
@@ -1001,42 +1029,6 @@
       ],
       "key": "outline_source|Taft College",
       "reworded_by": "hunt-courses-taft-outlines-emailed"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "El Camino College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-      "found_on": "2026-12-27",
-      "frees": {
-        "n": 443,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-13",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACR 21",
-        "ACR 23",
-        "ACR 25"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|El Camino College",
-      "also": [
-        {
-          "key": "hunt-courses-el-camino-grossmont-pages-not-read-s796n",
-          "source": "The skipped_rows of kb/receipts/course_outcomes_grok_el_camino_48720928723.json and course_outcomes_grok_grossmont_48720928723.json (reads read_20261210194601_p1of1.json; #4625)",
-          "reason": "The COR wave w2b reads did not read 68 outline pages. At El Camino College 65 pages answered HTTP 404 and 1 answered HTTP 0; at Grossmont College 2 answered HTTP 0. Nothing was read from them, so those courses hold no outcomes from this wave. A 404 may be a course the college retired or an address the reader built wrong: outcome not recorded. It leaves when each page is asked for again and loads, or carries a recorded reason.",
-          "owner": "The CPL queue (nightly)",
-          "recheck_on": "2026-12-13"
-        }
-      ]
     },
     {
       "kind": "outline_reread",
@@ -2300,33 +2292,6 @@
     },
     {
       "kind": "outline_reread",
-      "college": "Los Angeles Southwest College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-      "found_on": "2026-12-27",
-      "frees": {
-        "n": 89,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCTG 001",
-        "ACCTG 002",
-        "ADDICST 001"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Los Angeles Southwest College"
-    },
-    {
-      "kind": "outline_reread",
       "college": "Los Angeles Trade Technical College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and the census found no course outline system",
@@ -2387,6 +2352,33 @@
           "recheck_on": "2026-12-28"
         }
       ]
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Los Angeles Southwest College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 88,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCTG 001",
+        "ACCTG 002",
+        "ADDICST 001"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Los Angeles Southwest College"
     },
     {
       "kind": "outline_reread",
@@ -2486,7 +2478,7 @@
       "kind": "outline_read_fault",
       "college": "Golden West College",
       "source": "Course outlines, read run 51525361657",
-      "reason": "a new-only reread asks for 50 courses (the records name 649 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 599); its newest read (run 51525361657) shows a read fault, 48 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 65 courses (the records name 664 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 599); its newest read (run 51525361657) shows a read fault, 48 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-24",
       "frees": {
         "n": 75,
@@ -4056,36 +4048,6 @@
           "recheck_on": "2026-12-29"
         }
       ]
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-citrus-common-number-404s",
-      "key": "hunt-courses-citrus-common-number-404s",
-      "kind": "outline_reread_404",
-      "college": "Citrus College",
-      "source": "Trials 47862432988 and 48073185785; full read 48075657356 (S782); discover run 48119182712, read 48120213385 and load run 48123222618 (S783); kb/course_outcomes/citrus_recall.json",
-      "reason": "51 Citrus outline pages answered 404 in full read 48075657356 at course-outlines/{CODE}/. The catalog's own outline list (outline index discover run 48119182712, S783) addresses its common course numbers without the C: ENGL C1000 is at ENGL-1000/. The 29 records codes in the C spelling were read there (read 48120213385) and loaded (run 48123222618, 29 rows, ids 117747 to 117775); #4389 makes the reader try that address after a 404. 22 remain. Six are a records spelling with the C run into the subject (ARTHC 1100, 1100H, 1200, 1200H; ENGLC 1001, 1001H): each is the same course as its C-spelling twin, now loaded. Sixteen are not on the catalog's outline list of 1,381 as of run 48119182712: BIOL C1000 and C1000H, DRAF 190 (the catalog lists DRAF 190A and 190B), ECON 1001, ECON C2002H, ENGL 103 and 103H, MATH 150 (MATH 151 is listed), and THEA 284A to D and 294A to D (the parents THEA 284 and 294 are on hunt-courses-citrus-outline-stubs). It leaves when a recheck finds each of the sixteen on the list, or a person records that Citrus publishes no outline for it; the six leave when the records' spelling is corrected.",
-      "examples": [
-        "ARTHC 1100 (records spelling; same course as ARTH C1100, loaded)",
-        "ENGLC 1001H (records spelling; same course as ENGL C1001H, loaded)",
-        "BIOL C1000 (not on the catalog's outline list, run 48119182712)"
-      ],
-      "found_on": "2026-12-07",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 22,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S778, COBIx's review of #4307 (2026-12-07)",
-      "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: 29 courses are live under the C spelling; no later read of the catalog ran, so the 22 stand as written."
     },
     {
       "area": "programs",
@@ -6127,36 +6089,6 @@
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 7 of Mt. San Antonio College's rows from the Dec 14 rounds batch carry public false, the same 7 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
-      "area": "courses",
-      "id": "hunt-courses-citrus-outline-stubs",
-      "key": "hunt-courses-citrus-outline-stubs",
-      "kind": "outline_no_objectives",
-      "college": "Citrus College",
-      "source": "Full read 48075657356 (S782); COBI on #4370",
-      "reason": "Six Citrus outline pages answer 200 and file no objectives in full read 48075657356. Each is about 1,900 characters, where the shortest page that prints objectives is 3,351, so they look like outline stubs that print no Course Objectives; THEA 284 and THEA 294 are parents of lettered sections that answer 404. Not read by eye: this sandbox cannot reach catalog.citruscollege.edu. It leaves when a person opens each page and records whether it prints objectives (then a reread) or not (a recorded reason).",
-      "examples": [
-        "ART 152 (https://catalog.citruscollege.edu/course-outlines/ART-152/)",
-        "MUSC 134 (https://catalog.citruscollege.edu/course-outlines/MUSC-134/)",
-        "THEA 284 (https://catalog.citruscollege.edu/course-outlines/THEA-284/)"
-      ],
-      "found_on": "2026-12-08",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 6,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S782, the Citrus full read",
-      "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: Citrus holds 0 SLO rows and 1,001 objective rows; objectives on 982 of 1,007 Active-program courses. No person has opened the six pages, and the session cannot reach the host."
-    },
-    {
       "kind": "outline_reread",
       "college": "College of Marin",
       "source": "Course outlines (SLOs and objectives)",
@@ -7205,6 +7137,33 @@
     },
     {
       "kind": "outline_by_hand",
+      "college": "Allan Hancock College",
+      "source": "The course outline of record for LE 357, FT 332, DA 330",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1201, DENT M1063, FIRE M1054)",
+      "found_on": "2026-12-28",
+      "frees": {
+        "n": 3,
+        "what": "courses"
+      },
+      "examples": [
+        "LE 357 (CRIM M1201)",
+        "FT 332 (FIRE M1054)",
+        "DA 330 (DENT M1063)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-04",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Allan Hancock College"
+    },
+    {
+      "kind": "outline_by_hand",
       "college": "American River College",
       "source": "The course outline of record for FFS 1562, FFS 1510, FIRE 1102",
       "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1143, FIRE M1155, FIRE M1192)",
@@ -7229,6 +7188,69 @@
         "No source"
       ],
       "key": "outline_by_hand|American River College"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "Cerritos College",
+      "source": "The course outline of record for LAW 150, PTA 245, DA 86",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (DENT M1044, PARA M1042, PTAS M1006)",
+      "found_on": "2026-12-28",
+      "frees": {
+        "n": 3,
+        "what": "courses"
+      },
+      "examples": [
+        "LAW 150 (PARA M1042)",
+        "PTA 245 (PTAS M1006)",
+        "DA 86 (DENT M1044)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-04",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Cerritos College"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "City College of San Francisco",
+      "source": "The course outline of record for EMT 5005, CNST 130B, DENT 110A",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CNST M1132, DENT M1063, EMST M1065)",
+      "found_on": "2026-12-28",
+      "frees": {
+        "n": 3,
+        "what": "courses"
+      },
+      "examples": [
+        "EMT 5005 (EMST M1065)",
+        "CNST 130B (CNST M1132)",
+        "DENT 110A (DENT M1063)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-03",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|City College of San Francisco",
+      "also": [
+        {
+          "key": "hunt-courses-ccsf-248-no-slo-split",
+          "source": "Live read 2026-12-08, 10:20 PM PT (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBI on #4365",
+          "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-03"
+        }
+      ]
     },
     {
       "area": "programs",
@@ -7494,32 +7516,6 @@
       "from": "kb/reference/area_hunt_seeds.json"
     },
     {
-      "kind": "outline_by_hand",
-      "college": "Allan Hancock College",
-      "source": "The course outline of record for LE 357, FT 332",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1201, FIRE M1054)",
-      "found_on": "2026-12-28",
-      "frees": {
-        "n": 2,
-        "what": "courses"
-      },
-      "examples": [
-        "LE 357 (CRIM M1201)",
-        "FT 332 (FIRE M1054)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-04",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Allan Hancock College"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-i1read-hancock-viticulture",
       "key": "hunt-programs-i1read-hancock-viticulture",
@@ -7609,32 +7605,6 @@
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. 06362 Nursing A.S. holds run 47076021007, loaded Dec 3, read from the Nursing 2.0 page; 46464 Nursing 2.0 holds no record."
     },
     {
-      "kind": "outline_by_hand",
-      "college": "Cerritos College",
-      "source": "The course outline of record for PTA 245, DA 86",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (DENT M1044, PTAS M1006)",
-      "found_on": "2026-12-28",
-      "frees": {
-        "n": 2,
-        "what": "courses"
-      },
-      "examples": [
-        "PTA 245 (PTAS M1006)",
-        "DA 86 (DENT M1044)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-04",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Cerritos College"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-cerro-coso-30793-42678-read-empty-s803n",
       "key": "hunt-programs-cerro-coso-30793-42678-read-empty-s803n",
@@ -7689,41 +7659,6 @@
         "No source"
       ],
       "key": "outline_by_hand|Chabot College"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "City College of San Francisco",
-      "source": "The course outline of record for EMT 5005, CNST 130B",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CNST M1132, EMST M1065)",
-      "found_on": "2026-12-28",
-      "frees": {
-        "n": 2,
-        "what": "courses"
-      },
-      "examples": [
-        "EMT 5005 (EMST M1065)",
-        "CNST 130B (CNST M1132)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-03",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|City College of San Francisco",
-      "also": [
-        {
-          "key": "hunt-courses-ccsf-248-no-slo-split",
-          "source": "Live read 2026-12-08, 10:20 PM PT (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBI on #4365",
-          "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2027-01-03"
-        }
-      ]
     },
     {
       "area": "programs",
@@ -7810,41 +7745,6 @@
       ],
       "from": "S775 (SkyQuokka), COBIx's note 3 on #4202",
       "examples_note": "one item"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "Crafton Hills College",
-      "source": "The course outline of record for FIRET 31, FIRET 205",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1053, FIRE M1317)",
-      "found_on": "2026-12-28",
-      "frees": {
-        "n": 2,
-        "what": "courses"
-      },
-      "examples": [
-        "FIRET 31 (FIRE M1053)",
-        "FIRET 205 (FIRE M1317)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-04",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Crafton Hills College",
-      "also": [
-        {
-          "key": "hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n",
-          "source": "New-only reread 52067593461 of 2026-12-27 at craftonhills.curriqunet.com (the All Fields report; kb/course_outcomes/craftonhills/read_52067593461_p1of1.json); load 52080307239 (kb/receipts/course_outcomes_craftonhills_52080307239.json, skipped_rows)",
-          "reason": "The reread asked for 76 outlines and all 76 answered HTTP 200. On 66 the reader parsed an SLO list; on 10 it parsed course objectives under 'Course Objectives' and no SLO heading (shape none), so the load inserted their objectives and skipped their SLO rows, each named on the receipt. Whether those ten pages print SLOs under a heading the reader does not know, or print none, is not read: the read files no page text, and this session's network settings refuse craftonhills.curriqunet.com. The outline queue asks for the same ten again on each night's listing. It leaves when a trial read from an Actions runner files the ten pages' text and either a reader item names the heading or a queue.json row records that they print none.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2027-01-04"
-        }
-      ]
     },
     {
       "area": "programs",
@@ -8340,6 +8240,32 @@
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): unchanged since Dec 20. The live row is run 38979725726, loaded Oct 16, read from the certificate's page (professional-bookkeeping-cert-fall-2026)."
     },
     {
+      "kind": "outline_by_hand",
+      "college": "Bakersfield College",
+      "source": "The course outline of record for FIRE B72P",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1388)",
+      "found_on": "2026-12-28",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "FIRE B72P (FIRE M1388)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-04",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Bakersfield College",
+      "examples_note": "one item"
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-berkeley-city-37797-reread-held-s803n",
       "key": "hunt-programs-berkeley-city-37797-reread-held-s803n",
@@ -8482,6 +8408,55 @@
     },
     {
       "kind": "outline_by_hand",
+      "college": "Citrus College",
+      "source": "The course outline of record for ITIS 180C",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1089)",
+      "found_on": "2026-12-28",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "ITIS 180C (ITIS M1089)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-03",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Citrus College",
+      "also": [
+        {
+          "key": "hunt-courses-citrus-common-number-404s",
+          "source": "Trials 47862432988 and 48073185785; full read 48075657356 (S782); discover run 48119182712, read 48120213385 and load run 48123222618 (S783); kb/course_outcomes/citrus_recall.json",
+          "reason": "51 Citrus outline pages answered 404 in full read 48075657356 at course-outlines/{CODE}/. The catalog's own outline list (outline index discover run 48119182712, S783) addresses its common course numbers without the C: ENGL C1000 is at ENGL-1000/. The 29 records codes in the C spelling were read there (read 48120213385) and loaded (run 48123222618, 29 rows, ids 117747 to 117775); #4389 makes the reader try that address after a 404. 22 remain. Six are a records spelling with the C run into the subject (ARTHC 1100, 1100H, 1200, 1200H; ENGLC 1001, 1001H): each is the same course as its C-spelling twin, now loaded. Sixteen are not on the catalog's outline list of 1,381 as of run 48119182712: BIOL C1000 and C1000H, DRAF 190 (the catalog lists DRAF 190A and 190B), ECON 1001, ECON C2002H, ENGL 103 and 103H, MATH 150 (MATH 151 is listed), and THEA 284A to D and 294A to D (the parents THEA 284 and 294 are on hunt-courses-citrus-outline-stubs). It leaves when a recheck finds each of the sixteen on the list, or a person records that Citrus publishes no outline for it; the six leave when the records' spelling is corrected.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-03"
+        },
+        {
+          "key": "hunt-courses-citrus-outline-stubs",
+          "source": "Full read 48075657356 (S782); COBI on #4370",
+          "reason": "Six Citrus outline pages answer 200 and file no objectives in full read 48075657356. Each is about 1,900 characters, where the shortest page that prints objectives is 3,351, so they look like outline stubs that print no Course Objectives; THEA 284 and THEA 294 are parents of lettered sections that answer 404. Not read by eye: this sandbox cannot reach catalog.citruscollege.edu. It leaves when a person opens each page and records whether it prints objectives (then a reread) or not (a recorded reason).",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-03"
+        },
+        {
+          "key": "hunt-courses-citrus-slos-wait-courseleaf-api",
+          "source": "catalog.citruscollege.edu/course-outlines/{CODE}/ (CourseLeaf); queue.json citrus row",
+          "reason": "Citrus SLOs wait on a CourseLeaf API (ruling, 2026-12-08, 2:15 PM PT: \"When we get a courseleaf api we can come back to citrus SLOs.\"). Its CourseLeaf outlines print Course Objectives and no SLOs; objectives are loaded (972+29).",
+          "owner": "COBI (the nightly SLO read)",
+          "recheck_on": "2027-03-09"
+        }
+      ],
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
       "college": "Clovis Community College",
       "source": "The course outline of record for ART 42B",
       "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (MULT M1014)",
@@ -8590,6 +8565,32 @@
     },
     {
       "kind": "outline_by_hand",
+      "college": "College of the Canyons",
+      "source": "The course outline of record for FIRET 77",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1388)",
+      "found_on": "2026-12-28",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "FIRET 77 (FIRE M1388)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-04",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|College of the Canyons",
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
       "college": "College of the Siskiyous",
       "source": "The course outline of record for FIRE 9007",
       "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1192)",
@@ -8612,6 +8613,67 @@
         "No source"
       ],
       "key": "outline_by_hand|College of the Siskiyous",
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "Crafton Hills College",
+      "source": "The course outline of record for FIRET 31",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1053)",
+      "found_on": "2026-12-28",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "FIRET 31 (FIRE M1053)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-04",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Crafton Hills College",
+      "also": [
+        {
+          "key": "hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n",
+          "source": "New-only reread 52067593461 of 2026-12-27 at craftonhills.curriqunet.com (the All Fields report; kb/course_outcomes/craftonhills/read_52067593461_p1of1.json); load 52080307239 (kb/receipts/course_outcomes_craftonhills_52080307239.json, skipped_rows)",
+          "reason": "The reread asked for 76 outlines and all 76 answered HTTP 200. On 66 the reader parsed an SLO list; on 10 it parsed course objectives under 'Course Objectives' and no SLO heading (shape none), so the load inserted their objectives and skipped their SLO rows, each named on the receipt. Whether those ten pages print SLOs under a heading the reader does not know, or print none, is not read: the read files no page text, and this session's network settings refuse craftonhills.curriqunet.com. The outline queue asks for the same ten again on each night's listing. It leaves when a trial read from an Actions runner files the ten pages' text and either a reader item names the heading or a queue.json row records that they print none.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-04"
+        }
+      ],
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "De Anza College",
+      "source": "The course outline of record for PARA 85",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (PARA M1042)",
+      "found_on": "2026-12-28",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "PARA 85 (PARA M1042)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-04",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|De Anza College",
       "examples_note": "one item"
     },
     {
@@ -9699,32 +9761,6 @@
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 1 of West Valley College's rows from the Dec 14 rounds batch carry public false, the same 1 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays.",
       "examples_note": "one item"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-citrus-slos-wait-courseleaf-api",
-      "key": "hunt-courses-citrus-slos-wait-courseleaf-api",
-      "kind": "outline_waits_on_api",
-      "college": "Citrus College",
-      "source": "catalog.citruscollege.edu/course-outlines/{CODE}/ (CourseLeaf); queue.json citrus row",
-      "reason": "Citrus SLOs wait on a CourseLeaf API (ruling, 2026-12-08, 2:15 PM PT: \"When we get a courseleaf api we can come back to citrus SLOs.\"). Its CourseLeaf outlines print Course Objectives and no SLOs; objectives are loaded (972+29).",
-      "examples": [
-        "ACCT 100",
-        "ARTH C1100"
-      ],
-      "found_on": "2026-12-08",
-      "owner": "COBI (the nightly SLO read)",
-      "recheck_on": "2027-03-09",
-      "frees": {
-        "n": 0,
-        "what": "courses (Citrus Active-program courses without SLOs; counted live by the Commons)"
-      },
-      "actions": [
-        "Every 90 days: check whether CourseLeaf offers Citrus a course API that prints SLOs"
-      ],
-      "pillar": "Collect",
-      "from": "Sky, S785 (#4418, COBIx's blocker)",
-      "leaves_when": "a CourseLeaf API read of Citrus SLOs succeeds, or Sam resolves it"
     },
     {
       "area": "programs",

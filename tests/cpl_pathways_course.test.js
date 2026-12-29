@@ -69,6 +69,23 @@ const collected = /collected/i;
   check("⭐ (a) Close leaves the program's own address, and the keyboard on the course's code", !panel(p) && p.at() === iron() && p.w.document.activeElement === code(p, "IWAP 40.63"), p.at());
   p.w.close();
 
+  // On the site a step back is told as popstate, on which the tab opens again and its page goes to the top (tabs.js), and
+  // only then as hashchange. Until S880 (2026-12-29) the reader's place was read on the second alone, so Close sent the
+  // page to its top (live: 1166 to 0 on a phone, 591 to 0 on a wide screen).
+  p = await open("/public");
+  let stood = 0;
+  Object.defineProperty(p.w, "pageYOffset", { configurable: true, get: () => stood });
+  p.w.scrollTo = (x, y) => { stood = typeof x === "object" ? x.top : y; };
+  let topped = 0;
+  p.w.addEventListener("popstate", () => { topped++; p.w.scrollTo(0, 0); p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } })); });
+  await click(p, code(p, "IWAP 40.63"));
+  stood = 700;
+  await click(p, word(panel(p), "Close"));
+  for (let k = 0; k < 8 && !topped; k++) await new Promise((r) => setTimeout(r, 60));
+  await new Promise((r) => setTimeout(r, 60));
+  check("⭐ (a) Close leaves the page where the reader stood, though the step back sends it to its top", topped === 1 && !panel(p) && stood === 700, topped + " " + stood);
+  p.w.close();
+
   p = await open("/public");
   const steps = p.w.history.length;
   await click(p, code(p, "IWAP 40.63"));

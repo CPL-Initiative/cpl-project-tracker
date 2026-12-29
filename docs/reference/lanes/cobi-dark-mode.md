@@ -1,7 +1,7 @@
 ---
 title: "COBI dark mode / the one theme control — lane state"
 created: 2026-09-08
-updated: 2026-10-24
+updated: 2026-12-29
 tags: [reference, roadmap-lane, ui, dark-mode]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -21,7 +21,8 @@ header ... ensure that it sets all tabs and windows using that one control."*
 ## Status
 
 ✅ **SHIPPED — the control, the contract, and the palette.** `cpl_theme.js` is
-the single owner: a `Theme` selector in the masthead (**System · Light · Dark**),
+the single owner: a `Theme` selector (**System · Light · Dark**), in the account
+panel since COBI's new front (#5701),
 `localStorage` key `cpl_theme`, `data-theme` on `<html>`, and a `storage`
 listener so a second window follows without a reload. Loaded in `<head>` and
 render-blocking on purpose, so the attribute lands before first paint and a dark
@@ -298,10 +299,8 @@ The light `--surface-1`/`--surface-2`, the funding tab's `--text-faint` sites mo
 phantom-token declarations pointed at real roles. The detail moved verbatim to `docs/cobi_lessons.md` (*Moved from the
 cobi-dark-mode lane, S469*). Guard: `tests/phantom_token_repair.test.js` + `cpl_theme`.
 
-**Still open here, none of it ruled:** printing while in dark mode (consumer-JS
-dark rules apply to a print, so it comes out dark-on-dark; it wants `@media
-screen` scoping on every dark rule); the raw light
-grounds `#CFCBB2` / `#F1F5F9` that stay light in dark; the near-faint grays one
-step from AA.
+**Still open here, none of it ruled:** printing while in dark mode (above); the
+raw light grounds `#CFCBB2` / `#F1F5F9` that stay light in dark; the near-faint
+grays one step from AA.
 
-✅ **axe on the internal tabs (S494 sweep, S495 fixes):** select-name (#2498); nested-interactive, color-contrast and target-size (#2500); CER Procedures' seed (#2501). Guards `tests/axe_select_names.test.js`, `tests/axe_serious_pass.test.js`; detail in `docs/cpl_funding_lessons.md` S495. **S507 swept all 131 targets on main 157c3b39 (2026-10-28): 125 pass.** The six that failed shared one node, the funding tab's priorities title holding its statute link inside its `<summary>`; the link moved to the section's first line (Sheet 139 card 1).
+✅ **axe on the internal tabs (S494 sweep, S495 fixes):** select-name (#2498); nested-interactive, color-contrast and target-size (#2500); CER Procedures' seed (#2501). Guards `tests/axe_select_names.test.js`, `tests/axe_serious_pass.test.js`; detail in `docs/cpl_funding_lessons.md` S495. **S880 ran every view we ship (311 targets, 2026-12-28) and mended what it found** (#5697, #5698, #5699): the check now measures a word in a mixed color or on a gradient where it stands, and a small control in the middle of the window. All 259 COBI targets pass on the new front, light and dark (#5701).

@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), third round: San Diego College of Continuing Education's 41 active programs with no catalog record (live count 2026-12-29 02:00 UTC). Its 2026-27 catalog is one PDF. This read prints every page of it, line for line, so each program is judged against the whole text and against a program printed under a new title. One load and robots.txt, no model call, nothing written. A refusal ends the read. The college's outcomes site is not read here.",
+ "college": "San Diego College of Continuing Education",
+ "questions": {
+  "own_page": "Whether the catalog prints the program: its heading, its award, its requirement list with hours, its outcomes, and the page; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf",
+   "why": "the catalog, whole"
+  }
+ ],
+ "pdf_span": [
+  1,
+  400
+ ],
+ "pdf_page_cap": 400,
+ "pdf_unfolded": true
+}
