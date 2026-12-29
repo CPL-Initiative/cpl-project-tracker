@@ -182,14 +182,26 @@
   /* The credentials that earn the course at this college. A college also sees each one's type and MAP exhibit, and can open
      its credit page on that exhibit alone. Military training is one row for a student, and each training for a college. */
   function kinds(t, info) {
-    var here = info.here || {}, ex = here.exhibits || [], seen = {}, own = [], ace = [];
+    var here = info.here || {}, ex = here.exhibits || [], own = [], ace = [];
     ex.forEach(function (e) { (e.source === "ACE" ? ace : own).push(e); });
     if (!ex.length) own = (here.credentials || []).map(function (c) { return { credential: c }; });
-    return { own: own, ace: ace, names: own.filter(function (e) { var n = t.P.exhibit.name(e); return seen[n] ? false : (seen[n] = true); }) };
+    return { ace: ace, own: t.P.exhibit.groups(own) };
   }
   function earns(t, code, info, college) {
     if (!info.here) return null;
     var got = kinds(t, info), sec = section(t, "cplpw-rhere", "Credentials that earn it at " + t.plain.short), X = t.P.exhibit;
+    // A credential once: for a student its schools, for a college each of its MAP exhibits under it, by the exhibit's school.
+    function group(g) {
+      if (g.exhibits.length === 1 && college) return row(g.exhibits[0]);
+      var li = t.el("li", null, [t.el("b", "t", plainName(g.name))]), says = X.of(g);
+      if (!college) { if (g.schools.length) li.appendChild(t.el("span", "k", says)); return li; }
+      li.appendChild(t.el("ul", "cplpyc-each", g.exhibits.map(function (e) {
+        var s = window.CPL_PATHWAYS_SCHOOLS && window.CPL_PATHWAYS_SCHOOLS.of(e), inner = row(e);
+        inner.replaceChild(t.el("span", null, s ? s.schools.join(" and ") : X.type(e) || "MAP"), inner.firstChild);
+        return inner;
+      })));
+      return li;
+    }
     function row(e) {
       var li = t.el("li", null, [t.el("b", "t", plainName(X.name(e)))]), through = X.through(e), kind = X.type(e);
       if (!college) return li;
@@ -203,12 +215,12 @@
       li.appendChild(go);
       return li;
     }
-    function list(rows, noun) {
-      var ul = t.el("ul", "cplpyc-rows", rows.map(row)), word = t.some(ul, t.few || 5, "See all " + rows.length + " " + noun, "Show the first 5");
+    function list(rows, noun, draw) {
+      var ul = t.el("ul", "cplpyc-rows", rows.map(draw || row)), word = t.some(ul, t.few || 5, "See all " + rows.length + " " + noun, "Show the first 5");
       sec.appendChild(ul);
       if (word) sec.appendChild(t.words([word]));
     }
-    if (got.own.length) list(college ? got.own : got.names, "credentials");
+    if (got.own.length) list(got.own, "credentials", group);
     if (got.ace.length && college) { sec.appendChild(t.quiet(t.military + " (" + got.ace.length + ")")); list(got.ace, "trainings"); }
     else if (got.ace.length) sec.appendChild(t.el("ul", "cplpyc-rows", [t.el("li", null, [t.el("b", "t", t.military), t.el("span", "k", t.plain.many(got.ace.length, "training") + " on a Joint Services Transcript")])]));
     if (!sec.querySelector("li")) sec.appendChild(t.quiet(t.plain.many(info.here.recs || 0, "MAP credit recommendation") + "."));
@@ -312,9 +324,9 @@
       box.appendChild(t.quiet((student ? "Nothing is on it yet. " : "") + (code ? "Any one of these can earn " + code + "." : "These count for the most courses here.")));
       if (code) {
         var got = kinds(t, info);
-        rows = (student ? got.names : got.own).map(function (e) {
-          var kind = t.P.exhibit.type(e), via = t.P.exhibit.through(e);
-          return exhibitNotes(t, t.el("li", null, [t.el("b", null, plainName(t.P.exhibit.name(e))), kind || via ? t.el("span", "k", kind + (via ? (kind ? ", through " : "Through ") + via + ", the credit version of this course" : "")) : null]), [e]);
+        rows = got.own.map(function (g) {
+          var kind = t.P.exhibit.of(g), via = t.P.exhibit.through(g.exhibits[0]);
+          return exhibitNotes(t, t.el("li", null, [t.el("b", null, plainName(g.name)), kind || via ? t.el("span", "k", kind + (via ? (kind ? ", through " : "Through ") + via + ", the credit version of this course" : "")) : null]), student ? [g.exhibits[0]] : g.exhibits);
         });
         if (got.ace.length) rows.push(t.el("li", null, [t.el("b", null, t.military), t.el("span", "k", "Bring " + t.bring.military + ".")]));
       } else {

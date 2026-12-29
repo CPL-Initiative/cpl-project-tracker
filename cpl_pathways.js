@@ -1720,6 +1720,23 @@
     if (!(Number(e.pair_score) >= 100)) out.push(CREDIT_VERSION_UNCONFIRMED);
     return out;
   }
+  /* One line for each credential: its CPL types, then the schools whose class earns it (cpl_pathways_schools.js). Eight
+     agreements under one name read as eight repeats (Sam, 2026-12-29). Credit through another course keeps its own line. */
+  function creditGroups(exhibits) {
+    var S = window.CPL_PATHWAYS_SCHOOLS, own = exhibits.filter(function (e) { return !creditVersionOf(e); }), via = exhibits.filter(creditVersionOf);
+    function one(e) { return { name: exhibitName(e), types: exhibitType(e) ? [exhibitType(e)] : [], schools: [], exhibits: [e] }; }
+    return (S ? S.lines(own, exhibitName, exhibitType) : own.map(one)).concat(via.map(one));
+  }
+  function creditSays(g) {
+    var s = g.schools, from = s.length ? "from " + s.slice(0, -1).join(", ") + (s.length > 1 ? " or " : "") + s[s.length - 1] : "";
+    return [g.types.map(function (t, i) { return i ? t.toLowerCase() : t; }).join(" or "), from].filter(Boolean).join(", ");
+  }
+  function creditLine(g) {
+    if (creditVersionOf(g.exhibits[0])) return exhibitLine(g.exhibits[0]);
+    var row = el("li", null, g.name), says = creditSays(g);
+    if (says) row.appendChild(el("span", "k", " · " + says));
+    return row;
+  }
   function exhibitLine(e, cls) {
     var row = el("li", cls || null, exhibitName(e));
     var t = exhibitType(e);
@@ -2491,7 +2508,7 @@
     tip.hidden = true;
     tip.appendChild(el("span", "h", "Exhibits with CPL for this course"));
     var list = el("ul");
-    if (exhibits.length) exhibits.forEach(function (e) { list.appendChild(exhibitLine(e)); });
+    if (exhibits.length) creditGroups(exhibits).forEach(function (g) { list.appendChild(creditLine(g)); });
     else (info.here.credentials || []).forEach(function (c) { list.appendChild(el("li", null, c)); });
     tip.appendChild(list);
     tip.appendChild(el("span", "h2", "Select to get credit on the college’s CPL page"));
@@ -3689,7 +3706,7 @@
     checks: roepChecks, side: openSideBody, bar: openGetCreditBar, contacts: collegeContacts, online: cvcLookup,
     asks: roepAsk, name: roepTitle, learn: courseOutcomes, official: officialText, coci: fillCourseDesc, elsewhere: elsewhere,
     shared: sharedIds, transfers: transfersTo, source: outcomeSource, day: outcomeDay, sourceOf: OUT_SOURCE,
-    exhibit: { name: exhibitName, type: exhibitType, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },
+    exhibit: { name: exhibitName, type: exhibitType, groups: creditGroups, of: creditSays, through: creditVersionOf, says: creditVersionWords, opens: function (e) { return EXHIBIT_CODE.test(String((e && e.exhibit) || "").trim()); }, most: EXHIBIT_MAX },
     // Listed on CVC, in the course's panel and on its card, once CVC's search has answered.
     listed: function (college, code, tile, box) {
       cvcLookup(college, code).then(function (hit) {
