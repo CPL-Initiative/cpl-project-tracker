@@ -1,0 +1,359 @@
+{
+ "college": "Gavilan College",
+ "control_number": "21294",
+ "shape": "certificate",
+ "title": "Licensed Vocational Nursing",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 3,
+   "share": 0.0,
+   "missing": [
+    "AH71",
+    "AH72",
+    "AH73"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 20,
+   "codes": [
+    "AH11",
+    "AH280",
+    "AH3",
+    "AH51",
+    "AH52",
+    "AH53",
+    "AH54",
+    "AH8",
+    "AH9",
+    "BIO11",
+    "BIO7",
+    "BIO8",
+    "BIO9",
+    "CMUN1A",
+    "ENGL1A",
+    "MATH235",
+    "MATH240",
+    "MATH242",
+    "PSYC10",
+    "SOC1A"
+   ],
+   "flagged": [
+    "AH11",
+    "AH280",
+    "AH3",
+    "AH51",
+    "AH52",
+    "AH53",
+    "AH54",
+    "AH8",
+    "AH9",
+    "BIO11",
+    "BIO7",
+    "BIO8",
+    "BIO9",
+    "CMUN1A",
+    "ENGL1A",
+    "MATH235",
+    "MATH240",
+    "MATH242",
+    "PSYC10",
+    "SOC1A"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    90.5,
+    95.5
+   ],
+   "stated": [
+    90.5,
+    95.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Licensed Vocational Nursing - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 90.5,
+    "max": 95.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "take and pass the licensure exam.",
+    "function within the scope of practice of the licensed vocational nurse as outlined by the California Board of Licensed Vocational Nurses and Psychiatric Technicians .",
+    "practice within professional and legal standards, ethical principles and demonstrate sensitivity to the cultural differences of clients.",
+    "apply principles of oral, written and verbal communication to convey relevant, accurate and complete information.",
+    "demonstrate an ability to practice safely.",
+    "apply the nursing process by assessing, planning, implementing and evaluating nursing care, and teaching the maintenance of health and prevention of disease."
+   ],
+   "careers": [
+    "Licensed Vocational Nursing"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "PREREQUISITES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 46.5,
+     "max": 51.5
+    },
+    "courses": [
+     {
+      "code": "AH 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 7",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AH 8",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 8",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AH 9",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 9",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AH 11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 11",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AH 280",
+      "units": 8.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CMUN 1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 1A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 235",
+      "units": 7.5,
+      "units_max": 10,
+      "alternatives": [
+       {
+        "code": "MATH 240",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MATH 242",
+        "units": 6,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "LVN PROGRAM",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 44,
+     "max": 44
+    },
+    "courses": [
+     {
+      "code": "AH 51",
+      "units": 11,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AH 52",
+      "units": 11,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AH 53",
+      "units": 11,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AH 54",
+      "units": 11,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "AH 71",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "AH 72",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "AH 73",
+    "why": "not printed on the program's page"
+   }
+  ],
+  "notes": [
+   "The page prints two lists: the prerequisites and the program itself.",
+   "Under the prerequisites the page asks for a 'Current BLS Provider card from the American Heart Association' and for a grade point average of 2.5 or higher in seven of the courses, with a C in all of them.",
+   "The page marks 13 of its courses 'Historical': AH 11, AH 51, AH 52, AH 53, AH 54, AH 8, AH 9, BIO 11, BIO 7, BIO 8, BIO 9, CMUN 1A, SOC 1A."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_8",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
+  "retrieved": "2026-12-29 03:34-03:42 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is the state's title and award, 'Licensed Vocational Nursing - Certificate of Achievement'; it prints none of the three courses the state lists (AH 71, AH 72, AH 73)",
+  "machine_bar": 0,
+  "flags": [
+   "places_none_of_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-8-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52506290641, 52506392120, 52508027451, 52510969172, 52512430451 and 52513852789",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "72277c4706b1aac0d2d3c3e3b02a98eca40b1cefeded29eb72fe7a4eaebb0696",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (3 listed)"
+ }
+}

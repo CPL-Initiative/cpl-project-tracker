@@ -1,0 +1,256 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), fifth round: Butte College's 26 active programs with no catalog record (live count 2026-12-29 10:49 UTC). Its 2026-2027 catalog is a curriQunet site (catalog 14) that prints every program twice, by subject and by community of interest. This read prints the catalog's sections and the lists of the two program sections, so the next plan can ask each subject for its programs, and the entries earlier reads named for these programs. Each entry is read through the catalog's own JSON, as the capture reads it. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Butte College",
+ "questions": {
+  "index": "Every program the current catalog names, with its address, and whether one of the college's programs is among them.",
+  "own_page": "Does the page print one of these programs: its courses, its units, its outcomes and its careers?"
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=25398",
+   "why": "Programs by Subject, the list it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://butte.curriqunet.com/Catalog/_getNavigation?id=14&parentId=25399",
+   "why": "Programs by Communities of Interest, the list it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28076/28184",
+   "why": "Agriculture Business A.S., 01301",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28362",
+   "why": "Physical Education: Exercise Physiology A.A., 11126, and the entry nearest to 01320 (General Physical Education)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28116/27529",
+   "why": "Civil Engineering A.S., the entry nearest to 01321 (Engineering A.S.)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28106/28274",
+   "why": "Drafting and CAD Technology A.S., 01324",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28160/28327",
+   "why": "Photography A.S., 01334",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28325",
+   "why": "Registered Nursing: LVN to ADN A.S., for 01339",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28322",
+   "why": "Licensed Vocational Nursing A.S., 01340",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28114/28358",
+   "why": "Paramedic A.S., the entry nearest to 01343 (Emergency Medical Technology/Paramedic)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28096/28253",
+   "why": "Early Childhood Education, the page found for 01349",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28096/28251",
+   "why": "the page 16226 (Child Development A.S.) claims",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28162/28333",
+   "why": "Physical Science A.S., 01356",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28164/28329",
+   "why": "General Physics A.S., the entry nearest to 01357 (Physics A.S.)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/27607/27519",
+   "why": "Social Science A.A., the entry nearest to 01363 (Social and Behavioral Science)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28112/28280",
+   "why": "Liberal Studies A.A., 01372",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
+   "why": "Natural Resources Management A.S., the entry nearest to 07259 (Natural Resources) and 11137 (Agriculture and Natural Resources)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28090/28250",
+   "why": "Small Business/Entrepreneurship A.S., 11122",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/28169/28007/27725",
+   "why": "Liberal Studies: Bilingual Pattern A.A., 11133",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28100/28266",
+   "why": "Computer Science A.S., 11138",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28072/28214",
+   "why": "Law Enforcement Academy - Basic A.S., the entry nearest to 17935 (Law Enforcement)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/28163/28033/27975",
+   "why": "Law Enforcement Academy-Basic/Fish & Wildlife A.S., the entry nearest to 18988 (Law Enforcement: Fish & Wildlife)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28098/28256",
+   "why": "Communication Studies A.A., 19042",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28120/28293",
+   "why": "the page nearest to 30774 (Noncredit Certificate of Competency in ESL)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/28171/27949/27989",
+   "why": "the page nearest to 44891 (Cal-GETC)",
+   "cq_view": true,
+   "cq_catalog": 14
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://butte.curriqunet.com/catalog/iq/25389/28399/27604",
+   "why": "the general education guide for Cal-GETC, for 44891",
+   "cq_view": true,
+   "cq_catalog": 14
+  }
+ ]
+}
