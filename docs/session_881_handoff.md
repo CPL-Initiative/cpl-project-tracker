@@ -141,7 +141,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 494 (Dec 29, 16:45Z)
 
 - **Exhibits: https://github.com/CPL-Initiative/cpl-project-tracker/pull/5771 is open as a draft** (branch `claude/exhibits-view-s880`, worktree `paths`, head 31b50913ac, low risk: it merges by itself once ready and green). All 44 page tests and 42 Python tests pass (four mended to the new layout), accessibility passes by day and night. **`check_generated.sh` runs as `bm16kg6ka` (log `$S/exh/gen.log`): on exit 0 mark the PR ready;** then the live look (`#commons/lists/exhibits`, `/renamed`) and one line to Sam.
-- **Told to Sam with three pictures (16:50Z):** the six answers, the past names, 3,167 with a common subject and 25 without (the earlier 3,170 and 22 corrected), and that points 1 and 6 reach every list. Both rulings are filed in `cpl_memory` (`r-exhibits-view-six-changes-sam-2026-12-29`, `r-past-exhibit-names-are-a-record-sam-2026-12-29`); they go into `sam_rulings.md` at the next checkpoint. **Told too:** the 56 programs have their pages; 17 ASE names were already kept on Nov 11.
+- **Told to Sam with three pictures (about 16:44Z):** the six answers, the past names, 3,167 with a common subject and 25 without (the earlier 3,170 and 22 corrected), and that points 1 and 6 reach every list. Both rulings are filed in `cpl_memory` (`r-exhibits-view-six-changes-sam-2026-12-29`, `r-past-exhibit-names-are-a-record-sam-2026-12-29`); they go into `sam_rulings.md` at the next checkpoint. **Told too:** the 56 programs have their pages; 17 ASE names were already kept on Nov 11.
 - **Counts today:** All 3,232 = Curated 3,004 + Not curated 228; Waiting for a rename 2.
 
 ## NEWEST STATE, 493 (Dec 29, 16:40Z)
