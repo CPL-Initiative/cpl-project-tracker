@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 526 (Dec 29, 18:18Z)
+
+- **Every merge waits for main's own test run on `d9ba18bdd`** (started 18:04Z, holds #5777's mend). COBIx has said *No blockers* on all of these: #5773 (El Camino), #5775 (labels, head `57076bf085…`, its `test` still runs), #5779 (one name, head `9708912f55…`, its `test` still runs), #5768 (41 records, head `e5788541de…`), #5767 (draft, head `6cc5be390a…`, the helper still works on it). **#5768 is ready now**: I read Sacramento City 35479, Delta 05601 and Sierra 04288 beside their pages, and all three agree. My comment 8195344424.
+- **#5779, #5768 and #5767 rebuild the same page file** (`cpl_pathways_roep_data.js`). The first one merges; each later one takes `main` in once, runs `python3 kb/_build_roep_display.py`, is pushed, and needs a fresh verdict. Then one display step for every record.
+- **#5778** failed on main's old fault, and a re-run uses the old merge commit: after main is green, merge `main` in once, push, mark ready.
+- **The vault's note and Sam's words on landing pages are merged** (vault 1137): `03-professional/braindumps/braindump-2026-12-29-0921-one-clear-door-for-a-student.md`. Task 54 is done.
+- **Unsubscribed** from #5778, #5779, #5780 (watch by need). Check-in `trig_01E6w4yCGShmSQMQ5LjkBcXJ` at 19:00Z.
+- **The reply on Sam's five points goes out with this block**; still owed: one line when #5780 is live, after a live look.
+
 ## NEWEST STATE, 525 (Dec 29, 18:14Z)
 
 - **#5780 is ready** (head `97e613b5bb175534d85327f1abcceed202a00715`): 41 of 41 accessibility views pass, student test 30/30. It merges by itself when `test` is green; then look at it live (home, *I have a post cert and want to go to chaffey college*, Chaffey 20739 *Before college*, a phone) and one line to Sam.
