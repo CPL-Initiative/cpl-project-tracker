@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 375 (Dec 29, 06:41Z): #5726 MERGED; A SECOND HELPER ON FOUR MORE COLLEGES; EVERY CONTROL OF CPL PATHWAYS PRESSED
+
+- **#5726 merged** (one *Ask Sierra* on a framed page). Human commits since the ninth checkpoint: five (#5722, #5724, #5725, #5727, #5726). `/checkpoint` runs above six.
+- **Second helper** (brief `scratchpad/briefs/missing_records_5.md`, copy in `docs/session_881_files/`): Pasadena 33, San Jose City 33, College of the Canyons 30, Shasta 29; worktree `synth`, branch `claude/missing-records-6-s880`, round `s880f`, batch `_missing_6`. The first helper keeps `official`, `claude/missing-records-5-s880`, round `s880e`. Both touch the batch list, the pinned counts and the leads file: settle the second one's conflict when the first has merged.
+- **CPL Pathways, every kind of control pressed on the live site** (`scratchpad/press/press.js NAME "#address" [width] [most]`, `PRE="College"` presses a control first; every send blocked): the front (13), Cerritos's page (22) and a Cerritos program (12) have no dead control and no page error. Running: the college's own side, a Riverside program, the Credentials list.
+- **Cañada's broken name** stands in `unified_courses_members.js`, `unified_courses_data.js` and `credential_reference_data.js`; four live pages looked at print it nowhere. A tidy for later, at the place the file is built (`kb/_text_repair.py` holds the one repair).
+
 ## NEWEST STATE, 374 (Dec 29, 06:35Z): 40th COMPACT, RE-GROUNDED; THE 13 ARE LIVE; THE DISPLAY STEP IS RUNNING
 
 - **Re-read after the 40th compact:** the rules, the shared page, four memories, blocks 368 to 373, the rulings of December 27 to 28, COBIx's newest comments (no blocker). Line on #3358: comment 8176874529.
