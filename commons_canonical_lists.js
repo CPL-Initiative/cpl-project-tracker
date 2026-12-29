@@ -279,7 +279,7 @@
       mission: "Local degree and certificate programs collected with their requirements and outcomes to support informed choices and completion throughout the system",
       canonical: "Not yet. Each college's own titles.",
       source: "COCI, the state's program inventory",
-      caption: "Active programs in COCI. Common subject is a hint from the TOP code.",
+      caption: "Programs active in COCI. Common subject is a hint from the TOP code.",
       relies: "Mapping a program's required courses and pathway, applying CPL credit toward a degree or certificate, attaching program outcomes, and comparing programs across colleges."
     },
     slos: {
@@ -394,7 +394,7 @@
       relies: "Giving a noncredit course its subject. The state keeps noncredit disciplines apart from credit ones."
     },
     held_codes: {
-      label: "Local subject codes with courses held",
+      label: "Local subject codes, held",
       readOnly: true,
       find: "Find a code, college or course title",
       canonical: "No. Each college's own codes.",
@@ -693,7 +693,7 @@
   function exhRename(row, title) {
     var p = row.pending;
     if (title === p.current) return exhKept(row);
-    if (exhNameTaken(row, title)) return { error: title + " is already in the reference. To join the two, use Correct an exhibit title." };
+    if (exhNameTaken(row, title)) return { error: title + " is already in the reference. To join the two, use Edit this title." };
     return { put: [{ course_id: CRED_PREFIX + p.current, field: CRED_TITLE, value: title, stamp: true }], shown: title };
   }
   function exhKept(row) {
@@ -1012,7 +1012,7 @@
   /* The registry file's own labels, in the page's words; "" leaves one out. Its words for a file or a run are left out of the values too. */
   var REG_LABEL = { "Entry-point link": "", "Entry-point link basis": "", "Registry sequence source": "", "Last reader check": "", "Recorded in": "", "PPM mapper host (registry sequence_host)": "Mapper host", "Host listed on the PPM member list": "Host on the member list",
     "On PPM member list (programmapper.org/ppm-schools, copied Oct 21, 2026)": "On the PPM member list", "Mapper access for COBI's reader": "Access for COBI's reader", "Reader note": "Note", "Active COCI programs at this college": "Active COCI programs",
-    "Issuer name variants in COBI": "Other names in COBI", "MAP exhibits naming this issuer": "MAP exhibits", "MAP exhibits naming this trainer": "MAP exhibits", "Adopting colleges (chatbox_credentials)": "Adopting colleges", "Record source": "Source" };
+    "Issuer name variants in COBI": "Other names in COBI", "MAP exhibits naming this issuer": "MAP exhibits", "MAP exhibits naming this trainer": "MAP exhibits", "Adopting colleges (chatbox_credentials)": "Adopting colleges" };
   function fromArrays(pack) {
     var L = pack.L || [];
     return (pack.R || []).map(function (r) {
@@ -5091,7 +5091,7 @@
         function () { said.textContent = "Copy was blocked. Select the prompt below and copy it."; });
     } else said.textContent = "Select the prompt below and copy it.";
   }
-  /* One press in the round. kind: accept (Confirm as it stands), change (Edit with the typed text), aside (Keep the
+  /* One press in the round. kind: accept (Confirm as is), change (Edit with the typed text), aside (Keep the
      current title, where the tab has it), hold, skip. */
   function assistAct(tab, kind, text, second) {
     var st = state.assist, m = st.members[st.i];

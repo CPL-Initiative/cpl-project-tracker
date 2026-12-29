@@ -143,17 +143,17 @@
     { id: "unblockcatalogs", name: "Unblock catalogs", short: "Unblock catalogs", phase: "1", start: "now", moves: true, status: "Assumption, start now", effects: ["speed"],
       get factor() { return F(catalogFactor(), 1); },
       get why() { return "The 705 programs behind those access holds (counted November 13) are treated as stalled" + (CATALOG_GAP > 0 ? ", " + Math.round(705 / CATALOG_GAP * 100) + "% of the " + fmt(CATALOG_GAP) + " programs active in COCI the latest gap census counts without a passing record" : "") + ". Unblocking lets them move at the same pace as the rest, about " + catalogFactor() + " times faster overall."; },
-      get source() { return "program_source_registry catalog access, database count November 15, 2026 (census checked November 8); the latest harvest gap census (" + (CATALOG_GAP > 0 ? fmt(CATALOG_GAP) : "TBA") + " programs active in COCI without a passing record); the Southwestern College scout of November 12, 2026 (firewall); the harvest lane's November 13 list of three colleges then waiting on a person (Los Medanos, Monterey Peninsula, and Los Angeles Valley; unparked since November 28)."; },
+      get source() { return "Source registry, catalog access, database count November 15, 2026 (census checked November 8); the latest harvest gap census (" + (CATALOG_GAP > 0 ? fmt(CATALOG_GAP) : "TBA") + " programs active in COCI without a passing record); the Southwestern College scout of November 12, 2026 (firewall); the harvest lane's November 13 list of three colleges then waiting on a person (Los Medanos, Monterey Peninsula, and Los Angeles Valley; unparked since November 28)."; },
       replaces: "Reading around site blocks, robots.txt rules, and user-agent refusals.",
       note: "This is an access assumption, not a partner feed. It moves the program-requirements date if the stalled share starts moving at the unblocked pace." },
     { id: "unblockoutlines", name: "Unblock course outlines", short: "Unblock course outlines", phase: "1", start: "now", factor: F(1, 1.09, 1.08), moves: true, status: "Assumption, start now", effects: ["speed"],
       get why() { return "The " + (OUTLINE_BLOCK ? fmt(OUTLINE_BLOCK.courses) : "TBA") + " courses behind a sign-in or a refused or unanswered outline system are treated as stalled. Unblocking lets them move at the same pace as the rest, about 1.09 times faster for SLOs and 1.08 times faster for objectives."; },
-      get source() { return "The COR still needed groups in kb/status/commons_data.json, from the program_source_registry course-outline fields as the course outline census filled them, and the live course counts (" + (OUTLINE_BLOCK ? fmt(OUTLINE_BLOCK.active) : "TBA") + " courses on programs active in COCI). " + blockWords(); },
+      get source() { return "COR still needed, from the source registry's course-outline fields, and the live course counts (" + (OUTLINE_BLOCK ? fmt(OUTLINE_BLOCK.active) : "TBA") + " courses on programs active in COCI). " + blockWords(); },
       replaces: "Collecting SLOs and objectives only where a public course outline of record (COR) or catalog page already opens.",
       note: "This moves the SLO and objectives dates. Phase 1 moves only if one of those collections is the last to finish." },
     { id: "comis", name: "COMIS Data Mart (public)", short: "COMIS", phase: "2", start: "2027-03-01", factor: F(1.1, 1), moves: true, status: "In progress", effects: ["speed", "cost", "integrity"],
       why: "An aggregate check against the Chancellor's Office file, not a replacement for the list itself.",
-      source: "Integrations registry, November 15, 2026 (#3326). The public Program Course File was loaded by hand (PR #3239); the scheduled fetch has not yet succeeded.",
+      source: "Integrations registry, November 15, 2026. The public Program Course File was loaded by hand; the scheduled fetch has not yet succeeded.",
       replaces: "Asking each college for its program-course lists.",
       note: "A census written 10:04 AM PT on November 13, 2026 named 1,699 programs active in COCI with no closed list in that file, about 30% of the gap that day. The census has not been rerun. That count is context for an assumption, not a measured time saved." },
     { id: "coci", name: "COCI full dataset (scheduled export)", short: "COCI", phase: "2", start: "2027-07-01", factor: F(1.4, 1), moves: true, status: "Not dated, the snapshot is live", effects: ["speed", "currency", "scalability"],
@@ -163,17 +163,17 @@
       note: "The v2 agreed plan already moved the COCI reload to Next. A scheduled export is the proposed step, not a dated commitment." },
     { id: "cvc", name: "CVC", short: "CVC", phase: "2", start: "2027-07-01", factor: F(1, 1), moves: false, status: "Not dated, parked", effects: ["currency"],
       why: "This mainly adds a new capability: linking to CVC courses from program pages. It is not assumed to speed the current collections.",
-      source: "API checklist: planned, parked until access is in place.", replaces: "A feed of exchange offerings and equivalencies. None is in the repo.",
+      source: "API checklist: planned, parked until access is in place.", replaces: "A feed of exchange offerings and equivalencies. None is on file.",
       note: "No remaining-work series is measured, so this lever does not move a collection date." },
     { id: "ppm", name: "Program Pathways Mapper", short: "PPM", phase: "2", start: "2027-07-01", factor: F(1.2, 1), moves: false, status: "Not dated", effects: ["speed", "scalability"],
       why: "Program maps would help us find and check program requirements a little faster.",
       source: "API checklist: planned. An access note was drafted October 17, 2026 and is not recorded as sent. Mapper hosts refuse automated reading.",
-      replaces: "Hand-collecting term-by-term program maps. Four maps are committed; 60 colleges are on the public member list copied October 21, 2026.",
+      replaces: "Hand-collecting term-by-term program maps. Four maps are on file; 60 colleges are on the public member list of October 21, 2026.",
       note: "This lever would change map collection, which has no 7-day pace, so it does not move the program-requirements date." },
     { id: "assist", name: "ASSIST", short: "ASSIST", phase: "2", start: "2027-07-01", factor: F(1, 1), moves: false, status: "Not dated", effects: ["integrity"],
       why: "This mainly adds transfer articulations alongside credit for prior learning. It is not assumed to speed the current collections.",
       source: "API checklist: planned. An institutional API key is needed and is not recorded as requested. The v2 agreed plan already moved ASSIST to Next.",
-      replaces: "A second signal for common courses and a CSU-transferable flag. No ASSIST harvest is in the repo today.",
+      replaces: "A second signal for common courses and a CSU-transferable flag. No ASSIST data is on file.",
       note: "No remaining-work series is measured, so this lever does not move a collection date." },
     { id: "cloud", name: "Common Cloud", short: "Cloud", phase: "3", start: "2028-07-01", factor: F(1, 1), moves: false, status: "Not dated, proposed", effects: ["currency", "governance", "scalability"],
       why: "This mainly adds real-time student totals and schedule data. It is not assumed to speed the current collections.",
@@ -181,7 +181,7 @@
       replaces: "Saved snapshots, once a lake feed is connected.", note: "No dated start, so this lever does not move a collection date." },
     { id: "lakes", name: "Chancellor's Office data lake", short: "Lakes", phase: "3", start: "2028-07-01", factor: F(1.1, 1), moves: false, status: "Not dated, proposed", effects: ["currency", "governance", "scalability"],
       why: "The data lakes would help fill gaps and confirm that our files agree.",
-      source: "Registry (#3326): co_data_lake is proposed (Chancellor's Office data lake and dataset APIs). Access has been asked for in #3310 and is not recorded as granted.",
+      source: "Integrations registry: the Chancellor's Office data lake and dataset APIs are proposed. Access has been asked for and is not recorded as granted.",
       replaces: "Saved snapshots: the July COCI copy and the one Fall 2025 COMIS course file.", note: "No dated start, so this lever does not move a collection date." },
     { id: "cms", name: "College CMS (curriculum system APIs)", short: "CMS", phase: "3", start: "2028-07-01", factor: F(1.5, 4), moves: false, status: "Not dated, proposed", effects: ["speed", "cost", "integrity", "currency"],
       why: "Reading outlines, SLOs, and objectives directly from the college curriculum system would be much faster than collecting them from public pages, and would help program requirements too.",
@@ -190,7 +190,7 @@
       note: "This would change SLO and objectives collection, which have no 7-day pace, so it does not move the program-requirements date." },
     { id: "cccstart", name: "CCCStart", short: "CCCStart", phase: "3", start: "2028-07-01", factor: F(1, 1), moves: false, status: "Not connected yet", effects: ["speed"],
       why: "This mainly adds major and student-population totals (no individual students). It is not assumed to speed the current collections.",
-      source: "Named for this clock on November 15, 2026. Not recorded as connected in the integrations registry (#3326).",
+      source: "Named for this clock on November 15, 2026. Not recorded as connected in the integrations registry.",
       replaces: "Colleges would not have a feed of which military students authorized a Joint Services Transcript request.",
       note: "Student-level data would flow to MAP, not COBI. This would mainly speed JST requests and CPL reach, not catalog collection, so it does not move the program-requirements date." },
     { id: "sis", name: "College SIS APIs", short: "College SIS", phase: "3", start: "2028-07-01", factor: F(1.1, 1), moves: false, status: "Not dated, not started", effects: ["governance", "scalability"],
@@ -896,12 +896,18 @@
         S.costs ? el("td", { text: spendLabel(dstr(b.day)) || "none recorded" }) : null]));
     });
     var heads = ["Day", "Programs newly complete", "Programs newly counted as collected", "Course student learning outcomes (SLOs) added", "Course objectives added", "Credential skills collected"].concat(S.costs ? ["Daily spend (a figure marked * has a note on that day)"] : []);
-    wrap.appendChild(el("details", { cls: "eta-daytable" }, [el("summary", { text: "The daily counts as a table" }),
+    wrap.appendChild(el("details", { cls: "eta-daytable" }, [el("summary", { text: "Daily counts table" }),
       el("div", { cls: "eta-scroll", role: "region", "aria-label": "Daily counts", tabindex: "0" }, [el("table", { cls: "eta-table" }, [
         el("thead", null, [el("tr", null, heads.map(function (h) { return el("th", { scope: "col", text: h }); }))]), tb])])]));
     return wrap;
   }
 
+  /* What a figure rests on is a method note: the figure's hover, and hidden text beside it for a screen reader (Sam, 2026-12-29,
+     r-microcopy-minimal-labels-sam-2026-12-29). `on` is the scope the face keeps. */
+  function figureCell(attrs, kids, on, how) {
+    var said = [on, how].filter(Boolean).join(" ");
+    return el("div", Object.assign({ cls: "eta-cell", title: how ? said : null }, attrs || {}), kids.concat([on ? el("p", { cls: "eta-note", text: on }) : null, how ? el("p", { cls: "eta-vh", text: how }) : null]));
+  }
   /* ── the full clock ── */
   function full(B, S, M, redraw) {
     var college = null, P = phase1(B, S, college);
@@ -916,7 +922,7 @@
       ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives." + outSentence(B)
       : "No partner or college feed has a start date yet, so this phase is not dated."]));
     var grid = el("div", { cls: "eta-grid" });
-    function cell(h, v, d, key) { grid.appendChild(el("div", { cls: "eta-cell", "data-cell": key }, [el("h4", { text: h }), el("p", { cls: "eta-v", text: v }), d ? el("p", { cls: "eta-note", text: d }) : null])); }
+    function cell(h, v, d, key) { grid.appendChild(figureCell({ "data-cell": key }, [el("h4", { text: h }), el("p", { cls: "eta-v", text: v })], "", d)); }
     if (S.phase === "1") {
       var other = freshState(); other.mode = S.mode === "soonest" ? "latest" : "soonest"; other.on = S.on; other.factors = S.factors; other.start = S.start; other.twoReads = S.twoReads;
       var Q = phase1(B, other, null), soon = S.mode === "soonest" ? P : Q, late = S.mode === "soonest" ? Q : P;
@@ -928,7 +934,6 @@
       cell("As of", longDate(B.asOf), "Daily program count, written " + (B.written ? pacific(B.written) : "on a date the file does not give") + ".", "asof");
     } else { cell("Soonest date", "Not dated"); cell("Latest date", "Not dated"); cell("As of", "Integrations registry" + (ST.integ && ST.integ.updated ? ", " + longDate(dnum(ST.integ.updated)) : "")); }
     sec.appendChild(grid);
-    if (S.phase === "1") sec.appendChild(el("p", { cls: "eta-p eta-eq", text: "Finish day = as-of day + what is left ÷ the average daily gain over 7 days, rounded up." }));
     if (S.phase === "1") sec.appendChild(progress(B, M));
     sec.appendChild(datasets(B, S, P));
     sec.appendChild(levers(B, S, redraw));
@@ -937,6 +942,7 @@
         el("li", null, [el("a", { href: PLAN_URL, target: "_blank", rel: "noopener", text: "The team's agreement, November 11, 2026" })]),
         el("li", null, [el("a", { href: BRIEF_URL, target: "_blank", rel: "noopener", text: "The clock's brief, November 15, 2026" })])])]));
     sec.appendChild(el("section", { cls: "eta-sub", "aria-labelledby": "eta-real-h" }, [el("h4", { id: "eta-real-h", text: "Basis of the dates" }),
+      S.phase === "1" ? el("p", { cls: "eta-p", text: "Finish day = as-of day + what is left ÷ the average daily gain over 7 days, rounded up." }) : null,
       el("p", { cls: "eta-p", text: "Counted: programs, course SLOs, course objectives and credential skills, each day the count runs." }),
       el("p", { cls: "eta-p", text: "Estimated: the stalled shares behind the two Unblock chips (counted November 13), and every connection's factor and start date" + (B.outMeasured.soonest && B.outMeasured.latest ? "." : ", and the SLO and objective rates until a week is measured.") }),
       el("p", { cls: "eta-p", text: "Gaps: a day with no count shows no bar, and the next bar holds its rise. Some public pages print no SLOs or objectives, so not every course may be reached. Daily counts are statewide only, so a college's date uses its share. AI account totals are pasted by hand (October 17 to November 15, 2026)." })]));
@@ -954,15 +960,15 @@
     var ov = (((M && M.overall) || {}).statewide || {}).mean, integ = {};
     ((ST.integ && ST.integ.integrations) || []).forEach(function (x) { integ[x.status] = (integ[x.status] || 0) + 1; });
     var tiles = [
-      [fmt(st.harvested) + " of " + fmt(st.colleges), "Colleges collected", "Program records are on file."],
-      [fmt(st.passing) + " of " + fmt(st.programs), "Program requirements passing", "Active, Teachout and Approved programs. The dates use programs active in COCI only (" + fmt(B.complete) + " of " + fmt(B.active) + ")."],
-      [typeof ov === "number" ? (Math.round(ov * 1000) / 10) + "%" : "TBA", "Overall completeness", "Average of catalog source, program requirements and learning outcomes."],
-      [fmt(B.slo.have) + " of " + fmt(B.slo.universe), "Course student learning outcomes (SLOs)", "Courses on programs active in COCI, " + liveDay(B) + "."],
-      [fmt(conf.strong || 0) + " strong, " + fmt(conf.partial || 0) + " partial, " + fmt(conf.limited || 0) + " limited", "Confidence", ((M && M.rule) || {}).confidence_card || ""],
-      [fmt(fr.fresh) + " fresh, " + fmt(fr.recent) + " recent, " + fmt(fr.stale) + " stale", "Collection freshness", "Fresh within " + rule.fresh + " days, recent within " + rule.recent + ", stale after."],
-      [["live", "in progress", "proposed", "not started"].map(function (k) { return fmt(integ[k] || 0) + " " + k; }).join(", "), "Integrations", ""]];
+      [fmt(st.harvested) + " of " + fmt(st.colleges), "Colleges collected", "", "Program records are on file."],
+      [fmt(st.passing) + " of " + fmt(st.programs), "Program requirements passing", "Active, Teachout and Approved programs", "The dates use programs active in COCI only (" + fmt(B.complete) + " of " + fmt(B.active) + ")."],
+      [typeof ov === "number" ? (Math.round(ov * 1000) / 10) + "%" : "TBA", "Overall completeness", "", "Average of catalog source, program requirements and learning outcomes."],
+      [fmt(B.slo.have) + " of " + fmt(B.slo.universe), "Course student learning outcomes (SLOs)", "Courses on programs active in COCI", "As of " + liveDay(B) + "."],
+      [fmt(conf.strong || 0) + " strong, " + fmt(conf.partial || 0) + " partial, " + fmt(conf.limited || 0) + " limited", "Confidence", "", ((M && M.rule) || {}).confidence_card || ""],
+      [fmt(fr.fresh) + " fresh, " + fmt(fr.recent) + " recent, " + fmt(fr.stale) + " stale", "Collection freshness", "", "Fresh within " + rule.fresh + " days, recent within " + rule.recent + ", stale after."],
+      [["live", "in progress", "proposed", "not started"].map(function (k) { return fmt(integ[k] || 0) + " " + k; }).join(", "), "Integrations", "", ""]];
     var g = el("div", { cls: "eta-tiles" });
-    tiles.forEach(function (t) { g.appendChild(el("div", { cls: "eta-cell" }, [el("p", { cls: "eta-v", text: t[0] }), el("h5", { text: t[1] }), t[2] ? el("p", { cls: "eta-note", text: t[2] }) : null])); });
+    tiles.forEach(function (t) { g.appendChild(figureCell(null, [el("p", { cls: "eta-v", text: t[0] }), el("h5", { text: t[1] })], t[2], t[3])); });
     var cost = st.cost_usd && st.passed_at_read ? "Read cost: " + usd(st.cost_usd / st.passed_at_read) + " a passing program (" + usd(st.cost_usd) + " over " + fmt(st.passed_at_read) + " programs at " + fmt(st.cost_receipts) + " colleges)." : "";
     return el("section", { cls: "eta-sub", "aria-labelledby": "eta-prog-h" }, [el("h4", { id: "eta-prog-h", text: "Progress so far" }), g,
       cost ? el("p", { cls: "eta-note", text: cost }) : null]);
@@ -1010,7 +1016,7 @@
     active.forEach(function (l) {
       box.appendChild(el("div", { cls: "eta-lever", "data-lever": l.id }, [el("h5", { text: l.name + ": " + l.status }),
         el("p", { cls: "eta-note", text: "Affects " + l.effects.join(", ") + ". " + (l.moves ? "If this lands by " + (S.start[l.id] === "now" ? longDate(B.asOf) : longDate(dnum(S.start[l.id]))) + "; a projection, not a partner commitment." : "Does not move this ETA.") }),
-        el("p", { cls: "eta-p", text: l.replaces + " Source: " + l.source + " " + l.note })]));
+        el("p", { cls: "eta-p", title: "Source: " + l.source, text: l.replaces + " " + l.note + " " }, [el("span", { cls: "eta-vh", text: "Source: " + l.source })])]));
     });
     return box;
   }
@@ -1146,6 +1152,7 @@
     ".eta-tip { display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:4px; z-index:6; width:min(280px, 80vw); padding:8px; background:var(--cmn-dialog); color:var(--cmn-ink-2); border:1px solid var(--cmn-line); border-radius:8px; font-size:.78rem; line-height:1.35; text-align:left; font-weight:400; }",
     ".eta-wide .eta-tip { width:min(340px, 86vw); }",
     ".eta-tipwrap:hover > .eta-tip, .eta-tipwrap:focus-within > .eta-tip { display:block; }",
+    ".eta-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }",
     ".eta-note { margin:0; font-size:.82rem; color:var(--cmn-ink-2); max-width:var(--cpl-measure,none); }",
     ".eta-center { text-align:center; }",
     ".eta-muted { color:var(--cmn-muted); }",
@@ -1210,7 +1217,7 @@
     ".eta-phases { display:flex; flex-wrap:wrap; gap:6px 14px; }",
     ".eta-callout { margin:0; padding:8px 12px; border-left:3px solid var(--cmn-accent); background:var(--cmn-page); color:var(--cmn-ink); max-width:var(--cpl-measure,none); }",
     ".eta-grid, .eta-tiles, .eta-strip { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; }",
-    ".eta-cell { display:grid; gap:2px; align-content:start; padding:8px 10px; border:1px solid var(--cmn-line-soft); border-radius:8px; }",
+    ".eta-cell { position:relative; display:grid; gap:2px; align-content:start; padding:8px 10px; border:1px solid var(--cmn-line-soft); border-radius:8px; }",
     ".eta-cell h4, .eta-cell h5 { font-size:.86rem; }",
     ".eta-cell p { margin:0; }",
     ".eta-v { font-family:var(--cmn-serif); font-size:1.15rem; color:var(--cmn-title); }",

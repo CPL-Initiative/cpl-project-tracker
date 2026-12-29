@@ -136,7 +136,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     check("⭐ signed out: the outcome is signed-out", out === "signed-out");
     check("⭐ signed out: the overlays ran", h.log.some((c) => c.url === "overlays"));
     check("⭐ signed out: no request reaches the proxy", proxyCalls(h.log).length === 0);
-    check("⭐ signed out: it says to sign in as a reviewer to rebuild the committed figures", /Sign in as a reviewer to rebuild the committed figures\./.test(h.R.STATE.note));
+    check("⭐ signed out: it says to sign in as a reviewer to rebuild the daily figures", /Sign in as a reviewer to rebuild the daily figures\./.test(h.R.STATE.note));
     check("signed out: never says rebuilding", !/Rebuilding/.test(said(h.log)));
   }
   {
@@ -162,7 +162,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     check("⭐ signed in: exactly one POST, to /trigger, with body {workflow:\"commons-data-main.yml\"}", posts.length === 1 && /\/trigger$/.test(posts[0].url) && posts[0].init.body === JSON.stringify({ workflow: "commons-data-main.yml" }));
     check("⭐ the POST carries the reviewer's bearer and no team phrase or secret", posts[0].init.headers.Authorization === "Bearer aaa.bbb.ccc" && !posts[0].init.headers["x-team-pass"] && !/secret/.test(posts[0].init.body));
     check("every status poll carries the reviewer's bearer", P.filter((c) => c.init.method === "GET").every((c) => c.init.headers.Authorization === "Bearer aaa.bbb.ccc"));
-    check("it says rebuilding while the run goes", /Rebuilding the committed figures on GitHub, started/.test(said(h.log)));
+    check("it says rebuilding while the run goes", /Rebuilding the daily figures, started .*: about 20 minutes\./.test(said(h.log)));
     check("⭐ the outcome is done once the run completes and newer files publish", out === "done");
     const busted = h.log.filter((c) => /\?v=/.test(c.url));
     check("⭐ cache-bust: the four files are read with ?v= and no-store after the run", ["kb/status/commons_data.json", "kb/status/commons.json", "kb/exhibits_review.json", "kb/status/priority_items.json"].every((f) => busted.some((c) => c.url.indexOf(f + "?v=") === 0 && c.init.cache === "no-store")));
@@ -182,7 +182,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     h.R.STATE.newest = "2026-12-06T16:40:00Z";
     const out = await h.R.run(h.ctx);
     check("⭐ a run already going (status read): no POST, so no second run", proxyCalls(h.log).every((c) => c.init.method !== "POST"));
-    check("already going: it says so and still shows the result", /already running/.test(said(h.log)) && out === "done");
+    check("already going: it says so and still shows the result", /A rebuild started .*\. New figures show here when it finishes\./.test(said(h.log)) && !/Rebuilding/.test(said(h.log)) && out === "done");
   }
   {
     const h = harness({ session: SESSION,
@@ -191,7 +191,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
       published: { "kb/status/commons.json": "2026-12-06T23:02:00Z" } });
     h.R.STATE.newest = "2026-12-06T16:40:00Z";
     await h.R.run(h.ctx);
-    check("⭐ the POST's already_running answer: one POST only, and the page says no second run was started", proxyCalls(h.log).filter((c) => c.init.method === "POST").length === 1 && /no second run was started/.test(said(h.log)));
+    check("⭐ the POST's already_running answer: one POST only, and the page names the run already going, never a second one", proxyCalls(h.log).filter((c) => c.init.method === "POST").length === 1 && /A rebuild started .*\. New figures show here when it finishes\./.test(said(h.log)) && !/Rebuilding/.test(said(h.log)));
   }
 
   // (4) the old worker
@@ -199,17 +199,17 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     const h = harness({ session: SESSION, status: [{ code: 405, body: undefined }], post: { body: { success: true, message: "Pipeline triggered successfully." } } });
     const out = await h.R.run(h.ctx);
     check("⭐ old worker (405 on the status route): no POST is sent, so the full dashboard never starts", out === "old-proxy" && proxyCalls(h.log).every((c) => c.init.method !== "POST"));
-    check("⭐ old worker: a plain message, never rebuilding", /needs the updated COBI proxy, which is not deployed yet/.test(h.R.STATE.note) && !/Rebuilding/.test(said(h.log)));
+    check("⭐ old worker: a plain message, never rebuilding", /cannot start a rebuild yet\. The daily figures rebuild on schedule\./.test(h.R.STATE.note) && !/Rebuilding/.test(said(h.log)));
   }
   {
     const h = harness({ session: SESSION, status: [{ body: { active: null, latest: null } }], post: { code: 400, body: { error: "Unknown workflow", code: "unknown-workflow" } } });
     const out = await h.R.run(h.ctx);
-    check("an unknown-workflow 400: the plain message, never rebuilding", out === "old-proxy" && /not deployed yet/.test(h.R.STATE.note) && !/Rebuilding/.test(said(h.log)));
+    check("an unknown-workflow 400: the plain message, never rebuilding", out === "old-proxy" && /cannot start a rebuild yet/.test(h.R.STATE.note) && !/Rebuilding/.test(said(h.log)));
   }
   {
     const h = harness({ session: SESSION, status: [{ body: { active: null, latest: null } }], post: { body: { success: true, message: "Pipeline triggered successfully." } } });
     const out = await h.R.run(h.ctx);
-    check("⭐ a success that names no workflow is never shown as a rebuild", out === "wrong-run" && !/Rebuilding/.test(said(h.log)) && /did not confirm the Commons rebuild/.test(h.R.STATE.note));
+    check("⭐ a success that names no workflow is never shown as a rebuild", out === "wrong-run" && !/Rebuilding/.test(said(h.log)) && /The rebuild was not confirmed\./.test(h.R.STATE.note));
   }
   {
     const h = harness({ session: SESSION, status: [{ code: 403, body: { error: "Sign in as a reviewer", code: "reviewer-only" } }] });
@@ -221,7 +221,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
       status: [{ body: { active: null, latest: null } }, { body: { active: null, latest: { id: 7, status: "completed", conclusion: "failure", created_at: "2026-12-06T23:00:02Z" } } }],
       post: { body: { success: true, workflow: "commons-data-main.yml", since: "2026-12-06T23:00:00Z" } } });
     const out = await h.R.run(h.ctx);
-    check("a failed run says so, reads no busted files and draws nothing again", out === "failed" && /without success \(failure\)/.test(h.R.STATE.note) && !h.log.some((c) => /\?v=/.test(c.url)) && !h.log.some((c) => c.url === "redraw"));
+    check("a failed run says so, reads no busted files and draws nothing again", out === "failed" && /The rebuild failed\. The daily figures did not change\./.test(h.R.STATE.note) && !h.log.some((c) => /\?v=/.test(c.url)) && !h.log.some((c) => c.url === "redraw"));
   }
 
   // (7) in College Collections' masthead, signed out
@@ -234,7 +234,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     check("⭐ the masthead shows no rebuilt date, and its line stays empty until Refresh has something to say (Sam, 2026-12-26: take off the last rebuilt date label)", p.line() === "" && !/Last rebuilt/.test(p.$(".ccol-head").textContent), p.line());
     const read = await p.since(() => p.press("#ccol-refresh"));
     check("⭐ signed out, a press reads the Priority List again, sends nothing to the proxy, and says to sign in as a reviewer", read.some((u) => /^kb\/status\/priority_items\.json/.test(u))
-      && !proxyCalls(p.log).length && /Live figures read again at .* PT\. Sign in as a reviewer to rebuild the committed figures\.$/.test(p.line()));
+      && !proxyCalls(p.log).length && /Live figures read at .* PT\. Sign in as a reviewer to rebuild the daily figures\.$/.test(p.line()));
     check("the lists are still drawn after a press, and the button is free again", p.d.querySelectorAll("#commons-root .ccol-tab").length >= 13 && p.$("#ccol-refresh") === b && !b.disabled);
     check("the keyboard waits on the line, since the button is off while it works", p.d.activeElement === p.$("#ccol-stamp"));
     const get = p.w.fetch;
@@ -261,7 +261,7 @@ const DONE = (created) => ({ active: null, latest: { id: 9, status: "completed",
     p = await masthead("#commons/lists/exhibits", { phrase: true, session: SESSION, during: async () => { await p.type("nurs"); box = p.box(); bar = p.$("#cmf-cview"); } });
     CC.go(p, "#commons/bar/colleges"); await CC.settle(120);
     const read = await p.since(() => p.press("#ccol-refresh"));
-    check("⭐ a finished rebuild says so", p.line() === "Rebuilt. The committed figures were read again.", p.line());
+    check("⭐ a finished rebuild says so", p.line() === "Rebuilt. These are the new figures.", p.line());
     check("⭐ it leaves the open list alone: what a person was typing stays in the same box", !!box && p.box() === box && box.value === "nurs");
     check("⭐ the Priority List's figures are read past the caches", read.some((u) => /^kb\/status\/priority_items\.json\?r=\d+$/.test(u)));
     check("the Collect bar over the lists draws again from fresh files", !!bar && !!p.$("#cmf-cview") && p.$("#cmf-cview") !== bar);

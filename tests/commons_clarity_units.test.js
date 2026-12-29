@@ -10,7 +10,7 @@
 //       the check read our saved records, not the college's catalog;
 //   (3) ⭐ each units program shows "Our lists add up to A; the catalog prints B" (Physical Therapist Assistant, 56
 //       against 65), in the cause list and in the program's own pane;
-//   (4) ⭐ "What would move it" names who acts, and a college with no correction rules of its own says so; the census's
+//   (4) ⭐ the next step names who acts, and a college with no correction rules of its own says so; the census's
 //       new words replace "the pipeline's reconcile steps";
 //   (6) ⭐ the award reads "Certificate of Achievement", and the size band "16S/24Q to fewer than 30S/45Q" reads as the
 //       state's band in words, never as the program's units.
@@ -147,7 +147,7 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
     gaps.some((g) => new RegExp("^Program requirements, units unequal at the database check of " + CHECK_RE + ": \\d+ programs?$").test(g)) && !gaps.some((g) => /\blive, /i.test(g)), gaps);
   const basis = txt(panel.querySelector("[data-census-basis]"));
   check("(2) the cause box says the check read our saved records and not the catalog",
-    new RegExp("From the database check of " + CHECK_RE).test(basis) && /saved program records/.test(basis) && /did not read the college's catalog again/.test(basis), basis);
+    new RegExp("^As of " + CHECK_RE + ", from our saved program records; the college's catalog was not read again\\.").test(basis), basis);
   const pta = panel.querySelector('ul.cdd-progs > li[data-cn="42987"]');
   check("(3) ⭐ Physical Therapist Assistant shows both figures in the cause list",
     txt(pta && pta.querySelector("[data-units]")) === "Our lists add up to 56 units; the catalog prints 65 units.", txt(pta));
@@ -155,8 +155,8 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   check("(3) a range reads as a range (Business, 18 to 19 against 18)",
     txt(bus && bus.querySelector("[data-units]")) === "Our lists add up to 18 to 19 units; the catalog prints 18 units.", txt(bus));
   const mv = txt(pta && pta.querySelector("[data-lever]"));
-  check("(4) ⭐ what would move it names who acts, in plain words",
-    /^What would move it: a team session writes correction rules from the catalog's own wording, then rescores the saved record \(free\)\./.test(mv) && !/pipeline|reconcile/.test(mv), mv);
+  check("(4) ⭐ the next step names who acts, in plain words",
+    /^Next step: a team session writes correction rules from the catalog's own wording, then rescores the saved record \(free\)\./.test(mv) && !/pipeline|reconcile/.test(mv), mv);
   check("(4) ⭐ and says the college has no correction rules of its own yet", /Sample Test College has no correction rules of its own on file yet\.$/.test(mv), mv);
   const busOf = txt(bus && bus.querySelector(".cdd-of"));
   check("(6) ⭐ the award reads alone, without the band", /^Certificate of Achievement; control number 20677$/.test(busOf), busOf);
@@ -171,9 +171,9 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   const pane = txt(b.d.querySelector("#cdd-panel"));
   check("(3) ⭐ the program pane shows both figures", /Units\s*Our lists add up to 56 units; the catalog prints 65 units\./.test(pane), pane.slice(0, 600));
   check("(1) the program pane names the cause as a program requirement",
-    new RegExp("Still to pass because\\s*Program requirements: units unequal at the database check of " + CHECK_RE).test(pane), pane.slice(0, 600));
+    new RegExp("Reason\\s*Program requirements: units unequal at the database check of " + CHECK_RE).test(pane), pane.slice(0, 600));
   check("(4) the program pane's lever names who acts and the missing rules",
-    /What would move it\s*A team session writes correction rules/.test(pane) && /Sample Test College has no correction rules of its own on file yet/.test(pane), pane.slice(0, 900));
+    /Next step\s*A team session writes correction rules/.test(pane) && /Sample Test College has no correction rules of its own on file yet/.test(pane), pane.slice(0, 900));
   const c = load("#collect/college/" + SLUG + "/program/20677", M2, { [SIDE]: SAMPLE_SIDE });
   await c.M.boot(); await settle();
   const pane2 = txt(c.d.querySelector("#cdd-panel"));

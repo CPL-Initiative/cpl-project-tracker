@@ -86,7 +86,7 @@
   }
   function loadedOn(M, c) { var n = outlineCounts(M, c); return n.slo > 0 || n.obj > 0; }
   /* A date-only "on" is read at noon UTC, so the Pacific day stays the day the note was written. */
-  function oldVerdict(q) { var bits = [q.on ? day(/^\d{4}-\d\d-\d\d$/.test(q.on) ? q.on + "T12:00:00Z" : q.on) : "", /^S\d+\w*$/.test(q.by || "") ? q.by : ""].filter(Boolean); return "loaded; old verdict to review" + (bits.length ? " (" + bits.join(", ") + ")" : ""); }   /* q.by shows only as a session id, never a person */
+  function oldVerdict(q) { return "loaded; old verdict to review" + (q.on ? " (" + day(/^\d{4}-\d\d-\d\d$/.test(q.on) ? q.on + "T12:00:00Z" : q.on) + ")" : ""); }   /* q.by is never drawn: a person's name or a session's number */
   function costPer(c) { return c.cost_usd != null && c.passed_at_read ? c.cost_usd / c.passed_at_read : null; }
   /* A stamp in Pacific time with its hour; a bare date (the SLO queue's "on") is a calendar day and is shown as one. */
   function when(v) {
@@ -435,7 +435,7 @@
   /* The SLO word says what is there: "not read yet" when the live read holds no SLO or objective course. */
   function sloWord(M, c) {
     var lo = ((liveOf(M, c) || {}).outcomes) || {};
-    return lo.slo_courses || lo.objective_courses ? "Course SLOs and objectives collected" : "Course SLOs and objectives: not read yet";
+    return lo.slo_courses || lo.objective_courses ? "Course SLOs and objectives" : "Course SLOs and objectives: not read yet";
   }
   function outcomeShares(M, c) {
     var lv = M ? liveOf(M, c) : null, lo = (lv && lv.outcomes) || {}, lc = (lv && lv.program_courses) || {};
@@ -711,7 +711,7 @@
   function leverSaid(lw, r, P, c) {
     if (!lw || !lw.what) return "";
     var none = r && CORRECTION_LEVERS[r.lever] && P && P.correction === false;
-    return "What would move it: " + lw.what + (lw.kind ? " (" + lw.kind + ")" : "") + "." +
+    return "Next step: " + lw.what + (lw.kind ? " (" + lw.kind + ")" : "") + "." +
       (none ? " " + c.name + " has no correction rules of its own on file yet." : "");
   }
   function tbaOf(M, k) { return (M.tba || {})[k] || ""; }
@@ -728,10 +728,10 @@
       pr.num = P.passing; pr.den = P.programs; pr.value = v == null ? "None listed" : Math.round(v * 100) + "%";
       pr.note = fmt(P.passing) + " of " + fmt(P.programs) + (P.live ? " programs active in COCI pass" + (P.at ? ", as of " + when(P.at.slice(0, 10)) : "") : " listed programs pass");
       /* The figures above the causes share the causes' base; the capture's own counts follow under their own label. */
-      pr.lines = (P.live ? [["Programs active in COCI", fmt(P.programs)], ["Passing", fmt(P.passing)], ["Still to pass", fmt(P.gap)]]
-        : [["Passing, of the listed programs", fmt(P.passing)], ["Still to pass, of the listed programs", fmt(P.gap)]])
-        .concat([["Listed (Active, Teachout and Approved)", fmt(c.programs)], c.listed_closed != null ? ["With a closed course list", fmt(c.listed_closed)] : null,
-        c.found != null ? ["Program pages found", fmt(c.found)] : null, c.extracted != null ? ["Program records read", fmt(c.extracted)] : null].filter(Boolean));
+      var on = P.live ? " (gap census database count)" : " (committed captures)";
+      pr.lines = (P.live ? [[["Programs active in COCI", on], fmt(P.programs)]] : []).concat([[["Passing now", on], fmt(P.passing)], [["Still to pass", on], fmt(P.gap)]])
+        .concat([[["Listed", " by the capture", " (Active, Teachout and Approved)"], fmt(c.programs)], c.listed_closed != null ? [["With a closed course list", " (the capture)"], fmt(c.listed_closed)] : null,
+        c.found != null ? ["Programs whose page the capture found", fmt(c.found)] : null, c.extracted != null ? [["Records extracted", " (the capture; a reread can add some)"], fmt(c.extracted)] : null].filter(Boolean));
       var CC = causesOf(c);
       pr.causes = Object.keys(CC).sort(function (a, b) { return CC[b] - CC[a] || a.localeCompare(b); })
         .map(function (k) { return [causeSaid(M, k, c), CC[k], k]; });
@@ -873,9 +873,16 @@
   }
   /* A value that is a figure ("144", "$3.83", "67%", "40 minutes") never breaks inside itself (S648). */
   var FIGURE = /^\$?[\d,.]+%?( (seconds|minutes))?$/;
+  /* A label is a string, or [the words on the page, its method note, any more words on the page]: the note is the label's hover and
+     hidden text, so the whole label stays the one kb/cdc_data_dictionary.json defines (Sam, 2026-12-29: method notes behind a hover). */
+  function dt(l) {
+    if (typeof l === "string") return el("dt", { text: l });
+    return el("dt", { title: l.join("") }, [l[0], el("span", { cls: "cdd-sr", text: l[1] }), l[2] || ""]);
+  }
+  /* A value may carry its method note as a third entry: the value's hover and hidden text. */
   function dl(lines) {
     return el("dl", { cls: "cdd-dl" }, [].concat.apply([], lines.map(function (l) {
-      return [el("dt", { text: l[0] }), el("dd", { cls: FIGURE.test(String(l[1] == null ? "" : l[1]).trim()) ? "cdd-ddn" : null, text: l[1] })];
+      return [dt(l[0]), l[2] ? el("dd", { title: l[2] }, [l[1], el("span", { cls: "cdd-sr", text: ". " + l[2] })]) : el("dd", { cls: FIGURE.test(String(l[1] == null ? "" : l[1]).trim()) ? "cdd-ddn" : null, text: l[1] })];
     })));
   }
   /* Every link on the page opens its content in the side panel (Sam, in session, S649, reversing #3257's links that
@@ -1073,7 +1080,7 @@
   function subjCourses(c, subj, sid) {
     var D = DRILL[c.name], st = drillOpen(c);
     if (!D || D.state === "loading") return [el("p", { cls: "cdd-of", role: "status", text: "Reading the course outlines." })];
-    if (D.state === "error") return [el("p", { cls: "cdd-state", text: "The course outlines could not be read (" + D.why + "). The counts above stand; open the subject again to retry." })];
+    if (D.state === "error") return [el("p", { cls: "cdd-state", text: "The course outlines could not be read. Open the subject again to retry." })];
     var cos = D.bySubj[subj] || [];
     if (!cos.length) return [el("p", { cls: "cdd-of", "data-drill-empty": "subject", text: "No " + subj + " course has collected SLO or objective text in the live table yet." })];
     return [el("ul", { cls: "cdd-drill" }, cos.map(function (co, j) {
@@ -1134,7 +1141,7 @@
     var P = c.programs_file ? PROGS[c.programs_file] : null, body;
     if (!c.programs_file) body = el("p", { cls: "cdd-of", text: "No program list on file." });
     else if (!P || P.state === "loading") body = el("p", { cls: "cdd-of", role: "status", text: "Reading the programs." });
-    else if (P.state === "error") body = el("p", { cls: "cdd-state", text: "The program list could not be read (" + c.programs_file + "). The count above stands." });
+    else if (P.state === "error") body = el("p", { cls: "cdd-state", text: "The program list could not be read. Reload to try again." });
     else {
       var rows = P.rows.filter(function (r) { return r.cause === k; });
       body = rows.length ? el("ul", { cls: "cdd-progs" }, rows.map(function (r) {
@@ -1146,7 +1153,7 @@
           us ? el("span", { cls: "cdd-of cdd-units", "data-units": "true", text: us }) : null,
           band ? el("span", { cls: "cdd-of", "data-band": "true", text: band }) : null,
           mv ? el("span", { cls: "cdd-of", "data-lever": r.lever || "", text: mv }) : null]);
-      })) : el("p", { cls: "cdd-of", text: "The program list holds none for this cause; the list and the count were built on different days." });
+      })) : el("p", { cls: "cdd-of", text: "No program is listed: the count and the list are from different days." });
     }
     return el("section", { cls: "cdd-cprogs", id: "cdd-cprogs", "aria-labelledby": "cdd-cprogs-h", "data-cause-programs": k }, [head, body]);
   }
@@ -1164,7 +1171,13 @@
     if (d.liveStamp !== undefined) out.push(stampLine(d.liveStamp, now));
     return out;
   }
-  function tba(reason) { return el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), reason || ""]); }
+  /* A figure not on file says TBA. Why the file does not hold it is a method note, so it is the line's hover and hidden text; a read
+     that failed says so on the page. */
+  function tba(reason, M) {
+    var T = (M || {}).tba || {}, note = !!reason && Object.keys(T).some(function (k) { return T[k] === reason; });
+    return note ? el("p", { cls: "cdd-tbaline", title: "TBA. " + reason }, [el("strong", { text: "TBA" }), el("span", { cls: "cdd-sr", text: ". " + reason })])
+      : el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), reason || ""]);
+  }
   /* A dataset read from more than one source: each part's lines, link and stamp together, and the disagreement. */
   function parts(d, now, c) {
     var out = (d.parts || []).map(function (p) {
@@ -1180,7 +1193,7 @@
   function detail(M, c, now) {
     var cards = datasets(M, c).filter(function (d) { return d.held; }).map(function (d) {
       return el("section", { cls: "cdd-card", "data-ds": d.key, "aria-label": d.label }, [el("h4", { text: d.label }),
-        d.den != null ? bar(d) : d.basis && d.tba ? tba(d.tba) : null, d.state ? el("p", { cls: "cdd-state", text: d.state }) : null,
+        d.den != null ? bar(d) : d.basis && d.tba ? tba(d.tba, M) : null, d.state ? el("p", { cls: "cdd-state", text: d.state }) : null,
         d.state && d.note ? el("p", { cls: "cdd-of", text: d.note }) : null,
         d.lines && d.lines.length ? dl(d.lines) : null,
         d.causes && d.causes.length ? causeTable(d, c, false) : null, d.fails ? d.fails : null]
@@ -1205,7 +1218,7 @@
       var cp = costPer(c);
       cards.push(el("section", { cls: "cdd-card", "data-ds": "cost", "aria-label": "Read cost" }, [el("h4", { text: "Read cost" }),
         dl([["Cost of the last read", "$" + Number(c.cost_usd).toFixed(2)], cp == null ? null : ["Per passing program", "$" + cp.toFixed(3)],
-          c.read_seconds != null ? ["Page-finding time", minutes(c.read_seconds)] : null].filter(Boolean))]));
+          c.read_seconds != null ? [["Page-finding time", " (the capture, before the paid read)"], minutes(c.read_seconds)] : null].filter(Boolean))]));
     }
     var G = gaps(M, c);
     var openP = el("button", { type: "button", cls: "cmn-word", "data-panel-open": String(c.id), "aria-label": "All details: " + c.name, text: "All details" });
@@ -1377,7 +1390,7 @@
         kids: [dl([["Award", awardName(r.award) || "TBA"], awardBand(r.award) ? ["The state's size band", awardBand(r.award)] : null, ["Control number", r.cn],
           ["Reason", "Program requirements: " + causeSaid(M, r.cause, c).replace(/^./, function (x) { return x.toLowerCase(); })],
           unitsSaid(r) ? ["Units", unitsSaid(r)] : null,
-          lw.what ? ["Next step", leverSaid(lw, r, P, c).replace(/^What would move it: /, "").replace(/^./, function (x) { return x.toUpperCase(); })] : null, ["Matched page", r.url || "No catalog page found"]].filter(Boolean)),
+          lw.what ? ["Next step", leverSaid(lw, r, P, c).replace(/^Next step: /, "").replace(/^./, function (x) { return x.toUpperCase(); })] : null, ["Matched page", r.url || "No catalog page found"]].filter(Boolean)),
           r.url ? el("p", { cls: "cdd-of", text: "Matched by title and award. A match can be wrong." }) : null].filter(Boolean) };
     }
     if (p.k === "slos" || p.k === "plos") return outcomesPane(M, c, p.k);
@@ -1404,7 +1417,7 @@
       else if (!cs || !(cs.by_subject || []).length) kids.push(el("p", { cls: "cdd-of", text: "No course outlines read yet." }));
       else {
         kids.push(el("p", { cls: "cdd-of", text: fmt(cs.slo_courses) + " courses with SLOs and " + fmt(cs.objective_courses) + " with objectives, read " + (cs.read_at ? when(cs.read_at) : "on a date the file does not give") + "." }));
-        kids.push(el("p", { cls: "cdd-of", "data-subject-note": "true", text: "Counts every course, on an active program or not, so it can differ from the figure above." }));
+        kids.push(el("p", { cls: "cdd-of", "data-subject-note": "true", text: "Counts every course, on a program active in COCI or not, so it can differ from the figure above." }));
         kids.push(el("div", { cls: "cdd-wrap", role: "region", "aria-label": "SLO and objective courses by subject", tabindex: "0" }, [el("table", { cls: "cdd-causes cdd-subj" }, [
           el("caption", { text: "Courses by subject" }),
           el("thead", null, [el("tr", null, [el("th", { scope: "col", text: "Subject" }), el("th", { scope: "col", cls: "cdd-num", text: "With student learning outcomes (SLOs)" }), el("th", { scope: "col", cls: "cdd-num", text: "With objectives" })])]),
@@ -1481,7 +1494,7 @@
     /* Closed (Sam, 2026-11-29, S755): the COR routes at #collect/outlines-blocked replace the hand-hunt. Collapsed and
        still reachable; an address naming one of its courses opens it. */
     var hd = el("details", { cls: "cdd-closed", "data-closed-note": "outline-hunt" }, [
-      el("summary", { text: "Course outlines to find by hand (November 23): closed" }),
+      el("summary", { text: "Outline hand-hunt: closed" }),
       el("p", { cls: "cdd-src", text: "Closed November 29, 2026. COR still needed replaces it." }), huntSection()]);
     if (S.pane && S.pane.k === "outline") hd.open = true;
     sec.appendChild(hd);
@@ -1528,12 +1541,12 @@
           el("span", { cls: "cdd-dist cdd-hunt-have", "data-hunt-have": huntKey(r), text: huntHave(r) })]),
         el("td", { "data-label": "M-ID" }, [el("span", { text: r.mid }), el("span", { cls: "cdd-of", text: r.mid_title || "" })]),
         el("td", { "data-label": "Districts that teach it", cls: "cdd-num", text: fmt(r.districts) }),
-        el("td", { "data-label": "Why this one", cls: "cdd-of", text: String(r.why || "").charAt(0).toUpperCase() + String(r.why || "").slice(1) + (r.college_read ? "" : "; the reader has not read this college yet") })]);
+        el("td", { "data-label": "Reason", cls: "cdd-of", text: String(r.why || "").charAt(0).toUpperCase() + String(r.why || "").slice(1) + (r.college_read ? "" : "; the reader has not read this college yet") })]);
     }));
     var table = el("table", { cls: "cdd-table", id: "cdd-hunt-table" }, [
       el("caption", { cls: "cdd-sr", text: "The course outlines to find by hand, most useful first: the course, its M-ID, the districts that teach it, and why it is on the list" }),
       el("colgroup", null, [el("col", { cls: "cdd-c-hr" }), el("col", { cls: "cdd-c-hc" }), el("col", { cls: "cdd-c-hm" }), el("col", { cls: "cdd-c-hd" }), el("col", { cls: "cdd-c-hw" })]),
-      el("thead", null, [el("tr", null, ["Rank", "Course to find", "M-ID", "Districts that teach it", "Why this one"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
+      el("thead", null, [el("tr", null, ["Rank", "Course to find", "M-ID", "Districts that teach it", "Reason"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
     sec.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": "Course outlines to find by hand", tabindex: "0" }, [table]));
     huntSummary();
     return sec;
@@ -1600,7 +1613,7 @@
       carry ? el("p", { cls: "cdd-of", role: "status", "data-carried": "", text: carry }) : null,
       dl([["M-ID", r.mid + (r.mid_title ? ", " + r.mid_title : "")], ["Districts that teach it", fmt(r.districts)],
         ["Districts whose outlines print its outcomes", fmt(r.districts_with_text)],
-        ["Why this one", String(r.why || "").charAt(0).toUpperCase() + String(r.why || "").slice(1) + "."],
+        ["Reason", String(r.why || "").charAt(0).toUpperCase() + String(r.why || "").slice(1) + "."],
         ["Our reader", r.college_read ? "Read " + r.college + "'s outlines and found no outcome text for this course." : "Has not read " + r.college + "'s outlines yet."]])
     ].filter(Boolean);
     var HO = window.CPL_HANDOVER;
@@ -1692,7 +1705,7 @@
         + " local courses in all; " + (b.still_taught_total != null ? fmt(b.still_taught_total) + " of them are still taught, and only those are hunted. " : "")
         + "Send the PDF to COBI in your Grok Bot chat." }));
     }
-    if (b.open) sec.appendChild(teamFiles("Where a session files it", b.file_in || "kb/hand_filed_catalogs/outlines"));
+    if (b.open) sec.appendChild(teamFiles("Folder", b.file_in || "kb/hand_filed_catalogs/outlines"));
     var ul = el("ul", { cls: "cdd-todo-list" });
     open.forEach(function (c) {
       /* Sam, 2026-11-20: an outline or catalog address here is a link that opens in a new tab. It is his exception to
@@ -1775,13 +1788,13 @@
           el("td", { "data-label": "Courses on programs active in COCI", cls: "cdd-num", text: r.courses == null ? "TBA" : fmt(r.courses) }),
           el("td", { "data-label": "Courses with SLOs", cls: "cdd-num", text: fmt(r.slo) }),
           el("td", { "data-label": "Courses with objectives", cls: "cdd-num", text: fmt(r.obj) }),
-          el("td", { "data-label": "What is known", cls: "cdd-of" }, [what, r.url && isHttp(r.url) ? el("span", { cls: "cdd-dist", text: r.url }) : null,
+          el("td", { "data-label": "Status", cls: "cdd-of" }, [what, r.url && isHttp(r.url) ? el("span", { cls: "cdd-dist", text: r.url }) : null,
             hw ? el("span", { cls: "cdd-dsword" }, [hw]) : null])]);
       }));
       var table = el("table", { cls: "cdd-table cdd-cor-table" }, [
-        el("caption", { cls: "cdd-sr", text: g.title + ": each college, its courses on programs active in COCI, its courses with SLOs and with objectives, and what is known" }),
+        el("caption", { cls: "cdd-sr", text: g.title + ": each college, its courses on programs active in COCI, its courses with SLOs and with objectives, and its status" }),
         el("colgroup", null, [el("col", { cls: "cdd-c-cc" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cw" })]),
-        el("thead", null, [el("tr", null, ["College", "Courses on programs active in COCI", "Courses with SLOs", "Courses with objectives", "What is known"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
+        el("thead", null, [el("tr", null, ["College", "Courses on programs active in COCI", "Courses with SLOs", "Courses with objectives", "Status"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
       gs.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": g.title, tabindex: "0" }, [table]));
       sec.appendChild(gs);
     });
@@ -1791,7 +1804,7 @@
     /* The November 20 hand-hunt, closed (Sam, 2026-11-29): one line, collapsed, still reachable. */
     var todo = blockedTodo(M);
     sec.appendChild(el("details", { cls: "cdd-closed", "data-closed-note": "hand-hunt" }, [
-      el("summary", { text: "The November 20 outline hand-hunt: closed" }),
+      el("summary", { text: "Outline hand-hunt: closed" }),
       el("p", { cls: "cdd-src", text: "Closed November 29, 2026. The routes above replace it." })].concat(todo ? [todo] : [])));
     return sec;
   }
@@ -1836,7 +1849,7 @@
         if (d.den != null) kids.push(bar(d));
         if (d.state) kids.push(el("p", { cls: "cdd-state", text: d.state }));
         if (d.state && d.note) kids.push(el("p", { cls: "cdd-of", text: d.note }));
-        if (d.den == null && d.tba) kids.push(tba(d.tba));
+        if (d.den == null && d.tba) kids.push(tba(d.tba, M));
         if (d.lines && d.lines.length) kids.push(dl(d.lines));
         if (d.causes && d.causes.length) kids.push(causeTable(d, c, true));
         if (d.fails) kids.push(d.fails);
@@ -1859,14 +1872,15 @@
     var dates = [["Last read", c.read_at ? when(c.read_at) + (c.read_kind === "capture_preview" ? " (on a pull request branch)" : "") : "Not yet"],
       ["Last spot-checked", sp && sp.checked_at ? when(sp.checked_at) : "Not yet"],
       ["Last scouted", c.scout && c.scout.checked_at ? when(c.scout.checked_at) : "Not yet"]];
-    out.push(section("Dates", [dl(dates), el("p", { cls: "cdd-src", "data-team": "dates", text: "For the team: last loaded, TBA. " + tbaOf(M, "loaded") })]));
+    out.push(section("Dates", [dl(dates), el("p", { cls: "cdd-src", "data-team": "dates", title: tbaOf(M, "loaded") || null }, ["For the team: last loaded, TBA", el("span", { cls: "cdd-sr", text: ". " + tbaOf(M, "loaded") })])]));
     var G = gaps(M, c);
     out.push(section("Known gaps and barriers", [G.length ? el("ul", { cls: "cdd-gaps" }, G.map(function (g) { return el("li", { text: g }); }))
       : el("p", { cls: "cdd-of", text: c.harvested ? "None on file." : "Not collected yet." })]));
     /* The asks are the MAP team's and COBIx's work, never the college's (Sam, Nov 13, #3229: "steer away from anything
        that could be construed as an expectation to do double work"). */
     var A = asks(M, c);
-    out.push(section("Team asks", [el("p", { cls: "cdd-src", "data-team": "asks", text: "For the MAP team and COBI, not the college." }),
+    var why = tbaOf(M, "owners");   /* why an owner reads TBA: the line's hover, and hidden text for a screen reader */
+    out.push(section("Team asks", [el("p", { cls: "cdd-src", "data-team": "asks", title: why || null }, ["For the MAP team and COBI, not the college.", why ? el("span", { cls: "cdd-sr", text: " " + why }) : null]),
       A.length ? el("ul", { cls: "cdd-gaps" }, A.map(function (a) {
         return el("li", null, [el("span", { cls: "cdd-ask", text: a.text }), el("span", { cls: "cdd-of", text: a.detail + (a.owner ? ". Owner: " + a.owner : ". Owner: TBA") })]);
       })) : el("p", { cls: "cdd-of", text: "None on file." })]));
@@ -1874,7 +1888,7 @@
       var cp = costPer(c);
       out.push(section("Cost and run", [dl([["Cost of the last read", "$" + Number(c.cost_usd).toFixed(2)], cp == null ? null : ["Per passing program at read time", "$" + cp.toFixed(3)],
         c.run ? ["Actions run of the paid read", String(c.run)] : null,
-        c.read_seconds != null ? ["Page-finding time", minutes(c.read_seconds)] : null].filter(Boolean))]));
+        c.read_seconds != null ? [["Page-finding time", " (the capture, before the paid read)"], minutes(c.read_seconds)] : null].filter(Boolean))]));
     }
     /* Each source opens in this panel (S649); the capture's folder is what the capture holds, never a GitHub page. */
     var src = sourceWords(c).concat(SOURCE_KEYS.filter(function (k) { return sourceOf(M, c, k); }).map(function (k) { return paneWord(sourceOf(M, c, k).word, { k: "source", a: k }, c.id); }));
@@ -2653,7 +2667,7 @@
       return M;
     }, function (e) {
       cache = null;
-      root.textContent = "The " + TITLE + " could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.";
+      root.textContent = TITLE + " could not be read. Reload to try again.";
       return null;
     });
   }
@@ -2672,7 +2686,7 @@
     ".cdd-stamp { margin:0; color:var(--cmn-ink-2); background:var(--cmn-surface); border:1px solid var(--cmn-line); border-left:4px solid var(--cmn-gold); border-radius:12px; padding:12px 16px; max-width:var(--cpl-measure,none); }",
     ".cdd-stamp strong { color:var(--cmn-heading); }",
     ".cdd-tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap:12px; }",
-    ".cdd-tile { all:unset; box-sizing:border-box; display:flex; flex-direction:column; gap:2px; min-width:0; padding:12px 14px; background:var(--cmn-surface); border:1px solid var(--cmn-line); border-left:3px solid var(--cmn-line); border-radius:0 10px 10px 0; color:var(--cmn-ink); font-family:inherit; }",
+    ".cdd-tile { all:unset; position:relative; box-sizing:border-box; display:flex; flex-direction:column; gap:2px; min-width:0; padding:12px 14px; background:var(--cmn-surface); border:1px solid var(--cmn-line); border-left:3px solid var(--cmn-line); border-radius:0 10px 10px 0; color:var(--cmn-ink); font-family:inherit; }",
     "button.cdd-tile { cursor:pointer; }",
     "button.cdd-tile .cdd-l { color:var(--cmn-link); text-decoration:underline; text-underline-offset:3px; }",
     "button.cdd-tile:hover .cdd-l { color:var(--cmn-heading); }",

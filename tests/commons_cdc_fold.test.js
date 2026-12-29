@@ -81,7 +81,7 @@ async function go(x, hash) { x.w.location.hash = hash; x.w.dispatchEvent(new x.w
   check("(F1) ⭐ each figure in the bar is commons_data.js's own tile value", kept.length > 9 && !off.length, off.map((t) => t.l + ": " + shown[t.l] + " vs " + value(t)).join("; "));
   check("(F1) the page and the test read one clock, so no capture changes age between the draw and the compare", x.w.Date.now() === NOW && new x.w.Date().getTime() === NOW, String(x.w.Date.now()));
   const act = T.filter((t) => t.l === "Programs active in COCI complete")[0], phead = txt(y.querySelector("#cmf-cview-programs .cmf-headline"));
-  check("(F1) programs active in COCI complete is drawn once, in the Programs tab's headline", !!act && !(act.l in shown) && phead.indexOf("; " + act.v.split(" of ")[0] + " of ") > 0 && / complete$/.test(phead), (act && act.v) + " | " + phead);
+  check("(F1) programs active in COCI complete is drawn once, in the Programs tab's headline", !!act && !(act.l in shown) && phead.indexOf("; " + act.v.split(" of ")[0] + " complete") > 0 && / complete$/.test(phead), (act && act.v) + " | " + phead);
   check("(F1) ⭐ the figures no card's mission fits stay in the bar", ["Confidence", "Overall completeness", "Read cost per passing program"].every((l) => l in shown), Object.keys(shown).join(" | "));
   check("(F1) ⭐ and the seven the old Commons cards carried stand in it, now that those cards are gone", ["Collected", "Program requirements passing", "Programs still to pass", "Collection freshness", "Student learning outcome (SLO) read waiting", "APIs connected"].every((l) => l in shown)
     && Object.keys(shown).some((l) => /^Colleges with collected student learning outcomes/.test(l)), Object.keys(shown).join(" | "));

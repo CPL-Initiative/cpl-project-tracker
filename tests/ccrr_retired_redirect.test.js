@@ -109,7 +109,7 @@ function pressed(d, label) {
   m.d.querySelector(".ccol-curate").click();
   await settle();
   check("painting Curate does not open a confirm dialog", m.confirms.length === confirmsBefore);
-  const ok = Array.prototype.filter.call(m.d.querySelectorAll(".ccol-side button"), function (b) { return b.textContent.trim() === "Confirm as it stands"; })[0];
+  const ok = Array.prototype.filter.call(m.d.querySelectorAll(".ccol-side button"), function (b) { return b.textContent.trim() === "Confirm as is"; })[0];
   ok.click();
   await settle();
   const saved = m.writes.filter(function (w) { return /cr_reference_decisions/.test(w.url); })[0];

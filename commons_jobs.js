@@ -202,7 +202,7 @@
       return { ruling: ruling, to: [], ids: list.map(function (c) { return c.id; }), conf: Math.round(list.reduce(function (n, c) { return n + c.conf; }, 0) / list.length), why: why };
     }
     if (first.length) reads.push(read("first", first, "The next re-mint waits on " + (first.length === 1 ? "it" : "them") + ". Full credit"));
-    if (rest.some(function (c) { return !c.first; })) reads.push(read("all", rest, "Part credit, as a confirm of many courses at once"));
+    if (rest.some(function (c) { return !c.first; })) reads.push(read("all", rest, "Part credit"));
     return reads.length ? Object.assign({}, item, { all: open, part: some, reads: reads, conf: reads[0].conf, open: open.filter(function (c) { return c.first || !some[c.id]; }) }) : null;
   }
   function confirmSaid(item, ans, name) {

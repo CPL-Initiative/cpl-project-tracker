@@ -2465,8 +2465,9 @@
       var box = document.getElementById("cmf-cview-" + t[0]);
       if (!box) return;
       box.textContent = "";
-      /* Each tab leads with its own h3, so a check's h4 follows one (the bar's h2 is the head line). */
-      box.appendChild(el("h3", { cls: "cmf-cview-ph", text: t[1] }));
+      /* Each tab leads with its own h3, so a check's h4 follows one (the bar's h2 is the head line). The tab above it already
+         shows the word, so the heading is for a screen reader alone. */
+      box.appendChild(el("h3", { cls: "cmf-vh cmf-cview-ph", text: t[1] }));
       flat(P[t[0]]).filter(Boolean).forEach(function (n) { box.appendChild(n); });
     });
   }
@@ -2790,7 +2791,6 @@
     /* Rows take their content's height and the panel scrolls: an auto row let a table's scroll region (whose least
        height is 0) shrink to nothing once the lines above it filled the panel, and the Sources table never showed. */
     ".cmf-cview-panel { flex:1 1 auto; min-height:0; overflow-y:auto; display:grid; grid-auto-rows:max-content; gap:10px; align-content:start; padding:4px 2px 8px; }",
-    ".cmf-cview-ph { margin:0; font-size:1rem; font-family:inherit; color:var(--cmn-heading); }",
     ".cmf-cview-panel:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
     ".cmf-cview-panel p, .cmf-cview-panel ul { margin:0; max-width:var(--cpl-measure,none); }",
     ".cmf-cview-scroll { max-width:100%; overflow-x:auto; border:1px solid var(--cmn-line); border-radius:8px; background:var(--cmn-surface); }",

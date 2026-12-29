@@ -37,8 +37,9 @@
   }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
   function classWord(D, k) { return ((D.classes || {})[k] || {}).word || k; }
-  /* The class word inside a sentence: its first letter lowered, so "Aggregate, not PII" keeps its PII. */
-  function classLower(D, k) { var w = classWord(D, k); return w.charAt(0).toLowerCase() + w.slice(1); }
+  /* Words inside a sentence: the first letter lowered, so "Aggregate, not PII" keeps its PII; an acronym (COMIS, C-ID) keeps its capitals. */
+  function lower(s) { s = String(s || ""); return /^[A-Z]-?[A-Z]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
+  function classLower(D, k) { return lower(classWord(D, k)); }
   function classDef(D, k) { return ((D.classes || {})[k] || {}).definition || ""; }
   /* The join keys whose other side is not public: the ones where a public record meets one that is not. */
   function notPublicKeys(D) { return (D.join_keys || []).filter(function (j) { return j.other_class !== "public"; }); }
@@ -103,8 +104,7 @@
       el("h4", { text: "Links to data that is not public" }),
       el("ul", { cls: "cdc-sw-joins" }, used.map(function (id) {
         var j = keyOf(D, id);
-        return j ? el("li", { "data-join": id, text: j.name + ": joins " + j.public_side.charAt(0).toLowerCase() + j.public_side.slice(1) + " to " +
-          j.other_side.charAt(0).toLowerCase() + j.other_side.slice(1) + " (" + classLower(D, j.other_class) + ")." }) : null;
+        return j ? el("li", { "data-join": id, text: j.name + ": joins " + lower(j.public_side) + " to " + lower(j.other_side) + " (" + classLower(D, j.other_class) + ")." }) : null;
       }))]));
     sec.appendChild(el("p", { cls: "cdd-of", "data-agreements": "true", text: agreementLine(D) }));
     sec.appendChild(el("p", { cls: "cdd-of" }, [viewWord(host, "See every field", "panel")]));

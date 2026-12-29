@@ -42,16 +42,16 @@ function mount(opts) {
 
 (async function () {
   const p = mount({}); await p.boot(); await p.open("WELD M1005");
-  check("(A) ⭐ the details offer the local courses and load nothing for them yet", !!p.button("ccol-course-members") && txt(p.button("ccol-course-members")) === "Show its local courses" && p.asked() === 0, p.box() && txt(p.box()));
+  check("(A) ⭐ the details offer the local courses and load nothing for them yet", !!p.button("ccol-course-members") && txt(p.button("ccol-course-members")) === "Show local courses" && p.asked() === 0, p.box() && txt(p.box()));
   await p.press(p.button("ccol-course-members"));
   check("(B) ⭐ how many, at how many colleges, then one line each: by college, by code in number order, units where there are any", p.lines().join("|") === "3 local courses at 2 colleges.|American River College: WELD 4 Welding Lab|American River College: WELD 30 Pipe Welding III, 1 unit|Cerritos College: WELD 120 Pipe Welding, 4 units", p.lines().join("|"));
   check("(B) no TOP code and no control number is shown", !/0956|CCC000/.test(txt(p.box())));
   await p.open("WELD M1006");
   check("(C) ⭐ another course shows its own at once", p.lines().join("|") === "1 local course at 1 college.|Cerritos College: WELD 7 Blueprints, 2 units", p.lines().join("|"));
   await p.open("WELD M1007");
-  check("(C) one with none says so", p.lines().join("|") === "No local course is under this number today.", p.lines().join("|"));
+  check("(C) one with none says so", p.lines().join("|") === "No local courses today.", p.lines().join("|"));
   await p.open("WELD M1008");
-  check("(E) ⭐ a long list shows its first 40 and says how many there are", p.lines().length === 41 && /^41 local courses at 1 college\.$/.test(p.lines()[0]) && txt(p.button("ccol-course-members-all")) === "Show all 41 local courses", p.lines().length + " " + txt(p.button("ccol-course-members-all")));
+  check("(E) ⭐ a long list shows its first 40 and says how many there are", p.lines().length === 41 && /^41 local courses at 1 college\.$/.test(p.lines()[0]) && txt(p.button("ccol-course-members-all")) === "Show all 41", p.lines().length + " " + txt(p.button("ccol-course-members-all")));
   await p.press(p.button("ccol-course-members-all"));
   check("(E) the press shows the rest", p.lines().length === 42 && !p.button("ccol-course-members-all"), String(p.lines().length));
   await p.open("WELD M1009");

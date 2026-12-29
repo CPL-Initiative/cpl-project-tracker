@@ -159,7 +159,7 @@ const open = (x) => txt(x.d.querySelector(".ccol-side-h"));
   check("words 1: a best-effort stamp with read dates, and faculty decide", /^Best effort\./.test(sec) && /faculty decide whether to award credit/.test(sec));
   check("words 2: it never says credit is awarded", !/\bawarded\b|you (will )?(get|receive) credit/i.test(sec));
   check("words 3 ⭐: Request CPL Review is linked nowhere, and named as a gap",
-    !Array.from(a.d.querySelectorAll("a")).some((x) => /Request CPL Review/i.test(txt(x))) && /Request CPL Review: no table we hold says which colleges have it on/.test(gaps));
+    !Array.from(a.d.querySelectorAll("a")).some((x) => /Request CPL Review/i.test(txt(x))) && /Request CPL Review is not linked: only MAP holds which colleges have it on/.test(gaps));
   check("words 4: the gaps are counted from what was read", /1 of 2 ASE certifications have no CPL-AI rating/.test(gaps) && /1 of 2 listed credits have no MAP exhibit page found/.test(gaps));
   check("words 5: no glyph in the section", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}✔✖▶▼]/u.test(sec));
   check("no write: every read is a GET", a.calls.every((c) => c[1] === "GET"));
@@ -189,7 +189,7 @@ const open = (x) => txt(x.d.querySelector(".ccol-side-h"));
   const f = load("#commons/lists/credentials", ["kb/exhibits_related.json"]);
   await f.M.boot(); await settle();
   check("failure 1 ⭐: without the reference the catalog still lists, and the page says what is missing",
-    listed(f).length === 2 && /ASE titles from the credential reference did not load/.test(txt(f.d.querySelector(".ccol-err"))));
+    listed(f).length === 2 && /The ASE titles could not be read\. Reload to try again\./.test(txt(f.d.querySelector(".ccol-err"))));
   const g = load("#" + at(A5), ["kb/exhibits_adoption.json"]);
   await g.M.boot(); await settle();
   check("failure 2: without the credit file the open row says so", /Each college's credit could not be read/.test(txt(g.d.querySelector("[data-ase]"))));

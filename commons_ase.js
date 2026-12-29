@@ -256,7 +256,7 @@
     var credit = 0, noSrc = 0;
     M.list.forEach(function (c) { Object.keys(c.credit).forEach(function (col) { credit++; if (!exhibitFor(M, c, col)) noSrc++; }); });
     var items = [
-      "Request CPL Review: MAP holds which colleges have it on.",
+      "Request CPL Review is not linked: only MAP holds which colleges have it on.",
       fmt(M.colleges.length) + " colleges listed; MAP's own count is not confirmed.",
       fmt(noEx) + " of " + fmt(M.list.length) + " ASE certifications have no college listing credit.",
       fmt(noAi) + " of " + fmt(M.list.length) + " ASE certifications have no CPL-AI rating; a likely match rests on the common course alone.",

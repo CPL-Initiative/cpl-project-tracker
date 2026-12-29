@@ -63,7 +63,7 @@
     if (c.scout) L.push({ key: "catalog", label: "Catalog source", state: "Held",
       lines: [["Run by", "The source scout, wave " + (c.scout.wave || "not recorded")], ["Last run", c.scout.checked_at ? H.when(c.scout.checked_at) : NOT], ["Cost", NOT]] });
     else if (c.platform) L.push({ key: "catalog", label: "Catalog source", state: "Held",
-      lines: [["Run by", "The program source registry's catalog link, read by the program requirements capture"],
+      lines: [["Run by", "Program requirements capture, from the registry's catalog link"],
         ["Last run", c.read_at ? H.when(c.read_at) + " (the capture)" : NOT], ["Cost", NOT]] });
     else L.push({ key: "catalog", label: "Catalog source", state: "Not known", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
 
@@ -72,18 +72,18 @@
       var models = Object.keys(pr.models || {});
       var wf = ((top.program_reader || {}).workflows || []).join(", or ");
       L.push({ key: "programs", label: "Program requirements", state: "Held",
-        lines: [["Run by", "The program requirements reader for " + (H.platformWord(pr.platform) || "its") + " catalogs: a capture, then extraction by "
-            + (models.length ? models.join(" and ") : "a model the records do not name") + ", " + H.fmt(pr.records) + " records filed"],
-          ["Workflow", (wf ? wf + " (the receipt does not say which)" : NOT) + (pr.run ? "; GitHub Actions run " + pr.run : "")],
-          ["Last run", pr.at ? H.when(pr.at) : NOT], ["Cost", pr.cost_usd != null ? money(pr.cost_usd) + ", from the run's receipt" : NOT]] });
+        lines: [["Run by", (H.platformWord(pr.platform) || "Its") + " catalog reader, " + H.fmt(pr.records) + " records",
+            "Extraction by " + (models.length ? models.join(" and ") : "a model the records do not name")],
+          ["Workflow", pr.run ? "GitHub Actions run " + pr.run : wf || NOT],
+          ["Last run", pr.at ? H.when(pr.at) : NOT], ["Cost", pr.cost_usd != null ? money(pr.cost_usd) : NOT]] });
     } else L.push({ key: "programs", label: "Program requirements", state: "Not read yet", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
 
     /* Course SLOs and objectives: the course outcomes reader, which opens pages and calls no model. */
     var lo = ((H.liveOf(M, c) || {}).outcomes) || {}, sloR = top.slo_reader || {};
     if (sr) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["SLO and objective courses", { k: "slos" }],
-      lines: [["Run by", "The course outcomes reader (" + (sloR.script || NOT) + "), reading " + (H.platformWord(sr.system) || "the outline system") + ": " + outlineWord(sr.source_kind)],
+      lines: [["Run by", "Course outcomes reader, reading " + (H.platformWord(sr.system) || "the outline system") + ": " + outlineWord(sr.source_kind)],
         ["Workflow", (sloR.workflow || NOT) + (sr.run ? "; GitHub Actions run " + sr.run : "")],
-        ["Last run", sr.at ? H.when(sr.at) : NOT], ["Cost", sloR.cost || NOT]] });
+        ["Last run", sr.at ? H.when(sr.at) : NOT], ["Cost", String(sloR.cost || NOT).split(": ")[0]]] });
     else if (lo.slo_courses || lo.objective_courses) L.push({ key: "slos", label: "Course SLOs and objectives", state: "Held", word: ["SLO and objective courses", { k: "slos" }],
       lines: [["Run by", "Not recorded"],
         ["Last run", lo.slo_loaded_at ? H.when(lo.slo_loaded_at) + " (loaded)" : NOT], ["Cost", NOT]] });
@@ -91,12 +91,12 @@
 
     /* Program PLOs: filed with each program record by the same reader, so its cost is the same run's. */
     var n = k.plo_programs || 0;
-    if (pr && n) L.push({ key: "plos", label: "Program PLOs", state: "Held", word: [H.fmt(n) + (n === 1 ? " program record carries" : " program records carry") + " PLOs", { k: "plos" }],
-      lines: [["Run by", "The program requirements reader, with each program record (the same run)"], ["Last run", pr.at ? H.when(pr.at) : NOT],
-        ["Cost", "Part of the program requirements read; not recorded apart"]] });
+    if (pr && n) L.push({ key: "plos", label: "Program PLOs", state: "Held", word: [H.fmt(n) + (n === 1 ? " program" : " programs") + " with PLOs", { k: "plos" }],
+      lines: [["Run by", "Program requirements reader, the same run"], ["Last run", pr.at ? H.when(pr.at) : NOT],
+        ["Cost", "Part of the program requirements read"]] });
     else if (pr) L.push({ key: "plos", label: "Program PLOs", state: "None found when looked for",
       note: "None of this college's program records has PLOs.",
-      lines: [["Run by", "The program requirements reader, with each program record"], ["Last run", pr.at ? H.when(pr.at) : NOT], ["Cost", "Part of the program requirements read; not recorded apart"]] });
+      lines: [["Run by", "Program requirements reader"], ["Last run", pr.at ? H.when(pr.at) : NOT], ["Cost", "Part of the program requirements read"]] });
     else L.push({ key: "plos", label: "Program PLOs", state: "Not read yet", lines: [["Run by", NOT], ["Last run", NOT], ["Cost", NOT]] });
     return L;
   }
@@ -112,13 +112,13 @@
     lines.push(["Publishes maps", state === "held" ? "Yes" : state === "none" ? "None found when looked for" : "Not looked for yet"]);
     lines.push(["Program source registry", reg === "held" ? "Holds a map source" + (H.liveRead(M) ? " (" + H.liveWords(M) + ")" : "")
       : reg === "none" ? "None found when looked for" + (H.liveRead(M) ? " (" + H.liveWords(M) + ")" : "") : "Not looked for yet"]);
-    lines.push(["Program Pathways Mapper member list", ppm ? "Listed, at " + ppm.host : "Not on the committed list"]);
-    lines.push(["Where", ppm ? ppm.host : state === "held" ? "Not recorded: the database count holds whether a source is on record, never its address" : state === "none" ? "None found" : "Not known"]);
+    lines.push(["Program Pathways Mapper member list", ppm ? "Listed, at " + ppm.host : "Not listed"]);
+    lines.push(["Where", ppm ? ppm.host : state === "held" ? NOT : state === "none" ? "None found" : "Not known"]);
     lines.push(["Platform", ppm ? "Program Pathways Mapper" : state === "held" ? NOT : state === "none" ? "None found" : "Not known"]);
-    lines.push(["Maps we hold", held ? H.fmt(held) + (held === 1 ? " term-by-term map" : " term-by-term maps") + ", committed" : "None"]);
+    lines.push(["Maps we hold", held ? H.fmt(held) + (held === 1 ? " term-by-term map" : " term-by-term maps") : "None"]);
     lines.push(["Against programs active in COCI", held
-      ? H.fmt(onr) + " of the " + H.fmt(held) + " name a program in the college's committed program records" + (act != null ? ", of " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "")
-      : "None held, so none to line up" + (act != null ? " with its " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "")]);
+      ? H.fmt(onr) + " of " + H.fmt(held) + " match a program on file" + (act != null ? ", of " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "")
+      : "None" + (act != null ? " of " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "")]);
     var note = ppm && reg === "none" ? "The member list names a mapper; our check found none." : null;
     return { state: state, lines: lines, note: note,
       src: "our source registry and the Program Pathways Mapper member list (programmapper.org), Oct 21, 2026." };
@@ -126,24 +126,24 @@
 
   /* ── Data sources: each system, and how we read it ── */
   function sources(M, c, H) {
-    var k = c.collection || {}, sr = k.slo_read, top = M.collection || {};
+    var k = c.collection || {}, sr = k.slo_read;
     var g = ((H.liveOf(M, c) || {}).registry) || {};
     var R = [];
     R.push({ key: "sis", label: "Student information system (SIS)", system: "Not known", read: "Not read yet" });
     var os = (c.outline_system || [])[0];
     R.push({ key: "cms", label: "Curriculum system (course outlines)",
-      system: os ? H.platformWord(os) : g.course_outline_link ? "Not known; the program source registry holds a public curriculum view" : "Not known",
+      system: os ? H.platformWord(os) : g.course_outline_link ? "Not known; a public curriculum view is on record" : "Not known",
       read: os && sr ? "Read directly: " + outlineWord(sr.source_kind) : os ? "Read directly" : "Not read yet" });
     R.push({ key: "catalog", label: "Catalog platform", system: c.platform ? H.platformWord(c.platform) : "Not known",
-      read: c.platform ? "Read directly: " + (c.platform === "pdf" ? "the catalog PDF" : "its public catalog pages") + ", by the program requirements capture" : "Not read yet" });
+      read: c.platform ? "Read directly: " + (c.platform === "pdf" ? "the catalog PDF" : "its public catalog pages") : "Not read yet" });
     var m = maps(M, c, H), held = (k.maps || {}).held || 0;
     R.push({ key: "maps", label: "Program maps",
       system: k.ppm_member ? "Program Pathways Mapper (" + k.ppm_member.host + ")" : m.state === "held" ? "A map source is on record; its platform is not recorded" : m.state === "none" ? "None found when looked for" : "Not known",
-      read: held ? "Read directly: " + H.fmt(held) + (held === 1 ? " map" : " maps") + " committed" : m.state === "none" ? "Nothing to read" : "Not read yet" });
-    var act = activeOf(H, M, c), cx = top.coci || {};
+      read: held ? "Read directly: " + H.fmt(held) + (held === 1 ? " map" : " maps") : m.state === "none" ? "Nothing to read" : "Not read yet" });
+    var act = activeOf(H, M, c);
     R.push({ key: "coci", label: "COCI (the Chancellor's Office Curriculum Inventory)", system: "COCI",
-      read: "Read through an export: the committed COCI course and program extracts" + (cx.workflow ? ", loaded by the " + cx.workflow + " workflow" : "")
-        + (act != null ? "; the " + H.fmt(act) + " programs active in COCI here come from it (" + H.liveWords(M) + ")" : "") });
+      read: "Read through an export"
+        + (act != null ? ": " + H.fmt(act) + " programs active in COCI (" + H.liveWords(M) + ")" : "") });
     return R;
   }
   var INTEGRATION_WORDS = { none_known: "None known", ask: "Ask the MAP team's curriculum system lead to confirm", live: "Connected", planned: "Planned" };
@@ -183,8 +183,7 @@
       el("div", { cls: "cdc-lane", "data-lane": "integration" }, [el("h4", { text: "SIS and curriculum system integration" }), el("p", { cls: "cdd-state", "data-state": I.state, text: I.text }),
         I.rows ? el("ul", { cls: "cdc-introws" }, I.rows.map(function (r) {
           return el("li", { "data-integration": r.integration, text: r.name + ": " + r.state + (r.note ? ". " + r.note : "") });
-        })) : null,
-        I.state === "none_known" ? el("p", { cls: "cdd-of", text: "None is recorded for this college." }) : null])]));
+        })) : null])]));
     return out;
   }
 

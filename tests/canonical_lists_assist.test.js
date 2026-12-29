@@ -136,7 +136,7 @@ async function openAssist(m, tab, text) {
   await openAssist(m, "crs", "Introduction to Administration of Justice");
   let s = side(m.d);
   check("(1) ⭐ the round opens on the seed and counts the group: the abbreviated twin and the shorter topic join",
-    /3 like items/.test(s) && /Item 1 of 3, the item you started from/.test(s));
+    /3 like items/.test(s) && /Item 1 of 3Introduction to Administration of Justice|Item 1 of 33 hours in Introduction to Administration of Justice/.test(s), s.slice(0, 600));
   const pre = m.d.querySelector(".ccol-prompt");
   m.d.querySelector(".ccol-side").querySelectorAll("button").forEach(function (b) { if (b.textContent === "Copy prompt") b.click(); });
   await settle();
@@ -177,7 +177,7 @@ async function openAssist(m, tab, text) {
   button(m.d, "Accept the rest").click(); await settle();
   s = side(m.d);
   check("(6) Accept the rest shows the values before anything saves",
-    /these 3 values save as they stand/.test(s) && /Intro to Admin of Justice/.test(s) && m.writes.length === 0);
+    /3 to save as is/.test(s) && /Intro to Admin of Justice/.test(s) && m.writes.length === 0);
   button(m.d, "Save these 3").click(); await settle();
   const batch = m.writes.filter(function (w) { return /cr_reference_decisions/.test(w.url); });
   check("(6) ⭐ then saves them in one batch, each as it stands",
@@ -247,9 +247,9 @@ async function openAssist(m, tab, text) {
   inCard(card(m.d, "College Algebra Honors"), "AI Assist").click();
   await settle();
   let sd = side(m.d);
-  check("(16) ⭐ a round that saves nothing names its bot and opens it", bot(m.d) && bot(m.d).textContent === "Open Courses bot" && /work the group with the Courses bot\./.test(sd), sd.slice(0, 300));
+  check("(16) ⭐ a round that saves nothing names its bot and opens it", bot(m.d) && bot(m.d).textContent === "Open Courses bot" && /work it with the Courses bot\./.test(sd), sd.slice(0, 300));
   check("(11) ⭐ Courses: AI Assist groups by the code family and says the list does not save from the page",
-    /2 like items, grouped by shared words and the same code family/.test(sd) && /does not save from the page yet/.test(sd) &&
+    /2 like items, grouped by shared words and the same code family/.test(sd) && /does not save here/.test(sd) &&
     !button(m.d, "Accept") && !button(m.d, "Accept the rest"));
   button(m.d, "Copy prompt").click();
   await settle();
@@ -355,7 +355,7 @@ async function openAssist(m, tab, text) {
   m.d.querySelector(".ccol-side .ccol-assist").click();
   await settle();
   check("(15) on Courses (no save) the Details card leads with AI Assist and opens the read-only round",
-    crsLocal && /does not save from the page yet/.test(side(m.d)) && !button(m.d, "Accept"));
+    crsLocal && /does not save here/.test(side(m.d)) && !button(m.d, "Accept"));
   m = mount("#commons/lists/crs", { phrase: true, crs: CRS });
   await bootOnly(m, "crs");
   check("(15) phrase only (no magic link) on a tab that saves, the Details card draws no AI Assist (the save guard stands)",
