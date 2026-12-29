@@ -4910,7 +4910,7 @@
       maps: maps, bachelors: B ? B.programs || [] : ready ? [] : null, ladder: waysAt, colleges: colleges, listed: listed,
       reading: roepReading(), counting: counting, failed: !!roepTable.error,
       note: roepTable.error ? "The list of programs could not be read just now, so these figures are missing. Reload the page to try again." : "",
-      reviewer: !!roepSession(), go: goTo, checks: function () { openCollegeRecords("", "fail"); },
+      reviewer: !!roepSession(), go: goTo, ask: function (text, from) { askFor(text, from, this); }, checks: function () { openCollegeRecords("", "fail"); },
       // null until the programs and the credit they count are both in, so a suggestion never counts what has not landed
       programs: function (c) { return ready && !counting && !roepReading() ? programs(c) : null; },
       carries: carries, credentials: credSet, loadCredentials: loadAdopt, creditFailed: function () { return !!adoptState.error; },
@@ -5076,6 +5076,35 @@
     owed = !!wantPath;
     writeAddress(false, true);
     if (!to.still) arrived();
+  }
+  /* A sentence typed to Sierra (Sam, 2026-12-29: "I have a post cert and want to go to chaffey college ... in this case you
+     gets you to the curated view in pathways"). It opens the page that fits the words, what the reader has first, and asks
+     her the same sentence beside it; on a narrow window her line on that page opens her, since her bar covers the page.
+     know: the view's own ctx, whose lists say which of the words name something at that college. */
+  var asked = null;   // { said, college, have, want }, the last sentence, for the line that says it back
+  function askFor(text, from, know) {
+    var S = window.CPL_PATHWAYS_SAY, F = frame();
+    function finds(words, college) {
+      var test = know.carries(words), P = know.programs(college) || [], C = know.credentials(college);
+      return P.filter(test).length + (C ? C.here.concat(C.could).filter(test).length : 0);
+    }
+    function run() {
+      var ready = know && know.programs("") && adoptState.data;
+      var r = S ? S.read(text, { colleges: know ? know.colleges : [], finds: ready ? finds : null }) : { said: text, college: "", have: "", want: "" };
+      var college = r.college || pickedCollege, words = r.have || r.want;
+      asked = { said: r.said, college: college, have: r.have, want: r.want };
+      if (F) F.say.guided = true;
+      if (words || college) goTo({ college: college, words: words });
+      if (askBeside()) askSierra(r.said, from);
+    }
+    loadAdopt().then(run, run);
+  }
+  function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
+  function askSierra(question, from) {
+    var B = window.CPL_SIERRA_BAR;
+    if (B && typeof B.ask === "function") { B.ask(question, from); return true; }
+    window.open("sierra/?ask=" + encodeURIComponent(question), "_blank", "noopener");
+    return false;
   }
   /* The way here, each word opening what it names as the reader left it: the front page, the search or the list of every
      college that led here, the college, and the search or the List inside it. A search's own List comes after the search. */
@@ -6210,7 +6239,7 @@
     // the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var views = 3, pages = 4, left = 9;
+      var views = 3, pages = 5, left = 10;
       function landed() { if (!--left) next(); }
       function drawn() { if (viewUp()) { render(root, data, null, null, null); rendered = true; } }
       // The front page and the guide stand on their own three files; the other views' files are asked for beside them.
@@ -6226,6 +6255,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_guide.js", "CPL_PATHWAYS_GUIDE", viewLanded);
       window.CPL_TABS.loadScript("cpl_pathways_way.js", "CPL_PATHWAYS_WAY", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_schools.js", "CPL_PATHWAYS_SCHOOLS", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_say.js", "CPL_PATHWAYS_SAY", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_search.js", "CPL_PATHWAYS_SEARCH", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_college.js", "CPL_PATHWAYS_COLLEGE", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_course.js", "CPL_PATHWAYS_COURSE", landed);
