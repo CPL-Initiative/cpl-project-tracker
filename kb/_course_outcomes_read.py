@@ -29,6 +29,7 @@ Usage (runner): python3 kb/_course_outcomes_read.py --index kb/course_outline_in
 from __future__ import annotations
 
 import argparse
+import collections
 import glob
 import gzip
 import hashlib
@@ -38,6 +39,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 from datetime import datetime, timezone
 
@@ -59,6 +61,9 @@ census = _load("program_source_census", "_program_source_census.py")
 cor = _load("course_outline_census", "_course_outline_census.py")
 index_mod = _load("course_outline_index", "_course_outline_index.py")
 routes_mod = _load("cor_route_templates", "cor_route_templates.py")
+# Mt. San Antonio's own outline list, read by the converter that loaded its objectives, and the one course key.
+_webcms = _load("mtsac_webcms_convert", "_mtsac_webcms_convert.py")
+_course_key = _load("course_key", "course_key.py")
 
 # The page's whole text (the Reader keeps 6,000 characters; an outline's outcomes
 # often sit past that).
@@ -664,23 +669,159 @@ def cccd_index(slug: str) -> dict:
 # Mt. San Antonio's SLO pages (S683; the Courses area's ask 5 on #3533): its CourseLeaf
 # catalog prints no SLOs (queue.json, S387), and the college's own SLO site prints a
 # course's outcomes at /slo/index.html?course=<SUBJ NUM>, listing 1,605 courses on /slo.
-# The page is addressed by code, so the index is built from the loaded records' codes.
 # No load has proved the page: a full read waits on the self-recall count below.
-MTSAC_SLO = "https://www.mtsac.edu/slo/index.html?course=%s"
+#
+# Where each address comes from (S880, 2026-12-29). Full read 44710704435 built it from record_codes(), and norm_code
+# keeps one run of letters before the number: R-TV 10 was asked for as TV 10 and VOC EL10 as EL 10, and DN-T 18 and
+# VOC HHA, which hold no such run, were never asked for. 630 of its 1,703 pages came back as the site's empty page.
+# The college's own list of its 2,123 official outlines (kb/reference/mtsac/MtSACOfficialCORs.json.gz) links each
+# course to its SLO page (_SLOLink), so the list gives the address, the course's code and its control number. The
+# list holds no R-TV and no DN-T outline: a course the loaded records name and the list lacks is asked for by the code
+# the record prints, never by the cut one.
+MTSAC_PAGE = "https://www.mtsac.edu/slo/index.html"
+MTSAC_SLO = MTSAC_PAGE + "?course=%s"
 MTSAC_SLUG = "mt_san_antonio"
 MTSAC_RECALL = os.path.join(HERE, "course_outcomes", "mtsac_recall.json")
 # The share of hand-read filed pages whose parse must match by eye, on at least this many pages.
 MTSAC_RECALL_PAGES, MTSAC_RECALL_SHARE = 12, 0.9
+# Each row's flag and 0-100 confidence (the collection rule "Load, don't hold"). 90: the words are the college's own,
+# on the page its own outline list links to the course. 80 and a second flag where the list holds no outline for the
+# code, so no control number ties the page to the course.
+MTSAC_FLAG, MTSAC_CONFIDENCE = "source_mtsac_slo_page", 90
+MTSAC_NO_OUTLINE_FLAG, MTSAC_NO_OUTLINE_CONFIDENCE = "no_outline_in_college_list", 80
+# A trial's pages: R-TV and DN-T, which the list lacks; VOC and BSHS, by the list's address; AGOR 24, ANTH 16 and
+# PHOT 10, which came back empty on 2026-11-20 under a code that was right; and MUS 2, which only the state's list of an
+# Active program names.
+MTSAC_TRIAL = ("R-TV 18", "R-TV 10", "R-TV 09", "DN-T 18", "VOC EL10", "VOC ASC16", "VOC AGR02", "BSHS ENG1",
+               "AGOR 24", "ANTH 16", "MUS 2", "PHOT 10")
 
 
-def mtsac_index(slug: str = MTSAC_SLUG) -> dict:
-    """Mt. San Antonio's course index: each code its loaded records name, its SLO page
-    as the one report. Filed under host mtsac (the first label of www.mtsac.edu names nothing)."""
-    index = {}
-    for code in index_mod.record_codes([slug])[slug]:
-        index[code] = [{"title": None, "course_id": None,
-                        "reports": [MTSAC_SLO % urllib.parse.quote(code)]}]
-    return {"url": "https://www.mtsac.edu/slo/", "host": "mtsac", index_mod.DECIMAL_MARK: True, "index": index}
+def mtsac_course(code: str, named: bool, outline: dict | None = None) -> dict:
+    """One course to ask the SLO site for: from the college's outline list when it holds the course, else by its code
+    as printed. course_id stays empty, so a course is one key across this folder's reads (_read_key), and the outline's
+    id and control numbers ride beside it."""
+    row = {"code": code, "title": None, "course_id": None, "report": MTSAC_SLO % urllib.parse.quote(code),
+           "named_by": [MTSAC_SLUG] if named else [], "college": _webcms.COLLEGE, "college_from_file": True,
+           "confidence": MTSAC_CONFIDENCE, "flags": [MTSAC_FLAG]}
+    if not outline:
+        return {**row, "confidence": MTSAC_NO_OUTLINE_CONFIDENCE, "flags": [MTSAC_FLAG, MTSAC_NO_OUTLINE_FLAG]}
+    return {**row, "title": outline["title"], "report": outline["report"], "outline_id": outline["outline_id"],
+            "control_number": outline["control_number"], "control_numbers": outline["control_numbers"]}
+
+
+def mtsac_courses() -> tuple[list[dict], list[dict]]:
+    """(each Mt. San Antonio course with its SLO page's address, each outline no address can be made for, with the
+    reason). The converter that loaded the list's objectives reads it here too, so the code, the address and the
+    newest of two outlines are the ones the live objective rows carry."""
+    rows, _ = _webcms.convert(_webcms.load_records(), set(), {}, {}, set())
+    outlines = [r for r in rows if r["code"]]
+    left_out = [{"college": MTSAC_SLUG, "code": None, "outline_id": r["outline_id"], "title": r["title"],
+                 "control_number": r["control_number"], "why": r["why_none"]} for r in rows if not r["code"]]
+    printed = collections.Counter(index_mod._record_raw_codes(MTSAC_SLUG))
+    raw = _course_key.raw_key
+    keyer = _course_key.Keyer([raw(r["code"]) for r in outlines], [raw(c) for c in printed])
+    named: dict[str, list[str]] = {}
+    for code in printed:
+        named.setdefault(keyer.key(raw(code)), []).append(code)
+    courses = [mtsac_course(r["code"], keyer.key(raw(r["code"])) in named, r) for r in outlines]
+    held = {keyer.key(raw(r["code"])) for r in outlines}
+    # Two spellings of one code (R-TV 10, R TV 10): the one the records print most.
+    courses += [mtsac_course(max(codes, key=lambda c: (printed[c], c)), True)
+                for key, codes in sorted(named.items()) if key and key not in held]
+    return courses, left_out
+
+
+def mtsac_index() -> dict:
+    """Mt. San Antonio's course index. Its courses are the route's own list (mtsac_courses), which wanted_courses()
+    asks for as it stands. Filed under host mtsac (the first label of www.mtsac.edu names nothing)."""
+    courses, left_out = mtsac_courses()
+    return {"url": "https://www.mtsac.edu/slo/", "host": "mtsac", index_mod.DECIMAL_MARK: True, "courses": courses,
+            "left_out": left_out, "trial": [mtsac_trial_course(c, courses) for c in MTSAC_TRIAL],
+            "index": {c["code"]: [{"title": c["title"], "course_id": None, "reports": [c["report"]]}] for c in courses}}
+
+
+def mtsac_trial_course(code: str, courses: list[dict]) -> dict:
+    """The route's own course under this code, or one built from the code alone (MUS 2)."""
+    return next((c for c in courses if c["code"] == code), None) or mtsac_course(code, False)
+
+
+# The SLO site's own course search lists every course it holds a page for. A browser's copy of the page keeps ten of
+# them, since the page's script cuts the list into pages of ten, so the list is read from the page as it is served.
+# It tells an empty page of a course the site does not hold from an address the site spells another way.
+MTSAC_SITE_LINK = re.compile(r"""href=["'][^"']*/slo/index\.html\?course=([^"'#]+)""", re.I)
+MTSAC_COURSE_LINE = re.compile(r"^[ \t]*Course Number:[ \t]*(\S[^\n]*?)[ \t]*$", re.M)
+
+
+def mtsac_site_codes(page_html: str) -> list[str]:
+    """The course codes the SLO site's own search links, as the site spells them, sorted."""
+    return sorted({" ".join(html.unescape(urllib.parse.unquote(c)).split())
+                   for c in MTSAC_SITE_LINK.findall(page_html or "")} - {""})
+
+
+def mtsac_site_list(reader) -> dict:
+    """The site's own course list, asked for once before the pages: robots first, the read's delay, one request. A
+    refusal (robots, 401, 403, 429, a challenge) says so under refused, and the read stops there. A list that cannot be
+    read for another reason says why and holds no codes; the pages are read all the same."""
+    out = {"url": MTSAC_PAGE, "status": None, "listed": 0, "codes": []}
+    robots = reader._robots_for(MTSAC_PAGE)
+    if robots == census.ROBOTS_CHALLENGED or not census.robots_allows(robots, MTSAC_PAGE):
+        return {**out, "refused": True, "why": "robots.txt answered a challenge" if robots == census.ROBOTS_CHALLENGED
+                else "robots.txt disallows the page"}
+    time.sleep(reader.delay)
+    try:
+        resp = reader.request.get(MTSAC_PAGE, timeout=60000)
+        out["status"] = resp.status
+        waf = census.challenge_header(resp.headers)
+        if waf or resp.status in REFUSALS:
+            return {**out, "refused": True, "why": waf or "the page answered HTTP %s" % resp.status}
+        codes = mtsac_site_codes(resp.text()) if resp.ok else []
+    except Exception as exc:
+        return {**out, "why": str(exc).splitlines()[0][:160]}
+    return {**out, "listed": len(codes), "codes": codes, **({} if codes else {"why": "the page listed no course"})}
+
+
+def mtsac_site_spelling(courses: list[dict], site_codes: list[str]) -> list[dict]:
+    """Each course with site_code: the site's own spelling of its code, None when the site lists no such course. An
+    exact spelling comes first, then the course key's."""
+    raw = _course_key.raw_key
+    keyer = _course_key.Keyer([raw(c) for c in site_codes])
+    by_key: dict[str, str] = {}
+    for code in site_codes:
+        by_key.setdefault(keyer.key(raw(code)), code)
+    same = set(site_codes)
+    return [{**c, "site_code": c["code"] if c["code"] in same else by_key.get(keyer.key(raw(c["code"])))}
+            for c in courses]
+
+
+def _mtsac_key(code: str | None) -> str | None:
+    """A code's course key with its leading zeros dropped, to compare the code asked for with the one a page prints."""
+    return _course_key.fold(_course_key.raw_key(code))
+
+
+def mtsac_page(row: dict, text: str) -> dict:
+    """A row of an SLO page with the course number the page prints (course_printed) and, where the row files no
+    outcome, the reason. The site answers 200 with its empty page for a course it holds no outcomes for, so such a row
+    is a course read with none, never an unread one. A row from any other host, and one whose page did not answer 200,
+    comes back as it was."""
+    if not (row.get("report") or "").startswith(MTSAC_PAGE) or row.get("status") != 200 or not text:
+        return row
+    printed = MTSAC_COURSE_LINE.search(text)
+    row = {**row, "course_printed": printed.group(1) if printed else None}
+    if printed and _mtsac_key(printed.group(1)) != _mtsac_key(row.get("code")):
+        # The wrong document is a hard stop: the row keeps what the page printed and loads nothing.
+        return {**row, "why_none": "the page prints the course %s, not the one asked for" % printed.group(1)}
+    if row.get("outcomes"):
+        row.pop("why_none", None)
+        return row
+    if printed:
+        return {**row, "why_none": "the SLO page names the course and prints no outcome"}
+    why = "the SLO site answered with its empty page: its results block names no course and prints no outcome"
+    if "site_code" in row:
+        site = row["site_code"]
+        why += ("; the site's own course list does not hold this course" if not site
+                else "; the site's own course list holds it as %s" % site if site != row.get("code")
+                else "; the site's own course list holds this course")
+    return {**row, "why_none": why}
 
 
 def mtsac_recall(path: str = MTSAC_RECALL, out_dir: str = OUT_DIR) -> dict:
@@ -735,7 +876,7 @@ def catalog_index(slug: str) -> dict:
     code: eLumen, the Coast district's outlines, Mt. San Antonio's SLO pages, or a route a person
     recorded in kb/cor_routes.json."""
     if slug == MTSAC_SLUG:
-        return mtsac_index(slug)
+        return mtsac_index()
     cap = json.load(open(os.path.join(HERE, "program_requirements_college", slug, "capture.json")))
     host = urllib.parse.urlparse(cap.get("catalog_url") or "").netloc
     if host == "catalog.cccd.edu":
@@ -903,7 +1044,10 @@ def new_only(courses: list[dict], have: dict) -> tuple[list[dict], dict]:
 
 def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
     """Each course the loaded records name that has an outline report, once, with the
-    colleges (by slug) whose records name it; on a shared-code host, once per college (shared_code_rows)."""
+    colleges (by slug) whose records name it; on a shared-code host, once per college (shared_code_rows). A route whose
+    index holds its own list of courses (Mt. San Antonio's, mtsac_courses) is asked for that list."""
+    if index.get("courses") is not None:
+        return [dict(c) for c in index["courses"]]
     by_code: dict[str, list[str]] = {}
     dec = index_mod.index_decimals(index)  # an index filed before S853 holds folded keys: key its records the same
     for slug, codes in index_mod.record_codes(slugs, dec, index_mod.index_subjects(index)).items():
@@ -1984,12 +2128,13 @@ def needs_page_text(report: str | None) -> bool:
     """True when a full read must hand the page's whole text to settle_row: an HTML outline reader host (S791), or a
     host whose objectives heading carries its lead-in (OBJ_INLINE_HEAD_BY_HOST). Without it, settle_row runs
     host_objectives_inline_head on no text: full read 49955150703 (Clovis, S826) filed objectives on 2 of 428 pages
-    after #4913, as read 48546903287 had before it, while the trial pages #4913 was tested on held their text."""
+    after #4913, as read 48546903287 had before it, while the trial pages #4913 was tested on held their text. Mt. San
+    Antonio's SLO page needs it for the course it prints and for why an empty page files none (mtsac_page)."""
     if not report or pdf_host(report):
         return False
     netloc = urllib.parse.urlparse(report).netloc.lower()
     return (bool(outline_reader(report)) or netloc in OBJ_INLINE_HEAD_BY_HOST or netloc in NUMBERED_OUTLINE_HOSTS
-            or netloc in TEMPLATE_BY_HOST)
+            or netloc in TEMPLATE_BY_HOST or report.startswith(MTSAC_PAGE))
 
 
 # College of the Sequoias' outline PDFs (S788n, COBIx's note on #4474). The Curriculum Committee page links each
@@ -2731,7 +2876,7 @@ OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD",
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
 # The three S791 outline readers stop the same way (COBIx's note 2 on #4527, before their first full read).
 STOP_AT_REFUSAL_HOSTS = {"www.cos.edu", "www.cuyamaca.edu", "catalog.sierracollege.edu", "collegeofsanmateo.edu",
-                         "www.collegeofsanmateo.edu", "chaffey.curriqunet.com"}
+                         "www.collegeofsanmateo.edu", "chaffey.curriqunet.com", "www.mtsac.edu"}
 REFUSALS = (401, 403, 429)
 
 
@@ -3437,7 +3582,7 @@ def settle_row(rows: list[dict], row: dict) -> str:
     text = row.get("_text") or ""
     rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
         host_outcomes_end(host_objectives_end(host_objectives_inline_head(rows[-1], text)))), text), text), text), text)
-    rows[-1] = settle_lists(rows[-1])
+    rows[-1] = mtsac_page(settle_lists(rows[-1]), text)
     return text
 
 
@@ -3451,6 +3596,12 @@ def spread(items: list, n: int) -> list:
     firsts = list(by_subject.values())
     step = max(1, len(firsts) // n)
     return firsts[::step][:n]
+
+
+def trial_courses(index: dict, courses: list[dict], n: int) -> list[dict]:
+    """A trial's n courses: the ones its route names for a trial (Mt. San Antonio's, in the route's order), else n
+    spread across the subjects."""
+    return [dict(c) for c in index["trial"][:n]] if index.get("trial") else spread(courses, n)
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -3484,7 +3635,7 @@ def reparse(folder: str) -> int:
         d["rows"][i] = outline_reader_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
             host_outcomes_end(host_objectives_end(host_objectives_inline_head(apply_sections(row, page_html), text)))),
             text), text), text)
-        d["rows"][i] = settle_lists(d["rows"][i])
+        d["rows"][i] = mtsac_page(settle_lists(d["rows"][i]), text)
     d["summary"] = summarize(d["rows"])
     d["reparsed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     d["reparsed_note"] = ("The filed pages parsed again by parse_page, the read's own parser at the time of the "
@@ -3595,7 +3746,7 @@ def main(argv=None) -> int:
         # the loader's whole_run_problem read the run as filed whole (COBIx on #4770).
         empty_part = a.part > max(1, len(courses))
     if a.trial:
-        todo = spread(courses, a.trial)
+        todo = trial_courses(index, courses, a.trial)
     else:
         todo = [c for i, c in enumerate(courses) if i % a.of == a.part - 1]
     run = os.environ.get("GITHUB_RUN_ID", "local")
@@ -3620,8 +3771,10 @@ def main(argv=None) -> int:
             # college's rows: named, never read for that college (S703).
             # And the codes left unread because one index code holds two courses (folded_unread, S852).
             # And the old codes of courses the catalog serves under a new code the records also name (S878n).
+            # And the outlines of a college's own list that no page address can be made for (left_out, S880).
             "not_read": (shared_code_unread(index, [s for s in a.slugs.split(",") if s])
-                         + folded_unread(index, [s for s in a.slugs.split(",") if s]) + renamed_unread(index))}
+                         + folded_unread(index, [s for s in a.slugs.split(",") if s]) + renamed_unread(index)
+                         + list(index.get("left_out") or []))}
     if skipped:
         # A reread that asked only for the courses no filed read holds SLOs for; "wanted" above counts those asked.
         head["new_only"] = skipped
@@ -3650,6 +3803,16 @@ def main(argv=None) -> int:
         probe.close()
         ctx = browser.new_context(user_agent=ua + " " + census.UA_SUFFIX, accept_downloads=False)
         reader = census.Reader(ctx.new_page(), ctx.request, a.delay)
+        if a.catalog == MTSAC_SLUG:
+            # The site's own list of the courses it holds, read once: each row says how the site spells its course.
+            site = head["site_courses"] = mtsac_site_list(reader)
+            print("the SLO site lists %d courses%s" % (site["listed"], " (%s)" % site["why"] if site.get("why") else ""),
+                  flush=True)
+            if site.get("refused"):
+                save(False)
+                raise SystemExit("www.mtsac.edu refused the course list (%s): the read stops here, no page read" % site["why"])
+            if site["codes"]:
+                todo = mtsac_site_spelling(todo, site["codes"])
 
         def after(n, course, row):
             if retry_alternates(reader, course, rows):
