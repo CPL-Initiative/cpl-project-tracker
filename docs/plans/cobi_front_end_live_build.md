@@ -1,7 +1,7 @@
 ---
 title: "COBI's front end, built live from the mock"
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [plan, cobi, ui, front-end]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/plans
@@ -14,6 +14,8 @@ related:
 # COBI's front end, built live from the mock
 
 Sam, December 28, 2026: *"I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end"*. On the mock: *"in love with this"*, then *"yes, let's go with your mock for the front end!"* (`r-build-cobi-live-front-end-from-the-mock-sam-2026-12-28`). The mock's source is in the vault, `04-projects/cpl-initiative/20261228_cobi_front_end_mock/`.
+
+**State (S880, December 28, 5:05 PM PT): live for everyone since 4:12 PM PT,** and looked at on the site by day, at night and on a phone. Pull requests 1 to 3 below are merged: #5682, #5696 and #5701, with #5702 for the two sentences of the team phrase box. The fourth is open, [#5709](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5709) (Sam, about 4:13 PM PT: *"Make the fix"*): on a slow line the sky, the logo and the three figures stand still at once, after 0.9 seconds on a phone with a slow signal, from 6.8. The old front stays at `?front=old` until January 4, 2027 at least. Safari, Firefox and a real phone are not checked. No lane holds the front end, so its state stands here; the menu's data is [`admin-tab-side-menu`](../reference/lanes/admin-tab-side-menu.md)'s and the theme is [`cobi-dark-mode`](../reference/lanes/cobi-dark-mode.md)'s.
 
 ## Rulings it keeps
 
