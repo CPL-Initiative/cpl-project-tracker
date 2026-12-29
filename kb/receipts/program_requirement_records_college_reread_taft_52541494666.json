@@ -1,0 +1,227 @@
+{
+ "college": "Taft College",
+ "reread_run": "52541494666",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52507846769",
+ "at": "2026-12-29T14:29:37Z",
+ "posted": 6,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 6,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "17861",
+  "30010",
+  "30012",
+  "30281",
+  "30282",
+  "30283"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Taft College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52507846769;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.S. Degree",
+   "checks": {
+    "plo_handover": {
+     "flag": "source_handover_taft_catalog_2026_27",
+     "batch": "taft_plo_handover_20261216",
+     "confidence": 92,
+     "application": "own_block",
+     "outcomes_only": true
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "outcomes": [
+      "Develop cultural awareness and understand how to work with people who have a wide variety of personal perspectives, cultures, and life circumstances.",
+      "Learn methods of working with people who engage in challenging behaviors in ways that are fair, safe, humane, and effective in reducing their use of problem behaviors.",
+      "Recognize the general guidelines for documentation, recording effective documentation, and the importance of confidentiality and the rights and issues as they relate to individuals with disabilities.",
+      "Understand how to support people effectively and safely when managing their medications.",
+      "Understand the history, language, and the basic concepts of services for persons with disabilities.",
+      "Understand what abuse, neglect, and exploitation are, how to identify suspected cases, how to protect the person who has been the victim of these situations, and how to document these situations effectively."
+     ],
+     "section_heading": "Direct Support Education:  Associate of Science"
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": null,
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Direct Support Education",
+   "control_number": "17861"
+  },
+  {
+   "award": "A.A. Degree",
+   "checks": {
+    "plo_handover": {
+     "flag": "source_handover_taft_catalog_2026_27",
+     "batch": "taft_plo_handover_20261216",
+     "confidence": 95,
+     "application": "own_block",
+     "outcomes_only": true
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "outcomes": [
+      "Cross-correlate cultural, historical, or biographical motifs, ideas, objects, or issues for similarity or distinction.",
+      "Analyze subject-specific ideas, objects issues, or motifs."
+     ],
+     "section_heading": "Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts"
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": null,
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Liberal Arts Arts and Humanities",
+   "control_number": "30010"
+  },
+  {
+   "award": "A.A. Degree",
+   "checks": {
+    "plo_handover": {
+     "flag": "source_handover_taft_catalog_2026_27",
+     "batch": "taft_plo_handover_20261216",
+     "confidence": 95,
+     "application": "own_block",
+     "outcomes_only": true
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "outcomes": [
+      "Prepare and present clear presentations.",
+      "Evaluate, organize, and present information",
+      "Use cultural contexts to create appropriate presentations",
+      "Create evidence-based arguments"
+     ],
+     "section_heading": "Liberal Arts Area of Emphasis: Communication: Associate of Arts"
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": null,
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Liberal Arts: Communication",
+   "control_number": "30012"
+  },
+  {
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "checks": {
+    "plo_handover": {
+     "flag": "source_handover_taft_catalog_2026_27",
+     "batch": "taft_plo_handover_20261216",
+     "confidence": 80,
+     "application": "section_level_ruling_2026_12_15",
+     "outcomes_only": true
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "outcomes": [
+      "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+      "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+      "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+      "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+      "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+     ],
+     "section_heading": "Master Teacher: Certificate of Achievement"
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": null,
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Master Teacher in Early Care Education & Family Studies",
+   "control_number": "30281"
+  },
+  {
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 quarter) units",
+   "checks": {
+    "plo_handover": {
+     "flag": "source_handover_taft_catalog_2026_27",
+     "batch": "taft_plo_handover_20261216",
+     "confidence": 80,
+     "application": "section_level_ruling_2026_12_15",
+     "outcomes_only": true
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "outcomes": [
+      "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+      "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+      "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+      "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+      "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+     ],
+     "section_heading": "Child Development Associate Teacher: Certificate of Achievement"
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": null,
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Associate Teacher in Early Care, Education, and Family Studies",
+   "control_number": "30282"
+  },
+  {
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) units",
+   "checks": {
+    "plo_handover": {
+     "flag": "source_handover_taft_catalog_2026_27",
+     "batch": "taft_plo_handover_20261216",
+     "confidence": 80,
+     "application": "section_level_ruling_2026_12_15",
+     "outcomes_only": true
+    }
+   },
+   "record": {
+    "blocks": [],
+    "program": {
+     "outcomes": [
+      "Apply effective guidance and interaction strategies that support all children’s social learning, identity, and self-confidence.",
+      "Apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to early care and education profession.",
+      "Design, implement, and evaluate environments and activities that support positive, development play, and learning outcomes of all children.",
+      "Develop strategies that promote partnerships between programs, teachers, families, and their communities.",
+      "Integrate understanding of the needs, characteristics, and multiple influences on development of children birth to age eight as related to high quality care and education of young children."
+     ],
+     "section_heading": "Teacher: Certificate of Achievement"
+    }
+   },
+   "measure": "units",
+   "total_max": null,
+   "total_min": null,
+   "source_url": null,
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Teacher in Early Care, Education, and Family Studies",
+   "control_number": "30283"
+  }
+ ]
+}

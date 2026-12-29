@@ -9,7 +9,7 @@ The shared checks are tests/program_piles_s739_common.py's. Pinned here:
     collected, no new kind; 36326's page is its own by the pages the records were read from, though capture.json's
     shared_pages lists another program on it; 39539's own heading says the heading is not in the excerpt;
   * Los Angeles Mission 44849: a named gap with no record, its facts read from the committed record (run, 0 of 146
-    placed, its own note), filed under s727f's reason;
+    placed, its own note), or from what a later read replaced, filed under s727f's reason;
   * the four still held elsewhere are as the plan says: Santa Monica 03281 and Glendale 44488 not collectable, Los
     Angeles City 32832 with no record file, Cerritos 44984 passing as committed (a reload).
 
@@ -50,7 +50,8 @@ check(B.same([sum(x[0] for x in stated), sum(x[1] for x in stated)], [69.5, 70.5
       "39539: its lists' printed figures add to the printed 69.5-70.5")
 
 # Los Angeles Mission 44849: a named gap with no record.
-check(M.named_stands(), "44849: its run, 0 of 146 placed and its own note stand on the committed record")
+check(M.named_stands(), "44849: its run, 0 of 146 placed and its own note stand on the committed record, or its run and its "
+                        "empty course list on the read a later record replaced")
 with open(M.named_path(), encoding="utf-8") as fh:
     named = json.load(fh)
 check(named["college"] == "Los Angeles Mission College" and [p["control_number"] for p in named["programs"]] == ["44849"]

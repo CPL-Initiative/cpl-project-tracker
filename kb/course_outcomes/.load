@@ -1,3 +1,4 @@
-host=lmc
-slugs=los_medanos
-run=2026-12-28T06:35Z S880n Los Medanos College new-only reread 52238070430 (insert-only; 75 pages asked, 33 print outcomes, 102 outcomes; 42 pages are empty)
+host=laspositas
+slugs=las_positas
+kind=slo
+run=2026-12-29T14:06Z S880 Las Positas College: the outcomes of read 43816095571 that its objectives-only load held back (insert-only; 245 courses with no SLO row)

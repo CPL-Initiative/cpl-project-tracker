@@ -1,0 +1,36 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 04779 Commercial Music A.S. was read from the transfer degree's entry. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Chaffey College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/19210/program_index",
+   "why": "04779: the entries of the program list",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "chaffey.curriqunet.com"
+   ],
+   "network_find": [
+    "Commercial Music",
+    "Music"
+   ],
+   "links": "music|musind",
+   "links_cap": 200
+  }
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Chaffey College (chaffey.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ }
+}

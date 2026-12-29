@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "Early Childhood Education",
  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
- "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1799",
+ "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1799",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7512,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7512,
-    "output_tokens": 990,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 990,
-  "output_tokens_details": {
-   "thinking_tokens": 203
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.04985,
- "ms": 9022,
- "seconds": 10.6,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -59,26 +24,86 @@
    "pass": false
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 30,
+   "codes": [
+    "CWEE120",
+    "ECE140",
+    "ECE150",
+    "ECE152",
+    "ECE153",
+    "ECE154",
+    "ECE156",
+    "ECE157",
+    "ECE158",
+    "ECE159",
+    "ECE160",
+    "ECE162",
+    "ECE166",
+    "ECE291",
+    "ECE299",
+    "ECE40",
+    "ECE51",
+    "ECE55",
+    "ECE60",
+    "ECE61",
+    "ECE63",
+    "ECE72",
+    "ECE75",
+    "ECE80",
+    "ECE82",
+    "ECE83",
+    "ECE85",
+    "ECE87",
+    "ECE88",
+    "ECE98"
+   ],
+   "flagged": [
+    "CWEE120",
+    "ECE140",
+    "ECE150",
+    "ECE152",
+    "ECE153",
+    "ECE154",
+    "ECE156",
+    "ECE157",
+    "ECE158",
+    "ECE159",
+    "ECE160",
+    "ECE162",
+    "ECE166",
+    "ECE291",
+    "ECE299",
+    "ECE40",
+    "ECE51",
+    "ECE55",
+    "ECE60",
+    "ECE61",
+    "ECE63",
+    "ECE72",
+    "ECE75",
+    "ECE80",
+    "ECE82",
+    "ECE83",
+    "ECE85",
+    "ECE87",
+    "ECE88",
+    "ECE98"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    36.0,
+    36.0
    ],
    "stated": [
     36.0,
     36.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 0.0-0.0; the catalog states 36.0-36.0"
-   ]
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -140,17 +165,297 @@
    ],
    "careers": []
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Major Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "ECE 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 153",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 157",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 158",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 159",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 162",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Additional Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "ECE 051",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ECE 055",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 080",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 098",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 154",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Maor Electives ~ Select 4 units from below",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "ECE 040",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 051",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 055",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 060",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 061",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 063",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 072",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 075",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 082",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 083",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 085",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 087",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 088",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 156",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 166",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 291",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 299",
+      "units": 0.5,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CWEE 120",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The catalog text prints a requirements heading 'Certificate Requirements ~ Complete Major Requirements only for the A.A. Degree' with 'Units: 36.0' and 'Total Certificate Requirements 36.0', but no course rows appear under it; the course table appears to be missing from the extracted text, so no blocks were recorded. A reviewer should check the live page for the course list.",
-   "The heading says the certificate consists of the major requirements of the A.A. degree; those requirements are not printed in this text.",
-   "The learning outcomes appear to be printed for the ECE program as a whole (the last one refers to the AS-T degree only); they were recorded as printed since the certificate page shares them.",
-   "The closed list is empty; no courses were printed, so missing_explained is empty.",
-   "No careers, job titles or career fields are named; 'career and educational goals' is not a named career."
+   "The certificate entry prints \"Certificate Requirements ~ Complete Major Requirements only for the A.A. Degree\", 36.0 units, and lists no course. The blocks are the major requirements printed in the A.A. entry of the same catalog, whose total is 36.0 too.",
+   "The last block's heading is spelled \"Maor Electives\" on the page."
   ]
  },
- "extracted_run": "46237815341",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52503494938",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1799",
+  "retrieved": "2026-12-29 02:28-02:37 PT and 2026-12-29 02:43-02:47 PT",
+  "match_confidence": 95,
+  "match_why": "the entry prints the same title and award",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "75429acc3a9325a2620a8805eeeadf0c7f2b9f428a443af92e2e09ea7f0357dc",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (0 listed)"
+ }
 }

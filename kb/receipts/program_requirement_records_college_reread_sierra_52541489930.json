@@ -1,0 +1,475 @@
+{
+ "college": "Sierra College",
+ "reread_run": "52541489930",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52501038755",
+ "at": "2026-12-29T14:29:35Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [
+  {
+   "control_number": "21524",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "21526",
+   "why": "places none of its listed courses (another program's page)"
+  }
+ ],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "10808",
+  "12059"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Sierra College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52501038755;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.A. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 43
+    },
+    "plo_handover": {
+     "flag": "outcomes_set_by_the_department",
+     "batch": "plo_sierra_20261227",
+     "confidence": 50,
+     "application": "department_set"
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "ge_pattern": 100,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Courses",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "AAD 0052",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0053",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0054",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0061",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0062",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0075",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "PHOT 0075",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "Select 9 units from the following: 9",
+      "rule": "choose_units",
+      "stated": {
+       "max": 9,
+       "min": 9
+      },
+      "courses": [
+       {
+        "code": "AAD 0012",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "COMM 0012",
+          "units": null,
+          "units_max": null
+         },
+         {
+          "code": "AAD 0013",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0044",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "ART 0004A",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0060",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0070",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0085",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0096",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 9,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+      "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+      "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+      "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+      "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+      "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 27,
+      "min": 27
+     },
+     "degree_total": {
+      "max": 60,
+      "min": 60
+     },
+     "section_heading": "Applied Art and Design—Graphic Design - AA or AS Degree",
+     "open_elective_units": null,
+     "degree_total_minimum": true,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 27,
+   "total_min": 27,
+   "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Applied Art and Design: Multimedia",
+   "control_number": "10808"
+  },
+  {
+   "award": "A.S. Degree",
+   "checks": {
+    "flags": [
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 43
+    },
+    "plo_handover": {
+     "flag": "outcomes_set_by_the_department",
+     "batch": "plo_sierra_20261227",
+     "confidence": 50,
+     "application": "department_set"
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "ge_pattern": 100,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Courses",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "AAD 0052",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0053",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0054",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0061",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0062",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0075",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "PHOT 0075",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "Select 9 units from the following: 9",
+      "rule": "choose_units",
+      "stated": {
+       "max": 9,
+       "min": 9
+      },
+      "courses": [
+       {
+        "code": "AAD 0012",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "COMM 0012",
+          "units": null,
+          "units_max": null
+         },
+         {
+          "code": "AAD 0013",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0044",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "ART 0004A",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0060",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0070",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0085",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AAD 0096",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 9,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Generate informed design solutions by applying the elements and principles of design to enhance the concepts and content through the application of the design process.",
+      "Prove a command of industry-standard software, tools, and practices in preparation for entry into the industry.",
+      "Optimize designs for various delivery methods such as print or screen, utilizing the appropriate formats and technologies as required.",
+      "Critique the application of the elements and principles of design as applied to course-related creative projects as well as to contemporary and historical works, using relevant terminology.",
+      "Develop a portfolio consisting of work samples that illustrate the styles, mediums, skills, talents, and subject area of interest to the student.",
+      "Explain the key principles of ethical imaging including the use and application of Artificial Intelligence, copyright, Creative Commons, fair use, and public domain; apply these principles appropriately in creative projects."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 27,
+      "min": 27
+     },
+     "degree_total": {
+      "max": 60,
+      "min": 60
+     },
+     "section_heading": "Applied Art and Design—Graphic Design - AA or AS Degree",
+     "open_elective_units": null,
+     "degree_total_minimum": true,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 27,
+   "total_min": 27,
+   "source_url": "https://catalog.sierracollege.edu/departments/applied-art-design/#degreescertificatestextcontainer",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Applied Art and Design: Multimedia",
+   "control_number": "12059"
+  }
+ ]
+}

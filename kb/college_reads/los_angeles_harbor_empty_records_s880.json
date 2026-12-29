@@ -1,0 +1,28 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md): 33797 CSU General Education was read from the local general education form. A general education certificate is filed only where the catalog prints the pattern it asks for. Every line of each page is printed, so a new record is parsed from the page's own words. 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Harbor College",
+ "questions": {
+  "section": "The program's own section in the catalog PDF, line for line; or that no page prints its title."
+ },
+ "keywords": [
+  "33797",
+  "CSU\\W+G",
+  "CSUGE",
+  "GE-?Breadth",
+  "Cal-?GETC"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "section"
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf",
+   "why": "33797: every page that names the pattern, its certificate or its number"
+  }
+ ],
+ "pdf_page_cap": 120,
+ "pdf_unfolded": true
+}

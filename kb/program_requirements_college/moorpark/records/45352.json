@@ -4,322 +4,77 @@
  "shape": "certificate",
  "title": "California General Education Transfer Curriculum (CaI-GETC)",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://catalog.vcccd.edu/moorpark/graduation-requirements/associate-degree-general-studies-pattern-i/",
+ "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/general-education-options/cal-getc-coa/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 39968,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "output_tokens": 12311,
-  "output_tokens_details": {
-   "thinking_tokens": 1632
-  }
- },
- "cost_usd": 0.40609,
- "ms": 51456,
- "seconds": 52.3,
- "parts": 2,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 257,
    "listed": 265,
-   "share": 0.0,
+   "share": 0.97,
    "missing": [
-    "ANATM1",
-    "ANPHM1",
-    "ANTHM1",
-    "ANTHM11",
-    "ANTHM13",
-    "ANTHM14",
-    "ANTHM15",
-    "ANTHM16",
-    "ANTHM17",
-    "ANTHM18",
-    "ANTHM1L",
-    "ANTHM2",
-    "ANTHM3",
-    "ANTHM6",
-    "ANTHM7",
-    "ANTHM8",
-    "ANTHM9",
-    "ARTHC1100",
-    "ARTHC1200",
-    "ARTHM100",
-    "ARTHM100H",
-    "ARTHM130",
-    "ARTHM150",
-    "ASTM1",
-    "ASTM1L",
-    "BIOLM1",
-    "BIOLM16",
-    "BIOLM16L",
-    "BIOLM17",
     "BIOLM18",
-    "BIOLM2A",
-    "BIOLM2AH",
-    "BIOLM2B",
-    "BIOLM2BH",
-    "BIOLM2C",
-    "BIOLM3",
-    "BIOLM5",
-    "BIOLM6",
-    "BOTM1",
-    "BUSM30",
-    "CDM2",
-    "CDM3",
-    "CDM3H",
-    "CDM5",
-    "CHEMM11",
-    "CHEMM12",
-    "CHEMM13",
-    "CHEMM1A",
-    "CHEMM1AH",
-    "CHEMM1B",
-    "CHEMM7A",
-    "CHEMM7B",
-    "CHINM110",
-    "CJM8",
-    "COMMC1000",
-    "COMMC1000H",
-    "COMMM12",
-    "COMMM13",
-    "COMMM25",
-    "COMMM26",
-    "COMMM4",
-    "CSM155",
-    "DANCM1",
-    "DANCM1H",
-    "DANCM3",
-    "DANCM31",
-    "DESM100",
-    "DESM100H",
-    "DESM101",
-    "DESM101H",
-    "ECONC2001",
-    "ECONC2002",
-    "ECONC2002H",
-    "ECONM170",
-    "ENGLC1000",
-    "ENGLC1000H",
-    "ENGLC1001",
-    "ENGLC1001H",
-    "ENGLC1003",
-    "ENGLC1003H",
-    "ENGLM13A",
-    "ENGLM13B",
-    "ENGLM14",
-    "ENGLM15A",
-    "ENGLM15B",
-    "ENGLM16",
-    "ENGLM17",
-    "ENGLM20",
-    "ENGLM29A",
-    "ENGLM29B",
-    "ENGLM30A",
-    "ENGLM30B",
-    "ENGLM40",
-    "ENSCM1",
-    "ENSCM1L",
-    "ENSCM2",
     "ENSCM3",
-    "ETHSM1",
-    "ETHSM10",
-    "ETHSM40",
-    "FTMAM100",
-    "FTMAM101",
-    "FTMAM102",
-    "FTMAM103",
-    "FTMAM104",
-    "FTMAM105",
-    "FTMAM106",
-    "FTMAM107",
-    "FTMAM108",
-    "FTMAM109",
-    "FTMAM110",
-    "GEOGM1",
-    "GEOGM10",
-    "GEOGM1L",
-    "GEOGM2",
-    "GEOGM3",
-    "GEOGM3H",
-    "GEOGM5",
-    "GEOLM121",
-    "GEOLM18",
-    "GEOLM2",
-    "GEOLM2H",
-    "GEOLM2L",
-    "GEOLM3",
-    "GEOLM3L",
-    "GEOLM5",
-    "GEOLM5L",
-    "GEOLM61",
-    "GERMM110",
-    "HEDM20",
-    "HEDM21",
-    "HISTC1001",
-    "HISTC1002",
-    "HISTM131",
-    "HISTM133",
-    "HISTM135",
-    "HISTM137",
-    "HISTM137H",
-    "HISTM141",
-    "HISTM143",
-    "HISTM145",
-    "HISTM150",
-    "HISTM152",
-    "HISTM160",
-    "HISTM162",
-    "HISTM164",
-    "HISTM170",
-    "HISTM180",
-    "HISTM25",
-    "HISTM25H",
-    "HUMM10A",
-    "HUMM10B",
-    "HUMM11",
-    "HUMM14",
-    "HUMM7",
-    "JAPNM110",
     "JOURM1",
     "JOURM5",
-    "MATHC2210",
-    "MATHC2210H",
-    "MATHC2220",
-    "MATHC2220H",
-    "MATHM11",
-    "MATHM12",
-    "MATHM16A",
-    "MATHM16B",
-    "MATHM21",
-    "MATHM25C",
-    "MATHM31",
-    "MATHM35",
     "MATHM37DS",
-    "MATHM42DS",
-    "MATHM5",
-    "MATHM7",
-    "MICRM1",
-    "MUSM1",
-    "MUSM4",
-    "MUSM4H",
-    "MUSM8",
-    "MUSM8H",
-    "MUSM9A",
-    "MUSM9AH",
-    "MUSM9B",
-    "MUSM9BH",
-    "NTSM7",
-    "PHILM1",
-    "PHILM11",
-    "PHILM12",
-    "PHILM13",
-    "PHILM14",
-    "PHILM1H",
-    "PHILM2",
-    "PHILM21",
     "PHILM22",
-    "PHILM2H",
-    "PHILM3",
-    "PHILM5",
     "PHILM7",
-    "PHILM8",
-    "PHILM9",
-    "PHOTM40",
-    "PHSCM1",
-    "PHSCM1L",
-    "PHSOM1",
-    "PHSOM1H",
-    "PHYSM1",
-    "PHYSM10A",
-    "PHYSM10AL",
-    "PHYSM10B",
-    "PHYSM10BL",
-    "PHYSM1L",
-    "PHYSM20A",
-    "PHYSM20AL",
-    "PHYSM20B",
-    "PHYSM20BL",
-    "PHYSM20C",
-    "PHYSM20CL",
-    "POLSC1000",
-    "POLSC1000H",
-    "POLSM1",
-    "POLSM2",
-    "POLSM4",
-    "POLSM5",
-    "POLSM6",
-    "POLSM9",
-    "PSYCC1000",
-    "PSYCC1000H",
-    "PSYM10",
-    "PSYM125",
-    "PSYM13",
-    "PSYM14",
-    "PSYM16",
-    "PSYM2",
-    "PSYM2H",
-    "PSYM3",
-    "PSYM4",
-    "PSYM5",
-    "PSYM6",
-    "PSYM7",
-    "PSYM8",
-    "SJSM110",
-    "SJSM120",
-    "SJSM130",
-    "SOCIC1000",
-    "SOCIC1000H",
-    "SOCM115",
-    "SOCM120",
-    "SOCM125",
-    "SOCM130",
-    "SOCM140",
-    "SOCM150",
-    "SOCM160",
-    "SOCM212",
-    "SOCM216",
-    "SOCM218",
-    "SPANM110",
-    "SPANM200",
-    "SPANM200S",
-    "SPANM210",
-    "SWHSM110",
-    "THAM1",
-    "THAM1H",
-    "THAM4",
-    "THAM4H",
-    "ZOOM1"
+    "PHILM9"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "course_id": [
+    {
+     "printed": "COMMC1004",
+     "listed": "COMMM4",
+     "matched_by": "course_id"
+    }
+   ],
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 9,
+   "codes": [
+    "ASTM1LH",
+    "BOTM6",
+    "ESLM1A",
+    "ETHSM4",
+    "FRENM110",
+    "HISTM124",
+    "MATHM24",
+    "STATC1000",
+    "STATC1000H"
+   ],
+   "flagged": [
+    "ASTM1LH",
+    "BOTM6",
+    "ESLM1A",
+    "ETHSM4",
+    "FRENM110",
+    "HISTM124",
+    "MATHM24",
+    "STATC1000",
+    "STATC1000H"
+   ],
    "pass": true
   },
   "arithmetic": {
    "pass": false,
-   "status": "incomplete",
+   "status": "unequal",
    "computed": [
-    0.0,
-    0.0
+    35.0,
+    51.0
    ],
-   "stated": null,
-   "against": null,
+   "stated": [
+    34.0,
+    34.0
+   ],
+   "against": "program",
    "why": [
-    "the record names no total"
+    "the blocks sum to 35.0-51.0; the catalog states 34.0-34.0"
    ]
   },
   "repeated": {
@@ -327,12 +82,12 @@
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 35,
    "courses": 0,
-   "count": 0,
+   "count": 35,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -348,11 +103,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "No section for this award in the text (the page prints the Associate Degree General Studies Pattern I areas of emphasis)",
+   "section_heading": "California General Education Transfer Curriculum (CaI-GETC), Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 34,
+    "max": 34
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -369,1083 +124,2408 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "outcomes": [
+    "1A. demonstrate varied and flexible strategies for generating, drafting, and revising academic writing in multiple genres for multiple communities/audiences.",
+    "1A. identify and implement explicit writing and reading strategies useful for navigating audience, purpose, context, genre, language conventions, and varied sources-as-evidence at the college level",
+    "1B. analyze, criticize, and generate complex ideas",
+    "1B. reason inductively and deductively",
+    "1B. identify the assumptions upon which particular conclusions depend",
+    "1B. reflect critically on one’s own thought processes",
+    "1B. respond appropriately to texts, with attention to their intended audience, purpose, and social context",
+    "1B. distinguish knowledge from belief and fact from judgment",
+    "1B. recognize common logical errors or fallacies of language and thought",
+    "1B. evaluate sources with respect to their relevance, reliability, and appropriateness to the rhetorical context",
+    "1B. analyze and construct arguments, especially in research and written work that attends appropriately to audience, purpose, context, genre, and language conventions.",
+    "1C. recognize the theoretical foundations of creating and sharing knowledge, including the canons of rhetoric and the Aristotelian proofs of ethos, pathos, and logos",
+    "1C. find, critically examine, and use supporting materials from primary and secondary sources for credibility, accuracy, and relevance in their speeches and presentations",
+    "1C. conceptualize and effectively use compelling arguments in support of a guiding thesis and organizational pattern appropriate for the audience, occasion, and across a variety of contexts",
+    "1C. adhere to ethical communication practices which include truthfulness, accuracy, honesty, and reason as essential to the integrity of communication",
+    "1C. demonstrate rhetorical sensitivity to diversity, equity, inclusion, belonging, and accessibility",
+    "1C. deliver a variety of well-prepared faculty-supervised, faculty-evaluated speeches delivered to a live audience (one to many) using effective delivery techniques",
+    "1C. employ effective verbal and nonverbal practices while delivering a speech and managing communication apprehension",
+    "1C. listen critically to provide constructive criticism to peers",
+    "1C. apply rhetorical principles to analyze historical and contemporary public discourse",
+    "2. participate in quantitative reasoning and have the capacity to critique quantitative arguments",
+    "3A or 3B. demonstrate understanding of major civilizations and cultures, both Western and non-Western, through the study of philosophy, language, literature, religion, and the fine arts.",
+    "3A. analyze and appreciate works aesthetic and cultural importance in the fine arts.",
+    "3A or 3B. recognize the contributions to knowledge, civilization, and society that have been made by men and women as well as members of various ethnic or cultural groups",
+    "3B. analyze and appreciate works of philosophical, historical, literary, and cultural importance",
+    "4. explain the perspectives and research methods of the social and behavioral sciences",
+    "4. recognize and appreciate the contributions and perspectives of men, women and of ethnic and other minorities and a comparative perspective on both Western and non-Western societies",
+    "4. Analyze problems and issues in the social and behavioral sciences in their contemporary, historical, and geographic settings",
+    "5. demonstrate understanding of basic scientific concepts of the physical and biological aspects of the world as well as an understanding of science as a human endeavor including its limitations and power",
+    "5. use experimental methodology, the testing of hypotheses, investigation, and the process of systematic questioning and assessment, rather than the recall of facts, data, and events",
+    "6. Analyze and articulate concepts such as race and racism, racialization, ethnicity, equity, ethno-centrism, eurocentrism, white supremacy, self-determination, liberation, decolonization, sovereignty, imperialism, settler colonialism, and antiracism as analyzed in any one or more of the following: Native American Studies, African American Studies, Asian American Studies, and Latina and Latino American Studies",
+    "6. Apply theory and knowledge produced by Native American, African American, Asian American, and/or Latina and Latino American communities to describe the critical events, histories, cultures, intellectual traditions, contributions, lived-experiences and social struggles of those groups with a particular emphasis on agency and group affirmation",
+    "6. Critically analyze the intersection of race and racism as they relate to class, gender, sexuality, religion, spirituality, national origin, immigration status, ability, tribal citizenship, sovereignty, language, and/or age in Native American, African American, Asian American, and/or Latina and Latino American communities",
+    "6. Critically review how struggle, resistance, racial and social justice, solidarity, and liberation, as experienced and enacted by Native Americans, African Americans, Asian Americans and/or Latina and Latino Americans are relevant to current and structural issues such as communal, national, international, and transnational politics as, for example, in immigration, reparations, settler-colonialism, multiculturalism, language policies",
+    "6. Describe and actively engage with anti-racist and anti-colonial issues and the practices and movements in Native American, African American, Asian American and/or Latina and Latino communities and a just and equitable society"
+   ],
+   "careers": [],
+   "total_units_minimum": true
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "1A. English Composition",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1000H",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL M01A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "1B. Critical Thinking and Composition",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMM M25",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1001H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1003H",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M05",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "1C. Oral Communication",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMM C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM C1000H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "2. Mathematical Concepts and Quantitative Reasoning",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CS M155",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH C2210",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH C2210H",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH C2220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH C2220H",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M05",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M07",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M16A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M16B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M24",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH M25C",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M31",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M35",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH M42DS",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M125",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M125",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000H",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "3A. Arts",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH M100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH M100H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH M130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH M150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC M01H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC M03",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DANC M31",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M100H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DES M101H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M104",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M106",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M108",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUM M07",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M04",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M04H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M08",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M08H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M09A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M09AH",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M09B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MUS M09BH",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT M40",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THA M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THA M01H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THA M04",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "THA M04H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "3B. Humanities",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHIN M110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM M26",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL C1003H",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M13A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M13B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M14",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M15A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M15B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M16",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M17",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M29A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M29B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M30A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M30B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGL M40",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FREN M110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FTMA M102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M104",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M108",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GERM M110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M162",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M180",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUM M07",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUM M10A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUM M10B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUM M11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUM M14",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAPN M110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M01H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M02",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M02H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M03",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M08",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M13",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M14",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN M110",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN M200",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN M200S",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SPAN M210",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "4. Social and Behavioral Sciences",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ANTH M02",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M03",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M06",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M07",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M08",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M09",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M13",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M14",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M15",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M16",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M17",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M18",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS M30",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CD M02",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CD M03",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CD M03H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CD M05",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CJ M08",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM C1004",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM M12",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM M13",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON C2002H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ECON M170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ETHS M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ETHS M04",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHS M10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ETHS M40",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FTMA M100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG M02",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG M03",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG M03H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG M10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HED M20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HED M21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M25",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M25H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M124",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST M131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M133",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M135",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M137",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M137H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M141",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M143",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M145",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M162",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M164",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST M180",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NTS M07",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL M03",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS C1000H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS M02",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS M04",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS M05",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS M06",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS M09",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC C1000H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M03",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M04",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M05",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M06",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M07",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M08",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M13",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M14",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M16",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SJS M110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SJS M120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SJS M130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOCI C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOCI C1000H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M115",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M212",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M216",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC M218",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SWHS M110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5A. Physical Science",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AST M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M01A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M01AH",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M01B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M07A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M07B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M11",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M12",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M13",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENSC M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG M05",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M02",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M02H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M03",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M05",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M61",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M121",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHSC M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M10A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M10B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M20A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M20B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M20C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5B. Biological Science",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANAT M01",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANPH M01",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M01",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02AH",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02BH",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02C",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M03",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M05",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M06",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M16",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M17",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BOT M01",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BOT M06",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENSC M02",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MICR M01",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHSO M01",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHSO M01H",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M02",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSY M02H",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ZOO M01",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "5C. Laboratory Science",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANAT M01",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANPH M01",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH M01L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AST M01L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AST M01LH",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL M01",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02AH",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02BH",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M02C",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M03",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M05",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M06",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL M16L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BOT M01",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BOT M06",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM M01A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M01AH",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M01B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M07A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M07B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M11",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M12",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM M13",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENSC M01L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENSC M02",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG M01L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M02L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M03L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M05L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M18",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOL M121",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MICR M01",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHSC M01L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHSO M01",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHSO M01H",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M01L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M10AL",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M10BL",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M20AL",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M20BL",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS M20CL",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ZOO M01",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Area 6 - Ethnic Studies",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ETHS M01",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ETHS M04",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ETHS M10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ETHS M40",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "ARTH M100",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ARTH M100H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ARTH C1100",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ARTH C1200",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ARTH M130",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ARTH M150",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "CHIN M110",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "COMM M26",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "DANC M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "DANC M01H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "DANC M03",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "DANC M31",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "DES M100",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "DES M100H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "DES M101",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "DES M101H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL C1003",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL C1003H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M13A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M13B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M14",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M15A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M15B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M16",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M17",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M20",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M29A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M29B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M30A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M30B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ENGL M40",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M101",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M102",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M103",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M104",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M105",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M106",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M107",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M108",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M109",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "FTMA M110",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "GERM M110",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HIST M150",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HIST M152",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HIST M160",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HIST M162",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HIST M164",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HIST M170",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HIST M180",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HUM M07",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HUM M10A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HUM M10B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HUM M11",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "HUM M14",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "JAPN M110",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MATH M11",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MATH M12",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M04",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M04H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M08",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M08H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M09A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M09AH",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M09B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "MUS M09BH",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M01H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M02",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M02H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M03",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M08",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M11",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M12",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M13",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M14",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M21",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHIL M22",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PHOT M40",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "SPAN M110",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "SPAN M200",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "SPAN M200S",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "SPAN M210",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "PSY M125",
-    "why": "no Cal-GETC certificate section in text; only as alternative to STAT C1000 in General Studies AA emphasis"
-   },
-   {
-    "code": "SOCM125",
-    "why": "no Cal-GETC certificate section in text; printed as SOC M125 alternative in General Studies AA emphasis"
-   },
-   {
-    "code": "THA M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "THA M01H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "THA M04",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "THA M04H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA emphasis"
-   },
-   {
-    "code": "ANAT M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "ANPH M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "ANTH M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "ANTH M01L",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "AST M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "AST M01L",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M02A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M02AH",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M02B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M02BH",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M02C",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M03",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M05",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M06",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M16",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M16L",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BIOL M17",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
     "code": "BIOL M18",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "BOT M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "CHEM M01A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "CHEM M01AH",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "CHEM M01B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "CHEM M07A",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "CHEM M07B",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "CHEM M11",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "CHEM M12",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "CHEM M13",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "ENSC M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "ENSC M01L",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "ENSC M02",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOG M01",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOG M01L",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOG M05",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M02",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M02H",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M02L",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M03",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M03L",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M05",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M05L",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M18",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M61",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "GEOL M121",
-    "why": "no Cal-GETC certificate section in text; listed only in General Studies AA STEM emphasis"
-   },
-   {
-    "code": "MATH M05",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "MATH M07",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "MATH C2210",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "MATH C2210H",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "MATH C2220",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "MATH C2220H",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "MICR M01",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHIL M07",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHIL M09",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHSC M01",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHSO M01",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHSO M01H",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M01",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M10A",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M10B",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M20A",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M20B",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M20C",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PSY M02",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PSY M02H",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "ZOO M01",
-    "why": "only in General Studies AA STEM emphasis list; Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "ANTH M02",
-    "why": "only in General Studies AA Society emphasis list (cut off); Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "ANTH M03",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M06",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M07",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M08",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M09",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M11",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M13",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M14",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M15",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M16",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M17",
-    "why": "not in the text"
-   },
-   {
-    "code": "ANTH M18",
-    "why": "not in the text"
-   },
-   {
-    "code": "BUS M30",
-    "why": "not in the text"
-   },
-   {
-    "code": "CD M02",
-    "why": "not in the text"
-   },
-   {
-    "code": "CD M03",
-    "why": "not in the text"
-   },
-   {
-    "code": "CD M03H",
-    "why": "not in the text"
-   },
-   {
-    "code": "CD M05",
-    "why": "not in the text"
-   },
-   {
-    "code": "CJ M08",
-    "why": "not in the text"
-   },
-   {
-    "code": "COMM C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "COMM C1000H",
-    "why": "not in the text"
-   },
-   {
-    "code": "COMM M04",
-    "why": "not in the text"
-   },
-   {
-    "code": "COMM M12",
-    "why": "not in the text"
-   },
-   {
-    "code": "COMM M13",
-    "why": "not in the text"
-   },
-   {
-    "code": "COMM M25",
-    "why": "not in the text"
-   },
-   {
-    "code": "CS M155",
-    "why": "not in the text"
-   },
-   {
-    "code": "ECON C2001",
-    "why": "not in the text"
-   },
-   {
-    "code": "ECON C2002",
-    "why": "not in the text"
-   },
-   {
-    "code": "ECON C2002H",
-    "why": "not in the text"
-   },
-   {
-    "code": "ECON M170",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGL C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGL C1000H",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGL C1001",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENGL C1001H",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENSC M03",
-    "why": "not in the text"
-   },
-   {
-    "code": "ETHS M01",
-    "why": "not in the text"
-   },
-   {
-    "code": "ETHS M10",
-    "why": "not in the text"
-   },
-   {
-    "code": "ETHS M40",
-    "why": "not in the text"
-   },
-   {
-    "code": "FTMA M100",
-    "why": "not in the text"
-   },
-   {
-    "code": "GEOG M02",
-    "why": "not in the text"
-   },
-   {
-    "code": "GEOG M03",
-    "why": "not in the text"
-   },
-   {
-    "code": "GEOG M03H",
-    "why": "not in the text"
-   },
-   {
-    "code": "GEOG M10",
-    "why": "not in the text"
-   },
-   {
-    "code": "HED M20",
-    "why": "not in the text"
-   },
-   {
-    "code": "HED M21",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST C1001",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST C1002",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M131",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M133",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M135",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M137",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M137H",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M141",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M143",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M145",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M25",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST M25H",
-    "why": "not in the text"
-   },
-   {
-    "code": "JOUR M01",
-    "why": "not in the text"
-   },
-   {
-    "code": "JOUR M05",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH M16A",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH M16B",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH M21",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH M25C",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH M31",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH M35",
-    "why": "not in the text"
+    "why": "not printed on the certificate's page"
    },
    {
     "code": "MATH M37DS",
-    "why": "not in the text"
+    "why": "not printed on the certificate's page"
    },
    {
-    "code": "MATH M42DS",
-    "why": "not in the text"
+    "code": "JOUR M05",
+    "why": "not printed on the certificate's page"
    },
    {
-    "code": "NTS M07",
-    "why": "not in the text"
+    "code": "PHIL M09",
+    "why": "not printed on the certificate's page"
    },
    {
-    "code": "PHIL M05",
-    "why": "not in the text"
+    "code": "PHIL M07",
+    "why": "not printed on the certificate's page"
    },
    {
-    "code": "PHSC M01L",
-    "why": "only in General Studies AA STEM emphasis list (PHSC M01 & M01L); Cal-GETC certificate section not in text"
+    "code": "PHIL M22",
+    "why": "not printed on the certificate's page"
    },
    {
-    "code": "PHYS M01L",
-    "why": "only in General Studies AA STEM emphasis list (PHYS M01 & M01L); Cal-GETC certificate section not in text"
+    "code": "JOUR M01",
+    "why": "not printed on the certificate's page"
    },
    {
-    "code": "PHYS M10AL",
-    "why": "only in General Studies AA STEM emphasis list (PHYS M10A & M10AL); Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M10BL",
-    "why": "only in General Studies AA STEM emphasis list (PHYS M10B & M10BL); Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M20AL",
-    "why": "only in General Studies AA STEM emphasis list (PHYS M20A & M20AL); Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M20BL",
-    "why": "only in General Studies AA STEM emphasis list (PHYS M20B & M20BL); Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "PHYS M20CL",
-    "why": "only in General Studies AA STEM emphasis list (PHYS M20C & M20CL); Cal-GETC certificate section not in text"
-   },
-   {
-    "code": "POLS C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "POLS C1000H",
-    "why": "not in the text"
-   },
-   {
-    "code": "POLS M01",
-    "why": "not in the text"
-   },
-   {
-    "code": "POLS M02",
-    "why": "not in the text"
-   },
-   {
-    "code": "POLS M04",
-    "why": "not in the text"
-   },
-   {
-    "code": "POLS M05",
-    "why": "not in the text"
-   },
-   {
-    "code": "POLS M06",
-    "why": "not in the text"
-   },
-   {
-    "code": "POLS M09",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M03",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M04",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M05",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M06",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M07",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M08",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M10",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M13",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M14",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSY M16",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSYC C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSYC C1000H",
-    "why": "not in the text"
-   },
-   {
-    "code": "SJS M110",
-    "why": "not in the text"
-   },
-   {
-    "code": "SJS M120",
-    "why": "not in the text"
-   },
-   {
-    "code": "SJS M130",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M115",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M120",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M130",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M140",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M150",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M160",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M212",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M216",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC M218",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOCIC1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOCIC1000H",
-    "why": "not in the text"
-   },
-   {
-    "code": "SWHS M110",
-    "why": "not in the text"
+    "code": "ENSC M03",
+    "why": "not printed on the certificate's page"
    }
   ],
   "notes": [
-   "The source page is the Associate Degree General Studies Pattern I page (areas of emphasis: Creative Arts and Humanities; STEM; Society, Human Behavior and Culture). It prints no section for the Cal-GETC Certificate of Achievement, so no blocks, totals, outcomes or careers were recorded for this award.",
-   "The emphasis lists (each 18 units toward a 60-unit AA, with 'Cal-GETC Pattern 34' as one GE option) belong to a different award and were not used. A reviewer should locate the Cal-GETC certificate page (or the Cal-GETC pattern listing) for this catalog year.",
-   "The text is cut off partway into the Society, Human Behavior and Culture emphasis list.",
-   "Part 2: The source page is the Associate Degree General Studies Pattern I page (AA areas of emphasis: Creative Arts and Humanities, STEM, Society/Human Behavior and Culture), not the Cal-GETC Certificate of Achievement. No section for the named award appears in the text, so no blocks, totals, outcomes or careers are recorded.",
-   "Part 2: The Society, Human Behavioral and Cultural Emphasis list is cut off after 'ANTH M02 ... AN'.",
-   "Part 2: Reviewer should locate the Moorpark College Cal-GETC certificate page (Cal-GETC areas 1-6) to record this award.",
-   "Read in 2 parts, because one reply could not hold the whole record."
+   "This award is the Cal-GETC pattern itself, so each area is a block and ge_pattern is null.",
+   "The 34 units are the page's minimum: \"Complete a minimum of 34-semester units in Cal-GETC Areas 1-6 as specified.\" Each English Composition course carries 4 units, so the areas add to 35 at the least.",
+   "A course the pattern prints in more than one area stands in each of them here; the page says it counts in one area only.",
+   "Areas 3 and 5 print one figure for both of their lists (6 and 7 semester units), so those lists state none. In Area 5 one of the two courses must come with a laboratory (5C).",
+   "Each outcome opens with the number of its area, as printed."
   ]
  },
- "extracted_run": "44481524745",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52503494938",
+ "hand_filed": {
+  "batch": "reread_20261229_empty_1",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/general-education-options/cal-getc-coa/",
+  "retrieved": "2026-12-29 03:36 PT",
+  "match_confidence": 98,
+  "match_why": "exact title and award",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/empty-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 and 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "ecf8f940fd093bac8bff905a7463fd82ffbce8e3cb1075f5f476b7b3ee15801c",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (265 listed)"
+ }
 }
