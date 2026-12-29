@@ -136,15 +136,33 @@ def violations(base, head):
     return out
 
 
-def base_text(ref=None):
+def _git(root, *a):
+    r = subprocess.run(("git",) + a, cwd=root or ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def pull_request_base(root=None, env=None):
+    """The main a pull request's run was merged onto: the merge commit's first parent, fetched when this checkout does
+    not hold it. None outside a pull request's run.
+
+    The short run calls each test it picks with no arguments, on a checkout one commit deep, so there is no merge base
+    to find. Until December 29, 2026 the comparison was then left out and the test passed: #5644 changed a row's owner
+    with no record that way (COBIx's post-merge review; S880)."""
+    if (os.environ if env is None else env).get("GITHUB_EVENT_NAME") != "pull_request":
+        return None
+    parents = [ln.split()[1] for ln in (_git(root, "cat-file", "-p", "HEAD") or "").splitlines() if ln.startswith("parent ")]
+    if not parents:
+        return None
+    if _git(root, "cat-file", "-e", parents[0] + "^{commit}") is None:
+        _git(root, "fetch", "--no-tags", "--depth=1", "origin", parents[0])
+    return parents[0]
+
+
+def base_text(ref=None, root=None):
     """The file at the merge base with main (or at REF); None when git cannot show it."""
-    def git(*a):
-        r = subprocess.run(("git",) + a, cwd=ROOT, capture_output=True, text=True)
-        return r.stdout if r.returncode == 0 else None
     if not ref:
-        mb = git("merge-base", "origin/main", "HEAD")
-        ref = (mb or "").strip() or None
-    return git("show", "%s:%s" % (ref, REL)) if ref else None
+        ref = (_git(root, "merge-base", "origin/main", "HEAD") or "").strip() or None
+    return _git(root, "show", "%s:%s" % (ref, REL)) if ref else None
 
 
 # ── the commands ────────────────────────────────────────────────────────────────────────────────────────────────

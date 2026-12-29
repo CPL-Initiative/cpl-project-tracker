@@ -16,8 +16,9 @@ WHAT THIS GUARDS:
       in place) fails this check against its parent.
 
 Run from repo root: python3 tests/hunt_rows_no_rewrite_test.py [--base REF] [--require-base]
-CI passes the pull request's base and --require-base, so a pull request is always compared. Run with no base it uses
-the merge base with origin/main, and says so when git cannot show one.
+CI's full set passes the pull request's base and --require-base; the short run passes nothing, so there the test finds
+the base itself (kb/hunt_rows.py `pull_request_base`) and requires it. A pull request is always compared. Anywhere else,
+with no base, it uses the merge base with origin/main, and says so when git cannot show one.
 """
 import contextlib
 import copy
@@ -46,6 +47,9 @@ def check(name, ok, got=None):
 args = sys.argv[1:]
 base_ref = args[args.index("--base") + 1] if "--base" in args else None
 require = "--require-base" in args
+if base_ref is None:
+    base_ref = h.pull_request_base()
+    require = require or os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
 
 # ── (1) this tree against main ──────────────────────────────────────────────────────────────────────────────────
 text = h.base_text(base_ref)
@@ -265,4 +269,43 @@ check("add takes a list of up to three examples, or none",
 if FAILS:
     print("%d of %d FAILED" % (len(FAILS), N[0]))
     sys.exit(1)
+# ── (5) a pull request's short run, on a checkout one commit deep ───────────────────────────────────────────────
+# #5644 (December 28, 2026) changed a row's owner with no record. Its short run ran this file with no base, on a checkout
+# with no history, so nothing was compared and it passed.
+with tempfile.TemporaryDirectory() as tmp:
+    up, one = os.path.join(tmp, "up"), os.path.join(tmp, "one")
+
+    def g(cwd, *a):
+        r = subprocess.run(("git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false") + a,
+                           cwd=cwd, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit("git %s: %s" % (" ".join(a), r.stderr[:300]))
+        return r.stdout.strip()
+
+    def put(d, msg):
+        os.makedirs(os.path.join(up, os.path.dirname(h.REL)), exist_ok=True)
+        with open(os.path.join(up, h.REL), "w", encoding="utf-8") as f:
+            json.dump(d, f)
+        g(up, "add", "-A")
+        g(up, "commit", "-q", "-m", msg)
+
+    os.makedirs(up)
+    g(up, "init", "-q", "-b", "main")
+    g(up, "config", "uploadpack.allowAnySHA1InWant", "true")
+    put(BASE, "main")
+    main_sha = g(up, "rev-parse", "HEAD")
+    g(up, "checkout", "-q", "-b", "change")
+    put(head(hunt_x_1={"owner": "Courses"}), "an owner changed with no record")
+    g(up, "checkout", "-q", "-b", "merged", "main")
+    g(up, "merge", "-q", "--no-ff", "-m", "the merge a pull request's run checks out", "change")
+    g(tmp, "clone", "-q", "--depth=1", "--branch", "merged", "file://" + up, one)
+    check("the short run's checkout holds no merge base, so the old way compared nothing", h.base_text(None, one) is None)
+    got = h.pull_request_base(one, {"GITHUB_EVENT_NAME": "pull_request"})
+    check("a pull request's run finds the main it was merged onto", got == main_sha, got)
+    text = h.base_text(got, one)
+    check("and reads main's copy, fetched for it", text is not None and json.loads(text) == BASE)
+    v = h.violations(json.loads(text or "{}"), h.load(os.path.join(one, h.REL)))
+    check("so an owner changed with no record is caught there", len(v) == 1 and "owner" in v[0], v)
+    check("a push to main names no such base", h.pull_request_base(one, {"GITHUB_EVENT_NAME": "push"}) is None)
+
 print("all %d passed" % N[0])
