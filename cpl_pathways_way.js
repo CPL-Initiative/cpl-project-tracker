@@ -1162,7 +1162,8 @@
     if (/^credit/.test(now.open || "")) now.k.closePart({});
     var from = by && by.nodeType ? by : now.add, k = now.k, m = mineAt(k.rec.college), body = el("div", "cplpw-cside-body"), g = now.creds.groups, page = now;
     function door(x) {
-      return el("p", "cplpy-door", ["Ask through ", out("https://creditforbeingyou.org/main/student", "Credit for Being You"), ", the CPL student portal. Add there: " + BRING[x.kind] + "."]);
+      var go = opens(F.word("Get this credit", function () { k.openPart({ credit: true }, go); }), true);
+      return el("p", "cplpy-door", ["On your list. ", go, ". Bring " + BRING[x.kind] + "."]);
     }
     function tick(name, note, on, turn, more) {
       var box = el("input"), li = el("li", null, [el("label", null, [box, el("span", null, [el("b", null, name), note ? el("small", null, note) : null])])]), shown = null;

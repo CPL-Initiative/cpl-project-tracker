@@ -228,7 +228,7 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("⭐ (e) each credential once, with the courses it matches here", [...side(p).querySelectorAll(".cplpy-ticks label")].map(txt).join("|") === "OSHA 30Matches 2 courses here|CLEP College MathematicsMatches MAT 5", [...side(p).querySelectorAll(".cplpy-ticks label")].map(txt));
   await tick(/OSHA 30/);
   check("⭐ (e) one credential marks every course it earns, and the count follows", marked() === "WEL 10,WEL 20" && have() === "3courses left", [marked(), have()]);
-  check("(e) and says where to ask for it, and what to bring", /Ask through Credit for Being You.*Add there: your certificate or card, and its date\./.test(txt(side(p).querySelector(".cplpy-door"))), txt(side(p)));
+  check("(e) and says where to ask for it, and what to bring", /^On your list\. ?Get this credit ?\. Bring your certificate or card, and its date\.$/.test(txt(side(p).querySelector(".cplpy-door"))), txt(side(p)));
   check("⭐ (e) each row a student has says so in words", [...p.root.querySelectorAll(".cplpy-main li.yours .cplpw-rgot")].every((b) => !b.hidden && txt(b) === "You have this") && [...p.root.querySelectorAll(".cplpy-main li:not(.yours) .cplpw-rgot")].every((b) => b.hidden));
   const pick = side(p).querySelector("select");
   pick.value = "ENG 1"; await click(p, word(p, "Add", side(p)));
