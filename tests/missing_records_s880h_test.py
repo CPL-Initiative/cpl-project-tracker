@@ -20,7 +20,7 @@ from missing_records_common import COUNT, HF, NO_DEGREE, a_list, ends, run  # no
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880h_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880h_pages.json")
-SIZE = {"courses": 1112, "outcomes": 175, "careers": 56}      # what the records hold, all together
+SIZE = {"courses": 1682, "outcomes": 175, "careers": 99}      # what the records hold, all together
 FIGURE = r"(\d+(?:\.\d+)?)(?:- ?(\d+(?:\.\d+)?))?"
 CODE = r"([A-Z]+(?: [A-Z]+)* C?\d+[A-Za-z]*)(?: \( ?same as .*)?"
 
@@ -274,7 +274,52 @@ def gavilan(lines):
                         "electives": said.get("electives") or beside("Elective ("), "degree": said.get("degree") or (said["asked"] if twice else last)})
 
 
-READERS = {"fresno_city": fresno_city, "butte": butte, "gavilan": gavilan}
+def el_camino(lines):
+    """A program page. A course is one line: its code, its title and its units; an 'or' puts the next one beside it. A list is a
+    heading with its figure: 'Required Core' takes every course, 'List A' and '6 units from' so many units. The General Studies
+    page prints one rule for an area ('Select 18 units ...'), and the headings under it are parts of one list; where each heading
+    prints a minimum, each is a list, and the last one, which prints none, takes what is left of the 18. A degree prints the
+    units of its general education patterns and its own total."""
+    out = {"heading": lines[0], "total": None, "outcomes": [], "lists": [], **NO_DEGREE}
+    patterns, whole, left, beside = [], None, None, False           # whole: an area's units; left: those no list has asked for yet
+    for x in lines:
+        shape = lambda pattern: re.fullmatch(pattern, x)
+        course = shape(r"((?:[A-Z] )?[A-Z]+ [A-Z]?\d+[A-Za-z]*) - .*? (\d)(?:-(\d))?(?: units?)?(?: \*)?")
+        every, some = shape(r"(Required (?:Core|Courses)): (\d+(?:-\d+)?) units"), shape(r"(?:(List [A-Z]): )?(\d+)(-\d+)? units( from:)?")
+        rule, part = shape(r"(Select (?:a total of )?(\d+) units\b.*)[.:]"), shape(r"([A-Z][A-Za-z ]+):(?: minimum (\d+) units)?")
+        if x == "or":
+            beside = True
+            continue
+        if course and out["lists"]:
+            row = (course.group(1), float(course.group(2)), float(course.group(3)) if course.group(3) else None)
+            if beside:
+                out["lists"][-1]["courses"][-1].append(row)
+            else:
+                out["lists"][-1]["courses"].append([row])
+        elif shape(r"Total (?:Major )?Units: .*"):
+            out["total"], left = ends(x.partition("Units: ")[2].replace(" ", "")), None
+        elif every:
+            out["lists"].append(a_list(every.group(1), figure=ends(every.group(2))))
+        elif some and (some.group(1) or some.group(4)):
+            out["lists"].append(a_list(some.group(1) or x[:-1], "choose_units", int(some.group(2)), ends(some.group(2) + (some.group(3) or ""))))
+        elif rule:
+            whole = left = int(rule.group(2))
+            out["lists"].append(a_list(rule.group(1), "choose_units", whole, ends(rule.group(2))))
+        elif part and left and (part.group(2) or left < whole):
+            if left == whole:
+                out["lists"].pop()                                  # the headings under this rule are its lists
+            units = int(part.group(2) or left)
+            left -= units
+            out["lists"].append(a_list(part.group(1), "choose_units", units, ends(part.group(2)) if part.group(2) else None))
+        elif shape(r"(?:ECC GE|Cal-GETC): (\d+) units"):
+            patterns += ends(re.search(r"\d+", x).group())
+        elif x.startswith("Minimum Degree Total: "):
+            out.update({"degree": ends(x.split()[-2]), "general education": (min(patterns), max(patterns))})
+        beside = False
+    return out
+
+
+READERS = {"fresno_city": fresno_city, "butte": butte, "gavilan": gavilan, "el_camino": el_camino}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, HF.MISSING_8, PAGES, READERS, SIZE))

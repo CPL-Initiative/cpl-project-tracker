@@ -9,9 +9,9 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 45,
- "public": 27,
- "not_public": 18,
+ "records": 56,
+ "public": 34,
+ "not_public": 22,
  "refused": [],
  "with_outcomes": 43,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_8';",
@@ -338,7 +338,7 @@
      ],
      "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28154/28318",
      "outcomes": 4,
-     "sha256": "07669401a52f555d6eb1df570b0a080a653f533a7c0d8826bc76fb3786030b86"
+     "sha256": "1b2752ed1cb3d9304ccb068dab82b2424b1455d8ef03f53d060d78acfc6ad479"
     },
     {
      "control_number": "11122",
@@ -424,7 +424,7 @@
      ],
      "source_url": "https://butte.curriqunet.com/catalog/iq/25398/28072/28214",
      "outcomes": 3,
-     "sha256": "89941b5e5f940a1fb423ae65107ea51d9c7fcede284e8c2b56a3427d653c0e0e"
+     "sha256": "d11a875c53d501119f4707961dc24f2dac65e540410f1004174711f99ea2d141"
     },
     {
      "control_number": "18988",
@@ -439,7 +439,7 @@
      ],
      "source_url": "https://butte.curriqunet.com/catalog/iq/28163/28033/27975",
      "outcomes": 3,
-     "sha256": "e73331456c43ca2346351868b5c715d473d4d81d1a2ff2bf940f58a002c3b739"
+     "sha256": "66d14158173d2f6dddb1c2ee4667e0ba69e9398928040d5d1f155551379e1dca"
     },
     {
      "control_number": "19042",
@@ -485,6 +485,168 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Butte College\" -f only=01301,01320,01324,01334,01339,01340,01343,01356,01357,01372,07259,11122,11126,11133,11138,11139,17935,18988,19042,30774,44891"
+  },
+  "el_camino": {
+   "college": "El Camino College",
+   "records": [
+    {
+     "control_number": "02497",
+     "title": "Pre-Engineering",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "current_catalog_prints_totals_only"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print",
+     "outcomes": 0,
+     "sha256": "6f0046766801e881e0bf3a89efc2f344f5821f6e54fea7908322abe42ed86b09"
+    },
+    {
+     "control_number": "08020",
+     "title": "Biology",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "current_catalog_prints_totals_only"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print",
+     "outcomes": 0,
+     "sha256": "8db972b62948350780bb6027b55a87faa0af6b8598adebd28171289968df8309"
+    },
+    {
+     "control_number": "18925",
+     "title": "General Studies: Arts and Humanities",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "5b40b9b2bfa67b4098376aa20d004fbd532fbf93a92b2055a3539db94d8dfceb"
+    },
+    {
+     "control_number": "18927",
+     "title": "General Studies: Biological and Physical Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "dfcd1db4ffceb7a9eab4e9f9169b394e8882c19a351b4e9347f155c6e6fb7474"
+    },
+    {
+     "control_number": "18931",
+     "title": "General Studies: Fine and Applied Arts",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "3287403083cf16f39e7415c5cdb075617f1f76adaf4f681d335455c57d24a7f1"
+    },
+    {
+     "control_number": "18933",
+     "title": "General Studies: Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "61f76fe8d975847f7663b69e2f6a6644d2c86a3d832bb3cdf4a2123a66ea5198"
+    },
+    {
+     "control_number": "19775",
+     "title": "General Studies: Kinesiology and Wellness",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3614&print",
+     "outcomes": 0,
+     "sha256": "22e72b62ad705bad777b197e3dd3bbbe46ab8f65487fa833276d7998721c4721"
+    },
+    {
+     "control_number": "19862",
+     "title": "Real Estate",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print",
+     "outcomes": 0,
+     "sha256": "65063d875ee492e2f20038b9e2dc7ae3853e4939b885d9c9142ca9f9e4e917f6"
+    },
+    {
+     "control_number": "19879",
+     "title": "Machine Tool Technology: Machinist",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3628&print",
+     "outcomes": 0,
+     "sha256": "63a0fb1279c939798cb14593cb18f2e87d7fd46ff6a94bf2fcf04abd423e73ea"
+    },
+    {
+     "control_number": "30306",
+     "title": "Automotive Technology: Automotive Brakes/Suspension, Transmission/Drive Train Technician",
+     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3536&print",
+     "outcomes": 0,
+     "sha256": "c890fade9846d32afe622f70be7103f5e591a5dc4bda67c41d6d749ef0b18170"
+    },
+    {
+     "control_number": "32354",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print",
+     "outcomes": 0,
+     "sha256": "d3142fea3a193e28c3df2e738b620dc609842a20d27160aec68d9b27a69da86f"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"El Camino College\" -f only=02497,08020,18925,18927,18931,18933,19775,19862,19879,30306,32354"
   },
   "fresno_city": {
    "college": "Fresno City College",
@@ -659,7 +821,7 @@
      ],
      "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4092/4101",
      "outcomes": 6,
-     "sha256": "4de7e01ebfe1ead515dc78f6b7c9593b8d1e47d1f58535173203823064efb1df"
+     "sha256": "8b335a88d916071c642d91ae300a49bcbafeaf2be343b0ded50eb950cdab3071"
     },
     {
      "control_number": "21295",
@@ -825,6 +987,6 @@
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Gavilan College\" -f only=06111,06143,18454,18456,18457,18461,21290,21294,21295,31719,33048,33134,33290,36978,38482,42771,45720,45729,45751,46046"
   }
  },
- "at_or_over_public_line": 27,
+ "at_or_over_public_line": 34,
  "held_from_public_by_flag": 0
 }

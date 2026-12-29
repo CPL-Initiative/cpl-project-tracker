@@ -83,7 +83,7 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 1,
    "not_verbatim": [],
    "pass": true
   },
@@ -120,7 +120,9 @@
     "Demonstrate, through written exams, crime scene scenario testing and manipulative skills, core competencies as mandated by P.O.S.T.",
     "Demonstrate, through written exams, crime scene scenario testing and manipulative skills, core competencies as mandated by the California Department of Fish and Wildlife."
    ],
-   "careers": []
+   "careers": [
+    "law enforcement"
+   ]
   },
   "blocks": [
    {
@@ -180,7 +182,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "93ca603d998390fc648a9372690116b821f17ab7ecd57c6d995bf0b2470b0a2f",
+  "staged_sha256": "5f99946cd78aad7be98fd35385ae157a638389c122eb451e72b969d4892bf0ed",
   "parser_notes": [
    "read from the program's own page of the catalog (curriQunet, catalog 14) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
   ],

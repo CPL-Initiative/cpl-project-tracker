@@ -100,7 +100,7 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 1,
    "not_verbatim": [],
    "pass": true
   },
@@ -140,7 +140,9 @@
     "demonstrate an ability to practice safely.",
     "apply the nursing process by assessing, planning, implementing and evaluating nursing care, and teaching the maintenance of health and prevention of disease."
    ],
-   "careers": []
+   "careers": [
+    "Licensed Vocational Nursing"
+   ]
   },
   "blocks": [
    {
@@ -351,7 +353,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "e13dbf57aa57df23354c1b1e1c5d2d04a01ba76e5ba43ff911ab60df07b1c3e6",
+  "staged_sha256": "72277c4706b1aac0d2d3c3e3b02a98eca40b1cefeded29eb72fe7a4eaebb0696",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (3 listed)"
  }
 }

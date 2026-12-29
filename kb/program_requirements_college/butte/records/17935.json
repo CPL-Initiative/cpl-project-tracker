@@ -86,7 +86,7 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 1,
    "not_verbatim": [],
    "pass": true
   },
@@ -123,7 +123,9 @@
     "Demonstrate, through written exams, crime scene scenario testing, and manipulative skills, core competencies as mandated by P.O.S.T.",
     "Demonstrate, through written exams, P.O.S.T. scenario testing, and manipulative skills, core competencies as mandated by P.O.S.T."
    ],
-   "careers": []
+   "careers": [
+    "law enforcement"
+   ]
   },
   "blocks": [
    {
@@ -184,7 +186,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "811eeb1477a61d989a3863bb74c3025a2d32f1387010c7c702655837c29dd7ee",
+  "staged_sha256": "409161cf559c6e283a8127b6656b100a5018d0d68b404dd74d9cd99938449687",
   "parser_notes": [
    "read from the program's own page of the catalog (curriQunet, catalog 14) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
   ],

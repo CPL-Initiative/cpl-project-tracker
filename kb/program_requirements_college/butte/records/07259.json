@@ -110,7 +110,7 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 6,
    "not_verbatim": [],
    "pass": true
   },
@@ -148,7 +148,14 @@
     "Identify the main fish and game species located within the state and/or region of desired employment.",
     "Evaluate the modern and historical roles of human impact on wildlife and wildlife management."
    ],
-   "careers": [],
+   "careers": [
+    "forestry",
+    "recreation",
+    "water",
+    "soil",
+    "wildlife",
+    "natural resource/environmental management"
+   ],
    "ge_overlap": true
   },
   "blocks": [
@@ -294,7 +301,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "6458cb082c6164688c515f143ceff32bb89c8fbd91d0a1d8f8c89898d24e1fe7",
+  "staged_sha256": "ceac3749b195a9150803e48f70b2ef1f0f02b309c4e6cc1bdea10c29a8698e75",
   "parser_notes": [
    "read from the program's own page of the catalog (curriQunet, catalog 14) by the page's own marks: a heading and its figure, then code, title and units, three lines a course"
   ],
