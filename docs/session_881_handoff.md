@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 618 (Dec 29, 23:56Z)
+
+- **Sam was asked at 3:55 PM PT to restart the database** (buttons *Database restarted* / *Wait for now*). It still answers almost nothing (23:55Z).
+- **#5796 (round 13): COBIx's No blockers on `a6ae188f42`** (8203561800, 8203585137); its `lints (1)` failed only because my cancelled display run committed its applied record to `main` (`kb/receipts/…applied_52635073220.json`, 40,890 lines), and the receipt gate compares a pull request with the newest `main`. The merge workflow freshens a cleared PR whose `test` failed behind `main`; if it has not by 00:30Z, merge `main` in once. The display helper was asked to mend the gate and to name the command that stores that record.
+- **#5808 (round 15): COBIx's Blockers on `57d8dd1a71`** (8203753452: Allan Hancock 45970 and nine or ten at Riverside City were lettered *not in the catalog* by the 385 round); passed to its helper with Sam-free instructions: derive the set from the round files.
+- Left from COBIx on #5796, optional: a `try/finally` round `W._path` in `tests/program_piles_s727_persons_test.py`; one line in the text on the page 46261 cites (p. 247; the held read said p. 266).
+
 ## NEWEST STATE, 617 (Dec 29, 23:53Z) — the edits for task 60, ready to write
 
 In `cpl_pathways_search.js` (worktree `paths`, nothing changed yet; a credential's row holds `t, i, n, u, st, course, ex`; `st` is *Earns credit here* or *Could be added*; `course` of the second is a comma list of codes):
