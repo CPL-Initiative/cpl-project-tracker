@@ -1,0 +1,30 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), third round: Glendale Community College, third read. The second read (run 52431504240) printed pages 1 to 1,000 of the catalog's PDF, the most a read prints, and the PDF has 1,116. This read prints the last 116, which the contents page gives to course descriptions and the list of course sets, so each of the 41 is judged against the whole catalog. One load and robots.txt, no model call, nothing written. A refusal ends the read.",
+ "college": "Glendale Community College",
+ "outside_hosts": {
+  "amazonaws.com": "Coursedog's public bucket for generated catalog PDFs (coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com), linked from the catalog's opening page as Download Catalog as PDF."
+ },
+ "questions": {
+  "own_page": "Whether a page past the 1,000th prints one of the 41 programs' titles, as a program or as anything else."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "delay_ms": 12000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf",
+   "why": "the catalog, pages 1,001 to 1,116"
+  }
+ ],
+ "pdf_span": [
+  1001,
+  1116
+ ],
+ "pdf_page_cap": 116,
+ "pdf_unfolded": true
+}
