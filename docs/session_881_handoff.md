@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 604 (Dec 29, 22:58Z)
+
+- **70th compact at 22:57Z; re-grounded; the one line on #3358 is posted.** Correction to 602: Sam was told that Sierra's answer is still wrong only now (2:58 PM PT), not at 2:57.
+- **COBIx cleared #5798 (round 12) on `0dc30417a9`** (comment 8202491405; one nit, not blocking: pin `HELD["bar"] == CR.CLOSE_BAR` in `tests/catalog_check_round_test.py`). It is still a draft: read three records, then mark it ready. #5796 (round 13) is at `c8522b0254`, a draft.
+- The 22:48Z check-in has fired; its list was already done but for the rounds. A new one is owed at the end of this turn.
+
 ## NEWEST STATE, 603 (Dec 29, 22:56Z)
 
 - **Sierra's fix is being built** in worktree `verify`, branch `claude/sierra-credential-check-s880` (from today's main, nothing changed yet). Read so far in `chatbox/supabase/functions/cpl-chat/index.ts`:
