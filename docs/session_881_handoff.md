@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 599 (Dec 29, 22:36Z)
+
+- **Merged:** #5804 (proposed titles keep their number, chip 24 pixels), #5805 (search for *constructor*), #5806 (the letters receipt). Worktrees `verify`, `paths` and `plan` are free. **Owed: one live look at the first two** (Courses: *2-D Computer-Aided Drafting* proposes nothing; `#cpl-pathways/search/constructor` lists Construction programs), then one line to Sam.
+- **CHECKPOINT 16 IS DUE: 8 human commits since 21:18Z** (#5799 to #5806). Copy `$S/cp15.py` to `cp16.py` and adapt (handoff, the lanes harvest, my-college-action-page and commons, the plan, lessons, INDEX history, the progress file's words, fresh headline and harvest reads with `$S/cp13_h.sql` and `$S/cp13_v.sql`), run it from a free worktree, then the usual tests (`$S/cp14_py.txt`, `$S/cp14_js.txt`) and the pull request. New for it: words live on four surfaces; letters rule and 83 rows; the two live checks for wrong pages and the 59 in hand; rounds 12 to 15.
+
 ## NEWEST STATE, 598 (Dec 29, 22:23Z)
 
 - **#5804 and #5806: COBIx says No blockers on both heads** (8201750684, 8201830763); each merges once `test` is green (#5806 also needs the waiting job's Ready line). #5805 is low-risk and waits on `test`.
