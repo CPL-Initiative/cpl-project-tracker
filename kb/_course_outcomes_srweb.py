@@ -89,8 +89,9 @@ def _ws(text: str | None) -> str:
 
 
 def key(code: str | None) -> str:
-    """One spelling per course, a decimal point kept: "KFIT 1.1" and "KFIT1.1" read KFIT1.1, never KFIT11."""
-    return course_key.fold(course_key.raw_key(code or ""))
+    """One spelling per course, a decimal point kept: "KFIT 1.1" and "KFIT1.1" read KFIT1.1, never KFIT11. Empty for
+    an empty code."""
+    return course_key.fold(course_key.raw_key(code or "")) or ""
 
 
 def on_host(url: str | None) -> bool:

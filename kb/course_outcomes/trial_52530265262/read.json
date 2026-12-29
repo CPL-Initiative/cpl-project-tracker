@@ -14,7 +14,7 @@
   "objective"
  ],
  "objectives_printed": null,
- "parser_fingerprint": "f2525e3115c9714bbddfd077580b9495",
+ "parser_fingerprint": "73aae5c34a397390cf98cdeb9b41daa7",
  "not_read": [],
  "at": "2026-12-29T13:30:36Z",
  "complete": true,
@@ -47,6 +47,11 @@
    "coci_title": "Workplace Arithmetic--Part 1",
    "printed_code": "ADED 721",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "paragraph",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -64,12 +69,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "0eaf823ef2872677cf6b208d82d55520",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "0eaf823ef2872677cf6b208d82d55520"
   },
   {
    "code": "ADED 731.1",
@@ -90,6 +90,11 @@
    "coci_title": "Child Care Provider 1: Professional Operations and Licensing",
    "printed_code": "ADED 731.1",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -115,12 +120,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "a0198f0852f31218fa8f9a178f5adad7",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "a0198f0852f31218fa8f9a178f5adad7"
   },
   {
    "code": "ADED 764.2",
@@ -141,6 +141,11 @@
    "coci_title": "Google Tools and Applications- Part 2: Sheets",
    "printed_code": "ADED 764.2",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -158,12 +163,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "01d2a15b1f9fb710ec604f967977aa53",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "01d2a15b1f9fb710ec604f967977aa53"
   },
   {
    "code": "ANTH 3",
@@ -184,6 +184,11 @@
    "coci_title": "Introduction to Archaeology",
    "printed_code": "ANTH 3",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -205,12 +210,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "1dd4d87998a158883cf7349e41cf7127",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "1dd4d87998a158883cf7349e41cf7127"
   },
   {
    "code": "APED 223.2",
@@ -231,6 +231,11 @@
    "coci_title": "California Advanced Lighting Controls Training Program",
    "printed_code": "APED 223.2",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -273,12 +278,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "dcd566a6a8d0b5c8828fd1397a89b6bd",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "dcd566a6a8d0b5c8828fd1397a89b6bd"
   },
   {
    "code": "ART 14B",
@@ -299,6 +299,11 @@
    "coci_title": "Intermediate Painting",
    "printed_code": "ART 14B",
    "effective_term": "Fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2026"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -320,12 +325,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "ea72450a010f3ae133205789b51fde62",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2026"
-   ]
+   "objectives_fingerprint": "ea72450a010f3ae133205789b51fde62"
   },
   {
    "code": "ATHL 34",
@@ -346,6 +346,11 @@
    "coci_title": "Women's Varsity Swimming and Diving",
    "printed_code": "ATHL 34",
    "effective_term": "Fall 2019",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2019"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -367,12 +372,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "8fee9fde549b4e7ea20224868d35f2b2",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2019"
-   ]
+   "objectives_fingerprint": "8fee9fde549b4e7ea20224868d35f2b2"
   },
   {
    "code": "BIO 10",
@@ -393,6 +393,11 @@
    "coci_title": "Introduction to Principles of Biology",
    "printed_code": "BIO 10",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -424,12 +429,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "0ac7a6c4b5638a5bb2fe8e080696aaff",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "0ac7a6c4b5638a5bb2fe8e080696aaff"
   },
   {
    "code": "BMG 63.1",
@@ -450,6 +450,11 @@
    "coci_title": "Motivation and Empowerment",
    "printed_code": "BMG 63.1",
    "effective_term": "Fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2024"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -471,12 +476,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "0d19f872cd464b3ac3c70a84cd932e22",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2024"
-   ]
+   "objectives_fingerprint": "0d19f872cd464b3ac3c70a84cd932e22"
   },
   {
    "code": "COMM 9",
@@ -497,6 +497,11 @@
    "coci_title": "Critical Thinking and Argumentation",
    "printed_code": "COMM 9",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -532,12 +537,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "b661fbee7aabf3bb9ff99c429b2b4772",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "b661fbee7aabf3bb9ff99c429b2b4772"
   },
   {
    "code": "CS 181.2",
@@ -558,6 +558,11 @@
    "coci_title": "Linux Administration 1",
    "printed_code": "CS 181.2",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -579,12 +584,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "fd0e769310e543a89c8ea34217f1ec6f",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "fd0e769310e543a89c8ea34217f1ec6f"
   },
   {
    "code": "CS 777.1",
@@ -605,6 +605,11 @@
    "coci_title": "Introduction to Virtual Production",
    "printed_code": "CS 777.1",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -624,12 +629,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "1ae26a0ebdac2eb1b92f47f7cef78dcc",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "1ae26a0ebdac2eb1b92f47f7cef78dcc"
   },
   {
    "code": "CUL 261.1",
@@ -650,6 +650,11 @@
    "coci_title": "Wedding Cake Baking and Assembly",
    "printed_code": "CUL 261.1",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -673,12 +678,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "17b568a4a4cc7fa742baebc7fc428fdb",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "17b568a4a4cc7fa742baebc7fc428fdb"
   },
   {
    "code": "CUL 276.9",
@@ -699,6 +699,11 @@
    "coci_title": "Japanese Cuisine: Street Food",
    "printed_code": "CUL 276.9",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -722,12 +727,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "ae99025d517b4572f92b56d3a88e9d7b",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "ae99025d517b4572f92b56d3a88e9d7b"
   },
   {
    "code": "DANC 10.1",
@@ -748,6 +748,11 @@
    "coci_title": "Introduction to Dance Movement",
    "printed_code": "DANC 10.1",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -768,12 +773,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "cfb2d5be0582b52974749e7036465174",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "cfb2d5be0582b52974749e7036465174"
   },
   {
    "code": "DANC 21.4",
@@ -794,6 +794,11 @@
    "coci_title": "Hip Hop/Funk IV",
    "printed_code": "DANC 21.4",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -818,12 +823,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "fc82a8fc00bf91e5f2192c9ee161bbca",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "fc82a8fc00bf91e5f2192c9ee161bbca"
   },
   {
    "code": "DE 51",
@@ -844,6 +844,11 @@
    "coci_title": "Occupational Health and Safety",
    "printed_code": "DE 51",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -865,12 +870,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "8e563e62d5abdb8872362ebe77131d86",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "8e563e62d5abdb8872362ebe77131d86"
   },
   {
    "code": "EMC 161",
@@ -891,6 +891,11 @@
    "coci_title": "Paramedic Theory I",
    "printed_code": "EMC 161",
    "effective_term": "Fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2024"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -920,12 +925,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "7edb7d364aa9e3fc7ca5b72c75c5c25f",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2024"
-   ]
+   "objectives_fingerprint": "7edb7d364aa9e3fc7ca5b72c75c5c25f"
   },
   {
    "code": "ENGL C1001",
@@ -946,6 +946,11 @@
    "coci_title": "Critical Thinking and Writing",
    "printed_code": "ENGL C1001",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -968,12 +973,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "Statewide Required Objectives/Outcomes:",
-   "objectives_fingerprint": "5b8eb01d0bcf8b18445f8664df1c143c",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "5b8eb01d0bcf8b18445f8664df1c143c"
   },
   {
    "code": "FIRE 74",
@@ -994,6 +994,11 @@
    "coci_title": "Fire Protection Equipment and Systems",
    "printed_code": "FIRE 74",
    "effective_term": "Fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2024"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1020,12 +1025,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "3e18cc8a52f7d971c03d9eded4cee418",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2024"
-   ]
+   "objectives_fingerprint": "3e18cc8a52f7d971c03d9eded4cee418"
   },
   {
    "code": "GEOG 4L",
@@ -1046,6 +1046,11 @@
    "coci_title": "Physical Geography Lab",
    "printed_code": "GEOG 4L",
    "effective_term": "Spring 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_spring_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1073,12 +1078,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "4803d89525cf22cb12e53f69c6a39685",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_spring_2025"
-   ]
+   "objectives_fingerprint": "4803d89525cf22cb12e53f69c6a39685"
   },
   {
    "code": "HIST 8.1",
@@ -1099,6 +1099,11 @@
    "coci_title": "History of Latin America from Pre-Columbian to 1830",
    "printed_code": "HIST 8.1",
    "effective_term": "Fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2026"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1121,12 +1126,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "05dedcab5472e816c1f5652433e57086",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2026"
-   ]
+   "objectives_fingerprint": "05dedcab5472e816c1f5652433e57086"
   },
   {
    "code": "HVAC 103",
@@ -1147,6 +1147,11 @@
    "coci_title": "Residential Heating, Airflow and Ventilation",
    "printed_code": "HVAC 103",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1166,12 +1171,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "85794dbaa69a1f7ef176cf016429ec3d",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "85794dbaa69a1f7ef176cf016429ec3d"
   },
   {
    "code": "KFIT 35.1",
@@ -1192,6 +1192,11 @@
    "coci_title": "Walking for Fitness",
    "printed_code": "KFIT 35.1",
    "effective_term": "Summer 2022",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2022"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1212,12 +1217,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "159f0400b78256411b06dc75e1751318",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2022"
-   ]
+   "objectives_fingerprint": "159f0400b78256411b06dc75e1751318"
   },
   {
    "code": "KINA 1",
@@ -1238,6 +1238,11 @@
    "coci_title": "Introduction to Swimming",
    "printed_code": "KINA 1",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1256,12 +1261,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "268d7eac232bc625f7980261710359ab",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "268d7eac232bc625f7980261710359ab"
   },
   {
    "code": "KINA 12.3",
@@ -1282,6 +1282,11 @@
    "coci_title": "Training for Competitive Water Polo",
    "printed_code": "KINA 12.3",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1304,12 +1309,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "15f99d2f7fafcb72b20700944c09378b",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "15f99d2f7fafcb72b20700944c09378b"
   },
   {
    "code": "KINI 79.3",
@@ -1330,6 +1330,11 @@
    "coci_title": "Advanced Pickleball",
    "printed_code": "KINI 79.3",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1351,12 +1356,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "1f2cbdbf2dc67c5070b6fd1c92093daa",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "1f2cbdbf2dc67c5070b6fd1c92093daa"
   },
   {
    "code": "MUSC 60A",
@@ -1377,6 +1377,11 @@
    "coci_title": "Intro to Studio Recording",
    "printed_code": "MUSC 60A",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "paragraph",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1399,12 +1404,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "627a67c63bef28a50cb093dc5e8d2fab",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "627a67c63bef28a50cb093dc5e8d2fab"
   },
   {
    "code": "MUSP 19.1A",
@@ -1425,6 +1425,11 @@
    "coci_title": "Classical Guitar 1",
    "printed_code": "MUSP 19.1A",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "paragraph",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1447,12 +1452,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "bccf9e30d4474f63d6fc185730795632",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "bccf9e30d4474f63d6fc185730795632"
   },
   {
    "code": "PHIL 3",
@@ -1473,6 +1473,11 @@
    "coci_title": "Critical Thinking",
    "printed_code": "PHIL 3",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1496,12 +1501,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "4d14abbffc3131ce9366a45744f408ec",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "4d14abbffc3131ce9366a45744f408ec"
   },
   {
    "code": "PSYC 46",
@@ -1522,6 +1522,11 @@
    "coci_title": "Aging, Dying and Death",
    "printed_code": "PSYC 46",
    "effective_term": "Fall 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1546,12 +1551,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "5f4543b7b36c5de194486598cc914372",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2025"
-   ]
+   "objectives_fingerprint": "5f4543b7b36c5de194486598cc914372"
   },
   {
    "code": "SPAN 50C",
@@ -1572,6 +1572,11 @@
    "coci_title": "Intermediate Conversation",
    "printed_code": "SPAN 50C",
    "effective_term": "Fall 2024",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2024"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1596,12 +1601,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "39ed06d88ebae68d637a09d9f9923b13",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2024"
-   ]
+   "objectives_fingerprint": "39ed06d88ebae68d637a09d9f9923b13"
   },
   {
    "code": "THAR 121.4",
@@ -1622,6 +1622,11 @@
    "coci_title": "Stage Costuming: Tailoring Techniques",
    "printed_code": "THAR 121.4",
    "effective_term": "Fall 2021",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2021"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1648,12 +1653,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "480d8ac5324cf67c11e508a453a60e02",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2021"
-   ]
+   "objectives_fingerprint": "480d8ac5324cf67c11e508a453a60e02"
   },
   {
    "code": "VETT 121",
@@ -1674,6 +1674,11 @@
    "coci_title": "Veterinary Surgical and Dental Assistance",
    "printed_code": "VETT 121",
    "effective_term": "Summer 2025",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_summer_2025"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1700,12 +1705,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "9658b399eb7bd82554d9cd104c0fe5c8",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_summer_2025"
-   ]
+   "objectives_fingerprint": "9658b399eb7bd82554d9cd104c0fe5c8"
   },
   {
    "code": "DANC 15.1",
@@ -1727,6 +1727,11 @@
    "coci_title": "Contemporary Jazz Dance I",
    "printed_code": "DANC 15.1",
    "effective_term": "Fall 2026",
+   "confidence": 70,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "outline_as_of_fall_2026"
+   ],
    "shape": "list",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1750,12 +1755,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "4ddc9b2f440437867b0a2601565333ec",
-   "confidence": 70,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "outline_as_of_fall_2026"
-   ]
+   "objectives_fingerprint": "4ddc9b2f440437867b0a2601565333ec"
   },
   {
    "code": "KFIT 62",
@@ -1777,6 +1777,12 @@
    "coci_title": "Intermediate Yoga",
    "printed_code": "KFIT 62",
    "effective_term": "Fall 2024",
+   "confidence": 60,
+   "flags": [
+    "source_srjc_srweb_outline",
+    "title_differs",
+    "outline_as_of_fall_2024"
+   ],
    "shape": "paragraph",
    "heading": "Student Learning Outcomes",
    "lead": "At the conclusion of this course, the student should be able to:",
@@ -1797,13 +1803,7 @@
    ],
    "objectives_heading": "Objectives",
    "objectives_lead": "At the conclusion of this course, the student should be able to:",
-   "objectives_fingerprint": "72956ace382dcaabeb07f6673046d392",
-   "confidence": 60,
-   "flags": [
-    "source_srjc_srweb_outline",
-    "title_differs",
-    "outline_as_of_fall_2024"
-   ]
+   "objectives_fingerprint": "72956ace382dcaabeb07f6673046d392"
   }
  ],
  "outline_counts": {
@@ -1826,5 +1826,7 @@
   "revised": [],
   "new": 18,
   "new_with_outcomes": 18
- }
+ },
+ "reparsed_at": "2026-12-29T13:38:09Z",
+ "reparsed_note": "The filed pages parsed again by parse_page, the read's own parser at the time of the reparse (S374: RCCD's objectives read as SLOs; S376: SDCCD's groups by college)."
 }
