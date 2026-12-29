@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 536 (Dec 29, 19:22Z)
+
+- **Steps 1 and 2 of the microcopy ask are up as #5782** (low risk, head `540d24915`, worktree `verify`; merges by itself; `check_generated.sh` exit 0). Told Sam. **Step 3 next:** a branch off `main` per page, College Collections and the Credential Catalog first, then the front page, then CPL Pathways after #5780.
+- #5781 and #5768 hold COBIx's *No blockers* on their heads and wait on `test` (jobs `br0kxt12h`, `bvvr0ou2y` post the Ready lines). #5780, #5778 in tests.
+
 ## NEWEST STATE, 535 (Dec 29, 19:18Z)
 
 - **The microcopy standard is written, not yet committed:** worktree `verify`, branch `claude/microcopy-standard-s880` off `main`: `.claude/skills/better-microcopy/` (`SKILL.md` word for word plus our marked section, `LICENSE`; upstream commit `f9b2acd00367`, read in full, nothing risky), the *Microcopy* section of `docs/kb-notes/reference-ui-design-system.md`, the *Minimal labels* rule and the skill's name in `CLAUDE.md`, its guard in `kb/_docs_audit.py` and `tests/docs_audit_test.py` (passes), three rows in `docs/reference/sam_rulings.md`. `check_generated.sh` runs as job `bmpvx50t3` (log `$S/stud/gen_verify.log`). Then commit, push, one pull request. Memory row f28fc65b-83f1-41c4-a7d0-489d9a34a57c is written.
