@@ -41,6 +41,7 @@
     IN + " .cplps-t.cplpf-word { color:var(--cobalt); }",
     IN + " .cplps-rows > li > .cplpf-word { justify-self:end; font-weight:700; font-size:1.08rem; }",
     IN + " .cplps-rows > li > .cplpf-go { justify-self:end; white-space:nowrap; }",
+    IN + " .cplps-rows > li > .cplps-acts { justify-self:end; display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; }",
     IN + " .cplps-tags { list-style:none; display:flex; flex-wrap:wrap; gap:4px 6px; margin:5px 0 0; padding:0; }",
     IN + " .cplps-tags li { padding:1px 10px; border:1px solid var(--cobalt-on-dark); border-radius:14px; font-size:.9rem; color:var(--seal-blue-text); overflow-wrap:anywhere; }",
     IN + " .cplps-rows .cplps-low { grid-column:1 / -1; margin-top:2px; font-size:.94rem; color:var(--text-muted); }",
@@ -55,7 +56,7 @@
     IN + " .cplps-gone .cplps-rows { margin-top:8px; }",
     IN + " .cplps-gone .cplps-rows > li { grid-template-columns:minmax(0, 1fr); }",
     /* One column where the page is narrow, whatever the window, the row's control last. */
-    "@container cplpf (max-width:760px) { " + IN + " .cplps-rows > li { grid-template-columns:minmax(0, 1fr); gap:6px; } " + IN + " .cplps-rows > li > .cplpf-word, " + IN + " .cplps-rows > li > .cplpf-go { justify-self:start; order:1; } " + IN + " .cplps-rows .cplps-names { order:2; } " + IN + " .cplps-rows > li > .cplpf-go { width:100%; } " + IN + " .cplps-again { grid-template-columns:minmax(0, 1fr); } }"
+    "@container cplpf (max-width:760px) { " + IN + " .cplps-rows > li { grid-template-columns:minmax(0, 1fr); gap:6px; } " + IN + " .cplps-rows > li > .cplpf-word, " + IN + " .cplps-rows > li > .cplps-acts, " + IN + " .cplps-rows > li > .cplpf-go { justify-self:start; order:1; } " + IN + " .cplps-rows .cplps-names { order:2; } " + IN + " .cplps-rows > li > .cplpf-go { width:100%; } " + IN + " .cplps-again { grid-template-columns:minmax(0, 1fr); } }"
   ].join("\n");
   function kit() { return window.CPL_PATHWAYS_FRAME; }
   function words() { return window.CPL_PATHWAYS_WAY.words; }
