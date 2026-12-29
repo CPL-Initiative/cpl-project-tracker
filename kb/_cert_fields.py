@@ -345,6 +345,8 @@ NOT_OURS = {"Bell-Brown Medical Institute": "school", "National Latino Education
 DOCTORS = re.compile(r"^(?:the )?american (?:\w+ )?board of (?!.*\bnurs).*\b(?:\w*medicine|surg\w+|physicians?|psych\w+|\w+olog(?:y|ists?)|"
                      r"pediatrics?|orthodontics|podiatry|optometry|clinical chemistry|medical (?:physics|genetics|examiners)|nutrition)\b|"
                      r"^american osteopathic|^board of pharmacy specialties|\bphysician certification\b", re.I)
+# The technologists who work with them: some of the same boards certify them, and they need no such license.
+HELPERS = re.compile(r"\b(?:technologist|technician|assistant)s?(?: certification| exam(?:ination)?)?$", re.I)
 # A title that names a profession only a graduate or professional degree opens, and what it asks for. A certification that
 # needs one and does not say so in its title is in GRADUATE.
 FIRST = tuple((re.compile(pattern, re.I), needs) for pattern, needs in (
@@ -363,7 +365,7 @@ def graduate_first(root):
 def asks_first(name, issuer, reviewed):
     """What a certification's issuer asks for before anyone may sit for it, where that is a graduate or professional degree or
     the license that comes from one; "" where it is not."""
-    if DOCTORS.search(issuer or ""):
+    if DOCTORS.search(issuer or "") and not HELPERS.search(name or ""):
         return "a doctor's license"
     return reviewed.get((clean(name), clean(issuer))) or next((needs for pattern, needs in FIRST if pattern.search(name or "")), "")
 

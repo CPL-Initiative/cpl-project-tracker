@@ -8,7 +8,9 @@ Guarded here:
     a training school's own program or another state's license;
   - two listings of one certification are one row, and two issuers' certifications of one name stay two;
   - the match reads a certification's own words beside the program's courses, and soft words alone match nothing;
-  - a board that certifies doctors reads as the weakest match whatever its words say, so it is last and never a chip;
+  - a certification whose issuer asks for a graduate or professional degree first, or for the license that comes from one, never
+    reaches the page: by its issuer, by its title, or by the list read by hand (kb/cert_graduate_first.json). Each is printed by
+    name with what the issuer asks for. What a registered nurse, a technician or a teacher can earn stays;
   - CPL-AI's ratings leave out what the college credits already, what its course could adopt, limited evidence, and a
     course no program asks for;
   - a certification any California community college credits is never one to request: under another name MAP holds it, it
@@ -87,7 +89,7 @@ CATALOG = [
 ]
 LISTED = {(r.get("name"), r["issuer"]): {"t": r.get("name"), "i": r["issuer"]} for r in CATALOG}
 TAKEN = [C.Name("ASE A4: Suspension and Steering", "National Institute for Automotive Service Excellence (ASE)")]
-rows, left = C.candidates(CATALOG, LISTED, TAKEN)
+rows, left, gone = C.candidates(CATALOG, LISTED, TAKEN, {})
 names = [(r["row"]["name"], r["row"]["issuer"]) for r in rows]
 check("a retired or retiring certification never reaches the file", not any("Old" in n or "Retiring" in n for n, _ in names) and left["retired"] == 2, str(left))
 check("an exam and one with no field code stay out, each counted", left.get("exam") == 1 and left.get("no field") == 1, str(left))
@@ -101,7 +103,7 @@ check("an issuer's name the catalog cut short is that issuer's, and two boards o
       [C.Name(*a).twin(C.Name(*b)) for a, b in TWICE] == [True, True, False], str([C.Name(*a).twin(C.Name(*b)) for a, b in TWICE]))
 AGAIN = [row("Microsoft 365 Fundamentals", "Microsoft", code="11.0101", status="retired"), row("Microsoft 365 Certified: Fundamentals", "Microsoft", code="11.0101"),
          row("Microsoft 365 Certified: Fundamentals", "Another Issuer", code="11.0101")]
-rows_, left_ = C.candidates(AGAIN, {(r["name"], r["issuer"]): {"t": r["name"], "i": r["issuer"]} for r in AGAIN}, [])
+rows_, left_, _ = C.candidates(AGAIN, {(r["name"], r["issuer"]): {"t": r["name"], "i": r["issuer"]} for r in AGAIN}, [], {})
 check("a retired certification listed again without the flag stays out, and another issuer's of that name stays in",
       [r["row"]["issuer"] for r in rows_] == ["Another Issuer"] and left_["retired"] == 2, str([left_, [r["row"] for r in rows_]]))
 check("the best known comes first", names[0][0].startswith("Certified Clinical"), str(names))
@@ -113,12 +115,28 @@ SAYS = [bool(C.DOCTORS.search(i)) for i in (
     "Dental Assisting National Board", "American Board of Managed Care Nursing", "American Board of Certification for Gastroenterology Nurses",
     "American Board of Opticianry and the National Contact Lens Examiners", "American Board of Cardiovascular Perfusion")]
 check("a board of physicians, dentists, psychologists or pharmacists is known, and one of nurses, opticians or trainers is not one", SAYS == [True] * 6 + [False] * 7, str(SAYS))
-POLICE = C.titles_of("Administration of Justice", ["Patrol Procedures and Police Report Writing", "Public Safety Leadership"])
-psych = C.candidates([row("Police and Public Safety Psychology", "American Board of Professional Psychology", code="43.0107")],
-                     {("Police and Public Safety Psychology", "American Board of Professional Psychology"): {"t": "Police and Public Safety Psychology"}}, [])[0][0]
-check("Police and Public Safety Psychology shares most of its words with a police program, and reads as the weakest match all the same",
-      C.fits(psych["own"], POLICE)[0] == "most" and C.reads(psych, POLICE) == "one" and C.reads(psych, C.titles_of("Welding", [])) == "", str([C.fits(psych["own"], POLICE), C.reads(psych, POLICE)]))
-check("a row whose card is gone from the adoption page stays out", C.candidates(CATALOG[:1], {}, [])[1] == {"in MAP": 1})
+check("a doctors' board leaves the list, counted, and the build knows its name", left.get("graduate") == 1 and [x["row"]["name"] for x in gone] == ["Medical Assistant Supervision"]
+      and not any("Supervision" in n for n, _ in names), str([left, names]))
+
+# ── What needs a graduate or professional degree first ── The titles are the catalog's own.
+REVIEWED = C.graduate_first(ROOT)
+TITLES = (("Family Nurse Practitioner", 1), ("Certified Nurse Midwife", 1), ("Certified Registered Nurse Anesthetists", 1), ("Adult-Gerontology Clinical Nurse Specialist Certification", 1),
+          ("Certified Wound Care Nurse - Advance Practice", 1), ("Physician Assistant - Certified", 1), ("Certified Anesthesiologist Assistants", 1), ("Certified Physician Executive", 1),
+          ("Certified Correctional Health Professional - Physician", 1), ("Certified Specialty Pharmacist", 1), ("Nationally Certified School Psychologist", 1), ("Masters Level - Registered Addiction Specialist", 1),
+          ("Certified Wound Care Nurse", 0), ("Orthopaedic Physician's Assistant Certification", 0), ("Certified Coding Specialist - Physician-based", 0), ("Certified Specialist Physician Practice Management", 0),
+          ("Certified Pharmacy Technician", 0), ("Master Level Sign Language", 0), ("Registered Nurse Assistant at Surgery - Certified", 0), ("Certified Professional Midwife", 0))
+check("⭐ a title that names a graduate profession is known by it, and a nurse's, a technician's or a coder's is not one",
+      [bool(C.asks_first(t, "Any Issuer", {})) for t, _ in TITLES] == [bool(y) for _, y in TITLES], str([t for t, y in TITLES if bool(C.asks_first(t, "Any Issuer", {})) != bool(y)]))
+check("a doctors' board's certification for the technologist who works with them needs no doctor's license",
+      [C.asks_first(*x, REVIEWED) for x in (("Registered Sleep Technologist Certification", "American Board of Sleep Medicine"), ("Certified Nerve Conduction Technologist", "American Board of Electrodiagnostic Medicine"),
+                                            ("Sleep Medicine", "American Board of Sleep Medicine"))] == ["", "", "a doctor's license"])
+check("a certification that does not say so in its title is on the list read by hand, under its own issuer and no other",
+      C.asks_first("National Certified Counselor", "National Board for Certified Counselors", REVIEWED) == "a master's in counseling"
+      and not C.asks_first("National Certified Counselor", "Another Issuer", REVIEWED))
+AGAIN = [row("Psychiatric-Mental Health Nurse Practitioner", "American Nurses Credentialing Center"), row("Certified Psychiatric-Mental Health Nurse Practitioner", "American Nurses Credentialing Center")]
+two = C.candidates(AGAIN, {(r["name"], r["issuer"]): {"t": r["name"]} for r in AGAIN}, [], {})
+check("a second listing of one that leaves is still a second listing", (len(two[0]), two[1]) == (0, {"twice": 1, "graduate": 1}), str(two[1]))
+check("a row whose card is gone from the adoption page stays out", C.candidates(CATALOG[:1], {}, [], {})[1] == {"in MAP": 1})
 check("a name prints clean: entities, trademark signs, escapes and capitals",
       [C.clean("Implementation Professional&copy;Delta"), C.clean("Pipe \\[Certified Welder\\]"), C.clean("UPC RESIDENTIAL AND COMMERCIAL PLUMBING INSPECTOR"), C.clean("Therapist  (OTR\u00ae)")]
       == ["Implementation Professional Delta", "Pipe [Certified Welder]", "UPC Residential and Commercial Plumbing Inspector", "Therapist (OTR)"])
@@ -241,6 +259,14 @@ with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(os.path.join(tmp, "kb"))
     with open(os.path.join(tmp, C.CATALOG), "w", encoding="utf-8") as f:
         json.dump({"credentials": CATALOG}, f)
+    try:
+        whole(tmp, 50)
+        stopped = False
+    except FileNotFoundError as e:
+        stopped = C.GRADUATE in str(e)
+    check("a build that cannot find the list read by hand stops, and offers nothing it was meant to leave out", stopped)
+    with open(os.path.join(tmp, C.GRADUATE), "w", encoding="utf-8") as f:
+        json.dump({"certifications": [{"issuer": "Someone", "name": "Not In The Catalog", "needs": "a master's degree"}]}, f)
     files, told = whole(tmp, 50)
     d, health = files["index.json"], files.get("51.json") or {"fields": {}, "issuers": []}
     check("a field's certifications are in the file of its first two digits, by six-digit code, and the index lists a program under its own, with no leading zeros",
@@ -252,8 +278,10 @@ with tempfile.TemporaryDirectory() as tmp:
     check("every line main() prints has its reason in words", all(w in " ".join(C.said(told)) for w in ("retired or retiring", "no field code", "words match no program", "right", "wrong")))
     check("a certification's line is its name, its issuer, its short form and the issuer's page, no blanks at the end",
           health["fields"]["51.0801"][0] == ["Certified Clinical Medical Assistant (CCMA)", 0, "CCMA"] and health["issuers"][0] == ["National Healthcareer Association (NHA)", "NHA"]
-          and ["American Board of Family Medicine", "", 1] in health["issuers"] and sum(len(i) > 2 for i in health["issuers"]) == 1,
-          str([health["fields"]["51.0801"][0], health["issuers"]]))
+          and not any("Board of Family Medicine" in i[0] or len(i) > 2 for i in health["issuers"]), str([health["fields"]["51.0801"][0], health["issuers"]]))
+    check("each one left out is printed by name with what its issuer asks for, and so is a line of the list the catalog has lost",
+          any(re.search(r"first a doctor's license, 1: Medical Assistant Supervision \(American Board of Family Medicine\)", x) for x in C.said(told))
+          and any("no longer lists Not In The Catalog" in x for x in C.said(told)) and "1 needs a graduate or professional degree first" in C.said(told)[1], str(C.said(told)[:4]))
     check("too few pairs to measure the match, and no file is written over the last one", whole(tmp, 10)[0] is None)
     out = os.path.join(tmp, "fields")
     first = B.write_folder(out, dict(files, **{"47.json": {"schema": 1, "issuers": [], "fields": {}}}))
@@ -313,9 +341,22 @@ issuers_of.update((c["t"], c.get("i") or "") for c in data["credentials"] + more
 credited = {(bare(t, CERT), bare(issuers_of.get(t), ("inc", "llc"))): t for t, v in adoption["credentials"].items() if v.get("a") and issuers_of.get(t)}
 live = [r for r in B.load_json(ROOT, C.CATALOG)["credentials"] if r.get("name")]
 taken = [C.Name(t, i) for t, i in issuers_of.items() if C.OURS not in i]
-open_to = C.candidates(live, {(r["name"], r.get("issuer")): {"t": r["name"], "i": r.get("issuer")} for r in live}, taken)[0]
+open_to = C.candidates(live, {(r["name"], r.get("issuer")): {"t": r["name"], "i": r.get("issuer")} for r in live}, taken, REVIEWED)[0]
 plain_held = [r["row"]["name"] for r in open_to if (bare(r["row"]["name"], CERT), bare(r["row"].get("issuer"), ("inc", "llc"))) in credited]
 check("no certification to request carries the name and the issuer of one a college credits", len(open_to) > 1000 and not plain_held, str(plain_held[:9]))
+
+# ── What needs a graduate degree first, on the catalog as it stands ──
+offered = {(C.clean(r["row"]["name"]), C.clean(r["row"].get("issuer"))) for r in open_to}
+NEVER = re.compile(r"nurse (?:practitioner|midwife|anesthetist)|clinical nurse specialist|advanced? practice|physician assistant|certified physician|pharmacist|school psychologist|forensic certified public", re.I)
+still = sorted(n for n, _ in offered if NEVER.search(n))
+check("⭐ nothing that needs a graduate degree first is offered: no nurse practitioner, physician assistant, pharmacist or forensic CPA", not still, str(still[:9]))
+check("⭐ and nothing on the list read by hand, nor any doctors' board, is offered", not offered & set(REVIEWED) and not [i for n, i in offered if C.DOCTORS.search(i) and not C.HELPERS.search(n)], str(sorted(offered & set(REVIEWED))[:9]))
+STAYS = ("Psychiatric Technician", "PMH-BC", "Certified Coding Specialist - Physician-based", "Certified Paraoptometric Assistant", "Veterinary Dental Technician - VTS (Dentistry)",
+         "Certified Specialist Physician Practice Management", "Certified Pharmacy Technician Educator", "National Board Certification", "Certified Wound Care Nurse")
+gone_too = [t for t in STAYS if not any(t in n for n, _ in offered)]
+check("⭐ what a technician, a coder, a registered nurse or a teacher can earn is still offered", not gone_too, str(gone_too))
+unlisted = sorted(set(REVIEWED) - {(C.clean(r["name"]), C.clean(r.get("issuer"))) for r in live})
+check("every line of the list names a certification the catalog holds", not unlisted, str(unlisted[:9]))
 
 ai = B.load_json(ROOT, "library/adopt/adopt_ai.json")
 lines = C.credit_lines(adoption)
