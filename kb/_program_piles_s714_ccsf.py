@@ -421,7 +421,8 @@ def verdict(filed: dict, arith: dict) -> bool:
 
 
 # The second reader of #3714 read every record option_parts fires on from its notes (21 right, 0 wrong): the verdict
-# each holds with the reading on, every other check as filed.
+# each holds with the reading on, every other check as filed. A record the rule fires on later is added with the words
+# that answer for it, its reader's or its page's.
 OPTION_PARTS_HELD = {
     ("City College of San Francisco", "42228"): "passes",
     ("Foothill College", "06047"): "passes", ("Glendale Community College", "24042"): "passes",
@@ -440,6 +441,15 @@ OPTION_PARTS_HELD = {
     # option_lists_read_apart); Imperial Valley 01873's note, 'the student completes either Option I - Intercollegiate
     # Athletics (12.0-14.0 units; three blocks) or Option II - Exercise Science (12.0 units; two blocks)'.
     ("Cosumnes River College", "33542"): "passes", ("Imperial Valley College", "01873"): "passes",
+    # S880: Taft's Master Teacher certificate, read again from its own page (kb/_program_records_read_again.py). It
+    # prints '6 units of specialization from one of the following areas:' over three options: 'Option 1: Infant
+    # Development' with ECEF 1581 (3.00), ECEF 1584 (2.00) and 'Choose 1 unit from the following: 1 Unit'; 'Option 2:
+    # Special Needs' with two courses of 3.00; 'Option 3: School Age Care and Development' with ECEF 2021 (3.00) and
+    # 'Choose 3 units from the following: 3 Units'. Each option is 6 units with its lists read as one, and with the
+    # nine required courses of 3.00 that is the printed 'Total Credit Hours: 33'; read apart, the sum is 28 to 33. The
+    # verdict is none for the state's list alone: its file names no course for the program (no_state_course_list). That
+    # answer would hide a misreading, so tests/program_records_read_again_test.py holds the options to the page.
+    ("Taft College", "30281"): "none",
 }
 
 
