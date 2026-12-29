@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 386 (Dec 29, 09:02Z): THE THREE SPREADSHEETS ARE RIGHT ON THE LIVE SITE; THE OUTCOMES REPAIR IS READY TO MERGE
+
+- **#5733 seen live 09:02Z:** the three sheets downloaded from the page (20,053 programs under *Control number*, 2,558 credentials, 118 colleges), no internal key in any. Told to Sam.
+- **#5732 marked ready 09:02Z** (COBIx's verdict is on its head, so the merge workflow takes it). The helper's report: 992 distinct lines read, 25 are headings, none wrong. **Before the apply run the read-only `scratchpad/headings/recheck_before_apply.sql` through Supabase**, then the `.apply` pull request (`file=kb/migrations/2026-12-29_s880_outcome_headings.sql`), before any Siskiyous or Los Angeles district load. Left by it, not started: El Camino's 13 PDFs need a new read, and 118 more El Camino courses carry pieces of the label inside outcomes; FIRE 1005 at the Siskiyous repeats its SLOs among its objectives; 1,105 group headings such as *LAB OBJECTIVES*.
+- The same helper works on the page words (*Toggle*, *Back to top*) now.
+
 ## NEWEST STATE, 385 (Dec 29, 09:01Z): THE OUTCOMES REPAIR IS CLEARED AND READ; ONE FOLLOW-UP FOUND
 
 - **#5732** (headings out of the outcome lists): green at `bc63d1feb84779dc25fd4d3302cd444037311fce`, COBIx: no blockers on that head. I read three rows beside the live table (Golden West `ART G159` row 7477, Redwoods `BIOL 3` 26212, Siskiyous `ENGL 2043` 36815): right. **Next:** wait for the helper's report, mark it ready (it then merges), then my own `.apply` pull request. Right before it, check again (COBIx's point 3) the 13 Golden West rows that stay when their doubles go and the 76 SLO rows whose lines leave objective lists; if the loader ran in between, the file refuses whole and is written again.
