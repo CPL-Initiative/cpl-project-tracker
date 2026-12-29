@@ -10,7 +10,7 @@
  "meta_md5": "d118bbd60605a59b6e56768b12c426c2",
  "same_list_as_the_newer_row": 35,
  "cleaner_newer_list": 44,
- "applied": null,
+ "applied": {"pull_request": 5791, "run": 52609370969, "runner_receipt": "kb/receipts/migration_s880_el_camino_codes_52609370969.json", "backup": "public.course_outcomes_backup_m20261229204202", "live_read": {"at": "2026-12-29T20:42:21Z", "table_rows": 165837, "el_camino_rows": 1923, "recoded": {"141176": "ASTR 20 The Solar System", "141177": "ASTR 20 The Solar System"}}},
  "deleted": [
   [141124, "* Course Number:* 195", "objective", "52acfafdff1c86dda2fb2bd9e1f69846"],
   [141125, "* Course Number:* 195", "slo", "378e9df81fadd6c88f7cfd5131b69233"],
