@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 564 (Dec 29, 20:32Z)
+
+- **#5792** (last sign-in sentences; low risk, ready; head `a31c2865bf`). #5788 and #5790 still run their short test set (since 20:09Z and 20:19Z); #5791 (El Camino's apply) in tests, its Ready line comes from job `bw5t2c9f5`.
+- College Collections' helper has merged `main` and is testing (20:24Z); CPL Pathways' helper has nothing committed yet.
+- **At the end of the turn, in this order:** all other work; the wrap-up recap (no question on the deploy); then the deploy call once, unchanged, as the last call: `gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/workflows/cpl-chat-deploy.yml/dispatches -f ref=main -f "inputs[confirm]=DEPLOY" -f "inputs[function]=cpl-chat"`; then the closing message, whose last sentence says what is left and what for.
+
 ## NEWEST STATE, 563 (Dec 29, 20:31Z)
 
 - **Sierra's rule is on `main` (#5789, 20:29Z) and NOT live: the permission check refused my dispatch of `cpl-chat-deploy.yml`** (about 20:31Z). It is not gone around. **It is repeated once, unchanged, as the last call of the turn, after all other work,** so that the app asks Sam; no question of my own about it. The only change since the last deploy (Dec 20, `77ea40a62b`) is #5789. After a yes: the run's own smoke job, then one question through `sierra-ask.yml` (section on Sam's EMT question), one line to Sam.
