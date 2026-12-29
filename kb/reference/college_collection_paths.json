@@ -17123,26 +17123,30 @@
    "kind": "college",
    "data_type": "course SLOs",
    "source_system": "Mt. San Antonio College public SLO pages (www.mtsac.edu/slo/)",
-   "source_url_or_location": "https://www.mtsac.edu/slo/ (read 44710704435, Nov 20, 5 parts; 1,073 SLO rows loaded)",
+   "source_url_or_location": "https://www.mtsac.edu/slo/index.html?course=<CODE>, at the spelling the site's own course list gives (read 44710704435, Nov 20: SLOs of 1,073 courses, loaded; read 52521928043, Dec 29: SLOs of 558 more course codes (555 courses), filed, to load after their pull request merges)",
    "method": "html_reader",
    "reader_path": [
     "kb/_course_outcomes_read.py",
-    "kb/_course_outcomes_load.py"
+    "kb/_mtsac_webcms_convert.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outcomes-load.yml"
    ],
-   "load_flag": null,
+   "load_flag": "source_mtsac_slo_page on every row of read 52521928043; slo_page_labeled_voc, slo_page_title_differs, no_outline_in_college_list, slo_page_under_another_code and not_in_program_records where they apply",
    "confidence": {
     "score": null,
-    "basis": "older gate-based read; rows carry no per-row confidence"
+    "basis": "read 52521928043: 70 to 90 a row, by its flags; read 44710704435's rows carry no per-row confidence"
    },
-   "last_run_date": "2026-11-20",
+   "last_run_date": "2026-12-29",
    "blockers": [
-    "the per-course _SLOLink page fetch for the remaining SLOs has not been tried from a runner (hunt row)"
+    "the SLO site's own list of 1,606 courses holds no page for 563 of the 1,121 course codes read 52521928043 asked for: 562 answered with the site's empty page and one did not load (FIRE 102)"
    ],
    "robots_status": "allowed",
-   "robots_basis": "inferred: the Reader checks robots first and the read completed",
+   "robots_basis": "the reader asked robots.txt before the site's course list and before the pages on 2026-12-29, and the read completed",
    "fields_given": [
     "course code",
-    "SLOs"
+    "SLOs",
+    "course number as the page prints it"
    ],
    "automation_level": "semi",
    "path_state": "partial",
@@ -17151,14 +17155,17 @@
    "needed": 1458,
    "collected": 917,
    "refresh_steps": [
-    "Fetch each course _SLOLink page as its own PR (kind slo, same code and source URL), keeping the 1,073 loaded rows untouched."
+    "Push kb/course_outcomes/.run with catalog=mt_san_antonio, parts=3 and new_only=1 on a claude/ branch. The reader asks for each course no filed read holds SLOs for, at the page the SLO site lists for it, and files under site_courses what the site's list gained and lost.",
+    "When the list has gained courses, run a trial first (trial=12): it files the whole list, and MTSAC_SITE_FILE in kb/_course_outcomes_read.py names the trial whose list the route uses.",
+    "After the pull request merges, push kb/course_outcomes/.load with host=mtsac."
    ],
    "upgrade_path": [
-    "Finish the _SLOLink fetch; the WebCMS extract covers objectives only."
+    "An export from the college that gives each outline's SLOs would cover the courses its SLO site does not list; the WebCMS extract covers objectives only."
    ],
    "evidence": [
     "hunt outline_reread|Mt. San Antonio College",
-    "kb/course_outcomes/mtsac/"
+    "kb/course_outcomes/mtsac/",
+    "kb/course_outcomes/trial_52517960503/read.json (the SLO site's own list of 1,606 courses)"
    ],
    "notes": null
   },
