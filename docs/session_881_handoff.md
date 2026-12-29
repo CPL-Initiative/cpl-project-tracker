@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 308 (Dec 29, 00:44Z): THE CHIPS ARE ON MAIN; THE APPLY IS CLEARED
+
+- **#5706 merged about 00:44Z** (certification chips; Sam: *"Put the chips live"*). They show the approved ones and *Adopt* once Pages has deployed; the *Request* chips need `library/adopt/fields`, which one daily run builds.
+- **#5708** (the apply of the 278 moves): COBIx *No blockers on 6fa1f74d6d0f61bcd405353b6ee9dace5e0191fd* (00:44Z); it merges when `test` is green. The merge runs `supabase-migrate.yml`: read the receipt, then one live read (205 rows under `two-course-moves-s880@bot`; the 278 courses on their homes).
+- **#5707** (program pages): in tests, low-risk. After its merge: the display job (block 305).
+- **Then one daily run** (`gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/workflows/daily-dashboard.yml/dispatches -f ref=main`), only when none is running, *Commons data on main* is idle and the moves' receipt is on main: it brings the moves and the *Request* chips to the pages. Then the live look at both (`$S/mv/way_live.js` for a program with chips: Allan Hancock's cybersecurity degree, Cerritos's Field Ironworkers) and one line to Sam for each. Told Sam that one update brings both.
+- **Waiting on helpers:** the eighth checkpoint (`a3e407041e19ab8b6`), the slow-connection fix (`ac2efbceaac1da660`), the request with its evidence (`a25d2bb85b202377f`), adult ed and noncredit (`a79b488319ed16b1e`), the two-course list for 91 to 120 (`a96a5ab767606f879`).
+
 ## NEWEST STATE, 307 (Dec 29, 00:43Z): THE MOVES' PLAN IS ON MAIN; ITS APPLY IS OPEN
 
 - **#5705 merged 00:42Z.** **#5708** (`6fa1f74d6d0f61bcd405353b6ee9dace5e0191fd`, `claude/apply-two-course-moves-s880`, worktree `verify`) changes `kb/migrations/.apply` alone; the rehearsal passed. High-risk: when `test` is green, post *Ready for COBIx review on 6fa1f74d6d0f61bcd405353b6ee9dace5e0191fd*. Its merge runs the file: wait for the receipt (`scratchpad/wait_migrate.sh`, last finished run id 52368276549), then one live read of the 278 courses, then the daily build, then the stale list in the receipt.
