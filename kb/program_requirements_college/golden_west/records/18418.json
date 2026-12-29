@@ -4,65 +4,24 @@
  "shape": "degree",
  "title": "Criminal Justice: Administration of Justice",
  "award": "A.A. Degree",
- "source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+ "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10079,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10079,
-    "output_tokens": 628,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 628,
-  "output_tokens_details": {
-   "thinking_tokens": 170
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.05288,
- "ms": 6930,
- "seconds": 7.3,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 7,
    "listed": 10,
-   "share": 0.0,
+   "share": 0.7,
    "missing": [
-    "CJG110",
-    "CJG123",
-    "CJG128",
-    "CJG137",
-    "CJG140",
-    "CJG141",
     "CJG146",
-    "CJG150",
     "CJG151",
     "CJG152"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
    "count": 0,
@@ -71,116 +30,228 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    18.0,
+    18.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     42.0,
+     52.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     24.0,
+     34.0
+    ],
+    "why": [],
+    "fill": [
+     8.0,
+     18.0
+    ]
+   }
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 9,
    "courses": 0,
-   "count": 0,
+   "count": 9,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 3,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
-   "status": "major only",
-   "why": [
-    "the record names no degree total and no general education units"
-   ]
+   "status": "read"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Criminal Justice (CJ) (course descriptions only; no program requirements section for the A.A. Degree in the text)",
+   "section_heading": "Administration of Justice, Associate in Arts Degree",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 18,
+    "max": 18
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": null,
+   "ge_pattern": "Local or Cal-GETC",
    "degree_total": {
-    "min": null,
-    "max": null
+    "min": 60,
+    "max": 60
    },
    "ge_units": {
-    "min": null,
-    "max": null
+    "min": 24,
+    "max": 34
    },
-   "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Differentiate the roles of the law enforcement, courts, and corrections components of the criminal justice system.",
+    "Evaluate the biological, psychological, and social causes of criminal behavior.",
+    "Evaluate sources of information for criminal investigations.",
+    "Describe crimes by their names, elements, and classifications.",
+    "Explain the legal justifications required for conducting a search and an arrest, and the exceptions to these requirements.",
+    "Evaluate legal arguments, and explain constitutional and statutory limits on the application of law.",
+    "Identify the foundational requirements for the admissibility and the exclusion of evidence in a criminal court proceeding.",
+    "Develop effective reading, writing, speaking, listening, and nonverbal communication skills for a variety of audiences.",
+    "Discuss the Six Pillars of Character as defined by the Josephson Institute of Ethics: trustworthiness, respect, fairness, responsibility, justice and fairness, caring, civic virtue and citizenship, and how they apply to personal and professional environments."
+   ],
+   "careers": [
+    "Police officer",
+    "Probation officer",
+    "Attorney"
+   ]
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CJ G140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CJ G141",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CJ G128",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CJ G137",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CJ G110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Elective Course",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "CJ G123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CJ G150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "CJ G110",
-    "why": "only in course descriptions; requirements section not in the text"
+    "code": "CJG152",
+    "why": "not printed on the program's page"
    },
    {
-    "code": "CJ G123",
-    "why": "only in course descriptions; requirements section not in the text"
+    "code": "CJG146",
+    "why": "not printed on the program's page"
    },
    {
-    "code": "CJ G128",
-    "why": "only in course descriptions; requirements section not in the text"
-   },
-   {
-    "code": "CJ G137",
-    "why": "only in course descriptions; requirements section not in the text"
-   },
-   {
-    "code": "CJ G140",
-    "why": "only in course descriptions; requirements section not in the text"
-   },
-   {
-    "code": "CJ G141",
-    "why": "only in course descriptions; requirements section not in the text"
-   },
-   {
-    "code": "CJ G146",
-    "why": "not in the text"
-   },
-   {
-    "code": "CJ G150",
-    "why": "only in course descriptions; requirements section not in the text"
-   },
-   {
-    "code": "CJ G151",
-    "why": "not in the text"
-   },
-   {
-    "code": "CJ G152",
-    "why": "not in the text"
+    "code": "CJG151",
+    "why": "not printed on the program's page"
    }
   ],
   "notes": []
  },
- "extracted_run": "38748828247"
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_3",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+  "retrieved": "2026-12-28 18:10 PT",
+  "match_confidence": 90,
+  "match_why": "the page prints the state's own control number, 18418, and the same award (Associate in Arts Degree); its title is 'Administration of Justice' where the state's is 'Criminal Justice: Administration of Justice'",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-3-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52430618297 and 52431504240 (Golden West)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "2c596350c8fa5eb1fe62c08005c8f272a0f6e2d48a44c23fc8e4c8d635ce7a8e",
+  "parser_notes": [
+   "courses and units from the page's table rows; outcomes and careers from its overview"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (10 listed)",
+  "replaces": {
+   "why": "an empty read (run 38748828247): no course list and no outcome",
+   "before_sha256": "da14b5e7de10e99cc9fee73716b0cd344d7350f2361e3b840e9664a0bc798f5c"
+  }
+ }
 }

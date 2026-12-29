@@ -1,0 +1,1519 @@
+{
+ "round": "catalog-check-s880c-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Golden West College (41) that held no catalog record on 2026-12-29 (the database's list, read at 02:00 UTC), from the college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, deleted or suspended the program (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog); set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or a general education certificate retired for Cal-GETC (bar 0)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "The batch's own load closes no tracked row. Golden West's verdicts answer its 15 programs on hunt-programs-item1-other-college-page (none is in the college's own catalog but the title of 11417, as a certificate), 03911, 11432 and 19385 on hunt-programs-i1read-pins-not-tried-s773n, and 18418 and 18419 on hunt-programs-filed-not-live-places-none: 18418 has a record of its own page now, and 18419 is not in the catalog.",
+ "colleges": {
+  "Golden West College": {
+   "slug": "golden_west",
+   "programs": 41,
+   "catalog": "https://catalog.cccd.edu/golden-west/",
+   "index_read": "the catalog's list of programs, 133 from A to Z and one more by department (https://catalog.cccd.edu/golden-west/programs/); the own page of each of the 134, 133 of which print the state's control number; its General Education, Cal-GETC, certificates and adult education pages and its addendum"
+  }
+ },
+ "reads": [
+  {
+   "run": "52430618297",
+   "plan": [
+    "kb/college_reads/golden_west_missing_programs_s880.json"
+   ],
+   "college": "Golden West College",
+   "url": "https://catalog.cccd.edu/golden-west/pathways/",
+   "sha256": "2162b6f29d3b735f",
+   "pages": 9,
+   "how": "9 pages: the catalog's front page and site map, its pathways and adult education lists, Local General Education, and two program pages."
+  },
+  {
+   "run": "52431504240",
+   "plan": [
+    "kb/college_reads/golden_west_missing_programs_s880_pages.json"
+   ],
+   "college": "Golden West College",
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "sha256": "342ec44cda043fad",
+   "pages": 138,
+   "how": "138 pages: the list of programs, every program page not opened before, the General Education, Cal-GETC and certificates pages and the catalog's addendum. The addresses the addendum's two new solar certificates were looked for at answered 404."
+  }
+ ],
+ "totals": {
+  "programs": 41,
+  "answers": {
+   "a": 5,
+   "b": 3,
+   "c": 33
+  },
+  "verdicts": {
+   "CLOSE": 3,
+   "EXACT": 2,
+   "NOT LISTED": 35,
+   "RETIRED": 1
+  },
+  "letters": {
+   "D": 35,
+   "R": 3,
+   "none": 3
+  },
+  "records_filed": 5,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Golden West College": {
+    "programs": 41,
+    "answers": {
+     "a": 5,
+     "b": 3,
+     "c": 33
+    },
+    "verdicts": {
+     "CLOSE": 3,
+     "EXACT": 2,
+     "NOT LISTED": 35,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 35,
+     "R": 3,
+     "none": 3
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "03890",
+   "title": "",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The state's list gives this program no title (''). None of the 133 program pages that print a control number prints 03890, so nothing in the catalog's list of 134 programs can be matched to it. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "03911",
+   "title": "Automotive Technology: Engine Performance & Emissions Spec",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/engine-perf-emission-specialist-as/",
+     "status": 200,
+     "sha256": "4194f5fe76153d52"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/engine-perf-emission-specialist-as/",
+   "evidence": "The catalog's list of 134 programs has no 'Automotive Technology: Engine Performance & Emissions Spec' as an A.A. Degree, and no program page prints the state's control number, 03911. It has the title as the A.S. Degree 44257, Engine Performance and Emissions Specialist, which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "printed_under": [
+    {
+     "cn": "44257",
+     "title": "Engine Performance and Emissions Specialist",
+     "award": "A.S. Degree",
+     "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/engine-perf-emission-specialist-as/"
+    }
+   ]
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11414",
+   "title": "Architectural Technology",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Architectural Technology' as an A.A. Degree, and no program page prints the state's control number, 11414. The title's words print together on none of the 147 pages read. It prints Computer Aided Design and Drafting (A.A., 11434, and Certificate of Achievement, 21349), each with its own record. The state lists no course for this one to compare. The page an earlier round found for it is Orange Coast College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11417",
+   "title": "Human Resources Management",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/human-resources-management-coa/",
+     "status": 200,
+     "sha256": "12b75e64a1764713"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/human-resources-management-coa/",
+   "evidence": "The catalog's list of 134 programs has no 'Human Resources Management' as an A.A. Degree, and no program page prints the state's control number, 11417. It has the title as the certificate 21331, which holds its own record. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "printed_under": [
+    {
+     "cn": "21331",
+     "title": "Human Resources Management",
+     "award": "Certificate of Achievement",
+     "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/human-resources-management-coa/"
+    }
+   ]
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11419",
+   "title": "Small Business Management",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/business/small-business-management-nc/",
+     "status": 200,
+     "sha256": "b36e592e85d0b24b"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Small Business Management' as an A.A. Degree, and no program page prints the state's control number, 11419. The words print only inside 'Small Business Management Basics' (46427), a noncredit certificate with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11424",
+   "title": "Administrative Assistant",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/computer-business-applications/computer-literacy2-cert-completion/",
+     "status": 200,
+     "sha256": "79ae2ec512c61c79"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Administrative Assistant' as an A.A. Degree, and no program page prints the state's control number, 11424. 'Administrative assistant' prints once, as a job on the page of Computer Literacy II, a noncredit certificate. No program page prints any of the 16 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 16,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11428",
+   "title": "Legal Secretary Assistant",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Legal Secretary Assistant' as an A.A. Degree, and no program page prints the state's control number, 11428. The title's words print together on none of the 147 pages read. 'Legal Assistant' prints once, as a career on the History A.A.-T page. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11432",
+   "title": "Automotive Technology: Chassis & Drive Train Specialist",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-chassis-drivetrain-specialist-aa/",
+     "status": 200,
+     "sha256": "15c3732ce1498a02"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-chassis-drivetrain-specialist-aa/",
+   "evidence": "The catalog prints the program under another title, 'Automotive: Chassis and Drivetrain Specialist', with the state's own control number, 11432. Its page prints the same award (Associate in Arts Degree), five courses of 22.5 units and four outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Automotive: Chassis and Drivetrain Specialist",
+   "catalog_heading": "Automotive: Chassis and Drivetrain Specialist, Associate in Arts Degree",
+   "our_title": "Automotive Technology: Chassis & Drive Train Specialist",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/golden_west/records/11432.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11444",
+   "title": "Health Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/pre-professional/pre-health-science-cert-achieve/",
+     "status": 200,
+     "sha256": "25006ecc1a1cc327"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Health Science' as an A.A. Degree, and no program page prints the state's control number, 11444. The words print in 'Pre-Health Science' (Certificate of Achievement, 38957), which has its own record, and in a counseling course's title. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11447",
+   "title": "Technology",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-comp-sci-tech-aa/",
+     "status": 200,
+     "sha256": "2d55ad1fd98dfd34"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Technology' as an A.A. Degree, and no program page prints the state's control number, 11447. The word prints inside other titles, the nearest of them 'Liberal Arts: Emphasis in Computer Science and Technology' (A.A., 35931), which has its own record. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "16713",
+   "title": "Video Game Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/software-development-cert-achieve/",
+     "status": 200,
+     "sha256": "7a7c0a1b53716232"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Video Game Development' as a Certificate of Achievement, and no program page prints the state's control number, 16713. The title's words print together on none of the 147 pages read. The nearest printed program is Software Development (Certificate of Achievement, 19851), which prints 2 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 6
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "nearest": {
+    "cn": "19851",
+    "title": "Software Development",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/software-development-cert-achieve/",
+    "shared_courses": 2,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "17961",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 60+S/90+Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/general-education/",
+     "status": 200,
+     "sha256": "b7ce9f3dfbae5996"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/general-education/igetc/",
+     "status": 200,
+     "sha256": "9349f3511ae0d402"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/general-education/",
+   "evidence": "The catalog's list of 134 programs has no 'IGETC'. Its General Education page offers Local General Education and Cal-GETC, and says students who complete the second 'are also eligible to receive the Cal-GETC Certificate of Achievement', which is 45476. IGETC is named only in passing, on the pages of University Core, Geology (A.S.-T) and Physics (A.A.).",
+   "state_courses": {
+    "listed": 184,
+    "active": 175
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "catalog_title": "Cal-GETC, Certificate of Achievement"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "18415",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/political-science-associate-aat/",
+     "status": 200,
+     "sha256": "66eaf1cfe42dd40d"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/political-science-associate-aat/",
+   "evidence": "The catalog's list of 134 programs has no 'Political Science' as an A.A. Degree, and no program page prints the state's control number, 18415. It has the title as the A.A.-T 31124, which prints 12 of the 19 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 19,
+    "active": 16
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "printed_under": [
+    {
+     "cn": "31124",
+     "title": "Political Science",
+     "award": "A.A.-T",
+     "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/political-science/political-science-associate-aat/"
+    }
+   ]
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "18418",
+   "title": "Criminal Justice: Administration of Justice",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+     "status": 200,
+     "sha256": "a2edb833f03d1528"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+   "evidence": "The catalog prints the program under another title, 'Administration of Justice', with the state's own control number, 18418. Its page prints the same award (Associate in Arts Degree) and 7 of the 10 courses the state lists; CJ G146, CJ G151 and CJ G152 are not on it.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297",
+   "catalog_title": "Administration of Justice",
+   "catalog_heading": "Administration of Justice, Associate in Arts Degree",
+   "our_title": "Criminal Justice: Administration of Justice",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/golden_west/records/18418.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "18419",
+   "title": "Criminal Justice: Corrections",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+     "status": 200,
+     "sha256": "a2edb833f03d1528"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Criminal Justice: Corrections' as an A.A. Degree, and no program page prints the state's control number, 18419. The title's words print together on none of the 147 pages read. The nearest printed program is Administration of Justice (A.A., 18418), which prints 5 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "nearest": {
+    "cn": "18418",
+    "title": "Criminal Justice: Administration of Justice",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+    "shared_courses": 5,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "18420",
+   "title": "Criminal Justice: Forensics, Evidence, and Investigation",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Criminal Justice: Forensics, Evidence, and Investigation' as an A.A. Degree, and no program page prints the state's control number, 18420. The title's words print together on none of the 147 pages read. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "18429",
+   "title": "Global Logistics and Supply Chain Management (SCM)",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Global Logistics and Supply Chain Management (SCM)' as an A.A. Degree, and no program page prints the state's control number, 18429. The title's words print together on none of the 147 pages read. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "18430",
+   "title": "International Trade Marketing & Management",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'International Trade Marketing & Management' as an A.A. Degree, and no program page prints the state's control number, 18430. The title's words print together on none of the 147 pages read. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "19324",
+   "title": "Video Game Development",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/software-development-cert-achieve/",
+     "status": 200,
+     "sha256": "7a7c0a1b53716232"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Video Game Development' as an A.A. Degree, and no program page prints the state's control number, 19324. The title's words print together on none of the 147 pages read. The nearest printed program is Software Development (Certificate of Achievement, 19851), which prints 2 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 6
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "nearest": {
+    "cn": "19851",
+    "title": "Software Development",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/stem/computer-science/software-development-cert-achieve/",
+    "shared_courses": 2,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "19384",
+   "title": "Criminal Justice: Law Enforcement",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/law-enforcement-cert-achieve/",
+     "status": 200,
+     "sha256": "5f8d93893824e7ba"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/law-enforcement-cert-achieve/",
+   "evidence": "The catalog prints the program under another title, 'Law Enforcement', with the state's own control number, 19384. Its page prints the same award (Certificate of Achievement) and two academies of 33 and 24.5 units. It prints 2 of the 9 courses the state lists, and the catalog's addendum says its requirements were updated.",
+   "state_courses": {
+    "listed": 9,
+    "active": 7
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52431504240",
+   "catalog_title": "Law Enforcement",
+   "catalog_heading": "Law Enforcement, Certificate of Achievement",
+   "our_title": "Criminal Justice: Law Enforcement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/golden_west/records/19384.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "19385",
+   "title": "Nursing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/lvn-30-unit-option-coa/",
+     "status": 200,
+     "sha256": "2c24f239f5e20fde"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/lvn-rn-as/",
+     "status": 200,
+     "sha256": "02d330fd3d84a2f5"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/health-sciences/nursing/rn-as/",
+     "status": 200,
+     "sha256": "6e8c25b82524c0ac"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Nursing' as a Certificate of Achievement, and no program page prints the state's control number, 19385. The word heads the department, whose programs are LVN 30 Unit Option (Certificate of Achievement, 42608), LVN to RN (A.S., 11439) and Registered Nurse (A.S., 03928), each with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "19437",
+   "title": "Liberal Arts: Emphasis in Mathematics",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-math-aa/",
+     "status": 200,
+     "sha256": "47b91fe43d4a429b"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-science-aa/",
+     "status": 200,
+     "sha256": "d17f284821245ca6"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-math-aa/",
+   "evidence": "The catalog prints the program under its own title and award, with its own number, 19437. Its page, with the science list its last row names, prints all 57 courses the state lists.",
+   "state_courses": {
+    "listed": 57,
+    "active": 51
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "catalog_title": "Liberal Arts: Emphasis in Mathematics",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/golden_west/records/19437.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "21328",
+   "title": "Architecture Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Architecture Technology' as a Certificate of Achievement, and no program page prints the state's control number, 21328. The title's words print together on none of the 147 pages read. It prints Computer Aided Design and Drafting (A.A., 11434, and Certificate of Achievement, 21349), each with its own record. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "21332",
+   "title": "Entrepreneurship and Small Business Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Entrepreneurship and Small Business Management' as a Certificate of Achievement, and no program page prints the state's control number, 21332. The title's words print together on none of the 147 pages read. It prints two shorter certificates, Entrepreneurship I - Small Business Startup Essentials (40672) and Entrepreneurship II - Small Business Ownership and Expansion (40673), each with its own record. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "21336",
+   "title": "Administrative Assistant",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/computer-business-applications/computer-literacy2-cert-completion/",
+     "status": 200,
+     "sha256": "79ae2ec512c61c79"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Administrative Assistant' as a Certificate of Achievement, and no program page prints the state's control number, 21336. 'Administrative assistant' prints once, as a job on the page of Computer Literacy II, a noncredit certificate. No program page prints any of the 16 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 16,
+    "active": 1
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "21341",
+   "title": "Office Administration: Office Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Office Administration: Office Management' as a Certificate of Achievement, and no program page prints the state's control number, 21341. The title's words print together on none of the 147 pages read. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "21348",
+   "title": "Electronics Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Electronics Technology' as a Certificate of Achievement, and no program page prints the state's control number, 21348. The title's words print together on none of the 147 pages read. The state lists no course for this one to compare. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "21356",
+   "title": "Career Ladder for LVN's",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Career Ladder for LVN's' as a Certificate of Achievement, and no program page prints the state's control number, 21356. The title's words print together on none of the 147 pages read. It prints LVN 30 Unit Option (Certificate of Achievement, 42608) and LVN to RN (A.S., 11439), each with its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "30860",
+   "title": "Recycling and Resource Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Recycling and Resource Management' as a Certificate of Achievement, and no program page prints the state's control number, 30860. The title's words print together on none of the 147 pages read. The word 'recycling' prints on none of them. No program page prints any of the 6 courses the state lists for this one. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "30878",
+   "title": "Recycling and Resource Managment",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Recycling and Resource Managment' as an A.A. Degree, and no program page prints the state's control number, 30878. The title's words print together on none of the 147 pages read. The word 'recycling' prints on none of them. No program page prints any of the 6 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "33957",
+   "title": "Barbering",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-aa/",
+     "status": 200,
+     "sha256": "fe59f236be6f2a15"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-cert-achieve/",
+     "status": 200,
+     "sha256": "9b3bec8e44bcf1b7"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/adult-education-noncredit/cosmetology/cosmetology-nc/",
+     "status": 200,
+     "sha256": "850ff49aff5d8cbd"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Barbering' as a Certificate of Achievement, and no program page prints the state's control number, 33957. The word prints only in the name of the state's Board of Barbering and Cosmetology, on the three Cosmetology pages. No program page prints any of the 6 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "35156",
+   "title": "Global Studies",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+     "status": 200,
+     "sha256": "15438d30aa31730a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Global Studies' as a Certificate of Achievement, and no program page prints the state's control number, 35156. The list by department has a heading 'Global Studies' and prints 'No results found.' under it; the words are otherwise the title of one course, GLST G101. The nearest printed program is Liberal Arts: Emphasis in Social and Behavioral Science (A.A., 19439), which prints 28 of the 53 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 53,
+    "active": 48
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "nearest": {
+    "cn": "19439",
+    "title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+    "shared_courses": 28,
+    "listed_courses": 53
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "35525",
+   "title": "Global Studies",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+     "status": 200,
+     "sha256": "15438d30aa31730a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Global Studies' as an A.A.-T, and no program page prints the state's control number, 35525. The list by department has a heading 'Global Studies' and prints 'No results found.' under it; the words are otherwise the title of one course, GLST G101. The nearest printed program is Liberal Arts: Emphasis in Social and Behavioral Science (A.A., 19439), which prints 10 of the 19 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 19,
+    "active": 18
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "nearest": {
+    "cn": "19439",
+    "title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+    "shared_courses": 10,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "36188",
+   "title": "English as a Second Language Level 1",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'English as a Second Language Level 1' as a noncredit program, and no program page prints the state's control number, 36188. The title's words print together on none of the 147 pages read. 'English as a Second Language' prints once, as one of the state's noncredit categories. The catalog's level certificates are English Life Skills 1, 2 and 3 (38003, 38007 and 38008), each with its own record. No program page prints any of the 6 courses the state lists for this one. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": {
+    "listed": 6,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "36836",
+   "title": "Business Information Worker 1, Part 1",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Business Information Worker 1, Part 1' as a noncredit program, and no program page prints the state's control number, 36836. The title's words print together on none of the 147 pages read. No program page prints any of the 4 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "36882",
+   "title": "Business Information Worker 1, Part 2",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Business Information Worker 1, Part 2' as a noncredit program, and no program page prints the state's control number, 36882. The title's words print together on none of the 147 pages read. No program page prints any of the 4 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "38285",
+   "title": "College and Math Readiness",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'College and Math Readiness' as a noncredit program, and no program page prints the state's control number, 38285. The title's words print together on none of the 147 pages read. No program page prints any of the 2 courses the state lists for this one. The page an earlier round found for it is Orange Coast College's, in the same district catalog.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "38946",
+   "title": "Medical Coding Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-science-aa/",
+     "status": 200,
+     "sha256": "d17f284821245ca6"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Medical Coding Specialist' as a Certificate of Achievement, and no program page prints the state's control number, 38946. The title's words print together on none of the 147 pages read. The nearest printed program is Liberal Arts: Emphasis in Science (A.A., 19438), which prints 3 of the 12 courses the state lists for this one and holds its own record. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "nearest": {
+    "cn": "19438",
+    "title": "Liberal Arts: Emphasis in Science",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-science-aa/",
+    "shared_courses": 3,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "39505",
+   "title": "College English Readiness",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'College English Readiness' as a noncredit program, and no program page prints the state's control number, 39505. The title's words print together on none of the 147 pages read. No program page prints any of the 3 courses the state lists for this one. The page an earlier round found for it is Coastline Community College's, in the same district catalog.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "40296",
+   "title": "Social Justice Studies",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+     "status": 200,
+     "sha256": "15438d30aa31730a"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Social Justice Studies' as an A.A.-T, and no program page prints the state's control number, 40296. The title's words print together on none of the 147 pages read. The nearest printed program is Liberal Arts: Emphasis in Social and Behavioral Science (A.A., 19439), which prints 14 of the 24 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 24,
+    "active": 21
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "nearest": {
+    "cn": "19439",
+    "title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/liberal-arts/emphasis-social-behav-aa/",
+    "shared_courses": 14,
+    "listed_courses": 24
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "45476",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/general-education/igetc/",
+     "status": 200,
+     "sha256": "9349f3511ae0d402"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/general-education/",
+     "status": 200,
+     "sha256": "b7ce9f3dfbae5996"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/graduation-requirements/certificates/",
+     "status": 200,
+     "sha256": "0f91e6b2bf1839b2"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/general-education/igetc/",
+   "evidence": "The catalog prints 'Cal-GETC, Certificate of Achievement' on its Cal-GETC page, and its certificates page calls it approved by the Chancellor's Office. The page prints 179 of the 185 courses the state lists, in ten lists. No page prints the certificate's own number, 45476.",
+   "state_courses": {
+    "listed": 185,
+    "active": 173
+   },
+   "read_on": "2026-12-28",
+   "reader": "missing-records worker (S880)",
+   "run": "52430618297, 52431504240",
+   "catalog_title": "Cal-GETC, Certificate of Achievement",
+   "record": {
+    "batch": "hand_filed_20261229_missing_3",
+    "file": "kb/program_requirements_college/golden_west/records/45476.json",
+    "confidence": 80
+   }
+  }
+ ]
+}

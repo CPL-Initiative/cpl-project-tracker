@@ -56,6 +56,7 @@ tests/program_requirements_hand_filed_s811_test.py.
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 import re
@@ -189,13 +190,22 @@ INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_on
 # verdict for each active program that held no record, from the college's 2026-27 catalog, each with its evidence, date,
 # reader and pages. Read first: their letter replaces an earlier round's, and their verdicts an earlier check's
 # (catalog_checks). A program they find printed under its own title carries no letter and, where an earlier round had
-# set it aside, is listed in CATALOG_PRINTS. This is the one list of these files, newest first; every reader takes it
-# whole, and tests/catalog_check_round_s880_test.py fails when a round's file is on disk and not here.
+# set it aside, is listed in CATALOG_PRINTS. This is the one list of these files, taken from the folder itself, so no
+# round on disk is left out; every reader takes it whole, and tests/catalog_check_round_s880_test.py names each round.
 #   s880   City College of San Francisco (92) and Skyline (50)
 #   s880b  Ohlone (48) and Mt. San Antonio (45)
-MISSING_RECORDS_ROUNDS = tuple(os.path.join(HERE, "reference", "programs", name) for name in (
-    "catalog_check_round_s880b_2026-12-28.json",
-    "catalog_check_round_s880_2026-12-28.json"))
+#   s880c  Golden West, Los Angeles Southwest, Glendale and San Diego Continuing Education (41 each)
+ROUND_NAME = re.compile(r"^catalog_check_round_(s\d+[a-z]?)_(20\d\d-\d\d-\d\d)\.json$")
+
+
+def missing_records_rounds(folder: str = os.path.join(HERE, "reference", "programs")) -> tuple:
+    """The missing-records rounds' files, the newest first: by the date in the name, then by the mark before it."""
+    named = [(m.group(2), m.group(1), p) for p in glob.glob(os.path.join(folder, "catalog_check_round_*.json"))
+             for m in [ROUND_NAME.match(os.path.basename(p))] if m]
+    return tuple(p for _, _, p in sorted(named, reverse=True))
+
+
+MISSING_RECORDS_ROUNDS = missing_records_rounds()
 NOT_IN_CATALOG_ROUNDS = MISSING_RECORDS_ROUNDS + (INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND,
                                                   CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
 # A round's program the current catalog does print (S811, COBIx's Dec 14 read; ARC 40545 first): it leaves the rounds,

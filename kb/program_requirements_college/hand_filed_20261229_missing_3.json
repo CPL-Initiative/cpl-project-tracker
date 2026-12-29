@@ -1,0 +1,299 @@
+{
+ "batch": "hand_filed_20261229_missing_3",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-3-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52430618297 and 52431504240 (Golden West)",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 5,
+ "public": 2,
+ "not_public": 3,
+ "refused": [],
+ "with_outcomes": 4,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_3';",
+ "replaces": {
+  "golden_west": [
+   "18418"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "golden_west",
+   "control_number": "18418",
+   "why": "an empty read (run 38748828247): no course list and no outcome",
+   "before_sha256": "da14b5e7de10e99cc9fee73716b0cd344d7350f2361e3b840e9664a0bc798f5c",
+   "before": {
+    "college": "Golden West College",
+    "control_number": "18418",
+    "shape": "degree",
+    "title": "Criminal Justice: Administration of Justice",
+    "award": "A.A. Degree",
+    "source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 10079,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 10079,
+       "output_tokens": 628,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 628,
+     "output_tokens_details": {
+      "thinking_tokens": 170
+     },
+     "service_tier": "standard",
+     "inference_geo": "global"
+    },
+    "cost_usd": 0.05288,
+    "ms": 6930,
+    "seconds": 7.3,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 10,
+      "share": 0.0,
+      "missing": [
+       "CJG110",
+       "CJG123",
+       "CJG128",
+       "CJG137",
+       "CJG140",
+       "CJG141",
+       "CJG146",
+       "CJG150",
+       "CJG151",
+       "CJG152"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": false,
+      "heading_without_outcomes": false,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "major only",
+      "why": [
+       "the record names no degree total and no general education units"
+      ]
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Criminal Justice (CJ) (course descriptions only; no program requirements section for the A.A. Degree in the text)",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "CJ G110",
+       "why": "only in course descriptions; requirements section not in the text"
+      },
+      {
+       "code": "CJ G123",
+       "why": "only in course descriptions; requirements section not in the text"
+      },
+      {
+       "code": "CJ G128",
+       "why": "only in course descriptions; requirements section not in the text"
+      },
+      {
+       "code": "CJ G137",
+       "why": "only in course descriptions; requirements section not in the text"
+      },
+      {
+       "code": "CJ G140",
+       "why": "only in course descriptions; requirements section not in the text"
+      },
+      {
+       "code": "CJ G141",
+       "why": "only in course descriptions; requirements section not in the text"
+      },
+      {
+       "code": "CJ G146",
+       "why": "not in the text"
+      },
+      {
+       "code": "CJ G150",
+       "why": "only in course descriptions; requirements section not in the text"
+      },
+      {
+       "code": "CJ G151",
+       "why": "not in the text"
+      },
+      {
+       "code": "CJ G152",
+       "why": "not in the text"
+      }
+     ],
+     "notes": []
+    },
+    "extracted_run": "38748828247"
+   }
+  }
+ ],
+ "colleges": {
+  "golden_west": {
+   "college": "Golden West College",
+   "records": [
+    {
+     "control_number": "11432",
+     "title": "Automotive Technology: Chassis & Drive Train Specialist",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/automotive-technology/automotive-chassis-drivetrain-specialist-aa/",
+     "outcomes": 4,
+     "sha256": "4927835026fcf1755a70f12c0e37ff7222cd59678e5c6f86733b187774481c56"
+    },
+    {
+     "control_number": "18418",
+     "title": "Criminal Justice: Administration of Justice",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-aa/",
+     "outcomes": 9,
+     "sha256": "c86674777294ce372b0c062aa79e93c861206ad0abc8389c164b35436b07562a"
+    },
+    {
+     "control_number": "19384",
+     "title": "Criminal Justice: Law Enforcement",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "units_dont_add_up",
+      "list_incomplete",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/law-enforcement-cert-achieve/",
+     "outcomes": 7,
+     "sha256": "eee0afedd4c54eb1591ce7fcd58d19784b5fb2bb2940f9b530ad3ff52719e4ac"
+    },
+    {
+     "control_number": "19437",
+     "title": "Liberal Arts: Emphasis in Mathematics",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.cccd.edu/golden-west/pathways/stem/liberal-arts/emphasis-math-aa/",
+     "outcomes": 6,
+     "sha256": "7d54c5588622b39d39e6c32d94c48faeba25b184c169c7c7f19557e066019335"
+    },
+    {
+     "control_number": "45476",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.cccd.edu/golden-west/general-education/igetc/",
+     "outcomes": 0,
+     "sha256": "8620b6a5a68a0457d6c41db99cfe44a1a95357e528b619b21a1e156b8d60b0d7"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Golden West College\" -f only=11432,18418,19384,19437,45476"
+  }
+ },
+ "at_or_over_public_line": 2,
+ "held_from_public_by_flag": 0
+}

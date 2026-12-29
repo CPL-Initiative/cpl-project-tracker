@@ -1,0 +1,280 @@
+{
+ "college": "Golden West College",
+ "control_number": "19384",
+ "shape": "certificate",
+ "title": "Criminal Justice: Law Enforcement",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/law-enforcement-cert-achieve/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 9,
+   "share": 0.222,
+   "missing": [
+    "CJG110",
+    "CJG128",
+    "CJG137",
+    "CJG140",
+    "CJG141",
+    "CJG146",
+    "CJG65"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "ACCTG220",
+    "CJG123",
+    "CJG150",
+    "CJG220",
+    "HLEDG107"
+   ],
+   "flagged": [
+    "ACCTG220",
+    "CJG123",
+    "CJG150",
+    "CJG220",
+    "HLEDG107"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    27.5,
+    36.0
+   ],
+   "stated": [
+    24.5,
+    33.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 27.5-36.0; the catalog states 24.5-33.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Law Enforcement, Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24.5,
+    "max": 33
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Differentiate the roles of the law enforcement, courts, and corrections components of the criminal justice system.",
+    "Evaluate the biological, psychological, and social causes of criminal behavior.",
+    "Summarize the punishment philosophies of criminal law.",
+    "Demonstrate appropriate First Aid procedures.",
+    "Develop effective reading, writing, speaking, listening, and nonverbal communication skills for a variety of audiences.",
+    "Evaluate legal arguments, and explain constitutional and statutory limits on the application of law.",
+    "Discuss and practice the Six Pillars of Character as defined by the Josephson Institute of Ethics: trustworthiness, respect, fairness, responsibility, justice and fairness, caring, civic virtue and citizenship, and how they apply to personal and professional environments."
+   ],
+   "careers": [
+    "Police officer",
+    "Probation officer",
+    "Corrections Officer"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Option 1",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Required Courses",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CJ G064",
+      "units": 33,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Option 2",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Required Courses",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CJ G090",
+      "units": 24.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HLED G107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CJ G123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CJ G150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CJ G220",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ACCT G220",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "CJG065",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CJG146",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CJG137",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CJG141",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CJG140",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CJG128",
+    "why": "not printed on the program's page"
+   },
+   {
+    "code": "CJG110",
+    "why": "not printed on the program's page"
+   }
+  ],
+  "notes": [
+   "The page prints its total, 24.5-33 units, over the two options alone (24.5 and 33). It leaves out the 3-unit list printed under them, so the lists add to 27.5-36. All are kept as printed.",
+   "The overview says three different options lead to this certificate, and the requirements print two."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_3",
+  "confidence": 65,
+  "public": false,
+  "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/law-enforcement-cert-achieve/",
+  "retrieved": "2026-12-28 18:16-18:31 PT",
+  "match_confidence": 90,
+  "match_why": "the page prints the state's own control number, 19384, and the same award (Certificate of Achievement); its title is 'Law Enforcement' where the state's is 'Criminal Justice: Law Enforcement'",
+  "machine_bar": 0,
+  "flags": [
+   "units_dont_add_up",
+   "list_incomplete",
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-3-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52430618297 and 52431504240 (Golden West)",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "b1126665220bd981fd1d9072880cf5a0fb457143fc05e05928980726bdd0b27b",
+  "parser_notes": [
+   "courses and units from the page's table rows; outcomes and careers from its overview"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
+}
