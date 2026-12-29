@@ -112,7 +112,10 @@
     return { v: p[1], code: code, words: (code ? code + ", " : "") + p[1], is: !code ? F.is : function (r, v) { return F.is(r, v) && r.code === code; },
       label: !code ? F.label : function (r) { return r.code + ", " + F.label(r); } };
   }
-  function queueIs(tab, id) { return !!queueOf(tab, id) || !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; }); }
+  function queueIs(tab, id) {
+    if (QUEUES[tab] && QUEUES[tab].menus && picksOf(id).length > 1) return picksOf(id).every(function (x) { return queueIs(tab, x); });
+    return !!queueOf(tab, id) || !!QUEUES[tab] && QUEUES[tab].list.some(function (f) { return f.id === id; });
+  }
   /* Several filters at once on a list whose filters stand in drop-downs (Sam, 2026-12-29: "a multi-select drop down"): their ids joined
      by "+", in the address too. Picks in one drop-down widen the list, and the drop-downs narrow each other. */
   function picksOf(id) { return String(id || "").split("+").filter(function (x) { return x && x !== "all"; }); }
