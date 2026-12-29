@@ -2967,7 +2967,8 @@
       program: { id: rec.key || (rec.college + " " + rec.control_number), label: rec.college + (rec.title ? " — " + rec.title : "") } } };
   }
 
-  /* The Adopt word on the card (Sam, 2026-11-30: the chip goes back on the card, as #3412 item 4 had it). It opens
+  /* The Adopt word on the card (Sam, 2026-11-30: the chip goes back on the card, as #3412 item 4 had it). It leads the
+     card's certifications to adopt where there are some (cpl_pathways_certs.js), so a card says Adopt once. It opens
      Request Adopt beside the page (cpl_pathways_sent.js), and takes its name from the full chip, which the card keeps
      unseen. Beside a CPL mark, only where another credential could also earn the course, and its note says so (Sam,
      2026-12-15). */

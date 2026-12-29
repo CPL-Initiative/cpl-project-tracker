@@ -3,10 +3,11 @@
 // #3412 item 4 (2026-11-16) put one Adopt chip on each catalog-record course card; the compact cards (2026-11-27) moved
 // it into the card's hidden region, so it showed only in the course sidebar. Guards, on Cerritos's Field Ironworkers
 // A.S. (cerritos_42158), as a college sees it:
-//   (a) a card with Could adopt exhibits shows a visible Adopt button among its marks, outside the hidden region;
+//   (a) a card with exhibits to adopt shows one visible Adopt button, outside the hidden region: at the head of the
+//       certifications it could adopt (Sam, 2026-12-28), or among its marks where it has none;
 //   (b) a card with only For consideration exhibits shows one too;
 //   (c) a card with nothing to adopt shows none;
-//   (d) the marks are the card's last line, and a card with none has no such line;
+//   (d) the marks stand under the title, ahead of the card's certifications, and a card with none has no such line;
 //   (e) clicking Adopt opens Request Adopt beside the page (Sam, 2026-12-27, on the mock) with that course's exhibits,
 //       and says it is open;
 //   (f) the full chip stays on the card, unseen, and the word reads its name from it;
@@ -53,11 +54,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   await wait(40);
 
   const tile = (code) => DRIVE.cardOf(w, root, code);
-  const word = (t) => t && t.querySelector(".cplpw-rchips > button.cplpw-rcadopt");
+  // Since 2026-12-28 the word leads the card's chips where it has certifications to adopt (cpl_pathways_certs.js), and
+  // stands among the marks where it has none, so a card says Adopt once.
+  const word = (t) => { const all = t ? [...t.querySelectorAll("button.cplpw-rcadopt")] : [], chips = t && t.querySelector(".cplpyq-kind[aria-label=Adopt]"); return all.length === 1 && all[0].parentNode === (chips || t.querySelector(".cplpw-rchips")) ? all[0] : null; };
   const visible = (n) => { for (let x = n; x; x = x.parentElement) if (x.hidden) return false; return true; };
 
   const ta = tile(adoptCode), wa = word(ta);
-  check("(a) a Could adopt card shows an Adopt button among its marks", !!wa && wa.textContent === "Adopt", adoptCode);
+  check("(a) a Could adopt card shows one Adopt button, at the head of its chips or among its marks", !!wa && wa.textContent === "Adopt", adoptCode);
   check("(a) the button sits outside the hidden region and is visible", !!wa && !wa.closest(".cplpw-rmore") && visible(wa));
   check("(a) it names the course and the sidebar it opens", !!wa && /^Adopt CPL for /.test(wa.getAttribute("aria-label")) &&
     wa.getAttribute("aria-label").indexOf(adoptCode) > 0 && wa.getAttribute("aria-controls") === "cplpw-cside" &&
@@ -68,7 +71,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   check("(c) a card with nothing to adopt shows no adopt control anywhere", !!tb && !tb.querySelector(".cplpw-rcadopt, .cpladp-chip"), bareCode);
   const tiles = DRIVE.allCards(w, root);
   const shown = (t) => [...t.children].filter((n) => !n.hidden).map((n) => n.className);
-  const wrong = tiles.filter((t) => shown(t).join("+") !== "cplpw-rtop+ttl" + (t.querySelector(".cplpw-rcpl, .cplpw-rcadopt") ? "+cplpw-rchips" : "") + (t.querySelector(".cplpyq") ? "+cplpyq" : ""));
+  const wrong = tiles.filter((t) => shown(t).join("+") !== "cplpw-rtop+ttl" + (t.querySelector(".cplpw-rcpl, .cplpw-rchips .cplpw-rcadopt") ? "+cplpw-rchips" : "") + (t.querySelector(".cplpyq") ? "+cplpyq" : ""));
   check("(d) the marks stand under the title, ahead of the card's certifications, and a card with none has no such line", tiles.length > 0 && !wrong.length, wrong[0] && shown(wrong[0]).join("+"));
   // Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable".
   const sheet = [...w.document.querySelectorAll("style")].map((x) => x.textContent).join("\n");

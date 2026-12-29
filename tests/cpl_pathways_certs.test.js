@@ -4,7 +4,8 @@
 // everyone to see what's already approved and what could be adopted or requested".
 //
 // Guards the ways they could mislead:
-//   (a) a kind told by color alone; a class or a weak fit shown as a chip, or a doctors' board on an assistant's program;
+//   (a) a kind told by color alone, or by the words Sam took off (2026-12-28: "Could Adopt should be "Adopt"", "could
+//       Request="Request"", "Approved label is not needed if we use a green checkmark"); Adopt twice on a card; a class or a weak fit shown as a chip, or a doctors' board on an assistant's program;
 //       a short name that says nothing to a reader;
 //   (b) one the college approved, one its courses could adopt, or one its catalog prepares for, offered as one to request;
 //   (c) Request it opening another certification's request, or another issuer's;
@@ -76,8 +77,11 @@ const FILES = { "index.json": INDEX, "51.json": HEALTH };
 const open = (more, o) => V.open(Object.assign({ hash: at(more), records: RECORDS, certs: CERTS, fields: FILES }, o));
 const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles: true })); await p.settle(); await V.tick(20); await p.settle(); };
 const head = (p) => p.root.querySelector(".cplpy-main > .cplpyq"), list = (p) => p.root.querySelector(".cplpy-main > .cplpyq-list");
-const groups = (box) => [...box.querySelectorAll(".cplpyq-kind")].map((g) => txt(g.querySelector(".cplpyq-lead")) + ": " + [...g.querySelectorAll(".cplpyq-chip")].map(txt).join(", "));
+const groups = (box) => [...box.querySelectorAll(".cplpyq-kind")].map((g) => g.getAttribute("aria-label") + ": " + [...g.querySelectorAll(".cplpyq-chip")].map(txt).join(", "));
 const chip = (box, words) => [...box.querySelectorAll(".cplpyq-chip")].find((b) => txt(b) === words);
+const lead = (box, k) => [...box.querySelectorAll(".cplpyq-lead")].find((b) => txt(b) === k);
+// What a reader sees of it: its words, less what is hidden.
+const seen = (n) => { const c = n.cloneNode(true); [...c.querySelectorAll("[hidden]")].forEach((x) => x.remove()); return txt(c); };
 const word = (box, t) => [...box.querySelectorAll("button, a")].find((b) => (typeof t === "string" ? txt(b) === t : t.test(txt(b))));
 const rows = (p) => [...list(p).querySelectorAll(".cplpyq-rows > li")], shown = (p) => rows(p).filter((li) => !li.hidden);
 const name = (li) => txt(li.querySelector("b"));
@@ -86,13 +90,14 @@ const panel = (p) => p.root.querySelector(".cplpw-cside"), bar = (p) => p.root.q
 const src = (p) => { const f = bar(p) && bar(p).querySelector("iframe"); return f && f.getAttribute("src"); };
 const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields/.test(u)).map((u) => u.replace(/^.*fields\//, "").replace(/\?.*$/, ""));
 
+const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
 (async () => {
   let p, h;
   // ── (a) the chips under the title ──
   p = await open();
   h = head(p);
-  check("⭐ (a) a student is asked, and each kind is told by a word, approved first and requests last",
-    txt(h.querySelector(".cplpyq-ask")) === "Do you have any of these certifications?" && groups(h).join(" | ") === "Approved: Medical Administrative Assistant, OSHA 30 | Could adopt: Certified Medical Scribe | Could request: CCMA, RMA, CMA", groups(h));
+  check("⭐ (a) a student is asked, and each kind stands apart, approved first and requests last",
+    txt(h.querySelector(".cplpyq-ask")) === "Do you have any of these certifications?" && groups(h).join(" | ") === "Approved: Medical Administrative Assistant, OSHA 30 | Adopt: Certified Medical Scribe | Request: CCMA, RMA, CMA", groups(h));
   check("⭐ (a) six chips, three of them on a phone, then the whole count", h.querySelectorAll(".cplpyq-chip").length === 6 && h.querySelectorAll(".cplpyq-chip:not(.far)").length === 3 && h.querySelectorAll(".cplpyq-kind").length === 3
     && [...h.querySelectorAll(".cplpyq-kind")].every((g) => g.querySelectorAll(".cplpyq-chip:not(.far)").length === 1) && !!word(h, "See all 11"), txt(h));
   check("(a) the words stand under the title, ahead of the courses", !!(h.compareDocumentPosition(p.root.querySelector(".cplpy-cards")) & 4) && !!(p.root.querySelector(".cplpy-main h3").compareDocumentPosition(h) & 4));
@@ -102,10 +107,14 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   check("(a) and says what is so of each", /^Medical Administrative Assistant, National Healthcareer Association\. Approved at El Camino College for MA 10$/.test(chip(h, "Medical Administrative Assistant").getAttribute("aria-label"))
     && /Could be adopted, 2 colleges credit it$/.test(chip(h, "Certified Medical Scribe").getAttribute("aria-label")), [chip(h, "Medical Administrative Assistant").getAttribute("aria-label"), chip(h, "Certified Medical Scribe").getAttribute("aria-label")]);
   check("⭐ (a) a class another college credits and a portfolio are no certifications", !/Introduction to Health Careers|Basic Skills|Portfolio/.test(txt(h) + txt(list(p))), txt(h));
-  check("(a) each kind has its own outline as well as its word", ["approved", "adopt", "request"].every((k) => h.querySelector(".cplpyq-chip." + k)));
+  check("⭐ (a) an approved one starts with a check that a reader's software passes over, and says where in its name and to a pointer; no other has one",
+    [...p.root.querySelectorAll(".cplpyq-chip")].every((b) => { const s = b.querySelector("svg"); return b.classList.contains("approved") ? s && s === b.firstChild && s.getAttribute("aria-hidden") === "true" && /\. Approved at El Camino College$/.test(b.title) && /Approved at El Camino College/.test(b.getAttribute("aria-label")) : !s && !/Approved/.test(b.title); })
+    && h.querySelectorAll(".approved svg").length === 2 && [...list(p).querySelectorAll(".approved svg")].length === 2 && onCard(p, "MA 10").querySelectorAll(".approved svg").length === 1, chip(h, "OSHA 30").outerHTML);
+  check("⭐ (a) and its green is the page's own token", /\.cplpyq-check \{[^}]*stroke:var\(--green-progress\)/.test(own));
 
   // ── the list below the courses ──
   const L = list(p);
+  check("⭐ the list's headings say where one is approved, and the two words", [...L.querySelectorAll("h5")].map(txt).join() === "Approved at El Camino,Adopt,Request", [...L.querySelectorAll("h5")].map(txt));
   check("⭐ the list stands below the courses, and holds five to request before See all", !!(p.root.querySelector(".cplpy-cards").compareDocumentPosition(L) & 4) && shown(p).length === 5 && rows(p).length === 8 && !!word(L, "See all 8"), [shown(p).length, rows(p).length]);
   check("⭐ the best fit is first and the weak one last, each with its own measured bar",
     rows(p).map(name).join() === "Certified Clinical Medical Assistant (CCMA),Registered Medical Assistant,Certified Medical Assistant,Medical Assistant,Clinical Assistant,Podiatric Medical Assistant,Clinical Laboratory Assistant,Medical Billing and Coding Specialist"
@@ -123,6 +132,11 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   // ── a chip opens its certification's place ──
   await click(p, chip(h, "CMA"));
   check("⭐ a chip to request opens its row in the list, the whole list with it, and takes the keyboard there", shown(p).length === 8 && list(p).querySelectorAll("li.at").length === 1 && name(list(p).querySelector("li.at")) === "Certified Medical Assistant" && p.w.document.activeElement === list(p).querySelector("li.at"), name(p.w.document.activeElement) || p.w.document.activeElement.tagName);
+  await click(p, word(list(p), "Show the first 5"));
+  await click(p, lead(h, "Request"));
+  check("⭐ the word Request opens its own group of the list, all of it, and takes the keyboard to its title", lead(h, "Request").tagName === "BUTTON" && lead(h, "Request").getAttribute("aria-label") === "Request: 8 certifications to request, below the courses" && shown(p).length === 8 && p.w.document.activeElement === list(p).querySelector("h5.request"), [lead(h, "Request").outerHTML, shown(p).length, txt(p.w.document.activeElement)]);
+  await click(p, lead(h, "Adopt"));
+  check("⭐ and Adopt its own", lead(h, "Adopt").getAttribute("aria-label") === "Adopt: 1 certification to adopt, below the courses" && p.w.document.activeElement === list(p).querySelector("h5.adopt"), [lead(h, "Adopt").outerHTML, txt(p.w.document.activeElement)]);
   await click(p, chip(h, "Medical Administrative Assistant"));
   check("⭐ an approved one opens beside the page: what it earns, and Get credit", !!panel(p) && txt(panel(p).querySelector("h3")) === "Medical Administrative Assistant" && /Approved at El Camino College\./.test(txt(panel(p))) && /MA 10/.test(txt(panel(p))) && !!word(panel(p), "Get credit"), panel(p) && txt(panel(p)));
   await click(p, chip(h, "Certified Medical Scribe"));
@@ -141,7 +155,7 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   check("⭐ (g) the page read the index and its own field, once each", fieldReads(p).join() === "index.json,51.json", fieldReads(p));
 
   // ── (e) a course's card, and its details ──
-  check("⭐ (e) a card shows two at most, then the count its details hold", groups(onCard(p, "MA 11")).join(" | ") === "Could adopt: Certified Medical Scribe | Could request: CET" && txt(word(onCard(p, "MA 11"), /more$/)) === "and 2 more", txt(onCard(p, "MA 11")));
+  check("⭐ (e) a card shows two at most, then the count its details hold", groups(onCard(p, "MA 11")).join(" | ") === "Adopt: Certified Medical Scribe | Request: CET" && txt(word(onCard(p, "MA 11"), /more$/)) === "and 2 more", txt(onCard(p, "MA 11")));
   check("⭐ (e) CPL-AI's strong evidence alone is a chip, and what the college approved is no request", groups(onCard(p, "MA 10")).join() === "Approved: Medical Administrative Assistant" && txt(word(onCard(p, "MA 10"), /more$/)) === "and 1 more", txt(onCard(p, "MA 10")));
   check("⭐ (e) a card with nothing holds no empty row", !onCard(p, "MA 13") && !onCard(p, "MA 14"));
   check("(e) the chips stand under the card's title and its marks", onCard(p, "MA 11").previousElementSibling.classList.contains("cplpw-rchips") && !!onCard(p, "MA 11").parentNode.querySelector(".ttl"));
@@ -153,9 +167,16 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
     && /CPL-AI rated each one against this course’s outline/.test(txt(sec)) && /Faculty decide\./.test(txt(sec)), txt(sec));
   check("⭐ (e) what the course could adopt is not repeated there", !/Scribe/.test(txt(sec)) && /Certified Medical Scribe/.test(txt(h.querySelector("section.could"))), txt(sec));
   check("⭐ (e) a student's own next step stands first, then what could be adopted, then what could be requested", !!(h.querySelector(".ask").compareDocumentPosition(h.querySelector(".could")) & 4) && !!(h.querySelector(".could").compareDocumentPosition(sec) & 4));
-  await click(p, word(sec, "Request it"));
+  await click(p, word(h, "Close"));
+  await click(p, lead(onCard(p, "MA 11"), "Request"));
+  check("⭐ (e) on a card the word Request opens the course at Certifications to request", !!panel(p) && txt(panel(p).querySelector("h3")) === "MA 11" && p.w.document.activeElement === panel(p).querySelector("section.request h4")
+    && lead(onCard(p, "MA 11"), "Request").getAttribute("aria-label") === "Request: certifications to request for MA 11, in the course details", txt(p.w.document.activeElement));
+  await click(p, lead(onCard(p, "MA 11"), "Adopt"));
+  check("⭐ (e) and Adopt, on a card with no such word of its own, at what the course could adopt, its details still open", !!panel(p) && p.w.document.activeElement === panel(p).querySelector("section.could h4"), txt(p.w.document.activeElement));
+  h = panel(p);
+  await click(p, word(h.querySelector("section.request"), "Request it"));
   check("⭐ (c) a course's request opens its own card in the Catalog", src(p) === "library/adopt/?credential=Certified%20EKG%20Technician&issuer=National%20Healthcareer%20Association%20(NHA)&college=El%20Camino%20College", src(p));
-  await click(p, word(sec, "See its review"));
+  await click(p, word(h.querySelector("section.request"), "See its review"));
   check("(c) one already being reviewed opens its review, with no request offered", txt(bar(p).querySelector("h3")) === "In the Credential Catalog" && !/Request this/.test(txt(bar(p))) && /credential=Registered%20Dental%20Assistant/.test(src(p)), src(p));
   p.w.close();
 
@@ -168,14 +189,14 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   p = await open(null, { fields: Object.assign({}, FILES, { "index.json": CREDITED }) });
   h = head(p);
   const sections = (side) => [...side.querySelectorAll("section.adopt, section.request")].map((x) => txt(x.querySelector("h4")) + ": " + [...x.querySelectorAll("li")].map((li) => txt(li)).join(" | "));
-  const wanted = () => [...p.root.querySelectorAll(".cplpyq-kind")].filter((g) => txt(g.querySelector(".cplpyq-lead")) === "Could request").map(txt).join(" ") + " " + rows(p).map(name).join(" ");
+  const wanted = () => [...p.root.querySelectorAll(".cplpyq-kind")].filter((g) => g.getAttribute("aria-label") === "Request").map(txt).join(" ") + " " + rows(p).map(name).join(" ");
   check("⭐ (h) under the title one a college credits is one to adopt; CPL-AI's word for it counts for half, so the course's own credit is ahead",
-    groups(h).join(" | ") === "Approved: Medical Administrative Assistant, OSHA 30 | Could adopt: Certified Medical Scribe, CompTIA Security+ | Could request: CCMA, RMA", groups(h));
+    groups(h).join(" | ") === "Approved: Medical Administrative Assistant, OSHA 30 | Adopt: Certified Medical Scribe, CompTIA Security+ | Request: CCMA, RMA", groups(h));
   check("⭐ (h) on a card too: one to adopt, one to request, and one for another course in the count alone",
-    groups(onCard(p, "MA 13")).join(" | ") === "Could adopt: CompTIA Security+ | Could request: CompTIA SecurityX" && txt(word(onCard(p, "MA 13"), /more$/)) === "and 2 more", txt(onCard(p, "MA 13")));
+    groups(onCard(p, "MA 13")).join(" | ") === "Adopt: CompTIA Security+ | Request: CompTIA SecurityX" && txt(word(onCard(p, "MA 13"), /more$/)) === "and 2 more", txt(onCard(p, "MA 13")));
   check("⭐ (h) a course that teaches none of them shows no chip and no empty row", !onCard(p, "MA 14"), onCard(p, "MA 14") && txt(onCard(p, "MA 14")));
   check("⭐ (h) and nothing on the page offers it as one to request", !/Security\+|Server\+|Dental|Scribe/.test(wanted()) && /SecurityX/.test(wanted()), wanted());
-  check("(h) the list names it under Could be adopted", [...list(p).querySelectorAll(".cplpyq-names .cplpyq-chip.adopt")].map(txt).join() === "Certified Medical Scribe,CompTIA Security+", txt(list(p)).slice(0, 300));
+  check("(h) the list names it under Adopt", [...list(p).querySelectorAll(".cplpyq-names .cplpyq-chip.adopt")].map(txt).join() === "Certified Medical Scribe,CompTIA Security+", txt(list(p)).slice(0, 300));
   await click(p, chip(h, "CompTIA Security+"));
   check("⭐ (h) its panel says who credits it, what CPL-AI matched on each course, and who decides", !!panel(p) && txt(panel(p)).includes("Cerritos College, Cypress College, Norco College and 2 more colleges credit it. El Camino College could adopt it.")
     && txt(panel(p)).includes("CPL-AI rated it against these courses, by the skill areas they share. Faculty decide.")
@@ -188,6 +209,9 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   check("⭐ (h) a course's details put what colleges credit under Certifications to adopt, what it teaches first, and only the rest under Certifications to request", sections(panel(p)).join(" || ")
     === "Certifications to adopt: CompTIA Security+Credited at 5 colleges. Strong evidence: 9 of its 10 skill areas matchedRequest Adopt | Certified Medical ScribeCredited at 2 colleges. Strong evidence: 3 of its 4 skill areas matchedRequest Adopt | CompTIA Server+Credited at 1 college. Strong evidence: 7 of its 10 skill areas matchedRequest Adopt"
     + " || Certifications to request: CompTIA SecurityXStrong evidence: 8 of its 8 skill areas matchedRequest it", sections(panel(p)));
+  await click(p, word(panel(p), "Close"));
+  await click(p, lead(onCard(p, "MA 13"), "Adopt"));
+  check("⭐ (h) its word Adopt opens the course at Certifications to adopt", !!panel(p) && p.w.document.activeElement === panel(p).querySelector("section.adopt h4"), txt(p.w.document.activeElement));
   await click(p, card(p, "MA 14").querySelector("button.cplpw-rcode"));
   check("(h) one being reviewed opens its review, and a course with nothing to request has no section for it", sections(panel(p)).join(" || ")
     === "Certifications to adopt: CompTIA Server+Credited at 1 college. Strong evidence: 7 of its 10 skill areas matchedRequest Adopt | Registered Dental Assistant (RDA) LicenseCredited at 1 college. Faculty interpretation: 3 of its 6 skill areas matchedSee its review", sections(panel(p)));
@@ -205,39 +229,62 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   check("and the word that folds it keeps the keyboard", shown(p).length === 5 && txt(p.w.document.activeElement) === "See all 8", txt(p.w.document.activeElement));
   p.w.close();
 
-  // The word Adopt on a card (cpl_pathways.js): the line of marks starts 10px left of the title, for marks that carry 10px of
-  // their own, and the word carries none.
-  const BESIDE = JSON.parse(JSON.stringify(MED));
-  BESIDE.display.courses["MA 10"].adopt = { credentials_n: 1, colleges_n: 1, credentials: [{ credential: "Certified Medical Scribe", colleges: [NORCO] }] };
-  p = await open("", { adopt: true, records: { [EL + "|" + CONTROL]: BESIDE } });
-  const adopts = ["MA 10", "MA 11"].map((c) => card(p, c).querySelector(".cplpw-rchips > .cplpw-rcadopt")), left = adopts.map((b) => b && p.w.getComputedStyle(b).marginLeft);
-  check("⭐ the word Adopt stands on the title's edge where it is the first mark a reader sees, and not beside another", adopts.every(Boolean) && left[1] === "10px" && left[0] !== "10px" && txt(card(p, "MA 10").querySelector(".cplpw-rchips")).indexOf("CPL") === 0, [left, adopts.map((b) => b && b.parentNode.outerHTML.slice(0, 200))]);
+  // ── one Adopt on a card ── The card's own word (cpl_pathways.js) leads the certifications there are to adopt, and stands
+  // among the marks where what could be adopted is a class. Its line starts 10px left of the title, for marks that carry 10px
+  // of their own, and the word carries none.
+  const BESIDE = JSON.parse(JSON.stringify(MED)), CLASS = { credentials_n: 1, colleges_n: 1, credentials: [{ credential: "Introduction to Health Careers", colleges: [NORCO] }] }, on = BESIDE.display.courses;
+  on["MA 10"].adopt = { credentials_n: 1, colleges_n: 1, credentials: [{ credential: "Certified Medical Scribe", colleges: [NORCO] }] };
+  on["MA 11"].adopt.credentials = on["MA 11"].adopt.credentials.concat("Phlebotomy EKG Pharmacy Dialysis Surgical Ophthalmic Dental Billing".split(" ").map((x) => ({ credential: "Certified " + x + " Technician License", colleges: [NORCO] })));
+  on["MA 12"].adopt = CLASS; on["MA 13"].adopt = CLASS; on["MA 14"].adopt = CLASS;
+  const THREE = Object.assign({}, INDEX, { rated: { names: INDEX.rated.names.concat([["CompTIA Security+", "CompTIA", "CompTIA", "", "", [NORCO]]]), colleges: { [EL]: { MA10: "3.1.5.5 1.1.4.5 0.2.2.5", MA13: "5.1.9.10.1" } } } });
+  p = await open("", { adopt: true, slowFields: true, records: { [EL + "|" + CONTROL]: BESIDE }, fields: Object.assign({}, FILES, { "index.json": THREE }) });
+  await V.tick(2600); await p.settle();
+  const own13 = card(p, "MA 13").querySelector(".cplpw-rcadopt"), cards = () => DRIVE.allCards(p.w, p.root), adopts = (c) => (seen(c).match(/Adopt/g) || []).length;
+  check("(f) before the ratings land the word stands among the marks", own13.parentNode.classList.contains("cplpw-rchips") && !own13.parentNode.hidden && !onCard(p, "MA 13"), card(p, "MA 13").outerHTML.slice(0, 300));
+  own13.focus();
+  await p.landFields();
+  check("⭐ (f) and when a chip to adopt lands it leads that chip: the same word, still under the keyboard, its old line gone", card(p, "MA 13").querySelector(".cplpyq-kind > .cplpw-rcadopt") === own13 && p.w.document.activeElement === own13 && card(p, "MA 13").querySelector(".cplpw-rchips").hidden
+    && groups(onCard(p, "MA 13")).join() === "Adopt: CompTIA Security+", card(p, "MA 13").innerHTML.slice(0, 700));
+  check("⭐ no card says Adopt twice, and no header or card shows the words Approved, Could adopt or Could request", cards().length === 5 && cards().every((c) => adopts(c) === 1) && [head(p)].concat(cards()).every((n) => !/Approved|Could (adopt|request)/i.test(seen(n))), cards().map(seen).concat(seen(head(p))));
+  check("⭐ the one word leads the chips, beside the course's CPL mark or alone", ["MA 10", "MA 11", "MA 13"].every((c) => card(p, c).querySelector(".cplpyq-kind[aria-label=Adopt]").firstChild === card(p, c).querySelector(".cplpw-rcadopt"))
+    && card(p, "MA 10").querySelector(".cplpw-rchips .cplpw-rcpl") && !card(p, "MA 10").querySelector(".cplpw-rchips").hidden && card(p, "MA 11").querySelector(".cplpw-rchips").hidden, ["MA 10", "MA 11"].map((c) => card(p, c).innerHTML.slice(0, 500)));
+  const edge = (c) => p.w.getComputedStyle(card(p, c).querySelector(".cplpw-rchips > .cplpw-rcadopt")).marginLeft;
+  check("⭐ a card with a class to adopt keeps the word where it was, on the title's edge where it is the first mark a reader sees", edge("MA 14") === "10px" && edge("MA 12") !== "10px" && txt(card(p, "MA 12").querySelector(".cplpw-rchips")).indexOf("CPL") === 0 && !onCard(p, "MA 14"), [edge("MA 14"), edge("MA 12")]);
+  check("⭐ (e) a card with all three kinds shows two, and counts the rest its details hold", groups(onCard(p, "MA 10")).join(" | ") === "Approved: Medical Administrative Assistant | Adopt: Certified Medical Scribe" && txt(word(onCard(p, "MA 10"), /more$/)) === "and 2 more", txt(onCard(p, "MA 10")));
+  await click(p, own13);
+  check("⭐ and pressing it does what it did among the marks: Request Adopt beside the page", !!panel(p) && txt(panel(p).querySelector("h3")) === "Request Adopt" && own13.getAttribute("aria-expanded") === "true" && /Introduction to Health Careers/.test(txt(panel(p))), panel(p) && txt(panel(p)).slice(0, 200));
+  await click(p, lead(head(p), "Adopt"));
+  check("⭐ under the title Adopt opens the whole of its group, more than the first eight too", [...list(p).querySelectorAll(".cplpyq-names .adopt")].length === 10 && !!word(list(p), "Show the first 8") && lead(head(p), "Adopt").getAttribute("aria-label") === "Adopt: 10 certifications to adopt, below the courses", txt(list(p)).slice(0, 500));
+  // On paper the words are the chips' labels, so they print, the card's own among them.
+  const paper = own.slice(own.indexOf("@media print"));
+  check("(a) the words print, and what only opens something does not", /\.cplpyq \.cplpf-word:not\(\.cplpyq-lead\)/.test(paper) && /\.cplpw-rcadopt\.cplpyq-lead \{ display:inline-block !important/.test(paper));
+  check("no page error", !p.errors.length, p.errors);
   p.w.close();
 
   // A field with room to spare: the weak fits still wait in the list.
   p = await open("", { fields: { "index.json": INDEX, "51.json": Object.assign({}, HEALTH, { fields: { "51.0801": HEALTH.fields["51.0801"].slice(0, 2), "51.0802": HEALTH.fields["51.0802"].slice(0, 1) } }) } });
-  check("⭐ (a) with chips to spare, a weak fit still waits in the list", groups(head(p))[2] === "Could request: CCMA" && rows(p).map(name).join() === "Certified Clinical Medical Assistant (CCMA),Clinical Laboratory Assistant,Medical Billing and Coding Specialist" && !!word(head(p), "See all 6"), [groups(head(p)), rows(p).map(name)]);
+  check("⭐ (a) with chips to spare, a weak fit still waits in the list", groups(head(p))[2] === "Request: CCMA" && rows(p).map(name).join() === "Certified Clinical Medical Assistant (CCMA),Clinical Laboratory Assistant,Medical Billing and Coding Specialist" && !!word(head(p), "See all 6"), [groups(head(p)), rows(p).map(name)]);
   p.w.close();
 
   // A board that certifies doctors, its words all in the program's title: last in the list, and no chip.
   p = await open("", { fields: Object.assign({}, FILES, { "51.json": Object.assign({}, HEALTH, { issuers: HEALTH.issuers.concat([["American Board of Medical Assisting Physicians", "", 1]]),
     fields: Object.assign({}, HEALTH.fields, { "51.0801": [["Board Certification in Medical Assisting", 6]].concat(HEALTH.fields["51.0801"].slice(0, 2)) }) }) }) });
   check("⭐ (a) a board that certifies doctors is last in the list and never a chip, whatever its words say",
-    groups(head(p))[2] === "Could request: CCMA, Clinical Assistant" && rows(p).map(name).pop() === "Board Certification in Medical Assisting" && /34/.test(txt(rows(p).pop().querySelector(".cplpw-conf"))), [groups(head(p)), rows(p).map((li) => name(li) + " " + txt(li.querySelector(".cplpw-conf")))]);
+    groups(head(p))[2] === "Request: CCMA, Clinical Assistant" && rows(p).map(name).pop() === "Board Certification in Medical Assisting" && /34/.test(txt(rows(p).pop().querySelector(".cplpw-conf"))), [groups(head(p)), rows(p).map((li) => name(li) + " " + txt(li.querySelector(".cplpw-conf")))]);
   p.w.close();
 
   // Outside health and computing few people know a certification by its letters: CFA, a Certified Food Associate.
   p = await open("", { fields: { "index.json": Object.assign({}, INDEX, { programs: { "12.0503": CONTROL } }), "12.json": { schema: 1, issuers: [[NHA, "NHA"], ["American Medical Technologists"]],
     fields: { "12.0503": [["Medical Assistant", 1], ["Certified Medical Assistant", 1, "CMA"], ["Certified Clinical Assistant", 0, "CCA"]] } } } });
   check("⭐ (a) in a field where few know the letters a chip gives the name, and one that says certified goes ahead of a job's name alone",
-    groups(head(p))[2] === "Could request: Certified Medical Assistant, NHA Certified Clinical Assistant, Medical Assistant" && rows(p).map(name).join() === "Certified Medical Assistant,Certified Clinical Assistant,Medical Assistant", [groups(head(p)), rows(p).map(name)]);
+    groups(head(p))[2] === "Request: Certified Medical Assistant, NHA Certified Clinical Assistant, Medical Assistant" && rows(p).map(name).join() === "Certified Medical Assistant,Certified Clinical Assistant,Medical Assistant", [groups(head(p)), rows(p).map(name)]);
   p.w.close();
 
   // Two issuers' Registered Medical Assistant, where MAP holds a license of that name: RMA would read as the license.
   p = await open("", { fields: { "index.json": Object.assign({}, INDEX, { held: Object.assign({ "Registered Medical Assistant (RMA) License": 1 }, INDEX.held) }), "51.json": Object.assign({}, HEALTH, {
     fields: { "51.0801": [["Registered Medical Assistant", 1, "RMA"], ["Registered Medical Assistant (RMA)", 3, "RMA"], ["Certified Medical Assistant", 2, "CMA"]] } }) } });
   check("⭐ (h) one that goes by the name of a credential MAP holds from another issuer says whose it is, or waits in the list",
-    groups(head(p))[2] === "Could request: ASPT Registered Medical Assistant, CMA" && rows(p).map((li) => txt(li.querySelector(".by"))).join() === "American Medical Technologists,American Society of Phlebotomy Technicians,American Association of Medical Assistants", [groups(head(p)), rows(p).map(txt)]);
+    groups(head(p))[2] === "Request: ASPT Registered Medical Assistant, CMA" && rows(p).map((li) => txt(li.querySelector(".by"))).join() === "American Medical Technologists,American Society of Phlebotomy Technicians,American Association of Medical Assistants", [groups(head(p)), rows(p).map(txt)]);
   p.w.close();
 
   // ── (d) nothing to request, and nothing to read ──
@@ -255,7 +302,7 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   check("⭐ (d) a file written another way is read as none", !/request/i.test(txt(head(p)) + txt(list(p))) && groups(head(p)).length === 2 && fieldReads(p).join() === "index.json" && !p.errors.length, [txt(head(p)), p.errors]);
   p.w.close();
   p = await open("", { fields: { "index.json": INDEX } });
-  check("(d) and an index whose field cannot be read leaves the page as it was", !list(p).querySelector(".cplpyq-rows") && groups(head(p)).join() === "Approved: Medical Administrative Assistant, OSHA 30,Could adopt: Certified Medical Scribe" && !p.errors.length, groups(head(p)));
+  check("(d) and an index whose field cannot be read leaves the page as it was", !list(p).querySelector(".cplpyq-rows") && groups(head(p)).join() === "Approved: Medical Administrative Assistant, OSHA 30,Adopt: Certified Medical Scribe" && !p.errors.length, groups(head(p)));
   p.w.close();
 
   // ── (f) a file that lands late ──
@@ -266,7 +313,7 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
   const side = panel(p), tile = card(p, "MA 11");
   chip(head(p), "Certified Medical Scribe").focus();
   await p.landFields();
-  check("⭐ (f) then the requests join: the header, the list and the cards", groups(head(p)).length === 3 && rows(p).length === 8 && groups(onCard(p, "MA 11")).join(" | ") === "Could adopt: Certified Medical Scribe | Could request: CET", [groups(head(p)), rows(p).length, txt(onCard(p, "MA 11"))]);
+  check("⭐ (f) then the requests join: the header, the list and the cards", groups(head(p)).length === 3 && rows(p).length === 8 && groups(onCard(p, "MA 11")).join(" | ") === "Adopt: Certified Medical Scribe | Request: CET", [groups(head(p)), rows(p).length, txt(onCard(p, "MA 11"))]);
   check("⭐ (f) and what a reader has open stays: the course beside the page, its card, the keyboard on the chips", panel(p) === side && card(p, "MA 11") === tile && head(p).contains(p.w.document.activeElement), [panel(p) === side, card(p, "MA 11") === tile, p.w.document.activeElement.tagName]);
   p.w.close();
 
@@ -281,7 +328,7 @@ const fieldReads = (p) => p.asked.map((a) => a.url).filter((u) => /adopt\/fields
     === "OSHA 30|CCMA|CCST Networking|Iron Workers Apprenticeship|Welding Inspector", [says({ name: "Cisco Certified Support Technician (CCST) Networking" }), says({ name: "Iron Workers Apprenticeship — H07/H47/H75/H77", kind: "adopt" })]);
 
   // ── the look ──
-  const own = fs.readFileSync("cpl_pathways_certs.js", "utf8"), code = own.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
+  const code = own.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
   check("the words and the outlines are the tab's own tokens", !/#[0-9a-fA-F]{3,6}\b/.test(code) && !/text-transform:\s*uppercase/.test(code));
   check("no title opens on a question's word, and no word is a glyph", !/"(How|What|Where|When|Why|Who|Which)\b/.test(code) && !/[\u2190-\u21FF\u2700-\u27BF\u2B00-\u2BFF]|[\uD83C-\uD83E]/.test(code));
   check("⭐ (g) the module names no table and no database", !/supabase|\/rest\/v1|localStorage|sessionStorage/.test(code) && (code.match(/fetch\(/g) || []).length === 1);

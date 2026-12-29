@@ -2,12 +2,16 @@
 // the certs that have been approved or might be good candidates on the course cards or on the header area for the
 // program", and "an opportunity for everyone to see what's already approved and what could be adopted or requested").
 //
-// Three kinds, each told by a word and never by color alone:
-//   Approved        it earns credit in the program at this college: the record's own credentials.
-//   Could adopt     another college credits it on the same course, or a statewide recommendation names the course; or
+// Three kinds, each told by a mark or a word and never by color alone (Sam, 2026-12-28: "Could Adopt should be "Adopt"",
+// "could Request="Request"", "Approved label is not needed if we use a green checkmark or some other icon"):
+//   a green check   approved: it earns credit in the program at this college, by the record's own credentials.
+//   Adopt           another college credits it on the same course, or a statewide recommendation names the course; or
 //                   another college credits it, CPL-AI's strong evidence names the course, and the course's title agrees.
-//   Could request   no California community college credits it: the certifications in the program's field, in the
+//   Request         no California community college credits it: the certifications in the program's field, in the
 //                   program's own words (library/adopt/fields/, kb/_cert_fields.py). On a course, those CPL-AI rated.
+// The two words are pressed: under the title each opens its own group of the list, and on a card its own section of the
+// course's details. A card that has the word Adopt already (roepAdoptWord in cpl_pathways.js) lends it to its chips, so it
+// says Adopt once.
 // One that some college credits is never a request (Security+ is credited at 25). Where a course does not teach it, it is no
 // chip, and the course's details still list CPL-AI's rating under Certifications to adopt.
 // A certification, a license or an apprenticeship is a chip. Exams, portfolios, military training and a college's own
@@ -28,7 +32,7 @@
 
   var DIR = "library/adopt/fields/", CATALOG = "library/adopt/";
   var WIDE = 6, PHONE = 3, ON_CARD = 2, FEW = 5, NAMES = 8;
-  var LEAD = { approved: "Approved", adopt: "Could adopt", request: "Could request" }, KINDS = ["approved", "adopt", "request"];
+  var LEAD = { approved: "Approved", adopt: "Adopt", request: "Request" }, KINDS = ["approved", "adopt", "request"];
   var GOOD = { same: { all: true, most: true }, near: { all: true } };   // fits strong enough for a chip; the rest stay in the list, last
   var TIER = { 1: "Strong evidence", 2: "Faculty interpretation" };      // the Credential Catalog's words for CPL-AI's levels
 
@@ -41,20 +45,26 @@
     /* Each kind starts a line; its chips, and the word that opens the list, run on along it. */
     IN + " .cplpyq-kind { display:contents; }",
     IN + " .cplpyq-kind + .cplpyq-kind::before { content:\"\"; flex-basis:100%; }",
-    IN + " .cplpyq-lead { font-size:.92rem; font-weight:600; color:var(--text-muted); }",
+    IN + " .cplpyq-lead { font-size:.94rem; font-weight:600; }",
+    IN + " .cplpyq .cplpf-word, " + IN + " .cplpyq .cplpyq-lead { line-height:24px; }",   // level with the chips' own words
     IN + " .cplpyq-chip { box-sizing:border-box; min-width:24px; min-height:28px; max-width:100%; margin:0; padding:2px 12px; border:1px solid var(--cobalt); border-radius:14px; background:var(--surface-opaque); font:inherit; font-size:.94rem; line-height:1.4; color:var(--cobalt); text-align:left; overflow-wrap:anywhere; cursor:pointer; }",
-    IN + " .cplpyq-chip.approved { background:color-mix(in srgb, var(--cobalt-on-dark) 18%, var(--surface-opaque)); color:var(--seal-blue-text); }",
+    /* The check stands ahead of the name, whose further lines keep the first one's edge. */
+    IN + " .cplpyq-chip.approved { padding-left:30px; text-indent:-18px; background:color-mix(in srgb, var(--cobalt-on-dark) 18%, var(--surface-opaque)); color:var(--seal-blue-text); }",
     IN + " .cplpyq-chip.request { border-style:dashed; }",
+    IN + " .cplpyq-check { width:12px; height:10px; margin-right:6px; fill:none; stroke:var(--green-progress); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }",
     IN + " .cplpyq-chip:hover { box-shadow:0 0 0 1px var(--seal-blue-text); border-color:var(--seal-blue-text); }",
     /* On a course's card, under its title and the marks it carries. */
     CARD + " .cplpyq { margin:6px 0 0; display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; }",
-    CARD + " .cplpyq-lead { font-size:.88rem; }",
+    CARD + " .cplpyq-chip.approved { padding-left:27px; }",
+    CARD + " .cplpyq .cplpyq-lead { font-size:.9rem; }",
+    CARD + ".certs .ttl { min-height:2.6em; }",   // so the chips of a row of cards start level, as the marks do
     CARD + " .cplpyq-chip { min-height:24px; padding:1px 9px; font-size:.88rem; line-height:1.35; }",
     CARD + " .cplpyq .cplpf-word { font-size:.9rem; }",
     /* The list below the courses. */
     IN + " .cplpyq-list { margin-top:26px; }",
     IN + " .cplpyq-list h4 { margin:0; font-family:inherit; font-size:1.02rem; font-weight:700; line-height:1.5; color:var(--text-strong); }",
-    IN + " .cplpyq-list h4:focus { outline:none; }",
+    IN + " .cplpyq-list h4, " + IN + " .cplpyq-list h5 { scroll-margin:120px; }",
+    IN + " .cplpyq-list h4:focus, " + IN + " .cplpyq-list h5:focus, " + IN + " .cplpyc-side h4:focus { outline:none; }",
     IN + " .cplpyq-list h5 { margin:14px 0 6px; font-family:inherit; font-size:1rem; font-weight:600; color:var(--text-strong); }",
     IN + " .cplpyq-rows { list-style:none; margin:0; padding:0; }",
     IN + " .cplpyq-rows > li { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0, 1fr) auto auto; gap:2px 24px; align-items:center; padding:9px 0; border-top:1px solid var(--border); scroll-margin:120px; }",
@@ -69,10 +79,12 @@
     "@container cplpf (max-width:560px) { " + [
       IN + " .cplpyq .far { display:none; }",
       CARD + " .cplpyq { grid-column:1 / -1; }",
+      CARD + ".certs .ttl { min-height:0; }",
       IN + " .cplpyq-rows > li { grid-template-columns:minmax(0, 1fr) auto; }",
       IN + " .cplpyq-rows .n { grid-column:1 / -1; }"
     ].join(" ") + " }",
-    "@media print { " + IN + " .cplpyq .cplpf-word, " + IN + " .cplpyq-list .go { display:none !important; } }"
+    /* On paper the words stay as the chips' labels, the card's own Adopt too, which its page leaves off (cpl_pathways_way.js). */
+    "@media print { " + IN + " .cplpyq .cplpf-word:not(.cplpyq-lead), " + IN + " .cplpyq-list .go { display:none !important; } " + IN + " .cplpyq-kind .cplpw-rcadopt.cplpyq-lead { display:inline-block !important; } }"
   ].join("\n");
   function ensureCss() {
     if (document.getElementById("cplpyq-css")) return;
@@ -279,9 +291,17 @@
     return (f.indexOf(l) < 0 ? l + ": " : "") + f + ". " + (it.kind === "approved" ? "Approved at " + t.rec.college + " for " + (it.codes.length === 1 ? it.codes[0] : several(it.codes.length, "course"))
       : it.kind === "adopt" ? "Could be adopted" + (of.length ? ", " + (of.length === 1 ? of[0] + " credits" : several(of.length, "college") + " credit") + " it" : ", a statewide recommendation names it") : "Could be requested");
   }
+  // Drawn, and unseen by a reader's software, which hears "Approved at" in the chip's name.
+  function check() {
+    var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
+    s.setAttribute("class", "cplpyq-check"); s.setAttribute("viewBox", "0 0 12 10"); s.setAttribute("aria-hidden", "true"); s.setAttribute("focusable", "false");
+    p.setAttribute("d", "M1.3 5.4 4.4 8.5 10.7 1.5");
+    s.appendChild(p);
+    return s;
+  }
   function chip(t, it, long, open) {
-    var b = t.el("button", "cplpyq-chip " + it.kind, t.F.slashed(long ? it.name : label(it)));
-    b.type = "button"; b.title = full(it);
+    var ok = it.kind === "approved", b = t.el("button", "cplpyq-chip " + it.kind, (ok ? [check()] : []).concat(t.F.slashed(long ? it.name : label(it))));
+    b.type = "button"; b.title = full(it) + (ok ? ". Approved at " + t.rec.college : "");
     b.setAttribute("aria-label", said(t, long ? { kind: it.kind, name: it.name, issuer: it.issuer, codes: it.codes, colleges: it.colleges } : it));
     b.addEventListener("click", function () { open(it, b); });
     return b;
@@ -291,10 +311,12 @@
   // in the course's details.
   function strong(it) { return it.kind === "request" && it.tier === 1; }
   function evidence(it) { return TIER[it.tier] + ": " + it.hit + " of its " + several(it.areas, "skill area") + " matched"; }
-  // How many of each kind n chips hold: every kind there is has one, and the first kinds take what is left.
+  // How many of each kind n chips hold: every kind there is has one while there is room, and the first kinds take what is left.
   function deal(sizes, n) {
-    var on = sizes.filter(Boolean).length, one = on ? Math.max(1, Math.floor(n / on)) : 0, out = sizes.map(function (s) { return Math.min(s, one); }), left = n - out.reduce(function (a, b) { return a + b; }, 0);
-    return out.map(function (x, i) { var more = Math.max(0, Math.min(sizes[i] - x, left)); left -= more; return x + more; });
+    var on = sizes.filter(Boolean).length, one = on ? Math.max(1, Math.floor(n / on)) : 0, left = n;
+    function take(most) { return function (x) { x = Math.min(x, most, left); left -= x; return x; }; }
+    var out = sizes.map(take(one));
+    return sizes.map(function (s, i) { return s - out[i]; }).map(take(n)).map(function (x, i) { return x + out[i]; });
   }
   // One chip for one set of words: Iron Workers Apprenticeship, H36 and H07/H47 is one, and its panel names both.
   function once(list) {
@@ -308,11 +330,13 @@
     });
     return out;
   }
-  function rows(t, kinds, wide, phone, open) {
+  // The word that leads a kind: it says where it goes to a reader who hears it.
+  function led(t, k, b, says) { b.className += " cplpyq-lead"; return t.named(b, LEAD[k] + ": " + says); }
+  function rows(t, kinds, wide, phone, open, lead) {
     var sizes = KINDS.map(function (k) { return kinds[k].length; }), all = deal(sizes, wide), few = phone ? deal(sizes, phone) : all;
     return KINDS.map(function (k, i) {
       if (!all[i]) return null;
-      var box = t.el("span", "cplpyq-kind", [t.el("span", "cplpyq-lead", LEAD[k])].concat(kinds[k].slice(0, all[i]).map(function (it, j) { var b = chip(t, it, false, open); if (j >= few[i]) b.className += " far"; return b; })));
+      var box = t.el("span", "cplpyq-kind", [k === "approved" ? null : lead(k)].concat(kinds[k].slice(0, all[i]).map(function (it, j) { var b = chip(t, it, false, open); if (j >= few[i]) b.className += " far"; return b; })));
       box.setAttribute("role", "group"); box.setAttribute("aria-label", LEAD[k]);
       return box;
     });
@@ -333,7 +357,10 @@
     if (!n) return fill(t, box, []);
     see = t.F.word("See all " + n, function () { is.all.approved = is.all.adopt = is.all.request = true; paint(t, is); arrive(is.box.querySelector("h4")); });
     t.named(see, "See all " + n + " certifications, below the courses");
-    var line = t.el("div", "cplpyq-row", rows(t, { approved: once(is.approved), adopt: once(is.adopt), request: once(is.request.filter(function (c) { return c.good; })) }, WIDE, PHONE, function (it, b) { open(t, is, it, b); }).concat(see));
+    function lead(k) {
+      return led(t, k, t.F.word(LEAD[k], function () { is.all[k] = true; paint(t, is); arrive(is.box.querySelector("h5." + k)); }), several(is[k].length, "certification") + " to " + k + ", below the courses");
+    }
+    var line = t.el("div", "cplpyq-row", rows(t, { approved: once(is.approved), adopt: once(is.adopt), request: once(is.request.filter(function (c) { return c.good; })) }, WIDE, PHONE, function (it, b) { open(t, is, it, b); }, lead).concat(see));
     return fill(t, box, [t.el("p", "cplpyq-ask", t.k.student ? "Do you have any of these certifications?" : "Certifications for this program"), line]);
   }
   function arrive(n) { if (!n) return; n.tabIndex = -1; try { n.focus({ preventScroll: true }); if (n.scrollIntoView) n.scrollIntoView({ block: n.tagName === "LI" ? "center" : "start" }); } catch (e) { /* a page with no layout */ } }
@@ -349,7 +376,7 @@
     function group(kind, head, says) {
       var all = is[kind];
       if (!all.length) return;
-      kids.push(t.el("h5", null, head), says ? t.quiet(says) : null, t.el("div", "cplpyq-names", all.slice(0, is.all[kind] ? all.length : NAMES).map(function (it) { return chip(t, it, true, function (x, b) { place(t, x, b); }); })),
+      kids.push(t.el("h5", kind, head), says ? t.quiet(says) : null, t.el("div", "cplpyq-names", all.slice(0, is.all[kind] ? all.length : NAMES).map(function (it) { return chip(t, it, true, function (x, b) { place(t, x, b); }); })),
         all.length > NAMES ? t.words([turn(kind, all.length, NAMES)]) : null);
     }
     function turn(kind, n, first) {
@@ -359,10 +386,10 @@
     }
     is.rows = [];
     group("approved", "Approved at " + t.plain.short, "");
-    group("adopt", "Could be adopted", "Another college credits each one, or a statewide recommendation names it.");
+    group("adopt", LEAD.adopt, "Another college credits each one, or a statewide recommendation names it.");
     if (is.request.length) {
       is.rows = is.request.map(function (it, i) { var li = row(t, it); li.hidden = !is.all.request && i >= FEW; return { it: it, li: li }; });
-      kids.push(t.el("h5", null, "Could be requested"), t.quiet("Certifications in this program’s field that California community colleges can still evaluate. The bar shows how often a match like this one was right for certifications colleges already credit. Faculty decide."),
+      kids.push(t.el("h5", "request", LEAD.request), t.quiet("Certifications in this program’s field that California community colleges can still evaluate. The bar shows how often a match like this one was right for certifications colleges already credit. Faculty decide."),
         t.el("ul", "cplpyq-rows", is.rows.map(function (r) { return r.li; })), is.request.length > FEW ? t.words([turn("request", is.request.length, FEW)]) : null);
     }
     if (kids.length) kids.unshift(t.el("h4", null, "Certifications for this program"));
@@ -408,15 +435,46 @@
   }
 
   /* ── A course ── */
+  // Its details beside the page, at one kind's own section when that kind's word asks (k). The parts around the section land
+  // over the next moments, so its title is held at the panel's top until they have, or until the reader moves.
+  function details(t, code, opener, k) {
+    t.k.openPart({ course: code }, opener);
+    var side = document.getElementById("cplpw-cside"), sec = k && side && (side.querySelector("section." + k) || side.querySelector("section.could")), h = sec && sec.querySelector("h4"), body, see;
+    if (!h) return;
+    body = sec.parentNode;
+    function put() { body.scrollTop += h.getBoundingClientRect().top - body.getBoundingClientRect().top - 12; }
+    function stop() { see.disconnect(); }
+    h.tabIndex = -1; h.focus({ preventScroll: true });
+    put();
+    if (typeof window.ResizeObserver !== "function") return;
+    see = new window.ResizeObserver(put);
+    Array.prototype.forEach.call(body.children, function (n) { see.observe(n); });
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (e) { body.addEventListener(e, stop, { once: true, passive: true }); });
+    setTimeout(stop, 5000);
+  }
   function card(t, li, code) {
     ensureCss();
     var box = li.querySelector(".cplpyq"), all = rated(t, code), kinds = { approved: once(approved(t, code)), adopt: once(adoptable(t, code)), request: once(all.filter(strong)) };
-    var n = kinds.approved.length + kinds.adopt.length + kinds.request.length, rest = all.filter(function (x) { return !x.taught && !strong(x); }), left = n + rest.length - Math.min(ON_CARD, n), more = null, marks = li.querySelector(".cplpw-rchips");
+    var n = kinds.approved.length + kinds.adopt.length + kinds.request.length, rest = all.filter(function (x) { return !x.taught && !strong(x); }), left = n + rest.length - Math.min(ON_CARD, n), more = null;
+    var marks = li.querySelector(".cplpw-rchips"), word = li.querySelector(".cplpw-rcadopt"), had = document.activeElement, leads = kinds.adopt.length > 0;
+    // The card's own word Adopt leads the chips there are to adopt, and stands among the marks where there is none.
+    if (word) {
+      word.classList.toggle("cplpyq-lead", leads);
+      if (!leads && word.parentNode !== marks) marks.appendChild(word);
+      li.classList.toggle("chips", !leads || !!marks.querySelector(".cplpw-rcpl"));
+      marks.hidden = !li.classList.contains("chips") && !li.classList.contains("yours");
+    }
+    li.classList.toggle("certs", n > 0);
     if (!n) { if (box) li.removeChild(box); return; }
     if (!box) { box = t.el("div", "cplpyq"); li.insertBefore(box, marks ? marks.nextSibling : null); }
-    function detail(b) { t.k.openPart({ course: code }, b); }
-    if (left) more = t.opens(t.named(t.F.word("and " + left + " more", function () { detail(more); }), "and " + several(left, "more certification") + " for " + code + ", in the course details"));
-    fill(t, box, rows(t, kinds, ON_CARD, 0, function (it, b) { if (it.kind === "request") detail(b); else place(t, it, b); }).concat(more));
+    function lead(k) {
+      if (k === "adopt" && word) return word;
+      var b = t.opens(t.F.word(LEAD[k], function () { details(t, code, b, k); }));
+      return led(t, k, b, "certifications to " + k + " for " + code + ", in the course details");
+    }
+    if (left) more = t.opens(t.named(t.F.word("and " + left + " more", function () { details(t, code, more); }), "and " + several(left, "more certification") + " for " + code + ", in the course details"));
+    fill(t, box, rows(t, kinds, ON_CARD, 0, function (it, b) { if (it.kind === "request") details(t, code, b); else place(t, it, b); }, lead).concat(more));
+    if (word && had === word) word.focus({ preventScroll: true });
   }
   // What CPL-AI rated, in the course's details: what other colleges credit first, the ones the course teaches ahead of the rest.
   function course(t, code) {
