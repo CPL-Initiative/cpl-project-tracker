@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 441 (Dec 29, 13:09Z): LAKE TAHOE'S LOAD RUNS
+
+- **Lake Tahoe:** the new read prints outcomes for 236 of 247 courses, 908 in all (11 pages print none: CUL 106, ECO 101, ECO 102, ENG 102, ENGL C1000, FIR 150N, MAT 201, PEF 101GA, POL 101, PSY 101, SPA 222). Load **52527199438** started 13:07Z from the branch `claude/outcomes-lake-tahoe-reread-s880` (head `7613185a2`, the repair's receipt closed on it with an `applied` block). **Expect after it:** 162,035 rows, Lake Tahoe 439 SLO rows and 1,548 outcomes, 236 of them from read 52523435829. Then the pull request (high-risk: a receipt under `kb/migrations`), one line to Sam.
+- **The 49th compact's line** is on #3358 (comment 8186420070).
+- **#5747** (Marin, Rio Hondo, Contra Costa): COBIx reads no blockers at `6e6511ac3` (12:54Z); my read of three records comes next. **#5748** moved to `7cca1dafe` (13:09Z).
+- **Small rereads (the Mt. San Antonio helper):** Santa Barbara City done, two more since.
+
 ## NEWEST STATE, 440 (Dec 29, 13:03Z): LAKE TAHOE'S READ IS DONE (13:03Z), ITS LOAD IS NEXT
 
 - **Read 52523435829 succeeded 13:03Z.** Next, in worktree `verify` (branch `claude/outcomes-lake-tahoe-reread-s880`): `git fetch`, bring in what the run committed (or its artifact), count outcomes found of the 247, read three rows beside their pages (MUS 104E prints four outcomes, THE 112C three), add the `applied` block to `kb/migrations/2026-12-29_s880_outcome_rows_receipt.json` (pull_request 5751, run 52526023807, runner_receipt `kb/receipts/migration_s880_outcome_rows_52526023807.json`, backup `public.course_outcomes_backup_m20261229130237`, live_read 13:02Z with the counts in block 439), run `tests/commons_follow_data.test.js` and `tests/course_outcomes_read_test.py`, open the pull request (high-risk: a receipt under `kb/migrations`), then the load through `kb/course_outcomes/.load`, a live count, one line to Sam.
