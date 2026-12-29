@@ -23,7 +23,7 @@ check("the Commons row's counts open the Exhibits list of College Collections an
         { words: /^saved assignments the fold holds/, at: "#commons/lists/exhibits/titles" },
         { words: /^credentials with no Common SUBJ/, at: "#commons/lists/exhibits/job/nosubj" },
         { words: /^local exhibit titles MAP no longer lists/, at: null },
-        { words: /^renamed titles/, at: "#commons/lists/exhibits/renamed" },
+        { words: /^past names that no exhibit carries today/, at: "#commons/lists/exhibits/renamed" },
         { words: /^unacknowledged returned titles/, at: "#commons/lists/exhibits/renamed" }], at = -1;
       return ex.issues.every(function (i) {
         var k = order.findIndex(function (o) { return o.words.test(i.words) && o.at === (i.open || null); });
