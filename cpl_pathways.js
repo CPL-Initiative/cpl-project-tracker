@@ -4922,6 +4922,7 @@
       },
       file: searchFile, hand: function (college, control) { var p = handFor(college, control); return p ? p.way : null; },
       grantors: function (title) { return awardedBy(title).map(function (c) { return listed(c) || c; }).sort(function (a, b) { return a.localeCompare(b); }); },
+      have: asked && asked.have && asked.college === pickedCollege && L.found && asked.have === L.q ? asked.have : "", countsIn: function (title) { return programsCounting(pickedCollege, title); },
       adopt: function (c, opener) { requestAdopt(pickedCollege, c, opener); }, mine: function () { return myCollege(pickedCollege); },
       review: roepSession() && pickedCollege ? collegeReview(pickedCollege) : null,
       again: function () { calmly(function () { var R = lastRender; if (R && viewUp()) render(R.root, R.data, R.live, R.dir, R.liveNote); }); }
@@ -5098,6 +5099,25 @@
       if (askBeside()) askSierra(r.said, from);
     }
     loadAdopt().then(run, run);
+  }
+  /* The college's programs in which a credential earns a course, most courses first: what a person who holds it asks (Sam's
+     own example, a POST certificate at Chaffey College). Read when asked, one college's records at a time: 0.4 seconds for
+     Chaffey's 192 (measured 2026-12-29). A credential is met by its common name, or by MAP's own title for it. */
+  var countsRead = {};
+  function programsCounting(college, title) {
+    var k = college + "|" + title, own = String(title).toLowerCase();
+    if (countsRead[k]) return countsRead[k];
+    countsRead[k] = roepGet("/program_requirement_records?select=control_number,program_title,award,courses:display->courses&college=eq." + encodeURIComponent(college) +
+      "&display->>courses=ilike." + encodeURIComponent('*"' + String(title).replace(/[*%_\\"]/g, "*") + '"*')).then(function (rows) {
+      return rows.map(function (r) {
+        var C = r.courses || {}, codes = Object.keys(C).filter(function (code) {
+          return ((C[code].here || {}).exhibits || []).some(function (e) { return String(e.credential || "").toLowerCase() === own || String(e.title || "").toLowerCase() === own; });
+        });
+        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), codes: codes };
+      }).filter(function (p) { return p.codes.length; }).sort(function (a, b) { return b.codes.length - a.codes.length || a.title.localeCompare(b.title); });
+    });
+    countsRead[k].catch(function () { delete countsRead[k]; });
+    return countsRead[k];
   }
   function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
   function askSierra(question, from) {
