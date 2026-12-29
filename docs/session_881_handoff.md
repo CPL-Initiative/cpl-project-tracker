@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 601 (Dec 29, 22:50Z)
+
+- **SAM ALLOWED SIERRA'S DEPLOY (about 2:47 PM PT, the app's own prompt), and it ran:** `cpl-chat-deploy.yml` run 52630750660 at `1c9980d159`, the deploy job a success at 22:50Z; its smoke job was still running. **Then, once:** `sierra-ask.yml` with *can i get credit for my emt for a paramedic program at moreno valley? I am looking at Paramedic (Certificate of Achievement, 30 to 60 units) at Moreno Valley College.* She should name EMS 50 and EMS 51, say they are not on Paramedic's list, and name a program that holds them. Then one line to Sam; task 58 is done.
+- **#5807 (checkpoint 16):** its 58 tests pass here (26 Python, 32 page); it merges by itself.
+- The live look at Courses is done (22:42Z): *1-300*, *15-Hour* and *2-D* propose nothing. Told to Sam.
+
 ## NEWEST STATE, 600 (Dec 29, 22:39Z)
 
 - **Checkpoint 16 is open as #5807** (https://github.com/CPL-Initiative/cpl-project-tracker/pull/5807, head `c36c0608da`, worktree `plan`, script `$S/cp16.py`): low-risk, merges once `test` is green. Its 58 tests run in a background job (`$S/cp16_py.log`, `cp16_js.log`). The vault's session note is still to be refreshed at the close.
