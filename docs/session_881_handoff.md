@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 354 (Dec 29, 05:19Z): THE NINTH CHECKPOINT IS WRITTEN; #5723 WAITS ON ITS TESTS
+
+- **#5723** (head `baff5239e`, ready, low-risk, subscribed): merges by itself once `test` is green and `main` is not red. The three memory rows are in; vault 1133 is merged. Nothing else is left of the checkpoint.
+- **Next, in order:** the site build's live looks (Catalog: search *nurse practitioner*; the 44 in the program list; `closeplace.js` with no `BASE`), one line to Sam, close task 29 · #5722 when the helper hands back (13 records), its load, one rebuild of the program pages for the 57 · then Santa Barbara, Orange Coast, Saddleback and College of the Desert by the same check · the six records that need a new read · the C-ID pattern folds and ten descriptions of `goes_stale` · the Catalog's narrow panel. The check-in is at 05:40Z; port 8822's server is to stop after the looks.
+
 ## NEWEST STATE, 353 (Dec 29, 05:17Z): THE NINTH CHECKPOINT IS UP
 
 - The checkpoint's pull request is open and ready (`claude/checkpoint-9-s880`, low-risk). **Left of it:** three `cpl_memory` rows (the short run's guards need their base; graduate-degree certifications off *Request*; 96 of 164 programs at four colleges are not in the current catalog), then the vault's note. The Pipeline tab, `README.md` and `kb/README.md` are skipped with their reasons in the PR.
