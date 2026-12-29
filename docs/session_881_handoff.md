@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 572 (Dec 29, 20:53Z)
+
+- **#5795 opened as a draft** (the page hears a question typed in Sierra's own panel; low risk; head `97eb504db5`, on today's main; the branch in worktree `verify` is named `hears-sierra-rebased`). Looked at in a browser with her real panel: Sam's own question gives the right line (`$S/stud/20261229_Paramedic_typed_in_panel.png`, not sent; her own answer reads *Sorry* there, because this container cannot reach her). **Mark it ready** when its `test` is green and the local run (`$S/hear_all.log`, job `bgteiy6t5`, 154 files, slow) shows no failure.
+- **#5793 is cleared by COBIx** and merges by itself.
+- **Checkpoint 15 is started:** worktree `links`, branch `claude/checkpoint-15-s880` from main, nothing changed yet; adapt `$S/cp14.py` into `$S/cp15.py`. What it must say: #5788, #5790, #5792, #5794, #5795 (words and one answer), #5791 with #5793 (81 rows), #5767 (61 records, live 20:24Z), #5785, #5789 merged and Sierra's deploy waiting on a person; 20,417 records, 18,826 of 20,282 active programs, 1,456 without (20:24Z), 165,837 outcome rows (20:42Z).
+
 ## NEWEST STATE, 571 (Dec 29, 20:51Z)
 
 - **#5790 merged and live:** asked on two live pages at Riverside City College (20:51Z): an EMT earns KIN 30, QuickBooks earns ACC 65, each *not in this program*. Told to Sam in a line. **#5792 merged** too.
