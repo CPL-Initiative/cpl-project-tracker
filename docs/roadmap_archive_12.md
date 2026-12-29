@@ -710,3 +710,18 @@ were not rebuilt; the next `kb/_build_ccr_universe.py` run after the daily regen
 ## Moved from INDEX.md, *Update history* (S880, eighth checkpoint)
 
 - **2026-12-27 (S879, close):** the plan for the missing pieces run (catalogs, course outlines, written descriptions) and the closing handoff for Sky 880.
+
+## Moved from lanes/my-college-action-page.md (S880, ninth checkpoint)
+
+From *LIVE, AND VERIFIED BY SAM IN A BROWSER (2026-08-25)*. The first is superseded: since October 21 a pick lasts the visit and nothing is stored.
+
+- ⭐ **A remembered choice is a NAMED SHORTCUT, never a destination** — true of the COLLEGE and of the ROLE, whose localStorage key is SHARED with the public page and the Fact Sheet drawer, so one pick steered every answer. Remembered, but CONFIRMED per browser-tab session.
+- *The host owns the questions, the anchor and the thread* — owning only the questions is what made Sierra answer an LACCD page about RCCD: `convo` is module-level by design and `finish()` wipes the visible log, so the reader saw a clean conversation while eight stale turns still shipped.
+
+## Moved from lanes/program-requirements-harvest.md (S880, ninth checkpoint)
+
+From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San Antonio, Ohlone): All 235 programs with no record at the four have a verdict (`kb/reference/programs/catalog_check_round_s880*_2026-12-28.json`): 199 are not in the current catalog. The three Cal-GETC certificates are general education patterns, outside the program count (#5670).
+
+## Moved from lanes/library.md (S880, ninth checkpoint)
+
+**S848 (2026-12-21): the public Library hero follows the photo's curve (#5192 merged).** The Library's story had no hug, so its lines ended at one straight edge, 7 to 122px off the curve; it now uses the shared hug in `library/story_hero.js` (36 to 40px at 950 to 2000px), and the white ring and edge fade left the Library and the Credential Catalog to match the funding hero (Sam: *"Match funding on all"*, the hero header type only). #5190 (S847, the hero's units follow Sierra's bar) merged in S850 after a one-line regex update in `tests/cpl_stories_frame_fit.test.js`; it keeps the shared hug and no ring.

@@ -114,7 +114,7 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
   https://claude.ai/artifact/4rRKYwJaeTwXmfiYQ6DW7v and ASSIST https://claude.ai/artifact/Vi6yN9NUH2cckKJYqt7KxQ, home
   `web`, sources in `CPLBrain/04-projects/cpl-initiative/connections/`, through a committed receipt; private until Sam
   shares them. **NEXT:** write the records, with Trained by (https://claude.ai/artifact/VbgjS2qtA86E8CUDHJvQxe); CVC joins when built.
-- **The Credential Catalog (`library/adopt/`, S669, #3405 to #3407) is built;** **NEXT:** COBIx's scoring of the 185 unreviewed credentials in `kb/_build_adopt_align.py`. The bullet verbatim: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S805 checkpoint)*.
+- **The Credential Catalog (`library/adopt/`, S669, #3405 to #3407) is built;** **NEXT:** COBIx's scoring of the 185 unreviewed credentials in `kb/_build_adopt_align.py`. 603 of the 7,308 it lists as not yet evaluated say what comes first, a graduate degree, and offer no request ([#5718](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5718)). In the narrow panel *Request Quick Adopt* overlaps *Show the recommendation* (`adopt.js`): mend it. Bullet: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *S805 checkpoint*.
 - **Owed to COBIx on the next Library change:** the `style=` entity pattern in either quote or unquoted
   (`apply_edits.mjs` RISKS, `library_publish.py` _RISKS); `tests/pages_size_guard.test.js` walking `kb/` minus
   `kb/receipts`; Leave it out on a published picture opens a request that replaces the public copy (the file stays
@@ -139,4 +139,4 @@ the copy is rerun and committed. The full record moved verbatim to [`docs/librar
 
 **MERGED (#4926, S819) and DONE (S847, #5190 merged S850): the public Library hero on a wide window and beside the Ask Sierra bar:** verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S850 full checkpoint)*. **VERIFIED (S858, 2026-12-21):** `npm run a11y` passes `public-library`, `public-library-sierra` and both dark variants (9 and 6 widths; axe-core 4.10.2).
 
-**S848 (2026-12-21): the public Library hero follows the photo's curve (#5192 merged).** The Library's story had no hug, so its lines ended at one straight edge, 7 to 122px off the curve; it now uses the shared hug in `library/story_hero.js` (36 to 40px at 950 to 2000px), and the white ring and edge fade left the Library and the Credential Catalog to match the funding hero (Sam: *"Match funding on all"*, the hero header type only). #5190 (S847, the hero's units follow Sierra's bar) merged in S850 after a one-line regex update in `tests/cpl_stories_frame_fit.test.js`; it keeps the shared hug and no ring.
+**S848 (2026-12-21): the public Library hero follows the photo's curve** (#5192; `library/story_hero.js`): verbatim in [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880, ninth checkpoint*.
