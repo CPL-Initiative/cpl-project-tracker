@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 498 (Dec 29, 16:56Z)
+
+- **#5760 merged; Santa Rosa's load runs** (`balwwu44k`, `$S/rl/load_chain.sh <branch> "host|slugs|words"`, worktree `elumen2` on branch `claude/santa-rosa-outcomes-load-s880`; dry run: 978 rows, 489 courses with outcomes and objectives, 11 skipped because the portal holds no outline under the code). Then live counts, `live_read` on its receipt, one line to Sam. **Cerritos next** (`cerritos_slo_reports`, slug to read from `python3 scripts/next_slo_colleges.py --college cerritos`), once #5763 merged.
+- **#5772 (receipts):** its Ready line is posted; COBIx next. **#5761:** `biinujx16` still in its slow test.
+- **The outcomes helper is told** not to push to its three ready branches, to bring main in last on El Camino's, and to close `hunt-courses-mtsac-slo-fetch` there.
+
 ## NEWEST STATE, 497 (Dec 29, 16:55Z)
 
 - **Santa Rosa (#5760) and Cerritos (#5763) are ready, both cleared by COBIx and green:** I compared 17 of 17 Santa Rosa trial courses and 79 of 79 Cerritos courses with the pages the runner kept, all as printed. They merge by the workflow's sweep. **After each merge its load, one at a time:** Santa Rosa `host=santarosa` (465 courses), Cerritos `host=cerritos_slo_reports` (379 courses, flags `slo_report_2022`, confidence 70); then live counts and one line to Sam. If one meets the other in a shared file, merge main in once.
