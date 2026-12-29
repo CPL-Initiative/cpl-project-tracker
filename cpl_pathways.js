@@ -3641,7 +3641,7 @@
       if (!B || typeof B.ask !== "function") return;
       e.preventDefault();
       closePanel();
-      B.ask(question, ask);
+      askSierra(question, ask);
     });
     return ask;
   }
@@ -4687,8 +4687,8 @@
   /* A search, read against a List's row by the rule every view shares (cpl_pathways_frame.js, seek): a program by its
      title, a credential by its title or its issuer; the award, the college, the control number, the field and the course
      count when typed whole. */
-  function carries(words) {
-    var F = frame(), S = F.seek(words);
+  function carries(words, full) {
+    var F = frame(), S = F.seek(words, full);
     return function (r) {
       if (!r.said) r.said = { words: F.wordsOf(r.t + " " + (r.i || "")), whole: F.wordsOf([r.a, r.col, r.ctl, r.f, r.course].join(" ")) };
       return S.finds(r.said);
@@ -5100,8 +5100,8 @@
   // What the words name on this site: programs and credentials, at the college named or in the whole state.
   function readSaid(text) {
     var S = window.CPL_PATHWAYS_SAY, all = rowsKnown && rowsKnown.programs("") && adoptState.data;
-    var r = S ? S.read(text, { colleges: rowsKnown ? rowsKnown.colleges : [], finds: !all ? null : function (words, college) {
-      var test = carries(words), C = credSet(college);
+    var r = S ? S.read(text, { colleges: rowsKnown ? rowsKnown.colleges : [], finds: !all ? null : function (words, college, full) {
+      var test = carries(words, full), C = credSet(college);
       return (rowsKnown.programs(college) || []).filter(test).length + (C ? C.here.concat(C.could).filter(test).length : 0);
     } }) : { said: text, college: "", have: "", want: "" };
     r.have = asTyped(r.have, text); r.want = asTyped(r.want, text);
@@ -5134,23 +5134,63 @@
   /* A question typed at a step goes to her with the page it was asked on, and the page stays. When it names a college, or a
      credential or program that is not what is on screen, her line offers the page that fits, one press away. */
   function askHere(text, from) {
+    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
+    readHere(text);
+  }
+  // heard: typed in her own panel. One that names nothing there goes on with what was asked before, so the line stays.
+  function readHere(text, heard) {
     var key = hereKey();
     function read() {
-      var r = readSaid(text);
-      saidLast = r.college || r.have || r.want ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: key } : null;
+      var r = readSaid(text), named = r.college || r.have || r.want;
+      if (heard && !named) return;
+      saidLast = named ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: key, heard: heard } : null;
       sierraBeside();
     }
-    askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
     loadAdopt().then(read, read);   // the credentials' list says which of the words name one
   }
+  /* A question typed in Sierra's own panel is answered on the page beside it too (Sam, 2026-12-29). Her page hands each one
+     over as it goes out (sierra/sierra.js, tellHost). The page's own question comes back the same way and is read already. */
+  var sentToHer = [];
+  function plainWords(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  window.CPL_SIERRA_HEARD = function (question) {
+    var T = window.CPL_TABS, q = plainWords(question), elsewhere = T && typeof T.current === "function" && T.current() !== "cpl-pathways";
+    if (q && !elsewhere && !sentToHer.some(function (s) { return s.indexOf(q) === 0; })) readHere(q, true);
+  };
+  /* What a credential the reader named earns at the college on screen, beside one of its programs (Sam, 2026-12-29: "answer
+     in sidebar is yes, I can get credit for emt toward paramedic, but in the main view I don't see anywhere emt gets credit").
+     Moreno Valley credits an EMT with EMS 50 and EMS 51, and its Paramedic program begins at EMS 60, so the page says both.
+     The courses are the Credential Catalog's; which of them the program asks for is read from the program's own page. "" where
+     the college awards credit for nothing of that name. */
+  function earnsHere(words) {
+    var rec = shownIdent !== "none" && shownItem && shownItem.kind === "roep" ? page.rec : null, D = rec && rec.display, C = D && D.courses && words && credSet(rec.college);
+    var fits = C ? C.here.filter(carries(words, true)) : [], fit = (fits.length ? fits : C ? C.here.filter(carries(words)) : []).sort(function (x, y) { return y.n - x.n || x.t.length - y.t.length; })[0];
+    if (!fit || fits.length > 8) return "";   // "AP" or "CLEP" names a family of exams, 10 to 41 at nearly every college that awards one, and none of them is the answer
+    var own = fit.t.toLowerCase(), said = String(fit.course), more = /; and (\d+) more$/.exec(said), ids = (fit.ex || []).map(function (e) { return e.exhibit; }),
+      codes = said.split("; ").map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); }).sort(), keys = codes.map(statKey);
+    // By the course itself, by the exhibit's number (a page may still carry the credential's older name), or by its name.
+    var mine = Object.keys(D.courses).filter(function (c) {
+      return keys.indexOf(statKey(c)) >= 0 || ((D.courses[c].here || {}).exhibits || []).some(function (e) {
+        return e.exhibit && ids.indexOf(e.exhibit) >= 0 || [e.credential, e.title].some(function (t) { return String(t || "").toLowerCase() === own; });
+      });
+    });
+    if (mine.length) return fit.t + " can earn " + (mine.length > 3 ? mine.length + " courses" : andList(mine)) + " in this program.";
+    // A list cut short ("and 3 more") says what the credential earns; it cannot say that none of it is in this program.
+    return !codes.length ? "" : more ? fit.t + " can earn " + (codes.length + Number(more[1])) + " courses at " + rec.college + "."
+      : fit.t + " can earn " + andList(codes) + " at " + rec.college + ". " + (codes.length === 1 ? "It is not" : "None is") + " in this program.";
+  }
+  function andList(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
   function askedOffer() {
     var a = saidLast, words = a && (a.have || a.want);
     if (!a || a.key !== hereKey()) return null;
+    var up = shownIdent !== "none" && shownItem ? shownItem.prog || shownItem : null;
+    if (up && words && !a.have && a.college === pickedCollege && carries(words)({ t: up.title || up.name || "" })) return null;   // it names the program on screen
+    var here = a.have && (a.college === pickedCollege || !a.college) ? earnsHere(a.have) : "";
+    if (here) return { said: a.said, answer: here, label: "See where it counts", go: function () { goTo({ college: page.rec.college, words: a.have }); a.key = hereKey(); sierraBeside(); } };
     if (a.college === pickedCollege && (!words || viewUp() === "search" && listMem.L.q === words)) {
-      return askBeside() ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
+      return askBeside() || a.heard ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
     }
-    var at = a.college ? " at " + a.college : "";
-    return { said: a.said, label: a.have ? "See where " + words + " counts" + at : words ? "Open the pathways for \u201C" + words + "\u201D" + at : "Open " + a.college, go: function () {
+    var at = a.college && a.college !== pickedCollege ? " at " + a.college : "";   // the college on screen goes without saying
+    return { said: a.said, label: a.have ? "See where " + words + " counts" + at : words ? "See \u201C" + words + "\u201D pathways" + at : "Open " + a.college, go: function () {
       goTo({ college: a.college, words: words }); a.key = hereKey(); sierraBeside();
     } };
   }
@@ -5163,6 +5203,7 @@
   function askBeside() { return !window.matchMedia || window.matchMedia("(min-width:1100px)").matches; }
   function askSierra(question, from) {
     var B = window.CPL_SIERRA_BAR;
+    sentToHer.push(plainWords(question));
     if (B && typeof B.ask === "function") { B.ask(question, from); return true; }
     window.open("sierra/?ask=" + encodeURIComponent(question), "_blank", "noopener");
     return false;

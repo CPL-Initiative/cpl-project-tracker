@@ -9,7 +9,7 @@
 //     a search names what it also found with another status;
 //   - a college is never offered a Request Quick Adopt chip for its own exhibit; every MAP link is Request Quick Adopt's
 //     address with View=Non-Military (map_links.js);
-//   - the List drills down and a 0 carries Ask us to prioritize; the matrix marks a could-adopt college A, a cell opens the
+//   - the List drills down and a 0 carries Request; the matrix marks a could-adopt college A, a cell opens the
 //     side panel at that college, a column heading picks the college; the panel's request names the college route and the
 //     statewide route as Sam ruled it on Sheet 162 (a public request to prioritize review, never an evaluation promise):
 //     the form posts to the one INSERT-only function with the credential, the picked college and an optional email, the
@@ -182,19 +182,19 @@ function pick(d, id, key, on) {
     { t: "Cisco Networking Essentials", i: "Cisco", s: "11", std: "inmap", a: [], c: [], m: [], y: [] }]);
   check("no Credit status picked: every row, held and harvested included", A.rows(DATA, RA, F({ standing: {} })).length === 6
     && A.rows(DATA, RA, F({ standing: {} })).some((c) => c.std === "held") && A.rows(DATA, RA, F({ standing: {} })).some((c) => c.std === "harvested"));
-  check("the opening default still reads Earns credit at a college only", A.rows(DATA, RA, F()).length === 3 && A.rows(DATA, RA, F()).every((c) => c.std === "awarded"));
+  check("the opening default still reads Earns credit only", A.rows(DATA, RA, F()).length === 3 && A.rows(DATA, RA, F()).every((c) => c.std === "awarded"));
   check("an unchecked status ({awarded:false}) reads as every status", A.rows(DATA, RA, F({ standing: { awarded: false } })).length === 6);
-  check("the public words for each credit status", A.STD.awarded === "Earns credit at a college" && A.STD.harvested === "Not yet evaluated" && A.STD.held === "Being reviewed");
+  check("the public words for each credit status", A.STD.awarded === "Earns credit" && A.STD.harvested === "Not yet evaluated" && A.STD.held === "Being reviewed");
 
   // The page, opened on a college.
   const one = await load("?college=Alpha%20College");
   let d = one.d;
-  check("?college= opens on that college, on what it could add", /2 credentials earning credit elsewhere that Alpha College could add/.test(d.getElementById("ad-state").textContent));
+  check("?college= opens on that college, on what it could add", /^2 credentials Alpha College could add/.test(d.getElementById("ad-state").textContent));
   check("the college shows as a chip and in its picker", /Alpha/.test(d.getElementById("ad-sel").textContent) && /Alpha College/.test(d.querySelector("#pk-college .sum").textContent));
   check("cards grouped by field, the exams last", titles(d).join("|") === "CompTIA Security+|AP Biology"
     && Array.from(d.querySelectorAll("#ad-list .grp-h")).map((h) => h.querySelector(".fold-h").firstChild.textContent).join("|") === "Computer Sciences|High school and college exams (AP, IB, CLEP, DSST)");
   const sec = d.querySelector("#ad-list .cred");
-  check("the college's own course is named", /Already teaches a matching course: Alpha: CIS 9/.test(sec.textContent));
+  check("the college's own course is named", /Matching course: Alpha CIS 9/.test(sec.textContent));
   const chips = Array.from(sec.querySelectorAll("a.chip"));
   check("Request Quick Adopt chips name the builders", chips.map((a) => a.textContent.replace(/ built.*/, "")).join() === "Beta,Gamma");
   check("every chip opens MAP in a new tab", chips.every((a) => /View=Non-Military$/.test(a.href) && a.target === "_blank" && /noopener/.test(a.rel)));
@@ -202,25 +202,25 @@ function pick(d, id, key, on) {
     && d.querySelectorAll("#ad-list .cred [data-req]").length === 0 && d.querySelectorAll("#ad-list .cred a.chip").length > 0);
   const hand = d.getElementById("ad-handout");
   check("Create Handout opens the college's visual", !hand.hidden && /cpl-opportunity\/\?college=Alpha%20College$/.test(hand.href));
-  check("the status picker reads the scope's words", Array.from(d.querySelectorAll("#pk-standing .pp-row span:first-of-type")).map((s) => s.textContent).slice(0, 2).join("|") === "Earns credit here|Earns credit elsewhere, could be added here");
+  check("the status picker reads the scope's words", Array.from(d.querySelectorAll("#pk-standing .pp-row span:first-of-type")).map((s) => s.textContent).slice(0, 2).join("|") === "Earns credit here|Earns credit elsewhere");
   pick(d, "pk-standing", "open", false); pick(d, "pk-standing", "here", true);
   const emt = d.querySelector("#ad-list .cred");
-  check("Earns credit here shows the college's units", emt && /Earns credit here: Alpha \(4\)/.test(emt.textContent) && /1 credential earning credit at Alpha College/.test(d.getElementById("ad-state").textContent));
+  check("Earns credit here shows the college's units", emt && /Earns credit here: Alpha \(4\)/.test(emt.textContent) && /^1 credential with credit at Alpha College/.test(d.getElementById("ad-state").textContent));
   check("a college is never offered its own exhibit", emt && !Array.from(emt.querySelectorAll("a.chip")).some((a) => /MAP-A/.test(a.href)));
   d.getElementById("ad-clear").click();
-  check("Clear: Earns credit at a college, no handout, the address drops ?college=", /Earns credit at a college/.test(d.querySelector("#pk-standing .sum").textContent)
+  check("Clear: Earns credit, no handout, the address drops ?college=", d.querySelector("#pk-standing .sum").textContent === "Earns credit"
     && d.getElementById("ad-handout").hidden && one.w.location.search === "" && titles(d).length === 3);
   pick(d, "pk-region", "r:Bay Area (Region 3)", true);
-  check("a region newly picked opens on what it could add", /earning credit elsewhere that Bay Area \(Region 3\) could add/.test(d.getElementById("ad-state").textContent));
+  check("a region newly picked opens on what it could add", /^1 credential Bay Area \(Region 3\) could add/.test(d.getElementById("ad-state").textContent));
   check("a builder outside the columns is named", /Delta University/.test(d.getElementById("ad-list").textContent));
   // The other statuses arrived from adopt_more.json.
   check("the other statuses are in the picker with counts", /Being reviewed/.test(d.querySelector("#pk-standing").innerHTML) && /Not yet evaluated/.test(d.querySelector("#pk-standing").innerHTML));
   const kpi = (id) => d.querySelector("#" + id + " b").textContent;
   check("the tiles follow a region: what earns credit at its colleges (Sam, 2026-11-06)", kpi("kpi-awarded") === "2" && kpi("kpi-colleges") === "2" && kpi("kpi-harvested") === "2"
-    && /at the colleges picked/.test(d.querySelector("#kpi-awarded span").textContent) && !d.getElementById("kpi-scope").hidden);
+    && d.querySelector("#kpi-awarded span").textContent === "Credentials with credit here" && !d.getElementById("kpi-scope").hidden);
   d.getElementById("ad-clear").click();
   check("the tiles count the state with no filter", kpi("kpi-awarded") === "3" && kpi("kpi-colleges") === "3" && kpi("kpi-harvested") === "2"
-    && /at a college$/.test(d.querySelector("#kpi-awarded span").textContent) && d.getElementById("kpi-scope").hidden);
+    && d.querySelector("#kpi-awarded span").textContent === "Credentials with credit" && d.getElementById("kpi-scope").hidden);
   pick(d, "pk-sector", "11", true);
   check("the tiles follow the field, whatever the credit status", kpi("kpi-awarded") === "1" && kpi("kpi-colleges") === "2" && kpi("kpi-harvested") === "1");
   d.getElementById("kpi-harvested").click();
@@ -231,16 +231,20 @@ function pick(d, id, key, on) {
   const q = d.getElementById("ad-q"); q.value = "aws"; q.dispatchEvent(new one.w.Event("input"));
   await tick(220);
   check("a search names what it found with another status, and a word start never matches inside a word",
-    /Also matching with another credit status: 1 not yet evaluated/.test(d.getElementById("ad-other").textContent) && titles(d).length === 0);
+    /^Also found: 1 not yet evaluated$/.test(d.getElementById("ad-other").textContent) && titles(d).length === 0);
   d.querySelector('#ad-other [data-std="harvested"]').click();
   check("one press adds that status", titles(d).join() === "AWS Certified Cloud Practitioner" && /Not yet evaluated/.test(d.querySelector("#ad-list .cred").textContent)
-    && /Credential Engine CTID/.test(d.querySelector("#ad-list .cred").textContent));
+    && d.querySelector("#ad-list .cred .ev").textContent === "certification");
+  d.querySelector("#ad-list .cred [data-open]").click();
+  await tick(40);
+  check("where the record comes from waits in the panel", /in the Credential Engine Registry · 4 issuer skill areas · read from the issuer’s page/.test(d.querySelector("#pn-body .ev").textContent));
+  d.getElementById("pn-close").click();
   d.getElementById("ad-clear").click();
 
   // The List.
   d.querySelector('[data-view="table"]').click();
   check("the List shows and the cards hide", !d.getElementById("ad-table-view").hidden && d.getElementById("ad-list-view").hidden);
-  check("the List's columns: the credit status its own, the ask on the right (Sam, 2026-11-06)", Array.from(d.querySelectorAll("#ad-tbl thead th")).map((t) => t.textContent).join("|") === "Credential|Issuer|Field|How credit is given|Credit status|Recommended|Colleges|Median units|Ask us to prioritize");
+  check("the List's columns: the credit status its own, the ask on the right (Sam, 2026-11-06)", Array.from(d.querySelectorAll("#ad-tbl thead th")).map((t) => t.textContent).join("|") === "Credential|Issuer|Field|Type|Credit status|Recommended|Colleges|Median units|Request");
   check("the colgroup matches the columns, and a band spans them", d.querySelectorAll("#ad-tbl col").length === 9 && d.querySelector("#ad-tbl-body tr.band th").getAttribute("colspan") === "9");
   check("a band per field", d.querySelectorAll("#ad-tbl-body tr.band").length === 3);
   check("one line a credential: no second line under the title", !d.querySelector("#ad-tbl-body .sub") && /\.tbl\.one td \{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis/.test(PAGE));
@@ -248,14 +252,15 @@ function pick(d, id, key, on) {
   const hrows = Array.from(d.querySelectorAll("#ad-tbl-body tr:not(.band)")).filter((tr) => tr.children[6].textContent === "0");
   check("a 0 stays a 0, the status in its column, the ask in the last", hrows.length === 2
     && hrows.every((tr) => tr.children.length === 9 && tr.children[6].textContent === "0" && tr.children[4].textContent === "Not yet evaluated"
-      && tr.children[8].querySelector(".req-w[data-req]") && tr.children[8].querySelector(".req-w").title === "Ask us to prioritize this credential"));
+      && tr.children[8].querySelector(".req-w[data-req]") && tr.children[8].querySelector(".req-w").textContent === "Request"
+      && tr.children[8].querySelector(".req-w").getAttribute("aria-label") === "Request review of " + tr.children[0].textContent));
   // #3405 item 4: a not-yet-evaluated credential CPL-AI rated by folded title names one course, for faculty review.
   d.querySelector('[data-view="list"]').click(); await tick(20);
   const awsCard = Array.from(d.querySelectorAll("#ad-list .cred")).filter((x) => /AWS Certified/.test(x.textContent))[0];
   const chip = awsCard && awsCard.querySelector(".aichip .chip");
   check("CPL-AI course match chip names a college course, its evidence word, the other colleges", chip
     && /^CPL-AI course match: \S.* CIS 7 Cloud Basics$/.test(chip.textContent) && chip.getAttribute("data-sec") === "pn-ai"
-    && /Strong evidence, and 2 other colleges with a match/.test(awsCard.textContent) && /the college decides/.test(awsCard.textContent));
+    && /Strong evidence, 2 more colleges match/.test(awsCard.textContent) && /the college decides/.test(awsCard.textContent));
   check("a credential with no title match carries no chip", !Array.from(d.querySelectorAll("#ad-list .cred")).filter((x) => /Chainsaws/.test(x.textContent))[0].querySelector(".aichip"));
   d.querySelector('[data-view="table"]').click(); await tick(20);
   check("the status cell's title carries the evidence", /Not yet evaluated · /.test(hrows.map((tr) => tr.children[4].title).join("|")));
@@ -281,23 +286,23 @@ function pick(d, id, key, on) {
   const panel = d.getElementById("ad-panel");
   check("a cell opens the panel at that college", panel.classList.contains("open") && panel.getAttribute("aria-hidden") === "false" && /Credential at (Alpha|Gamma)/.test(d.getElementById("pn-kicker").textContent)
     && /awards <b>\d/.test(d.querySelector("#pn-body .focus").innerHTML));
-  check("the panel names the colleges and the analysis; an articulated credential carries no ask", /colleges? awards? credit for it/.test(d.getElementById("pn-awards").textContent)
+  check("the panel names the colleges and the analysis; an articulated credential carries no ask", /^Credit at \d colleges?, (median )?\d units$/.test(d.getElementById("pn-awards").textContent)
     && !d.querySelector("#pn-body .req")
     && /Analysis for faculty/.test(d.getElementById("pn-body").textContent));
   const rvAsk = d.querySelector("#ad-review [data-review]");
-  check("a Worth a faculty review card offers the ask (Sam, 2026-11-06)", rvAsk && rvAsk.textContent === "Ask us to prioritize this credential");
+  check("a Worth a faculty review card offers the ask (Sam, 2026-11-06)", rvAsk && rvAsk.textContent === "Request review" && /^Request review of \S/.test(rvAsk.getAttribute("aria-label")));
   rvAsk.click();
   await tick(40);
   check("its panel carries the request routes", /Find your college/.test(d.querySelector("#pn-body .req").textContent) && /Credit for Being You/.test(d.querySelector("#pn-body .req").textContent));
   check("the statewide route is a request to prioritize review, never an evaluation promise (Sam, Sheet 162)",
-    d.getElementById("pn-req").textContent.indexOf("Ask us to prioritize this credential") === 0
-    && /prioritize this credential for review/.test(d.querySelector("#pn-body .req").textContent)
-    && /rests with that college/.test(d.querySelector("#pn-body .req").textContent) && /sends no reply/.test(d.querySelector("#pn-body .req").textContent)
+    d.getElementById("pn-req").textContent.indexOf("Request review") === 0
+    && /Ask the Credit for Prior Learning Initiative and the Academic Senate \(ASCCC\) to prioritize this credential for review/.test(d.querySelector("#pn-body .req").textContent)
+    && /Each college’s faculty decide/.test(d.querySelector("#pn-body .req").textContent) && /no reply/.test(d.querySelector("#pn-body .req").textContent)
     && !/evaluat(e|ion) (it|your credential) for you|will evaluate|setting up a request list/.test(d.querySelector("#pn-body .req").textContent));
   const askForm = d.getElementById("pn-ask-form");
   check("the form takes the credential, the picked college and an optional email", askForm && askForm.getAttribute("data-cred") === d.querySelector("#pn-body h2").textContent
     && askForm.querySelector("#pn-ask-college") && askForm.querySelector("#pn-ask-email").type === "email"
-    && askForm.querySelector("button[type=submit]").textContent === "Ask us to prioritize it" && askForm.querySelector("button[type=submit]").classList.contains("word"));
+    && askForm.querySelector("button[type=submit]").textContent === "Request review" && askForm.querySelector("button[type=submit]").classList.contains("word"));
   askForm.querySelector("#pn-ask-college").value = "Alpha College";
   askForm.querySelector("#pn-ask-email").value = "someone@example.edu";
   askForm.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
@@ -306,8 +311,8 @@ function pick(d, id, key, on) {
   check("Ask posts once to the one INSERT-only function, with the anon key, the credential, the college, the email and the source",
     one.posts.length === 1 && posted.body.p_credential === askForm.getAttribute("data-cred") && posted.body.p_college === "Alpha College"
     && posted.body.p_email === "someone@example.edu" && posted.body.p_source === "catalog" && posted.headers.apikey && /^eyJ/.test(posted.headers.apikey));
-  check("the reply is the count, said in the panel and in its heading", /Asked\. 3 people have asked/.test(d.getElementById("pn-ask-msg").textContent)
-    && /3 people have asked/.test(d.getElementById("pn-req").textContent) && askForm.hidden);
+  check("the reply is the count, said in the panel and in its heading", d.getElementById("pn-ask-msg").textContent === "Request sent. 3 asked so far."
+    && d.getElementById("pn-req").textContent === "Request review 3 asked" && askForm.hidden);
   check("the page remembers nothing of the ask", one.writes.every((k) => k === "cpl_theme" || k === "cpl_catalog_panel_w"));
   const sp = Array.from(d.querySelectorAll("#pn-body .verdict"));
   check("the analysis reads adopt_align.json and labels its score illustrative", sp.length === (/CompTIA/.test(d.querySelector("#pn-body h2").textContent) ? 1 : 0)
@@ -316,7 +321,7 @@ function pick(d, id, key, on) {
   d.getElementById("pn-close").click();
   check("Close shuts the panel", !panel.classList.contains("open") && panel.getAttribute("aria-hidden") === "true");
   d.querySelector(".mx thead th.ch button").click();
-  check("a column heading picks that college", /College<\/b> Alpha/.test(d.getElementById("ad-sel").innerHTML) && d.querySelectorAll(".mx thead th.ch").length === 1
+  check("a column heading picks that college", /class="ch">Alpha</.test(d.getElementById("ad-sel").innerHTML) && d.querySelectorAll(".mx thead th.ch").length === 1
     && /Alpha College/.test(d.querySelector("#pk-college .sum").textContent));
   check("the page remembers no filter", one.writes.every((k) => k === "cpl_theme" || k === "cpl_catalog_panel_w"));
 
@@ -327,19 +332,19 @@ function pick(d, id, key, on) {
   d.querySelector("#ad-review [data-review]").click();
   await tick(40);
   const bf = d.getElementById("pn-ask-form");
-  check("a credential's count paints on its card and in the panel's heading", /4 people have asked/.test(d.querySelector("#ad-review .cred .askn").textContent)
-    && /4 people have asked/.test(d.getElementById("pn-req").textContent) && nay.w.CPL_ADOPT.asked({ t: "AWS Certified Cloud Practitioner" }) === 2);
+  check("a credential's count paints on its card and in the panel's heading", d.querySelector("#ad-review .cred .askn").textContent === "4 asked"
+    && /4 asked$/.test(d.getElementById("pn-req").textContent) && nay.w.CPL_ADOPT.asked({ t: "AWS Certified Cloud Practitioner" }) === 2);
   bf.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
   await tick(40);
   const said500 = d.getElementById("pn-ask-msg").textContent;
   opts4.askFail = 429;
   bf.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
   await tick(40);
-  check("a full day says to send it tomorrow, and the form stays", /full\. Send it again tomorrow, or ask through your college above\.$/.test(d.getElementById("pn-ask-msg").textContent) && !bf.hidden, d.getElementById("pn-ask-msg").textContent);
+  check("a full day says to send it tomorrow, and the form stays", /full\. Send it again tomorrow, or ask your college\.$/.test(d.getElementById("pn-ask-msg").textContent) && !bf.hidden, d.getElementById("pn-ask-msg").textContent);
   opts4.askFail = true;
   bf.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
   await tick(40);
-  check("a failed post says so and keeps the form", /could not be sent/.test(said500) && /could not be sent/.test(d.getElementById("pn-ask-msg").textContent) && !bf.hidden && !bf.querySelector("button[type=submit]").disabled);
+  check("a failed post says so and keeps the form", /^Not sent\. Try again/.test(said500) && /^Not sent\. Try again/.test(d.getElementById("pn-ask-msg").textContent) && !bf.hidden && !bf.querySelector("button[type=submit]").disabled);
   d.querySelector('[data-view="table"]').click();
   check("the List says how many asked, beside the credential", Array.from(d.querySelectorAll("#ad-tbl td .askn")).some((x) => x.textContent === "3 asked"));
 
@@ -362,7 +367,7 @@ function pick(d, id, key, on) {
   check("review: the strip folds under its heading", d.getElementById("ad-review-body").hidden);
   d.querySelector('[data-fold="review"]').click();
   check("review: tags are a description list in order", Array.from(cw.querySelectorAll("dl.tags dt")).map((x) => x.textContent).join() === "Occupations,Field,Level");
-  check("review: the related credential is named without the acronym", /A related credential from the same issuer already earns credit: AWS D1\.1 Structural Welder Qualification\./.test(cw.textContent));
+  check("review: the related credential is named without the acronym", /Related credential with credit: AWS D1\.1 Structural Welder Qualification/.test(cw.textContent));
   const rl = Array.from(cw.querySelectorAll("a.chip"));
   check("review: the issuer's page and the Registry record, each in a new tab", rl.length === 2 && rl[1].href === "https://credentialengineregistry.org/resources/ce-1" && rl.every((a) => a.target === "_blank" && /noopener/.test(a.rel)));
   pick(d, "pk-sector", "51", true);
@@ -378,7 +383,7 @@ function pick(d, id, key, on) {
   bc.querySelector("h3 button").click();
   const bl = Array.from(bc.querySelectorAll("a.chip"));
   check("review: a broken issuer link is named as not found, with the date and no link",
-    /The issuer’s page \(not found when checked on 2026-12-03\)/.test(bc.textContent)
+    /Issuer’s page not found on 2026-12-03/.test(bc.textContent)
     && bl.length === 1 && bl[0].href === "https://credentialengineregistry.org/resources/ce-1"
     && !bc.querySelector('a[href="https://aws.example/cw"]'));
 
@@ -400,7 +405,7 @@ function pick(d, id, key, on) {
   check("lazy: without IntersectionObserver, Show more stays", !plain.d.getElementById("ad-more").hidden && /28 more/.test(plain.d.getElementById("ad-more").textContent));
 
   const bad = await load("", { fail: true });
-  check("a failed read says so", /could not be read/.test(bad.d.getElementById("ad-state").textContent) && !bad.d.querySelector("#ad-list .cred"));
+  check("a failed read says so", bad.d.getElementById("ad-state").textContent === "Credentials not loaded. Reload the page." && !bad.d.querySelector("#ad-list .cred"));
 
   // The badges, the Recommendations filter and the Recommended column (Sam, 2026-11-06: "like badges on the credential").
   const rb = await load("", { data: REC, ai: AIF });
@@ -410,7 +415,7 @@ function pick(d, id, key, on) {
   check("a recommended credential's card carries both badges, as words", secCard && Array.from(secCard.querySelectorAll(".badge")).map((b) => b.textContent).join("|") === "Statewide recommendation|CPL-AI course match"
     && Array.from(d.querySelectorAll("#ad-list .cred")).filter((x) => /EMT/.test(x.textContent))[0].querySelectorAll(".badge").length === 0);
   check("the recommendation figures sit in the header boxes (#3405)", d.getElementById("f-sw").classList.contains("kpi") && d.getElementById("f-sw").parentNode.classList.contains("kpis")
-    && d.querySelector("#f-sw b").textContent === "1" && d.querySelector("#f-sw span").textContent === "statewide recommendation"
+    && d.querySelector("#f-sw b").textContent === "1" && d.querySelector("#f-sw span").textContent === "Statewide recommendation"
     && d.querySelector("#f-ai b").textContent === "1" && d.querySelector("#f-ai span").textContent === "CPL-AI course match" && !d.querySelector(".filters .recs"));
   d.getElementById("f-sw").click();
   check("Statewide recommendation filters to the credentials that carry one", titles(d).join() === "CompTIA Security+" && d.getElementById("f-sw").getAttribute("aria-pressed") === "true");
@@ -423,7 +428,7 @@ function pick(d, id, key, on) {
   d.getElementById("kpi-harvested").click(); await tick(20);
   check("Clear all filters shows on a Credit status change alone", !ct.hidden);
   ct.click(); await tick(20);
-  check("Clear all filters restores the default, as Clear the filters does", ct.hidden && titles(d).length === 3);
+  check("Clear all filters restores the default, as the one beside the downloads does", ct.hidden && titles(d).length === 3);
   d.getElementById("f-ai").click(); await tick(20);
   check("a pressed recommendation figure shows Clear all filters", !ct.hidden);
   ct.click(); await tick(20);
@@ -432,7 +437,7 @@ function pick(d, id, key, on) {
     const all = ["CompTIA Security+", "EMT", "AP Biology", "Phlebotomy Technician", "AWS Certified Cloud Practitioner", "Chainsaws Level 1", "Cisco Networking Essentials"];
     const every = (dd) => { const t = titles(dd); return t.length === 7 && all.every((x) => t.indexOf(x) >= 0); };
     const ways = {
-      "the chip's remove button": (dd) => { const b = Array.from(dd.querySelectorAll("#ad-sel button")).filter((x) => /Earns credit at a college/.test(x.getAttribute("aria-label")))[0]; b.click(); },
+      "the chip's remove button": (dd) => { const b = Array.from(dd.querySelectorAll("#ad-sel button")).filter((x) => x.getAttribute("aria-label") === "Remove Earns credit")[0]; b.click(); },
       "the picker's Clear": (dd) => { dd.querySelector("#pk-standing .pick-btn").click(); dd.querySelector("#pk-standing .pp-clear").click(); dd.querySelector("#pk-standing .pp-done").click(); },
       "unchecking the box": (dd) => pick(dd, "pk-standing", "awarded", false),
     };
@@ -440,8 +445,8 @@ function pick(d, id, key, on) {
       const v = await load(); const dd = v.d; await tick(40);
       const top = dd.getElementById("ad-clear-top");
       if (name === "the chip's remove button") {
-        check("on load: the chip reads Earns credit at a college, three listed, no Clear all filters",
-          /Credit status<\/b> Earns credit at a college/.test(dd.getElementById("ad-sel").innerHTML) && titles(dd).length === 3 && top.hidden);
+        check("on load: the chip reads Earns credit, three listed, no Clear all filters",
+          /class="ch">Earns credit</.test(dd.getElementById("ad-sel").innerHTML) && titles(dd).length === 3 && top.hidden);
       }
       ways[name](dd); await tick(20);
       check("cleared by " + name + ": Every status, all seven listed, Clear all filters shows",
@@ -449,11 +454,11 @@ function pick(d, id, key, on) {
       if (name === "the chip's remove button") {
         const s = dd.getElementById("ad-q") || dd.querySelector('input[type="search"]');
         s.value = "aws"; s.dispatchEvent(new dd.defaultView.Event("input", { bubbles: true })); await tick(400);
-        check("a search with Every status names no other status", titles(dd).join() === "AWS Certified Cloud Practitioner" && !/Also matching with another credit status/.test(dd.body.textContent));
+        check("a search with Every status names no other status", titles(dd).join() === "AWS Certified Cloud Practitioner" && !/Also found/.test(dd.body.textContent));
         s.value = ""; s.dispatchEvent(new dd.defaultView.Event("input", { bubbles: true })); await tick(400);
         check("emptying the search keeps every status listed", every(dd) && dd.getElementById("ad-empty").hidden);
         top.click(); await tick(20);
-        check("Clear all filters restores Earns credit at a college", titles(dd).length === 3 && top.hidden && /Earns credit at a college/.test(dd.querySelector("#pk-standing .sum").textContent));
+        check("Clear all filters restores Earns credit", titles(dd).length === 3 && top.hidden && dd.querySelector("#pk-standing .sum").textContent === "Earns credit");
       }
     }
   }
@@ -461,7 +466,7 @@ function pick(d, id, key, on) {
   check("the introduction, photos and Start with start closed", d.getElementById("ad-intro").hidden && d.getElementById("ad-hero").hidden
     && d.querySelector('[data-fold="intro"]').getAttribute("aria-expanded") === "false" && d.querySelector(".hero").classList.contains("intro-closed"));
   d.querySelector('[data-fold="intro"]').click();
-  check("Show the introduction opens it and is remembered", !d.getElementById("ad-intro").hidden && !d.getElementById("ad-hero").hidden
+  check("About opens the introduction and is remembered", !d.getElementById("ad-intro").hidden && !d.getElementById("ad-hero").hidden
     && JSON.parse(d.defaultView.localStorage.getItem("cpl_catalog_folds")).intro === true);
   d.querySelector('[data-fold="intro"]').click();
   const gb = d.querySelector("#ad-list .grp-h .fold-h");
@@ -495,8 +500,8 @@ function pick(d, id, key, on) {
   check("a college MAP does not list is offered no Quick Adopt", /IT 510/.test(d.getElementById("pn-body").textContent) && !d.querySelector("#pn-body ul.aligned li a.word"));
   d.getElementById("pn-aic-0").value = "2"; d.getElementById("pn-aic-0").dispatchEvent(new d.defaultView.Event("change", { bubbles: true }));
   check("picking a college lists its rated courses and says whether it awards credit", /CNT 69 Network Security/.test(d.getElementById("pn-body").textContent)
-    && /Gamma College awards credit for it in MAP/.test(d.getElementById("pn-body").textContent));
-  check("the colleges with Strong evidence that do not award it yet", /The 1 college with a Strong evidence course/.test(d.getElementById("pn-body").textContent));
+    && /Gamma College awards credit\./.test(d.getElementById("pn-body").textContent));
+  check("the colleges with Strong evidence that do not award it yet", /1 college with strong evidence, no credit yet/.test(d.getElementById("pn-body").textContent));
   d.getElementById("pn-close").click();
 
   // A college's first view: the recommended credentials it could adopt, with Request Quick Adopt.
@@ -505,11 +510,11 @@ function pick(d, id, key, on) {
   d = cv.d;
   await tick(60);
   const ad = d.getElementById("adoptable");
-  check("a college pick opens on the recommended credentials it could adopt", !ad.hidden && /Recommended credentials Alpha College could adopt/.test(d.getElementById("ad-adopt-h").textContent)
+  check("a college pick opens on the recommended credentials it could adopt", !ad.hidden && d.getElementById("ad-adopt-h").textContent === "Recommended for Alpha College"
     && d.querySelectorAll("#ad-adopt .cred").length === 1 && /CompTIA Security\+/.test(d.querySelector("#ad-adopt .cred h3").textContent));
   const acard = d.querySelector("#ad-adopt .cred");
   check("it names the college's aligned courses: the mapped course, and CPL-AI's, strongest first, Limited evidence left out",
-    /CIS 9<\/b>: mapped to this credential/.test(acard.innerHTML) && /CIS 9 Intro to Security<\/b>: CPL-AI rated it Strong evidence, 9 of 10/.test(acard.innerHTML) && !/Old Lab/.test(acard.innerHTML));
+    /CIS 9<\/b>: mapped to this credential/.test(acard.innerHTML) && /CIS 9 Intro to Security<\/b>: Strong evidence \(CPL-AI\), 9 of 10/.test(acard.innerHTML) && !/Old Lab/.test(acard.innerHTML));
   check("each offers Request Quick Adopt from a building college, and no ask (it is articulated)", Array.from(acard.querySelectorAll("a.chip")).map((a) => a.textContent.replace(/ built.*/, "")).join() === "Beta,Gamma"
     && !acard.querySelector("[data-req]"));
   check("the address carries the pick, and nothing is stored", /\?college=Alpha%20College$/.test(cv.w.location.href) && cv.writes.every((k) => k === "cpl_theme" || k === "cpl_catalog_panel_w"));
@@ -554,7 +559,7 @@ function pick(d, id, key, on) {
   const down = [];
   ln = await load(named({ credential: "CompTIA Security+", issuer: "CompTIA" }), { scrolled: down, below: "chips" });
   await tick(60);
-  check("a credential a college credits opens on Ask a college to add it, with no prioritize form", opened(ln).open && opened(ln).h === "CompTIA Security+" && !opened(ln).form && down.indexOf("pn-qa") >= 0);
+  check("a credential a college credits opens on Request Quick Adopt, with no request form", opened(ln).open && opened(ln).h === "CompTIA Security+" && !opened(ln).form && down.indexOf("pn-qa") >= 0);
   ln = await load(named({ credential: "Phlebotomy Technician", issuer: "NHA" }));
   await tick(60);
   check("one being reviewed opens, and takes no request", opened(ln).open && opened(ln).h === "Phlebotomy Technician" && !opened(ln).form);
@@ -578,6 +583,56 @@ function pick(d, id, key, on) {
   check("a file that lands keeps what a reader typed in the request, and their place in it", ln.d.getElementById("pn-ask-email").value === "reader@example.edu" && ln.d.activeElement === ln.d.getElementById("pn-ask-email")
     && ln.d.querySelectorAll("#pn-ask-form").length === 1);
 
+  // The microcopy standard (Sam, 2026-12-29: "Stop overexplaining in COBI's UI"), over the page's own views. A button names
+  // its action and object, so none runs past four words unless it carries a name from the data: a credential, an issuer, a
+  // field, a college, a course, a status with its count. What a short button leaves out, its spoken name says after it.
+  const NAMED = "h2 button, h3 button, th button, .aichip .chip, #pn-back, [data-rvx], [data-grp], [data-q], [data-sector], [data-type], [data-pick], [data-std], [data-sk-src]";
+  const bare = (el) => { const c = el.cloneNode(true); c.querySelectorAll(".sr-only, .cnt, .kpi b").forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+  const wv = await load("?college=Alpha%20College", { data: REC, ai: AIF, shard: SHARD, askFail: true }), W = wv.d, walked = [], longs = [], unspoken = [];
+  const look = (view, sign) => {
+    walked.push([view, !!W.querySelector(sign)]);
+    W.querySelectorAll("button").forEach((b) => {
+      const t = bare(b), says = b.getAttribute("aria-label");
+      if (b.closest("[hidden]")) return;
+      if (!b.matches(NAMED) && t.split(" ").length > 4) longs.push(view + ": " + t);
+      if (says && b.matches(".word:not([data-rep])") && says.indexOf(t) !== 0) unspoken.push(view + ": " + t + " / " + says);
+    });
+  };
+  const go = async (sel, view, sign) => { const b = W.querySelector(sel); if (b) b.click(); await tick(40); look(view, sign); };
+  await tick(60);
+  look("a college", "#ad-adopt .cred");
+  await go(".fold-intro", "About", "#ad-intro:not([hidden])");
+  for (const id of ["pk-college", "pk-region", "pk-sector", "pk-type", "pk-standing"]) {
+    await go("#" + id + " .pick-btn", id, "#" + id + " .pp-done");
+    W.querySelector("#" + id + " .pp-done").click();
+  }
+  await go("#ad-review [data-rvx]", "a review card", "#ad-review [data-review]");
+  await go("#ad-clear", "every college", "#ad-list .cred");
+  await go("#ad-list .cred h3 button", "a credential", "#pn-body #pn-awards");
+  await go("#pn-body [data-rep]", "a recommendation", "#pn-back");
+  W.getElementById("pn-close").click();
+  await go("#kpi-harvested", "the List, not yet evaluated", "#ad-table-view:not([hidden]) [data-req]");
+  await go('[data-view="list"]', "not yet evaluated", "#ad-list [data-req]");
+  await go("#ad-list [data-req]", "a request", "#ad-panel.open #pn-ask-form");
+  W.getElementById("pn-ask-form").dispatchEvent(new wv.w.Event("submit", { bubbles: true, cancelable: true })); await tick(60);
+  look("a request that failed", "#pn-ask-msg:not(:empty)");
+  W.getElementById("pn-close").click();
+  W.getElementById("ad-clear").click();
+  await go('[data-view="table"]', "the List", '#ad-table-view:not([hidden]) [data-sec="pn-awards"]');
+  await go('[data-view="matrix"]', "the College matrix", "#ad-matrix-view:not([hidden]) [data-at]");
+  W.getElementById("ad-q").value = "zzqx"; W.getElementById("ad-q").dispatchEvent(new wv.w.Event("input", { bubbles: true })); await tick(300);
+  await go("#ad-add [data-add]", "no match, and the form", "#ad-panel.open #pn-add-form");
+  // The page's own source, comments aside, for the states the walk does not open.
+  const said = (PAGE + JS).replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/ .*$/gm, "");
+  const CUT = ["They sit in the most", "a person or a rule has reviewed", "awards? credit for it", "at the median college", "Ask to add it", "Ask us to prioritize", "Two ways to ask", "How credit is given",
+    "Show the introduction", "Counted for the filters", "Also matching with another", "A column heading picks", "press it (?:for|to)", "Every line is quoted", "your place here stays", "nightly watch", "could not be read"];
+  const back = CUT.filter((x) => new RegExp(x, "i").test(said)), missed = walked.filter((x) => !x[1]).map((x) => x[0]);
+  [missed, longs, unspoken, back].filter((x) => x.length).forEach((x) => console.log(x.join(" | ")));
+  check("the words walk reached every view it names", walked.length === 18 && !missed.length);
+  check("no button runs past four words, a name from the data aside", !longs.length);
+  check("a short button's spoken name starts with its visible words", !unspoken.length);
+  check("the sentences that explained the page stay cut", !back.length);
+
   // Malone's look, Light by default, the public words, the wiring.
   const main = PAGE.slice(PAGE.indexOf("<main"), PAGE.indexOf("</main>"));
   check("the Library's tokens, full width", /--heading: #082B61/.test(PAGE) && /--gold: #F4B300/.test(PAGE) && !/1320px/.test(PAGE));
@@ -599,7 +654,7 @@ function pick(d, id, key, on) {
   const cardOf = (x, t) => Array.from(x.d.querySelectorAll("#ad-list .cred")).filter((a) => a.querySelector("h3").textContent === t)[0];
   check("a certification that needs a graduate degree first says so on its card and offers no request",
     !cardOf(ln, "Cardiology").querySelector("[data-req]") && /Needs a doctor’s license first/.test(cardOf(ln, "Cardiology").textContent)
-    && !/You can ask/.test(cardOf(ln, "Cardiology").textContent) && /You can ask for that below/.test(cardOf(ln, "Chainsaws Level 1").textContent));
+    && !/Request/.test(cardOf(ln, "Cardiology").textContent) && /Request review/.test(cardOf(ln, "Chainsaws Level 1").textContent));
   check("where the issuer's page is still to be read, the card says likely",
     !cardOf(ln, "Port Engineering Diplomate").querySelector("[data-req]") && /Likely needs a master’s degree first/.test(cardOf(ln, "Port Engineering Diplomate").textContent));
   check("the certification beside it keeps its request", !!cardOf(ln, "Chainsaws Level 1").querySelector("[data-req]") && !/Needs/.test(cardOf(ln, "Chainsaws Level 1").textContent));
@@ -616,7 +671,7 @@ function pick(d, id, key, on) {
   // evaluated was cut in every row. A width in rem is counted at 16 pixels; the credential's name takes what is left.
   const least = Number((/\.tbl\.one \{ min-width: (\d+)px/.exec(require("fs").readFileSync(require("path").join(__dirname, "..", "library/adopt/index.html"), "utf8")) || [])[1]);
   const wide = Array.from(ln.d.querySelectorAll("#ad-tbl colgroup col")).map((c) => { const v = c.style.width; return !v ? null : /rem$/.test(v) ? parseFloat(v) * 16 : least * parseFloat(v) / 100; });
-  const NEEDS = { "Credit status": [4, 131], Recommended: [5, 117], Colleges: [6, 77], "Median units": [7, 68], "Ask us to prioritize": [8, 121] };
+  const NEEDS = { "Credit status": [4, 131], Recommended: [5, 117], Colleges: [6, 77], "Median units": [7, 68], Request: [8, 121] };
   const tight = Object.keys(NEEDS).filter((k) => !(wide[NEEDS[k][0]] >= NEEDS[k][1])).map((k) => k + " " + wide[NEEDS[k][0]]), name = least - wide.reduce((a, b) => a + (b || 0), 0);
   check("the List's short columns hold their longest words at the table's narrowest, and the credential's name has the most room",
     least > 0 && wide.length === 9 && wide[0] === null && !tight.length && name >= 220 && wide.slice(1).every((w) => w < name), [least, tight, name]);

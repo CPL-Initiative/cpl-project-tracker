@@ -55,13 +55,24 @@
 
   // The words that say where the reader is headed. What stands before the first of them is what the reader has.
   var HEADED = /(^| )(?:(?:i|and|but|so|we|he|she|they)(?:'d|'m| am| would)? )?(?:want|wants|wanting|would like|like to|hope|hoping|plan|planning|looking|trying|going|need|interested|thinking|become|becoming|study|studying|transfer|transferring|enroll|enrolling|go to|get into|work as|be an?)(?= |$)/;
-  var HAS = /(^| )(?:i have|i've|i got|i hold|i earned|i took|i finished|i completed|i passed|i was|i am an?|i'm an?|i served|i worked|i work|my|with an?|have an?|has an?|holds?|already have|from my)(?= |$)/;
-  var FILLER = ("many much unit units bring brings brought long cost costs a an the and or but so to at in on of for from with my your our their his her me i i'm i've i'd im ive am is are was were be been do does did can could will would should how what where when which who why if it its this that there here some any " +
+  var HAS = /(^| )(?:i have(?! to )|i've|i got|i hold|i earned|i took|i finished|i completed|i passed|i was|i am an?|i'm an?|i served|i worked|i work|my|with an?|have an?|has an?|holds?|already have|from my)(?= |$)/;
+  var FILLER = ("toward towards many much unit units bring brings brought long cost costs a an the and or but so to at in on of for from with my your our their his her me i i'm i've i'd im ive am is are was were be been do does did can could will would should how what where when which who why if it its this that there here some any " +
     "have has had got get gets getting hold holds earned earn took take taking finished finish completed complete passed pass served serve worked work working want wants wanting like hope hoping plan planning looking look trying try going go goes need needs interested thinking think become becoming study studying transfer transferring enroll enrolling start starting use count counts apply help please hi hello hey sierra thanks thank " +
     "college colleges community school credit credits cpl prior learning class classes course courses program programs degree degrees major career job jobs field pathway pathways certificate certificates cert certs certification certifications certified license licenses licensed licence card cards training trained experience years year ago last already now also about into as well just really currently new old high next near nearby closest years' " +
+    "campus university universities online evening evenings weekend weekends night nights spring summer fall winter semester student students people person anyone veteran veterans you we they he she them being give gives given accept accepts accepted earns worth waived exam exams test tests good best better great right easy hard fast short free available " +
     "one two three four five six seven eight nine ten s t re ve ll d m").split(" ");
   var DROP = {};
   FILLER.forEach(function (w) { DROP[w] = true; });
+  /* "Credit for my EMT for a paramedic program" (Sam, 2026-12-29): with no word such as want or going, what follows the last
+     "for", "into" or "to" and names a program, or any "toward", is where the reader is headed, and what stands before it is
+     what they have. "Credit for my welding certificate" is one thing, since nothing they have stands before it. */
+  var GOAL = /(^| )(?:(?:for|into|to|in) (?:(?:an?|the|my|your|their|our|his|her) )?(?=[^|]*?(?:^| )(?:programs?|degrees?|majors?|pathways?|academy|academies)(?= |$))|towards? )/g;
+  function goalAt(text) {
+    var m, at = -1;
+    GOAL.lastIndex = 0;
+    while ((m = GOAL.exec(text))) { if (keep(text.slice(0, m.index)).length) at = m.index; GOAL.lastIndex = m.index + 1; }
+    return at;
+  }
   // A number stays with the word it numbers (Firefighter 1), and a word said twice counts once.
   function keep(text) {
     var out = [], held = false;
@@ -74,27 +85,60 @@
   }
   /* The longest run of the words that names something: the whole phrase first, then shorter runs, the later one first,
      since English puts the thing itself last ("journeyman electrician", "Navy corpsman"). */
-  function best(words, college, finds) {
+  function best(words, college, finds, full) {
     if (!words.length || typeof finds !== "function") return words.join(" ");
     for (var n = Math.min(words.length, 6); n > 0; n--) for (var i = words.length - n; i >= 0; i--) {
       var run = words.slice(i, i + n).join(" ");
-      if ((n > 1 || run.length > 1) && finds(run, college) > 0) return run;
+      if ((n > 1 || run.length > 1) && finds(run, college, !!full) > 0) return run;
     }
     return "";
   }
 
   var QUESTION = /^(how|what|when|where|which|who|why|can|could|do|does|did|is|are|was|will|would|should) /;
+  /* A plain question is Sierra's to answer: "Is this program online?", "Do I need a high school diploma?", "How do I send my
+     transcript?" Its words name something here only where the question asks for it: what the reader holds beside a word such
+     as credit or count ("Does EMT count here?"), or a program beside the word program ("Is there a welding program?") or
+     after a college that has or offers it. Asked on three live pages on 2026-12-29, 20 of 37 such questions had drawn the
+     offer of a search for "online", "diploma", "aid", "pay" or "time". */
+  var CREDIT = /(^| )(?:credits?|counts?|accept(?:s|ed)?|earns?|worth|waived?)(?= |$)/;
+  var TOWARD = /(?:^| )(?:counts? (?:for|to|in|into)|(?:counts?|credits?|units?) towards?)(?= )/;   // "what counts for nursing"
+  var PROGRAM = /^(?:programs?|degrees?|majors?|certificates?|pathways?|academy|academies|apprenticeships?)$/, INTO = /^(?:in|for|of|as)$/;
+  var OFFERS = /(?:^| )(?:colleges?|schools?|where|who|\|) (?:[a-z]+ ){0,3}?(?:have|has|offers?|teach|teaches|learn) ([^|]+)/;
+  function beside(t) {   // the words that stand beside the word program
+    var w = t.split(" "), out = [];
+    w.forEach(function (x, i) {
+      if (out.length || !PROGRAM.test(x)) return;
+      for (var j = i - 1; j >= 0 && w[j] !== "|" && !DROP[w[j]]; j--) out.unshift(w[j]);
+      if (out.length || /^(?:this|that|the|your|my|our)$/.test(w[i - 1] || "")) return;   // "this program" is the one on screen
+      for (j = i + 1; j < w.length && DROP[w[j]] && !INTO.test(w[j]); j++);               // "programs do you have in nursing"
+      if (INTO.test(w[j] || "")) for (j++; j < w.length && w[j] !== "|" && !(DROP[w[j]] && out.length); j++) if (!DROP[w[j]]) out.push(w[j]);
+    });
+    return out;
+  }
   function read(text, know) {
     know = know || {};
     var said = String(text || "").replace(/\s+/g, " ").trim(), t = plain(said), c = collegeIn(t, know.colleges), rest = c ? (t.slice(0, c.i) + " | " + t.slice(c.i + c.n.length)).replace(/\s+/g, " ").trim() : t;
-    var h = HEADED.exec(rest), has = HAS.exec(rest), head = rest, tail = "";
+    var h = HEADED.exec(rest), has = HAS.exec(rest), head = rest, tail = "", question = /\?$/.test(said) || QUESTION.test(t);
+    if (question && h && /needs?$/.test(h[0])) {                                             // "Do I need math?" asks; "What do I need to become a nurse?" is headed there
+      var on = h.index + h[0].length; h = HEADED.exec(rest.slice(on)); if (h) h.index += on;
+    }
+    if (question && has && /^ ?(?:have|has) an?$/.test(has[0])) has = null;                                                // "Which colleges have a welding program?"
+    if (question && !h && has && /^ ?my$/.test(has[0]) && !CREDIT.test(rest) && !(goalAt(rest) > has.index)) has = null;   // "How do I send my transcript?"
     if (h && (!has || has.index < h.index)) { head = rest.slice(0, h.index); tail = rest.slice(h.index); }
     else if (h && has) { tail = rest.slice(0, has.index); head = rest.slice(has.index); }   // "I want nursing and I have an LVN license"
+    else if (has) { var g = goalAt(rest); if (g > has.index) { head = rest.slice(0, g); tail = rest.slice(g); } }
     head = head.replace(/\|/g, " "); tail = tail.replace(/\|/g, " ");
     var college = c ? c.college : "", have = keep(head), want = keep(tail);
-    var asks = !has && !h && (/\?$/.test(said) || QUESTION.test(t));                        // "How many units can I bring?" is hers to answer
-    if (!has && !h) { want = asks && !know.finds && have.length < 2 ? [] : have; have = []; }   // bare words, "welding Cerritos", are a search
-    return { said: said, college: college, have: best(have, college, know.finds), want: best(want, college, know.finds), asks: asks };
+    var asks = !has && !h && question && have.length < t.split(" ").length;                  // "How many units can I bring?" is hers to answer
+    if (asks && CREDIT.test(rest)) {
+      var m = TOWARD.exec(rest); want = m ? keep(rest.slice(m.index + m[0].length)) : [];
+      if (m) have = keep(rest.slice(0, m.index));
+      if (know.finds && !(have.length && know.finds(have.join(" "), college, true))) have = [];   // "Do you accept the Cal Grant?" names no credential
+    }
+    else if (asks) { have = []; want = /(^| )(this|these)( |$)/.test(rest) ? [] : beside(rest); if (!want.length && (OFFERS.exec(rest) || 0)) want = keep(OFFERS.exec(rest)[1]); }
+    else if (!has && !h) { want = have; have = []; }                                         // bare words, "welding Cerritos", are a search
+    else if (question && !has) have = [];                                                    // "Can students enroll?"
+    return { said: said, college: college, have: best(have, college, know.finds, question), want: best(want, college, know.finds, asks), asks: asks };
   }
   window.CPL_PATHWAYS_SAY = { read: read, plain: plain, collegeIn: function (t, list) { var c = collegeIn(plain(t), list); return c ? c.college : ""; } };
 })();

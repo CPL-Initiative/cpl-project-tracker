@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 332,
-    "frees": 18989,
+    "rows": 331,
+    "frees": 18611,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 18989,
+      "courses": 18611,
       "credentials": 847,
       "other": 5003,
-      "programs": 2538
+      "programs": 2537
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -46,21 +46,21 @@
         "rows": 9,
         "frees": 1347
       },
-      "outline_reread": {
-        "rows": 60,
-        "frees": 4886
-      },
       "programs_source_address_moved": {
         "rows": 1,
         "frees": 351
+      },
+      "outline_reread": {
+        "rows": 60,
+        "frees": 4586
       },
       "programs_lookup_held": {
         "rows": 1,
         "frees": 319
       },
-      "outline_read_fault": {
-        "rows": 9,
-        "frees": 745
+      "outline_prints_no_slo": {
+        "rows": 1,
+        "frees": 282
       },
       "subject_remint_evidence_bar": {
         "rows": 1,
@@ -85,6 +85,10 @@
       "outline_read_remainder": {
         "rows": 2,
         "frees": 186
+      },
+      "outline_read_fault": {
+        "rows": 7,
+        "frees": 387
       },
       "queue_backlog": {
         "rows": 1,
@@ -264,7 +268,7 @@
       },
       "outline_by_hand": {
         "rows": 24,
-        "frees": 36
+        "frees": 34
       },
       "contacts_leader_changed": {
         "rows": 1,
@@ -338,10 +342,6 @@
         "rows": 1,
         "frees": 1
       },
-      "programs_earlier_read_kept": {
-        "rows": 1,
-        "frees": 1
-      },
       "programs_page_not_answered": {
         "rows": 1,
         "frees": 1
@@ -379,7 +379,7 @@
         "frees": 0
       },
       "programs_page_robots": {
-        "rows": 4,
+        "rows": 5,
         "frees": 0
       },
       "confidence_rule_wrong_accept": {
@@ -899,34 +899,6 @@
       "reworded_by": "hunt-courses-taft-outlines-emailed"
     },
     {
-      "kind": "outline_reread",
-      "college": "El Camino College",
-      "source": "The college's ten lists of course outlines, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ (kb/course_outline_index/index_52550676530.json), and the two reads of 2026-12-29 (kb/course_outcomes/el_camino/read_52555058458_p1of1.json and read_52564981940_p1of1.json)",
-      "reason": "156 courses on El Camino College's Active programs still hold no outcome. Every outline the college links for them was asked for on 2026-12-29, and each one that gave no outcome was asked for once more. The links of 57 answer 404. 46 stand on none of the ten lists (ANTH 12, BUS 2A, HIST 145). 25 have their title on the lists under another number (BUS 1A is printed as BUS 150) and were left out, because no source says the two are one course. 8 outlines of cooperative work and independent study print a note where the outcomes belong. 5 print none (ARCH 199, ASTR 20, LAW 95, PE 57ABC, PE 58ABC). 9 PDFs hold no text a reader can decode: the fonts of 7 name no letters and 2 are scans. Those 9 need character recognition from the page image, and this repository has no route for it. 3 links open another course's outline (CHEM 21A, ECHT 142, RE 13), 2 open no file (HDEV 506, PHYS 1A), and CIS 11 is a Word document the reader does not open.",
-      "found_on": "2026-12-29",
-      "frees": {
-        "n": 456,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-26",
-      "owner": "COBI",
-      "pillar": "Collect",
-      "examples": [
-        "ACR 21",
-        "ACR 23",
-        "ACR 25"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|El Camino College",
-      "reworded_by": "hunt-courses-el-camino-outlines-left-156-s880"
-    },
-    {
       "area": "credentials",
       "id": "hunt-credentials-issuer-review",
       "key": "hunt-credentials-issuer-review",
@@ -1055,41 +1027,6 @@
       "recheck_note": "S872n, 2026-12-24 about 12:17Z: unchanged on main. kb/_ncl_lookup_per_college.py still holds the same 14 colleges in HELD (seven 'plain session', seven 'off tonight', the labels of Nov 30) and kb/reference/ncl_lookup_per_college_s757.json reads 78 colleges on (14 of them held) and 40 off. No lookup ran for them tonight: 3 programs are ready to read, under tail mode's floor of 25."
     },
     {
-      "kind": "outline_read_fault",
-      "college": "San Diego City College",
-      "source": "Course outlines, read run 43566273142",
-      "reason": "a new-only reread asks for 284 courses (index 38350560193 of 2026-10-13 holds an outline for 864 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 580); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
-      "found_on": "2026-11-14",
-      "frees": {
-        "n": 300,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
-      "examples": [],
-      "recheck_on": "2026-12-09",
-      "recheck_was": "2026-11-15",
-      "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-11-14, and the reader fix that read needs is COBI's",
-      "owner": "COBI (reader fix)",
-      "pillar": "Build",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_read_fault|San Diego City College",
-      "also": [
-        {
-          "key": "hunt-courses-san-diego-city-outlines-print-no-slo-s880",
-          "source": "kb/course_outcomes/sdccd/read_43566273142_p*of*.json (the district's outlines at sdccd.curriqunet.com, read on 2026-11-14)",
-          "reason": "The district's outlines of 282 courses on San Diego City College's Active programs print no student learning outcome for City. 206 of them print outcomes for Mesa, Miramar or both, each under its own name, and 76 print none for any college. Every one of the 282 outlines opened, so the gap is in the outlines and not in the read: a second read would find the same. The college's outcomes page, https://www.sdcity.edu/faculty-staff/outcomes/index.aspx, says the faculty submit their course outcomes to Nuventive, which asks for a sign-in, and prints no list of them.",
-          "owner": "COBI",
-          "recheck_on": "2027-01-26"
-        }
-      ],
-      "examples_note": "no examples on file yet"
-    },
-    {
       "kind": "outline_reread",
       "college": "Mt. San Antonio College",
       "source": "The college's public SLO site, https://www.mtsac.edu/slo/index.html (reads 44710704435 and 52521928043 under kb/course_outcomes/mtsac), and the live read on kb/receipts/course_outcomes_mtsac_52563057782.json",
@@ -1141,9 +1078,9 @@
       "owner": "COBI (the source hunt)",
       "pillar": "Collect",
       "examples": [
+        "ABE 930",
         "ACCT 124",
-        "ACCT 124H",
-        "ACCT 125"
+        "ACCT 124H"
       ],
       "actions": [
         "Paste a URL",
@@ -1225,6 +1162,36 @@
           "recheck_on": "2026-12-19"
         }
       ]
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-san-diego-city-outlines-print-no-slo-s880",
+      "key": "hunt-courses-san-diego-city-outlines-print-no-slo-s880",
+      "kind": "outline_prints_no_slo",
+      "college": "San Diego City College",
+      "source": "kb/course_outcomes/sdccd/read_43566273142_p*of*.json (the district's outlines at sdccd.curriqunet.com, read on 2026-11-14)",
+      "reason": "The district's outlines of 282 courses on San Diego City College's Active programs print no student learning outcome for City. 206 of them print outcomes for Mesa, Miramar or both, each under its own name, and 76 print none for any college. Every one of the 282 outlines opened, so the gap is in the outlines and not in the read: a second read would find the same. The college's outcomes page, https://www.sdcity.edu/faculty-staff/outcomes/index.aspx, says the faculty submit their course outcomes to Nuventive, which asks for a sign-in, and prints no list of them.",
+      "examples": [
+        "ACCT 120 Federal Income Tax: outcomes for Mesa and Miramar and none for City, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16132?entityType=Course&reportId=4",
+        "CISC 246 Discrete Mathematics for Computer Science: outcomes for Miramar and none for City, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20468?entityType=Course&reportId=4",
+        "AAPI 124 Introduction to Asian American and Pacific Islander Studies: the heading and no outcome, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20839?entityType=Course&reportId=4"
+      ],
+      "found_on": "2026-12-29",
+      "recheck_on": "2027-01-26",
+      "owner": "COBI",
+      "frees": {
+        "n": 282,
+        "what": "courses"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
+      "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines"
     },
     {
       "kind": "outline_source",
@@ -1773,6 +1740,34 @@
         "No source"
       ],
       "key": "outline_reread|San Bernardino Valley College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "El Camino College",
+      "source": "The college's ten lists of course outlines, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ (kb/course_outline_index/index_52550676530.json), and the two reads of 2026-12-29 (kb/course_outcomes/el_camino/read_52555058458_p1of1.json and read_52564981940_p1of1.json)",
+      "reason": "156 courses on El Camino College's Active programs still hold no outcome. Every outline the college links for them was asked for on 2026-12-29, and each one that gave no outcome was asked for once more. The links of 57 answer 404. 46 stand on none of the ten lists (ANTH 12, BUS 2A, HIST 145). 25 have their title on the lists under another number (BUS 1A is printed as BUS 150) and were left out, because no source says the two are one course. 8 outlines of cooperative work and independent study print a note where the outcomes belong. 5 print none (ARCH 199, ASTR 20, LAW 95, PE 57ABC, PE 58ABC). 9 PDFs hold no text a reader can decode: the fonts of 7 name no letters and 2 are scans. Those 9 need character recognition from the page image, and this repository has no route for it. 3 links open another course's outline (CHEM 21A, ECHT 142, RE 13), 2 open no file (HDEV 506, PHYS 1A), and CIS 11 is a Word document the reader does not open.",
+      "found_on": "2026-12-29",
+      "frees": {
+        "n": 156,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-26",
+      "owner": "COBI",
+      "pillar": "Collect",
+      "examples": [
+        "ACR 21",
+        "ACR 23",
+        "ACR 25"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|El Camino College",
+      "reworded_by": "hunt-courses-el-camino-outlines-left-156-s880"
     },
     {
       "area": "courses",
@@ -2665,32 +2660,6 @@
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
       "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: the count needs the ghost titles of chatbox_credentials (chatbox-ghost-delete.yml mode=plan computes them) joined to live chatbox_credential_recs, and this run dispatched nothing. A plain live read on Dec 16 found 6,325 recs rows and 3,858 credential rows, which does not give the ghost count. Outcome not recorded."
-    },
-    {
-      "kind": "outline_read_fault",
-      "college": "San Diego Mesa College",
-      "source": "Course outlines, read run 43566273142",
-      "reason": "a new-only reread asks for 49 courses (index 38350560193 of 2026-10-13 holds an outline for 1145 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 1096); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
-      "found_on": "2026-11-14",
-      "frees": {
-        "n": 58,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
-      "examples": [],
-      "recheck_on": "2026-12-09",
-      "recheck_was": "2026-11-15",
-      "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-11-14, and the reader fix that read needs is COBI's",
-      "owner": "COBI (reader fix)",
-      "pillar": "Build",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_read_fault|San Diego Mesa College",
-      "examples_note": "no examples on file yet"
     },
     {
       "kind": "outline_reread",
@@ -5314,7 +5283,7 @@
       ],
       "pillar": "Collect",
       "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
-      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 11 hold a live record (College of Marin 6, Pasadena City 2, Foothill 1, Santa Ana 1, Victor Valley 1)."
+      "recheck_note": "S880, 2026-12-29 (round s880j): Victor Valley's one is answered from its 2026-27 catalog. The college deactivated Basic Firefighter (38575) in 2024-2025, by its Teach Out page. Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 11 hold a live record (College of Marin 6, Pasadena City 2, Foothill 1, Santa Ana 1, Victor Valley 1)."
     },
     {
       "id": "hunt-programs-marin-capture-short-s796n",
@@ -7324,33 +7293,6 @@
       "recheck_note": "S878n, 2026-12-25 (the 06:12Z firing): one piece of evidence from Thursday's capture of the 2026-27 catalog. The Plumbing certificate's page (31151, read 51741922844) prints none of PLUMB 114, 127, 130, 131 and 132, the five PLUMB courses with empty outline pages, while the state course list still names them for the program: the catalog has dropped those five from the program. The other 34 codes (20 BIOSC among them) were not compared: the capture preview on the branch holds fingerprints and no page text. Next: search the filed sources of kb/program_requirements_college/diablo_valley for each code after #5452 merges. S878n, 2026-12-25 (the 09:12Z firing): the 39 codes were compared with the college's own pages (36 program pages and 34 course pages of the 2026-2027 catalog, plain GETs). 20 are renamed, not gone: the catalog moved BIOSC to BIOL and the common-numbered courses to C numbers, the course's page prints the old code (BIOL 116: \"Formerly BIOSC-116 (26-27)\"), and a live read at 09:40Z shows an SLO row under each of the 20 new codes and none under an old code. They are the 16 BIOSC codes 101, 102, 116, 117, 119, 120, 126, 130, 131, 139, 140, 146, 161, 162, 170 and 171, ECON 220 and 221, and HIST 120 and 121; kb/reference/elumen_renamed_course_pages.json holds each with its page (#5460), and the reread stops asking for them (50 courses, not 70). 19 remain. Three are printed on a program page with no link and their own address is empty: KINES 239, MUSIC 114, SOCIO 120. Sixteen are printed by no program page read: ARCHI 296, BIOSC 157, 159 and 182, ENGL 091NC, ENGL 123, FTVE 296, PH 203 and 296, PHYS 111, PLUMB 114, 127, 130, 131 and 132, WRKX 180. Eighteen likely addresses tried by hand for those (biol157, socic1000, physc2001 among them) answered empty; ENGL C1001 prints \"Formerly ENGL-126\", so it is not ENGL 123. Then the catalog's own course lists were read (its Courses page and eleven subject lists, at about 09:52Z). Sixteen of the 19 are on no subject list and no program page read, so the 2026-2027 catalog no longer lists them: ARCHI 296, BIOSC 157, 159 and 182, ENGL 091NC, ENGL 123 (the list holds ENGL 123A, another course), FTVE 296, PH 203 and 296, PHYS 111, PLUMB 114, 127, 130, 131 and 132 (the Plumbing list runs 110 to 113, 115 to 124, 128, 129 and 150), WRKX 180 (the list holds WRKX 170 alone). By this row's own rule those sixteen leave it; the state's lists still name them, which is the college's to correct in COCI. Three remain, each printed by the catalog with no page behind it: SOCIO 120 (eight program pages print it; the Sociology list starts at 121 and holds no C-numbered course), KINES 239 (one program page), MUSIC 114 (two program pages and the Music list print it with no link). Next: read the three again at the next capture; a page for Introduction to Sociology under a C number would be the likely first. S880, 2026-12-29: the new-only reread (read 52534414094) asked 50: 31 print SLOs, and the 19 blank pages are the 19 this note already explains, the sixteen the 2026-2027 catalog no longer lists and SOCIO 120, KINES 239 and MUSIC 114. Next: the three again at the next capture."
     },
     {
-      "kind": "outline_by_hand",
-      "college": "El Camino College",
-      "source": "The course outline of record for ETEC 18, CIS 140, CIS 136",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ENGR M1033, ITIS M1003, ITIS M1122)",
-      "found_on": "2026-12-29",
-      "frees": {
-        "n": 3,
-        "what": "courses"
-      },
-      "examples": [
-        "ETEC 18 (ENGR M1033)",
-        "CIS 140 (ITIS M1003)",
-        "CIS 136 (ITIS M1122)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-05",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|El Camino College"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-rulea-hartnell",
       "key": "hunt-programs-rulea-hartnell",
@@ -8489,7 +8431,7 @@
         "21963 Computer Aided Drafting (Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u): listed in the ask, no staged record, left out of the load"
       ],
       "found_on": "2026-12-15",
-      "recheck_on": "2026-12-29",
+      "recheck_on": "2027-01-05",
       "owner": "COBI (Programs)",
       "frees": {
         "n": 1,
@@ -8503,34 +8445,7 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (#4892; COBIx's review of head 1090d7a9)",
-      "recheck_note": "S862n, 2026-12-22 (the 09:12Z firing): the catalog page was not re-read at this firing, and no person has answered in the repo since Dec 16. The program still has no live record; the row stays.",
-      "examples_note": "one item"
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-desert-agriculture-technician-read-kept-s880",
-      "kind": "programs_earlier_read_kept",
-      "college": "College of the Desert",
-      "pillar": "Build",
-      "source": "kb/program_requirements_college/college_of_the_desert/records/36139.json (extraction run 39056007346) and page read 52471500608 of 2026-12-29",
-      "reason": "Agriculture Technician (36139, Certificate of Achievement) prints in the 2026-2027 catalog with the 20 courses the state lists and eight more, 29 units in all. An earlier read of the catalog's PDF is on file for it and holds the program's two outcomes and six careers and no course list, because the text it was handed ended before the list. The filer replaces an earlier file only where it holds nothing, so the new read was not filed, and the program has no live record.",
-      "examples": [
-        "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-technician/ (read 200 in run 52471500608): 'Required Courses' of eight rows, 'Electives' of 6 units from 18 rows, CERTIFICATE TOTAL 29"
-      ],
-      "found_on": "2026-12-29",
-      "recheck_on": "2027-01-04",
-      "owner": "COBI (Programs)",
-      "frees": {
-        "n": 1,
-        "what": "program printed in the catalog, with no live record"
-      },
-      "leaves_when": "A record of the program's own page, with its course list, replaces the earlier file through a filer that keeps the file it replaces, and loads; the round file's row then names that record.",
-      "actions": [
-        "No source"
-      ],
-      "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
-      "key": "hunt-programs-desert-agriculture-technician-read-kept-s880",
-      "recheck_note": "The record is filed: kb/_program_records_read_again.py read the program's own page again and put its 28 courses, two outcomes and six careers in the earlier file's place (batch reread_20261229_empty_1). What is left is the load that names it, step=load with only=36139 at College of the Desert: the program has no live record, and the re-read adds no row.",
+      "recheck_note": "S880, 2026-12-29 (round s880j): the 2026-27 catalog was read again. 'CAD/Drafting Technology Certificate of Achievement', 18 units, is still its only drafting Certificate of Achievement, and it prints no 'formerly' note. A record read from that page is filed as a close match at confidence 70 with a flag for a person to verify (batch hand_filed_20261229_missing_10), ready to load. Once loaded it shows with that low bar. The rename itself still needs a person's word. The row can close once the record is live with its receipt.",
       "examples_note": "one item"
     },
     {
@@ -8623,6 +8538,32 @@
       ],
       "pillar": "Collect",
       "from": "S878n night run, the 06:12Z firing of 2026-12-25"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "El Camino College",
+      "source": "The course outline of record for CIS 140",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1003)",
+      "found_on": "2026-12-29",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "CIS 140 (ITIS M1003)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-05",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|El Camino College",
+      "examples_note": "one item"
     },
     {
       "area": "programs",
@@ -9861,6 +9802,35 @@
       "examples_note": "one item"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-mt-san-jacinto-catalog-contents-and-pdf-robots-s880",
+      "key": "hunt-programs-mt-san-jacinto-catalog-contents-and-pdf-robots-s880",
+      "kind": "programs_page_robots",
+      "college": "Mt. San Jacinto College",
+      "pillar": "Collect",
+      "source": "Page read 52553219799 of 2026-12-29 (kb/college_reads/mt_san_jacinto_missing_programs_s880.json and mt_san_jacinto_missing_programs_s880_pdf.json)",
+      "reason": "Two addresses of the 2026-27 catalog are closed to readers by rules in the site's robots.txt: the catalog's contents page and the whole catalog as one PDF. The read of December 29, 2026 opened neither. The college's 25 programs with no record were answered without them, from the catalog's list of 130 degrees and certificates, its Continuing Education page and its department pages, which the same file allows.",
+      "examples": [
+        "https://catalog.msjc.edu/catalogcontents/ (robots.txt has a rule against the page; run 52553219799)",
+        "https://catalog.msjc.edu/pdf/MSJC%202026-2027%20Catalog%20082026.pdf (robots.txt has a rule against the file; run 52553219799)"
+      ],
+      "found_on": "2026-12-29",
+      "recheck_on": "2027-01-05",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 0,
+        "what": "programs"
+      },
+      "leaves_when": "The site's robots.txt lets a reader open either address and a read says whether it prints one of the 13 programs the round answers as not in the catalog, or a person says neither address is needed.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S880, 2026-12-29 (the missing-records round of Mt. San Jacinto, Victor Valley, College of San Mateo and Los Angeles Mission)"
+    },
+    {
       "area": "skyview",
       "found_on": "2026-12-03",
       "recheck_on": "2026-12-31",
@@ -10043,7 +10013,7 @@
       ],
       "pillar": "Collect",
       "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)",
-      "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. Allan Hancock 14 of 20 live (none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9; Victor Valley 14 of 17 (none for 04942, 07532, 10798); Napa Valley 2 of 7 (none for 03686, 03698, 19943, 19947, 35806). 14 pinned programs at the four colleges hold no record."
+      "recheck_note": "S880, 2026-12-29 (round s880j): Victor Valley's three are answered from its 2026-27 catalog. The college deactivated 04942 in 2023-2024 (its Teach Out page), and the catalog prints neither 07532 nor 10798 as a program it offers. S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): Allan Hancock 14 of 20 live (none for 07181, 09515, 10151, 15599, 15600, 45033); Bakersfield 9 of 9; Victor Valley 14 of 17; Napa Valley 2 of 7 (none for 03686, 03698, 19943, 19947, 35806)."
     },
     {
       "area": "programs",

@@ -47,6 +47,12 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("⭐ (b) ironworker finds every ironworking program, by its own title, at each of its colleges", iron.length >= 9 && got.programs === iron.length && names.join() === iron.map((r) => r.control).sort().join() && new Set(got.named.map((w) => w.college)).size === new Set(iron.map((r) => r.college)).size, [got.programs, iron.length, [...new Set(got.named.map((w) => w.college))]]);
   const short = S.found(ctx("iron"), FILE), titles = short.named.flatMap((w) => [w.title].concat(w.stops.map((s) => s.title)));
   check("⭐ (b) iron finds them too, and never Environmental", short.programs >= iron.length && short.named.every((w) => [w.title].concat(w.stops.map((s) => s.title)).some((t) => /\biron/i.test(t))) && !titles.some((t) => /environment/i.test(t)), titles.filter((t) => !/\biron/i.test(t)).slice(0, 5));
+  // The short names people type (Sam, 2026-12-29: "can i get credit for my emt for a paramedic program").
+  const typedFinds = (typed, title) => F.seek(typed).finds({ words: F.wordsOf(title), whole: [] });
+  const SHORT_NAMES = [["EMT", "Emergency Medical Technician"], ["cna", "Nurse Assistant Training"], ["CNA", "Nursing Assistant Fundamentals"], ["LVN", "Vocational Nursing"], ["HVAC", "Air Conditioning and Refrigeration Mechanics"], ["CPR", "Cardiopulmonary Resuscitation for Healthcare Providers"], ["EMT", "EMT Refresher"]];
+  const NOT_NAMED = [["EMT", "Medical Assisting"], ["EMT", "Emergency Management"], ["RN", "Vocational Nursing"]];
+  check("⭐ (b) a short name finds the title that writes it out", SHORT_NAMES.every(([w, t]) => typedFinds(w, t)), SHORT_NAMES.filter(([w, t]) => !typedFinds(w, t)));
+  check("⭐ (b) and never a title that shares only some of its words", NOT_NAMED.every(([w, t]) => !typedFinds(w, t)), NOT_NAMED.filter(([w, t]) => typedFinds(w, t)));
   check("⭐ (b) no pathway is in both lists, the ones that carry the name and the ones that name the work among their careers", got.work.length > 0 && !got.work.some((w) => got.named.includes(w)) && got.work.every((w) => w.work.length && w.work.every((c) => /iron ?work/i.test(c)) && !w.stops.some((s) => /\bironwork/i.test(s.title))), got.work.map((w) => [w.title, w.work]).slice(0, 4));
   p.w.close();
 

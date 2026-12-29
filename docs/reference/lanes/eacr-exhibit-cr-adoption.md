@@ -29,6 +29,8 @@ exports and Create Handout, named the Credential Catalog. The tab is retired (Sa
 menu since Sam hid its `cobi_nav` row at 23:51Z 2026-10-30, still open at `#exhibit-adoption`, its files kept. Its 2026-09-24
 ruling travels with the fold: no could-adopt list on any screen comes from `potential_names` (the TOP and C-ID overlap).
 
+**LIVE, Dec 29: the Credential Catalog in fewer words** (#5788; Sam's microcopy standard, `r-microcopy-minimal-labels-sam-2026-12-29`): 2,184 words to 1,433 as it opens, no figure or link moved.
+
 **LIVE (S880, [#5667](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5667), since the site build of 6:56 AM PT, Dec 28): an exhibit keeps its common name
 when MAP corrects its spacing.** The builders find a title through one lookup, `title_lookup()` and `find_title()` in
 `kb/_exhibit_title_spacing.py`. All 7,979 exhibits hold a common name, from 7,903, and 88 colleges stand under *AP Human

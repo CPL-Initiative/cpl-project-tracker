@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 234,
+  "rows": 233,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 68,
-   "programs": 111,
+   "programs": 110,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -7028,32 +7028,6 @@
    "key": "hunt-programs-desert-catalog-pdf-moved-s880"
   },
   {
-   "area": "programs",
-   "id": "hunt-programs-desert-agriculture-technician-read-kept-s880",
-   "kind": "programs_earlier_read_kept",
-   "college": "College of the Desert",
-   "pillar": "Build",
-   "source": "kb/program_requirements_college/college_of_the_desert/records/36139.json (extraction run 39056007346) and page read 52471500608 of 2026-12-29",
-   "reason": "Agriculture Technician (36139, Certificate of Achievement) prints in the 2026-2027 catalog with the 20 courses the state lists and eight more, 29 units in all. An earlier read of the catalog's PDF is on file for it and holds the program's two outcomes and six careers and no course list, because the text it was handed ended before the list. The filer replaces an earlier file only where it holds nothing, so the new read was not filed, and the program has no live record.",
-   "examples": [
-    "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-technician/ (read 200 in run 52471500608): 'Required Courses' of eight rows, 'Electives' of 6 units from 18 rows, CERTIFICATE TOTAL 29"
-   ],
-   "found_on": "2026-12-29",
-   "recheck_on": "2027-01-04",
-   "owner": "Sky (Programs)",
-   "frees": {
-    "n": 1,
-    "what": "program printed in the catalog, with no live record"
-   },
-   "leaves_when": "A record of the program's own page, with its course list, replaces the earlier file through a filer that keeps the file it replaces, and loads; the round file's row then names that record.",
-   "actions": [
-    "No source"
-   ],
-   "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
-   "key": "hunt-programs-desert-agriculture-technician-read-kept-s880",
-   "recheck_note": "The record is filed: kb/_program_records_read_again.py read the program's own page again and put its 28 courses, two outcomes and six careers in the earlier file's place (batch reread_20261229_empty_1). What is left is the load that names it, step=load with only=36139 at College of the Desert: the program has no live record, and the re-read adds no row."
-  },
-  {
    "id": "hunt-courses-lake-tahoe-11-empty-pages-s880",
    "area": "courses",
    "kind": "outline_empty_page",
@@ -8612,6 +8586,22 @@
     "owner": "Courses (Sky)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-programs-desert-agriculture-technician-read-kept-s880",
+   "kind": "close",
+   "reason": "Live: Agriculture Technician (36139) stands in program_requirement_records with its 28 courses and its program page, read back 2026-12-29 at 20:38 UTC.",
+   "on": "2026-12-29",
+   "by": "S880",
+   "before": {
+    "leaves_when": "A record of the program's own page, with its course list, replaces the earlier file through a filer that keeps the file it replaces, and loads; the round file's row then names that record.",
+    "frees": {
+     "n": 1,
+     "what": "program printed in the catalog, with no live record"
+    },
+    "owner": "Sky (Programs)"
+   },
+   "area": "programs"
   }
  ]
 }
