@@ -22,7 +22,7 @@ from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880m_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880m_pages.json")
 BATCH = "hand_filed_20261229_missing_13"
-SIZE = {"courses": 908, "outcomes": 92, "careers": 7}      # what the records hold, all together
+SIZE = {"courses": 1057, "outcomes": 108, "careers": 7}      # what the records hold, all together
 
 
 # ── one reader a college: the printed lines to a heading, its lists, its total and its outcomes ──
@@ -174,7 +174,44 @@ def los_angeles_pierce(lines):
     return out
 
 
-READERS = {"los_angeles_pierce": los_angeles_pierce}
+def west_los_angeles(lines):
+    """A program's section of the catalog's one PDF: its title, its state number, its numbered outcomes, then its courses. A degree
+    of an area of emphasis prints a bullet a subject, with its numbers; a noncredit certificate prints a row a course, in hours."""
+    top = next(i for i, x in enumerate(lines) if x.startswith(("MAJOR CODE", "ACADEMIC PROGRAM CODE")))
+    text = flow(lines[top:])
+    ask = r"Area of Emphasis Elective Units.*? ?\.{5,} [\d-]+(?= )"
+    said, rest = re.split(r" (?=Area of Emphasis Elective Units|Required Courses (?:BSICSKL|VOC ED))", text.split("students will be able to\u2026 ")[1], maxsplit=1)
+    out = dict(NO_DEGREE, heading=" ".join(lines[:top]), lists=[], outcomes=[x.strip() for x in re.split(r"(?:^| )\d{1,2}\. (?=[A-Z])", said)[1:]])
+    if rest.startswith("Required Courses"):
+        a = a_list("Required Courses")
+        a["courses"] = [[(c, float(low), float(high) if high else None)]
+                        for c, low, high in re.findall(r"((?:BSICSKL|VOC ED) \d{3}CE) [^.]+?\.{5,} (\d+)(?:-(\d+))? hours", rest)]
+        return dict(out, lists=[a], total=ends(re.search(r"\(([\d-]+) hours\)", text).group(1)))
+    body, foot = rest.split(" Total Elective Units ")
+    heads = re.findall(ask, body)
+    for head, bullets in zip(heads, re.split(ask, body)[1:]):
+        name, figure = re.fullmatch(r"(.+?) ?\.{5,} ([\d-]+)", head).groups()
+        pick = re.search(r"choose (\d) from", name)
+        a = a_list(name, "choose_courses" if pick else "choose_units", int(pick.group(1)) if pick else int(figure), ends(figure))
+        for bullet in bullets.split(" \u2020 Only 1 course")[0].split("\u2022 ")[1:]:
+            subject, beside = [], False
+            for w in re.findall(r"[A-Z]+(?![\dA-Z])|C?\d{3,4}[A-Z]{0,2}|/|or", bullet):
+                if w in ("/", "or"):
+                    beside = True
+                elif not re.search(r"\d", w):
+                    subject = [w] if subject and subject[-1] == "" else subject + [w]
+                else:
+                    one = (" ".join(x for x in subject if x) + " " + w, None, None)
+                    if beside:
+                        a["courses"][-1].append(one)
+                    else:
+                        a["courses"].append([one])
+                    subject, beside = subject + [""] if subject[-1] else subject, False
+        out["lists"].append(a)
+    return dict(out, total=ends(re.search(r"\. ([\d-]+) Total Units", foot).group(1)), degree=ends(re.search(r"Total Units \.+ (\d+)", foot).group(1)))
+
+
+READERS = {"los_angeles_pierce": los_angeles_pierce, "west_los_angeles": west_los_angeles}
 
 if __name__ == "__main__":
     sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))

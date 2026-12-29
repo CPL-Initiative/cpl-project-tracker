@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 19,
- "public": 16,
- "not_public": 3,
+ "records": 23,
+ "public": 19,
+ "not_public": 4,
  "refused": [],
- "with_outcomes": 19,
+ "with_outcomes": 23,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_13';",
  "replaces": {
   "los_angeles_pierce": [
@@ -292,8 +292,63 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Angeles Pierce College\" -f only=19182,19183,30477,32484,32520,32621,33055,33721,33773,35979,36027,36038,36587,41780,41935,42270,44232,45035,45479"
+  },
+  "west_los_angeles": {
+   "college": "West Los Angeles College",
+   "records": [
+    {
+     "control_number": "19432",
+     "title": "Liberal Arts & Sciences Behavioral & Social Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=126",
+     "outcomes": 3,
+     "sha256": "fa97b4e79c18b9c735f986ee52f5a25919fdf07d62b06545b70d4dd694b08534"
+    },
+    {
+     "control_number": "19434",
+     "title": "Liberal Arts & Science Math, Sciences & Computer Science",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=127",
+     "outcomes": 3,
+     "sha256": "aa43e7b80dc256c8f698b7b5edd73b185d84bc874e562ce77237a7d6808da8ab"
+    },
+    {
+     "control_number": "39510",
+     "title": "21st Century Employability Skills: Empathy and Adaptability",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=226",
+     "outcomes": 5,
+     "sha256": "ff718257f1a762656eb213f8eb6866284d69d7aa6ce95046d253fb8ca7a6f3c7"
+    },
+    {
+     "control_number": "46261",
+     "title": "Spanish for the Workplace Fundamentals",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=247",
+     "outcomes": 5,
+     "sha256": "b26c9a146918e8531d9a5eca3fbf66d29a8abf5c1edf33b0fb43ba8194ea1bf8"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"West Los Angeles College\" -f only=19432,19434,39510,46261"
   }
  },
- "at_or_over_public_line": 16,
+ "at_or_over_public_line": 19,
  "held_from_public_by_flag": 0
 }

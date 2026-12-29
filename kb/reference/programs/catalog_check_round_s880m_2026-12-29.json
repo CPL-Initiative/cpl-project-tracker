@@ -2,7 +2,7 @@
  "round": "catalog-check-s880m-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Los Angeles Pierce College (21) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Los Angeles Pierce College (21) and West Los Angeles College (17) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -19,13 +19,19 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Los Angeles Pierce College's 45035 held an empty read, which the batch replaces; its batch closes no other tracked row.",
+ "when_loaded": "Los Angeles Pierce College's 45035 held an empty read, which the batch replaces; its batch closes no other tracked row. West Los Angeles College's 46261 was held for a person because its earlier reading saw the course description alone; the batch files its record from the program's own section.",
  "colleges": {
   "Los Angeles Pierce College": {
    "slug": "los_angeles_pierce",
    "programs": 21,
    "catalog": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
    "index_read": "the catalog's list of degrees and certificates (PDF pp.36-38), its table of contents (PDF pp.4-6), the 208 program sections that print the state's control number, and its Cal-GETC pattern (PDF p.32); of the PDF's 363 pages the reader left out 26 that name staff or print an address, one of them (PDF p.153) among the program sections"
+  },
+  "West Los Angeles College": {
+   "slug": "west_los_angeles",
+   "programs": 17,
+   "catalog": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf",
+   "index_read": "the catalog's table of contents (PDF pp.4-5), its list of transfer degrees (PDF p.40), its list of credit programs (PDF pp.42-45), its list of noncredit programs (PDF pp.224-225), its page of career and academic pathways (PDF p.59), and the program sections, which print 227 of the state's control numbers; of the PDF's 358 pages the reader left out 34 that name staff or print an address, one of them (PDF p.46) the first page of an earlier list of noncredit programs"
   }
  },
  "reads": [
@@ -37,26 +43,35 @@
    "sha256": "cf26b05bb8e5e72b",
    "pages": 337,
    "how": "The 2026-2027 catalog's PDF, every page but the 26 that name staff or print an address."
+  },
+  {
+   "run": "52608072813",
+   "plan": "kb/college_reads/west_los_angeles_missing_programs_s880.json",
+   "college": "West Los Angeles College",
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf",
+   "sha256": "f3322f53c0287d9a",
+   "pages": 324,
+   "how": "The 2026-2027 catalog's PDF, every page but the 34 that name staff or print an address."
   }
  ],
  "totals": {
-  "programs": 21,
+  "programs": 38,
   "answers": {
-   "a": 19,
+   "a": 23,
    "b": 1,
-   "c": 1
+   "c": 14
   },
   "verdicts": {
-   "CLOSE": 3,
-   "EXACT": 16,
-   "NOT LISTED": 2
+   "CLOSE": 4,
+   "EXACT": 19,
+   "NOT LISTED": 15
   },
   "letters": {
-   "D": 2,
-   "R": 3,
-   "none": 16
+   "D": 15,
+   "R": 4,
+   "none": 19
   },
-  "records_filed": 19,
+  "records_filed": 23,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -78,6 +93,26 @@
      "none": 16
     },
     "records_filed": 19,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "West Los Angeles College": {
+    "programs": 17,
+    "answers": {
+     "a": 4,
+     "c": 13
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 3,
+     "NOT LISTED": 13
+    },
+    "letters": {
+     "D": 13,
+     "R": 1,
+     "none": 3
+    },
+    "records_filed": 4,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -774,6 +809,574 @@
    "record": {
     "batch": "hand_filed_20261229_missing_13",
     "file": "kb/program_requirements_college/los_angeles_pierce/records/45479.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19432",
+   "title": "Liberal Arts & Sciences Behavioral & Social Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    5,
+    41,
+    126
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=126",
+   "evidence": "The catalog prints the program under its own title and award, 'LIBERAL ARTS & SCIENCES: BEHAVIORAL & SOCIAL SCIENCES (AA)' (PDF p.126), with the state's own number, W019432, and its table of contents names it on PDF p.5. The state lists no course to compare. The page asks for 'Total Units 60'; the catalog's rule for every A.A. degree, a minimum of 60 units, prints on PDF p.41.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/west_los_angeles/records/19432.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19434",
+   "title": "Liberal Arts & Science Math, Sciences & Computer Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    5,
+    41,
+    127
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=127",
+   "evidence": "The catalog prints the program under another title, 'LIBERAL ARTS & SCIENCES: MATH, SCIENCE & COMPUTER SCIENCE (AA)' (PDF p.127), with the state's own number, W019434; its table of contents names it so too (PDF p.5). The state lists no course to compare. The page asks for 'Total Units 60'; the catalog's rule for every A.A. degree, a minimum of 60 units, prints on PDF p.41.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "LIBERAL ARTS & SCIENCES: MATH, SCIENCE & COMPUTER SCIENCE",
+   "catalog_heading": "LIBERAL ARTS & SCIENCES: MATH, SCIENCE & COMPUTER SCIENCE (AA)",
+   "our_title": "Liberal Arts & Science Math, Sciences & Computer Science",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/west_los_angeles/records/19434.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19524",
+   "title": "Business Application & Database Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Business Application & Database Management' among its certificates of achievement. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 11 of the 13 active courses the state lists.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19526",
+   "title": "Web Support & Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Web Support & Administration' among its certificates of achievement. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 13 of the 14 active courses the state lists.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19847",
+   "title": "Computer Web Support & Database Administration",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Computer Web Support and Database Administration' among its certificates of achievement, the state's 'Computer Web Support & Database Administration'. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 15 of the 17 active courses the state lists.",
+   "state_courses": {
+    "listed": 18,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19848",
+   "title": "Computer Web Support & Database Administration",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Computer Web Support and Database Administration' among its associate degrees, the state's 'Computer Web Support & Database Administration'. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 14 of the 16 active courses the state lists.",
+   "state_courses": {
+    "listed": 17,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "35058",
+   "title": "International Area Studies - Africa",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59,
+    113
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'International Area Studies - Africa, Asia, Latin America, or Middle East' among its associate degrees, the state's 'International Area Studies - Africa' with them. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 7 of the 8 active courses the state lists. The nearest printed program is Global Studies (A.A.-T Degree, 42249, PDF p.113), which prints 7 of them and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "42249",
+    "title": "Global Studies",
+    "award": "A.A.-T",
+    "page": 113,
+    "shared_courses": 7,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "35064",
+   "title": "International Area Studies - Middle East",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59,
+    113
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'International Area Studies - Africa, Asia, Latin America, or Middle East' among its associate degrees, the state's 'International Area Studies - Middle East' with them. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print all 7 active courses the state lists. The nearest printed program is Global Studies (A.A.-T Degree, 42249, PDF p.113), which prints 7 of them and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "42249",
+    "title": "Global Studies",
+    "award": "A.A.-T",
+    "page": 113,
+    "shared_courses": 7,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "35079",
+   "title": "International Area Studies - Latin America",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59,
+    113
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'International Area Studies - Africa, Asia, Latin America, or Middle East' among its associate degrees, the state's 'International Area Studies - Latin America' with them. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print all 8 active courses the state lists. The nearest printed program is Global Studies (A.A.-T Degree, 42249, PDF p.113), which prints 7 of them and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "42249",
+    "title": "Global Studies",
+    "award": "A.A.-T",
+    "page": 113,
+    "shared_courses": 7,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "35203",
+   "title": "International Area Studies - Asia",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'International Area Studies - Africa, Asia, Latin America, or Middle East' among its associate degrees, the state's 'International Area Studies - Asia' with them. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "36683",
+   "title": "Pre-Algebra Fundamentals",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    224,
+    225,
+    252,
+    253
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=224",
+   "evidence": "The catalog's list of noncredit programs (PDF pp.224-225) names eight certificates in academic preparation, 'Liberal Arts Math Preparation' and 'STEM Math Preparation' with them, and no 'Pre-Algebra Fundamentals'. The courses BSICSKL 058CE and BSICSKL 059CE still print in its course descriptions (PDF pp.252-253); no certificate asks for them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "36685",
+   "title": "Arithmetic Fundamentals",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    224,
+    225,
+    252
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=224",
+   "evidence": "The catalog's list of noncredit programs (PDF pp.224-225) names eight certificates in academic preparation, 'Liberal Arts Math Preparation' and 'STEM Math Preparation' with them, and no 'Arithmetic Fundamentals'. The courses BSICSKL 056CE and BSICSKL 057CE still print in its course descriptions (PDF p.252); no certificate asks for them.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "38647",
+   "title": "Mobile Application Development Essentials",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Mobile Application Development Essentials' among its certificates of achievement. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 1 of the 2 active courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "39510",
+   "title": "21st Century Employability Skills: Empathy and Adaptability",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    224,
+    226,
+    227
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=226",
+   "evidence": "The catalog prints the program under its own title and award, '21ST CENTURY EMPLOYABILITY SKILLS: EMPATHY & ADAPTABILITY (CN)' (PDF pp.226-227), with the state's own number, W039510, and its list of noncredit programs names it on PDF p.224. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/west_los_angeles/records/39510.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "40106",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    40,
+    42,
+    43,
+    44,
+    45
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=40",
+   "evidence": "The catalog's list of 31 transfer degrees (PDF p.40) names no 'Environmental Science', and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print all 12 courses the state lists. The contents name one program in the field, Climate Change and Environmental Studies (A.A.).",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "43074",
+   "title": "Interactive Design II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59,
+    122
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Interactive Design II' among its certificates of achievement. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 6 of the 10 active courses the state lists. The nearest printed program is Interactive Design I (Certificate of Achievement, 43067, PDF p.122), which prints 6 of them and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "43067",
+    "title": "Interactive Design I",
+    "award": "Certificate of Achievement",
+    "page": 122,
+    "shared_courses": 6,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "46261",
+   "title": "Spanish for the Workplace Fundamentals",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    225,
+    247,
+    248
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=247",
+   "evidence": "The catalog prints the program under its own title and award, 'SPANISH FOR THE WORKPLACE FUNDAMENTALS (CN)' (PDF pp.247-248), with the state's own number, W046261, and its list of noncredit programs names it on PDF p.225. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/west_los_angeles/records/46261.json",
     "confidence": 90
    }
   }
