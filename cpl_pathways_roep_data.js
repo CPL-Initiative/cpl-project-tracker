@@ -1,23 +1,23 @@
 window.CPL_PATHWAYS_ROEP = {
  "_generated_by": "kb/_build_roep_display.py",
  "_note": "Each harvested program's catalog record and its display facts: CPL in three kinds per course, the up-to figure, the gaps and the map's status. The same facts sit in program_requirement_records.display, where Sierra reads them; both carry this build stamp. Do not edit; rerun the builder.",
- "build": "c62bd9b033cb",
+ "build": "140a55451d35",
  "built": "2026-11-13",
  "inputs": {
   "records": 20061,
   "map_read_at": "2026-11-13",
   "registry_read_at": "2026-11-13",
   "articulations": "2026-09-03T20:19:16Z",
-  "adoption": "2026-12-28T18:55:07Z",
-  "credit_version": "pairs v1 (COCI 2026-05-21); exhibits 2026-12-28T18:42:40",
+  "adoption": "2026-12-29T01:47:33Z",
+  "credit_version": "pairs v1 (COCI 2026-05-21); exhibits 2026-12-29T01:24:24",
   "credit_version_counts": {
    "exhibit_rows_unresolved": 4943,
    "pairs_skipped_title_differs": {
     "description_exact": 8
    }
   },
-  "memberships": "2026-12-28 18:47",
-  "cer": "2026-12-28T18:48:27+00:00"
+  "memberships": "2026-12-29 01:41",
+  "cer": "2026-12-29T01:41:49+00:00"
  },
  "definitions": {
   "here": "Articulated here: the college has articulated CPL to this course. MAP holds a credit recommendation for it at this college (military, industry or exam credit), or MAP's articulated-exhibit feed names the course at this college.",
@@ -287,7 +287,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -877,7 +877,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -2395,7 +2395,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -3311,7 +3311,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -4406,7 +4406,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -5317,7 +5317,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -6228,7 +6228,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -7810,7 +7810,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -8357,7 +8357,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -9802,7 +9802,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -11077,7 +11077,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -11815,7 +11815,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -12185,7 +12185,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -12525,7 +12525,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -14465,7 +14465,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -14833,7 +14833,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -15609,7 +15609,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -17291,7 +17291,7 @@ window.CPL_PATHWAYS_ROEP = {
       }
      ]
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -17904,12 +17904,13 @@ window.CPL_PATHWAYS_ROEP = {
       ],
       "adopt": {
        "credentials_n": 5,
-       "colleges_n": 3,
+       "colleges_n": 4,
        "credentials": [
         {
          "credential": "AWS Certified Cloud Practitioner",
          "colleges": [
           "City College of San Francisco",
+          "Long Beach City College",
           "Los Angeles Mission College",
           "Santa Ana College"
          ]
@@ -18123,7 +18124,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -19196,7 +19197,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -19354,7 +19355,7 @@ window.CPL_PATHWAYS_ROEP = {
     "counts": {
      "courses": 11,
      "here": 8,
-     "adopt": 6,
+     "adopt": 7,
      "consider": 0
     },
     "courses": {
@@ -19886,6 +19887,18 @@ window.CPL_PATHWAYS_ROEP = {
          "recs_n": 1
         }
        ]
+      },
+      "adopt": {
+       "credentials_n": 1,
+       "colleges_n": 1,
+       "credentials": [
+        {
+         "credential": "California Real Estate Salesperson License",
+         "colleges": [
+          "City College of San Francisco"
+         ]
+        }
+       ]
       }
      },
      "REAL ES 021": {
@@ -19997,7 +20010,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   },
@@ -20182,7 +20195,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "c62bd9b033cb",
+    "build": "140a55451d35",
     "built": "2026-11-13"
    }
   }
