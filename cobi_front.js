@@ -161,7 +161,7 @@
     F + ".cfr-to{color:var(--front-soft);font-size:1rem;line-height:1.4}html.cfr-on .cfr-yr{grid-column:1/-1;margin-top:12px!important;font-weight:600}",
     /* the colleges */
     F + ".cfr-range{position:absolute;left:0;right:0;top:112px;bottom:0;touch-action:pan-y}html.cfr-on .cfr-range svg{position:absolute;inset:0;display:block;width:100%;height:100%}" + H + " .cfr-range:focus-visible{outline-offset:-6px}",
-    F + ".cfr-ridge{transition:opacity .5s}html.cfr-on .cfr-tp{fill:none;stroke:var(--front-contour);stroke-width:.8;stroke-opacity:.3;stroke-linejoin:round}html.cfr-on .cfr-pick{fill:none;stroke:var(--on-seal-blue);stroke-width:2.4;stroke-linejoin:round}",
+    F + ".cfr-ridge{stroke-opacity:.3;transition:opacity .5s,fill-opacity .25s,stroke-opacity .25s}html.cfr-on .cfr-tp{fill:none;stroke:var(--front-contour);stroke-width:.8;stroke-linejoin:round}html.cfr-on .cfr-pick{fill:none;stroke:var(--on-seal-blue);stroke-width:2.4;stroke-linejoin:round}",
     F + ".cfr-rise{transform-box:view-box;transform-origin:0 100%;transition:transform 1.8s cubic-bezier(.3,.7,.2,1)}html.cfr-on[data-cfr-year] .cfr-rise{transform:scaleY(1.2)}",
     ["s", "a", "t"].map(function (k) { return "html.cfr-on[data-cfr-ridge=" + k + "] .cfr-ridge:not(.cfr-ridge-" + k + "){opacity:.3}"; }).join(""),
     F + ".cfr-tag{position:absolute;margin:0;padding-bottom:9px;transform:translate(-50%,-100%);color:var(--on-seal-blue);font-size:.9375rem;line-height:1.2;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .5s;" + HALO + "}html.cfr-on[data-cfr-year] .cfr-tag{opacity:0}",
@@ -176,12 +176,13 @@
     F + ".cfr-measures{position:sticky;left:0;width:0;height:0}html.cfr-on .cfr-measure{position:absolute;left:var(--cfr-edge);margin:0;font-size:.875rem;line-height:18px;font-weight:600;white-space:nowrap;pointer-events:none}" + ["s", "a", "t"].map(function (k) { return "html.cfr-on[data-cfr-ridge=" + k + "] .cfr-measure-" + k + "{color:var(--front-sun)}"; }).join(""),
     F + ".cfr-range stop{transition:stop-color .7s}" + ["near", "mid", "far"].map(function (r, i) { return "html.cfr-on .cfr-ridge-" + "sat"[i] + "{--cfr-mark:var(--front-mark-" + r + ")}html.cfr-on[data-cfr-look~=bars] #cfr-m" + (i + 1) + " stop{stop-color:var(--front-mark-" + r + ")!important}"; }).join(""),
     F + ".cfr-zero{fill:" + mix("--on-seal-blue", 42) + "}html.cfr-on .cfr-thins{fill:var(--cfr-mark)!important;transition:fill .7s}@keyframes cfr-lands{from{fill:var(--cfr-mark)}}html.cfr-on .cfr-lands{animation:cfr-lands .7s}",
-    F + ".cfr-face{fill:var(--front-lit);fill-opacity:.34}html.cfr-on .cfr-ridge>:is(.cfr-tp,.cfr-face,[fill*=cfr-l]){transition:opacity .25s}html.cfr-on .cfr-moving .cfr-ridge>:is(.cfr-tp,.cfr-face,[fill*=cfr-l]){opacity:0}html.cfr-on .cfr-moving .cfr-name{opacity:.35}",
-    "@keyframes cfr-comes{from{opacity:0}}html.cfr-on .cfr-tags>.cfr-comes{animation:cfr-comes .45s .25s backwards}html.cfr-on .cfr-tags>.cfr-goes{opacity:0;transition:opacity .25s}html.cfr-on[data-cfr-look] .cfr-rise{transform:none;transition-duration:.7s}",
+    /* while the range moves, the ridge itself takes the light and the lines off its shapes, which hold their own color */
+    F + ".cfr-face{fill:" + mix("--front-lit", 34) + "}html.cfr-on .cfr-ridge>:is(rect,[fill*=cfr-m]){fill-opacity:1}html.cfr-on .cfr-moving .cfr-ridge{fill-opacity:0;stroke-opacity:0}html.cfr-on .cfr-moving svg{will-change:transform}html.cfr-on .cfr-moving .cfr-name{opacity:.35}",
+    "@keyframes cfr-comes{from{opacity:0}}html.cfr-on .cfr-tags>.cfr-comes{animation:cfr-comes .3s .2s backwards}html.cfr-on .cfr-moving .cfr-tags>.cfr-comes{animation-delay:.4s}html.cfr-on .cfr-tags>.cfr-goes{opacity:0;transition:opacity .25s}html.cfr-on[data-cfr-look] .cfr-rise{transform:none;transition-duration:.7s}",
     /* bars with their names under them need the height, and a narrow window swipes */
     "html.cfr-on[data-cfr-look='bars names'] .header{min-height:700px}" + F + ".cfr-swipes{overflow-x:scroll;overflow-y:hidden;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:" + mix("--on-seal-blue", 45) + " transparent}",
     "@media(max-width:900px){" + F + ".cfr-how{top:4px;justify-content:flex-start;gap:0 28px}" + F + ".cfr-veil::before{background:linear-gradient(180deg,transparent 34%,var(--front-sky-1) 46%,var(--front-sky-2))}}",
-    "@media(prefers-reduced-motion:reduce){" + F + ".cfr-veil::before," + F + ".cfr-veil::after," + F + ".cfr-range *{transition:none!important;animation:none!important}}@media print{" + F + ".cfr-how{display:none!important}}",
+    "@media(prefers-reduced-motion:reduce){" + F + ".cfr-veil::before," + F + ".cfr-veil::after," + F + ".cfr-range *{transition:none!important;animation:none!important}}@media print{" + F + ".cfr-how{display:none!important}html.cfr-on[data-cfr-look] .header{min-height:0}}",
     /* a view that is open: a short band, with the range still along its foot */
     IN + ".header{height:auto;min-height:216px;padding-bottom:66px}" + IN + ".cfr-lead," + IN + ".cfr-tag," + IN + ".cfr-tip," + IN + ".cfr-home{display:none}",
     IN + ".cfr-range{top:auto;height:66px;pointer-events:none}" + IN + ".cfr-veil{background:" + sky([["0", 0], ["40%", 0], ["100%", 2]]) + "}",
@@ -581,8 +582,8 @@
      as bars: three rows, one for each measure, each on its own zero line and its own even scale. */
   var peaks = [], colleges = [], L = null, at = -1, ridgeOn = null, look = { bars: false, names: false };   /* the look lasts while the page is open */
   var CAPS = ["Each mountain is a college, north to south.", "Each column is a college, by district."];
-  /* Each college's district by its full name. The rows on the page name fourteen of them otherwise, so those stand in only
-     until this list has come. */
+  /* Each college's district by its full name. The rows on the page name some of them otherwise, so those stand in only until
+     this list has come. */
   var DISTRICTS = "kb/reference/funding_college_map.json";
   function counted(v) { return typeof v === "number" && isFinite(v) && v > 0 ? v : null; }
   /* on the skyline a college keeps the whole place in its name: Napa Valley, never Napa. Only College and
@@ -766,7 +767,7 @@
      same shape all the way, with its light and its lines left out while it moves. A reader who asked for less motion has the
      new look at once. */
   var turning = 0, midway = null;
-  function halt() { if (turning) cancelAnimationFrame(turning); turning = 0; midway = null; }
+  function halt() { if (turning) { cancelAnimationFrame(turning); below.style.visibility = ""; } turning = 0; midway = null; }
   function show(bars, names) {
     if (!L || bars === look.bars && names === look.names) return;
     look = { bars: bars, names: names };
@@ -789,6 +790,8 @@
     if (was.swipes && !L.swipes) from.shapes.concat(from.names ? [from.names] : []).forEach(function (a) { a.forEach(function (v) { v[0] -= slid; }); });
     var to = places(), box = $(".cfr-tags", range), moves = JSON.stringify(from.shapes) !== JSON.stringify(to.shapes), stay = from.names && to.names, change = ".cfr-tag,.cfr-measures" + (stay ? "" : ",.cfr-name");
     range.classList.toggle("cfr-moving", moves);
+    /* the long table far below slows every picture of the move, so it is left out of them while it is out of the window */
+    if (below.getBoundingClientRect().top > window.innerHeight) below.style.visibility = "hidden";
     size();
     if (was.bars && !L.bars) drawRidges();   /* the mountains to come take the bars' places first */
     /* the ground changes color with the shapes on it, and thins into the zero line */

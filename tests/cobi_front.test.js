@@ -256,7 +256,9 @@ async function looks() {
   const m = await open({ files: { "kb/reference/funding_college_map.json": LIST } }), M = m.$(".cfr-range"), start = markup(m);
   let next = null; m.w.requestAnimationFrame = (f) => { next = f; return 1; }; m.w.cancelAnimationFrame = () => { next = null; };
   const tick = (t) => { const f = next; next = null; if (f) f(t); return !!next; }, near = (a, b, d) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= d);
+  const table = m.$("#cfr-colleges"); let top = 2700; table.getBoundingClientRect = () => ({ top });
   const from = shapes(m, "t"); how(m, "bars").click(); tick(1000);
+  const waits = table.style.visibility;
   const first = shapes(m, "t");
   check("I ⭐ the mountains themselves become the bars: the same shapes, from where they stood", first.every((a, i) => a.n === from[i].n && near(a.v, from[i].v, 0.11)) && M.classList.contains("cfr-moving"), first.length);
   tick(1350);
@@ -264,10 +266,13 @@ async function looks() {
   check("I ⭐ halfway they are between the two, narrower and on their way", mid.every((a, i) => a.n === from[i].n && wide(a) < wide(from[i]) && wide(a) > 9) && tick(1690) && M.classList.contains("cfr-moving"));
   const more = tick(1705);
   check("I ⭐ after seven tenths of a second they are the bars a calm reader has at once", !more && !M.classList.contains("cfr-moving") && M.querySelector("svg").innerHTML === alone && !m.$(".cfr-comes,.cfr-goes"));
-  how(m, "mountains").click(); tick(2000); tick(2200); how(m, "names").click(); tick(2300); tick(2500); how(m, "names").click(); how(m, "bars").click(); tick(2600); tick(2700); how(m, "mountains").click(); tick(3000); tick(3300);
+  const back = table.style.visibility; top = 300;
+  how(m, "mountains").click(); tick(2000); const seen = table.style.visibility; top = 2700;
+  tick(2200); how(m, "names").click(); tick(2300); tick(2500); how(m, "names").click(); how(m, "bars").click(); tick(2600); tick(2700); how(m, "mountains").click(); tick(3000); tick(3300);
   const settled = tick(3701);
   check("I ⭐ pressed again halfway it turns from where it is, and ends as today's view", !settled && markup(m) === start && !m.errors.length, m.errors.join(" | "));
   how(m, "bars").click(); tick(4000); tick(4200); M.focus(); press(m, "Home", M);
+  check("I the long table is out of the picture only while the range moves, and never where a reader can see it", waits === "hidden" && !back && !seen && !table.style.visibility, [waits, back, seen, table.style.visibility].join("|"));
   check("I an arrow key does not wait for it", !next && words(m.$(".cfr-tip b")) === BY_DISTRICT[0] && M.querySelector("svg").innerHTML.replace(/ d="[^"]*"(?=><\/path><\/g>$)/, "") === alone, words(m.$(".cfr-tip b")));
   m.close();
 
