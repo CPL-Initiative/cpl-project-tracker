@@ -3865,6 +3865,7 @@
       student: roepView.who === "public", reviewer: !!roepSession(), note: more.note || "", failed: more.failed || "",
       again: function () { openRoepProgram(page.host, page.prog); }, bare: !home, open: openStop, P: PARTS, said: sierraBeside,
       ask: function () { return askAbout(rec); }, toCollege: function () { goTo({ college: college }); }, toCredential: function (names) { return credentialDoor(college, names); },
+      classes: function (title) { var S = window.CPL_PATHWAYS_SCHOOL; return S ? S.near(title, college) : null; }, toClass: function (title, school) { goTo({ college: college, cred: title, school: school }); },
       others: roepPrograms().some(function (p) { var c = p.display && p.display.counts; return c && c.here > 0 && p.college === college; }) ? function () { goTo({ college: college, f: "here" }); } : null
     };
   }
@@ -3893,6 +3894,15 @@
     if (!k.bare) sierraBeside();
     sierraFloats();
     if (!held) writeAddress(true);
+    if (rec) askClasses();
+  }
+  // The classes near the college (cpl_pathways_school.js) land after its pathway is drawn, and the stops take them in.
+  var classesRead = null;
+  function askClasses() {
+    if (!classesRead) classesRead = new Promise(function (done) {
+      if (window.CPL_PATHWAYS_SCHOOL || !(window.CPL_TABS && window.CPL_TABS.loadScript)) done(); else window.CPL_TABS.loadScript("cpl_pathways_school.js", "CPL_PATHWAYS_SCHOOL", done);
+    }).then(function () { return window.CPL_PATHWAYS_SCHOOL && window.CPL_PATHWAYS_SCHOOL.load(); }).then(refreshWay);
+    return classesRead;
   }
   function redrawWay() { drawWay(page.host, page.prog, page.rec, page.more); }
   // A file that landed after the page was drawn changes the header, the stops and the fold of programs, and nothing a reader has open.
@@ -3916,7 +3926,7 @@
     if (late) { figures.then(landed); certs.then(landed); toRequest(rec.control_number).then(landed); }
     else figures.then(function (any) { if (any) landed(); });
     // An address can name a stop this pathway lacks: with every file in, the page is the program itself, and so is its address.
-    if (wayAt) Promise.all([figures, certs]).then(function () { if (mine() && wayAt && wayUp() && !wayPage().at()) { wayAt = ""; writeAddress(true); } });
+    if (wayAt) Promise.all([figures, certs, askClasses()]).then(function () { if (mine() && wayAt && wayUp() && !wayPage().at()) { wayAt = ""; writeAddress(true); } });
   }
 
   // ── Directory card renderer ───────────────────────────────────────────────
