@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 709 (Dec 30, 05:15Z)
+
+- **#5827's tests are green** (05:14Z); the merge sweep takes it. **A background job does the rest** (`bcmtyqold`, script `$S/door/after16.sh`): it waits for the merge, loads the 20 records at Alameda, Palomar and San Diego City one college at a time, then runs one display step and prints its result. Live before it: 20,533 records, none of the 20 there. **After it:** a live look (20,553 records, 0 without a display), one recount (`gh api -X POST $R/actions/workflows/harvest-gap-census.yml/dispatches -f ref=main`, look at its inputs first), one line to Sam. Nothing heavy near 06:12 to 06:17Z.
+- The 15 noncredit programs: 55 of 113 record tests done, none failed; the page file moved (its build mark), to be committed.
+
 ## NEWEST STATE, 708 (Dec 30, 05:09Z)
 
 - **Round 16's helper has reported and is done:** #5827 stays at `cc7132cf38`; 19 test files and `check_generated.sh` pass; three flagged records at 60 for a person: Alameda 40310 (a noncredit entry with credit courses), Palomar 08927 (named only inside the certificate's entry) and 22525 (matched by elimination).
