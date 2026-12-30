@@ -669,7 +669,7 @@
     now.sheet = el("div", "cplpy-sheet", [now.have, now.path, now.split]);
     box.appendChild(now.sheet);
     paintMain(); paintSide(); paintHave();
-    var checks = k.rec && k.reviewer ? review(k) : null;
+    var checks = k.rec && !k.student ? review(k) : null;
     if (checks) box.appendChild(checks);
     var bar = el("div", "cplpw-gbar-host");
     box.appendChild(bar);
@@ -926,6 +926,7 @@
     now.certs.hidden = now.certList.hidden = true;
     add(h2(stopTitle(p, head0(k))), now.beside, big(bigWords(rec, hand)), k.P.equivalent(rec), now.certs);
     blocks.forEach(function (x) {
+      if (x.block && x.block.kind === "state_list") { add(h3(blockWords(x.block, unit)), quiet("Not matched with the catalog yet."), cards(k, x.block)); return; }
       if (x.block) { if ((x.block.courses || []).length || blocks.length < 2) add(h3(blockWords(x.block, unit)), cards(k, x.block)); else add(h3(blockWords(x.block, unit))); return; }
       var names = laneWords(x.lanes), row = el("div", "cplpy-pick", [h3(groupWords(x.group, x.lanes.length))]), box = el("div"), id = rec.college + "|" + rec.control_number + "|" + x.group;
       row.setAttribute("role", "group"); row.setAttribute("aria-label", tidy(x.group));
@@ -966,9 +967,20 @@
     return b.rule === "choose_units" && b.minimum > 0 ? "Choose " + atLeast(b.minimum, st, unit) + "." : b.rule === "choose_courses" ? "Choose " + many(b.minimum || 1, "course") + (units ? ", " + units : "") + "."
       : b.rule === "recommended" ? "Recommended, not required." : units ? upper(units) + "." : "";
   }
+  // A state list can run to hundreds (Citrus's Cal-GETC, 235): its first 24 show, and one press shows the rest.
+  var STATE_FIRST = 24;
   function cards(k, b) {
-    var C = window.CPL_PATHWAYS_CERTS, t = C && kit();
-    return el("ul", "cplpy-cards", (b.courses || []).map(function (c) { var li = k.P.tile(k.rec, c, b); li._row = c; if (C) C.card(t, li, c.code); return li; }));
+    var C = window.CPL_PATHWAYS_CERTS, t = C && kit(), all = b.courses || [], rest = b.kind === "state_list" ? all.slice(STATE_FIRST) : [];
+    function card(c) { var li = k.P.tile(k.rec, c, b); li._row = c; if (C) C.card(t, li, c.code); return li; }
+    var ul = el("ul", "cplpy-cards", all.slice(0, all.length - rest.length).map(card));
+    if (!rest.length) return ul;
+    var more = F.word("All " + all.length + " courses", function () {
+      rest.forEach(function (c) { ul.appendChild(card(c)); });
+      var next = ul.children[STATE_FIRST].querySelector("button, a");
+      more.parentNode.removeChild(more);
+      if (next) next.focus({ preventScroll: true });
+    });
+    return el("div", null, [ul, more]);
   }
   // The other programs at this stop, as words; the one on screen is marked.
   function siblings(k, s) {
@@ -1001,16 +1013,16 @@
     var x = spare(k), h = k.hand.stops.associate || {}, on = blocksOf(k.rec).filter(function (b) { return b.group; })[0];
     now.geNote.textContent = (h.ge || "") + (x ? " The " + (on ? laneWords(on.lanes)[laneOf(k.rec, on.group, on.lanes)] + " option" : "degree") + " also takes " + amount(x, null, "elective units") + " to reach " + k.hand.total + "." : "");
   }
-  /* A record the list marks low says so here too, its bar and what its checks found, as its row in a search does (Sam,
-     2026-11-28 and 2026-12-28). */
+  /* A record the list marks low says so here too (Sam, 2026-11-28 and 2026-12-28): its bar, and what its checks found is
+     the college's to read, never the student's (Sam, 2026-12-30). */
   function lowLine(k) {
-    var low = k.rec.low, says = low ? low.says.join(" ") : "";
-    return low ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(low.bar), says ? ". " + says : "."]) : null;
+    return k.rec.low ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(k.rec.low.bar), ". "].concat(k.student ? "Still being matched with the catalog." : [checkWord(), "."])) : null;
   }
+  function checkWord() { return F.word("Catalog check", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }); }
   function source(k) {
     var rec = k.rec, c = (rec.display && rec.display.checks) || {}, bar = c.confidence_bar && typeof c.confidence_bar.value === "number" ? c.confidence_bar.value : null, year = (rec.catalog_year ? rec.catalog_year.replace("-", "–") + " " : "") + "catalog";
     return el("p", "cplpf-quiet cplpy-source", ["From the ", /^https:\/\//.test(rec.source_url || "") ? out(rec.source_url, year) : year, ", control number " + rec.control_number + ". ",
-      el("span", "cplpw-rstatus", c.checked ? "Checked record" : bar != null && !rec.low ? "Confidence " + bar + " of 100" : ""), c.checked || bar != null && !rec.low ? ". " : "", "Confirm your plan with a counselor."]);
+      el("span", "cplpw-rstatus", bar != null && !rec.low ? "Confidence " + bar + " of 100" : ""), bar != null && !rec.low ? ". " : "", "Confirm your plan with a counselor."]);
   }
   function fold(words, body, open, toggled) {
     var d = el("details", "cplpy-fold", [el("summary", null, words), body]);
@@ -1077,8 +1089,7 @@
     who = opens(F.word("CPL coordinator", function () { contact(k, who, "coordinator"); }));
     add(h3("The record"), quiet(!p.counted ? "Credit not counted yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses") : p.here ? p.here + " of " + p.courses + " courses" : "None of the " + p.courses + " courses")
       + (p.here === 1 || p.courses === 1 ? " has" : " have") + " credit in MAP."),
-      words([k.reviewer ? F.word("Record checks", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }) : null,
-        mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
+      words([checkWord(), mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
   }
   function mapWord(rec) {
     var m = rec.display.map || {};
@@ -1218,11 +1229,12 @@
     paintHave();
   }
 
-  /* ── The record checks, for a signed-in reviewer, below the public part ── */
+  /* ── The catalog check, for the college, below the page's own part (Sam, 2026-12-30). Our own list of what a college
+     has still to confirm shows to a signed-in reviewer alone. ── */
   function review(k) {
-    var h = el("h3", "cplpf-h2", "Record checks, for signed-in reviewers"), sec = el("section", "cplpf-box cplpy-review", [h, k.P.checks(k.rec)]);
+    var h = el("h3", "cplpf-h2", "Catalog check"), sec = el("section", "cplpf-box cplpy-review", [h, k.P.checks(k.rec, k.reviewer)]);
     h.tabIndex = -1;
-    if (k.entry && k.hand) {
+    if (k.reviewer && k.entry && k.hand) {
       var to = facts2(k.entry, "confirm");
       if (to.firstChild) { sec.appendChild(el("h4", "cplpf-h3", "To confirm with the college")); sec.appendChild(to); }
     }

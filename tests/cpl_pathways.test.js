@@ -618,13 +618,14 @@ check("boot lazy-loads the current-course catalog", /loadScript\("cpl_coci_cours
   check("the select lists each pathway's college", ["Cerritos College", "Foothill College", "Crafton Hills"].every(c => Array.from(col.options).some(o => o.value === c)));
   DRIVE.chooseCollege(w, root, "Foothill College");
   // Five cards: the Confirmed card is dropped, since a person's confirm is never a count on the front (Sam, 2026-11-30,
-  // call 3; S758). The List keeps its Confirmed filter as provenance.
+  // call 3; S758). Since 2026-12-30 the List says how sure the reading is (Confidence), and filters by it, never by a person.
   check("a college shows its head, five figure cards (no Confirmed card) and its List",
     /Foothill College/.test(root.querySelector(".cplpw-h").textContent) && root.querySelectorAll(".cplpw-card").length === 5 &&
     DRIVE.listTitles(root).join("|") === "Respiratory Care");
   check("directory row carries current and adoptable CPL courses (1 here, 1 more by adoption)", (function () {
-    var tr = DRIVE.titleButtons(root)[0].closest("tr"); var t = tr ? tr.textContent : "";
-    return /Bachelor of Science/.test(t) && /Directory/.test(t);
+    var tr = DRIVE.titleButtons(root)[0].closest("tr"), at = {};
+    Array.from(tr.closest("table").querySelectorAll("thead th")).forEach(function (th, i) { at[th.textContent] = (tr.children[i] || {}).textContent; });
+    return at["Award"] === "Bachelor of Science" && at["CPL here"] === "1" && at["Could adopt"] === "1" && at["Confidence"] === "";   // no record read, so no score
   })());
   DRIVE.openPathway(w, root, null, "Respiratory Care");
   const text = root.textContent;

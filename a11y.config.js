@@ -540,6 +540,20 @@ async function seedChips(page, theme, what) {
   await page.waitForTimeout(400);
 }
 
+/* What adult schools and noncredit programs teach toward, on a college's credentials (cpl_pathways_taught.js): the Adult
+   ed filter, and the programs of a certification no college gives credit for, beside the list. Both files are the site's. */
+const CPLPW_TAUGHT = cplpwCollege("Cerritos College", "credentials/adult-ed");
+async function seedTaught(page, theme) {
+  await cplpwAt(page, CPLPW_TAUGHT);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, "#cplpwc-host .cplpt-label:visible");
+  await closeGreeting(page);
+  // The label under the credential's name on a phone, the one in its column otherwise.
+  await page.evaluate(() => Array.from(document.querySelectorAll("#cplpwc-host .cplpt-label")).find((b) => /^Medical assistant/.test(b.dataset.of) && b.offsetParent).click());
+  await cplpwDrawn(page, "#cplpwc-panel table tbody tr");
+  await page.waitForTimeout(400);
+}
+
 /* Request Adopt beside a program's page, and Request recorded, the page after it (cpl_pathways_sent.js), as a college
    reads them. at: the program and the course, one with a single exhibit or one with several and their details shown. sent:
    on to the page after. The form's send is stood in for before anything is pressed, so no request is made. */
@@ -600,9 +614,10 @@ async function seedRoepCerts(page, theme) {
 
 // CPL Pathways' catalog records as the table serves them (Sheet 65 card 2, S367). The
 // sweep aborts the table reads, so the seed hands the tab the list it would have read
-// (the pilot's programs, an unchecked record with a long title, and one record no read
-// has fetched) through the tab's own landing path, then opens one of the two:
-//   "unchecked"  the record read from the table, marked Not yet confirmed;
+// (the pilot's programs, a record with a long title and a low confidence, and one record no
+// read has fetched) through the tab's own landing path, then opens one of the two:
+//   "low"        the record as a college sees it, with its catalog check: the measures, a
+//                difference of 60 courses in a fold, one of each other kind, and the notes;
 //   "failed"     a record whose read fails (the sweep aborts it), which says so.
 async function seedRoepTable(page, theme, which) {
   await cplpwAt(page, "cpl-pathways/programs");
@@ -617,16 +632,22 @@ async function seedRoepTable(page, theme, which) {
     const file = (window.CPL_PATHWAYS_ROEP || {}).programs || [];
     const base = file.find((p) => /Field Ironworkers/.test(p.title)) || file[0];
     const lbcc = { college: "Long Beach City College", control_number: "37305",
-      program_title: "Ironworking Technology: Reinforcing and Structural Field Practice", award: "Certificate of Achievement", checked: false };
-    const unread = { college: "Norco College", control_number: "90001", program_title: "A Record No Read Has Fetched", award: "A.S. Degree", checked: false };
+      program_title: "Ironworking Technology: Reinforcing and Structural Field Practice", award: "Certificate of Achievement", bar: 9, low: { bar: 9, says: ["The page prints none of the courses the state lists."] } };
+    const unread = { college: "Norco College", control_number: "90001", program_title: "A Record No Read Has Fetched", award: "A.S. Degree" };
     R.index = [lbcc, unread].concat(file.map((p) => ({ college: p.college, control_number: p.control_number,
-      program_title: p.title, award: p.award, checked: !!(p.display && p.display.checks && p.display.checks.checked) })));
+      program_title: p.title, award: p.award, bar: 88 })));
     const disp = JSON.parse(JSON.stringify(base.display));
-    disp.checks = Object.assign({}, disp.checks, { checked: false });
+    const said = (text, coci) => ({ kind: "Catalog and state file differ", text, coci });
+    disp.checks = Object.assign({}, disp.checks, { coverage: { placed: 0, listed: 60 }, arithmetic: "incomplete", flags: [{ code: "text_truncated", words: "The page's text ran past the reader's limit, so the end of the program's section may be missing from the record." }],
+      confidence_bar: { value: 9, factors: { source: 100, catalog_year: 100, heading_match: 20, unit_arithmetic: 20, course_list_match: 10 } } });
+    disp.gaps = Array.from({ length: 60 }, (_, i) => said("The state's Program Course File lists IRON " + (100 + i) + "; the reader found it not in the text."))
+      .concat(said("The catalog prints WELD 41 for this program, and the state's Program Course File carries it there: the program points at WELD 41 CCC000123456, Inactive in COCI.", [{ code: "WELD 41", status: "Inactive", program_ccn: "CCC000123456", current_ccn: "CCC000654321" }]),
+        said("The catalog prints WELD 51, WELD 52 for this program; the state's Program Course File does not list them."),
+        { kind: "Reader's note", text: "The supplied text is cut off partway through the second list." });
     R.records[lbcc.college + "|" + lbcc.control_number] = { key: lbcc.college + "|" + lbcc.control_number, table: true,
       college: lbcc.college, control_number: lbcc.control_number, title: lbcc.program_title, award: lbcc.award,
       catalog_year: base.catalog_year, source_url: base.source_url, platform: "custom_html", measure: base.measure,
-      record: base.record, display: disp, checked: false };
+      record: base.record, display: disp };
     R.error = null;
     T._roepIndexLanded();
   }, which);
@@ -703,7 +724,7 @@ async function seedPathways(page, theme, what, view) {
   await closeGreeting(page);
   await page.evaluate((rows) => {
     const T = window.CPL_PATHWAYS_TAB, R = T._roepTable;
-    R.index = rows.map((r) => ({ college: r[0], control_number: r[1], program_title: r[2], award: r[3], checked: false, counts: { here: r[4], adopt: r[5], consider: r[6], courses: r[7] } }));
+    R.index = rows.map((r) => ({ college: r[0], control_number: r[1], program_title: r[2], award: r[3], counts: { here: r[4], adopt: r[5], consider: r[6], courses: r[7] } }));
     R.error = null; R.reading = false; R.counted = true;
     T._roepIndexLanded();
   }, PATHWAYS_SEED);
@@ -5421,6 +5442,23 @@ module.exports = {
     seed: (page) => seedChips(page, "dark", "course"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *", ".cplpyq-chip.far"],
   },
+  // A college's credentials that adult schools and noncredit programs teach toward, the programs beside them (2026-12-28).
+  "cpl-pathways-taught": {
+    file: "index.html",
+    title: "CPL Pathways: the credentials adult schools teach toward, one with its programs beside the list",
+    routes: [{ hash: CPLPW_TAUGHT, name: "taught" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedTaught(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-taught-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the credentials adult schools teach toward, one with its programs beside the list, dark",
+    routes: [{ hash: CPLPW_TAUGHT, name: "taught-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedTaught(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   // A course beside its program's page, Get credit below it, and the list to take along (2026-12-27).
   "cpl-pathways-course": {
     file: "index.html",
@@ -5554,10 +5592,10 @@ module.exports = {
   },
   "cpl-pathways-table": {
     file: "index.html",
-    title: "CPL Pathways: an unchecked record read from the table",
-    routes: [{ hash: cplpwCollege("Long Beach City College", "record/37305"), name: "table-unchecked" }],
+    title: "CPL Pathways: a record with low confidence, and its catalog check, as a college sees it",
+    routes: [{ hash: cplpwCollege("Long Beach City College", "record/37305"), name: "table-low" }],
     widths: [320, 390, 1440],
-    seed: (page) => seedRoepTable(page, "light", "unchecked"),
+    seed: (page) => seedRoepTable(page, "light", "low"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-table-dark": {

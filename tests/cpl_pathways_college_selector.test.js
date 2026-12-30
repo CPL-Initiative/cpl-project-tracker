@@ -123,7 +123,7 @@ rw.CPL_PATHWAYS_TAB.activate();
 const rroot = rw.document.getElementById("cpl-pathways-root");
 DRIVE.chooseCollege(rw, rroot, "Cerritos College");
 const chips = rroot.querySelector("#cplpwl-filters").textContent;
-check("(g) a signed-in reviewer's List keeps Confirmed and Fails a check, with their counts", /Confirmed \(\d+\)/.test(chips) && /Fails a check \(\d+\)/.test(chips), chips);
+check("(g) a signed-in reviewer's List has Low confidence and Fails a check, with their counts, and no Confirmed (Sam, 2026-12-30)", /Low confidence \(\d+\)/.test(chips) && /Fails a check \(\d+\)/.test(chips) && !/Confirmed/.test(chips), chips);
 check("(g) and still no figure card counts a person's confirms", ![...rroot.querySelectorAll(".cplpw-card")].some((b) => /Confirmed/.test(b.textContent)));
 rw.close();
 

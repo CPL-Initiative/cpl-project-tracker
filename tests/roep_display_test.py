@@ -693,6 +693,21 @@ _known = sorted({t for t in _bare if (b.find_title(_titles, t) or {}).get("unifi
 check(len(_bare) > 0, "names: the page file still holds titles to look at")
 check(not _known, "names: no bare title on the page file has a common name waiting for it (got %s)" % _known[:3])
 
+# S881 (Sam, 2026-12-30, on Citrus College's Cal-GETC: "shouldn't we list the course cards from coci but note that they
+# aren't matched with the catalog yet?"): a record that holds no course shows the state's own list, as one block for display.
+_state = [{"code": "MATH 10"}, {"code": "MATH 2"}, {"code": "ART 100"}, {"code": "MATH-2"}, {"code": ""}, {}]
+_none = [{"name": "General Education", "rule": "all", "courses": []}]
+_drawn = b.state_blocks(_none, _state)
+check(len(_drawn) == 1 and [c["code"] for c in _drawn[0]["courses"]] == ["ART 100", "MATH 2", "MATH 10"],
+      "a record with no course takes the state's courses, each once, in catalog order (got %s)" % _drawn)
+check(_drawn[0]["kind"] == "state_list" and _drawn[0]["rule"] is None and all(c["units"] is None for c in _drawn[0]["courses"]),
+      "the state's block claims no rule and no catalog units")
+check(_none == [{"name": "General Education", "rule": "all", "courses": []}], "the filed record's blocks are left as they were")
+check(b.state_blocks([{"name": "Core", "courses": [{"code": "ART 1"}]}], _state) == [], "a record that holds a course keeps its own")
+check(b.state_blocks(_none, []) == [] and b.state_blocks([], None) == [], "a program the state lists no courses for shows none")
+_plan = b.plan(_none, lambda c: True, lambda c: 3.0, {})
+check(not _plan["cpl"], "no credit figure is worked out from a list that does not say what is required (got %s)" % _plan["cpl"])
+
 print("\n%d failure(s)" % len(fails))
 
 sys.exit(1 if fails else 0)
