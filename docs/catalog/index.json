@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 639,
+   "count": 640,
    "docs": [
     {
      "created": "2026-08-14",
@@ -8041,6 +8041,24 @@
      "title": "Methodology \u2014 Cosmetic relabel via a display-label map, not a stored-value rename",
      "type": "methodology",
      "updated": "2026-05-31"
+    },
+    {
+     "created": "2026-12-30",
+     "governs": [
+      "kb/_build_roep_display.py",
+      "kb/_course_list_additions.py"
+     ],
+     "path": "docs/kb-notes/methodology-count-what-a-change-takes-as-well-as-what-it-gives.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "verification",
+      "data",
+      "adoption"
+     ],
+     "title": "Methodology \u2014 count what a change takes as well as what it gives",
+     "type": "methodology",
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-07-10",
@@ -31987,5 +32005,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1786
+ "total": 1787
 }

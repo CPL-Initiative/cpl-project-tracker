@@ -78,3 +78,9 @@ One script, `cobi_front.js`, draws the new front over the old one behind a switc
 ## Ship checks
 
 Every view opens from the new menu and from its old address, signed out and signed in; every figure is read from data; the words over the sky pass contrast in light and dark; one column on a phone with no sideways scroll; reduced motion; keyboard and screen reader names; `npm run a11y`.
+
+## After the switch: names, bars and the wall (Sam, December 30, 8:00 AM PT)
+
+- **College names** and **Mountains / Bars** stand on the *See 2030* line and last only while the page is open ([#5882](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5882)). The bars stand in one row on one zero line ([#5884](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5884)): transcribed at the back and widest, applied, then students in front, so all three always show. They overlap and are never stacked. Units share one scale, so the pale bar against the brown one shows how much applied credit is transcribed; students have their own. The districts come from `kb/reference/funding_college_map.json`, never from `college_lookup.js`, which names ten of them wrong.
+- **The bars look more uneven than the mountains** on purpose: the mountains keep small colleges in sight, the bars keep true proportion.
+- **What the wall shows** is one row of `cobi_nav` (kind `tab`, key `front-page`, the views in `orgs`), written by the Admin tab's *Front page* card ([#5883](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5883)). A place outside a reader's menu is skipped, so the public front shows only what the public may open. With no row, or no answer in a second and a half, `WALL` in `cobi_front.js` hangs.

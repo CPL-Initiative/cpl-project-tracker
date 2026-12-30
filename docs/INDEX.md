@@ -77,12 +77,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 639 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 640 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 99 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 126 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 86 | [`catalog/reference.md`](catalog/reference.md) |
 | Session handoffs | 830 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1786** | |
+| **total** | **1787** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2026-12-30 UTC (Sky 880, a twenty-first checkpoint, full, that closes):** a printed common course number finds its card at every college, Sierra names the credit already on record, 44 more catalog records, the missing courses plan past its second step, and Sam's words on the SLO and PLO lists. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-30 UTC (Sky 880, a twentieth checkpoint, full, that saves):** 61 catalog records at 14 colleges, Sierra's count of colleges worked out in code, and 1,540 courses that programs name and our course list lacks. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-30 UTC (Sky 880, a nineteenth checkpoint, full, that saves):** 57 catalog records at eight colleges, 81 records checked against their pages, no program above its own total, Sierra's program search in 16 ms, a recount at a third of its cost. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-30 UTC (Sky 880, an eighteenth checkpoint, full, that saves):** the refresh that writes only what changed, proven on every college; 102 catalog records at 13 colleges and 47 read again; Sierra's exhibit search in 76 ms. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - **2026-12-29 (Sky 880, a sixteenth checkpoint, full, that saves):** College Collections and CPL Pathways in fewer words; letters a page broke made whole in 83 outcome lists; 59 records that look like another program's page found and in hand. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-29 (Sky 880, a fifteenth checkpoint, full, that saves):** a program page says what a credential earns; the Credential Catalog, the front page and the sign-in boxes in fewer words; 61 more catalog records; El Camino's 81 rows put right. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-29 (Sky 880, a fourteenth checkpoint, full, that saves):** the microcopy standard and its skill; CPL Pathways from a student's side; 3,352 outcome lists at 27 colleges without their own label; El Camino's outcomes; 41 more catalog records. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
-- **2026-12-29 (Sky 880, a thirteenth checkpoint, full, that saves):** outcomes stand on 71,607 of 88,735 courses after loads at thirteen more colleges, Santa Rosa and Cerritos last; 56 more catalog records are live, so 18,724 of 20,282 active programs hold one; 132 courses show the labeled outcomes of a college in their district; and the Exhibits list takes Sam's six changes, with past names that read as a record.
