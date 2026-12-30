@@ -1,0 +1,48 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Laney College's Cal-GETC certificate (45097), the fifth read of its 2026-2027 curriQunet catalog (catalog 10434). The fourth read (run 52634605496) names the Cal-GETC page's own number, 45003. This read prints that page with its links, the page whose words name a 'Cal-GETC course list', and the State University page's part. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Laney College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Cal-GETC"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getPage?catalogId=10434&id=45003",
+   "why": "California General Education Transfer Curriculum (Cal-GETC): the page, whole, with its links",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getPage?catalogId=10434&id=44581",
+   "why": "General Information: 'See Cal-GETC course list', with its links",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getPage?catalogId=10434&id=44586",
+   "why": "California State University Transfer: its one part",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getPage?catalogId=10434&id=44587",
+   "why": "California State University Transfer: the page under it, by the same step as its University of California twin",
+   "capture_view": true
+  }
+ ]
+}

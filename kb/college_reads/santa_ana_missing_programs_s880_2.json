@@ -1,0 +1,766 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Santa Ana College's 17 active programs with no catalog record, the second read of its 2026-2027 curriQunet catalog (catalog 28). The first read (run 52625305496) found that a department's number answers with one unnamed list and the count of its programs; this read asks each of those lists for its programs' names and numbers, then the sections that print a general education pattern, the high school diploma or an addendum. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Ana College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+   "why": "the 63 programs of the department numbered 34297, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34358",
+   "why": "the 4 programs of the department numbered 34298, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36501",
+   "why": "the 1 programs of the department numbered 35541, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34899",
+   "why": "the 12 programs of the department numbered 36100, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34900",
+   "why": "the 2 programs of the department numbered 36101, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34901",
+   "why": "the 2 programs of the department numbered 36102, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34902",
+   "why": "the 5 programs of the department numbered 36103, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34903",
+   "why": "the 16 programs of the department numbered 36104, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34906",
+   "why": "the 7 programs of the department numbered 36105, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34904",
+   "why": "the 2 programs of the department numbered 36106, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34905",
+   "why": "the 21 programs of the department numbered 36107, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34910",
+   "why": "the 2 programs of the department numbered 36108, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34907",
+   "why": "the 13 programs of the department numbered 36109, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34909",
+   "why": "the 3 programs of the department numbered 36110, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34908",
+   "why": "the 21 programs of the department numbered 36111, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34912",
+   "why": "the 4 programs of the department numbered 36113, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34914",
+   "why": "the 2 programs of the department numbered 36114, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34913",
+   "why": "the 8 programs of the department numbered 36115, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34915",
+   "why": "the 6 programs of the department numbered 36116, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34916",
+   "why": "the 12 programs of the department numbered 36117, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34917",
+   "why": "the 1 programs of the department numbered 36118, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34918",
+   "why": "the 2 programs of the department numbered 36119, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34919",
+   "why": "the 5 programs of the department numbered 36120, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34920",
+   "why": "the 14 programs of the department numbered 36121, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34926",
+   "why": "the 2 programs of the department numbered 36122, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34921",
+   "why": "the 2 programs of the department numbered 36123, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34922",
+   "why": "the 3 programs of the department numbered 36124, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34923",
+   "why": "the 10 programs of the department numbered 36125, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34924",
+   "why": "the 8 programs of the department numbered 36126, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34927",
+   "why": "the 2 programs of the department numbered 36127, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=35475",
+   "why": "the 2 programs of the department numbered 36128, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34930",
+   "why": "the 2 programs of the department numbered 36129, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34925",
+   "why": "the 8 programs of the department numbered 36130, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34928",
+   "why": "the 4 programs of the department numbered 36131, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34929",
+   "why": "the 5 programs of the department numbered 36132, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34931",
+   "why": "the 4 programs of the department numbered 36133, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34932",
+   "why": "the 7 programs of the department numbered 36134, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34933",
+   "why": "the 13 programs of the department numbered 36135, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34934",
+   "why": "the 3 programs of the department numbered 36136, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34935",
+   "why": "the 2 programs of the department numbered 36137, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34936",
+   "why": "the 2 programs of the department numbered 36138, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34938",
+   "why": "the 1 programs of the department numbered 36139, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34937",
+   "why": "the 3 programs of the department numbered 36140, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34939",
+   "why": "the 2 programs of the department numbered 36141, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34940",
+   "why": "the 7 programs of the department numbered 36142, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34941",
+   "why": "the 1 programs of the department numbered 36143, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34942",
+   "why": "the 3 programs of the department numbered 36144, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34943",
+   "why": "the 3 programs of the department numbered 36145, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34945",
+   "why": "the 2 programs of the department numbered 36146, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34944",
+   "why": "the 3 programs of the department numbered 36147, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34946",
+   "why": "the 2 programs of the department numbered 36148, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34947",
+   "why": "the 2 programs of the department numbered 36149, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34948",
+   "why": "the 2 programs of the department numbered 36150, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34360",
+   "why": "the 3 programs of the department numbered 36151, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34361",
+   "why": "the 1 programs of the department numbered 36152, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34359",
+   "why": "the 12 programs of the department numbered 36153, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34362",
+   "why": "the 6 programs of the department numbered 36154, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34366",
+   "why": "the 1 programs of the department numbered 36155, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34394",
+   "why": "the 3 programs of the department numbered 36174, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34330",
+   "why": "the 1 programs of the department numbered 36175, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34331",
+   "why": "the 6 programs of the department numbered 36283, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36462",
+   "why": "the 2 programs of the department numbered 36461, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34367",
+   "why": "the 38 programs of the department numbered 36163, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34364",
+   "why": "the 8 programs of the department numbered 36225, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34363",
+   "why": "the 16 programs of the department numbered 36226, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34365",
+   "why": "the 4 programs of the department numbered 36227, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36607",
+   "why": "Gen Ed: PLAN 1 | PLAN 2, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36646",
+   "why": "Begin a College Transfer, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36690",
+   "why": "Degree & Certificate Types, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36571",
+   "why": "School of Continuing Education, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36156",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36157",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36158",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36159",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36160",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36161",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36162",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36164",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36165",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36166",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36167",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36168",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36169",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36170",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36171",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36172",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=36173",
+   "why": "a department number beside known ones that no filed page stands in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36607/36607/36607",
+   "why": "Gen Ed: PLAN 1 | PLAN 2: the general education patterns (18115, 18116, 44846)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36646/36646/36646",
+   "why": "Begin a College Transfer: the general education patterns (18115, 18116, 44846)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36690/36690/36690",
+   "why": "Degree & Certificate Types",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36571/36571/36571",
+   "why": "School of Continuing Education: the high school diploma (31594)",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36805/36805/36805",
+   "why": "2026-2027 Addendum: programs added or changed after the catalog",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/34297/36269",
+   "why": "Cal-GETC certificate (44846), the entry the capture of December 3 found by title and award",
+   "cq_view": true,
+   "cq_catalog": 28
+  }
+ ]
+}

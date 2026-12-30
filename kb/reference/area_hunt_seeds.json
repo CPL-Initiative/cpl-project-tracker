@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 237,
+  "rows": 238,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 68,
-   "programs": 114,
+   "programs": 115,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -2358,7 +2358,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "S773n night run, the 13:12Z firing, 2026-12-04 (the second reader of #4179)"
+   "from": "S773n night run, the 13:12Z firing, 2026-12-04 (the second reader of #4179)",
+   "recheck_note": "S880, 2026-12-29 (round s880p): Santa Ana 04197 is answered from its 2026-27 catalog. It has a record, read from the entry that prints its number, in batch hand_filed_20261229_missing_14, which waits for its load."
   },
   {
    "area": "programs",
@@ -2656,7 +2657,7 @@
    ],
    "pillar": "Collect",
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
-   "recheck_note": "S880, 2026-12-29 (round s880j): Victor Valley's one is answered from its 2026-27 catalog. The college deactivated Basic Firefighter (38575) in 2024-2025, by its Teach Out page. Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 11 hold a live record (College of Marin 6, Pasadena City 2, Foothill 1, Santa Ana 1, Victor Valley 1)."
+   "recheck_note": "S880, 2026-12-29 (round s880p): Santa Ana's one is answered from its 2026-27 catalog. Science (04264) has a record, read from the two entries that print its number, in batch hand_filed_20261229_missing_14, which waits for its load. S880, 2026-12-29 (round s880j): Victor Valley's one is answered from its 2026-27 catalog. The college deactivated Basic Firefighter (38575) in 2024-2025, by its Teach Out page. Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 11 hold a live record (College of Marin 6, Pasadena City 2, Foothill 1, Santa Ana 1, Victor Valley 1)."
   },
   {
    "area": "programs",
@@ -4969,7 +4970,7 @@
    "from": "S803n night run, the 12:12Z firing of 2026-12-13",
    "found_on": "2026-12-13",
    "recheck_on": "2027-01-03",
-   "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 30793 and 42678 hold no live row. No second paid read of the same PDF window was sent."
+   "recheck_note": "S880, 2026-12-29: both programs now have a record read from the program's own section of the college's 2026-27 catalog PDF (30793 on pages 105 and 106; 42678 on pages 79 and 80, printed as Business Administration and held as a close match), in batch hand_filed_20261229_missing_14. The two empty reads left held_for_person/ with that batch. The row leaves once the batch is loaded with its receipt. The note before this one: S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 30793 and 42678 hold no live row. No second paid read of the same PDF window was sent."
   },
   {
    "area": "programs",
@@ -5902,7 +5903,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, the 07:12Z firing, 2026-12-16 (docs/session_821_handoff.md, Night run (S821n))",
-   "recheck_note": "S852, 2026-12-21 09:15Z: scripts/programs_ready_to_read.py reads 3 ready (census of 08:09Z; floor 25) and 30 waiting on a reader change, unchanged; no paid read. Thursday's first firing checks again. S872n, 2026-12-24 (the 11:12Z firing): scripts/programs_ready_to_read.py reads 3 ready (census of 2026-12-24 09:29Z; floor 25) and 30 waiting on a reader change, unchanged since Dec 21; no paid read. Thursday's rotation (06:12Z Dec 25) checks again."
+   "recheck_note": "S880, 2026-12-29 (round s880p): Santa Ana 32396 is answered from its 2026-27 catalog. It has a record, read from the entry that prints its number, in batch hand_filed_20261229_missing_14, which waits for its load. S852, 2026-12-21 09:15Z: scripts/programs_ready_to_read.py reads 3 ready (census of 08:09Z; floor 25) and 30 waiting on a reader change, unchanged; no paid read. Thursday's first firing checks again. S872n, 2026-12-24 (the 11:12Z firing): scripts/programs_ready_to_read.py reads 3 ready (census of 2026-12-24 09:29Z; floor 25) and 30 waiting on a reader change, unchanged since Dec 21; no paid read. Thursday's rotation (06:12Z Dec 25) checks again."
   },
   {
    "area": "courses",
@@ -7423,6 +7424,33 @@
     "Name a contact",
     "No source"
    ]
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-hartnell-31590-loader-title-rule-s880",
+   "key": "hunt-programs-hartnell-31590-loader-title-rule-s880",
+   "kind": "programs_held_for_person",
+   "college": "Hartnell College",
+   "pillar": "Collect",
+   "source": "kb/program_requirements_college/hartnell/held_for_person/31590.json, read from https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8; the rule is tab_names_another in kb/_program_requirements_college.py (wrong_tabs)",
+   "reason": "Hartnell's 2026-27 catalog prints the Respiratory Care Practitioner degree (31590, A.S.) as Respiratory Care, on a tab of its own, AS.RCP, and its record is read and waits in held_for_person/. The loader leaves a record from that tab out. Its title rule takes the tab for the bachelor's degree 44537, which is also named Respiratory Care and holds its record from its own tab, BS.RC. The rule compares titles alone; it does not look at the award, nor at the tab the other program was read from. What decides it: a rule that lets a program read a tab when its namesake has another award and a tab of its own, tried first on every college whose catalog has tabs, or a person who says the tab is not this program's.",
+   "examples": [
+    "31590 Respiratory Care Practitioner, A.S. Degree: tab AS.RCP, 'Respiratory Care', award 'AS - Associate in Science'",
+    "44537 Respiratory Care, B.S. Degree: tab BS.RC, 'Respiratory Care', its record is on file"
+   ],
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 1,
+    "what": "programs with no record at Hartnell College"
+   },
+   "leaves_when": "31590's record is filed and loaded with its receipt, or a person says the tab AS.RCP is another program's",
+   "actions": [
+    "Name a contact",
+    "No source"
+   ],
+   "from": "S880, round s880p (kb/reference/programs/catalog_check_round_s880p_2026-12-29.json)",
+   "found_on": "2026-12-29",
+   "recheck_on": "2027-01-05"
   },
   {
    "area": "programs",

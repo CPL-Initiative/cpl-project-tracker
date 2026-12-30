@@ -1288,7 +1288,7 @@
       apis: ["The API checklist", "The checklist section of the data dictionary: each API, whether a connection is needed, its status and evidence."] }[k];
     return { word: W[0], about: W[1], path: rp.path };
   }
-  /* Nothing left to pass on the live count: such a college has no list file, and the count itself answers for any program (S880: Allan Hancock, the first to get there). */
+  /* Nothing left to pass on the live count: such a college has no list file, and the count itself answers for any program (S880). */
   function allPass(c) { return (c.census_basis || {}).basis === "live" && c.census_gap === 0; }
   function PANE_OK(M, c, p) {
     if (!p || !own(PANES, p.k)) return false;

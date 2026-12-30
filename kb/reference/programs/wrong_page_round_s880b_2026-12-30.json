@@ -1,7 +1,7 @@
 {
  "round": "wrong-page-s880b-2026-12-30",
  "session": "S880",
- "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "ruling": "The ruling of 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
  "what": "The active COCI programs whose catalog record held the page of another program of their college, whose exact title is that page's heading, and which their college's 2026-2027 catalog does not print. Most are older transfer degrees whose page now prints the newer version. A new read emptied each record (kb/_program_records_read_again.py), and this file says why. Four Saddleback programs of the same batch, 04054, 22895, 22897 and 36224, are not repeated here: the round s880e already answers for them.",
  "answers": {
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -331,15 +331,19 @@
   },
   {
    "run": "52625394116",
-   "plan": [],
+   "plan": [
+    "kb/college_reads/hartnell_missing_programs_s880.json"
+   ],
    "college": "Hartnell College",
-   "how": "The first page of the list of programs, read for the missing records of pull request #5819, which holds the plan."
+   "how": "The first page of the list of programs."
   },
   {
    "run": "52629349792",
-   "plan": [],
+   "plan": [
+    "kb/college_reads/hartnell_missing_programs_s880_2.json"
+   ],
    "college": "Hartnell College",
-   "how": "The other five pages of the list, read for pull request #5819, which holds the plan."
+   "how": "The other five pages of the list."
   },
   {
    "run": "52625900573",

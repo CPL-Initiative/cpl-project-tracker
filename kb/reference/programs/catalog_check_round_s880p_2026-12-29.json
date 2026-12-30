@@ -1,0 +1,3854 @@
+{
+ "round": "catalog-check-s880p-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Cerro Coso Community College (18), Santa Ana College (17), Laney College (17) and Hartnell College (16) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed. The loader leaves Hartnell's 31590 out: held names its rule and the tracked row.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Cerro Coso's 42678 and 30793 were held for a person because their earlier readings took the pages of other programs and kept no courses; the batch files both from the programs' own sections (PDF pp.79-80 and 105-106), and the two held files leave. The college's site refuses this reader, so no addendum to the catalog was looked for; the catalog itself names none. Santa Ana's online entries print the state's own control number, so a program there is found by its number: eight of the nine records stand on such an entry, and 46057 on the PDF, which alone prints its number. Its Science degree is two entries under one number, one for each emphasis, and 04264 holds both. Laney College's catalog has no department named for media, so nine of its programs in video, audio and virtual production stand in no list. Its Cal-GETC certificate (45097) is in the catalog's page of certificates and degrees and in none of the departments' lists; its record holds the courses of the college's own form for 2026-2027, and the catalog prints no outcomes for it. Hartnell's Respiratory Care degree (31590) is printed and read, and the loader leaves its record out; held on its row says why. Hartnell's degree 'Agriculture With an Area of Emphasis' holds two numbers: 11803 has the whole degree and 12331 the area of Agricultural Production alone. Its A.A. in Spanish (19518) still stands in the catalog's list and prints no requirements, so it needs the college's word more than a new search.",
+ "colleges": {
+  "Cerro Coso Community College": {
+   "slug": "cerro_coso_community",
+   "programs": 18,
+   "catalog": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf",
+   "index_read": "the catalog's list of its 62 programs with their awards and units (PDF pp.71-73), its list of program locations (PDF pp.73-75), its program sections (PDF pp.75-128) and its index (PDF pp.207-211), in the copy a person filed on October 17, 2026 (kb/hand_filed_catalogs/cerro_coso_community.json), because the college's robots.txt refuses this reader; of the PDF's 212 pages the reader left out 8 that name staff or print an address, none of them a program page"
+  },
+  "Santa Ana College": {
+   "slug": "santa_ana",
+   "programs": 17,
+   "catalog": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog",
+   "index_read": "the 2026-2027 online catalog's lists of its 376 programs, one list for each of 65 subjects and two programs that stand beside them; the entries of the programs printed here, each with the state's own control number; its page of the Cal-GETC pattern; its addendum, which is an unfilled form; and the same catalog as one PDF of November 3, 2026, which prints the state's number of each program: 486 of its 506 pages, the other 20 being pages that name staff or print an address"
+  },
+  "Laney College": {
+   "slug": "laney",
+   "programs": 17,
+   "catalog": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+   "index_read": "the 2026-2027 online catalog's list of its 64 departments and each department's own list, 161 programs in all; its page of certificates and degrees, which alone names the Cal-GETC certificate; its supplement; its Cal-GETC page; and the college's Cal-GETC form for 2026-2027, which that page shows as two pictures"
+  },
+  "Hartnell College": {
+   "slug": "hartnell",
+   "programs": 16,
+   "catalog": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "index_read": "the 2026-2027 online catalog's list of its 108 programs, six pages; the pages of the programs that could match; its addendum, whose eight new programs are none of these; its page on the change to Cal-GETC; its page of the local general education pattern; and 81 pages of the catalog's PDF of 456"
+  }
+ },
+ "reads": [
+  {
+   "run": "52625305496",
+   "plan": "kb/college_reads/cerro_coso_community_missing_programs_s880.json",
+   "college": "Cerro Coso Community College",
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf",
+   "sha256": "fc55c1ef8098dcd0",
+   "pages": 204,
+   "how": "The 2026-2027 catalog's PDF, from the copy a person filed by hand, every page but the 8 that name staff or print an address. The college's own site was asked nothing."
+  },
+  {
+   "run": "52625305496",
+   "plan": "kb/college_reads/santa_ana_missing_programs_s880.json",
+   "college": "Santa Ana College",
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36085",
+   "sha256": "a33d795a6a4aca58",
+   "pages": 74,
+   "how": "74 pages: the college's list of its catalogs, the 2026-2027 catalog's parts by number, and five entries."
+  },
+  {
+   "run": "52629349792",
+   "plan": "kb/college_reads/santa_ana_missing_programs_s880_2.json",
+   "college": "Santa Ana College",
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+   "sha256": "f6da18a042ea6353",
+   "pages": 93,
+   "how": "93 pages: the programs of every subject, the Cal-GETC certificate's page, and five pages of the front matter, those on general education, transfer and degree requirements and the addendum among them."
+  },
+  {
+   "run": "52633155308",
+   "plan": "kb/college_reads/santa_ana_missing_programs_s880_3.json",
+   "college": "Santa Ana College",
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36014",
+   "sha256": "95e9d0484ea1deba",
+   "pages": 15,
+   "how": "15 pages: five lists of parts, and the ten pages of the entries of six more programs."
+  },
+  {
+   "run": "52635812006",
+   "plan": "kb/college_reads/santa_ana_missing_programs_s880_4.json",
+   "college": "Santa Ana College",
+   "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+   "sha256": "83d350ef6e556d08",
+   "pages": 486,
+   "how": "The catalog as one PDF, every page but the 20 that name staff or print an address."
+  },
+  {
+   "run": "52625394116",
+   "plan": "kb/college_reads/laney_missing_programs_s880.json",
+   "college": "Laney College",
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "sha256": "80519ab77f456e75",
+   "pages": 70,
+   "how": "70 pages: the college's list of its catalogs, the 2026-2027 catalog's list of 64 departments, and each department by number."
+  },
+  {
+   "run": "52629349792",
+   "plan": "kb/college_reads/laney_missing_programs_s880_2.json",
+   "college": "Laney College",
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44351",
+   "sha256": "6a604c9eea83e3a2",
+   "pages": 69,
+   "how": "69 pages: the programs of every department, and the catalog's supplement."
+  },
+  {
+   "run": "52633155308",
+   "plan": "kb/college_reads/laney_missing_programs_s880_3.json",
+   "college": "Laney College",
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44576",
+   "sha256": "8e57873b71256feb",
+   "pages": 9,
+   "how": "9 pages: the catalog's page of certificates and degrees, its Cal-GETC page, and its other pages on degrees and transfer."
+  },
+  {
+   "run": "52634605496",
+   "plan": "kb/college_reads/laney_missing_programs_s880_4.json",
+   "college": "Laney College",
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44580",
+   "sha256": "65b50520b2b47d1d",
+   "pages": 5,
+   "how": "5 answers of the catalog's own data, which name the part that holds the Cal-GETC page."
+  },
+  {
+   "run": "52635061851",
+   "plan": "kb/college_reads/laney_missing_programs_s880_5.json",
+   "college": "Laney College",
+   "url": "https://lan.curriqunet.com/Catalog/_getPage?catalogId=10434&id=44581",
+   "sha256": "5f7d0ab58fb1c476",
+   "pages": 4,
+   "how": "4 answers of the catalog's own data: the Cal-GETC page with the two pictures it holds."
+  },
+  {
+   "run": "52635607540",
+   "plan": "kb/college_reads/laney_missing_programs_s880_6.json",
+   "college": "Laney College",
+   "url": "https://laney.edu/hubfs/Laney%20College%20Cal-GETC%2026-27.pdf",
+   "sha256": "f71d46aee5fc7c7f",
+   "pages": 2,
+   "how": "The college's own Cal-GETC form for 2026-2027 as a PDF of text, its two pages. A web search named its address."
+  },
+  {
+   "run": "52625394116",
+   "plan": "kb/college_reads/hartnell_missing_programs_s880.json",
+   "college": "Hartnell College",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "sha256": "c682e0d3c20ede47",
+   "pages": 22,
+   "how": "22 pages: the first page of the catalog's list of programs, and the pages of the programs that could match."
+  },
+  {
+   "run": "52629349792",
+   "plan": "kb/college_reads/hartnell_missing_programs_s880_2.json",
+   "college": "Hartnell College",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+   "sha256": "befadbe7d0813963",
+   "pages": 88,
+   "how": "The other five pages of the list, the addendum, the page on the change to Cal-GETC, and 81 pages of the catalog's PDF."
+  },
+  {
+   "run": "52633155308",
+   "plan": "kb/college_reads/hartnell_missing_programs_s880_3.json",
+   "college": "Hartnell College",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/requirements-ipyf8",
+   "sha256": "4d3b237ed336ceea",
+   "pages": 2,
+   "how": "The two tabs of the page 'High School Equivalency'."
+  },
+  {
+   "run": "52634605496",
+   "plan": "kb/college_reads/hartnell_missing_programs_s880_4.json",
+   "college": "Hartnell College",
+   "url": "https://hartnell.catalog.prod.coursedog.com/generaleducation/local",
+   "sha256": "40cfbde1b6e2a718",
+   "pages": 1,
+   "how": "The page of the college's own general education pattern."
+  }
+ ],
+ "totals": {
+  "programs": 68,
+  "answers": {
+   "a": 23,
+   "b": 2,
+   "c": 43
+  },
+  "verdicts": {
+   "CLOSE": 5,
+   "EXACT": 18,
+   "NOT LISTED": 41,
+   "RETIRED": 4
+  },
+  "letters": {
+   "D": 41,
+   "R": 5,
+   "none": 22
+  },
+  "records_filed": 22,
+  "held_by_ruling": 1,
+  "found_page_empty": 0,
+  "colleges": {
+   "Cerro Coso Community College": {
+    "programs": 18,
+    "answers": {
+     "a": 10,
+     "c": 8
+    },
+    "verdicts": {
+     "CLOSE": 2,
+     "EXACT": 8,
+     "NOT LISTED": 8
+    },
+    "letters": {
+     "D": 8,
+     "R": 2,
+     "none": 8
+    },
+    "records_filed": 10,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Santa Ana College": {
+    "programs": 17,
+    "answers": {
+     "a": 9,
+     "c": 8
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 8,
+     "NOT LISTED": 6,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 6,
+     "R": 1,
+     "none": 10
+    },
+    "records_filed": 9,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Laney College": {
+    "programs": 17,
+    "answers": {
+     "a": 1,
+     "c": 16
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 16
+    },
+    "letters": {
+     "D": 16,
+     "none": 1
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Hartnell College": {
+    "programs": 16,
+    "answers": {
+     "a": 3,
+     "b": 2,
+     "c": 11
+    },
+    "verdicts": {
+     "CLOSE": 2,
+     "EXACT": 1,
+     "NOT LISTED": 11,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 11,
+     "R": 2,
+     "none": 3
+    },
+    "records_filed": 2,
+    "held_by_ruling": 1,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "01933",
+   "title": "Business Office Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=90",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=106",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+   "evidence": "The catalog's list of its 62 programs (PDF pp.71-73) names no 'Business Office Technology'. The words print once, as plain words in the Digital Media Marketing section: 'Those who work in business office technology' (PDF p.90). The nearest printed program is Medical Assisting (31855, A.S., PDF p.106), which prints 2 of the 20 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 20,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "nearest": {
+    "cn": "31855",
+    "title": "Medical Assisting",
+    "award": "A.S. Degree",
+    "page": 106,
+    "shared_courses": 2,
+    "listed_courses": 20
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "01957",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=64",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=121",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=122",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=121",
+   "evidence": "The catalog prints the program under its own title and award, 'Vocational Nursing Associate in Science Degree' (PDF p.121), and its list of 62 programs names it (PDF p.73). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/01957.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "18557",
+   "title": "Liberal Arts: Arts & Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=64",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=100",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=101",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=100",
+   "evidence": "The catalog prints the program under its own title and award, 'Liberal Arts: Arts & Humanities Associate in Arts Degree' (PDF p.100), and its list of 62 programs names it (PDF p.71). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/18557.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "18558",
+   "title": "Liberal Arts: Mathematics & Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=64",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=101",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=102",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=101",
+   "evidence": "The catalog prints the program under its own title and award, 'Liberal Arts: Mathematics & Science Associate in Arts Degree' (PDF p.101), and its list of 62 programs names it (PDF p.71). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/18558.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "18559",
+   "title": "Liberal Arts: Social & Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=64",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=102",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=103",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=104",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=102",
+   "evidence": "The catalog prints the program under its own title and award, 'Liberal Arts: Social & Behavioral Sciences Associate in Arts Degree' (PDF p.102), and its list of 62 programs names it (PDF p.72). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/18559.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "18915",
+   "title": "Human Services",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=95",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=96",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=115",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=160",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=209",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+   "evidence": "The catalog's list of its 62 programs (PDF pp.71-73) names no 'Human Services'. It names 'Social Work and Human Services' as a transfer degree and a certificate. The index still has the line 'Human Services (HMSV)' with printed pages 87-88 and 152 (PDF p.209), which now hold other programs and courses (PDF pp.95-96, 160), and no HMSV course is described. The nearest printed program is Social Work and Human Services (44728, A.A.-T, PDF p.115), which prints 4 of the 14 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 14,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "nearest": {
+    "cn": "44728",
+    "title": "Social Work and Human Services",
+    "award": "A.A.-T",
+    "page": 115,
+    "shared_courses": 4,
+    "listed_courses": 14
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "20629",
+   "title": "Business Office Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=90",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=106",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+   "evidence": "The catalog's list of its 62 programs (PDF pp.71-73) names no 'Business Office Technology'. The words print once, as plain words in the Digital Media Marketing section: 'Those who work in business office technology' (PDF p.90). The nearest printed program is Medical Assisting (31855, A.S., PDF p.106), which prints 2 of the 20 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 20,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "nearest": {
+    "cn": "31855",
+    "title": "Medical Assisting",
+    "award": "A.S. Degree",
+    "page": 106,
+    "shared_courses": 2,
+    "listed_courses": 20
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "20632",
+   "title": "CC Information Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=96",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=96",
+   "evidence": "The catalog prints the program under the same award and a different title, 'Information Technology Certificate of Achievement' (PDF p.96), and its list of 62 programs names it (PDF p.71). It prints 2 of the 5 courses the state lists.",
+   "state_courses": {
+    "listed": 5,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "catalog_title": "Information Technology",
+   "catalog_heading": "Information Technology Certificate of Achievement",
+   "our_title": "CC Information Technology",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/20632.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "30793",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=105",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=106",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=105",
+   "evidence": "The catalog prints the program under its own title and award, 'Mathematics Associate in Science Degree for Transfer (AS-T)' (PDF p.105), and its list of 62 programs names it (PDF p.72). It prints 10 of the 12 courses the state lists.",
+   "state_courses": {
+    "listed": 12,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/30793.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "31064",
+   "title": "Office Clerk",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=82",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=109",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=209",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+   "evidence": "The catalog's list of its 62 programs (PDF pp.71-73) names no 'Office Clerk'. The index still has the line 'Office Clerk Certificate' with printed page 74 (PDF p.209), and that page (PDF p.82) and every other page read print no requirements for it. The nearest printed program is Microsoft Applications Specialist (44097, Certificate of Achievement, PDF p.109), which prints 1 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "nearest": {
+    "cn": "44097",
+    "title": "Microsoft Applications Specialist",
+    "award": "Certificate of Achievement",
+    "page": 109,
+    "shared_courses": 1,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "31065",
+   "title": "Administrative Office Assistant",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=104",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+   "evidence": "The catalog's list of its 62 programs (PDF pp.71-73) names no 'Administrative Office Assistant'. Its words print together on no page read. The nearest printed program is Management (18953, Certificate of Achievement, PDF p.104), which prints 1 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "nearest": {
+    "cn": "18953",
+    "title": "Management",
+    "award": "Certificate of Achievement",
+    "page": 104,
+    "shared_courses": 1,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "32276",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=114",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=115",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=114",
+   "evidence": "The catalog prints the program under its own title and award, 'Psychology Associate in Arts Degree for Transfer (AA-T)' (PDF p.114), and its list of 62 programs names it (PDF p.72). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/32276.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "32777",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=91",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=92",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=91",
+   "evidence": "The catalog prints the program under its own title and award, 'English Associate in Arts Degree for Transfer (AA-T)' (PDF p.91), and its list of 62 programs names it (PDF p.71). It prints neither of the two courses the state lists, ENGL C102 and ENGL C102H, Critical Thinking Through Literature. The catalog gives that name as the earlier title of ENGL C1003 (PDF p.157), which the degree asks for (PDF p.91).",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/32777.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "33838",
+   "title": "Web Fundamentals",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=123",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=123",
+   "evidence": "The catalog prints the program under its own title and award, 'Web Fundamentals Certificate of Achievement' (PDF p.123), and its list of 62 programs names it (PDF p.73). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/33838.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "42678",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=79",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=80",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=79",
+   "evidence": "The catalog prints the program under the same award and a different title, 'Business Administration Associate in Science Degree for Transfer (AS-T)' (PDF p.79), and its list of 62 programs names it (PDF p.71). It prints 9 of the 10 courses the state lists.",
+   "state_courses": {
+    "listed": 10,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "catalog_title": "Business Administration",
+   "catalog_heading": "Business Administration Associate in Science Degree for Transfer (AS-T)",
+   "our_title": "Business Administration 2.0",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/cerro_coso_community/records/42678.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "46168",
+   "title": "Sustainable Outdoor Recreation Leadership",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=119",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=197",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+   "evidence": "The catalog's list of its 62 programs (PDF pp.71-73) names no 'Sustainable Outdoor Recreation Leadership'. The words print once, as the subject heading over the SORL course descriptions (PDF p.197), and no degree or certificate of that name stands in the program sections (PDF pp.75-128). The nearest printed program is Sports Studies: Coaching (45235, A.A., PDF p.119), which prints 4 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "nearest": {
+    "cn": "45235",
+    "title": "Sports Studies: Coaching",
+    "award": "A.A. Degree",
+    "page": 119,
+    "shared_courses": 4,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "46179",
+   "title": "Sustainable Outdoor Recreation Leadership",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=119",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=197",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+   "evidence": "The catalog's list of its 62 programs (PDF pp.71-73) names no 'Sustainable Outdoor Recreation Leadership'. The words print once, as the subject heading over the SORL course descriptions (PDF p.197), and no degree or certificate of that name stands in the program sections (PDF pp.75-128). The nearest printed program is Sports Studies: Coaching (45236, Certificate of Achievement, PDF p.119), which prints 4 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "nearest": {
+    "cn": "45236",
+    "title": "Sports Studies: Coaching",
+    "award": "Certificate of Achievement",
+    "page": 119,
+    "shared_courses": 4,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "cn": "46220",
+   "title": "Forestry Conservation",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=73",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=119",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=162",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=163",
+     "status": 200,
+     "sha256": "fc55c1ef8098dcd0"
+    }
+   ],
+   "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=71",
+   "evidence": "The catalog's list of its 62 programs (PDF pp.71-73) names no 'Forestry Conservation'. The catalog describes the FRCC courses under the subject heading 'Forestry, Climate, and Conservation' (PDF pp.162-163), and no degree or certificate of that name stands in the program sections (PDF pp.75-128). The nearest printed program is Sports Studies: Coaching (45235, A.A., PDF p.119), which prints 2 of the 30 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 30,
+    "active": 30
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496",
+   "nearest": {
+    "cn": "45235",
+    "title": "Sports Studies: Coaching",
+    "award": "A.A. Degree",
+    "page": 119,
+    "shared_courses": 2,
+    "listed_courses": 30
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "04195",
+   "title": "Digital Media",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34358",
+     "status": 200,
+     "sha256": "6420659b5b869b96"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34916",
+     "status": 200,
+     "sha256": "c3c171deb9e2fe8c"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34916",
+   "evidence": "The online catalog's lists of its 376 programs name no 'Digital Media', and no page read of its PDF prints the state's number for it. The words print as the name of a subject, whose list names 12 programs; its one associate degree of that name is 'Digital Media Arts' (04223). The nearest printed program is Film, Television and Electronic Media (35698, A.S.-T), which prints 11 of the 27 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 27,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52635812006",
+   "nearest": {
+    "cn": "35698",
+    "title": "Film, Television and Electronic Media",
+    "award": "A.S.-T",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35987",
+    "shared_courses": 11,
+    "listed_courses": 27
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "04197",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36014",
+     "status": 200,
+     "sha256": "95e9d0484ea1deba"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34908",
+     "status": 200,
+     "sha256": "813f430dfeb36678"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36014",
+   "evidence": "The catalog prints the program under its own title and award, 'Computer Science: A.S. Degree', with the state's own control number, 04197, in an entry of its own; the online catalog's lists of its 376 programs name it. It prints 2 of the 4 courses the state lists. The catalog's PDF prints the same number (PDF p.125).",
+   "state_courses": {
+    "listed": 4,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52633155308, 52635812006",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/04197.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "04223",
+   "title": "Art: Digital Media Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35983",
+     "status": 200,
+     "sha256": "7466d037c152329b"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34916",
+     "status": 200,
+     "sha256": "c3c171deb9e2fe8c"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35983",
+   "evidence": "The catalog prints the program under another title, 'Digital Media Arts', with the state's own control number, 04223. The award is the same (A.A. Degree), and the online catalog's lists of its 376 programs name it. The page drops the state's word 'Art'. It prints 9 of the 28 courses the state lists. The catalog's PDF prints the same number (PDF p.141).",
+   "state_courses": {
+    "listed": 28,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52633155308, 52635812006",
+   "catalog_title": "Digital Media Arts",
+   "catalog_heading": "Digital Media Arts: A.A. Degree",
+   "our_title": "Art: Digital Media Arts",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/04223.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "04254",
+   "title": "Anthropology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36085",
+     "status": 200,
+     "sha256": "a33d795a6a4aca58"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34901",
+     "status": 200,
+     "sha256": "cb5a985c6f62a3aa"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36085",
+   "evidence": "The catalog prints the program under its own title and award, 'Anthropology : A.A. Degree', with the state's own control number, 04254, in an entry of its own; the online catalog's lists of its 376 programs name it. The catalog's PDF prints the same number (PDF p.90).",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496, 52629349792, 52635812006",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/04254.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "04264",
+   "title": "Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36168",
+     "status": 200,
+     "sha256": "06774d3ae408e518"
+    },
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36171",
+     "status": 200,
+     "sha256": "c39b958de8b17671"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34389",
+     "status": 200,
+     "sha256": "662e488a0e31a14e"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36168",
+   "evidence": "The catalog prints the degree, with the state's own control number, 04264, as two entries, one for each emphasis: 'Science Degree - Astronomy Emphasis: A.S. Degree' and 'Science Degree - General Science Emphasis: A.S. Degree'; the online catalog's lists of its 376 programs name both. The catalog's PDF prints the same number (PDF p.225).",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52633155308, 52635812006",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/04264.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "18115",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    },
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36607/36607/36607",
+     "status": 200,
+     "sha256": "2b11feb8aae6f014"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36607/36607/36607",
+   "evidence": "The online catalog's lists of its 376 programs name no 'CSU General Education'. Their one general education certificate is 'California General Education Transfer Curriculum (Cal-GETC)', which is 44846 and which this batch files. The page of the pattern says: 'Effective Fall 2025 Cal-GETC is the new transfer general education pattern and replaces CSU-GE Breadth (Plan B) and IGETC (Plan C).'",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52635812006"
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "18116",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    },
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36607/36607/36607",
+     "status": 200,
+     "sha256": "2b11feb8aae6f014"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36607/36607/36607",
+   "evidence": "The online catalog's lists of its 376 programs name no 'IGETC'. Their one general education certificate is 'California General Education Transfer Curriculum (Cal-GETC)', which is 44846 and which this batch files. The page of the pattern says: 'Effective Fall 2025 Cal-GETC is the new transfer general education pattern and replaces CSU-GE Breadth (Plan B) and IGETC (Plan C).'",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52635812006"
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "21759",
+   "title": "School Age Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34358",
+     "status": 200,
+     "sha256": "6420659b5b869b96"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34907",
+     "status": 200,
+     "sha256": "262cd012698033c1"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34907",
+   "evidence": "The online catalog's lists of its 376 programs name no 'School Age Teacher', and no page read of its PDF prints the state's number for it. The nearest printed program is Child Development - Emphasis in Early Childhood and Elementary Teacher Preparation (Pre-Professional) (08743, A.A.), which prints 10 of the 14 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 14,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52635812006",
+   "nearest": {
+    "cn": "08743",
+    "title": "Child Development - Emphasis in Early Childhood and Elementary Teacher Preparation (Pre-Professional)",
+    "award": "A.A. Degree",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36026",
+    "shared_courses": 10,
+    "listed_courses": 14
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "31594",
+   "title": "Adult High School Diploma",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36262",
+     "status": 200,
+     "sha256": "506e3038ef17a60f"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34365",
+     "status": 200,
+     "sha256": "cb669327992537a0"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36262",
+   "evidence": "The catalog prints the program under its own title and award, 'Adult High School Diploma: High School Diploma', with the state's own control number, 31594, in an entry of its own; the online catalog's lists of its 376 programs name it. It prints all 141 courses the state lists. The catalog's PDF prints the same number (PDF p.418).",
+   "state_courses": {
+    "listed": 141,
+    "active": 138
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52633155308, 52635812006",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/31594.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "32396",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016",
+     "status": 200,
+     "sha256": "cf207446ddb8926a"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34908",
+     "status": 200,
+     "sha256": "813f430dfeb36678"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016",
+   "evidence": "The catalog prints the program under its own title and award, 'Computer Science : A.S.-T Degree for Transfer', with the state's own control number, 32396, in an entry of its own; the online catalog's lists of its 376 programs name it. It prints 8 of the 9 courses the state lists. The catalog's PDF prints the same number (PDF p.124).",
+   "state_courses": {
+    "listed": 9,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496, 52629349792, 52635812006",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/32396.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "32750",
+   "title": "Automotive Fundamentals",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34358",
+     "status": 200,
+     "sha256": "6420659b5b869b96"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34903",
+     "status": 200,
+     "sha256": "46f9eaf319d8a528"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34903",
+   "evidence": "The online catalog's lists of its 376 programs name no 'Automotive Fundamentals', and no page read of its PDF prints the state's number for it. The Automotive Technology list names 16 programs, and none is this one. The nearest printed program is Alternative Powertrain Technology (40506, Certificate of Achievement), which prints 1 of the 3 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52635812006",
+   "nearest": {
+    "cn": "40506",
+    "title": "Alternative Powertrain Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36063",
+    "shared_courses": 1,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "35217",
+   "title": "Transition to College Certificate of Competency",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36179",
+     "status": 200,
+     "sha256": "2ec29891812f56ca"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34365",
+     "status": 200,
+     "sha256": "cb669327992537a0"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36179",
+   "evidence": "The catalog prints the program under its own title, 'Transition to College: Certificate of Competency (Noncredit)', with the state's own control number, 35217, in an entry of its own; the online catalog's lists of its 376 programs name it. The catalog's PDF prints the same number (PDF p.420).",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625305496, 52629349792, 52635812006",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/35217.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "40487",
+   "title": "Automotive Manufacturer Exploration",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34358",
+     "status": 200,
+     "sha256": "6420659b5b869b96"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34903",
+     "status": 200,
+     "sha256": "46f9eaf319d8a528"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34903",
+   "evidence": "The online catalog's lists of its 376 programs name no 'Automotive Manufacturer Exploration', and no page read of its PDF prints the state's number for it. The Automotive Technology list names 16 programs, and none is this one. The nearest printed program is Alternative Powertrain Technology (40506, Certificate of Achievement), which prints 2 of the 3 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52635812006",
+   "nearest": {
+    "cn": "40506",
+    "title": "Alternative Powertrain Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36063",
+    "shared_courses": 2,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "41702",
+   "title": "After School Program Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34358",
+     "status": 200,
+     "sha256": "6420659b5b869b96"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34919",
+     "status": 200,
+     "sha256": "322f4df1dd0729c7"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34919",
+   "evidence": "The online catalog's lists of its 376 programs name no 'After School Program Assistant', and no page read of its PDF prints the state's number for it. The PDF gives 41704, another certificate, the former title 'After School Program Associate Teacher' (PDF p.149). The nearest printed program is Expanded Learning and Recreation Program Leader (41704, Certificate of Achievement), which prints 9 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52635812006",
+   "nearest": {
+    "cn": "41704",
+    "title": "Expanded Learning and Recreation Program Leader",
+    "award": "Certificate of Achievement",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/36355",
+    "shared_courses": 9,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "43824",
+   "title": "Automotive Applied Skills",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34358",
+     "status": 200,
+     "sha256": "6420659b5b869b96"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34903",
+     "status": 200,
+     "sha256": "46f9eaf319d8a528"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34903",
+   "evidence": "The online catalog's lists of its 376 programs name no 'Automotive Applied Skills', and no page read of its PDF prints the state's number for it. The Automotive Technology list names 16 programs, and none is this one. The nearest printed program is Automotive Technology (04209, A.S.), which prints 1 of the 5 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52635812006",
+   "nearest": {
+    "cn": "04209",
+    "title": "Automotive Technology",
+    "award": "A.S. Degree",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36067",
+    "shared_courses": 1,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "44846",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36269/36284",
+     "status": 200,
+     "sha256": "9634ccf7295b7864"
+    },
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/36607/36607/36607",
+     "status": 200,
+     "sha256": "2b11feb8aae6f014"
+    },
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    }
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36269/36284",
+   "evidence": "The catalog prints the program under its own title and award, 'California General Education Transfer Curriculum (Cal-GETC): Certificate of Achievement (Transcripted)', with the state's own control number, 44846, in an entry of its own; the online catalog's lists of its 376 programs name it. The catalog's PDF prints the same number (PDF p.113).",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52633155308, 52635812006",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/44846.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Santa Ana College",
+   "slug": "santa_ana",
+   "cn": "46057",
+   "title": "Early Childhood Education Apprenticeship Program",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf#page=122",
+     "status": 200,
+     "sha256": "83d350ef6e556d08"
+    },
+    {
+     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/34297/36489",
+     "status": 200,
+     "sha256": "019e1dbc260d9624"
+    },
+    {
+     "url": "https://sac.curriqunet.com/Catalog/_getNavigation?id=28&parentId=34898",
+     "status": 200,
+     "sha256": "f6da18a042ea6353"
+    }
+   ],
+   "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf#page=122",
+   "evidence": "The catalog's PDF prints the program under its own title and award, 'Early Childhood Education Apprenticeship Program: Certificate of Achievement', with the state's own control number, 46057 (PDF p.122). The online catalog's lists of its 376 programs name it by its subject, 'Child Development - Apprenticeship', and the online entry prints the same courses, units and outcomes. It prints all 8 courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52629349792, 52633155308, 52635812006",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/santa_ana/records/46057.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "01151",
+   "title": "Performance and Production for Video, Broadcast and Digital Cinematography",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Performance and Production for Video, Broadcast and Digital Cinematography'. Each of the 16 courses the state lists for it is a MEDIA course, and no department of the catalog is named for media.",
+   "state_courses": {
+    "listed": 16,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "09024",
+   "title": "Video Production for Video, Broadcast and Digital Cinematography",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Video Production for Video, Broadcast and Digital Cinematography'. Each of the 20 courses the state lists for it is a MEDIA course, and no department of the catalog is named for media.",
+   "state_courses": {
+    "listed": 20,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "21544",
+   "title": "Video Production for Video, Broadcast and Digital Cinematography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Video Production for Video, Broadcast and Digital Cinematography'. Each of the 15 courses the state lists for it is a MEDIA course, and no department of the catalog is named for media.",
+   "state_courses": {
+    "listed": 15,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "21546",
+   "title": "Performance And Production For Video, Broadcast And Digital Cinematography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Performance And Production For Video, Broadcast And Digital Cinematography'. Each of the 15 courses the state lists for it is a MEDIA course, and no department of the catalog is named for media.",
+   "state_courses": {
+    "listed": 15,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "36935",
+   "title": "AudioVisual Technologist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'AudioVisual Technologist'. Each of the 6 courses the state lists for it is a MEDIA course, and no department of the catalog is named for media.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "36936",
+   "title": "AR/VR: Immersive Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'AR/VR: Immersive Design'. 5 of the 6 courses the state lists for it are MEDIA courses, and no department of the catalog is named for media.",
+   "state_courses": {
+    "listed": 6,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "39777",
+   "title": "Digital Fabrication Technology - Machine Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44596",
+     "status": 200,
+     "sha256": "7a461f62e9fc1e19"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44424",
+     "status": 200,
+     "sha256": "61797056ca7837e3"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44511",
+     "status": 200,
+     "sha256": "4b3218dee770871a"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Digital Fabrication Technology - Machine Technology'. They name two certificates of Digital Fabrication Technology, one in Art and one in Wood Technology, and none in Machine Technology. The nearest printed program is Digital Fabrication Technology--Wood Technology (39790, Certificate of Achievement), which prints 6 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52633155308",
+   "nearest": {
+    "cn": "39790",
+    "title": "Digital Fabrication Technology--Wood Technology",
+    "award": "Certificate of Achievement",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44229/44512",
+    "shared_courses": 6,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "41262",
+   "title": "Program Readiness for Multilingual Students",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44351",
+     "status": 200,
+     "sha256": "6a604c9eea83e3a2"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Program Readiness for Multilingual Students'. The list of the department of English for speakers of other languages prints 12 programs, and none is a program of readiness. The nearest printed program is English for Speakers of Other Languages: Advanced (42997, Certificate of Achievement), which prints 4 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52633155308",
+   "nearest": {
+    "cn": "42997",
+    "title": "English for Speakers of Other Languages: Advanced",
+    "award": "Certificate of Achievement",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44353",
+    "shared_courses": 4,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "41602",
+   "title": "Offline and Online Editing with DaVinci Resolve",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Offline and Online Editing with DaVinci Resolve'. Each of the 2 courses the state lists for it is a MEDIA course, and no department of the catalog is named for media.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308"
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "41925",
+   "title": "Quality Control",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44424",
+     "status": 200,
+     "sha256": "61797056ca7837e3"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Quality Control'. The Machine Technology department's list names six programs, and none is in quality control. The nearest printed program is Basic Manufacturing (43003, Certificate of Achievement), which prints 10 of the 13 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52633155308",
+   "nearest": {
+    "cn": "43003",
+    "title": "Basic Manufacturing",
+    "award": "Certificate of Achievement",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44213/44426",
+    "shared_courses": 10,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "42407",
+   "title": "Virtual Production",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Virtual Production'. Each of the 4 courses the state lists for it is a MEDIA course, and no department of the catalog is named for media. The nearest printed program is Architecture (09031, A.S.), which prints 1 of the 4 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308",
+   "nearest": {
+    "cn": "09031",
+    "title": "Architecture",
+    "award": "A.S. Degree",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44169/44593",
+    "shared_courses": 1,
+    "listed_courses": 4
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "43238",
+   "title": "ESOL/Culinary Arts Pathway",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44351",
+     "status": 200,
+     "sha256": "6a604c9eea83e3a2"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'ESOL/Culinary Arts Pathway'. The list of the department of English for speakers of other languages prints 12 programs, and its one pathway is 'English for Healthcare Pathways', a certificate of competency. The nearest printed program is English for Speakers of Other Languages - Intermediate (42999, Certificate of Achievement), which prints 14 of the 19 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 19,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52633155308",
+   "nearest": {
+    "cn": "42999",
+    "title": "English for Speakers of Other Languages - Intermediate",
+    "award": "Certificate of Achievement",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44355",
+    "shared_courses": 14,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "43239",
+   "title": "ESOL/Ethnic Studies Pathway",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44351",
+     "status": 200,
+     "sha256": "6a604c9eea83e3a2"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'ESOL/Ethnic Studies Pathway'. The list of the department of English for speakers of other languages prints 12 programs, and its one pathway is 'English for Healthcare Pathways', a certificate of competency. The nearest printed program is English for Speakers of Other Languages - Intermediate (42999, Certificate of Achievement), which prints 8 of the 18 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 18,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52633155308",
+   "nearest": {
+    "cn": "42999",
+    "title": "English for Speakers of Other Languages - Intermediate",
+    "award": "Certificate of Achievement",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44355",
+    "shared_courses": 8,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "43244",
+   "title": "Music Appreciation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44456",
+     "status": 200,
+     "sha256": "a9dc12cf4e43ba6f"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44292",
+     "status": 200,
+     "sha256": "177115b3820ac592"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Music Appreciation'. The Music department's list names seven programs, and none is in music appreciation. The nearest printed program is Humanities (19056, A.A.), which prints 3 of the 3 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52633155308",
+   "nearest": {
+    "cn": "19056",
+    "title": "Humanities",
+    "award": "A.A. Degree",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44203/44400",
+    "shared_courses": 3,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "43675",
+   "title": "ESOL/Business Pathway",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44351",
+     "status": 200,
+     "sha256": "6a604c9eea83e3a2"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'ESOL/Business Pathway'. The list of the department of English for speakers of other languages prints 12 programs, and its one pathway is 'English for Healthcare Pathways', a certificate of competency. The nearest printed program is English for Speakers of Other Languages - Intermediate (42999, Certificate of Achievement), which prints 5 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52633155308",
+   "nearest": {
+    "cn": "42999",
+    "title": "English for Speakers of Other Languages - Intermediate",
+    "award": "Certificate of Achievement",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44195/44355",
+    "shared_courses": 5,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "44095",
+   "title": "Virtual Production Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44215",
+     "status": 200,
+     "sha256": "47f4a305c515ec70"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+   "evidence": "The catalog's lists of its 161 programs, one list for each of 64 departments, and its page of certificates and degrees name no 'Virtual Production Fundamentals'. 7 of the 9 courses the state lists for it are MEDIA courses, and no department of the catalog is named for media. The nearest printed program is Graphics in Motion (43981, Certificate of Achievement), which prints 1 of the 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308",
+   "nearest": {
+    "cn": "43981",
+    "title": "Graphics in Motion",
+    "award": "Certificate of Achievement",
+    "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44200/44521",
+    "shared_courses": 1,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Laney College",
+   "slug": "laney",
+   "cn": "45097",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44576",
+     "status": 200,
+     "sha256": "8e57873b71256feb"
+    },
+    {
+     "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+     "status": 200,
+     "sha256": "60bc93cfffcda49d"
+    },
+    {
+     "url": "https://laney.edu/hubfs/Laney%20College%20Cal-GETC%2026-27.pdf",
+     "status": 200,
+     "sha256": "f71d46aee5fc7c7f"
+    },
+    {
+     "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44231",
+     "status": 200,
+     "sha256": "80519ab77f456e75"
+    }
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44576",
+   "evidence": "The catalog's page of certificates and degrees names the certificate, 'Liberal Arts: Cal-GETC CA', and its Cal-GETC page prints the pattern under the program's own title, with its groups, their units and 34 units in all. Its lists of its 161 programs, one for each department, leave it out. The courses come from the college's Cal-GETC form for 2026-2027, which that page shows as two pictures. The form prints 196 of the 197 courses the state lists; the one it lacks, MATH 118, stands in the picture.",
+   "state_courses": {
+    "listed": 197,
+    "active": 183
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52633155308, 52635607540",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/laney/records/45097.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "03556",
+   "title": "Electrical Apprentice",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    },
+    {
+     "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/hartnell_colleague/catalog/7828c176-6899-4225-bdff-7455d2ddd902-hartnell_colleague-catalog-1796944398064.pdf",
+     "status": 200,
+     "sha256": "bf5301ff8a6a2f51"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names no 'Electrical Apprentice'. The words print in the names of ten courses, APP120 to APP129, whose descriptions speak of a 'five-year Commercial/Industrial Electrical Apprenticeship Program leading to Journeyman Electrician certification' (PDF pp.245-249). No page read prints a certificate for them or its requirements. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792"
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "08880",
+   "title": "Advanced Automotive Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/general-aoYks",
+     "status": 200,
+     "sha256": "cc23d073229980a5"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names 'Advanced Automotive Technology' once, as the degree AS.AAT, and no certificate of that name. The degree is 40051 and holds its own record; its page prints one award, 'AS - Associate in Science'. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "printed_under": [
+    {
+     "cn": "40051",
+     "title": "Advanced Automotive Technology",
+     "award": "A.S. Degree",
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/requirements-ipyf8"
+    }
+   ]
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "12331",
+   "title": "Agriculture Production",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/requirements-ipyf8",
+     "status": 200,
+     "sha256": "5e61e7ba23693d2f"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/general-aoYks",
+     "status": 200,
+     "sha256": "82dcf38d40df6135"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/generaleducation/local",
+     "status": 200,
+     "sha256": "40cfbde1b6e2a718"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/requirements-ipyf8",
+   "evidence": "The catalog prints the program as one of the six areas of its degree 'Agriculture With an Area of Emphasis' (AS.AGRI, the same award), under the heading 'Area of Emphasis: Agricultural Production', and its list of its 108 programs names the degree. The degree's required courses and this area print 24 of the 27 courses the state lists, all of the active ones. The certificate of the same name (31591) holds its own record.",
+   "state_courses": {
+    "listed": 27,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52634605496",
+   "catalog_title": "Agriculture With an Area of Emphasis: Agricultural Production",
+   "catalog_heading": "Agriculture With an Area of Emphasis - AS.AGRI, Area of Emphasis: Agricultural Production",
+   "our_title": "Agriculture Production",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/hartnell/records/12331.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "17913",
+   "title": "General Studies: Ethnic Groups in the United States",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names no 'General Studies: Ethnic Groups in the United States'. It names three degrees in General Studies: Arts and Humanities, STEM, and Social and Behavioral Sciences. The words 'Ethnic Groups in the United States' print together on no page read. The nearest printed program is 'General Studies: Social and Behavioral Sciences - AA.GSB' (17911, A.A.), which prints 28 of the 37 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 37,
+    "active": 34
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "nearest": {
+    "cn": "17911",
+    "title": "General Studies: Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSB/requirements-ipyf8",
+    "shared_courses": 28,
+    "listed_courses": 37
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "17914",
+   "title": "General Studies: Language and Rationality",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names no 'General Studies: Language and Rationality'. It names three degrees in General Studies: Arts and Humanities, STEM, and Social and Behavioral Sciences. The words 'Language and Rationality' print together on no page read. The nearest printed program is 'General Studies: Arts and Humanities - AA.GAH' (17912, A.A.), which prints 63 of the 66 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 66,
+    "active": 62
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "nearest": {
+    "cn": "17912",
+    "title": "General Studies: Arts and Humanities",
+    "award": "A.A. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GAH/requirements-ipyf8",
+    "shared_courses": 63,
+    "listed_courses": 66
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "18353",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY/requirements-ipyf8",
+     "status": 200,
+     "sha256": "507bb2b2462cb3c8"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names 'Psychology' as the transfer degree alone, 'Psychology for Transfer (AA-T) - AAT.PSY', and no A.A. of that name. That one is 32037, which prints 5 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "printed_under": [
+    {
+     "cn": "32037",
+     "title": "Psychology",
+     "award": "A.A.-T",
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY/requirements-ipyf8"
+    }
+   ]
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "19106",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/generaleducation/calgetc-transition",
+     "status": 200,
+     "sha256": "cdc721d5b0bf6bc1"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/generaleducation/calgetc-transition",
+   "evidence": "The catalog's list of its 108 programs names no 'CSU General Education Breadth'. Its one general education certificate is 'Calgetc - CT.CALGETC', which is 45096 and holds its own record. The catalog's page on the change says: 'IGETC and CSUGE Patterns will no longer be available to new students starting Fall 2025.'",
+   "state_courses": {
+    "listed": 189,
+    "active": 166
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792"
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "19107",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/generaleducation/calgetc-transition",
+     "status": 200,
+     "sha256": "cdc721d5b0bf6bc1"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/generaleducation/calgetc-transition",
+   "evidence": "The catalog's list of its 108 programs names no 'IGETC'. Its one general education certificate is 'Calgetc - CT.CALGETC', which is 45096 and holds its own record. The catalog's page on the change says: 'IGETC and CSUGE Patterns will no longer be available to new students starting Fall 2025.'",
+   "state_courses": {
+    "listed": 147,
+    "active": 133
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792"
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "19518",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA/general-aoYks",
+     "status": 200,
+     "sha256": "2586b210a59ff9da"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    },
+    {
+     "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/hartnell_colleague/catalog/7828c176-6899-4225-bdff-7455d2ddd902-hartnell_colleague-catalog-1796944398064.pdf",
+     "status": 200,
+     "sha256": "bf5301ff8a6a2f51"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA/general-aoYks",
+   "evidence": "The catalog's list of its 108 programs still names 'Spanish' as an A.A. (AA.SPA), and no page prints its requirements. The program's own page has a description and the award, with no tab of requirements and no course, and the catalog's PDF prints the same (p.112). The nearest printed program is 'Spanish for Transfer (AA-T) - AAT.SPA' (33051, A.A.-T), which prints 10 of the 16 courses the state lists for this one and holds its own record. The certificate in Spanish (44525) holds its own record too.",
+   "state_courses": {
+    "listed": 16,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "nearest": {
+    "cn": "33051",
+    "title": "Spanish",
+    "award": "A.A.-T",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SPA/requirements-ipyf8",
+    "shared_courses": 10,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "21435",
+   "title": "Automotive Technology--Auto Shop Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names no 'Automotive Technology--Auto Shop Management'. Its words print together on no page read. The list has one automotive program. The nearest printed program is 'Advanced Automotive Technology - AS.AAT' (40051, A.S.), which holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "nearest": {
+    "cn": "40051",
+    "title": "Advanced Automotive Technology",
+    "award": "A.S. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/requirements-ipyf8"
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "24159",
+   "title": "Secondary Education Certificate of Completion",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names no 'Secondary Education Certificate of Completion'. Its words print together on no page read. Its one program of that kind is 'High School Equivalency - NCCT.HSE', which is 40742 and which this batch files. It prints none of the 5 courses the state lists for this one, GED courses that are no longer active.",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792"
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "30621",
+   "title": "Construction - Sustainable Construction: Construction Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names no 'Construction - Sustainable Construction: Construction Management'. Its words print together on no page read. The list has one construction program. The nearest printed program is 'Construction Management and Architecture - AS.CMA' (36694, A.S.), which prints 3 of the 15 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 15,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "nearest": {
+    "cn": "36694",
+    "title": "Construction Management and Architecture",
+    "award": "A.S. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA/requirements-ipyf8",
+    "shared_courses": 3,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "31590",
+   "title": "Respiratory Care Practitioner",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8",
+     "status": 200,
+     "sha256": "6ed45182f7092f3a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/general-aoYks",
+     "status": 200,
+     "sha256": "1e78200029683b6f"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8",
+   "evidence": "The catalog prints the degree under the same award and a shorter title, 'Respiratory Care' (AS.RCP), and its list of its 108 programs names it. Its courses carry the letters RCP, and its first outcome names 'a respiratory care practitioner'. The state lists no course to compare. No record is filed: the loader takes this page for the bachelor's degree of the same name (44537), which holds its record from a page of its own (BS.RC). The record read here waits in held_for_person/.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "catalog_title": "Respiratory Care",
+   "catalog_heading": "Respiratory Care - AS.RCP",
+   "our_title": "Respiratory Care Practitioner",
+   "held": {
+    "ruling": "the loader's title rule for a catalog tab (tab_names_another in kb/_program_requirements_college.py, from the S646 to S648 reviews)",
+    "words": "The tab AS.RCP is named 'Respiratory Care', which is also the title of 44537, the bachelor's degree, so the loader reads it as that program's tab. The rule compares titles alone: it does not look at the award, nor at the tab 44537 was read from, BS.RC.",
+    "file": "kb/program_requirements_college/hartnell/held_for_person/31590.json",
+    "hunt_row": "hunt-programs-hartnell-31590-loader-title-rule-s880"
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "36881",
+   "title": "Competency in Basic English",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names no 'Competency in Basic English'. Its words print together on no page read. It names five noncredit programs of English for multilingual speakers, each with its own record, and none prints any of the 4 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792"
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "36985",
+   "title": "Manufacturing Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    },
+    {
+     "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/hartnell_colleague/catalog/7828c176-6899-4225-bdff-7455d2ddd902-hartnell_colleague-catalog-1796944398064.pdf",
+     "status": 200,
+     "sha256": "bf5301ff8a6a2f51"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+   "evidence": "The catalog's list of its 108 programs names no 'Manufacturing Technology'. The words print as the name of a department (PDF pp.3, 81, 150 and 202), whose two programs are Agricultural Mechatronics and its certificate of foundations. The nearest printed program is 'Agricultural Mechatronics - AS.MECHA' (43809, A.S.), which prints 9 of the 19 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 19,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792",
+   "nearest": {
+    "cn": "43809",
+    "title": "Agricultural Mechatronics",
+    "award": "A.S. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA/requirements-ipyf8",
+    "shared_courses": 9,
+    "listed_courses": 19
+   }
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "40742",
+   "title": "High School Equivalency Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/requirements-ipyf8",
+     "status": 200,
+     "sha256": "4d3b237ed336ceea"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/general-aoYks",
+     "status": 200,
+     "sha256": "712588bd7e3b0f2b"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/requirements-ipyf8",
+   "evidence": "The catalog's page 'High School Equivalency' (NCCT.HSE) names the award by the state's title, 'The Certificate of Competency in High School Equivalency Preparation', and its list of its 108 programs names the page. Its lists print 5 of the 6 courses the state lists, and its description names the other one, HSE 640S.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625394116, 52629349792, 52633155308",
+   "record": {
+    "batch": "hand_filed_20261229_missing_14",
+    "file": "kb/program_requirements_college/hartnell/records/40742.json",
+    "confidence": 80
+   }
+  }
+ ]
+}
