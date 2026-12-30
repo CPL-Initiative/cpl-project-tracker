@@ -389,6 +389,7 @@ def plan() -> list[tuple[str, str, str]]:
     """Every query shape the export sends, a college name and control numbers stood in by placeholders, and its one call."""
     name, cns = "college=eq.%3CCOLLEGE%3E", "control_number=in.(%3CCONTROL%20NUMBERS%3E)"
     out = [("page", "coci_college_programs", PROGRAMS_QS), ("page", "coci_program_courses", COURSES_QS % "%3CCOLLEGE%3E"),
+           ("count", "coci_program_courses", ""),
            ("page", "course_outcomes", OUTCOMES_QS),
            ("count", "program_requirement_records", RECORD_DAY_QS % ("%3CDAY%3E", "%3CNEXT%20DAY%3E")),
            ("count", "program_requirement_records", name), ("count", "program_requirement_records", name + "&checked=is.true")]
