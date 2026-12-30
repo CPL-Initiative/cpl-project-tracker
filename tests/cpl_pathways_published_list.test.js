@@ -9,14 +9,14 @@ function check(name, ok, why) { results.push([name, !!ok, why]); }
 const settle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) => setTimeout(r, 0)); };
 
 const LIST = { at: "2026-12-27T14:00:00Z", n: 3, counted: 2, colleges: ["Cerritos College", "Norco College"], awards: ["", "A.S. Degree"], platforms: { "Norco College": "courseleaf" },
-  rows: [[0, "42158", "Field Ironworkers", 1, 0, 24, 3, 0, 24], [0, "50001", "Welding", 1, 0, 0, 2, 1, 9], [1, "60001", "Uncounted Program", 0, 0]] };
+  rows: [[0, "42158", "Field Ironworkers", 1, 0, 24, 3, 0, 24], [0, "50001", "Welding", 1, 0, 0, 2, 1, 9], [1, "60001", "Uncounted Program", 0, 0]], bars: [70, 96, null] };
 async function open(file, changes) {
   const w = new JSDOM('<body><div id="cpl-pathways-root"></div></body>', { runScripts: "outside-only", url: "https://example.org/#cpl-pathways" }).window, asked = [];
   w.eval(DATA); w.eval(ROEP); w.Element.prototype.scrollIntoView = function () {};
   const say = (body, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 404 : 200, json: () => Promise.resolve(body) });
   w.fetch = (url) => {
     if (/pathways_index\.json/.test(url)) { asked.push("file"); return file ? say(file) : say(null, false); }
-    if (/program_requirement_records\?/.test(url) && !/college=eq/.test(url)) { asked.push(url); return changes === "down" ? say(null, false) : say(/loaded_at\.gte/.test(url) ? changes || [] : []); }
+    if (/program_requirement_records\?/.test(url) && !/college=eq/.test(url)) { asked.push(url); return changes === "down" ? say(null, false) : say(/loaded_at=gte/.test(url) ? changes || [] : []); }
     return say([]);
   };
   w.eval(SRC); D.withList(w);
@@ -29,8 +29,9 @@ async function open(file, changes) {
 (async () => {
   const a = await open(LIST);
   check("⭐ (a) the list and its counts come from the file, with one read of the table after it", a.asked[0] === "file" && a.reads().length === 1 && a.table.index.length === 3 && a.table.counted, a.asked);
-  check("(a) that read asks for the rows loaded or confirmed since the file was written",
-    decodeURIComponent(a.reads()[0]).includes('or=(loaded_at.gte."2026-12-27T14:00:00Z",and(checked.is.true,checked_at.gte."2026-12-27T14:00:00Z"))'), a.reads()[0]);
+  check("(a) that read asks for the rows loaded since the file was written, and never for a person's confirm (Sam, 2026-12-30)",
+    decodeURIComponent(a.reads()[0]).includes('&loaded_at=gte."2026-12-27T14:00:00Z"') && !/checked/.test(a.reads()[0]), a.reads()[0]);
+  check("(a) each program has its confidence from the file, and one with none says none", a.table.index.map((r) => r.bar).join() === "70,96,", a.table.index.map((r) => r.bar));
   // The second card, Credentials, reads a file of its own, closed in this test: it says TBA.
   check("⭐ (a) every program figure stands at once", a.cards().join() === "3,TBA,1,2,1", a.cards());
   D.chooseCollege(a.w, a.root, "Cerritos College"); await settle();
@@ -38,19 +39,19 @@ async function open(file, changes) {
   check("(a) a program with no counts yet has none, not zero", a.table.index[2].counts === undefined && a.table.index[2].award === null);
 
   // The table answers the counts in its own key order: equal figures are no change, and the page is not drawn again.
-  const same = [{ college: "Cerritos College", control_number: "42158", program_title: "Field Ironworkers", award: "A.S. Degree", checked: false, counts: { here: 24, adopt: 3, courses: 24, consider: 0 } }];
+  const same = [{ college: "Cerritos College", control_number: "42158", program_title: "Field Ironworkers", award: "A.S. Degree", bar: 70, counts: { here: 24, adopt: 3, courses: 24, consider: 0 } }];
   const b = await open(LIST, same);
   check("(b) a row read again with the same figures changes nothing", b.table.index[0].counts.courses === 24 && b.table.index[0] !== same[0]);
 
-  const c = await open(LIST, [Object.assign({}, same[0], { checked: true, counts: { here: 20, adopt: 3, courses: 24, consider: 0 } }),
-    { college: "Cerritos College", control_number: "49999", program_title: "Loaded a Minute Ago", award: "Certificate", checked: false, counts: null }]);
-  check("⭐ (c) a record confirmed or changed since the file reads as it is now", c.table.index[0].checked === true && c.table.index[0].counts.here === 20);
+  const c = await open(LIST, [Object.assign({}, same[0], { bar: 98, counts: { here: 20, adopt: 3, courses: 24, consider: 0 } }),
+    { college: "Cerritos College", control_number: "49999", program_title: "Loaded a Minute Ago", award: "Certificate", counts: null }]);
+  check("⭐ (c) a record changed since the file reads as it is now", c.table.index[0].bar === 98 && c.table.index[0].counts.here === 20);
   D.chooseCollege(c.w, c.root, "Cerritos College"); await settle();
   check("⭐ (c) a program loaded since is listed, in its place", c.table.index.length === 4 && c.table.index[1].program_title === "Loaded a Minute Ago" && D.listTitles(c.root).includes("Loaded a Minute Ago"));
 
   // A changed row is marked low by the file's own rule: under its line, or a flag it names, whatever the bar (Sam, 2026-12-28).
   const HAND = { code: "hand_filed_low_confidence", words: "Filed by hand." }, FEW = { code: "low_course_match", words: "Few of its courses match." };
-  const row = (n, bar, flags) => ({ college: "Cerritos College", control_number: n, program_title: "Program " + n, award: "Certificate", checked: false, counts: null, bar, flags });
+  const row = (n, bar, flags) => ({ college: "Cerritos College", control_number: n, program_title: "Program " + n, award: "Certificate", counts: null, bar, flags });
   const marks = async (rule) => { const g = await open(Object.assign({}, LIST, rule), [row("70001", 75, [HAND, FEW]), row("70002", 75, [FEW]), row("70003", 69, null), row("70004", 70, null)]);
     const got = g.table.index.filter((r) => /^7000/.test(r.control_number)).map((r) => (r.low ? r.control_number + " " + r.low.bar + " " + r.low.says.join(" ") : "")).filter(Boolean); g.w.close(); return got; };
   const now = await marks({ low_under: 70, low_codes: ["hand_filed_low_confidence"] }), old = await marks({ low_under: 70 });
@@ -72,13 +73,13 @@ async function open(file, changes) {
   check("(h) statewide, the programs with no credit yet are counted, and one not counted is not among them", chip() && chip().textContent === "No credit yet (1)", chip() && chip().textContent);
   D.chooseCollege(t.w, t.root, "Cerritos College"); await settle();
   const low = cell("Field Ironworkers"), plain = cell("Welding"), mark = low.querySelector(".cplpwl-low");
-  check("⭐ (f) a low record shows its confidence beside its standing, with what its checks found", low.textContent === "Beta draftConfidence 70 of 100" && mark && mark.title === "Filed by hand.", low.outerHTML);
-  check("(f) a record that is not low shows its standing alone", plain.textContent === "Beta draft" && !plain.querySelector(".cplpwl-low"), plain.outerHTML);
+  check("⭐ (f) a low record shows its confidence, with what its checks found a pointer away", low.textContent === "Confidence 70 of 100" && mark && mark.title === "Filed by hand.", low.outerHTML);
+  check("⭐ (f) every other program shows its confidence too, and none reads Confirmed or Beta draft (Sam, 2026-12-30)", plain.textContent === "Confidence 96 of 100" && !plain.querySelector(".cplpwl-low") && !/Confirmed|Beta draft/.test(t.root.textContent), plain.outerHTML);
   check("(f) the total is a college's own read: its table has the column, the statewide one leaves it out", heads().includes("Total") && everywhere.some((h) => /^College/.test(h)) && !everywhere.includes("Total"), [everywhere, heads()]);
   t.w.URL.createObjectURL = (blob) => { files.push(blob); return "blob:x"; }; t.w.URL.revokeObjectURL = () => {};
   [...t.root.querySelectorAll("button")].find((n) => /^Download CSV \(/.test(n.textContent)).click(); await settle();
   const csv = files.length ? await new Promise((yes) => { const r = new t.w.FileReader(); r.onload = () => yes(r.result); r.readAsText(files[0]); }) : "";
-  check("⭐ (f) the spreadsheet carries it in words", /Field Ironworkers.*"Beta draft, confidence 70 of 100"/.test(csv) && /Welding.*,Beta draft\r?\n/.test(csv), csv.slice(0, 400));
+  check("⭐ (f) the spreadsheet carries it as a number", /,Confidence\r?\n/.test(csv) && /Field Ironworkers.*,70\r?\n/.test(csv) && /Welding.*,96\r?\n/.test(csv), csv.slice(0, 400));
   // Its first column printed the list's own key, roep:Cerritos College|42158 (seen 2026-12-29).
   check("\u2b50 (f) the spreadsheet opens on each program's state number, never the list's own key", /^Control number,Program,Award,/.test(csv)
     && /\r\n42158,Field Ironworkers,/.test(csv) && !/roep:/.test(csv), csv.slice(0, 300));

@@ -4,8 +4,8 @@
 // public". The page took the approved mock's shape on 2026-12-27 ("looks beautiful! yes, matching the mock is good").
 //
 // Guards the failure modes that would let the view look right and be wrong:
-//   (a) every record in the display build is listed in its college's List, an
-//       unchecked one reads Beta draft, and its title opens it (Sam, 2026-11-06:
+//   (a) every record in the display build is listed in its college's List with its
+//       confidence, and its title opens it (Sam, 2026-11-06:
 //       a college first, then its List);
 //   (b) the figure is the display build's, never one recomputed here (the
 //       page and Sierra must give one answer: methodology-one-build-two-readers);
@@ -13,8 +13,8 @@
 //       one option at a time and names them all, and the CPL marks come from
 //       display.courses in words, never color alone;
 //   (d) the college's map, term by term, is offered only where it has been read;
-//   (e) the checks and the gaps show to a signed-in reviewer alone, below the
-//       public part, and carry no button: filing is the harvest tab's write;
+//   (e) the catalog check shows to a college and never to a student (Sam, 2026-12-30),
+//       below the page's own part, and carries no button: filing is the harvest tab's write;
 //   (f) no link is a bare "#" (the dashboard routes tabs on location.hash), and
 //       the toggles are labeled groups of aria-pressed buttons;
 //   (g) outcomes (record shape 3) show as printed, and a record without them
@@ -62,21 +62,18 @@ let opened = null;
   w.CPL_PATHWAYS_TAB.activate();
   const root = w.document.getElementById("cpl-pathways-root");
   const colleges = [...new Set(progs.map((p) => p.college))];
-  let listed = 0, drafts = 0, named = true;
+  let listed = 0;
   colleges.forEach((c) => {
     DRIVE.chooseCollege(w, root, c);
     const rows = DRIVE.titleButtons(root).map((b) => b.closest("tr"));
     progs.filter((p) => p.college === c).forEach((p) => {
-      const tr = rows.find((r) => r.querySelector("button.cplpwl-open").textContent === p.title && /Beta draft|Confirmed/.test(r.lastChild.textContent)
-        && (p.display.checks.checked ? /Confirmed/ : /Beta draft/).test(r.lastChild.textContent));
-      if (tr) listed++; else named = false;
-      if (tr && /Beta draft/.test(tr.lastChild.textContent)) drafts++;
+      if (rows.some((r) => r.querySelector("button.cplpwl-open").textContent === p.title)) listed++;
     });
   });
   check("(a) every record in the display build is in its college's List", listed === progs.length && progs.length >= 20, listed + " of " + progs.length);
-  check("(a) each row names the program and reads Confirmed or Beta draft as its record does", named);
-  const unchecked = progs.filter((p) => !p.display.checks.checked).map((p) => p.key);
-  check("(a) an unchecked record reads Beta draft", drafts === unchecked.length, unchecked.join(","));
+  // "we moved away from defining confirmed programs as human curated and somehow confirmed" (Sam, 2026-12-30)
+  check("(a) no row says Confirmed or Beta draft: its last column is its confidence", !/Confirmed|Beta draft/.test(root.textContent)
+    && /^Confidence/.test([...root.querySelectorAll(".cplpwl-table thead tr:first-child th")].pop().textContent), [...root.querySelectorAll(".cplpwl-table thead tr:first-child th")].map((h) => h.textContent));
   DRIVE.openPathway(w, root, "Cerritos College", "Apprenticeship: Field Ironworkers");
   // The college's pathways are read beside the record, so the courses follow the header.
   opened = new Promise((done) => setTimeout(done, 20)).then(() => {
@@ -140,12 +137,11 @@ let opened = null;
   check("(d) no fold for a map nobody has read, and none of the build's note about it",
     ![...root.querySelectorAll("summary")].some((s2) => /term.by.term/i.test(s2.textContent)) && rec.display.map.text && !root.textContent.includes(rec.display.map.text));
 
-  // (e) the checks and the gaps
-  const quiet = () => !root.querySelector(".cplpw-rgaps") && !root.querySelector(".cplpw-rchecks") && !root.querySelector(".cplpy-review");
-  check("(e) signed out, a college sees neither the checks nor the gaps", quiet());
+  // (e) the catalog check
+  check("(e) signed out, a college sees the catalog check, and not who read the page", root.querySelector(".cplpy-review .cplpw-rmeasures") && !root.querySelector(".cplpw-rfoot"));
   T._roepView.who = "public";
   T._renderRoepProgram(root, rec);
-  check("(e) nor does a student", quiet());
+  check("(e) a student sees none of it", !root.querySelector(".cplpw-rgaps, .cplpw-rmeasures, .cplpy-review"));
   check("(e) and the page tells the reader to confirm with a counselor", /Confirm your plan with a counselor\./.test(root.querySelector(".cplpy-source").textContent));
 
   // (f) links and toggles
@@ -168,14 +164,42 @@ let opened = null;
   T._roepView.who = "college";
   T._renderRoepProgram(root, rec);
   const sec = root.querySelector(".cplpy-review"), gaps = root.querySelector(".cplpw-rgaps");
-  check("(e) a signed-in reviewer sees the record's checks, below the public part", !!sec && root.querySelector(".cplpy-sheet").compareDocumentPosition(sec) === w.Node.DOCUMENT_POSITION_FOLLOWING
-    && sec.querySelectorAll(".cplpw-rchecks > div").length === 6, sec && sec.querySelectorAll(".cplpw-rchecks > div").length);
-  check("(e) and every gap with its trace", !!gaps && gaps.querySelectorAll(".cplpw-rgap").length === rec.display.gaps.length);
-  check("(e) a gap carries no button (filing is the harvest tab's write)", gaps && gaps.querySelectorAll("button").length === 0);
+  const measures = () => [...root.querySelectorAll(".cplpw-rmeasures tbody tr")].map((r) => [...r.children].map((c) => c.textContent));
+  check("(e) a signed-in reviewer's check stands below the public part, each measure with its finding", !!sec && root.querySelector(".cplpy-sheet").compareDocumentPosition(sec) === w.Node.DOCUMENT_POSITION_FOLLOWING
+    && measures().some((m) => m[0] === "Courses" && /the state lists/.test(m[1])) && measures().some((m) => m[0] === "Units") && [...root.querySelectorAll(".cplpw-rmeasures th")].every((h) => /^(col|row)$/.test(h.scope)), measures());
+  check("(e) a note carries no button (filing is the harvest tab's write)", gaps && gaps.querySelectorAll("button").length === 0);
   check("(d) and where the college's map stands", sec.textContent.includes(rec.display.map.text));
-  const to = words(root, "Record checks");
+  const to = words(root, "Catalog check");
   press(w, to);
   check("(e) the college's side leads there", w.document.activeElement === sec.querySelector("h3"));
+
+  /* A record that found none of the 235 courses the state lists read as 235 notes (Citrus College's Cal-GETC, 45031; Sam,
+     2026-12-30). Each reason is one line now, with its count, and its courses in a fold; the measures stand first, the
+     lowest first. */
+  const many = [...Array(235)].map((_, i) => "TST " + (100 + i)), c = JSON.parse(JSON.stringify(rec)), state = "Citrus College's program record in the state's curriculum inventory";
+  const gap = (text, coci) => ({ kind: "Catalog and state file differ", owner: "college", where: state, text, coci });
+  c.source_url = "https://catalog.example.edu/ge"; c.catalog_year = "2026-2027";
+  c.display.checks = { coverage: { placed: 0, listed: 235 }, arithmetic: "incomplete", additions: 0, reviewer: null, checked: null, flags: [{ code: "units_dont_add_up", words: "Measured above." }, { code: "text_truncated", words: "The page's text ran past the reader's limit." }],
+    confidence_bar: { value: 9, factors: { source: 100, catalog_year: 100, heading_match: 20, unit_arithmetic: 30, course_list_match: 10 }, discounts: { text_truncated: 0.9 } } };
+  c.display.figure = Object.assign({}, c.display.figure, { total: { min: null, max: null } });
+  c.display.gaps = many.map((code) => gap("The state's Program Course File lists " + code + "; the reader found it Cal-GETC section not in the text. The program points at " + code + " CCC000399665, Active in COCI."))
+    .concat(gap("The state's Program Course File lists ECON 101; the reader found it not in the text; catalog lists ECON C2002 Principles of Macroeconomics instead."),
+      gap("The catalog prints EAR-41 for this program, and the state's Program Course File carries it there: the program points at EAR-41 CCC000123456, Inactive in COCI; COCI's current EAR-41 is CCC000654321.", [{ code: "EAR-41", status: "Inactive", program_ccn: "CCC000123456", current_ccn: "CCC000654321" }]),
+      gap("The catalog prints ART 1, ART 2 for this program; the state's Program Course File does not list them."),
+      { kind: "No printed total", owner: "procedure", where: "x", text: "The catalog prints no program total, so the units cannot be checked against one." },
+      { kind: "Reader's note", owner: "procedure", where: "x", text: "The source page is Option I." });
+  T._roepView.who = "college";
+  T._renderRoepProgram(root, c);
+  const rows = [...root.querySelectorAll(".cplpw-rgaps ul")].map((u) => [...u.children].map((l) => l.textContent.replace(/\s+/g, " ")));
+  check("⭐ (e) 235 courses the page does not print are one line, with the courses in a fold", rows[0].length === 4 && /^Only in the state’s list: 235 courses\. Cal-GETC section not on the catalog page\./.test(rows[0][0])
+    && root.querySelectorAll(".cplpw-rgap details").length === 1 && root.querySelector(".cplpw-rgap details").textContent.includes("TST 100, TST 101") && root.querySelector(".cplpw-rgap details").textContent.includes("TST 334"), rows[0].map((r) => r.slice(0, 120)));
+  check("(e) a course the catalog prints under another number says which", rows[0][1] === "Only in the state’s list: ECON 101. Not on the catalog page; catalog lists ECON C2002 Principles of Macroeconomics instead.", rows[0][1]);
+  check("(e) an old course record names the current one", rows[0][2] === "Inactive course record in COCI: EAR-41 (CCC000123456, now CCC000654321).", rows[0][2]);
+  check("(e) and the catalog's own additions stand by code", rows[0][3] === "Only in the catalog: ART 1, ART 2.", rows[0][3]);
+  check("⭐ (e) the measures come first, the lowest first, each with its score", measures().map((m) => m[0] + " " + m[2]).join("|") === "Courses 10|Page heading 20|Units 30|Catalog page 100|Catalog year 100"
+    && measures()[0][1] === "None of the 235 the state lists" && measures()[2][1] === "No printed total", measures());
+  check("(e) what a measure says is not said again among the notes", rows[1].join("|") === "The page's text ran past the reader's limit.|The source page is Option I.", rows[1]);
+  check("(e) the page read is a link", root.querySelector(".cplpw-rmeasures a").href === "https://catalog.example.edu/ge");
 }
 
 // ── (b) a record with no CPL, and (g) outcomes ──
