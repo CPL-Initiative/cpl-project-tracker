@@ -1336,13 +1336,26 @@
     });
   }
   // A table row in the shape the renderer reads (the display build's program entry).
+  /* A record whose catalog page gave no course draws the state's own list, which the build hands over as
+     display.state_blocks (Sam, 2026-12-30, on Citrus's Cal-GETC: "shouldn't we list the course cards from coci but note
+     that they aren't matched with the catalog yet?"). The blocks go on a copy, so the record stays as it was filed; the
+     courses that earn credit here come first, then the ones that could. */
+  function withStateList(row) {
+    var add = (row.display || {}).state_blocks, facts = (row.display || {}).courses || {};
+    if (!row.record || !add || !add.length) return row.record;
+    function worth(c) { var f = facts[c.code] || {}; return f.here ? 0 : f.adopt ? 1 : 2; }
+    return Object.assign({}, row.record, { blocks: add.map(function (b) {
+      return Object.assign({}, b, { courses: (b.courses || []).map(function (c, i) { return [c, worth(c), i]; })
+        .sort(function (x, y) { return x[1] - y[1] || x[2] - y[2]; }).map(function (x) { return x[0]; }) });
+    }) });
+  }
   function roepFromRow(row) {
     return {
       key: roepId(row.college, row.control_number), table: true,
       college: row.college, control_number: row.control_number,
       title: titleOf(row), award: row.award, catalog_year: row.catalog_year,
       source_url: row.source_url, platform: roepTable.platforms[row.college] || null,
-      measure: row.measure, record: row.record, display: Object.assign({ checks: {} }, row.display), plo: row.plo || null
+      measure: row.measure, record: withStateList(row), display: Object.assign({ checks: {} }, row.display), plo: row.plo || null
     };
   }
   /* Some colleges' programs stand in COCI in capitals (568 of 20,114 on 2026-12-29: Cuesta, Los Angeles City, Pasadena,
@@ -1619,6 +1632,7 @@
   function roepRoe(b, m) {
     var n = b.minimum;
     if (b.rule === "all") return { label: "Required", rule: "All of these" };
+    if (b.kind === "state_list") return { label: "On the state's list", rule: "Not matched with the catalog yet" };
     /* Courses the catalog recommends, which count toward nothing (Sam's rule 4, 2026-10-11) */
     if (b.rule === "recommended") return { label: "Recommended", rule: "Recommended, not required" };
     var choose = b.rule === "choose_units" ? "Choose " + roepAmt(n, null, m || "units") : "Choose " + (n || 1) + " course" + ((n || 1) === 1 ? "" : "s");
@@ -6462,6 +6476,7 @@
     _memCourseRow: memCourseRow,
     _memQualCard: memQualCard,
     _renderRoepProgram: renderRoepProgram,
+    _roepFromRow: roepFromRow,
     _roepPrograms: roepPrograms,
     _openRoepProgram: openRoepProgram,
     _readRoepIndex: readRoepIndex,
