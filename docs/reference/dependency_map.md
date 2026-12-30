@@ -2684,6 +2684,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `wave*_manifest.json` | scripts: `kb/_ccr_trail.py` | — |
 | `workplan_goals.js` | pages: `CPL_Dashboard.html` | — |
 | `wrong_page_round_s880_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
+| `wrong_page_round_s880b_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
 
 ## External services
 
@@ -2957,5 +2958,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 555 Supabase tables · 74 RPCs · 16 edge functions · 1905 file
+Coverage: 555 Supabase tables · 74 RPCs · 16 edge functions · 1906 file
 datasets · 234 external services · 925 consumers · 88 workflows · 38 tabs.

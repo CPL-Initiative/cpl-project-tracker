@@ -58,7 +58,7 @@ LEVER = {
     "Antelope Valley College": ("antelope_valley", "02145 02149 02153 11647 11648 12161 14414 15404 20184 35818"),
     "Saddleback College": ("saddleback", "04054 22844 22895 22896 22897 36224 36225"),
     "College of the Redwoods": ("college_of_the_redwoods", "01816 13559 22666 30811 42928"),
-    "MiraCosta College": ("miracosta", "07863 15183 22006 36144 36171"),
+    "MiraCosta College": ("miracosta", "07863 15183 22006"),      # 36144 and 36171 have records of their own since S880
 }
 FORCED = {"MiraCosta College": {"07863"}}
 CAPTURED = {"Antelope Valley College": {"20184"}}   # capture 45133183717's would_extract reads it from its own page

@@ -1,0 +1,27 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): a noncredit course carries no units, and one noncredit record of Fresno City College (41110) states its total in units. Nobody has opened its catalog page for that question. This read prints each line of it, so the record says what the page says. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Fresno City College",
+ "questions": {
+  "measure": "What the figure beside the program's total and its courses is: hours or units, in the page's own words."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Fresno City College (fresno.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "measure"
+   ],
+   "url": "https://fresno.curriqunet.com/catalog/iq/6542/6542/6542",
+   "why": "41110",
+   "cq_view": true,
+   "cq_catalog": 1758
+  }
+ ]
+}

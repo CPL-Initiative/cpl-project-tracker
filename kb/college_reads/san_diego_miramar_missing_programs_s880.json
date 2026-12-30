@@ -1,0 +1,107 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Diego Miramar College's 9 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a curriQunet site (catalog 71). Its list of 171 programs was printed this morning (run 52664947015) and names four of the nine. This read opens those four, the entry nearest to the two Graphics programs, the catalog's sections, and two entries whose records hold no outcomes. The next plan reads the transfer guide and the addendum the sections name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego Miramar College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego Miramar College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=71&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=71&parentId=20988",
+   "why": "All Programs: the entries it holds beside its list, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20057",
+   "why": "09719 Heavy Duty Diesel and Advanced Transportation Technology (HDDAT), the certificate",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20058",
+   "why": "05078 Heavy Duty Transportation Technology (HDTT), the degree",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20059",
+   "why": "22287 Heavy Duty Transportation Technology (HDTT), the certificate",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21075",
+   "why": "44740 Cal-GETC, the certificate",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20128",
+   "why": "Website Designer, the entry nearest to Graphics (30512, 30532)",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19988",
+   "why": "Aviation General Studies A.S. (16731), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21070",
+   "why": "Public Safety Management B.S. (44515), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 71
+  }
+ ]
+}

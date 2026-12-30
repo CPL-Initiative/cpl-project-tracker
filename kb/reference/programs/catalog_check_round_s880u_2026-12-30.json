@@ -1,0 +1,2118 @@
+{
+ "round": "catalog-check-s880u-2026-12-30",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Cosumnes River College (9), Long Beach City College (9), Mission College (9), Norco College (9) and San Diego Miramar College (9) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed. Long Beach City's 11314 was filed before this round, by batch reread_20261230_wrong_page_2.",
+  "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Cosumnes River's verdicts and the load of its records close no tracked row. Medical Assisting: Administrative Option (11314) got its record from the round on records that cited the wrong page (batch reread_20261230_wrong_page_2), so it is not among the records of this batch. The two addenda of Long Beach City College, Summer and Fall 2026, print no date of their own; they add courses to Cal-GETC and change none of its nine programs. Mission College's catalog address reads 24-25, and its own headings name the 2026-2027 edition. The three areas of Liberal Arts print no course list: each sends the student to the catalog's Cal-GETC areas, and its record holds the courses printed there. The two noncredit certificates print 0 units and no hours, so their records state 0 units. Norco College prints Construction Technology and Early Childhood Intervention Assistant each as a degree and a certificate in one entry, so each entry gives two records. The state lists 30101 as an A.A. degree and the catalog prints it as an A.S. degree, so it is a close match. San Diego Miramar College shares its Cal-GETC pattern with City and Mesa: the record keeps the courses the pattern marks for Miramar. The three diesel programs print a word more than the state's titles, '(Day Program)' or '(Evening Program)', and the same award and units.",
+ "colleges": {
+  "Cosumnes River College": {
+   "slug": "cosumnes_river",
+   "programs": 9,
+   "catalog": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+   "index_read": "the catalog's list of 217 degrees and certificates (PDF pp.103-110), and the sections of the 8 programs it prints, in the college's catalog PDF of 653 pages. The college's host answers the page reader with 404, so the read used the copy a person filed by hand"
+  },
+  "Long Beach City College": {
+   "slug": "long_beach_city",
+   "programs": 9,
+   "catalog": "https://lbcc-public.courseleaf.com/degrees-certificates/",
+   "index_read": "the catalog's alphabetical list of 395 awards and its list of awards by plan code; the pages of the four programs printed here; its general education plans; its Summer and Fall addenda; and the pages of its two computer departments"
+  },
+  "Mission College": {
+   "slug": "mission",
+   "programs": 9,
+   "catalog": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+   "index_read": "the college's 2026-2027 catalog: its list of 120 awards, its page of curricular changes for 2026-2027, its Cal-GETC pattern, the pages of the six programs printed here, and the whole catalog as a PDF of 425 pages"
+  },
+  "Norco College": {
+   "slug": "norco",
+   "programs": 9,
+   "catalog": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367",
+   "index_read": "the college's 2026-2027 catalog (catalog 116): its list of 139 programs and its shorter list of 88, the entries of the six programs printed here, its addendum, and its section on graduation and transfer requirements"
+  },
+  "San Diego Miramar College": {
+   "slug": "san_diego_miramar",
+   "programs": 9,
+   "catalog": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879",
+   "index_read": "the college's 2026-2027 catalog (catalog 71): its list of 173 programs, its addendum, the entries of the four programs printed here, the Transfer Guide's Cal-GETC pattern with its areas, and its page of other general education options"
+  }
+ },
+ "reads": [
+  {
+   "run": "52696876345",
+   "plan": [
+    "kb/college_reads/cosumnes_river_missing_programs_s880.json"
+   ],
+   "college": "Cosumnes River College",
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+   "sha256": "7dd6eb23f63d58ce",
+   "pages": 653,
+   "how": "The whole 2026-27 catalog as one PDF, 653 pages, dated August 1, 2026, from the copy a person filed by hand on October 17, 2026 (sha256 7dd6eb23f63d58ce). An edition the college may have made since was not read."
+  },
+  {
+   "run": "52696876345",
+   "plan": "kb/college_reads/long_beach_city_missing_programs_s880.json",
+   "college": "Long Beach City College",
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/physical-sciences/",
+   "sha256": "37dd8e607782df91",
+   "pages": 12,
+   "how": "12 pages of the college's 2026-2027 online catalog: three program pages, one department page, three pages on general education, the two addenda, two computer departments, and one page opened for the outcomes question."
+  },
+  {
+   "run": "52661959053",
+   "plan": "kb/college_reads/long_beach_city_wrong_page_2_s880.json",
+   "college": "Long Beach City College",
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "sha256": "329241f9d924fd51",
+   "pages": 10,
+   "how": "A read of December 29 for the round on records that cited the wrong page. This round took the two lists of awards from it and looked through its other pages for each program's words."
+  },
+  {
+   "run": "52664947015",
+   "plan": "kb/college_reads/long_beach_city_wrong_page_2b_s880.json",
+   "college": "Long Beach City College",
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/medical-assisting-program/medical-assisting-administrative-option-certificate-achievement/",
+   "sha256": "7dc3311b39ba3b52",
+   "pages": 1,
+   "how": "The page of Medical Assisting: Administrative Option (11314), read on December 29 for the same round."
+  },
+  {
+   "run": "52696876345",
+   "plan": "kb/college_reads/mission_catalog_pdf_s880.json",
+   "college": "Mission College",
+   "url": "https://missioncollege.edu/office-of-instruction/academic-services/catalogs/2026-27-catalog.pdf",
+   "sha256": "5c6cd577b31446dd",
+   "pages": 1,
+   "how": "the whole 2026-2027 catalog as a PDF, 425 pages of text."
+  },
+  {
+   "run": "52696876345",
+   "plan": "kb/college_reads/mission_missing_programs_s880.json",
+   "college": "Mission College",
+   "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+   "sha256": "0783b77c1968f0af",
+   "pages": 26,
+   "how": "26 pages: the catalog's contents, its list of awards, department pages, and the pages of five programs with the call each one draws its text from."
+  },
+  {
+   "run": "52699690566",
+   "plan": "kb/college_reads/mission_missing_programs_s880_2.json",
+   "college": "Mission College",
+   "url": "https://mission.elumenapp.com/catalog/24-25/curricular-changes",
+   "sha256": "8e27f45b01912436",
+   "pages": 6,
+   "how": "6 pages: the Cal-GETC certificate, the Cal-GETC pattern, and the curricular changes for 2026-2027, each with the call it draws its text from."
+  },
+  {
+   "run": "52696876345",
+   "plan": "kb/college_reads/norco_missing_programs_s880.json",
+   "college": "Norco College",
+   "url": "https://rccd.curriqunet.com/Catalog/_getCatalogs",
+   "sha256": "dd79fbc5091ab91a",
+   "pages": 14,
+   "how": "14 pages: the list of catalogs, the 2026-2027 catalog's sections, the addendum, and seven program entries, two of them opened for the outcomes question."
+  },
+  {
+   "run": "52699690566",
+   "plan": "kb/college_reads/norco_missing_programs_s880_2.json",
+   "college": "Norco College",
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+   "sha256": "62a7276ce1addc07",
+   "pages": 6,
+   "how": "6 pages: the two lists of programs with their numbers, the entry of the General Business Concentration, and the graduation and transfer requirements."
+  },
+  {
+   "run": "52701116896",
+   "plan": "kb/college_reads/norco_missing_programs_s880_3.json",
+   "college": "Norco College",
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5203",
+   "sha256": "86c99f935ff93eb2",
+   "pages": 1,
+   "how": "1 page: the entry of the Kinesiology transfer degree."
+  },
+  {
+   "run": "52664947015",
+   "plan": "kb/college_reads/san_diego_miramar_wrong_page_2_s880.json",
+   "college": "San Diego Miramar College",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+   "sha256": "a95f3e7d6322b66e",
+   "pages": 1,
+   "how": "the catalog's list of 173 programs, read on December 29 by the round on records that cited the wrong page."
+  },
+  {
+   "run": "52696876345",
+   "plan": "kb/college_reads/san_diego_miramar_missing_programs_s880.json",
+   "college": "San Diego Miramar College",
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=71&navigationtypeId=1",
+   "sha256": "b724f3c062e31dd4",
+   "pages": 10,
+   "how": "10 pages: the list of catalogs, the 2026-2027 catalog's sections, its list of awards, and seven program entries, two of them opened for the outcomes question."
+  },
+  {
+   "run": "52699690566",
+   "plan": "kb/college_reads/san_diego_miramar_missing_programs_s880_2.json",
+   "college": "San Diego Miramar College",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/22178/22178/22178",
+   "sha256": "36494760f8e04ed9",
+   "pages": 5,
+   "how": "5 pages: the addendum, the Transfer Guide and its parts, the parts of the academic requirements, and the page that offers the catalog as a file."
+  },
+  {
+   "run": "52701116896",
+   "plan": "kb/college_reads/san_diego_miramar_missing_programs_s880_3.json",
+   "college": "San Diego Miramar College",
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=71&parentId=20959",
+   "sha256": "63bb5c269d4b595c",
+   "pages": 2,
+   "how": "2 pages: the parts of two sections of the guide, by name and number."
+  },
+  {
+   "run": "52701527566",
+   "plan": "kb/college_reads/san_diego_miramar_missing_programs_s880_4.json",
+   "college": "San Diego Miramar College",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/20959/21040",
+   "sha256": "10bd71ebd5bcbc29",
+   "pages": 2,
+   "how": "2 pages: the Cal-GETC pattern, with the courses of areas 2 and 4, and its parts."
+  },
+  {
+   "run": "52702033382",
+   "plan": "kb/college_reads/san_diego_miramar_missing_programs_s880_5.json",
+   "college": "San Diego Miramar College",
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=71&parentId=21948",
+   "sha256": "c6c511fc3027611f",
+   "pages": 1,
+   "how": "1 page: the six areas of the pattern, by name and number."
+  },
+  {
+   "run": "52702331237",
+   "plan": "kb/college_reads/san_diego_miramar_missing_programs_s880_6.json",
+   "college": "San Diego Miramar College",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21949",
+   "sha256": "6a1db96c9c3cd4c5",
+   "pages": 5,
+   "how": "5 pages: areas 1, 3, 5 and 6 with their courses, and the page of other general education options."
+  }
+ ],
+ "totals": {
+  "programs": 45,
+  "answers": {
+   "a": 28,
+   "c": 17
+  },
+  "verdicts": {
+   "CLOSE": 2,
+   "EXACT": 26,
+   "NOT LISTED": 13,
+   "RETIRED": 4
+  },
+  "letters": {
+   "A": 4,
+   "D": 9,
+   "R": 2,
+   "none": 30
+  },
+  "records_filed": 28,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Cosumnes River College": {
+    "programs": 9,
+    "answers": {
+     "a": 8,
+     "c": 1
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 7,
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1,
+     "R": 1,
+     "none": 7
+    },
+    "records_filed": 8,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Long Beach City College": {
+    "programs": 9,
+    "answers": {
+     "a": 4,
+     "c": 5
+    },
+    "verdicts": {
+     "EXACT": 4,
+     "NOT LISTED": 4,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 4,
+     "none": 5
+    },
+    "records_filed": 4,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Mission College": {
+    "programs": 9,
+    "answers": {
+     "a": 6,
+     "c": 3
+    },
+    "verdicts": {
+     "EXACT": 6,
+     "NOT LISTED": 3
+    },
+    "letters": {
+     "A": 3,
+     "none": 6
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Norco College": {
+    "programs": 9,
+    "answers": {
+     "a": 6,
+     "c": 3
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 5,
+     "NOT LISTED": 1,
+     "RETIRED": 2
+    },
+    "letters": {
+     "A": 1,
+     "R": 1,
+     "none": 7
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "San Diego Miramar College": {
+    "programs": 9,
+    "answers": {
+     "a": 4,
+     "c": 5
+    },
+    "verdicts": {
+     "EXACT": 4,
+     "NOT LISTED": 4,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 4,
+     "none": 5
+    },
+    "records_filed": 4,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "04638",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    109,
+    579,
+    580
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=579",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) prints 'AA in Social Science' among the degrees. The section, 'A.A. in Social Science', stands on PDF pp.579-580 and prints 21 units and 6 outcomes. It names no course by its code: 'Twenty-one (21) units must be completed in at least three different subject areas from those listed: Anthropology, Economics, Geography 310, History, Political Science, Philosophy 360, Psychology, Social Science, Sociology.' The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/cosumnes_river/records/04638.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "12267",
+   "title": "CIS: Computer Programming (workforce entry)",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    245
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=245",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) names no 'CIS: Computer Programming (workforce entry)'. It names five degrees under Computer Information Science (CIS - Computer Science, Cybersecurity and Information Assurance, Information Technology Associate, Management Information Systems and Web Developer), and the department's own section lists those and Business Information Technology (PDF p.245). None is a Computer Programming degree: the words 'computer programming' print as a field of study in the text of other programs and head none. Its programming awards are Certificates of Achievement, among them CIS - Programming in C/C++ and CIS - Computer Programmer-SQL. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "14395",
+   "title": "CIS: Computer Programmer - SQL",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    251,
+    252
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=251",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) prints 'CIS - Computer Programmer-SQL' among the Certificates of Achievement. The section, 'CIS - Computer Programmer-SQL Certificate', stands on PDF pp.251-252 and prints 10 courses, 19 units and 6 outcomes. Its words are the state's title, CIS: Computer Programmer - SQL, with other marks between them. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/cosumnes_river/records/14395.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "14419",
+   "title": "Kinesiology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    108,
+    443,
+    444
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=443",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) prints 'AA in Kinesiology' among the degrees. The section, 'A.A. in Kinesiology', stands on PDF pp.443-444 and prints 16 courses, 26 units and 6 outcomes. Its last list names no course: 'Any activity class under these top codes: ADAPT, FITNS, PACT, TMACT, and SPORT.'",
+   "state_courses": {
+    "listed": 120,
+    "active": 120
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/cosumnes_river/records/14419.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "31318",
+   "title": "ADT: Building Information Modeling (BIM)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    104,
+    159,
+    160
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=159",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) prints 'Building Information Modeling (BIM)' among the Certificates of Achievement. The section, 'Architectural Design Technology Certificate', stands on PDF pp.159-160 and prints 7 courses, 18-19 units and 6 outcomes. The catalog uses the two names for one award: its list names no Architectural Design Technology, and the department's section names no other certificate of Building Information Modeling. Of the seven courses the state lists, all inactive now, four print in it (ADT 310, 314, 320 and 322). The associate degree of the same name, 31311, prints the same way.",
+   "state_courses": {
+    "listed": 7,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "catalog_title": "Architectural Design Technology",
+   "our_title": "ADT: Building Information Modeling (BIM)",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/cosumnes_river/records/31318.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "35347",
+   "title": "CIS - Web Publishing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    105,
+    255,
+    256
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=255",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) prints 'CIS - Web Publishing' among the Certificates of Achievement. The section, 'CIS - Web Publishing Certificate', stands on PDF pp.255-256 and prints 18 courses, 15 units and 5 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/cosumnes_river/records/35347.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "35365",
+   "title": "Automotive Brakes",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    104,
+    183,
+    184
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=183",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) prints 'Automotive Brakes' among the Certificates of Achievement. The section, 'Automotive Brakes Certificate', stands on PDF pp.183-184 and prints 5 courses, 17 units and 11 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/cosumnes_river/records/35365.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "35377",
+   "title": "Automotive Emission Control",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    104,
+    186
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=186",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) prints 'Automotive Emission Control' among the Certificates of Achievement. The section, 'Automotive Emission Control Certificate', stands on PDF p.186 and prints 6 courses, 22 units and 5 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/cosumnes_river/records/35377.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
+   "cn": "39444",
+   "title": "Honors",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    107,
+    410,
+    411,
+    412
+   ],
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=410",
+   "evidence": "The catalog's list of 217 degrees and certificates (PDF pp.103-110) prints 'Honors' among the Certificates of Achievement. The section, 'Honors Certificate', stands on PDF pp.410-412 and prints 17 courses, 15 units and 5 outcomes. After its 17 courses the list names 'All 400-level STEM courses: BIOL, CISD, CISP, CISW, CHEM, ENGR, MATH, PHYS.'",
+   "state_courses": {
+    "listed": 54,
+    "active": 39
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/cosumnes_river/records/39444.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "02684",
+   "title": "Family and Consumer Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/summer-addendum/",
+     "status": 200,
+     "sha256": "484d446c0c460d1c"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/fall-addendum/",
+     "status": 200,
+     "sha256": "2c69363df77c4df8"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's alphabetical list of 395 awards and its list of plan codes name no 'Family and Consumer Studies'. No department page, no addendum (Summer and Fall 2026) and no other page read prints the words. The state lists 8 courses for it, 5 of them active, in child development, fashion, nutrition and family studies.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "02696",
+   "title": "Physical Sciences",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/physical-sciences/physical-sciences-as/",
+     "status": "200",
+     "sha256": "f8ab3e5621248a9f"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/physical-sciences/physical-sciences-as/",
+   "evidence": "The catalog's alphabetical list of 395 awards names 'Physical Sciences - Associate in Science', plan code 2540. Its page prints 21 courses, 19-25 units and 2 outcomes. Two of its three lists name no course: they take any computer course, and any mathematics course that asks for intermediate algebra first. The first list places 16 of the 35 courses the state lists as active or approved.",
+   "state_courses": {
+    "listed": 57,
+    "active": 34
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/long_beach_city/records/02696.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "11314",
+   "title": "Medical Assisting: Administrative Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/medical-assisting-program/medical-assisting-administrative-option-certificate-achievement/",
+     "status": 200,
+     "sha256": "7dc3311b39ba3b52"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/medical-assisting-program/medical-assisting-administrative-option-certificate-achievement/",
+   "evidence": "The catalog's alphabetical list of 395 awards names 'Medical Assisting: Administrative Option - Certificate of Achievement'. Its page prints 12 courses, 21-23 units and 2 outcomes. The record was filed with the round on records that cited the wrong page (batch reread_20261230_wrong_page_2), so this round files none.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015",
+   "record": {
+    "batch": "reread_20261230_wrong_page_2",
+    "file": "kb/program_requirements_college/long_beach_city/records/11314.json",
+    "confidence": 95
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "15514",
+   "title": "Customer Support",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/computer-technology/",
+     "status": 200,
+     "sha256": "393e53a2584102d2"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/computer-security-networking/",
+     "status": 200,
+     "sha256": "2ded6ec91332c598"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's alphabetical list of 395 awards names no award titled 'Customer Support' alone. The nearest are 'Administrative Assistant, Customer Support - Associate in Science' (43303) and its certificate (43008), approved in 2023, each with its own record. The state approved this one in 2012 as a computer support program, and the pages of the college's two computer departments, Computer Technology and Computer Security and Networking, print no customer support award. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "43303",
+    "title": "Administrative Assistant, Customer Support",
+    "award": "A.S. Degree",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/administrative-assistant-customer-support/administrative-assistant-customer-support-as/"
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "20941",
+   "title": "Family and Consumer Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/summer-addendum/",
+     "status": 200,
+     "sha256": "484d446c0c460d1c"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/fall-addendum/",
+     "status": 200,
+     "sha256": "2c69363df77c4df8"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's alphabetical list of 395 awards and its list of plan codes name no 'Family and Consumer Studies'. No department page, no addendum (Summer and Fall 2026) and no other page read prints the words. The state lists 8 courses for it, 5 of them active, in child development, fashion, nutrition and family studies.",
+   "state_courses": {
+    "listed": 8,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "35950",
+   "title": "Reading Skills for ESL Students-Level 3",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/english-second-language/reading-skills-esl-students-level-3-certificate-competency/",
+     "status": "200",
+     "sha256": "9d363c1b7cc4fa86"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/english-second-language/reading-skills-esl-students-level-3-certificate-competency/",
+   "evidence": "The catalog's alphabetical list of 395 awards names 'Reading Skills for ESL Students – Level 3 - Certificate of Competency', plan code 6503. Its page prints 2 courses, 54 hours and 1 outcome. They are the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/long_beach_city/records/35950.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "35952",
+   "title": "Reading Skills for ESL Students-Level 2",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/english-second-language/reading-skills-esl-students-level-2-certificate-competency/",
+     "status": "200",
+     "sha256": "aac82db4d743e05d"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/english-second-language/reading-skills-esl-students-level-2-certificate-competency/",
+   "evidence": "The catalog's alphabetical list of 395 awards names 'Reading Skills for ESL Students – Level 2 - Certificate of Competency', plan code 6502. Its page prints 2 courses, 54 hours and 1 outcome. They are the two courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/long_beach_city/records/35952.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "37214",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/",
+     "status": 200,
+     "sha256": "6124d70095566e90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-patterns/",
+     "status": 200,
+     "sha256": "ff073e5cb76ea497"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/plan-c/",
+     "status": 200,
+     "sha256": "3642e83cef8abfb4"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/academic-requirements/general-education-transfer-degree-certificate-requirements/general-education-plans/",
+   "evidence": "The catalog's alphabetical list of 395 awards and its list of plan codes name no 'IGETC', and the only page read that prints the word is the Cal-GETC plan's, for students who enrolled before Fall 2023. The catalog's General Education Plans say: 'Students have two GE patterns (LBCC-GE and Cal-GETC) from which to choose'. The Cal-GETC plan is the state's 44848, which holds its own record.",
+   "state_courses": {
+    "listed": 231,
+    "active": 210
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345"
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "43837",
+   "title": "Barbering",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/awards-plan-codes/",
+     "status": 200,
+     "sha256": "a87e2e402f00bc90"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/summer-addendum/",
+     "status": 200,
+     "sha256": "484d446c0c460d1c"
+    },
+    {
+     "url": "https://lbcc-public.courseleaf.com/fall-addendum/",
+     "status": 200,
+     "sha256": "2c69363df77c4df8"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's alphabetical list of 395 awards and its list of plan codes name no 'Barbering' and no cosmetology. No department page, no addendum (Summer and Fall 2026) and no other page read prints the words. The state approved the program in 2024, and its seven courses stand as approved, none as active.",
+   "state_courses": {
+    "listed": 7,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053"
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "12248",
+   "title": "Creative Arts",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/curricular-changes",
+     "status": 200,
+     "sha256": "8e27f45b01912436"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,curricular-changes?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "ae877779b36e0824"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/curricular-changes",
+   "evidence": "The catalog's list of 120 awards names no 'Creative Arts'. The catalog's page 'Important Curricular Changes for 2026-2027' says 'The following programs have been discontinued as of Summer 2026.' and lists 'Creative Arts: Associate in Arts'; page 49 of the catalog's PDF prints the same. The nearest printed program is 'Art History' (32335), which prints 6 of the 9 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "nearest": {
+    "cn": "32335",
+    "title": "Art History",
+    "award": "A.A.-T",
+    "url": "https://mission.elumenapp.com/catalog/24-25/program/art-history-aa-t-2026fa",
+    "shared_courses": 6,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "18068",
+   "title": "Liberal Arts: English Communication",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-english-communication-aa-2025fa",
+     "status": 200,
+     "sha256": "6add42e263a08dff"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,program,liberal-arts-english-communication-aa-2025fa?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "8d79a60584043ee6"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,cal-getc?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "f867590a0c9c8819"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-english-communication-aa-2025fa",
+   "evidence": "The catalog's list of 120 awards names 'Liberal Arts: English Communication AA'. Its page asks for 18 units from Cal-GETC Area 1 and prints 2 outcomes. It has no course list of its own: it sends the student to the catalog's Cal-GETC page, which prints 7 courses there. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/mission/records/18068.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "18069",
+   "title": "Liberal Arts: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-social-and-behavioral-sciences-aa-2025fa",
+     "status": 200,
+     "sha256": "7b782e24d3001916"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,program,liberal-arts-social-and-behavioral-sciences-aa-2025fa?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "5b076fa741c44ae0"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,cal-getc?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "f867590a0c9c8819"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-social-and-behavioral-sciences-aa-2025fa",
+   "evidence": "The catalog's list of 120 awards names 'Liberal Arts: Social and Behavioral Sciences AA'. Its page asks for 18 units from Cal-GETC Area 4 and prints 2 outcomes. It has no course list of its own: it sends the student to the catalog's Cal-GETC page, which prints 68 courses there. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/mission/records/18069.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "18070",
+   "title": "Liberal Arts: Science, Mathematics and Quantitative Reasoning",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-science-mathematics-and-quantitative-reasoning-aa-2025fa",
+     "status": 200,
+     "sha256": "ce92eedb9af6c232"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,program,liberal-arts-science-mathematics-and-quantitative-reasoning-aa-2025fa?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "f1c196c5c3d72f2d"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,cal-getc?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "f867590a0c9c8819"
+    },
+    {
+     "url": "https://missioncollege.edu/office-of-instruction/academic-services/catalogs/2026-27-catalog.pdf",
+     "status": 200,
+     "sha256": "5c6cd577b31446dd"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-science-mathematics-and-quantitative-reasoning-aa-2025fa",
+   "evidence": "The catalog's list of 120 awards names 'Liberal Arts: Science, Mathematics and Quantitative Reasoning AA'. Its page asks for 18 units from Cal-GETC Area 2 and Area 5 and prints 2 outcomes. It has no course list of its own: it sends the student to the catalog's Cal-GETC page, which prints 70 courses there. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/mission/records/18070.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "32262",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/curricular-changes",
+     "status": 200,
+     "sha256": "8e27f45b01912436"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,curricular-changes?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "ae877779b36e0824"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/curricular-changes",
+   "evidence": "The catalog's list of 120 awards names no 'Physics' transfer degree of the older model. The catalog's page 'Important Curricular Changes for 2026-2027' says 'The following programs have been discontinued as of Summer 2026.' and lists 'Physics: Associate in Science in Transfer'; page 49 of the catalog's PDF prints the same. The list prints 'Physics 2.0 AS-T', the newer version. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566"
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "38614",
+   "title": "English for Child Care",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/program/english-for-child-care-cc-2020sp",
+     "status": 200,
+     "sha256": "8a05c72b2b9bd161"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,program,english-for-child-care-cc-2020sp?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "2787a3f2e1c61dc3"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/english-for-child-care-cc-2020sp",
+   "evidence": "The catalog's list of 120 awards names 'English for Child Care CC'. Its page prints the 3 courses the state lists, each with 0 units, and 2 outcomes.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/mission/records/38614.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "40351",
+   "title": "Data Analyst Associate",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/curricular-changes",
+     "status": 200,
+     "sha256": "8e27f45b01912436"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,curricular-changes?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "ae877779b36e0824"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/curricular-changes",
+   "evidence": "The catalog's list of 120 awards names no 'Data Analyst Associate'. The catalog's page 'Important Curricular Changes for 2026-2027' says 'The following programs have been discontinued as of Summer 2026.' and lists 'Data Analyst Associate: Certificate of Achievement'; page 49 of the catalog's PDF prints the same. The nearest printed program is 'Business Computing' (22968), which prints 7 of the 10 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 10,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "nearest": {
+    "cn": "22968",
+    "title": "Business Computing",
+    "award": "Certificate of Achievement",
+    "url": "https://mission.elumenapp.com/catalog/24-25/program/business-computing-ca-2023fa",
+    "shared_courses": 7,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "40961",
+   "title": "English for Child Development",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/program/english-for-child-development-cc-2021fa",
+     "status": 200,
+     "sha256": "e35c16914711f1c6"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,program,english-for-child-development-cc-2021fa?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "9f9d8594b6974ac2"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/english-for-child-development-cc-2021fa",
+   "evidence": "The catalog's list of 120 awards names 'English for Child Development CC'. Its page prints the 4 courses the state lists, each with 0 units, and 2 outcomes.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/mission/records/40961.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "45538",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/search-programs",
+     "status": 200,
+     "sha256": "0783b77c1968f0af"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/program/transfer-studies-cal-getc-ca-2025fa",
+     "status": 200,
+     "sha256": "ad2ef5e8c68044bd"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,program,transfer-studies-cal-getc-ca-2025fa?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "f1cf5f9bac7519c0"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,cal-getc?tenant=mission.elumenapp.com",
+     "status": 200,
+     "sha256": "f867590a0c9c8819"
+    },
+    {
+     "url": "https://missioncollege.edu/office-of-instruction/academic-services/catalogs/2026-27-catalog.pdf",
+     "status": 200,
+     "sha256": "5c6cd577b31446dd"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/transfer-studies-cal-getc-ca-2025fa",
+   "evidence": "The catalog's list of 120 awards names 'Transfer Studies - Cal-GETC CA'. Its page prints 34 units, the six Cal-GETC areas and 4 outcomes, and the catalog's Cal-GETC page prints the 189 courses of the areas. The college writes its title as 'Transfer Studies - Cal-GETC' and the state as 'Cal-GETC'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/mission/records/45538.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "30056",
+   "title": "Business Administration: General Business Concentration",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5146",
+     "status": 200,
+     "sha256": "190f793ec8e519d3"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5146",
+   "evidence": "The catalog's list of 139 programs names 'Business Administration: General Business Concentration - Certificate of Achievement - NAS524/C/NCE524'. Its entry prints 20 courses, 30 units and 11 outcomes. All 18 active courses the state lists are among them. The entry's last section awards the Associate of Science degree. An earlier look had named the entry of the Accounting Concentration (5270) for it.",
+   "state_courses": {
+    "listed": 21,
+    "active": 18
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52699690566",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/norco/records/30056.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "30096",
+   "title": "Construction Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+     "status": 200,
+     "sha256": "6917e9d3b7493383"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+   "evidence": "The catalog's list of 139 programs names 'Construction Technology - Associate of Science Degree and Certificate of Achievement - NAS532/C/NCE532'. Its entry prints 17 courses, 30 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/norco/records/30096.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "30097",
+   "title": "Construction Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+     "status": 200,
+     "sha256": "6917e9d3b7493383"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+   "evidence": "The catalog's list of 139 programs names 'Construction Technology - Associate of Science Degree and Certificate of Achievement - NAS532/C/NCE532'. Its entry prints 17 courses, 30 units and 4 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/norco/records/30097.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "30100",
+   "title": "Early Childhood Intervention Assistant",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5173",
+     "status": 200,
+     "sha256": "ea2b4bf175a3f91b"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5173",
+   "evidence": "The catalog's list of 139 programs names 'Early Childhood Intervention Assistant - Associate of Science Degree and Certificate of Achievement - NAS601/C/NCE601'. Its entry prints 15 courses, 34 units and 5 outcomes. The state lists no course to compare. The state's file says 31 units.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/norco/records/30100.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "30101",
+   "title": "Early Childhood Intervention Assistant",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5173",
+     "status": 200,
+     "sha256": "ea2b4bf175a3f91b"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5173",
+   "evidence": "The catalog's list of 139 programs names 'Early Childhood Intervention Assistant - Associate of Science Degree and Certificate of Achievement - NAS601/C/NCE601'. Its entry prints 15 courses, 34 units and 5 outcomes. The state lists no course to compare. The entry prints an Associate of Science degree, and the state lists an A.A.; the state's file says 31 units.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "catalog_title": "Early Childhood Intervention Assistant - Associate of Science Degree",
+   "our_title": "Early Childhood Intervention Assistant",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/norco/records/30101.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "30111",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5350/5350/5350",
+     "status": 200,
+     "sha256": "8506a98059a8495b"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5350/5350/5350",
+   "evidence": "The catalog's list of 139 programs names no 'CSU General Education' and no other general education certificate. Its Graduation and Transfer Requirements say: 'Students pursuing an associate degree must complete either the RCCD GE or Cal-GETC general education pattern.' and 'Students who have maintained catalog rights prior to 25-26, who already completed the CSU GE or IGETC pattern prior to Fall 25, or who previously completed an ADT may be eligible for CSU GE or IGETC certification.'",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52699690566"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "30112",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5350/5350/5350",
+     "status": 200,
+     "sha256": "8506a98059a8495b"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5350/5350/5350",
+   "evidence": "The catalog's list of 139 programs names no 'IGETC' and no other general education certificate. Its Graduation and Transfer Requirements say: 'Students pursuing an associate degree must complete either the RCCD GE or Cal-GETC general education pattern.' and 'Students who have maintained catalog rights prior to 25-26, who already completed the CSU GE or IGETC pattern prior to Fall 25, or who previously completed an ADT may be eligible for CSU GE or IGETC certification.'",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52699690566"
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "31317",
+   "title": "Game Art: Environments and Vehicles",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "A",
+   "flag": "likely_discontinued",
+   "bar": 10,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5361/5361/5361",
+     "status": 200,
+     "sha256": "ae8bc239860e8d90"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5361/5361/5361",
+   "evidence": "The catalog's list of 139 programs names five game programs and no 'Game Art: Environments and Vehicles'. The catalog's addendum prints a Program Discontinuance Notice, updated May 27, 2025: 'The Associate in Arts degree in Game Art: Character Modeling and the Associate in Arts and Certificate degree in Game Art: Environments and Vehicles programs has been officially approved for discontinuation and will no longer be accepting applications.'",
+   "state_courses": {
+    "listed": 13,
+    "active": 1
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52696876345, 52699690566",
+   "nearest": {
+    "cn": "40000",
+    "title": "GAME CONCEPT ART",
+    "award": "Certificate of Achievement",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5194"
+   }
+  },
+  {
+   "college": "Norco College",
+   "slug": "norco",
+   "cn": "37169",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5630",
+     "status": 200,
+     "sha256": "62a7276ce1addc07"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5203",
+     "status": 200,
+     "sha256": "86c99f935ff93eb2"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5203",
+   "evidence": "The catalog's list of 139 programs names 'Kinesiology - Associate in Arts for Transfer (ADT) -NAA891(CaI-GETC)'. Its entry prints 34 courses, 20-23 units and 3 outcomes. All 29 active courses the state lists are among them.",
+   "state_courses": {
+    "listed": 30,
+    "active": 29
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52699690566, 52701116896",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/norco/records/37169.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "05078",
+   "title": "Heavy Duty Transportation Technology (HDTT)",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20058",
+     "status": 200,
+     "sha256": "ec02ff48eb19d68d"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20058",
+   "evidence": "The catalog's list of 173 programs names 'Heavy Duty Transportation Technology (HDTT) (Day Program) - Associate of Science Degree'. Its entry prints 17 courses, 48 units and 3 outcomes; the state's file says 48 units too. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/san_diego_miramar/records/05078.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "09719",
+   "title": "Heavy Duty Diesel and Advanced Transportation Technology (HDDAT)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20057",
+     "status": 200,
+     "sha256": "e4d5155e41c548bc"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20057",
+   "evidence": "The catalog's list of 173 programs names 'Heavy Duty Diesel and Advanced Transportation Technology (HDDAT) (Evening Program) - Certificate of Achievement'. Its entry prints 14 courses, 32 units and 3 outcomes; the state's file says 32 units too. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/san_diego_miramar/records/09719.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "18022",
+   "title": "CSU General Education - Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/20959/20985",
+     "status": 200,
+     "sha256": "a3a9a35f6a0503cd"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/20959/20985",
+   "evidence": "The catalog's list of 173 programs names one general education certificate, Cal-GETC (44740), and no 'CSU General Education - Breadth'. The catalog's Transfer Guide calls Cal-GETC 'the standard general education (GE) pathway' and says 'Students who have established and maintained catalog rights prior to Fall 2025 may use' the CSU pattern or IGETC.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52702331237"
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "22287",
+   "title": "Heavy Duty Transportation Technology (HDTT)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20059",
+     "status": 200,
+     "sha256": "3dc6251e0a196cd1"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20059",
+   "evidence": "The catalog's list of 173 programs names 'Heavy Duty Transportation Technology (HDTT) (Day Program) - Certificate of Achievement'. Its entry prints 17 courses, 48 units and 3 outcomes; the state's file says 48 units too. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52696876345",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/san_diego_miramar/records/22287.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "30512",
+   "title": "Graphics",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/22178/22178/22178",
+     "status": 200,
+     "sha256": "36494760f8e04ed9"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20128",
+     "status": 200,
+     "sha256": "fa65c942ecfa88bd"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+   "evidence": "The catalog's list of 173 programs names no 'Graphics' and no other program with the word, nor does the addendum. Its one web program, 'Website Designer - Certificate of Performance', prints 3 courses and none of them is on the state's list. The nearest printed program is 'Art Visual Studies' (18172), which prints 3 of the 18 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 18,
+    "active": 7
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52696876345, 52699690566",
+   "nearest": {
+    "cn": "18172",
+    "title": "Art Visual Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/19977",
+    "shared_courses": 3,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "30532",
+   "title": "Graphics",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/22178/22178/22178",
+     "status": 200,
+     "sha256": "36494760f8e04ed9"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20128",
+     "status": 200,
+     "sha256": "fa65c942ecfa88bd"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+   "evidence": "The catalog's list of 173 programs names no 'Graphics' and no other program with the word, nor does the addendum. Its one web program, 'Website Designer - Certificate of Performance', prints 3 courses and none of them is on the state's list. The nearest printed program is 'Art Visual Studies' (18172), which prints 3 of the 18 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 18,
+    "active": 7
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52696876345, 52699690566",
+   "nearest": {
+    "cn": "18172",
+    "title": "Art Visual Studies",
+    "award": "A.A. Degree",
+    "url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/19977",
+    "shared_courses": 3,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "31616",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/22178/22178/22178",
+     "status": 200,
+     "sha256": "36494760f8e04ed9"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+   "evidence": "The catalog's list of 173 programs names no 'Physics' transfer degree of the older model. Its one transfer degree in the subject is 'Physics 2.0 - Associate in Science for Transfer Degree', the newer version. The catalog's addendum adds that one as a new award of 08/04/2026 and does not name the older one. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52699690566"
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "31691",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/22178/22178/22178",
+     "status": 200,
+     "sha256": "36494760f8e04ed9"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+   "evidence": "The catalog's list of 173 programs names no 'Mathematics' transfer degree of the older model. Its one transfer degree in the subject is 'Mathematics 2.0 Associate in Science for Transfer Degree', the newer version. The catalog's addendum adds that one as a new award of 08/04/2026 and does not name the older one. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52699690566"
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "44740",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21075",
+     "status": 200,
+     "sha256": "d51ef6aa58e50a83"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/20959/21040",
+     "status": 200,
+     "sha256": "10bd71ebd5bcbc29"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21949",
+     "status": 200,
+     "sha256": "6a1db96c9c3cd4c5"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21955",
+     "status": 200,
+     "sha256": "ab0a1c4f60356727"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21960",
+     "status": 200,
+     "sha256": "6df614f4563b58d7"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21965",
+     "status": 200,
+     "sha256": "a37bf92f9bfdba3b"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21075",
+   "evidence": "The catalog's list of 173 programs names 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement'. Its entry prints 34 units and 5 outcomes, and sends the student to the Cal-GETC pattern of the same catalog, whose six areas print the courses, 195 of them approved at Miramar. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52664947015, 52696876345, 52701527566, 52702331237",
+   "record": {
+    "batch": "hand_filed_20261230_missing_19",
+    "file": "kb/program_requirements_college/san_diego_miramar/records/44740.json",
+    "confidence": 80
+   }
+  }
+ ]
+}

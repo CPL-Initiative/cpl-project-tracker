@@ -1,34 +1,35 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-30 07:55Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-30 09:48Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
-Universe 20282 · passing 16102 · without a passing record 273.
+Universe 20282 · passing 16123 · without a passing record 221.
 
 Of the passing, 55 counts as passing on the tab; the scorer's own test fails (listed in the JSON, not counted as gaps).
 
-Out of the gap, 883 set aside, college to confirm (Sam, 2026-12-09: the not-in-catalog rounds' letters A and D and E; listed in the JSON).
+Out of the gap, 901 set aside, college to confirm (Sam, 2026-12-09: the not-in-catalog rounds' letters A and D and E; listed in the JSON).
 
-Collected with a named gap, out of the gap: 3024 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 136, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 19, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
+Collected with a named gap, out of the gap: 3037 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 136, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 19, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
 
-Their public flags (ruling, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 75, coci_only_not_in_catalog 10, college_named 23, course_added 600, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 407, ge_figures_other_pattern 1, ge_pattern_certificate 65, ge_units_not_read 136, heading_not_in_text 5, heading_not_title 7, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, item1_candidate_uncertain 94, label_not_title_award 57, list_incomplete 162, listed_twice 10, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 161, low_page_coverage 24, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 1120, no_state_course_list_page_found 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 82, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 54, section_cut_off 19, small_sample 14, text_truncated 164, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 1049, units_within_printed_range 14, waived_course_counted 8.
+Their public flags (ruling, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 80, coci_only_not_in_catalog 10, college_named 21, course_added 599, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 407, ge_figures_other_pattern 1, ge_pattern_certificate 53, ge_units_not_read 136, heading_not_in_text 5, heading_not_title 7, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, item1_candidate_uncertain 94, label_not_title_award 59, list_incomplete 162, listed_twice 10, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 161, low_page_coverage 24, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 1135, no_state_course_list_page_found 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 84, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 64, section_cut_off 19, small_sample 14, text_truncated 164, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 1048, units_within_printed_range 14, waived_course_counted 8.
 
 Read by the harvest but outside the universe: Active - Teachout Only 630, Approved 1423.
 
-Named gap, 115 programs: "General-education pattern certificate. It has no fixed course list by design."
+Named gap, 113 programs: "General-education pattern certificate. It has no fixed course list by design."
 
 Named gap, 10 programs: "The state lists this program twice. The other listing has the course list."
 
 Named gap, 1 programs: "The state lists no course for this program. The catalog prints its own page, found by title and award; its courses are not read from that page yet."
 
-Of those without a passing record, 23 are named as a gap in their college's own file, with no live row (found_not_extracted 6, places_none 17): no further read is owed.
+Of those without a passing record, 21 are named as a gap in their college's own file, with no live row (found_not_extracted 6, places_none 15): no further read is owed.
 
 ## By cause
 
 | Cause | Programs |
 |---|---:|
-| no closed list in the Program Course File | 116 |
-| page not found | 153 |
+| no closed list in the Program Course File | 87 |
+| page not found | 126 |
 | extracted, places none of its courses | 3 |
+| extracted, not loaded | 4 |
 | live, coverage fails | 1 |
 
 ## Top levers
@@ -38,28 +39,28 @@ Of those without a passing record, 23 are named as a gap in their college's own 
 | 1 | a reader change finds the program's page (a free page read first) | North Orange Continuing Education | 19 | free |  |
 | 2 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Santa Monica College | 13 | free |  |
 | 3 | a reader change finds the program's page (a free page read first) | Clovis Community College | 10 | free |  |
-| 4 | a reader change finds the program's page (a free page read first) | College of the Sequoias | 10 | free |  |
-| 5 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | North Orange Continuing Education | 8 | free |  |
-| 6 | a reader change finds the program's page (a free page read first) | Citrus College | 8 | free |  |
-| 7 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Cosumnes River College | 7 | free |  |
-| 8 | a reader change finds the program's page (a free page read first) | Chaffey College | 7 | free |  |
-| 9 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Mission College | 6 | free |  |
-| 10 | a reader change finds the program's page (a free page read first) | Berkeley City College | 6 | free |  |
-| 11 | a reader change finds the program's page (a free page read first) | Las Positas College | 6 | free |  |
-| 12 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | Feather River College | 6 | free |  |
-| 13 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Clovis Community College | 5 | free |  |
-| 14 | a reader change finds the program's page (a free page read first) | Moorpark College | 5 | free |  |
-| 15 | a reader change finds the program's page (a free page read first) | Porterville College | 5 | free |  |
-| 16 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Coastline Community College | 4 | free |  |
-| 17 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Lassen College | 4 | free |  |
-| 18 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Los Angeles Valley College | 4 | free |  |
-| 19 | a reader change finds the program's page (a free page read first) | Chabot College | 4 | free |  |
-| 20 | a reader change finds the program's page (a free page read first) | Feather River College | 4 | free |  |
-| 21 | a reader change finds the program's page (a free page read first) | Long Beach City College | 4 | free |  |
-| 22 | a reader change finds the program's page (a free page read first) | Los Angeles City College | 4 | free |  |
-| 23 | a reader change finds the program's page (a free page read first) | Madera College | 4 | free |  |
-| 24 | a reader change finds the program's page (a free page read first) | Santa Monica College | 4 | free |  |
-| 25 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | Norco College | 4 | free |  |
+| 4 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | North Orange Continuing Education | 8 | free |  |
+| 5 | a reader change finds the program's page (a free page read first) | Citrus College | 8 | free |  |
+| 6 | a reader change finds the program's page (a free page read first) | Chaffey College | 7 | free |  |
+| 7 | a reader change finds the program's page (a free page read first) | Berkeley City College | 6 | free |  |
+| 8 | a reader change finds the program's page (a free page read first) | Las Positas College | 6 | free |  |
+| 9 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Clovis Community College | 5 | free |  |
+| 10 | a reader change finds the program's page (a free page read first) | Moorpark College | 5 | free |  |
+| 11 | a reader change finds the program's page (a free page read first) | Porterville College | 5 | free |  |
+| 12 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Coastline Community College | 4 | free |  |
+| 13 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Lassen College | 4 | free |  |
+| 14 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Los Angeles Valley College | 4 | free |  |
+| 15 | a reader change finds the program's page (a free page read first) | Chabot College | 4 | free |  |
+| 16 | a reader change finds the program's page (a free page read first) | Los Angeles City College | 4 | free |  |
+| 17 | a reader change finds the program's page (a free page read first) | Madera College | 4 | free |  |
+| 18 | a reader change finds the program's page (a free page read first) | Santa Monica College | 4 | free |  |
+| 19 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | Pasadena City College | 4 | free |  |
+| 20 | the saved record fails: a team session writes correction rules from the catalog's own wording, rescores the record, then loads it into the database | San Diego Miramar College | 4 | free |  |
+| 21 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | De Anza College | 3 | free |  |
+| 22 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Lake Tahoe Community College | 3 | free |  |
+| 23 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Los Medanos College | 3 | free |  |
+| 24 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | San Diego Mesa College | 3 | free |  |
+| 25 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Woodland Community College | 3 | free |  |
 
 ## Worst first: the collected programs by their confidence bar
 

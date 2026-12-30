@@ -1,0 +1,300 @@
+{
+ "college": "Feather River College",
+ "control_number": "17753",
+ "shape": "degree",
+ "title": "Nutrition, Foods & Culinary Arts",
+ "award": "A.A. Degree",
+ "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1836",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 14,
+   "codes": [
+    "BUS130",
+    "HES170",
+    "NCA10",
+    "NCA12",
+    "NCA14",
+    "NCA170",
+    "NCA2",
+    "NCA21",
+    "NCA22",
+    "NCA299",
+    "NCA3",
+    "NCA31",
+    "NCA32",
+    "NCA4"
+   ],
+   "flagged": [
+    "BUS130",
+    "HES170",
+    "NCA10",
+    "NCA12",
+    "NCA14",
+    "NCA170",
+    "NCA2",
+    "NCA21",
+    "NCA22",
+    "NCA299",
+    "NCA3",
+    "NCA31",
+    "NCA32",
+    "NCA4"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Nutrition, Food and Culinary - A.A.",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply theories and concepts of cooking and baking and implement techniques to operate or function in a commercial kitchen.",
+    "Identify sanitation and safety codes and procedures necessary to maintain a safe foodservice facility.",
+    "Analyze food cost and implement necessary controls to maintain costs and ensure profitability.",
+    "Demonstrate the professionalism necessary for working successfully in the foodservice and hospitality industry.",
+    "Gain appreciation for the history, evolution, and international diversity of the culinary arts profession.",
+    "Communicate effectively with customers and fellow employees.",
+    "Apply knowledge and skills to succeed as a cook or baker in a restaurant or other culinary service business."
+   ],
+   "careers": [
+    "commercial culinary service"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Major Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "NCA 002",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 003",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 004",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 021",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 010",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 014",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Elective Requirements",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "NCA 012",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 022",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 031",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 032",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HES 170",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NCA 299",
+      "units": 0.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The state's title is 'Nutrition, Foods & Culinary Arts'. The entry is headed 'Nutrition, Food and Culinary - A.A.' and opens 'The Nutrition, Foods, and Culinary Arts Program is designed for students who intend to earn an AA degree'.",
+   "The entry prints the units of the major alone, and no total for the degree.",
+   "The entry marks NCA 022, NCA 031, NCA 032, NCA 170 and NCA 299 Historical and lists them all the same."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_18",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1836",
+  "retrieved": "2026-12-29 21:43-21:46 PT",
+  "match_confidence": 90,
+  "match_why": "a close title, 'Nutrition, Food and Culinary', and the state's own title in the entry's first sentence; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-18-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52685684387, 52688041637, 52688841611, 52689712853",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "f15f8663819c624d1c987c8f071e57f2408d72ee5dc34fbf490cae28756ea923",
+  "parser_notes": [
+   "2 lists, 13 course rows, entry 1836"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

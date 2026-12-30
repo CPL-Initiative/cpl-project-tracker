@@ -1,0 +1,140 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Norco College's 9 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a curriQunet site (catalog 116). The harvest read its 185 entries in December and named one for seven of the nine; it kept none of their text. This read prints the catalog's sections, its lists of programs with their numbers, those entries, the addendum, and two entries whose records hold no outcomes. The next plan reads what the lists name and the transfer pages, which answer for the two general education certificates. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Norco College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Norco College (rccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5367",
+   "why": "the section of degrees and certificates, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5467",
+   "why": "the program entries of the list the harvest read",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5569",
+   "why": "the entries of the list 30056 was found in",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=116&parentId=5361",
+   "why": "the catalog's addendum, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5361/5361/5361",
+   "why": "the catalog's addendum: programs added, changed or removed after the catalog",
+   "cq_view": true,
+   "cq_catalog": 116
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5569/5270",
+   "why": "30056 Business Administration: General Business Concentration",
+   "cq_view": true,
+   "cq_catalog": 116
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+   "why": "30096 and 30097 Construction Technology, the certificate and the degree",
+   "cq_view": true,
+   "cq_catalog": 116
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5173",
+   "why": "30100 and 30101 Early Childhood Intervention Assistant, the certificate and the degree",
+   "cq_view": true,
+   "cq_catalog": 116
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5194",
+   "why": "31317 Game Art: Environments and Vehicles",
+   "cq_view": true,
+   "cq_catalog": 116
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5545",
+   "why": "37169 Kinesiology A.A.-T",
+   "cq_view": true,
+   "cq_catalog": 116
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5580",
+   "why": "Geography A.A.-T (44986), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 116
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/6346",
+   "why": "Biology Field Technician (45287), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 116
+  }
+ ]
+}

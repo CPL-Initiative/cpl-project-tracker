@@ -1,10 +1,10 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 05e994dc6cbe (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit a6f8f5f55d9a (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
-All colleges: 20634 records, 16968 agree, 168 disagree (121 of them pass on the committed files), 3498 cannot tell (233 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
+All colleges: 20674 records, 17004 agree, 170 disagree (122 of them pass on the committed files), 3500 cannot tell (232 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
 
-The heading check (a heading that names another award type and some of the program's title) would fail 93 records that pass on the committed files (passes_live), 26 of them a transfer degree and a local degree crossed. It is in no pass rule.
+The heading check (a heading that names another award type and some of the program's title) would fail 94 records that pass on the committed files (passes_live), 26 of them a transfer degree and a local degree crossed. It is in no pass rule.
 
 A window bound to the next program (`after`) opens on the program's own control-number line and then names another program's title and award: the catalog prints the number after its program, and the reader cut the page from it. Seen only where the capture kept each pick's opening.
 
@@ -78,6 +78,7 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Los Angeles Trade Technical College | 1 | 1 | 0 |
 | Monterey Peninsula College | 1 | 1 | 1 |
 | Moreno Valley College | 1 | 1 | 0 |
+| Norco College | 1 | 0 | 0 |
 | Palomar College | 1 | 0 | 0 |
 | Shasta College | 1 | 1 | 0 |
 | American River College | 0 | 0 | 1 |

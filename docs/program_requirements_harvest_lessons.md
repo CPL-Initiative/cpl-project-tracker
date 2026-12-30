@@ -653,3 +653,11 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **Many small runs starve a longer job's push.** 25 rereads in a row each committed a receipt, and the 26-minute *Commons data on main* lost its push five times. The next run was green. Small loads go in one stretch, then a pause.
 - **A test that reads the first college of a list changes its subject when the data moves.** *bases 5* read Allan Hancock on the day its last program passed, and `main` turned red. It reads one college of each kind now (#5833).
 - **Three checks find a record that shows another program:** the page's heading is the program's name, the courses stand under it, and the state's course list shares most of them. 59 records failed; 65 more carry a heading that is another program's exact title.
+
+## S880, December 29 and 30 (2026), before 11:57 PM PT: figures that could not be true, and a count paid on every page
+
+- **A figure above its own total is a reader's or a printer's fault, and one query finds all of them.** 11 of 20,553 programs showed more credit than they hold. Ten were lists read as wholly required; one (Los Angeles Trade-Technical 21842) was right, its evening option adds to a unit more than the total the catalog states. The figure stops at the total now, and the page says what the lists add to (#5839).
+- **A noncredit course carries no units,** so a noncredit program with a total in units is a question about the page. 15 of 23 were hours (#5842); the page decides the other eight.
+- **Emptying a record can move a count somewhere else.** Two course codes stood at Saddleback only through an emptied record, and a pinned count fell from 1,306 to 1,304. After emptying records, run every test that reads them.
+- **A college's own table can name programs the state's list does not hold.** Ten numbers in Los Angeles Trade-Technical's table are on no state row, so they are no missing records.
+- **Three joins in one night is the price of one built file.** Every record round rebuilds `cpl_pathways_roep_data.js`, so each merge puts the next in conflict. Send a cleared round through before the next one that builds the file, and tell each helper when `main` moved.

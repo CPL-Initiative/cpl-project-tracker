@@ -1,0 +1,148 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Crafton Hills College's 10 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a SmartCatalog site of its own; San Bernardino Valley, in the same district, has another. This read prints the catalog's sections, its list of departments and each department's list of programs, with their addresses. Two programs whose records hold no outcomes answer whether the catalog prints any. The next plan reads the pages the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Crafton Hills College",
+ "outside_hosts": {
+  "smartcatalogiq.com": "Crafton Hills College's own 2026-2027 catalog (craftonhills.smartcatalogiq.com), served on its catalog vendor's domain"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
+   "why": "the catalog's opening page: its year and its sections",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs",
+   "why": "the credit departments",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/biology-biol",
+   "why": "Biology (04823)",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/credit-programs/",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+   "why": "Computer Information Systems (04829, 41365)",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/credit-programs/",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/communication-studies-comm",
+   "why": "Communication Studies, once Speech (04840)",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/credit-programs/",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math",
+   "why": "Mathematics (04843)",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/credit-programs/",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/anthropology-anth",
+   "why": "Anthropology (04850)",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/credit-programs/",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/political-science-pols",
+   "why": "Political Science (04854)",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/credit-programs/",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci",
+   "why": "Sociology (04855)",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/credit-programs/",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies",
+   "why": "Multidisciplinary Studies, for a degree that took the place of another",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/credit-programs/",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/cal-getc-certificate-of-achievement",
+   "why": "the Cal-GETC certificate (45714), which holds no outcomes; for CSU GE Breadth and IGETC (18161, 18162)",
+   "capture_view": true,
+   "rows": "."
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates",
+   "why": "the noncredit certificates",
+   "capture_view": true,
+   "links": "/2026-2027/catalog/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/workforce-literacy-skills",
+   "why": "Workforce Literacy Skills (35822), whose record holds no outcomes",
+   "capture_view": true,
+   "rows": "."
+  }
+ ]
+}

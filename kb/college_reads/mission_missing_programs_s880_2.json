@@ -1,0 +1,69 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Mission College's 9 active programs with no catalog record, the second read of its 2026-2027 eLumen catalog. The first read (run 52696876345) printed the site's list of 120 awards and the whole PDF. The list names the certificate Transfer Studies - Cal-GETC, the answer for 45538; the PDF names three of the nine as discontinued. This read opens that certificate's page, the Cal-GETC pattern it draws on and the page of curricular changes. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Mission College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "elumenapp.com": "Mission College's own 2026-2027 catalog (mission.elumenapp.com), served on its catalog vendor's domain, with the vendor's API its pages call (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/program/transfer-studies-cal-getc-ca-2025fa",
+   "why": "45538 Transfer Studies - Cal-GETC, its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,program,transfer-studies-cal-getc-ca-2025fa?tenant=mission.elumenapp.com",
+   "why": "45538 Transfer Studies - Cal-GETC, the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/cal-getc",
+   "why": "45538: the Cal-GETC pattern as the site shows it",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,cal-getc?tenant=mission.elumenapp.com",
+   "why": "45538: the Cal-GETC pattern, area by area with its courses",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/curricular-changes",
+   "why": "Important Curricular Changes for 2026-2027, as the site shows it",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,curricular-changes?tenant=mission.elumenapp.com",
+   "why": "Important Curricular Changes for 2026-2027: the programs the college discontinued (32262, 12248, 40351)",
+   "capture_view": true
+  }
+ ]
+}
