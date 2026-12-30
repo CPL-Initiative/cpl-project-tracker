@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 861 (Dec 30, 17:50Z): RE-GROUNDED AFTER THE 92ND COMPACT; THE WALL AND THE ADMIN CARD ARE BUILT
+
+- **Re-read:** the ten memories, the shared page, the rulings of Dec 28 to 30, COBIx's newest comments (no blocker of ours).
+- **#5882** (names and bars): in its tests. When it merges: look at the live page, one line to Sam.
+- **Helper 2** (`afa5d91748aab8027`, worktree `fold`, branch `claude/front-highlights-admin-s880`, head 1c8657ae2b): both parts built. The choice is one row of `cobi_nav` (kind `tab`, key `front-page`, the views in `orgs`), saved by the same reviewers as the menu, kept in the same log; read live, the table takes it as it is, so **no database change**. A signed-out page makes no new read; the default hangs after 1.5 s without an answer. Asked at 17:5xZ for one change: *More places* offers the signed-in views too, marked *Team* (College Collections is signed-in only live, so once hidden it could not have come back).
+- **Next for it:** after #5882 merges, merge `main` in once (one conflict, `tests/cobi_front.test.js`; the settled copy is `$S/fh/cobi_front_both.test.js`), run `tests/cobi_front.test.js`, `tests/admin_tab.test.js`, `tests/nav_overlay.test.js`, open its pull request (low risk), pictures to Sam, live look, one line.
+- **The menu-name question is dropped:** the live menu already reads *College Collections* (its saved label), so nothing is to be asked.
+- Then the closing checkpoint.
+
 ## NEWEST STATE, 860 (Dec 30, 17:49Z): THE NAMES AND BARS ARE IN THEIR PULL REQUEST, PICTURES SENT TO SAM
 
 - **Helper 1 is finished.** I looked at its four pictures and walked the page myself at 1440, 1100 and 390 pixels (`$S/front_check/check.js`): 115 names, none touching another or the words above, no sideways scroll, details by mouse and keys, both off gives back the first view. **#5882** (head ebdcdd6a57, low risk, ready 17:3xZ) merges on green; then a look at the live page and one line to Sam. **The four pictures went to Sam.**
