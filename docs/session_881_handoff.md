@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 748 (Dec 30, 08:49Z)
+
+- **Round 18 is live with its figures.** #5850 merged 08:44:13Z; display run 52714392664 wrote 48 of 48, errors 0 (the 15, Foothill 06103, and 32 programs that last night's exhibits changed). Read 08:49:00Z: 20,606 records, none without a display; Foothill 06103 shows 34.5 of 39.5 units; Sequoias *Paramedicine* (44493) 6 units and Feather River *Ecosystem Restoration and Applied Fire Management* (46533) 2 units here now; 13 of the 15 have none here and 12 of those hold credit to adopt (Feather River 17753 has neither).
+- **Open:** #5851 (Ready line waits for `test`), #5837 (Sam's yes). Helpers: rounds 19, 20, 21, Sierra's count, the loader's small fix.
+
 ## NEWEST STATE, 747 (Dec 30, 08:41Z)
 
 - **#5851** (worktree `elumen2`, branch `claude/two-small-lines-s880`, head `c65b9ff3b9b04b81052a61fe8c0bcc2f1c3d9bcb`): the program search receipt's `applied` and its read of 08:34:34Z (all as expected), and `("count", "coci_program_courses", "")` in the recount's `plan()` with a check that compares the plan with a run. High-risk path (`kb/migrations/`), so COBIx; ready, the Ready line goes out when `test` is green. Nothing runs from it.
