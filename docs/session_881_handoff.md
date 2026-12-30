@@ -138,6 +138,20 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 835 (Dec 30, 15:07Z): SAM SENT THREE ITEMS, SO THE CLOSE WAITS FOR THEM
+
+**Sent by Sam about 7:07 AM PT, in COBIx's wording, word for word:**
+
+> For Sky (nothing needed from Sam): Three items from this morning's check.
+> 1. The #5820 gap is still on main. After 25 seconds, readRefused in chatbox/supabase/functions/cpl-chat/index.ts also refuses chat_quota_take, and takeDailyQuota then lets a public question through to the paid model call without counting it. Please never refuse the quota call, and add a test that a quota call made after 25 seconds is still sent.
+> 2. #5859 is still open: 15 of 63 Commons links open with their heading above the visible screen. Please fix it and rerun the click-through.
+> 3. The six Another look exhibit titles Sam accepted on Dec 26 (https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-8098536281) are still unchanged and still show as an open batch. Please prepare that change with an undo, without asking him again.
+>
+> COBIx recommends sending this.
+
+- **Order:** (1) the count call in `index.ts`: a branch from `main`, a test, COBIx, the merge, the deploy with Sam's exact command, one live look. Neutral words in the pull request. (2) #5859: read the issue, mend it at its source, rerun its click-through. (3) the six titles: read that comment and `sam-another-look-six-2026-12-22` first, then the live rows, then the change with its undo and COBIx. **Then the close, as in 831 to 834.**
+- Round 22's helper (#5871) and outcomes 6's (#5872) each push one more fix for a red check (a closed tracked row's test; one line in the pages list).
+
 ## NEWEST STATE, 834 (Dec 30, 14:58Z)
 
 - **#5868 merged at 14:57:49Z, a minute after it was marked ready.** The merge rule counts `kb/_program_confidence_bar.py` as low risk (`high_risk_path` returns None for all 16 files), so no COBIx verdict was needed; COBIx reads it after the merge, and a finding becomes a follow-up. My own list had it as high risk: that line is wrong. No comment stands on it yet.
