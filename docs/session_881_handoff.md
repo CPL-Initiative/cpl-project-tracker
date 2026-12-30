@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 776 (Dec 30, 11:53Z)
+
+- **Checkpoint 20 is committed (`5ab53f8c3a`, branch `claude/checkpoint-20-s880`, worktree `links`); job `btp9bocpg` (`$S/ship_cp20.sh`) runs its 58 tests, then pushes, opens the pull request and marks it ready.** Three `cpl_memory` rows added (proposed): `f-course-list-is-a-map-export-of-may-21-s880`, `p-page-file-one-build-behind-after-nightly-s880`, `p-program-search-150-rows-hides-the-state-s880`. The line for the 82nd compact is on #3358 (8219940046, 11:51:14Z).
+- **Now: the plan for the missing courses** (task 67), a docs pull request with the `cobix-review` label: `docs/plans/missing_courses_plan.md`. Its scripts and list are in `docs/session_881_files/missing_courses_*` on this branch.
+
 ## NEWEST STATE, 775 (Dec 30, 11:51Z)
 
 - **The recount after round 20 (run 52742604924, written 11:46Z): 16,129 programs pass every check at 118 colleges, gap 187, 3,045 with gaps named, 921 set aside.** Live at 11:49:25Z: 20,652 records, 19,061 of 20,282 active programs hold one.
