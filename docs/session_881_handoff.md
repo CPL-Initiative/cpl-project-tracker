@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 648 (Dec 30, 01:12Z)
+
+- **Merged: #5820 (Sierra's service, 01:11:58Z) and #5818 (the lists' *Try again*, 01:12:03Z).** The deploy of her service was started at 01:12Z with the exact command Sam allowed (the third use). Next for it: the deploy job's end, one live question (`sierra-ask.yml`), the smoke run's result. Seven human commits stand after checkpoint 16: **run `/checkpoint` (cp17) once #5808, #5816, #5817 and #5822 have merged too, or at the latest when their tests have run.**
+- **The 65 records #5817's rule names** (`$S/bar73/out.json`): each heading is the exact title of another program on the state's list, so the rule is right; 28 are older transfer degrees whose page prints the newer version (*Mathematics* beside *Mathematics 2.0*, *Public Health Science* beside *Public Health*), 23 place none of their courses. They are the next wrong-page round. Said on #3358 (comment 8205754005).
+
 ## NEWEST STATE, 647 (Dec 30, 01:10Z)
 
 - **After the 74th compact:** COBIx has cleared #5808, #5817, #5820 and #5822; #5816 and #5818 are low-risk; all six wait for a green `test`. #5819 (round 14) and #5821 (the refresh) are drafts whose helpers have not reported. Five human commits since checkpoint 16: **the next two merges make `/checkpoint` (cp17) due.**
