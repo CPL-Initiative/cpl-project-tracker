@@ -2689,15 +2689,11 @@
       } },
     /* The display build (kb/_build_roep_display.py) writes each record's CPL figures. Read live:
        how many records have none yet (S415; it counted the checked records only, so 15,914 records
-       sat outside the card), and the build the record loaded last took its figures from. */
+       sat outside the card). The card names no build: a record keeps the one that last changed
+       it (S880), so the table holds many. */
     { id: "figures", title: "CPL figures", needs: ["B"],
       status: function (x) { return !x.build ? "not" : x.unbuilt ? "going" : "done"; },
-      what: function (x) {
-        if (!x.build) return "No record has its CPL figures yet.";
-        return (x.unbuilt ? fmt(x.read - x.unbuilt) + " records have their CPL figures; " +
-          fmt(x.unbuilt) + (x.unbuilt === 1 ? " waits" : " wait") + " for the next build." : "Every record has its CPL figures.") +
-          " The record loaded last took them from build " + x.build + ".";
-      },
+      what: function (x) { return fmt(x.build ? x.read - x.unbuilt : 0) + " of " + fmt(x.read) + " records have them."; },
       foot: function (x) { return x.builtDay ? "Built " + x.builtDay : ""; },
       open: function (x) { return x.read ? ["Open the " + fmt(x.read) + " records", TO.records] : null; } },
     /* Sierra quotes a complete record: an active program whose record passes the three machine
