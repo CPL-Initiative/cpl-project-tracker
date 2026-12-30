@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 668 (Dec 30, 02:07Z)
+
+- **Round 13 is live: 43 of 43 records** (runs 52659378549, 52659549398, 52659712356, 52659880831; batch `hand_filed_20261229_missing_13`; 20,474 records in all at 02:07:18Z, the database at rest). Undo: `delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_13'`. Their figures show after the display step.
+- **The 25 rereads of the wrong-page round run now**, one college at a time (background job, `reread_seq.sh`).
+- **#5808 took `main` in** (new head `9c5036b64795ed2c61ad1a912cebd7e1e8ffc08a`, by round 14's helper; its tests run; a background job asks COBIx, for the workflow will not carry the old verdict over: eight shared files hold both sides). **When it is on `main`, message round 14's helper (`a7bdb336fcd75b399`)** to take `main` into #5819 (12 files in conflict; `combine_rounds.py` fits).
+- **The next wrong-page helper runs** (`ae9e259318110a6d5`, worktree `front`, branch `claude/wrong-page-records-2-s880`).
+
 ## NEWEST STATE, 667 (Dec 30, 02:03Z)
 
 - **#5826 is open** (`8479acfd4f`): the `.apply` of the program facts' column; a background job asks COBIx once `test` is green. The #3358 line for the 75th compact is posted (8206794665). Sam was told the exhibit search is fast.
