@@ -104,7 +104,8 @@ LETTER = re.compile(r"[^\W\d_]")
 DROPPED = {"lines": 0, "rows": 0}
 ROWS_IN = {"rows": 0}  # the read rows rows_from saw, for --dry's rows in / filed / skipped line
 # A line that is only a section heading ("Course Outcomes", "SLO:") or the page's own word (its button "Toggle", another
-# section's lines, an empty field's "N/A") is no outcome (S880). The readers drop it by the rules in
+# section's lines, an empty field's "N/A") is no outcome (S880), and neither is the outline form's own (its help text, a
+# lead-in, "PART 2:"; S881). The readers drop it by the rules in
 # kb/_course_outcomes_headings.py; the load runs the same rules on the reads filed before them, which stay as read.
 # HEADINGS: {(college, kind, what became of the lines after it): [lists, heading lines, other lines that left with
 # them]}; PAGE_WORDS: {(college, kind, why): [lists, lines]}; ENDS_JOINED, the ends of sentences a page broke in two,
@@ -137,9 +138,10 @@ NUMBERED = re.compile(r"(?:^|(?<=\s))(\d{1,2})[.)]\s+")
 # three objectives printed after its SCANS lines). A line that only names SCANS inside an objective ("Utilize and
 # incorporate SCANS Competencies into the occupational learning experience:") stays. (3) A line that is only a "Part
 # N" heading (Laney ARTH C1100 "Part 2", the trial's one wrong row) drops; "Part 1:: <text>" (COMM C1004) loses the
-# label and keeps its text, which is the objective (26 lines). (4) A line that is only a placeholder ("None", "N/A",
-# "y") drops (8 lines; since S880 every host's "None" and "N/A" leave first, by the shared rule, which takes 7 of
-# them). (5) A line that is only a curriculum system's note to its editors drops (12 lines: College of
+# label and keeps its text, which is the objective (26 lines; since S881 every host's bare "Part N" leaves first, by the
+# shared rule, which takes 24 of them). (4) A line that is only a placeholder ("None", "N/A", "y") drops (8 lines; since
+# S880 every host's "None" and "N/A" leave first, by the shared rule, which takes 7 of them). (5) A line that is only a
+# curriculum system's note to its editors drops (12 lines: College of
 # Alameda ENGL C1001 "Won't delete", Laney COSM 223 "META won't allow delete.", COSM 220L "duplicate to be removed").
 # A block left with nothing loads nothing and is listed as a skip (7 blocks).
 LABEL_CLEAN_HOSTS = {"lan"}
@@ -923,7 +925,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                 for g in r["groups"]:
                     for why, lines in ((g.get("page_words") or {}).get("slo") or {}).items():
                         words.setdefault(why, []).extend(lines)
-                block = {"heading": r.get("heading") or "Student Learning Outcomes", "lead": None, "outcomes": items,
+                block = {"heading": r.get("heading") or "Student Learning Outcomes",
+                         "lead": next((g["lead"] for g in r["groups"] if g.get("lead")), None), "outcomes": items,
                          "maps_to": None, "shape": "list" if len(items) > 1 else "paragraph",
                          "fingerprint": fingerprint(items), "page_words": {"slo": words}, "ends_joined": {
                              "slo": [x for g in r["groups"] for x in (g.get("ends_joined") or {}).get("slo") or []]},
