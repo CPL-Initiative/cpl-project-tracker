@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 654 (Dec 30, 01:20Z)
+
+- **Round 14's helper reported** (#5819, worktree `links`): 68 programs answered. Cerro Coso 10 filed and 8 not in the catalog; Santa Ana 9 and 8; Laney 1 and 16; Hartnell 2 filed, 1 held, 2 under another number, 11 not in the catalog. Confidence: 90 twice, 85 eleven times, 80 five times, 75 for 42678, 04223, 12331, and 70 for 20632 (the last four are close matches).
+- **Left from it:** the loader's title rule takes Hartnell 31590's page for the bachelor's degree 44537 (held, with a tracked row: decide the rule); older records on another program's page: Santa Ana 04238, 04244, 04245, Laney 21554, 44127 (add to the next wrong-page round); about a dozen programs in Hartnell's list have no record; a Cerro Coso addendum, 8 of its 212 pages and 20 of Santa Ana's 506 not read. Cerro Coso's robots.txt refuses the reader, so its catalog is the copy a person filed on October 17.
+
 ## NEWEST STATE, 653 (Dec 30, 01:20Z)
 
 - **COBIx: No blockers on #5819** (round 14, 22 records, `c5eaf40a2f`, comment 8205927127). Still a draft: read samples, then mark it ready after #5808 and #5817 have merged (they rebuild three of the same files); its helper (`a7bdb336fcd75b399`) takes `main` in once then, and is asked for its report.
