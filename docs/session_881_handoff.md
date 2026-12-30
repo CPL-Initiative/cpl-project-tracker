@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 746 (Dec 30, 08:33Z)
+
+- **Round 18's 15 records and Foothill 06103 are loaded** (08:23Z to 08:27Z). **19,015 of 20,282 active programs hold a record.** The display step (run 52711812222) refused: last night's site build moved the exhibits after #5848 built `cpl_pathways_roep_data.js` (*the committed records build aeb7fb1fb5ec and the page carries 57b552bb9436*). So the 15 have no figure yet.
+- **#5850** builds that file again from `main` (one file, low risk, ready 08:36Z); a background job runs one display step after its merge (`$S/door/display_after.sh 5850`), another runs the 37 test files here. If a round's PR merges first, its page file must be built from that `main`.
+- **For the handoff:** after each nightly site build (about 07:40Z) the page file is one build behind; a PR that builds it before and merges after makes the display step refuse. Build it again on the PR just before *ready*.
+
 ## NEWEST STATE, 745 (Dec 30, 08:23Z)
 
 - **#5848 merged 08:22:58Z.** Its loads run (job `bb9qogtxa`: Sequoias 7, Feather River 6, MiraCosta 2, Foothill's reread, one display step).
