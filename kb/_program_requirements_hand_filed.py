@@ -123,6 +123,11 @@ Crafton Hills print none of their ten. Two programs that MiraCosta's catalog pri
 them out. All 50 carry their verdict in kb/reference/programs/catalog_check_round_s880t_2026-12-30.json, and
 tests/missing_records_s880t_test.py reads the records again, word for word.
 
+THE BATCH MISSING_20 (S880, the same ask at six more colleges). It holds the programs of Chaffey (10), Coastline, Lake Tahoe and
+Lassen (8 each) and Bakersfield (7) that had no record and that their 2026-27 catalogs print. Berkeley City's catalog prints none of
+its 7. All 48 carry their verdict in kb/reference/programs/catalog_check_round_s880v_2026-12-30.json, and
+tests/missing_records_s880v_test.py reads the records again, word for word.
+
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest
 yet, so its staged folder says both, in DIR/batch.json: {"extracted_run": "20261229", "handoff": {...}}. Where that
@@ -218,6 +223,9 @@ MISSING_17 = "hand_filed_20261230_missing_17"
 # The ones of MiraCosta's, Feather River's and College of the Sequoias's 10 missing programs each whose current catalog prints them; the
 # catalogs of East Los Angeles and Crafton Hills print none of their 10 (S880).
 MISSING_18 = "hand_filed_20261230_missing_18"
+# The ones of Chaffey's 10 missing programs, Coastline's, Lake Tahoe's and Lassen's 8 each, and Bakersfield's 7 whose current catalog
+# prints them; Berkeley City's prints none of its 7 (S880).
+MISSING_20 = "hand_filed_20261230_missing_20"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}
 # A manifest of the same shape that another script files and checks (kb/_program_requirements_staged_rounds.py).

@@ -1,0 +1,168 @@
+{
+ "college": "Lassen College",
+ "control_number": "35216",
+ "shape": "other",
+ "title": "High School Equivalency",
+ "award": null,
+ "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=60",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "BS170",
+    "BS171"
+   ],
+   "flagged": [
+    "BS170",
+    "BS171"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    176.0,
+    176.0
+   ],
+   "stated": [
+    176.0,
+    176.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Completion in High School Equivalency",
+   "measure": "hours",
+   "total_units": {
+    "min": 176,
+    "max": 176
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the basic skills foundation required to take the high school equivalency test."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BS 170",
+      "units": 136,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BS 171",
+      "units": 40,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints hours and no units: 'Total Hours for the Certificate of Completion in High School Equivalency: 176 Hours.'",
+   "The state's file states no award for this program. The page calls it a Certificate of Completion, a noncredit award.",
+   "The page's goals are for the student ('Career Advancement', 'Work Based Learning'), and it names no career."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_20",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=60",
+  "retrieved": "2026-12-30 07:17 to 07:32 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is 'Certificate of Completion in High School Equivalency', the state's title; the state's file states no award and lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-20-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52701726448, 52705453688, 52707192181",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "0b69d9730db5369223533abbc7804f10b4282cd59f4759d2f4e7b5b972d44338",
+  "parser_notes": [
+   "1 list, 2 course rows, 1 outcome, PDF p.60"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
