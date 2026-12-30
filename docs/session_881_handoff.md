@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 727 (Dec 30, 06:43Z)
+
+- **79th compact;** the one line on #3358 is posted. Re-read: rules, the shared page, the last three days of rulings, blocks 722 to 726, COBIx's newest comments. Rule 9's count is 6 (above 6 runs a checkpoint: the next merge tips it).
+- **Round 17 is #5843** (draft, opened 06:42Z, head `08656fe83bf2c7e7d02f93f881d122621a405289`): 37 records (Copper Mountain 3, Grossmont 6, Mendocino 10, Solano 8, Yuba 10; 24 at 85, 2 at 80, 8 at 75, 1 at 70, 2 at 65), 7 printed under another number that holds a record, 9 not in the catalog. Its helper has not handed back yet. **Order now:** my sample read of the 37 (the low ones first), then #5835 merges, then #5843 joins main once (the page file), ready, COBIx, load, display.
+
 ## NEWEST STATE, 726 (Dec 30, 06:33Z)
 
 - **#5835 is cleared by COBIx** (06:32Z: *No blockers on 9a30eb0b789234e7f0cb4ce628c3b48b9730eacc*); it merges when its tests are green, and `$S/door/wp2_after.sh` (job `bb2d0svlc`) does the rest. COBIx asked to confirm that each college's records came from the run its line names: checked, 69 changed records make exactly the 32 college and run pairs of `wp2_reread.txt`.
