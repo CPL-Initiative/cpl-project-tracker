@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 771 (Dec 30, 11:30Z)
+
+- **#5855 (round 20) merged 11:30:07Z;** `after20.sh` (job `b5qr8hlnd`) loads its 16 records, mends Grossmont's four, then one display step. Round 21's helper knows both merges and closes the two tracked rows of #5854 in its own pull request.
+- **Sierra's smoke run after #5852 passed** (run 52738069820, both jobs a success; log `$S/smoke_1230.log`).
+- The live rows for the follow-up's fixture are at `$S/sierra_rows/live_value.json` (11:24:00Z: LVN 117 rows, welding 279, paramedic 595, electrical 673, real estate 189: all under 1,000).
+
 ## NEWEST STATE, 770 (Dec 30, 11:17Z)
 
 - **#5855 (round 20) cleared by COBIx at 11:15:41Z** (*No blockers on dd3efe9c8b*); it merges once its `test` is green; `after20.sh` (job `b5qr8hlnd`) then loads 16 records, mends Grossmont's four and runs one display step. The Ready job is stopped.
