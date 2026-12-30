@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 860 (Dec 30, 17:49Z): THE NAMES AND BARS ARE IN THEIR PULL REQUEST, PICTURES SENT TO SAM
+
+- **Helper 1 is finished.** I looked at its four pictures and walked the page myself at 1440, 1100 and 390 pixels (`$S/front_check/check.js`): 115 names, none touching another or the words above, no sideways scroll, details by mouse and keys, both off gives back the first view. **#5882** (head ebdcdd6a57, low risk, ready 17:3xZ) merges on green; then a look at the live page and one line to Sam. **The four pictures went to Sam.**
+- **#5881 merged** (17:17Z).
+- **Helper 2** (`afa5d91748aab8027`, worktree `fold`): the wall is committed (16b55a041d), the Admin card near its end. Its branch and #5882 both change `cobi_front.js`, both pages and `tests/cobi_front.test.js`: after #5882 merges, merge `main` into it once and rerun its tests.
+- **Found on the way, for Sky 881:** 17 district names in `college_lookup.js` differ from the state's funding list, ten of them the wrong district (seen in College Activity's District filter, the public adoption page, the statewide view). Patch: `docs/session_881_files/college_districts_17.patch`. The District list in `college_activity_template.html` is typed in, so both must change together. It is in the closing handoff's list.
+
 ## NEWEST STATE, 859 (Dec 30, 17:17Z): THE ADMIN CARD LOOKED AT; THE OUTCOMES TOLD
 
 - **Told to Sam (17:06Z):** the 151 programs' 741 outcomes are live. #5881 (their receipts): green, merges by itself.
