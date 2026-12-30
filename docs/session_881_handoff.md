@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 836 (Dec 30, 15:07Z): SAM'S YES TO THE 37 COURSE SUBJECTS
+
+**Sent by Sam in this session, about 7:07 AM PT, word for word:**
+
+> For Sky (from Sam): Yes, go ahead with #5837. Write my 37 Disciplines to confirm rulings from Dec 29, with WELD M1137 staying in Welding. Mark it ready for COBIx's review, recheck the live rows right before the write, and post the receipt with counts for each batch.
+
+- **Steps:** the 37 read live (expect 0 rows) · #5837 ready, its Ready line · COBIx, the merge · the 37 read live again right before the `.apply` pull request, and once more right before its merge · the write from `main` · the live read on the receipt, **with counts for each batch (batch 1: 21 cards, 3:38 PM PT, *"y all"*; batch 2: 16 cards, 3:41 PM PT, *"y all but keep 21 weld"*, WELD M1137 stays in Welding)** · the receipt posted on #5837 · one line to Sam · the words in `cpl_memory` and `sam_rulings.md`.
+- **Found for item 3 of 835:** the six titles are written out in issue comment 8098536281 on #3358 (each drops *(Industry Certification)*). **For item 2:** the fifteen lists of #5859 open with the heading 455, 926 or 1,035 px above the screen (`scripts/commons_clickthrough.json`, run 52747647346). **For item 1:** `readRefused` at `index.ts:286`, called at 298; `takeDailyQuota` at 376; tests that read them: `sierra_database_silent`, `sierra_origin_and_quota`, `sierra_viewer`.
+
 ## NEWEST STATE, 835 (Dec 30, 15:07Z): SAM SENT THREE ITEMS, SO THE CLOSE WAITS FOR THEM
 
 **Sent by Sam about 7:07 AM PT, in COBIx's wording, word for word:**
