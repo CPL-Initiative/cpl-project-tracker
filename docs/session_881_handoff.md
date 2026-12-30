@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 671 (Dec 30, 02:17Z)
+
+- **The program facts' column is live** (#5826 merged about 02:15Z, run 52661258013; the column and its trigger read live at 02:17:22Z).
+- **The first small display run is sent** (Diablo Valley College alone). The newest runs of that workflow: 52661594501 Program requirements, one college queued 2026-12-30T02:17:42Z / 52661544230 Program requirements, one college in_progress 2026-12-30T02:17:20Z / 52661400713 Program requirements, one college completed 2026-12-30T02:16:20Z. Read its log against the good one in block 665 before the whole run.
+- **COBIx: No blockers on #5808's new head** (`9c5036b647`, comment 8207037564); it merges on a green `test`; then message round 14's helper for #5819, and load its 36 records with `load_seq.sh` (manifest `hand_filed_20261229_missing_15.json`).
+- The rereads were at Los Angeles City (the 8th of 25) at 02:15Z.
+
 ## NEWEST STATE, 670 (Dec 30, 02:11Z)
 
 - **The rereads work:** Coastline's 3 and Golden West's 3 stand live with their new run id, no course and no other program's heading (read 02:10:48Z). The job goes on by itself (output `tasks/bybm4jk1l.output`; it ends with *ALL DONE*).
