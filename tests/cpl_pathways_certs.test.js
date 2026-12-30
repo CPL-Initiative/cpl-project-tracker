@@ -210,7 +210,7 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   await click(p, word(onCard(p, "MA 13"), /more$/));
   check("⭐ (h) a course's details put what colleges credit under Certifications to adopt, what it teaches first, and only the rest under Certifications to request", sections(panel(p)).join(" || ")
     === "Certifications to adopt: CompTIA Security+Credited at 5 colleges. Strong evidence: 9 of the course’s 10 skill areas matchedRequest Adopt | Certified Medical ScribeCredited at 2 colleges. Strong evidence: 3 of the course’s 4 skill areas matchedRequest Adopt | CompTIA Server+Credited at 1 college. Strong evidence: 7 of the course’s 10 skill areas matchedRequest Adopt"
-    + " || Certifications to request: CompTIA SecurityXStrong evidence: 8 of the course’s 8 skill areas matchedRequest", sections(panel(p)));
+    + " || Certifications to request: CompTIA SecurityXStrong evidence: all 8 of the course’s skill areas matchedRequest", sections(panel(p)));
   await click(p, word(panel(p), "Close"));
   await click(p, lead(onCard(p, "MA 13"), "Adopt"));
   check("⭐ (h) its word Adopt opens the course at Certifications to adopt", !!panel(p) && p.w.document.activeElement === panel(p).querySelector("section.adopt h4"), txt(p.w.document.activeElement));
