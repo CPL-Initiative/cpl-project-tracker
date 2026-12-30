@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 722 (Dec 30, 05:52Z)
+
+- **#5842 (15 noncredit programs in hours) is open, ready and cleared by COBIx** (05:51Z: *No blockers on 7b55974c1170563de309d6f61daca4376eb7bd81*); it merges when its tests are green. A background job (`bnncy11hj`, `$S/door/nch_after.sh`) then runs the three rereads one at a time and one display step, nothing between 06:08Z and 06:20Z. **After it:** a live count (noncredit programs with a total in units: 23 before, 8 expected) and one line to Sam.
+- **COBIx's follow-up on it:** open the catalog pages of the eight left in units (Gavilan 36286, 36844, 36978, 39624; Allan Hancock 44646; Fresno City 41110; El Camino 45307; Southwestern 24168, whose site refuses readers). They go into the brief of round 19.
+
 ## NEWEST STATE, 721 (Dec 30, 05:48Z)
 
 - **Correction to what Sam was told at 05:48Z:** I wrote that Sierra answered the LVN question *correctly* after reading only the top of the answer. Read whole and checked against `coci_college_programs` (05:49Z): her nine colleges are right, but MiraCosta's program reads *Approved*, not *Active*; and *roughly 65 colleges statewide* is too high: **37 colleges hold an active LVN program of their own, 48 with the LVN-to-RN programs counted.** Told to Sam. The fault is older than the faster search, which returns the same rows.
