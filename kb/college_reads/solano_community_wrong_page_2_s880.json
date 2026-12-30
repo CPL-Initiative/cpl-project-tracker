@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 33305 Business Administration A.S.-T was read from the section of Business Administration 2.0 (41377). Every page that names the degree. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Solano Community College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program under its own title and award, beside the newer version its record was read from."
+ },
+ "keywords": [
+  "Business Administra",
+  "BUSINESS ADMINISTRA",
+  "Business AdministraƟ"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pdf_page_cap": 40,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf",
+   "why": "33305: the lists and the sections that name it"
+  }
+ ]
+}

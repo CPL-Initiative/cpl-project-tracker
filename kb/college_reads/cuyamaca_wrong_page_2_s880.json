@@ -1,0 +1,48 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 07761 Art-Drawing and Painting was read from the page of Art-Drawing, Painting, and Printmaking (44628), and 30630 Communication Studies A.A.-T from that of Communication Studies 2.0 (43280). The list of programs and both departments. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cuyamaca College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program under its own title and award, beside the newer version its record was read from."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "catalog.gcccd.edu": "Cuyamaca College's own 2026-2027 catalog, served on its district's catalog host"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+   "why": "07761, 30630: every program the catalog lists",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/visual-performing-arts/art/",
+   "why": "07761: the programs of the department",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/language-communication/communication/",
+   "why": "30630: the programs of the department",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  }
+ ]
+}
