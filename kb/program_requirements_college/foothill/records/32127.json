@@ -4,125 +4,101 @@
  "shape": "adt",
  "title": "Mathematics",
  "award": "A.S. T Degree",
- "source_url": "https://catalog.foothill.edu/degrees-certificates/mathematics-2-ast/",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7624,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7624,
-    "output_tokens": 1701,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1701,
-  "output_tokens_details": {
-   "thinking_tokens": 344
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.06452,
- "ms": 13560,
- "seconds": 13.9,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 12,
+   "placed": 0,
    "listed": 24,
-   "share": 0.5,
+   "share": 0.0,
    "missing": [
     "CS18",
+    "CS1A",
     "CS1B",
     "CS1C",
+    "CS2A",
     "CS2B",
     "CS2C",
+    "CS3A",
     "CS3B",
     "CS3C",
     "MATH17",
+    "MATH1A",
+    "MATH1AH",
+    "MATH1B",
+    "MATH1BH",
+    "MATH1C",
+    "MATH1D",
     "MATH22",
+    "MATH2A",
+    "MATH2B",
+    "PHYS4A",
     "PSYC7",
     "SOC7",
     "STATC1000"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "CS18",
+    "CS1A",
+    "CS1B",
+    "CS1C",
+    "CS2A",
+    "CS2B",
+    "CS2C",
+    "CS3A",
+    "CS3B",
+    "CS3C",
+    "MATH17",
+    "MATH1A",
+    "MATH1AH",
+    "MATH1B",
+    "MATH1BH",
+    "MATH1C",
+    "MATH1D",
+    "MATH22",
+    "MATH2A",
+    "MATH2B",
+    "PHYS4A",
+    "PSYC7",
+    "SOC7",
+    "STATC1000"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "CS49"
-   ],
-   "flagged": [
-    "CS49"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    34.5,
-    36.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    34.5,
-    36.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     79.5,
-     81.0
-    ],
-    "stated": [
-     90.0,
-     90.0
-    ],
-    "against": "degree",
-    "ge": [
-     45.0,
-     45.0
-    ],
-    "why": [],
-    "fill": [
-     9.0,
-     10.5
-    ]
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 2,
+   "program": 0,
    "courses": 0,
-   "count": 2,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -132,212 +108,66 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Associate in Science in Mathematics 2.0 for Transfer",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 34.5,
-    "max": 36
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 90,
-    "max": 90
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 45,
-    "max": 45
+    "min": null,
+    "max": null
    },
-   "electives_fill_degree": true,
-   "outcomes": [
-    "Students will be able to clearly communicate mathematical ideas through graphs, tables of data, equations, and verbal descriptions.",
-    "Students will be able to construct appropriate mathematical models of natural phenomena, develop those models with appropriate mathematical techniques, and interpret results of those models."
-   ],
+   "electives_fill_degree": false,
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "MATH 1A",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "MATH 1AH",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 1B",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "MATH 1BH",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 1C",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 1D",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 2A",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 2B",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Support Courses: List A",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 4.5,
-     "max": 6
-    },
-    "courses": [
-     {
-      "code": "C S 1A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "C S 2A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "C S 3A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "C S 49",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHYS 4A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "C S 001B",
-    "why": "not in the text"
-   },
-   {
-    "code": "C S 001C",
-    "why": "not in the text"
-   },
-   {
-    "code": "C S 002B",
-    "why": "not in the text"
-   },
-   {
-    "code": "C S 002C",
-    "why": "not in the text"
-   },
-   {
-    "code": "C S 003B",
-    "why": "not in the text"
-   },
-   {
-    "code": "C S 003C",
-    "why": "not in the text"
-   },
-   {
-    "code": "C S 18",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 17",
-    "why": "not in the text"
-   },
-   {
-    "code": "MATH 22",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSYC 7",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC 7",
-    "why": "not in the text"
-   },
-   {
-    "code": "STAT C1000",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "Foothill uses quarter units; the degree requires a minimum of 90 units including Cal-GETC (45 units) and transferable electives to reach 90.",
-   "Catalog codes (e.g., MATH 1A, C S 1A, MATH 1AH) were matched to closed-list codes with zero-padding (MATH 001A, C S 001A, MATH 01AH).",
-   "Units are not printed beside the honors alternatives or the List A courses; List A block total printed as 4.5-6.",
-   "C S 49 (Foundations of Computer Programming) is not in the closed list.",
-   "The text begins mid-word ('iption'), suggesting the description heading was cut off; the section heading used is the degree name from the text."
+   "The 2026-27 catalog prints Mathematics 2.0 in its place.",
+   "The catalog's list of 124 programs prints one mathematics degree for transfer, 'Mathematics 2.0, AS-T', which is 46202 and holds its own record. It prints 12 of the 24 courses the state lists for this one. The entry 'Mathematics' is the A.S. degree, which is 06082 and not for transfer."
   ]
  },
- "extracted_run": "38675242638"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "6c6d4357157e9bb5ba5814e5aa572ca3fbff85f0129b076dbcc33a02c3788402",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (24 listed)"
+ }
 }

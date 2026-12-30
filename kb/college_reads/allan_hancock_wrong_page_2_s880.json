@@ -1,0 +1,27 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 05853 Computer Networking and Electronics Technology: Electronics Technology was read from the entry of Electronic Engineering Technology (10158). Its own entry. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Allan Hancock College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "curriqunet.com": "Allan Hancock College (hancockcollege.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31081",
+   "why": "05853: its own entry",
+   "cq_view": true,
+   "cq_catalog": 9
+  }
+ ]
+}

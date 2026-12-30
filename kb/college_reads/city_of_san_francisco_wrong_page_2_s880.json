@@ -1,0 +1,30 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 32079 Mathematics A.S.-T was read from the section of Mathematics 2.0 (46300). The mathematics section and the department's list, from the copy filed by hand (kb/hand_filed_catalogs/city_of_san_francisco.json). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "City College of San Francisco",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program under its own title and award, beside the newer version its record was read from."
+ },
+ "keywords": [
+  "Mathematics",
+  "MATHEMATICS"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pdf_span": [
+  336,
+  450
+ ],
+ "pdf_page_cap": 40,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf",
+   "why": "32079: the pages that name mathematics from the section on",
+   "hand_filed": true
+  }
+ ]
+}

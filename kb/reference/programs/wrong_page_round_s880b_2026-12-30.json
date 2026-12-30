@@ -1,0 +1,2985 @@
+{
+ "round": "wrong-page-s880b-2026-12-30",
+ "session": "S880",
+ "ruling": "The ruling of 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "The active COCI programs whose catalog record held the page of another program of their college, whose exact title is that page's heading, and which their college's 2026-2027 catalog does not print. Most are older transfer degrees whose page now prints the newer version. A new read emptied each record (kb/_program_records_read_again.py), and this file says why. Four Saddleback programs of the same batch, 04054, 22895, 22897 and 36224, are not repeated here: the round s880e already answers for them.",
+ "answers": {
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog."
+ },
+ "letters": {
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "none": "A program the college's own gap file already counts (counted_by names it)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file with the other wrong-page round, after the catalog_check_round files, so theirs stands for a program both name. The emptied record takes its bar and its one flag from here (catalog_absent), and a program its college's gap file counts shows letter D's, 20. Every COCI status stays as it is. Undo: revert the commit that added this file, with the records.",
+ "confidence_rule": "95: the catalog says it in words, or no name on its list shares a word with the title. 90: the college's own list names no such program under its title and award, and prints a newer version or a near one.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "colleges": {
+  "Antelope Valley College": {
+   "slug": "antelope_valley",
+   "programs": 1,
+   "catalog": "https://avc.elumenapp.com/catalog/2026-27/",
+   "index_read": "the Mathematics department's page, which lists its programs"
+  },
+  "Berkeley City College": {
+   "slug": "berkeley_city",
+   "programs": 1,
+   "catalog": "https://bcc.curriqunet.com/catalog/view/",
+   "index_read": "the catalog's list of 94 programs"
+  },
+  "Cabrillo College": {
+   "slug": "cabrillo",
+   "programs": 2,
+   "catalog": "https://cabrillo.elumenapp.com/catalog/2026-2027/",
+   "index_read": "the pages of the Mathematics and Education departments, which list their programs"
+  },
+  "Chabot College": {
+   "slug": "chabot",
+   "programs": 2,
+   "catalog": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/",
+   "index_read": "the catalog's list of 25 noncredit programs and its list of all 247 programs"
+  },
+  "City College of San Francisco": {
+   "slug": "city_of_san_francisco",
+   "programs": 1,
+   "catalog": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf",
+   "index_read": "the Mathematics section (PDF p.341) and the index of programs (PDF p.444), in the college's catalog PDF"
+  },
+  "Coastline Community College": {
+   "slug": "coastline_community",
+   "programs": 7,
+   "catalog": "https://catalog.cccd.edu/coastline/",
+   "index_read": "the catalog's list of 176 programs"
+  },
+  "College of the Desert": {
+   "slug": "college_of_the_desert",
+   "programs": 5,
+   "catalog": "https://catalog.collegeofthedesert.edu/",
+   "index_read": "the catalog's table of 267 programs, the Police Science department's page, and the catalog's PDF edition"
+  },
+  "College of the Redwoods": {
+   "slug": "college_of_the_redwoods",
+   "programs": 1,
+   "catalog": "https://redwoods.elumenapp.com/catalog/2026-2027/",
+   "index_read": "the catalog's list of 84 programs and the Mathematics department's page"
+  },
+  "Contra Costa College": {
+   "slug": "contra_costa",
+   "programs": 1,
+   "catalog": "https://ccc.elumenapp.com/catalog/ccc-2026-27/",
+   "index_read": "the Health Education department's page, which lists its programs"
+  },
+  "Cuesta College": {
+   "slug": "cuesta",
+   "programs": 1,
+   "catalog": "https://cuesta.curriqunet.com/catalog/",
+   "index_read": "the catalog's Programs Index of 209 entries"
+  },
+  "Cuyamaca College": {
+   "slug": "cuyamaca",
+   "programs": 2,
+   "catalog": "https://catalog.gcccd.edu/cuyamaca/",
+   "index_read": "the catalog's list of 173 entries and the pages of the Art and Communication departments"
+  },
+  "Diablo Valley College": {
+   "slug": "diablo_valley",
+   "programs": 1,
+   "catalog": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/",
+   "index_read": "the Mathematics program page, which lists its award"
+  },
+  "East Los Angeles College": {
+   "slug": "east_los_angeles",
+   "programs": 1,
+   "catalog": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf",
+   "index_read": "the Mathematics Department's section, in the college's catalog PDF"
+  },
+  "Foothill College": {
+   "slug": "foothill",
+   "programs": 2,
+   "catalog": "https://catalog.foothill.edu/",
+   "index_read": "the catalog's list of 124 programs"
+  },
+  "Golden West College": {
+   "slug": "golden_west",
+   "programs": 2,
+   "catalog": "https://catalog.cccd.edu/golden-west/",
+   "index_read": "the catalog's list of 133 programs"
+  },
+  "Hartnell College": {
+   "slug": "hartnell",
+   "programs": 2,
+   "catalog": "https://hartnell.catalog.prod.coursedog.com/",
+   "index_read": "the catalog's list of 108 programs, six pages of it"
+  },
+  "Irvine Valley College": {
+   "slug": "irvine_valley",
+   "programs": 1,
+   "catalog": "https://irvine.curriqunet.com/Catalog/",
+   "index_read": "the catalog's list of 205 programs"
+  },
+  "Long Beach City College": {
+   "slug": "long_beach_city",
+   "programs": 7,
+   "catalog": "https://lbcc-public.courseleaf.com/",
+   "index_read": "the catalog's alphabetical list of 395 awards and its list of departments"
+  },
+  "Mission College": {
+   "slug": "mission",
+   "programs": 2,
+   "catalog": "https://mission.elumenapp.com/catalog/24-25/",
+   "index_read": "the catalog's front page, which names it Mission College Catalog 2026-2027, and the pages of the Communication Studies and Mathematics departments"
+  },
+  "Oxnard College": {
+   "slug": "oxnard",
+   "programs": 2,
+   "catalog": "https://catalog.vcccd.edu/oxnard/",
+   "index_read": "the catalog's table of 140 programs and the pages of the Mathematics and Public Health departments"
+  },
+  "Pasadena City College": {
+   "slug": "pasadena_city",
+   "programs": 1,
+   "catalog": "https://curriculum.pasadena.edu/",
+   "index_read": "the catalog's list of academic programs from A to Z"
+  },
+  "Rio Hondo College": {
+   "slug": "rio_hondo",
+   "programs": 1,
+   "catalog": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/",
+   "index_read": "the catalog's list of 270 degrees and certificates"
+  },
+  "Sacramento City College": {
+   "slug": "sacramento_city",
+   "programs": 1,
+   "catalog": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+   "index_read": "the list of transfer degrees (PDF p.96), the list of degrees and certificates (PDF p.104) and the Mathematics and Statistics section (PDF pp.515-516), in the college's catalog PDF. The college's host answers the page reader with 404, so the read used the copy a person filed by hand"
+  },
+  "Saddleback College": {
+   "slug": "saddleback",
+   "programs": 2,
+   "catalog": "https://saddleback.curriqunet.com/catalog/",
+   "index_read": "the catalog's list of 290 credit programs"
+  },
+  "San Diego City College": {
+   "slug": "san_diego_city",
+   "programs": 2,
+   "catalog": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/",
+   "index_read": "the catalog's list of 229 programs"
+  },
+  "San Diego Miramar College": {
+   "slug": "san_diego_miramar",
+   "programs": 1,
+   "catalog": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/",
+   "index_read": "the catalog's list of 171 programs"
+  },
+  "Santa Rosa Junior College": {
+   "slug": "santa_rosa_junior",
+   "programs": 1,
+   "catalog": "https://catalog.santarosa.edu/",
+   "index_read": "the list of certificates (PDF p.217), the Hospitality Management certificate (PDF pp.326-327) and the index (PDF p.568), in the college's catalog PDF"
+  },
+  "Solano Community College": {
+   "slug": "solano_community",
+   "programs": 1,
+   "catalog": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf",
+   "index_read": "the Business department's list and its transfer degree (PDF pp.170-171), in the college's catalog PDF"
+  }
+ },
+ "reads": [
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/antelope_valley_wrong_page_2_s880.json"
+   ],
+   "college": "Antelope Valley College",
+   "how": "The Mathematics department's page, and the hub of departments."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/berkeley_city_wrong_page_2_s880.json"
+   ],
+   "college": "Berkeley City College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/cabrillo_wrong_page_2_s880.json"
+   ],
+   "college": "Cabrillo College",
+   "how": "The Mathematics department's page, and the catalog's menu."
+  },
+  {
+   "run": "52664947015",
+   "plan": [
+    "kb/college_reads/cabrillo_wrong_page_2b_s880.json"
+   ],
+   "college": "Cabrillo College",
+   "how": "The Education department's page."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/chabot_wrong_page_2_s880.json"
+   ],
+   "college": "Chabot College",
+   "how": "The two lists of programs."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/city_of_san_francisco_wrong_page_2_s880.json"
+   ],
+   "college": "City College of San Francisco",
+   "how": "17 pages of the catalog PDF."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/coastline_wrong_page_2_s880.json"
+   ],
+   "college": "Coastline Community College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52465509799",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880.json"
+   ],
+   "college": "College of the Desert",
+   "how": "The table of programs."
+  },
+  {
+   "run": "52467174895",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880_departments.json"
+   ],
+   "college": "College of the Desert",
+   "how": "The Police Science department's page."
+  },
+  {
+   "run": "52478355153",
+   "plan": [
+    "kb/college_reads/college_of_the_desert_missing_programs_s880_pdf_new_address.json"
+   ],
+   "college": "College of the Desert",
+   "how": "The catalog's PDF edition."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/college_of_the_redwoods_wrong_page_2_s880.json"
+   ],
+   "college": "College of the Redwoods",
+   "how": "The list of programs and the Mathematics department's page."
+  },
+  {
+   "run": "52506587167",
+   "plan": [
+    "kb/college_reads/contra_costa_missing_programs_s880_departments.json"
+   ],
+   "college": "Contra Costa College",
+   "how": "The Health Education department's page."
+  },
+  {
+   "run": "52609631746",
+   "plan": [
+    "kb/college_reads/cuesta_missing_programs_s880_lists.json"
+   ],
+   "college": "Cuesta College",
+   "how": "The Programs Index."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/cuyamaca_wrong_page_2_s880.json"
+   ],
+   "college": "Cuyamaca College",
+   "how": "The list of programs and the two department pages."
+  },
+  {
+   "run": "52609631746",
+   "plan": [
+    "kb/college_reads/diablo_valley_missing_programs_s880_departments.json"
+   ],
+   "college": "Diablo Valley College",
+   "how": "The Mathematics program page."
+  },
+  {
+   "run": "52501160566",
+   "plan": [
+    "kb/college_reads/east_los_angeles_empty_records_s880.json"
+   ],
+   "college": "East Los Angeles College",
+   "how": "The catalog as one PDF."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/foothill_wrong_page_2_s880.json"
+   ],
+   "college": "Foothill College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/golden_west_wrong_page_2_s880.json"
+   ],
+   "college": "Golden West College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52625394116",
+   "plan": [
+    "kb/college_reads/hartnell_missing_programs_s880.json"
+   ],
+   "college": "Hartnell College",
+   "how": "The first page of the list of programs."
+  },
+  {
+   "run": "52629349792",
+   "plan": [
+    "kb/college_reads/hartnell_missing_programs_s880_2.json"
+   ],
+   "college": "Hartnell College",
+   "how": "The other five pages of the list."
+  },
+  {
+   "run": "52625900573",
+   "plan": [
+    "kb/college_reads/irvine_valley_missing_programs_s880b.json"
+   ],
+   "college": "Irvine Valley College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/long_beach_city_wrong_page_2_s880.json"
+   ],
+   "college": "Long Beach City College",
+   "how": "The two lists of awards and the pages of seven departments."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/mission_wrong_page_2_s880.json"
+   ],
+   "college": "Mission College",
+   "how": "The catalog's front page and the two department pages."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/oxnard_wrong_page_2_s880.json"
+   ],
+   "college": "Oxnard College",
+   "how": "The table of programs and the two department pages."
+  },
+  {
+   "run": "52466978463",
+   "plan": [
+    "kb/college_reads/pasadena_city_missing_programs_s880.json"
+   ],
+   "college": "Pasadena City College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52506587167",
+   "plan": [
+    "kb/college_reads/rio_hondo_missing_programs_s880_lists.json"
+   ],
+   "college": "Rio Hondo College",
+   "how": "The A to Z list of degrees and certificates."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/sacramento_city_wrong_page_2_s880.json"
+   ],
+   "college": "Sacramento City College",
+   "how": "Four pages of the catalog PDF."
+  },
+  {
+   "run": "52465509799",
+   "plan": [
+    "kb/college_reads/saddleback_missing_programs_s880.json"
+   ],
+   "college": "Saddleback College",
+   "how": "The list behind Credit Programs A-Z."
+  },
+  {
+   "run": "52639257898",
+   "plan": [],
+   "college": "San Diego City College",
+   "how": "The list of programs, read for the missing records of pull request #5827, which holds the plan."
+  },
+  {
+   "run": "52664947015",
+   "plan": [
+    "kb/college_reads/san_diego_miramar_wrong_page_2_s880.json"
+   ],
+   "college": "San Diego Miramar College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/santa_rosa_junior_wrong_page_2_s880.json"
+   ],
+   "college": "Santa Rosa Junior College",
+   "how": "20 pages of the catalog PDF."
+  },
+  {
+   "run": "52661959053",
+   "plan": [
+    "kb/college_reads/solano_community_wrong_page_2_s880.json"
+   ],
+   "college": "Solano Community College",
+   "how": "Four pages of the catalog PDF."
+  }
+ ],
+ "totals": {
+  "programs": 54,
+  "answers": {
+   "b": 39,
+   "c": 15
+  },
+  "verdicts": {
+   "NOT LISTED": 54
+  },
+  "letters": {
+   "D": 52,
+   "none": 2
+  },
+  "counted_by": 2,
+  "colleges": {
+   "Antelope Valley College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Berkeley City College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Cabrillo College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Chabot College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "City College of San Francisco": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Coastline Community College": {
+    "programs": 7,
+    "answers": {
+     "b": 2,
+     "c": 5
+    },
+    "verdicts": {
+     "NOT LISTED": 7
+    },
+    "letters": {
+     "D": 6,
+     "none": 1
+    },
+    "counted_by": 1
+   },
+   "College of the Desert": {
+    "programs": 5,
+    "answers": {
+     "b": 4,
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 5
+    },
+    "letters": {
+     "D": 5
+    },
+    "counted_by": 0
+   },
+   "College of the Redwoods": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Contra Costa College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Cuesta College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Cuyamaca College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Diablo Valley College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "East Los Angeles College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Foothill College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Golden West College": {
+    "programs": 2,
+    "answers": {
+     "b": 1,
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Hartnell College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Irvine Valley College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Long Beach City College": {
+    "programs": 7,
+    "answers": {
+     "b": 2,
+     "c": 5
+    },
+    "verdicts": {
+     "NOT LISTED": 7
+    },
+    "letters": {
+     "D": 7
+    },
+    "counted_by": 0
+   },
+   "Mission College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Oxnard College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Pasadena City College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Rio Hondo College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Sacramento City College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "counted_by": 1
+   },
+   "Saddleback College": {
+    "programs": 2,
+    "answers": {
+     "b": 1,
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "San Diego City College": {
+    "programs": 2,
+    "answers": {
+     "b": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "San Diego Miramar College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Santa Rosa Junior College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Solano Community College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Antelope Valley College",
+   "slug": "antelope_valley",
+   "cn": "30661",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://avc.elumenapp.com/catalog/2026-27/department/mathematics",
+     "status": 200,
+     "sha256": "9a6c6e3df9851f4b"
+    }
+   ],
+   "url": "https://avc.elumenapp.com/catalog/2026-27/department/mathematics",
+   "evidence": "The Mathematics department's page lists one program, 'Mathematics 2.0 AS-T', which is 46238 and holds its own record. It prints 7 of the 10 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 10,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46238",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://avc.elumenapp.com/catalog/2026-27/program/mathematics-2-0-as-t-fall-2026"
+    }
+   ]
+  },
+  {
+   "college": "Berkeley City College",
+   "slug": "berkeley_city",
+   "cn": "41778",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39711/39966",
+     "status": 200,
+     "sha256": "9c94fa1ccd7583da"
+    }
+   ],
+   "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966",
+   "evidence": "The catalog's list of 94 programs prints one mathematics degree, 'Mathematics 2.0 - AS-T Degree', which is 46230 and holds its own record. It prints 6 of the 8 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 8,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46230",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40030"
+    }
+   ]
+  },
+  {
+   "college": "Cabrillo College",
+   "slug": "cabrillo",
+   "cn": "30754",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/department/mathematics",
+     "status": 200,
+     "sha256": "c6f091679b94d07e"
+    }
+   ],
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/department/mathematics",
+   "evidence": "The Mathematics department's page lists one degree for transfer, 'Mathematics 2.0 Associate in Science for Transfer (A.S.-T)', which is 46244 and holds its own record. It prints 10 of the 17 courses the state lists for this one. The other degree on the page is 'Mathematics - Associate in Science (A.S.)', which is 06377 and not for transfer. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 17,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46244",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/mathematics-2-0-associate-in-science-for-transfer-a-s-t-fall-2026"
+    }
+   ]
+  },
+  {
+   "college": "Cabrillo College",
+   "slug": "cabrillo",
+   "cn": "33673",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/department/education",
+     "status": 200,
+     "sha256": "122d1a0b0e3f45c8"
+    }
+   ],
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/department/education",
+   "evidence": "The Education department's page lists one degree, 'Elementary Teacher Education: Integrated Programs Associate in Arts for Transfer (A.A.-T)', which is 46340 and holds its own record. It prints 34 of the 47 courses the state lists for this one. The other programs on the page are four certificates of completion. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 47,
+    "active": 47
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52664947015",
+   "printed_under": [
+    {
+     "cn": "46340",
+     "title": "Elementary Teacher Education: Integrated Programs",
+     "award": "A.A- T Degree",
+     "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/elementary-teacher-education-integrated-programs-associate-in-arts-for-transfer-a-a-t-fall-2026"
+    }
+   ]
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "cn": "46101",
+   "title": "ESL Independent Study",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/4083",
+     "status": 200,
+     "sha256": "7b4c828797a819e2"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+     "status": 200,
+     "sha256": "580647005b61f4bc"
+    }
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083",
+   "evidence": "The catalog's list of 25 noncredit programs and its list of all 247 programs have no 'ESL Independent Study'. The nearest printed program is 'ESL Composition - Certificate of Competency', which is 44058, holds its own record and prints 2 of the 3 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "44058",
+    "title": "ESL Composition",
+    "award": "Noncredit program",
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6549",
+    "shared_courses": 2,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "cn": "46104",
+   "title": "Preparation for Health Sciences",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/4083",
+     "status": 200,
+     "sha256": "7b4c828797a819e2"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+     "status": 200,
+     "sha256": "580647005b61f4bc"
+    }
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083",
+   "evidence": "The catalog's list of 25 noncredit programs and its list of all 247 programs have no 'Preparation for Health Sciences'. They print 'Preparation for Statistics and Liberal Arts Math - Certificate of Competency', which is 39042, holds its own record and prints 3 of the 6 courses the state lists for this one, 'Preparation for STEM Chemistry - Certificate of Competency' and 'Preparation for BSTEM Math - Certificate of Competency'.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "39042",
+    "title": "Preparation for Statistics and Liberal Arts Math",
+    "award": "Noncredit program",
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6565",
+    "shared_courses": 3,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "City College of San Francisco",
+   "slug": "city_of_san_francisco",
+   "cn": "32079",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    341,
+    444
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=444",
+   "evidence": "The catalog's index of programs prints two awards under Mathematics, 'Mathematics 2.0 Associate in Science for Transfer' and 'Data Science Associate in Science' (PDF p.444). The Mathematics section prints 'Mathematics 2.0 – AS-T Degree' (PDF p.341), which is 46300 and holds its own record. It prints 8 of the 11 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46300",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=341"
+    }
+   ]
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "11459",
+   "title": "Entrepreneurship & Small Business Management",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs prints 'Entrepreneurship and Small Business Management, Certificate of Achievement', which is 20352, holds its own record and prints 5 of the 12 courses the state lists for this one. It has no degree of that name. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 12,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "20352",
+    "title": "Entrepreneurship and Small Business Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/entrepreneurship-small-business-management-certificate-achievement/",
+    "shared_courses": 5,
+    "listed_courses": 12
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/coastline_community/named_gaps_s739.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "18217",
+   "title": "Gerontology",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs has no 'Gerontology'. It prints 'Aging Studies, Associate of Arts Degree', which is 07510, holds its own record and prints 7 of the 20 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 20,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "07510",
+    "title": "Aging Studies",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/aging-studies/aging-studies-aa/",
+    "shared_courses": 7,
+    "listed_courses": 20
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "19515",
+   "title": "Emergency Management Homeland Security",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs prints one such degree, 'Emergency Management/Homeland Security: Criminal Justice, Associate of Arts Degree', which is 30350 and holds its own record. It prints 8 of the 12 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "30350",
+     "title": "Emergency Management/Homeland Security: Criminal Justice",
+     "award": "A.A. Degree",
+     "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-homeland-security-criminal-justice-associate-arts-degree/"
+    }
+   ]
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "20357",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs prints no name with the word Retail. Its nearest program is 'Management, Certificate of Achievement', which is 20356 and holds its own record. That record prints 3 of the 7 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 7,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "20356",
+    "title": "Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
+    "shared_courses": 3,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "23049",
+   "title": "Business : Business Administration",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs prints 'Business, Associate of Science Degree', which is 23043, holds its own record and prints 12 of the 16 courses the state lists for this one. The one Business Administration entry on the list is 'Business Administration 2.0, Associate in Science Degree for Transfer'. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 16,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "23043",
+    "title": "Business",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-as/",
+    "shared_courses": 12,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "23050",
+   "title": "Business Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs prints 'Business, Certificate of Achievement', which is 23044, holds its own record and prints 12 of the 16 courses the state lists for this one. The one Business Administration entry on the list is 'Business Administration 2.0, Associate in Science Degree for Transfer'. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 16,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "23044",
+    "title": "Business",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-coa/",
+    "shared_courses": 12,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "41645",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs prints one public health degree, 'Public Health, Associate in Science Degree for Transfer', which is 46077 and holds its own record. It prints 10 of the 15 courses the state lists for this one. No program on the list is named 'Public Health Science'.",
+   "state_courses": {
+    "listed": 15,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46077",
+     "title": "Public Health",
+     "award": "A.S. T Degree",
+     "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/"
+    }
+   ]
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "31946",
+   "title": "Police Science",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/police-science/",
+     "status": 200,
+     "sha256": "ec187278761e1d8a"
+    },
+    85,
+    231
+   ],
+   "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
+   "evidence": "The catalog's table of 267 programs has no 'Police Science'. The words name a department, whose page lists three certificates: 'Basic Correctional Officer Certificate of Achievement', 'Reserve Police Officer Certificate of Achievement' and 'Basic Peace Officer Certificate of Achievement'. The nearest printed degree is 'Criminal Justice', which is 04374, holds its own record and prints 16 of the 32 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 32,
+    "active": 23
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52465509799, 52467174895, 52478355153",
+   "nearest": {
+    "cn": "04374",
+    "title": "Criminal Justice",
+    "award": "A.S. Degree",
+    "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=164",
+    "shared_courses": 16,
+    "listed_courses": 32
+   }
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "36122",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    85
+   ],
+   "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
+   "evidence": "The catalog's table of 267 programs has no 'Public Health Science'. It prints 'Public Health AS-T', which is 45437, holds its own record and prints 6 of the 9 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 9,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52465509799, 52478355153",
+   "printed_under": [
+    {
+     "cn": "45437",
+     "title": "Public Health",
+     "award": "A.S. T Degree",
+     "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=197"
+    }
+   ]
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "38133",
+   "title": "Business Information Worker - Legal Office Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    85
+   ],
+   "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
+   "evidence": "The catalog's table of 267 programs has no 'Business Information Worker - Legal Office Specialist'. It prints 'BIW IV: Legal Office Specialist', which is 43627, holds its own record and prints 8 of the 13 courses the state lists for this one. BIW stands for Business Information Worker.",
+   "state_courses": {
+    "listed": 13,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52465509799, 52478355153",
+   "printed_under": [
+    {
+     "cn": "43627",
+     "title": "BIW IV: Legal Office Specialist",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=107"
+    }
+   ]
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "41319",
+   "title": "Business Remote Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    85,
+    270
+   ],
+   "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
+   "evidence": "The catalog's table of 267 programs has no 'Business Remote Worker'. It prints 'BIW III: Remote Office Support and Technologies', which is 43625, holds its own record and prints 7 of the 11 courses the state lists for this one. One course description still names 'the Business Remote Worker Certificate of Achievement' (PDF p.270).",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52465509799, 52478355153",
+   "printed_under": [
+    {
+     "cn": "43625",
+     "title": "BIW III: Remote Office Support & Technologies",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=105"
+    }
+   ]
+  },
+  {
+   "college": "College of the Desert",
+   "slug": "college_of_the_desert",
+   "cn": "41979",
+   "title": "Digital Design Studies",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.collegeofthedesert.edu/programs/",
+     "status": 200,
+     "sha256": "62a7aebf8b7454c0"
+    },
+    85
+   ],
+   "url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
+   "evidence": "The catalog's table of 267 programs has no 'Digital Design Studies'. It prints 'Design Studies AA', which is 44725, holds its own record and prints 10 of the 23 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 23,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52465509799, 52478355153",
+   "printed_under": [
+    {
+     "cn": "44725",
+     "title": "Design Studies",
+     "award": "A.A. Degree",
+     "url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=172"
+    }
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "slug": "college_of_the_redwoods",
+   "cn": "31005",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://redwoods.elumenapp.com/catalog/2026-2027/programs",
+     "status": 200,
+     "sha256": "0ea3f0f2e82131be"
+    },
+    {
+     "url": "https://redwoods.elumenapp.com/catalog/2026-2027/department/mathematics",
+     "status": 200,
+     "sha256": "139c17bc3c5ac445"
+    }
+   ],
+   "url": "https://redwoods.elumenapp.com/catalog/2026-2027/programs",
+   "evidence": "The catalog's list of 84 programs prints one mathematics degree for transfer, 'Mathematics 2.0 for Transfer', which is 46245 and holds its own record. It prints 7 of the 10 courses the state lists for this one. The other degree of that name on the list is 'Liberal Arts: Mathematics', which is 18226 and not for transfer. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 10,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46245",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://redwoods.elumenapp.com/catalog/2026-2027/program/mathematics-2-0-for-transfer-fall-2026"
+    }
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "36057",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/health-education",
+     "status": 200,
+     "sha256": "48cb6a18a49a8245"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/health-education",
+   "evidence": "The Health Education department lists one public health degree, 'Public Health Associate in Science Degree for Transfer (Credit)', which is 46301 and holds its own record. It prints 9 of the 14 courses the state lists for this one, and no program of the department is named 'Public Health Science'. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 14,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52506587167",
+   "printed_under": [
+    {
+     "cn": "46301",
+     "title": "Public Health",
+     "award": "A.S. T Degree",
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/public-health-fall-2026"
+    }
+   ]
+  },
+  {
+   "college": "Cuesta College",
+   "slug": "cuesta",
+   "cn": "36266",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cuesta.curriqunet.com/Catalog/_getNavigation?id=15&parentId=30068",
+     "status": 200,
+     "sha256": "06a50aaf971b2aa9"
+    }
+   ],
+   "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30068",
+   "evidence": "The catalog's Programs Index of 209 entries prints one public health degree, 'PUBLIC HEALTH - Associate in Science for Transfer', which is 44556 and holds its own record. No entry is named 'Public Health Science'. That degree prints 12 of the 18 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 18,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52609631746",
+   "printed_under": [
+    {
+     "cn": "44556",
+     "title": "PUBLIC HEALTH",
+     "award": "A.S. T Degree",
+     "url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30243"
+    }
+   ]
+  },
+  {
+   "college": "Cuyamaca College",
+   "slug": "cuyamaca",
+   "cn": "07761",
+   "title": "Art-Drawing and Painting",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "435c74a6b8bb18d6"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/visual-performing-arts/art/",
+     "status": 200,
+     "sha256": "2b69431677f9afe6"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+   "evidence": "The catalog's list of 173 entries and the Art department's page print one such degree, 'Art–Drawing, Painting, and Printmaking Associate in Arts', which is 44628 and holds its own record. It prints 16 of the 26 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 26,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "44628",
+     "title": "Art-Drawing, Painting, and Printmaking",
+     "award": "A.A. Degree",
+     "url": "https://catalog.gcccd.edu//cuyamaca/associate-degree-programs-certificates/visual-performing-arts/art/art-drawing-painting-printmaking-aa/"
+    }
+   ]
+  },
+  {
+   "college": "Cuyamaca College",
+   "slug": "cuyamaca",
+   "cn": "30630",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "435c74a6b8bb18d6"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/language-communication/communication/",
+     "status": 200,
+     "sha256": "5196d89532cb9a5a"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/cuyamaca/associate-degree-programs-certificates/",
+   "evidence": "The catalog's list of 173 entries and the Communication department's page print one communication studies degree for transfer, 'Communication Studies 2.0 for Transfer (AA-T)', which is 43280 and holds its own record. It prints 7 of the 12 courses the state lists for this one. The other degree is 'Communication Associate in Arts', which is 16804 and not for transfer. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 12,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "43280",
+     "title": "Communication Studies 2.0",
+     "award": "A.A- T Degree",
+     "url": "https://catalog.gcccd.edu//cuyamaca/associate-degree-programs-certificates/language-communication/communication/communication-studies-2-transfer-aa-t/"
+    }
+   ]
+  },
+  {
+   "college": "Diablo Valley College",
+   "slug": "diablo_valley",
+   "cn": "30743",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/dvc-mathematics-program",
+     "status": 200,
+     "sha256": "a47e8ce2da4c4660"
+    }
+   ],
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/dvc-mathematics-program",
+   "evidence": "The Mathematics program page of the catalog lists one award, 'A.S. in Mathematics 2.0 for Transfer', which is 46430 and holds its own record. It prints 5 of the 8 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52609631746",
+   "printed_under": [
+    {
+     "cn": "46430",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-mathematics-2-0-for-transfer-fall-2026"
+    }
+   ]
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "33681",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    265
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=265",
+   "evidence": "The Mathematics Department's section prints one degree for transfer, 'Associate in Science in Mathematics 2.0 for Transfer (Academic Plan E046343H)', which is 46343 and holds its own record (PDF p.265). It says that 'this new ADT degree replaces the previous ADT in Mathematics for Transfer', and sends students with rights to an earlier catalog to that catalog. It prints 5 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 8,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501160566",
+   "printed_under": [
+    {
+     "cn": "46343",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=265"
+    }
+   ]
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "32127",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "e98961b6b4958b28"
+    }
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/",
+   "evidence": "The catalog's list of 124 programs prints one mathematics degree for transfer, 'Mathematics 2.0, AS-T', which is 46202 and holds its own record. It prints 12 of the 24 courses the state lists for this one. The entry 'Mathematics' is the A.S. degree, which is 06082 and not for transfer.",
+   "state_courses": {
+    "listed": 24,
+    "active": 24
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46202",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://catalog.foothill.edu/degrees-certificates/mathematics-2-ast/"
+    }
+   ]
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "37567",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "e98961b6b4958b28"
+    }
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/",
+   "evidence": "The catalog's list of 124 programs prints one elementary teacher education degree, 'Elementary Teacher Education: Integrated Programs, AA-T', which is 46325 and holds its own record. It prints 20 of the 35 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 35,
+    "active": 33
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46325",
+     "title": "Elementary Teacher Education: Integrated Programs",
+     "award": "A.A- T Degree",
+     "url": "https://catalog.foothill.edu/degrees-certificates/elementary-teacher-education-integrated-programs-aat/"
+    }
+   ]
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "11418",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 133 programs prints 'Business Administration 2.0, Associate in Science Degree for Transfer', which is 41509, and 'Business Administration, Certificate of Achievement', which is 18945. Its A.A. degrees in business are 'Business & Management, Associate in Arts Degree', which is 03893, holds its own record and prints 13 of the 18 courses the state lists for this one, and 'Liberal Arts: Emphasis in Business and Public Administration, Associate in Arts Degree', which is 19436.",
+   "state_courses": {
+    "listed": 18,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "03893",
+    "title": "Business & Management",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/business/business-management/business-mgmt-aa/",
+    "shared_courses": 13,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "30641",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 133 programs prints one mathematics degree for transfer, 'Mathematics 2.0, Associate in Science Degree for Transfer', which is 46547 and holds its own record. It prints 6 of the 12 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 12,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46547",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://catalog.cccd.edu/golden-west/pathways/stem/mathematics/mathematics-ast/"
+    }
+   ]
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "31146",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+   "evidence": "The catalog's list of 108 programs prints one such degree, 'Communication Studies 2.0 for Transfer Degree (AA-T) - AAT.COM2', which is 43620 and holds its own record. It prints all 10 courses the state lists for this one. No other name on the list has the words Communication Studies. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52625394116, 52629349792",
+   "printed_under": [
+    {
+     "cn": "43620",
+     "title": "Communication Studies 2.0",
+     "award": "A.A- T Degree",
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/requirements-ipyf8"
+    }
+   ]
+  },
+  {
+   "college": "Hartnell College",
+   "slug": "hartnell",
+   "cn": "35458",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs",
+     "status": 200,
+     "sha256": "c682e0d3c20ede47"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=2",
+     "status": 200,
+     "sha256": "befadbe7d0813963"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=3",
+     "status": 200,
+     "sha256": "17ecfcd06742860a"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=4",
+     "status": 200,
+     "sha256": "426bb94c82351056"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+     "status": 200,
+     "sha256": "1529530df3ef61e6"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=6",
+     "status": 200,
+     "sha256": "bb8fe2fb12b54029"
+    }
+   ],
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+   "evidence": "The catalog's list of 108 programs prints one such degree, 'Public Health for Transfer Degree (AS-T) - AST.PH2', which is 44729 and holds its own record. It prints all 17 courses the state lists for this one. No other name on the list has the words Public Health.",
+   "state_courses": {
+    "listed": 17,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52625394116, 52629349792",
+   "printed_under": [
+    {
+     "cn": "44729",
+     "title": "Public Health",
+     "award": "A.S. T Degree",
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/requirements-ipyf8"
+    }
+   ]
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "30627",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229",
+   "evidence": "The catalog's list of 205 programs prints one communication studies degree for transfer, 'Communication Studies 2.0 for Transfer - AA-T', which is 43027 and holds its own record. It prints 12 of the 24 courses the state lists for this one. The other degree of that name on the list is 'Communication Studies - A.A. Degree', which is 04179 and not for transfer. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 24,
+    "active": 24
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52625900573",
+   "printed_under": [
+    {
+     "cn": "43027",
+     "title": "Communication Studies 2.0",
+     "award": "A.A- T Degree",
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51457"
+    }
+   ]
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "08810",
+   "title": "Electrical Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards prints Electrical Technology under six named options, each as a degree and as a certificate, and none without an option. The nearest is 'Electrical Technology, General Industrial Electrician - Associate in Science', which is 37659, holds its own record and prints 14 of the 29 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 29,
+    "active": 27
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "37659",
+    "title": "Electrical Technology, General Industrial Electrician",
+    "award": "A.S. Degree",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/-electrical-technology-general-industrial-electrician-as/",
+    "shared_courses": 14,
+    "listed_courses": 29
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "08831",
+   "title": "Film",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards has no 'Film' as an A.A. Degree. It prints 'Film, Television, and Electronic Media - Associate in Science Transfer Degree', which is 35539, holds its own record and prints 10 of the 11 courses the state lists for this one, and 'Film Production - Certificate of Achievement', which is 35386. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "35539",
+     "title": "Film, Television, and Electronic Media",
+     "award": "A.S. T Degree",
+     "url": "https://lbcc-public.courseleaf.com//degrees-certificates/film-television-electronic-media/film-television-electronic-media-ast/"
+    }
+   ]
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "08840",
+   "title": "Nutrition Assistant",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards prints one degree of this name, 'Nutrition Assistant - Associate in Science', which is 40984, holds its own record and prints 14 of the 16 courses the state lists for this one. It has no 'Nutrition Assistant' as an A.A. Degree. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 16,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "40984",
+     "title": "Nutrition Assistant",
+     "award": "A.S. Degree",
+     "url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-assistant-as/"
+    }
+   ]
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "11311",
+   "title": "Journalism- Public Relations",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards prints no name with the words Public Relations. It prints 'Journalism - Associate in Arts', which is 02631, holds its own record and prints 6 of the 8 courses the state lists for this one, 'Journalism - Associate in Arts Transfer Degree', which is 33670, and 'Photojournalism - Certificate of Achievement', which is 08803. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 8,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "02631",
+    "title": "Journalism",
+    "award": "A.A. Degree",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/journalism/journalism-aa/",
+    "shared_courses": 6,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "19426",
+   "title": "Metal Fabrication Technology Advanced Skills",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards has no 'Metal Fabrication Technology Advanced Skills'. It prints 'Metal Fabrication Technology - Certificate of Achievement', which is 19427, holds its own record and prints 8 of the 22 courses the state lists for this one, and 'Metal Fabrication Technology - Associate in Science', which is 02663. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 22,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "19427",
+    "title": "Metal Fabrication Technology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/metal-fabrication-technology/metal-fabrication-technology-certificate-achievement/",
+    "shared_courses": 8,
+    "listed_courses": 22
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "20897",
+   "title": "Electrical Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards prints Electrical Technology under six named options, each as a degree and as a certificate, and none without an option. The nearest is 'Electrical Technology, General Industrial Electrician - Certificate of Achievement', which is 37496, holds its own record and prints 14 of the 29 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 29,
+    "active": 27
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "37496",
+    "title": "Electrical Technology, General Industrial Electrician",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/electrical-technology-general-industrial-electrician/electrical-technology-general-industrial-electrician-certificate-achievement/",
+    "shared_courses": 14,
+    "listed_courses": 29
+   }
+  },
+  {
+   "college": "Long Beach City College",
+   "slug": "long_beach_city",
+   "cn": "20915",
+   "title": "Drafting Architectural- Advanced Skills",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+     "status": 200,
+     "sha256": "329241f9d924fd51"
+    }
+   ],
+   "url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+   "evidence": "The catalog's list of 395 awards prints no name with the word Drafting. It prints 'Architectural Design - Certificate of Achievement', which is 20752, holds its own record and prints 3 of the 50 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 50,
+    "active": 37
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "nearest": {
+    "cn": "20752",
+    "title": "Architectural Design",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/architectural-design/architectural-design-certificate-achievement/",
+    "shared_courses": 3,
+    "listed_courses": 50
+   }
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "30680",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/department/com",
+     "status": 200,
+     "sha256": "4ec3f9184136d2c8"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/cataloghome",
+     "status": 200,
+     "sha256": "c7881f9d90c02648"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/department/com",
+   "evidence": "The Communication Studies department's page lists one degree, 'Communication Studies 2.0 AA-T', which is 44504 and holds its own record. It prints 12 of the 14 courses the state lists for this one. The other award on the page is 'Communication Studies CA', a certificate. The site's front page names the catalog 'Mission College Catalog 2026-2027'. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "44504",
+     "title": "Communication Studies 2.0",
+     "award": "A.A- T Degree",
+     "url": "https://mission.elumenapp.com/catalog/24-25/program/communication-studies-2-0-aa-t-2026fa"
+    }
+   ]
+  },
+  {
+   "college": "Mission College",
+   "slug": "mission",
+   "cn": "31032",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/department/mat",
+     "status": 200,
+     "sha256": "21ee6af7fe1d3baa"
+    },
+    {
+     "url": "https://mission.elumenapp.com/catalog/24-25/cataloghome",
+     "status": 200,
+     "sha256": "c7881f9d90c02648"
+    }
+   ],
+   "url": "https://mission.elumenapp.com/catalog/24-25/department/mat",
+   "evidence": "The Mathematics department's page lists one degree for transfer, 'Mathematics 2.0 AS-T', which is 46350 and holds its own record. It prints 10 of the 14 courses the state lists for this one. The other degree on the page is 'Mathematics AS', which is 06314 and not for transfer. The site's front page names the catalog 'Mission College Catalog 2026-2027'.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "46350",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://mission.elumenapp.com/catalog/24-25/program/mathematics-2-0-as-t-2026fa"
+    }
+   ]
+  },
+  {
+   "college": "Oxnard College",
+   "slug": "oxnard",
+   "cn": "31870",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+     "status": 200,
+     "sha256": "5b68176c267d7d26"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/mathematics/",
+     "status": 200,
+     "sha256": "43766c6c3bc9c199"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+   "evidence": "The catalog's table of 140 programs prints one mathematics degree, 'Mathematics 2.0, Associate in Science for Transfer', which is 45658 and holds its own record. It prints 6 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 8,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "45658",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/mathematics/mathematics-2-ast/"
+    }
+   ]
+  },
+  {
+   "college": "Oxnard College",
+   "slug": "oxnard",
+   "cn": "36518",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+     "status": 200,
+     "sha256": "5b68176c267d7d26"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/public-health-science/",
+     "status": 200,
+     "sha256": "e037571173991de3"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/oxnard/programs-courses/",
+   "evidence": "The catalog's table of 140 programs prints one public health degree, 'Public Health, Associate in Science for Transfer', which is 44500 and holds its own record. It prints 19 of the 35 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 35,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "44500",
+     "title": "Public Health",
+     "award": "A.S. T Degree",
+     "url": "https://catalog.vcccd.edu/oxnard/programs-courses/public-health-science/public-health-ast/"
+    }
+   ]
+  },
+  {
+   "college": "Pasadena City College",
+   "slug": "pasadena_city",
+   "cn": "37089",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://curriculum.pasadena.edu/academic-programs/",
+     "status": 200,
+     "sha256": "85d73d4a6adfa3ad"
+    }
+   ],
+   "url": "https://curriculum.pasadena.edu/academic-programs/",
+   "evidence": "The catalog's list of academic programs from A to Z prints one public health degree, 'Public Health - Associate in Science Degree for Transfer', which is 43905 and holds its own record. No program on it is named 'Public Health Science'. That degree prints 11 of the 19 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 19,
+    "active": 18
+   },
+   "read_on": "2026-12-28",
+   "reader": "wrong-page worker (S880)",
+   "run": "52466978463",
+   "printed_under": [
+    {
+     "cn": "43905",
+     "title": "Public Health",
+     "award": "A.S. T Degree",
+     "url": "https://curriculum.pasadena.edu/academic-programs/public-health/public-health-ast/"
+    }
+   ]
+  },
+  {
+   "college": "Rio Hondo College",
+   "slug": "rio_hondo",
+   "cn": "33785",
+   "title": "Social Work",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://riohondo.curriqunet.com/Catalog/_getNavigation?id=16&parentId=25457",
+     "status": 200,
+     "sha256": "f1068930ec9fbf31"
+    }
+   ],
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035",
+   "evidence": "The catalog's list of 270 degrees and certificates has no 'Social Work' as an A.A. Degree. It prints 'SOCIAL WORK AND HUMAN SERVICES - Associate in Arts for Transfer', which is 39982 and holds its own record, and 'SOCIAL SERVICES ASSISTANT'. The first prints 17 of the 24 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 24,
+    "active": 23
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52506587167",
+   "printed_under": [
+    {
+     "cn": "39982",
+     "title": "Social Work and Human Services",
+     "award": "A.A- T Degree",
+     "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24311"
+    }
+   ]
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "30620",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    96,
+    104,
+    515
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=104",
+   "evidence": "The catalog's list of degrees and certificates prints two under Mathematics & Statistics, 'AS in Mathematics' and 'AST in Mathematics 2.0' (PDF p.104), and the department's section prints 'A.S.-T. in Mathematics 2.0' and 'A.S. in Mathematics' (PDF p.515). The transfer degree is 46304 and holds its own record. It prints all 5 courses the state lists for this one. One list of transfer degrees still says 'AS-T in Mathematics' (PDF p.96). The state's file marks this one for teach-out only. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "counted_by": {
+    "file": "kb/program_requirements_college/sacramento_city/named_gaps_s714.json",
+    "reason": "teach_out_successor_printed"
+   },
+   "printed_under": [
+    {
+     "cn": "46304",
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=516"
+    }
+   ]
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "22899",
+   "title": "Infant Toddler Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ",
+   "evidence": "The catalog's list of 290 credit programs has no 'Infant Toddler Teacher'. It prints 'EARLY CHILDHOOD TEACHER - Certificate of Achievement', which is 22898, holds its own record and prints 28 of the 34 courses the state lists for this one, and 'ASSOCIATE TEACHER LEVEL I - Certificate of Achievement'. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 34,
+    "active": 20
+   },
+   "read_on": "2026-12-28",
+   "reader": "wrong-page worker (S880)",
+   "run": "52465509799",
+   "nearest": {
+    "cn": "22898",
+    "title": "Early Childhood Teacher",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_early_teach_ca",
+    "shared_courses": 28,
+    "listed_courses": 34
+   }
+  },
+  {
+   "college": "Saddleback College",
+   "slug": "saddleback",
+   "cn": "31469",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://saddleback.curriqunet.com/catalog/_getNavigation?id=4420&parentId=48776",
+     "status": 200,
+     "sha256": "61abf3c59770f538"
+    }
+   ],
+   "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ",
+   "evidence": "The catalog's list of 290 credit programs prints one communication studies degree, 'COMMUNICATION STUDIES 2.0 - AA-T Degree', which is 42631 and holds its own record. It prints 18 of the 27 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 27,
+    "active": 16
+   },
+   "read_on": "2026-12-28",
+   "reader": "wrong-page worker (S880)",
+   "run": "52465509799",
+   "printed_under": [
+    {
+     "cn": "42631",
+     "title": "Communication Studies 2.0",
+     "award": "A.A- T Degree",
+     "url": "https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_comm_studies_2_AAT"
+    }
+   ]
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "05224",
+   "title": "Business Administration",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945",
+   "evidence": "The catalog's list of 229 programs prints one degree of that name, 'Business Administration 2.0 - Associate in Science for Transfer Degree: City', which is 41495 and holds its own record. It prints 6 of the 11 courses the state lists for this one. The list has no 'Business Administration' as an A.S. Degree under the earlier name. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 11,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52639257898",
+   "printed_under": [
+    {
+     "cn": "41495",
+     "title": "Business Administration 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15638"
+    }
+   ]
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "32691",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+     "status": 200,
+     "sha256": "833d0f7f10f7611f"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945",
+   "evidence": "The catalog's list of 229 programs prints one degree of that name, 'Business Administration 2.0 - Associate in Science for Transfer Degree: City', which is 41495 and holds its own record. It prints 5 of the 8 courses the state lists for this one. The list has no 'Business Administration' as an A.S.-T Degree under the earlier name. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52639257898",
+   "printed_under": [
+    {
+     "cn": "41495",
+     "title": "Business Administration 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15638"
+    }
+   ]
+  },
+  {
+   "college": "San Diego Miramar College",
+   "slug": "san_diego_miramar",
+   "cn": "32568",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20879/20988",
+     "status": 200,
+     "sha256": "a95f3e7d6322b66e"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988",
+   "evidence": "The catalog's list of 171 programs prints one business administration degree for transfer, 'Business Administration 2.0 - Associate in Science for Transfer Degree: Miramar', which is 41496 and holds its own record. It prints 7 of the 10 courses the state lists for this one. 'Business Administration - Associate of Science Degree: Miramar' is 16566 and 'Business Administration - Certificate of Achievement: Miramar' is 22272, and neither is for transfer. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 10,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52664947015",
+   "printed_under": [
+    {
+     "cn": "41496",
+     "title": "Business Administration 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20004"
+    }
+   ]
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "33164",
+   "title": "Hospitality, Event and Tourism Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    217,
+    326,
+    568
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=217",
+   "evidence": "Under the letter H the catalog's list of certificates prints 'Hemp Agriculture', 'Hospitality Management (Certificate of Achievement)' and 'HVACR Fundamentals' (PDF p.217). The second is 42872 and holds its own record. It prints 7 of the 12 courses the state lists for this one. The index names one other hospitality program, 'Hospitality Management (AS-T)' (PDF p.568), which is 36633.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "42872",
+     "title": "Hospitality Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=326"
+    }
+   ]
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "33305",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    170,
+    171
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf#page=170",
+   "evidence": "The Business department's list of eight degrees prints one for transfer, 'Business Administration 2.0 (AS-T)', which is 41377 and holds its own record (PDF pp.170-171). It prints 7 of the 9 courses the state lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52661959053",
+   "printed_under": [
+    {
+     "cn": "41377",
+     "title": "Business Administration 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf#page=170"
+    }
+   ]
+  }
+ ]
+}

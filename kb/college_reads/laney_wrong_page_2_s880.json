@@ -1,0 +1,36 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 21554 Carpentry, Certificate of Achievement, and 44127 Japanese Language and Culture were read from other entries. The own entry of each. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Laney College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "curriqunet.com": "Laney College (lan.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44283",
+   "why": "21554: its own entry",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44166/44204/44523",
+   "why": "44127: its own entry",
+   "cq_view": true,
+   "cq_catalog": 10434
+  }
+ ]
+}
