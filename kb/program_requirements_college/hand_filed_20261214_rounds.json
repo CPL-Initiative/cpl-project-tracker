@@ -89,7 +89,8 @@
   }
  ],
  "changed_since": [
-  {"on": "2026-12-30", "run": "20261230", "records": ["36399", "36979", "35842", "36273", "39490", "39492", "41292", "41611", "41612", "41613", "42864", "36842", "37264", "37276", "37983"], "what": "measure from units to hours, for a noncredit course carries no units; posted again by step=reread with force=20261230"}
+  {"on": "2026-12-30", "run": "20261230", "records": ["36399", "36979", "35842", "36273", "39490", "39492", "41292", "41611", "41612", "41613", "42864", "36842", "37264", "37276", "37983"], "what": "measure from units to hours, for a noncredit course carries no units; posted again by step=reread with force=20261230"},
+  {"on": "2026-12-30", "run": "20261230", "records": ["05011", "21389", "21390", "43515"], "what": "the area of emphasis each title names in place of the three areas added together, 105 units of courses; posted again by step=reread with force=20261230"}
  ],
  "undo": "python3 kb/_program_requirements_staged_rounds.py undo (deletes each record this batch filed and writes each replaced file back from replaced[].before_text); the rows: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261214_rounds';",
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261214_rounds';",
@@ -3293,17 +3294,17 @@
      "control_number": "05011",
      "title": "Cardiovascular Technology: Invasive",
      "award": "A.S. Degree",
-     "confidence": 50,
+     "confidence": 70,
      "public": false,
      "flags": [
       "units_dont_add_up",
-      "course_added"
+      "close_match_verify"
      ],
-     "why_below_80": "units check is unequal",
+     "why_below_80": "the page prints the title of the whole program, and this program is one of its areas",
      "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
      "outcomes": 7,
      "replaces_failed_read": false,
-     "sha256": "8b7f27cf37336206066a7e23013080d4877661a9c352079968d38b849b939d02"
+     "sha256": "fc37b8142450de6deffa3a3f78473ead6b7aca96a8905359ad85861f84f0dc50"
     },
     {
      "control_number": "08757",
@@ -3588,30 +3589,32 @@
      "flags": [
       "units_dont_add_up",
       "no_state_course_list",
-      "course_added"
+      "course_added",
+      "close_match_verify"
      ],
-     "why_below_80": "units check is unequal",
+     "why_below_80": "the page prints one associate degree with this area and names no certificate",
      "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
      "outcomes": 7,
      "replaces_failed_read": false,
-     "sha256": "dde1685c8f93b3283e45cdb80570edb4fa61bbe41092e20498883aaaacbc28cd"
+     "sha256": "e3899ba91d1587a9363b10f16a1ff2c39c598dda118fe485b3eca2015bb42141"
     },
     {
      "control_number": "21390",
      "title": "Cardiovascular Technology: Noninvasive",
      "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-     "confidence": 60,
+     "confidence": 50,
      "public": false,
      "flags": [
       "units_dont_add_up",
       "no_state_course_list",
-      "course_added"
+      "course_added",
+      "close_match_verify"
      ],
-     "why_below_80": "units check is unequal",
+     "why_below_80": "the page prints one associate degree, names no certificate and prints no area named Noninvasive",
      "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
      "outcomes": 7,
      "replaces_failed_read": false,
-     "sha256": "6fed87e9189780b41684a2dc3c78cb017f3bbbfa788cbdb8560052f86297f580"
+     "sha256": "ff33645d883b036770e048a72a32f79128f11de95665b446acb5c2f0c77796eb"
     },
     {
      "control_number": "21396",
@@ -3649,17 +3652,17 @@
      "control_number": "43515",
      "title": "Cardiovascular Technology: Adult Echocardiography",
      "award": "A.S. Degree",
-     "confidence": 50,
+     "confidence": 70,
      "public": false,
      "flags": [
       "units_dont_add_up",
-      "course_added"
+      "close_match_verify"
      ],
-     "why_below_80": "units check is unequal; catalog match confidence 70 (one title contains the other (Cardiovascular Technology: Adult Echocardiography vs Cardiovascular Technology))",
+     "why_below_80": "the page prints the title of the whole program, and this program is one of its areas",
      "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
      "outcomes": 7,
      "replaces_failed_read": false,
-     "sha256": "b58293addf22c3a38f90a20cb3dacc7621a5f994ae0030e6c2c051d11402454d"
+     "sha256": "333a9ef21e35f85199b637e4cd79641801734194e15007d7c5cfe122266427d9"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Grossmont College\" -f only=04984,04992,04993,05000,05004,05011,08757,08767,08776,08783,13726,14284,17478,19821,19823,21360,21367,21368,21377,21378,21379,21382,21384,21389,21390,21396,42576,43515"

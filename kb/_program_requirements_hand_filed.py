@@ -127,6 +127,12 @@ Norco and San Diego Miramar (9 each) that had no record and that their 2026-27 c
 record another batch filed. All 45 carry their verdict in kb/reference/programs/catalog_check_round_s880u_2026-12-30.json, and
 tests/missing_records_s880u_test.py reads the records again, word for word.
 
+THE BATCH MISSING_20 (S880, the same ask at six more colleges). It holds the programs of Chaffey (10), Coastline, Lake Tahoe and
+Lassen (8 each) and Bakersfield (7) that had no record and that their 2026-27 catalogs print. Berkeley City's catalog prints none of
+its 7. Of the 48, 47 carry their verdict in kb/reference/programs/catalog_check_round_s880v_2026-12-30.json, and Coastline's 11459
+in the wrong-page round's file (wrong_page_round_s880b_2026-12-30.json). tests/missing_records_s880v_test.py reads the records
+again, word for word.
+
 THE BATCH HELD_3 (S880, 2026-12-30). Three programs of these rounds were printed and read, and the loader's own rules left them out. Two
 records waited in held_for_person/ and are filed here: Hartnell's Respiratory Care Practitioner (31590, round s880p), whose tab has the
 bachelor's degree's name, and MiraCosta's Child Development Teacher degree (15183, round s880t), whose page prints nine programs. The
@@ -233,6 +239,9 @@ MISSING_18 = "hand_filed_20261230_missing_18"
 # The ones of Cosumnes River's, Long Beach City's, Mission's, Norco's and San Diego Miramar's 9 missing programs each whose current
 # catalog prints them (S880).
 MISSING_19 = "hand_filed_20261230_missing_19"
+# The ones of Chaffey's 10 missing programs, Coastline's, Lake Tahoe's and Lassen's 8 each, and Bakersfield's 7 whose current catalog
+# prints them; Berkeley City's prints none of its 7 (S880).
+MISSING_20 = "hand_filed_20261230_missing_20"
 # Hartnell's 31590 and MiraCosta's 15183: printed and read by two of these rounds, and left out by the loader's rules until those told a
 # program's own section or tab from another's (S880).
 HELD_3 = "hand_filed_20261230_held_3"

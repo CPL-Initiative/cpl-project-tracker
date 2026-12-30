@@ -1,0 +1,176 @@
+{
+ "college": "Bakersfield College",
+ "control_number": "09247",
+ "shape": "degree",
+ "title": "Sheetmetal Apprencticeship",
+ "award": "A.S. Degree",
+ "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-associate-of-science-summer-2018",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's own pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    16.0,
+    67.0
+   ],
+   "stated": [
+    16.0,
+    67.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Sheet Metal Apprenticeship Associate of Science",
+   "measure": "units",
+   "total_units": {
+    "min": 16,
+    "max": 67
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "successfully transition to the Journeyman level designation and certification, upon successful completion of requirements by the California Division of Apprenticeship Standards.",
+    "demonstrate measures used by trades in use of tools, techniques, hands-on skills, and competencies for practices in specific occupations.",
+    "identify and use equipment of specific trade in meeting standards for measurement and calibration.",
+    "read, and apply specific trade instructions and design for construction or production outcomes as required by the specific trade practices and standards."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses Course Apprenticeship classes for duration of apprentice period (45 units maxiumum)",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 45
+    },
+    "courses": []
+   },
+   {
+    "name": "Work Experience (4 Semesters, 16 units max",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 16
+    },
+    "courses": []
+   },
+   {
+    "name": "Related technical subjects as recommended by JAC",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 0,
+     "max": 6
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page names no course. It asks for apprenticeship classes over the apprentice period, four semesters of work experience and 'Related technical subjects as recommended by JAC', the joint apprenticeship committee.",
+   "The page adds that a student must meet 'the requirements as shown in the catalog under Graduation Requirement', and it prints no figure for them.",
+   "The page's telephone number for the apprenticeship office is left out."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_20",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-associate-of-science-summer-2018",
+  "retrieved": "2026-12-30 07:44 to 07:51 UTC",
+  "match_confidence": 90,
+  "match_why": "the page's own heading is 'Sheet Metal Apprenticeship' and its list's is 'Sheetmetal Apprenticeship', which the state's title misspells; the same award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "current_catalog_prints_totals_only"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-20-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52701726448, 52705453688, 52707192181",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "d5b9dbabee8f9c64035fff579e4051fc4010cb19299595801906076c0406ac6a",
+  "parser_notes": [
+   "the program's own page: three parts with their units, and no course"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

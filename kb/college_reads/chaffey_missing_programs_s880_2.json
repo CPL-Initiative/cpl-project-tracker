@@ -1,0 +1,78 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): the rest of Chaffey College's 10 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The index of 201 degrees and certificates read on December 30 (run 52701726448) names Physical Education A.A. (36629) and the Cal-GETC certificate (45032). This read prints both entries, the Cal-GETC pattern of the graduation requirements, the pages that could name the older IGETC and CSU GE certificates (30502, 30503), and the catalog's addendum. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Chaffey College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Chaffey College (chaffey.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19148",
+   "why": "36629 Physical Education A.A.",
+   "cq_view": true,
+   "cq_catalog": 718
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19090",
+   "why": "45032 Cal-GETC, certificate",
+   "cq_view": true,
+   "cq_catalog": 718
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/grad_reqs/calgetc",
+   "why": "45032 Cal-GETC: the pattern in the graduation requirements",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=18788",
+   "why": "Graduation Requirements: the general education patterns it names (30502, 30503)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=19225",
+   "why": "Transfer Information: the general education patterns it names (30502, 30503)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=19211",
+   "why": "Degrees and Certificates Explained: the certificates it names",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=20786",
+   "why": "the catalog's addendum",
+   "capture_view": true
+  }
+ ]
+}

@@ -1,0 +1,2481 @@
+{
+ "round": "catalog-check-s880v-2026-12-30",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Chaffey College (10), Coastline Community College (7), Lake Tahoe Community College (8), Lassen College (8), Bakersfield College (7) and Berkeley City College (7) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog. One more stood on that list, Coastline Community College's 11459, and is not repeated here: wrong_page_round_s880b_2026-12-30.json, which emptied its record after the list was read, already answers for it.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or named by the college's own gap file, which counts it (counted_by)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Chaffey College's entries print the state's own control number, so its three printed programs match by number, title and award. It has renumbered its computing courses under one prefix, ITIS, and the state's lists for its older computing certificates keep the former numbers. Coastline Community College prints its Taxation certificate as Accounting: Taxation with the state's control number, so it is a close match by title and the same program by number. The Cal-GETC certificate stands on the page of the pattern, which prints no outcome. Lake Tahoe Community College counts quarter units, and its records hold them as printed: the two Liberal Arts degrees give the college's CalGETC pattern and electives to 90 units, and the state's file lists no course for either. The Early Childhood Education certificate prints 20 units where the state's file has 32, so its record waits for a check of the program's current form. Lassen College's High School Equivalency certificate counts hours, 176 of them, and the state's file states no award for it. The four older human services programs have no page of their own: the catalog prints a transfer degree and a certificate in Social Work and Human Services. Bakersfield College still prints its CSU and IGETC certificates beside the Cal-GETC one, each with its units, outcomes and a pattern page of its own, so all four have a record. The sheet metal degree prints three parts with their units and no course, and its record holds the parts alone. Berkeley City College's catalog prints none of its seven programs for credit, so nothing of its loads here.",
+ "colleges": {
+  "Chaffey College": {
+   "slug": "chaffey",
+   "programs": 10,
+   "catalog": "https://chaffey.curriqunet.com/catalog/iq/19210",
+   "index_read": "the 2026-2027 online catalog's Degrees and Certificates Index, 201 programs, each with its entry; the entries of the three programs printed here and of those nearest to the others; its Cal-GETC pattern; and its addendum, whose newest entries are of November 30, 2026"
+  },
+  "Coastline Community College": {
+   "slug": "coastline_community",
+   "programs": 7,
+   "catalog": "https://catalog.cccd.edu/coastline/programs/",
+   "index_read": "the 2026-2027 catalog's A to Z list of 176 degrees and certificates, the department and area pages these programs would stand on, the Cal-GETC pattern, and the addendum page, which prints no date"
+  },
+  "Lake Tahoe Community College": {
+   "slug": "lake_tahoe_community",
+   "programs": 8,
+   "catalog": "https://ltcc.elumenapp.com/catalog/2026-2027/program",
+   "index_read": "the 2026-2027 online catalog's page of programs, 37 fields, the pages of the four these programs belong to with every award each names, its page of general education patterns, and its addenda, whose newest entry is of September 17, 2026"
+  },
+  "Lassen College": {
+   "slug": "lassen",
+   "programs": 8,
+   "catalog": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 175 pages: its list of programs, degrees and certificates (PDF pp.34-35), its career pathways (pp.37-39) and each program's page; and the 2026-2027 addendum, 16 pages, which prints no date of its own and names none of these programs"
+  },
+  "Bakersfield College": {
+   "slug": "bakersfield",
+   "programs": 7,
+   "catalog": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+   "index_read": "the 2026-2027 online catalog's menu, which lists its programs by pathway: 278 programs in nine pathways, and of the tenth the five that the words asked for reach; its change logs, the newest of September 21, 2026; the five programs printed here, and the pages of the four general education patterns"
+  },
+  "Berkeley City College": {
+   "slug": "berkeley_city",
+   "programs": 7,
+   "catalog": "https://bcc.curriqunet.com/catalog/view//iq/39711",
+   "index_read": "the 2026-2027 online catalog's list of 95 programs, eleven of their entries, and its addenda, whose newest entry is of September 17, 2026"
+  }
+ },
+ "reads": [
+  {
+   "run": "52701726448",
+   "plan": "kb/college_reads/chaffey_missing_programs_s880.json",
+   "college": "Chaffey College",
+   "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+   "sha256": "2a0412acc7fa4a4a",
+   "pages": 11,
+   "how": "11 pages: the catalogs the site lists, the sections of the 2026-2027 one, its index of programs, the entry of the electric vehicle certificate, four entries nearest to programs the index does not name, and two entries opened for the outcomes question."
+  },
+  {
+   "run": "52705453688",
+   "plan": "kb/college_reads/chaffey_missing_programs_s880_2.json",
+   "college": "Chaffey College",
+   "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19090",
+   "sha256": "54b1d3e0645104d8",
+   "pages": 7,
+   "how": "7 pages: the entries of the Physical Education degree and the Cal-GETC certificate, the Cal-GETC pattern, the pages on graduation, transfer and awards, and the addendum."
+  },
+  {
+   "run": "52701726448",
+   "plan": "kb/college_reads/coastline_missing_programs_s880.json",
+   "college": "Coastline Community College",
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "sha256": "29df9b15cefb6524",
+   "pages": 17,
+   "how": "17 pages: the list of programs, the addendum, the Taxation certificate, ten department and area pages, one English as a Second Language certificate, and three pages on general education and transfer."
+  },
+  {
+   "run": "52705453688",
+   "plan": "kb/college_reads/coastline_missing_programs_s880_2.json",
+   "college": "Coastline Community College",
+   "url": "https://catalog.cccd.edu/coastline/general-education/calgetc/",
+   "sha256": "aed0757e58cf5efb",
+   "pages": 2,
+   "how": "2 pages: the Cal-GETC pattern with its courses, and the graduation requirements."
+  },
+  {
+   "run": "52701726448",
+   "plan": "kb/college_reads/lake_tahoe_missing_programs_s880.json",
+   "college": "Lake Tahoe Community College",
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program",
+   "sha256": "5cd1445bc349b7b8",
+   "pages": 18,
+   "how": "18 pages: the catalog's opening page, the page of programs with its call, three field pages, and seven programs, five of them with the call each page draws its text from."
+  },
+  {
+   "run": "52705453688",
+   "plan": "kb/college_reads/lake_tahoe_missing_programs_s880_2.json",
+   "college": "Lake Tahoe Community College",
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/general-education-patterns",
+   "sha256": "f18f59f083a2a00b",
+   "pages": 12,
+   "how": "12 pages: the program lists of four fields, the general education patterns, transfer planning, the CalGETC page and the addenda with their calls, and the calls of two programs opened for the outcomes question."
+  },
+  {
+   "run": "52707192181",
+   "plan": "kb/college_reads/lake_tahoe_missing_programs_s880_3.json",
+   "college": "Lake Tahoe Community College",
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/early-childhood-education-certificate-of-achievement-fall-2022",
+   "sha256": "14d5169fbc389510",
+   "pages": 3,
+   "how": "3 pages: the Early Childhood Education certificate with the call its page draws its text from, and the General Education field's list."
+  },
+  {
+   "run": "52701726448",
+   "plan": "kb/college_reads/lassen_missing_programs_s880.json",
+   "college": "Lassen College",
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf",
+   "sha256": "e8ce0a428e5e6316",
+   "pages": 2,
+   "how": "one PDF, 159 of its 175 pages printed, and the college's front page, read for the catalog's address."
+  },
+  {
+   "run": "52705453688",
+   "plan": "kb/college_reads/lassen_missing_programs_s880_2.json",
+   "college": "Lassen College",
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/10/2026-2027-Catalog-Addendum.pdf",
+   "sha256": "4ffd9888fc001eeb",
+   "pages": 3,
+   "how": "the page of catalogs and the two addenda it links: the 2026-2027 one, read here, and the 2025-2026 one, an older edition that no verdict uses."
+  },
+  {
+   "run": "52701726448",
+   "plan": "kb/college_reads/bakersfield_missing_programs_s880.json",
+   "college": "Bakersfield College",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+   "sha256": "0c389329936abcc1",
+   "pages": 11,
+   "how": "11 pages: the menu, the page of programs, whose call answers with no text, and four programs with the call each page draws its text from."
+  },
+  {
+   "run": "52705453688",
+   "plan": "kb/college_reads/bakersfield_missing_programs_s880_2.json",
+   "college": "Bakersfield College",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/2026-2027-catalog-change-log",
+   "sha256": "87ebf4a876ccf8e5",
+   "pages": 14,
+   "how": "14 pages: the rest of the menu, the two change logs, the sheet metal degree, the IGETC certificate, the Cal-GETC pattern and the pages on general education and transfer."
+  },
+  {
+   "run": "52707192181",
+   "plan": "kb/college_reads/bakersfield_missing_programs_s880_3.json",
+   "college": "Bakersfield College",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/csu-general-education-breadth",
+   "sha256": "0452810c3fb1e0e2",
+   "pages": 4,
+   "how": "4 pages: the CSU, IGETC and IGETC for STEM patterns with their courses, and the page that names the three."
+  },
+  {
+   "run": "52701726448",
+   "plan": "kb/college_reads/berkeley_city_missing_programs_s880.json",
+   "college": "Berkeley City College",
+   "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+   "sha256": "fc4b100d4a5b261c",
+   "pages": 14,
+   "how": "14 pages: the catalogs the site lists, the sections of the 2026-2027 one, its list of programs, nine entries nearest to these programs, and two entries opened for the outcomes question."
+  },
+  {
+   "run": "52705453688",
+   "plan": "kb/college_reads/berkeley_city_missing_programs_s880_2.json",
+   "college": "Berkeley City College",
+   "url": "https://bcc.curriqunet.com/Catalog/_getPage?catalogId=10327&id=41167",
+   "sha256": "64f798b71d2775bf",
+   "pages": 2,
+   "how": "2 pages: the addenda, and the entry of the new certificate Digital Imaging Fundamentals."
+  }
+ ],
+ "totals": {
+  "programs": 47,
+  "answers": {
+   "a": 16,
+   "b": 2,
+   "c": 29
+  },
+  "verdicts": {
+   "CLOSE": 4,
+   "EXACT": 12,
+   "NOT LISTED": 25,
+   "RETIRED": 6
+  },
+  "letters": {
+   "D": 24,
+   "R": 4,
+   "none": 19
+  },
+  "records_filed": 16,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Chaffey College": {
+    "programs": 10,
+    "answers": {
+     "a": 3,
+     "c": 7
+    },
+    "verdicts": {
+     "EXACT": 3,
+     "NOT LISTED": 5,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 5,
+     "none": 5
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Coastline Community College": {
+    "programs": 7,
+    "answers": {
+     "a": 2,
+     "b": 1,
+     "c": 4
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 1,
+     "NOT LISTED": 5
+    },
+    "letters": {
+     "D": 5,
+     "R": 1,
+     "none": 1
+    },
+    "records_filed": 2,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Lake Tahoe Community College": {
+    "programs": 8,
+    "answers": {
+     "a": 5,
+     "c": 3
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 4,
+     "RETIRED": 3
+    },
+    "letters": {
+     "R": 1,
+     "none": 7
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Lassen College": {
+    "programs": 8,
+    "answers": {
+     "a": 1,
+     "c": 7
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 6,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 6,
+     "none": 2
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Bakersfield College": {
+    "programs": 7,
+    "answers": {
+     "a": 5,
+     "c": 2
+    },
+    "verdicts": {
+     "CLOSE": 2,
+     "EXACT": 3,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "R": 2,
+     "none": 3
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Berkeley City College": {
+    "programs": 7,
+    "answers": {
+     "b": 1,
+     "c": 6
+    },
+    "verdicts": {
+     "NOT LISTED": 7
+    },
+    "letters": {
+     "D": 6,
+     "none": 1
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "15535",
+   "title": "Network Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=20786",
+     "status": 200,
+     "sha256": "16e0eb390dda4520"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/20690",
+     "status": 200,
+     "sha256": "bd60ee908b04e3b0"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+   "evidence": "The catalog's list of 201 programs has no 'Network Specialist'. The words 'Network Specialist' print together on none of the 18 pages read. Its programs in the field are the two named Networking Specialist (CCNA), an A.S. degree (46152) and a Certificate of Achievement (46153), new numbers with records of their own. The college has given its computing courses the prefix ITIS and new numbers: of the 11 courses the state lists for this one, 4 print in the certificate's entry with the same titles, and none with the same code. The addendum, whose newest entries are of November 30, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "46153",
+    "title": "Networking Specialist (CCNA)",
+    "award": "Certificate of Achievement",
+    "url": "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/20690"
+   }
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "18435",
+   "title": "Physical Science",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=20786",
+     "status": 200,
+     "sha256": "16e0eb390dda4520"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/20654",
+     "status": 200,
+     "sha256": "c1a00523eda80006"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+   "evidence": "The catalog's list of 201 programs has no 'Physical Science'. The words print together on none of the pages read but one, whose Cal-GETC table names an area of physical science. The nearest A.S. degree is Earth Science (46090), which prints 6 of the 26 courses the state lists for this one and holds its own record. The addendum, whose newest entries are of November 30, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 26,
+    "active": 24
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "46090",
+    "title": "Earth Science",
+    "award": "A.S. Degree",
+    "url": "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/20654",
+    "shared_courses": 6,
+    "listed_courses": 26
+   }
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "20697",
+   "title": "Computer Information Systems",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=20786",
+     "status": 200,
+     "sha256": "16e0eb390dda4520"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/20598",
+     "status": 200,
+     "sha256": "86fd84d1273c64f7"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+   "evidence": "The catalog's list of 201 programs has no 'Computer Information Systems'. Those words print in the title of a course, ITIS 10 Introduction to Computer Information Systems. Its programs in the field are Information Technology and Information Systems, an A.S. degree (04765), and that program's Core, a Certificate of Achievement (46063), each with a record of its own. The college has given its computing courses the prefix ITIS and new numbers: of the 39 courses the state lists for this one, 3 print in the certificate's entry with the same titles. The addendum, whose newest entries are of November 30, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 39,
+    "active": 38
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "46063",
+    "title": "Information Technology and Information Systems Core",
+    "award": "Certificate of Achievement",
+    "url": "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/20598"
+   }
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "30502",
+   "title": "IGETC: UC or CSU",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/grad_reqs/calgetc",
+     "status": 200,
+     "sha256": "3e90d1f6b87c76ac"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/grad_reqs/calgetc",
+   "evidence": "The catalog's list of 201 programs has no 'IGETC: UC or CSU'. The one certificate of a general education pattern it names is Cal-GETC's (45032), and the page of the pattern says: 'Effective fall 2025, the CSU GE and IGETC patterns were discontinued.' The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688"
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "30503",
+   "title": "CSU-GE",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/grad_reqs/calgetc",
+     "status": 200,
+     "sha256": "3e90d1f6b87c76ac"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/grad_reqs/calgetc",
+   "evidence": "The catalog's list of 201 programs has no 'CSU-GE'. The one certificate of a general education pattern it names is Cal-GETC's (45032), and the page of the pattern says: 'Effective fall 2025, the CSU GE and IGETC patterns were discontinued.' The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688"
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "36629",
+   "title": "Physical Education",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19148",
+     "status": 200,
+     "sha256": "36bf1b048502752a"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19148",
+   "evidence": "The catalog's list of 201 programs names 'Physical Education - A.A. Degree', and the entry prints the state's own control number, 36629, with 19 units, five course lists and five outcomes. It prints all 136 courses the state lists.",
+   "state_courses": {
+    "listed": 136,
+    "active": 135
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/chaffey/records/36629.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "36771",
+   "title": "Computer Support Technician (A+ Certification Preparation)",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=20786",
+     "status": 200,
+     "sha256": "16e0eb390dda4520"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/20598",
+     "status": 200,
+     "sha256": "86fd84d1273c64f7"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+   "evidence": "The catalog's list of 201 programs has no 'Computer Support Technician (A+ Certification Preparation)'. The words 'Computer Support Technician' print together on none of the 18 pages read. The nearest printed program is Information Technology and Information Systems Core, a Certificate of Achievement (46063) with a record of its own, whose list has ITIS 40 Computer Hardware and CompTIA A+ Certification Preparation. The college has given its computing courses the prefix ITIS and new numbers: of the 8 courses the state lists for this one, 3 print in that entry with the same titles. The addendum, whose newest entries are of November 30, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "46063",
+    "title": "Information Technology and Information Systems Core",
+    "award": "Certificate of Achievement",
+    "url": "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/20598"
+   }
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "36856",
+   "title": "Social Media Support Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getPage?catalogId=718&id=20786",
+     "status": 200,
+     "sha256": "16e0eb390dda4520"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/20746",
+     "status": 200,
+     "sha256": "1357b90b35c895b8"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+   "evidence": "The catalog's list of 201 programs has no 'Social Media Support Specialist'. The nearest printed program is Web Development and Social Media, a Certificate of Achievement (46154) with a record of its own, whose entry says it 'will prepare students for Social Media Support'. The college has given its computing courses the prefix ITIS and new numbers: of the 7 courses the state lists for this one, 2 print in that entry with the same titles, and ITIS 425 Social Media Technology and Publishing stands where the state has CIS 421 Social Media Technology. The addendum, whose newest entries are of November 30, 2026, does not name it either.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "46154",
+    "title": "Web Development and Social Media",
+    "award": "Certificate of Achievement",
+    "url": "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/20746"
+   }
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "45032",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19090",
+     "status": 200,
+     "sha256": "54b1d3e0645104d8"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/grad_reqs/calgetc",
+     "status": 200,
+     "sha256": "3e90d1f6b87c76ac"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19090",
+   "evidence": "The catalog's list of 201 programs names 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement', and the entry prints the state's own control number, 45032, with 34 to 42 units, eleven course lists and twelve outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/chaffey/records/45032.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Chaffey College",
+   "slug": "chaffey",
+   "cn": "46302",
+   "title": "Electric Vehicle and Alternative Propulsion Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chaffey.curriqunet.com/Catalog/_getNavigation?id=718&parentId=20092",
+     "status": 200,
+     "sha256": "2a0412acc7fa4a4a"
+    },
+    {
+     "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/20761",
+     "status": 200,
+     "sha256": "7409df4888d558b0"
+    }
+   ],
+   "url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/20761",
+   "evidence": "The catalog's list of 201 programs names 'Electric Vehicle and Alternative Propulsion Technician - Certificate of Achievement', and the entry prints the state's own control number, 46302, with three courses, 11 units and five outcomes. It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/chaffey/records/46302.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "17983",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/general-education/calgetc/",
+     "status": 200,
+     "sha256": "aed0757e58cf5efb"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/general-education/calgetc/",
+   "evidence": "The catalog's page for the CalGETC pattern prints the award under its full name with the state's short one in parentheses, 'Certificate of Achievement in California General Education Transfer Curriculum (Cal-GETC)', and says a student who completes the pattern 'will also automatically receive' it. Its tabs print the courses of the six areas, at least 34 units, and 137 of the 155 courses the state lists. The catalog's A to Z list of 176 degrees and certificates does not name the certificate.",
+   "state_courses": {
+    "listed": 161,
+    "active": 155
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52705453688",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/coastline_community/records/17983.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "18050",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/",
+     "status": 200,
+     "sha256": "9976e3711653302b"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's A to Z list of 176 degrees and certificates has no 'Business Administration' as an A.A. degree. It has the title as the transfer degree alone, 'Business Administration 2.0, Associate in Science Degree for Transfer', which is 41337 and holds its own record. Its associate degree in the field is 'Business, Associate of Science Degree' (23043). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "printed_under": [
+    {
+     "cn": "41337",
+     "title": "Business Administration 2.0",
+     "award": "A.S.-T",
+     "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-administration-2.0-associate-science-degree-transfer/"
+    }
+   ]
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "18218",
+   "title": "Health and Fitness",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/",
+     "status": 200,
+     "sha256": "4933cd31e0fd156b"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/",
+     "status": 200,
+     "sha256": "a5e0b2869bbfa656"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/kinesiology/",
+     "status": 200,
+     "sha256": "3006ae282f323c26"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's A to Z list of 176 degrees and certificates has no 'Health and Fitness'. The title's words print together on none of the 19 pages read. Its Health and Wellness pathway names Wellness Coaching, Health Science, Kinesiology and Public Health among its programs. The nearest printed program is 'Wellness Coaching, Certificate of Achievement' (39477), which prints 9 of the 11 courses the state lists for this one and holds its own record; 'Health Science, Associate of Arts Degree' (41762) prints 7.",
+   "state_courses": {
+    "listed": 11,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "39477",
+    "title": "Wellness Coaching",
+    "award": "Certificate of Achievement",
+    "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/wellness-coaching-certificate-achievement/",
+    "shared_courses": 9,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "20391",
+   "title": "Taxation",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-coa/",
+     "status": 200,
+     "sha256": "1324b4512cfb4a41"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-coa/",
+   "evidence": "The catalog's A to Z list of 176 degrees and certificates names the program under another title, 'Accounting: Taxation, Certificate of Achievement', and its page prints the state's own control number, 20391, the same award, a core of six courses, six units of taxation and five outcomes, 24 units in all. The state's title is 'Taxation', and the state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "catalog_title": "Accounting: Taxation, Certificate of Achievement",
+   "our_title": "Taxation",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/coastline_community/records/20391.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "37793",
+   "title": "Preparation for College Writing",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/noncredit/",
+     "status": 200,
+     "sha256": "07260fe4468e6687"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/",
+     "status": 200,
+     "sha256": "f51cf1013b5c8148"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english/",
+     "status": 200,
+     "sha256": "8b4bc864884d3882"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's A to Z list of 176 degrees and certificates has no 'Preparation for College Writing'. The title's words print together on none of the 19 pages read. The page of its English program prints one of the 3 courses the state lists, ENGL C080N, in the certificate 'Supplemental Instruction, Certificate of Competency' (42277), which holds its own record.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "42277",
+    "title": "Supplemental Instruction",
+    "award": "Noncredit program",
+    "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english/supplemental-instruction-certificate-competency/",
+    "shared_courses": 1,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "38557",
+   "title": "Management Skills for Retail",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/noncredit/",
+     "status": 200,
+     "sha256": "07260fe4468e6687"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/",
+     "status": 200,
+     "sha256": "f51cf1013b5c8148"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/business-computing/",
+     "status": 200,
+     "sha256": "e27871fcde9a870c"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's A to Z list of 176 degrees and certificates has no 'Management Skills for Retail'. The word 'retail' prints on none of the 19 pages read, and neither do the two courses the state lists, MS C011N and MS C012N, both inactive. The noncredit programs of its business computing page are 'Customer Service Technology Level 1, Certificate of Completion' and 'Customer Service Technology Level 2, Certificate of Completion'.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448"
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "40394",
+   "title": "ESL Preparation for Freshman Composition",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/noncredit/",
+     "status": 200,
+     "sha256": "07260fe4468e6687"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/",
+     "status": 200,
+     "sha256": "2306fd5b7c218dff"
+    },
+    {
+     "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/esl-preparation-college-level-english-certificate-competency/",
+     "status": 200,
+     "sha256": "368e1293737c00da"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's A to Z list of 176 degrees and certificates has no 'ESL Preparation for Freshman Composition'. Freshman composition is ENGL C1000 now, and the list names 'ESL Preparation for College-Level English, Certificate of Competency', which is 42635 by its own page and holds its own record. It prints 1 of the 3 courses the state lists for this one, ESL C095N; the other two are inactive.",
+   "state_courses": {
+    "listed": 3,
+    "active": 1
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "42635",
+    "title": "ESL Preparation for College-Level English",
+    "award": "Noncredit program",
+    "url": "https://catalog.cccd.edu/coastline/pathways/college-preparation-career-development/english-second-language/esl-preparation-college-level-english-certificate-competency/",
+    "shared_courses": 1,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "cn": "19201",
+   "title": "Liberal Arts: Social Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/liberal-arts-social-sciences-aa-summer-2022",
+     "status": 200,
+     "sha256": "8c8d3a96ecbcfcc2"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,liberal-arts-social-sciences-aa-summer-2022?tenant=ltcc.elumenapp.com",
+     "status": 200,
+     "sha256": "6b8b24dab90d4c52"
+    },
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-liberal-arts",
+     "status": 200,
+     "sha256": "05248b7e1257c8f4"
+    }
+   ],
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/liberal-arts-social-sciences-aa-summer-2022",
+   "evidence": "The Liberal Arts department's page names 'Liberal Arts: Social Sciences AA', and the degree's own page prints it: 27 quarter units from a list of 47 courses, the CalGETC pattern, electives to 90 units and five outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/lake_tahoe_community/records/19201.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "cn": "19202",
+   "title": "Liberal Arts: Mathematics and Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-and-science-aa-spring-2024",
+     "status": 200,
+     "sha256": "5c11070e8fcc7f57"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,liberal-arts-mathematics-and-science-aa-spring-2024?tenant=ltcc.elumenapp.com",
+     "status": 200,
+     "sha256": "786bd62b3a087e0e"
+    },
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-liberal-arts",
+     "status": 200,
+     "sha256": "05248b7e1257c8f4"
+    }
+   ],
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-and-science-aa-spring-2024",
+   "evidence": "The Liberal Arts department's page names 'Liberal Arts: Mathematics and Science AA', and the degree's own page prints it: 27 quarter units from 57 courses in three disciplines, the CalGETC pattern, electives to 90 units and five outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/lake_tahoe_community/records/19202.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "cn": "20048",
+   "title": "Early Childhood Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/early-childhood-education-certificate-of-achievement-fall-2022",
+     "status": 200,
+     "sha256": "14d5169fbc389510"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,early-childhood-education-certificate-of-achievement-fall-2022?tenant=ltcc.elumenapp.com",
+     "status": 200,
+     "sha256": "7ac2376af1b2eb8e"
+    },
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-early-childhood-education",
+     "status": 200,
+     "sha256": "8f5db43a6b370039"
+    }
+   ],
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/early-childhood-education-certificate-of-achievement-fall-2022",
+   "evidence": "The Early Childhood Education department's page names 'Early Childhood Education Certificate of Achievement', and the certificate's own page prints it: three courses, 8 units from seven electives, 20 quarter units and five outcomes. The title and the award are the state's; the state's file gives 32 units and nine courses, and the page prints four of the nine. The department has one more certificate, the Site Supervisor's (42943), which holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52707192181",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/lake_tahoe_community/records/20048.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "cn": "40529",
+   "title": "California State University General Education Certification (CSUGE)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-general-education",
+     "status": 200,
+     "sha256": "bae0c2f14e845f03"
+    },
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/general-education-patterns",
+     "status": 200,
+     "sha256": "f18f59f083a2a00b"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,calgetc?tenant=ltcc.elumenapp.com",
+     "status": 200,
+     "sha256": "eaf81b71c352e481"
+    }
+   ],
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-general-education",
+   "evidence": "The General Education department's page names one certificate, the Cal-GETC one (45577), and no 'California State University General Education Certification (CSUGE)'. The page of patterns names two, the college's own and CalGETC, and the CalGETC page says: 'Starting in Fall 2025, Cal-GETC will be the only lower-division general education pathway for students pursuing an Associate Degree for Transfer (ADT) or planning to transfer to CSU or UC.' The letters CSU GE print on none of the 32 pages read.",
+   "state_courses": {
+    "listed": 214,
+    "active": 176
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52707192181"
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "cn": "40530",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC) for Transfer to California State University (IGETC/CSU)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-general-education",
+     "status": 200,
+     "sha256": "bae0c2f14e845f03"
+    },
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/general-education-patterns",
+     "status": 200,
+     "sha256": "f18f59f083a2a00b"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,calgetc?tenant=ltcc.elumenapp.com",
+     "status": 200,
+     "sha256": "eaf81b71c352e481"
+    }
+   ],
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-general-education",
+   "evidence": "The General Education department's page names one certificate, the Cal-GETC one (45577), and no 'Intersegmental General Education Transfer Curriculum (IGETC) for Transfer to California State University (IGETC/CSU)'. The page of patterns names two, the college's own and CalGETC, and the CalGETC page says: 'Starting in Fall 2025, Cal-GETC will be the only lower-division general education pathway for students pursuing an Associate Degree for Transfer (ADT) or planning to transfer to CSU or UC.' The letters IGETC print on none of the 32 pages read.",
+   "state_courses": {
+    "listed": 157,
+    "active": 132
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52707192181"
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "cn": "40531",
+   "title": "Intersegmental General Education Transfer Curriculum for Transfer to University of California (IGETC/UC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-general-education",
+     "status": 200,
+     "sha256": "bae0c2f14e845f03"
+    },
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/general-education-patterns",
+     "status": 200,
+     "sha256": "f18f59f083a2a00b"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,calgetc?tenant=ltcc.elumenapp.com",
+     "status": 200,
+     "sha256": "eaf81b71c352e481"
+    }
+   ],
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-general-education",
+   "evidence": "The General Education department's page names one certificate, the Cal-GETC one (45577), and no 'Intersegmental General Education Transfer Curriculum for Transfer to University of California (IGETC/UC)'. The page of patterns names two, the college's own and CalGETC, and the CalGETC page says: 'Starting in Fall 2025, Cal-GETC will be the only lower-division general education pathway for students pursuing an Associate Degree for Transfer (ADT) or planning to transfer to CSU or UC.' The letters IGETC print on none of the 32 pages read.",
+   "state_courses": {
+    "listed": 159,
+    "active": 133
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52707192181"
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "cn": "41705",
+   "title": "Real Estate Salesperson",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/real-estate-certificate-of-achievement-summer-2022",
+     "status": 200,
+     "sha256": "7674abefd4051618"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,real-estate-certificate-of-achievement-summer-2022?tenant=ltcc.elumenapp.com",
+     "status": 200,
+     "sha256": "0113f24c87b94c20"
+    },
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-real-estate",
+     "status": 200,
+     "sha256": "4999de28fa118066"
+    }
+   ],
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/real-estate-certificate-of-achievement-summer-2022",
+   "evidence": "The Real Estate department's page names 'Real Estate Certificate of Achievement', and the certificate's own page prints it: seven courses, 16 quarter units, the units the state gives the program, and three outcomes. It 'helps students to prepare for the California Salesperson licensing exam', and the state's title is 'Real Estate Salesperson'. The department names no other certificate. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "catalog_title": "Real Estate Certificate of Achievement",
+   "our_title": "Real Estate Salesperson",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/lake_tahoe_community/records/41705.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "cn": "45577",
+   "title": "California General Education Transfer Curriculum - CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/calgetc",
+     "status": 200,
+     "sha256": "81f285a320043466"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,calgetc?tenant=ltcc.elumenapp.com",
+     "status": 200,
+     "sha256": "eaf81b71c352e481"
+    },
+    {
+     "url": "https://ltcc.elumenapp.com/catalog/2026-2027/department/program-general-education",
+     "status": 200,
+     "sha256": "bae0c2f14e845f03"
+    }
+   ],
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/calgetc",
+   "evidence": "The General Education department's page names 'California General Education Transfer Curriculum - CalGETC' under Certificates, and the name links to the page of the pattern, which prints the courses of the six areas. It prints 145 of the 147 courses the state lists; ETH 202A and ETH 202B are not there. The page prints no total and no outcome.",
+   "state_courses": {
+    "listed": 149,
+    "active": 147
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52705453688, 52707192181",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/lake_tahoe_community/records/45577.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "07168",
+   "title": "Drug & Alcohol Paraprofessional",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=35",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=96",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=97",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=144",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+   "evidence": "The catalog's list of programs, degrees and certificates (PDF pp.34-35) has no 'Drug & Alcohol Paraprofessional'. The title prints on none of the 159 pages read. The nearest printed program is 'Associate in Arts Degree in Social Work and Human Services for Transfer' (41912), a transfer degree that holds its own record. The human services courses it prints are four, HUS 10, 42, 43 and 49 (PDF pp.96-97 and 144). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "41912",
+    "title": "Social Work and Human Services",
+    "award": "A.A.-T",
+    "page": 96
+   }
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "09319",
+   "title": "Human Services",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=35",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=96",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=97",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=144",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+   "evidence": "The catalog's list of programs, degrees and certificates (PDF pp.34-35) has no 'Human Services' as an A.S. degree. Its programs in the field are the transfer degree and the certificate in Social Work and Human Services. The nearest printed program is 'Associate in Arts Degree in Social Work and Human Services for Transfer' (41912), a transfer degree that holds its own record and prints 3 of the 18 courses the state lists for this one. The human services courses it prints are four, HUS 10, 42, 43 and 49 (PDF pp.96-97 and 144).",
+   "state_courses": {
+    "listed": 18,
+    "active": 15
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "41912",
+    "title": "Social Work and Human Services",
+    "award": "A.A.-T",
+    "page": 96,
+    "shared_courses": 3,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "18331",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=35",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=72",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=72",
+   "evidence": "The catalog's list of programs, degrees and certificates (PDF pp.34-35) has no 'IGETC'. The one transfer certificate it names is Cal-GETC, and the catalog prints its requirements, 'California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement', 34 units (PDF p.72). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448"
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "19376",
+   "title": "Human Services",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=35",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=96",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=97",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=144",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+   "evidence": "The catalog's list of programs, degrees and certificates (PDF pp.34-35) has no 'Human Services' as a Certificate of Achievement. Its programs in the field are the transfer degree and the certificate in Social Work and Human Services. The nearest printed program is 'Certificate of Achievement in Social Work and Human Services' (45318), a Certificate of Achievement that holds its own record and prints 3 of the 18 courses the state lists for this one. The human services courses it prints are four, HUS 10, 42, 43 and 49 (PDF pp.96-97 and 144).",
+   "state_courses": {
+    "listed": 18,
+    "active": 15
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "45318",
+    "title": "Social Work and Human Services",
+    "award": "Certificate of Achievement",
+    "page": 97,
+    "shared_courses": 3,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "21605",
+   "title": "Drug & Alcohol Paraprofessional",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=35",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=96",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=97",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=144",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+   "evidence": "The catalog's list of programs, degrees and certificates (PDF pp.34-35) has no 'Drug & Alcohol Paraprofessional'. The title prints on none of the 159 pages read. The nearest printed program is 'Certificate of Achievement in Social Work and Human Services' (45318), a Certificate of Achievement that holds its own record and prints 3 of the 18 courses the state lists for this one. The human services courses it prints are four, HUS 10, 42, 43 and 49 (PDF pp.96-97 and 144).",
+   "state_courses": {
+    "listed": 18,
+    "active": 15
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "45318",
+    "title": "Social Work and Human Services",
+    "award": "Certificate of Achievement",
+    "page": 97,
+    "shared_courses": 3,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "35216",
+   "title": "High School Equivalency",
+   "award": "",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=60",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=60",
+   "evidence": "The catalog prints the program under its own title, 'Certificate of Completion in High School Equivalency' (PDF p.60), with two courses, 176 hours and one outcome. Its list of programs (PDF pp.34-35) leaves this certificate out. The state's file states no award for it and lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/lassen/records/35216.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "35223",
+   "title": "Career Pathway Entry",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=35",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=56",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=59",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=60",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=63",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=107",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+   "evidence": "The catalog's list of programs, degrees and certificates (PDF pp.34-35) has no 'Career Pathway Entry'. The words 'Career Pathway' print as the name of a course, 'WE-159 – Career Pathway Work Experience' (PDF p.107). The certificates of completion the catalog prints are four: Automotive Chassis and Maintenance (PDF p.56), Small Business Start-Up Series (p.59), High School Equivalency (p.60) and Commercial Driver's Training (p.63). The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448"
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "40583",
+   "title": "IT Support Professional",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    },
+    {
+     "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=35",
+     "status": 200,
+     "sha256": "e8ce0a428e5e6316"
+    }
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+   "evidence": "The catalog's list of programs, degrees and certificates (PDF pp.34-35) has no 'IT Support Professional'. The title prints on none of the 159 pages read, and neither do the five courses the state lists, CS 150 to CS 154. The nearest printed program is Computer Support Specialist, a Certificate of Achievement (41739), which prints none of the five and holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448",
+   "nearest": {
+    "cn": "41739",
+    "title": "Computer Support Specialist",
+    "award": "Certificate of Achievement",
+    "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=65",
+    "shared_courses": 0,
+    "listed_courses": 5
+   }
+  },
+  {
+   "college": "Bakersfield College",
+   "slug": "bakersfield",
+   "cn": "09247",
+   "title": "Sheetmetal Apprencticeship",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-associate-of-science-summer-2018",
+     "status": 200,
+     "sha256": "71d59eb68384c2a0"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,sheet-metal-apprenticeship-associate-of-science-summer-2018?tenant=bakersfield.elumenapp.com",
+     "status": 200,
+     "sha256": "7358599d6cef250c"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+     "status": 200,
+     "sha256": "0c389329936abcc1"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "31f4bc425ef42943"
+    }
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-associate-of-science-summer-2018",
+   "evidence": "The menu's Industrial Technology and Transportation (ITT) Pathway lists 'Sheet Metal Apprenticeship Associate of Science', and the degree's own page prints it: three parts with their units, 16 to 67 in all, four outcomes and no course. The list's own heading reads 'Sheetmetal Apprenticeship Associate of Science'; the state's title, 'Sheetmetal Apprencticeship', misspells the word. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52705453688",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/bakersfield/records/09247.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Bakersfield College",
+   "slug": "bakersfield",
+   "cn": "35045",
+   "title": "Commercial Music",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+     "status": 200,
+     "sha256": "0c389329936abcc1"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "31f4bc425ef42943"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/2026-2027-catalog-change-log",
+     "status": 200,
+     "sha256": "87ebf4a876ccf8e5"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/2026-2027-editorial-change-log",
+     "status": 200,
+     "sha256": "ef6f33cdf5f816bf"
+    }
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+   "evidence": "The catalog's menu lists its programs by pathway. The first nine pathways list 278 programs and no 'Commercial Music'; of the 30 of the Arts, Communication and Humanities pathway one is in music, the Music A.A.-T (32724), which holds its own record. A search of every link of the menu for 'commercial' finds five courses, three of them in music (MUSC B31, B37 and B66NC), and no program. The change log, last revised September 21, 2026, names none. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "32724",
+    "title": "Music",
+    "award": "A.A.-T",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/music-associate-in-arts-for-transfer-fall-2025"
+   }
+  },
+  {
+   "college": "Bakersfield College",
+   "slug": "bakersfield",
+   "cn": "36716",
+   "title": "California State University General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/california-state-university-csu-general-education-breadth-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "704f52612a2b11f3"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,california-state-university-csu-general-education-breadth-certificate-of-achievement-summer-2019?tenant=bakersfield.elumenapp.com",
+     "status": 200,
+     "sha256": "f0c971f36c3c6eea"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/csu-general-education-breadth",
+     "status": 200,
+     "sha256": "0452810c3fb1e0e2"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+     "status": 200,
+     "sha256": "0c389329936abcc1"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "31f4bc425ef42943"
+    }
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/california-state-university-csu-general-education-breadth-certificate-of-achievement-summer-2019",
+   "evidence": "The menu's Personal and Career Exploration (PCE) Pathway lists 'California State University (CSU) General Education Breadth Certificate of Achievement', and the certificate's own page prints it: 39 to 41 units and five outcomes. It sends the reader to the pattern, whose own page prints the courses: 141 of the 152 courses the state lists.",
+   "state_courses": {
+    "listed": 176,
+    "active": 152
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52707192181",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/bakersfield/records/36716.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Bakersfield College",
+   "slug": "bakersfield",
+   "cn": "36745",
+   "title": "Intersegmental General Education (IGETC) for STEM",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "31f4bc425ef42943"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019?tenant=bakersfield.elumenapp.com",
+     "status": 200,
+     "sha256": "3879599bde67a283"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/intersegmental-general-education-transfer-curriculum-for-stem",
+     "status": 200,
+     "sha256": "91d208e3b83408f6"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+     "status": 200,
+     "sha256": "0c389329936abcc1"
+    }
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+   "evidence": "The menu's Personal and Career Exploration (PCE) Pathway lists 'Intersegmental General Education Transfer (IGETC) for STEM General Education Certificate of Achievement', and the certificate's own page prints it: 31 to 33 units and five outcomes. It sends the reader to the pattern, whose own page prints the courses: 108 of the 123 courses the state lists. The heading has more words than the state's title, 'Intersegmental General Education (IGETC) for STEM'.",
+   "state_courses": {
+    "listed": 127,
+    "active": 123
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688, 52707192181",
+   "catalog_title": "Intersegmental General Education Transfer (IGETC) for STEM General Education Certificate of Achievement",
+   "our_title": "Intersegmental General Education (IGETC) for STEM",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/bakersfield/records/36745.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Bakersfield College",
+   "slug": "bakersfield",
+   "cn": "36746",
+   "title": "Intersegmental General Education (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-general-education-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "94f1fed28d1f1118"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,intersegmental-general-education-transfer-igetc-general-education-certificate-of-achievement-summer-2019?tenant=bakersfield.elumenapp.com",
+     "status": 200,
+     "sha256": "9ec556c1b326b418"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/intersegmental-general-education-transfer-curriculum-igetc",
+     "status": 200,
+     "sha256": "a9d26a695d0aa5c3"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+     "status": 200,
+     "sha256": "0c389329936abcc1"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "31f4bc425ef42943"
+    }
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-general-education-certificate-of-achievement-summer-2019",
+   "evidence": "The menu's Personal and Career Exploration (PCE) Pathway lists 'Intersegmental General Education Transfer (IGETC) General Education Certificate of Achievement', and the certificate's own page prints it: 37 to 39 units and five outcomes. It sends the reader to the pattern, whose own page prints the courses: 108 of the 123 courses the state lists. The heading has more words than the state's title, 'Intersegmental General Education (IGETC)'.",
+   "state_courses": {
+    "listed": 127,
+    "active": 123
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52705453688, 52707192181",
+   "catalog_title": "Intersegmental General Education Transfer (IGETC) General Education Certificate of Achievement",
+   "our_title": "Intersegmental General Education (IGETC)",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/bakersfield/records/36746.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Bakersfield College",
+   "slug": "bakersfield",
+   "cn": "45809",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026",
+     "status": 200,
+     "sha256": "9e24664c10f356fa"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026?tenant=bakersfield.elumenapp.com",
+     "status": 200,
+     "sha256": "4c82755b279b747d"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/cal-getc-general-education-transfer",
+     "status": 200,
+     "sha256": "d64d094748bf19cc"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,cal-getc-general-education-transfer?tenant=bakersfield.elumenapp.com",
+     "status": 200,
+     "sha256": "4ba1d0b962de78fd"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+     "status": 200,
+     "sha256": "0c389329936abcc1"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "31f4bc425ef42943"
+    }
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026",
+   "evidence": "The menu's Personal and Career Exploration (PCE) Pathway lists 'California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement', and the certificate's own page prints it: 34 units and five outcomes. It sends the reader to the pattern, whose own page prints the courses: 177 of the 180 courses the state lists.",
+   "state_courses": {
+    "listed": 189,
+    "active": 180
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "record": {
+    "batch": "hand_filed_20261230_missing_20",
+    "file": "kb/program_requirements_college/bakersfield/records/45809.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Bakersfield College",
+   "slug": "bakersfield",
+   "cn": "46263",
+   "title": "Basic First Aid and CPR",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+     "status": 200,
+     "sha256": "0c389329936abcc1"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+     "status": 200,
+     "sha256": "31f4bc425ef42943"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/2026-2027-catalog-change-log",
+     "status": 200,
+     "sha256": "87ebf4a876ccf8e5"
+    },
+    {
+     "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/2026-2027-editorial-change-log",
+     "status": 200,
+     "sha256": "ef6f33cdf5f816bf"
+    }
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+   "evidence": "The catalog's menu lists its programs by pathway. The first nine pathways list 278 programs, 32 of them in Health Sciences, and no 'Basic First Aid and CPR' or any other program of first aid or CPR. A search of every link of the menu for 'first-aid' finds nothing, and the change log, last revised September 21, 2026, names no such program. No record of the college prints one of the three courses the state lists (KINS B2LNC, B52FN and B2PNC).",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688"
+  },
+  {
+   "college": "Berkeley City College",
+   "slug": "berkeley_city",
+   "cn": "09061",
+   "title": "Art Figure Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+     "status": 200,
+     "sha256": "fc4b100d4a5b261c"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getPage?catalogId=10327&id=41167",
+     "status": 200,
+     "sha256": "64f798b71d2775bf"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39969",
+     "status": 200,
+     "sha256": "d8d181783a44b52c"
+    }
+   ],
+   "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+   "evidence": "The catalog's list of 95 programs has no 'Art Figure Studies'. The words 'Figure Studies' print together on none of the 16 pages read. The nearest printed program is the Art A.A. degree (01102), which prints 19 of the 22 courses the state lists for this one and holds its own record. The catalog's addenda, whose newest entry is of September 17, 2026, do not name it either.",
+   "state_courses": {
+    "listed": 22,
+    "active": 18
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "01102",
+    "title": "Art",
+    "award": "A.A. Degree",
+    "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39969",
+    "shared_courses": 19,
+    "listed_courses": 22
+   }
+  },
+  {
+   "college": "Berkeley City College",
+   "slug": "berkeley_city",
+   "cn": "09071",
+   "title": "Applied Computer Information Systems",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+     "status": 200,
+     "sha256": "fc4b100d4a5b261c"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getPage?catalogId=10327&id=41167",
+     "status": 200,
+     "sha256": "64f798b71d2775bf"
+    }
+   ],
+   "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+   "evidence": "The catalog's list of 95 programs has no 'Applied Computer Information Systems'. The words 'Applied Computer Information Systems' print together on none of the 16 pages read. No name in it has the words 'Information Systems'. Its computing programs are Advanced Computer Programming (A.S. degree 15570 and Certificate of Achievement 19972), Fundamentals of Data Science (45941) and Data Science Analytics (46177), each with a record of its own. By its courses the nearest printed program is the Accounting A.A. degree (09058), which prints 5 of the 10 courses the state lists for this one. The catalog's addenda, whose newest entry is of September 17, 2026, do not name it either.",
+   "state_courses": {
+    "listed": 10,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "09058",
+    "title": "Accounting",
+    "award": "A.A. Degree",
+    "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39978",
+    "shared_courses": 5,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Berkeley City College",
+   "slug": "berkeley_city",
+   "cn": "11744",
+   "title": "Digital Imaging: Digital Printmaking",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+     "status": 200,
+     "sha256": "fc4b100d4a5b261c"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getPage?catalogId=10327&id=41167",
+     "status": 200,
+     "sha256": "64f798b71d2775bf"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40051",
+     "status": 200,
+     "sha256": "291f248325f37824"
+    }
+   ],
+   "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+   "evidence": "The catalog's list of 95 programs has no 'Digital Imaging: Digital Printmaking'. The words 'Digital Printmaking' print together on none of the 16 pages read. Its four names that begin 'Digital Imaging' are two noncredit programs (36612 and 39287), an A.A. degree with motion graphic design (09073) and the new certificate Digital Imaging Fundamentals, and none is of printmaking. The nearest is the A.A. degree, which prints 3 of the 16 courses the state lists for this one and holds its own record. The catalog's addenda, whose newest entry is of September 17, 2026, do not name it either.",
+   "state_courses": {
+    "listed": 16,
+    "active": 16
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "09073",
+    "title": "Digital Imaging and Motion Graphic Design",
+    "award": "A.A. Degree",
+    "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40051",
+    "shared_courses": 3,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "Berkeley City College",
+   "slug": "berkeley_city",
+   "cn": "19971",
+   "title": "Applied Computer Information Systems",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+     "status": 200,
+     "sha256": "fc4b100d4a5b261c"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getPage?catalogId=10327&id=41167",
+     "status": 200,
+     "sha256": "64f798b71d2775bf"
+    }
+   ],
+   "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+   "evidence": "The catalog's list of 95 programs has no 'Applied Computer Information Systems'. The words 'Applied Computer Information Systems' print together on none of the 16 pages read. No name in it has the words 'Information Systems'. Its computing programs are Advanced Computer Programming (A.S. degree 15570 and Certificate of Achievement 19972), Fundamentals of Data Science (45941) and Data Science Analytics (46177), each with a record of its own. By its courses the nearest printed program is the Accounting A.A. degree (09058), which prints 5 of the 10 courses the state lists for this one. The catalog's addenda, whose newest entry is of September 17, 2026, do not name it either.",
+   "state_courses": {
+    "listed": 10,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "09058",
+    "title": "Accounting",
+    "award": "A.A. Degree",
+    "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/39978",
+    "shared_courses": 5,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Berkeley City College",
+   "slug": "berkeley_city",
+   "cn": "19976",
+   "title": "Spanish Language for Heritage Speakers",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+     "status": 200,
+     "sha256": "fc4b100d4a5b261c"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getPage?catalogId=10327&id=41167",
+     "status": 200,
+     "sha256": "64f798b71d2775bf"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40036",
+     "status": 200,
+     "sha256": "7075c06c611ef591"
+    }
+   ],
+   "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+   "evidence": "The catalog's list of 95 programs has no 'Spanish Language for Heritage Speakers'. The words 'Heritage Speakers' print together on none of the 16 pages read. It names one Spanish program, the A.A.-T degree (40244), which prints 5 of the 8 courses the state lists for this one and holds its own record. The catalog's addenda, whose newest entry is of September 17, 2026, do not name it either.",
+   "state_courses": {
+    "listed": 8,
+    "active": 6
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "counted_by": {
+    "file": "kb/program_requirements_college/berkeley_city/named_gaps_s739.json",
+    "reason": "credit_not_in_catalog"
+   },
+   "nearest": {
+    "cn": "40244",
+    "title": "Spanish",
+    "award": "A.A.-T",
+    "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40036",
+    "shared_courses": 5,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Berkeley City College",
+   "slug": "berkeley_city",
+   "cn": "38245",
+   "title": "Social Media Storytelling",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+     "status": 200,
+     "sha256": "fc4b100d4a5b261c"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getPage?catalogId=10327&id=41167",
+     "status": 200,
+     "sha256": "64f798b71d2775bf"
+    }
+   ],
+   "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+   "evidence": "The catalog's list of 95 programs has no 'Social Media Storytelling'. The one name with the words 'Social Media' is Introduction to Social Media, a Certificate of Achievement (39315) with a record of its own. By its courses the nearest is the A.A. degree Multimedia Arts--Video Arts (37936), which prints 13 of the 21 courses the state lists for this one and holds its own record. 'Social Media Storytelling' prints as the title of a course, MM/VI 016. The catalog's addenda, whose newest entry is of September 17, 2026, do not name it either.",
+   "state_courses": {
+    "listed": 21,
+    "active": 21
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "nearest": {
+    "cn": "37936",
+    "title": "Multimedia Arts--Video Arts",
+    "award": "A.A. Degree",
+    "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40054",
+    "shared_courses": 13,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Berkeley City College",
+   "slug": "berkeley_city",
+   "cn": "39254",
+   "title": "Digital Imaging: Beginning Digital Photography",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+     "status": 200,
+     "sha256": "fc4b100d4a5b261c"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/Catalog/_getPage?catalogId=10327&id=41167",
+     "status": 200,
+     "sha256": "64f798b71d2775bf"
+    },
+    {
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40046",
+     "status": 200,
+     "sha256": "94f30e58b5ec964e"
+    }
+   ],
+   "url": "https://bcc.curriqunet.com/Catalog/_getNavigation?id=10327&parentId=39968",
+   "evidence": "The catalog's list of 95 programs has no 'Digital Imaging: Beginning Digital Photography' as a Certificate of Achievement. It prints the title once, 'Digital Imaging: Beginning Digital Photography - Certificate of Completion', the noncredit program 39287, which holds its own record: four noncredit courses, MM/DI 510, 520A, 520B and 550. The nearest certificate for credit is Digital Photography (38243), with a record of its own. The catalog's addenda, whose newest entry is of September 17, 2026, do not name it either.",
+   "state_courses": {
+    "listed": 5,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52701726448, 52705453688",
+   "printed_under": [
+    {
+     "cn": "39287",
+     "title": "Digital Imaging: Beginning Digital Photography",
+     "award": "Noncredit program",
+     "url": "https://bcc.curriqunet.com/catalog/view//iq/39711/39966/40046"
+    }
+   ]
+  }
+ ]
+}

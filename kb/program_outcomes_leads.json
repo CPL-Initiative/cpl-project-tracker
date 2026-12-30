@@ -1,5 +1,5 @@
 {
- "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt. rechecks holds one row a record that is still empty after its college's batch, written by kb/_program_outcomes_add.py from the receipts. reason says why it is empty: the college prints no outcomes for it (college_prints_none), or its catalog prints none, for a record filed by hand from that catalog (catalog_prints_none); only another program's are printed (only_another_programs_set_is_printed); they stand only inside an assessment plan (only_an_assessment_plan_prints_them); no page that was read says which department the program is in (department_not_known); the catalog does not print the program (program_not_in_the_catalog); or the page that would answer was not read (outcomes_page_not_read). look_again names the catalog year to read next.",
+ "_readme": "Where each college prints the learning outcomes of its programs, for the colleges whose program records hold the most empty outcome lists (docs/plans/missing_pieces_run_plan.md, step 3). answer: a, the page our record names prints them and our reader missed them; b, the college prints them on another page; c, none found; held, the college's site refuses the read, and nothing was asked again. outcomes_set_by says whether a set belongs to one program and award or to a whole department. Counts are live, read 2026-12-27 at 19:35 UTC. outcomes_read_to names the file that already holds the college's printed outcomes, so nothing is read twice. North Orange (81 records) is left out: it is a person's own hunt. rechecks holds one row a record that is still empty after its college's batch, written by kb/_program_outcomes_add.py from the receipts: reason says whether the college prints no outcomes for it (college_prints_none) or only another program's (only_another_programs_set_is_printed), only inside an assessment plan (only_an_assessment_plan_prints_them), or whether none of its pages that were read says which department the program is in (department_not_known), and look_again names the catalog year to read next.",
  "read_date": "2026-12-27",
  "colleges": 25,
  "records_with_no_outcomes": 2826,
@@ -1172,7 +1172,7 @@
  ],
  "rechecks_by_reason": {
   "college_prints_none": 181,
-  "catalog_prints_none": 76,
+  "catalog_prints_none": 78,
   "program_not_in_the_catalog": 24,
   "only_another_programs_set_is_printed": 15,
   "department_not_known": 4,
@@ -4452,6 +4452,28 @@
    "control_number": "10998",
    "title": "Arts and Humanities",
    "award": "A.A. Degree",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "control_number": "17983",
+   "title": "CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Lake Tahoe Community College",
+   "slug": "lake_tahoe_community",
+   "control_number": "45577",
+   "title": "California General Education Transfer Curriculum - CalGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "reason": "catalog_prints_none",
    "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
    "looked": "2026-12-30",

@@ -1,0 +1,230 @@
+{
+ "college": "Lake Tahoe Community College",
+ "control_number": "41705",
+ "shape": "certificate",
+ "title": "Real Estate Salesperson",
+ "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+ "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/real-estate-certificate-of-achievement-summer-2022",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "RES151",
+    "RES152",
+    "RES153",
+    "RES154",
+    "RES155",
+    "RES160",
+    "RES161"
+   ],
+   "flagged": [
+    "RES151",
+    "RES152",
+    "RES153",
+    "RES154",
+    "RES155",
+    "RES160",
+    "RES161"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    16.0,
+    16.0
+   ],
+   "stated": [
+    16.0,
+    16.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Real Estate Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 16,
+    "max": 16
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate a broad understanding of California real estate laws and regulations in order to effectively perform the duties associated with a real estate salesperson position.",
+    "Describe the various ways of acquiring title of real property and interpret the laws governing contracts in general, including agency.",
+    "Evaluate various types of ownership and financing techniques common to residential real estate."
+   ],
+   "careers": [
+    "real estate salesperson"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "All courses from the following",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "RES151",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RES155",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RES161",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "One course from the following",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "RES152",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RES153",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RES154",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RES160",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The units are quarter units.",
+   "The page is titled 'Real Estate' and says: 'This certificate of achievement helps students to prepare for the California Salesperson licensing exam.' The state's title is 'Real Estate Salesperson'.",
+   "The one career is from the first outcome, 'the duties associated with a real estate salesperson position'."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_20",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/real-estate-certificate-of-achievement-summer-2022",
+  "retrieved": "2026-12-30 07:17 to 07:32 UTC",
+  "match_confidence": 85,
+  "match_why": "the catalog's one real estate certificate: its 16 units are the state's, and the page says it prepares for the salesperson exam; its title is 'Real Estate' where the state's is 'Real Estate Salesperson'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-20-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52701726448, 52705453688, 52707192181",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "2819bc32ef2450a1503d78820a6db84fceb780546d08c163a6faaf42212b416e",
+  "parser_notes": [
+   "the program's own page: 2 lists, 7 course rows, 3 outcomes"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

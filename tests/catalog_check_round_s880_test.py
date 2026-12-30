@@ -37,6 +37,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       College of the Sequoias (10 each); the words of its records: tests/missing_records_s880t_test.py
   kb/reference/programs/catalog_check_round_s880u_2026-12-30.json   Cosumnes River, Long Beach City, Mission, Norco and San Diego
       Miramar (9 each); the words of its records: tests/missing_records_s880u_test.py
+  kb/reference/programs/catalog_check_round_s880v_2026-12-30.json   Chaffey (10), Lake Tahoe and Lassen (8 each),
+      Coastline, Bakersfield and Berkeley City (7 each); the words of its records: tests/missing_records_s880v_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -76,6 +78,7 @@ import _program_records_read_again as READ_AGAIN  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
 import _program_requirements_reconcile as R  # noqa: E402
+import collection_lane as LANE  # noqa: E402
 import _program_requirements_score as S  # noqa: E402
 
 FAILS, N = [], [0]
@@ -156,6 +159,12 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "mission": re.compile(r"list of \d+ awards"),
     "norco": re.compile(r"list of \d+ programs"),
     "san_diego_miramar": re.compile(r"list of \d+ programs"),
+    "chaffey": re.compile(r"list of \d+ programs"),
+    "coastline_community": re.compile(r"A to Z list of \d+ degrees and certificates"),
+    "lake_tahoe_community": re.compile(r"department's page names"),
+    "lassen": re.compile(r"PDF pp?\.\d"),
+    "bakersfield": re.compile(r"menu's .+ Pathway lists '|menu lists its programs by pathway"),
+    "berkeley_city": re.compile(r"list of \d+ programs"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -373,6 +382,11 @@ PINS = {
                      "San Diego Miramar College": 9},
         "answers": {"a": 28, "c": 17}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_19, "records": 27, "public": 24,
         "filed_before": {("long_beach_city", "11314"): "reread_20261230_wrong_page_2"}, "replaced": []},
+    "catalog_check_round_s880v_2026-12-30.json": {
+        "colleges": {"Chaffey College": 10, "Coastline Community College": 7, "Lake Tahoe Community College": 8, "Lassen College": 8,
+                     "Bakersfield College": 7, "Berkeley City College": 7},
+        "answers": {"a": 16, "b": 2, "c": 29}, "freed": ["09247"], "own_gap": [("berkeley_city", "19976")],
+        "retired_c": ["40529", "40530", "40531"], "renames": [], "batch": HF.MISSING_20, "records": 16, "public": 10, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -547,8 +561,14 @@ def one_round(name, pin):
               and (member[k]["cause"] == "places_none") == bool(P[k].get("kept") or k in apart) for k in printed),
           "a printed program waits in the gap: %d to load (%d with none of the state's courses), %d held by a ruling or by the loader's own rule, %d whose earlier file places no course"
           % (D["totals"]["records_filed"], len(apart), D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0)))
-    check(all(place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
-              for k, r in P.items() if r["verdict"] == "RETIRED"), "a certificate retired for Cal-GETC scores 0 and says so")
+    # The census gives no label of its own to a program of a college the collection lane holds (kb/collection_lane.py), so a retired
+    # certificate there waits in the gap until the college leaves that list.
+    waits = {k for k, r in P.items() if r["verdict"] == "RETIRED" and LANE.held(r["college"])}
+    check(all(place[k] == "gap" and not member[k].get("flags") if k in waits else
+              place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
+              for k, r in P.items() if r["verdict"] == "RETIRED"),
+          "a certificate retired for Cal-GETC scores 0 and says so%s"
+          % ("; at a college the collection lane holds it waits in the gap: %r" % sorted(waits) if waits else ""))
     check(not [k for k in P if member[k].get("named_gap") == G.NCL_PAGE_FOUND],
           "no empty page is counted as a page that prints the program (%d answer with no course)"
           % D["totals"]["found_page_empty"])
