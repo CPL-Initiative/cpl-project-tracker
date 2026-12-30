@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 781 (Dec 30, 12:04Z)
+
+- **Checkpoint 20 is open as #5857** (head `1a4e9f62be`, low risk: it merges by itself once `test` is green). 57 of its 58 tests passed in one go; `tests/program_requirements.test.js` failed under load and passed alone (375 of 375). Rule 9's count starts again at its merge.
+- #5856 (the plan for the missing courses): subscribed; the Ready job `bslbib0px` waits for its `test`.
+- **Next while these wait:** task 68's second warning (CISS 310, 316, 327 in the quick test 18), then the helpers' reports.
+
 ## NEWEST STATE, 780 (Dec 30, 12:03Z)
 
 - **The plan for the missing courses is with COBIx: #5856** (`docs/plans/missing_courses_plan.md`, head `bcafa42e44fcfa9d02980971236022e86916b273`, label `cobix-review`; a job posts the Ready line after its `test`). Three questions stand at its end. What it promises: 1,087 courses placed, at least 332 active programs with a new *Adopt* chip (the 306 with a common number count for none yet: their credit stands under the older C-ID). Nothing is built before the verdict.
