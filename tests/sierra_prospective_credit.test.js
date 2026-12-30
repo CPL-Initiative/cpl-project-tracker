@@ -778,7 +778,7 @@ block("11. quick list, precedent lines, flyer, the college on every course line,
   // Wiring, the rule, the smoke, the schema of record.
   check("(11) ⭐ the handler runs the reads concurrently (v91: four, the precedent's course the fourth) and hands the folded typical rows, the teachers, the record and the geography to the builder",
     /const \[courseRows, typicalRows, teacherRows, precedentCourses\] = await Promise\.all\(\[\s*fetchProgramCourses\(pairs, sb\),\s*fetchTypicalCourses\(typicalTops, sb\),\s*fetchProgramTeachers\(related\.map\(\(t: any\) => String\(t\.top\)\), sb\),\s*heldPhrases\.length > 0 \? fetchPrecedentCourses\(/.test(SRC)
-    && /\{ typical: foldTypicalRows\(typicalRows\), teachers: teacherRows, recs, adopters, geoMap, precedentCourses \}\)/.test(SRC));
+    && /\{ typical: foldTypicalRows\(typicalRows\), teachers: teacherRows, recs, adopters, geoMap, precedentCourses,\s*settled: buildCredentialStatewide\(statewideCredit, askedGeo, geoMap\) \}\)/.test(SRC));
   check("(11) the typical-courses read is the program_typical_courses RPC and the teachers read is one PostgREST query on the offerings rollup, both fail-safe",
     /sb\.rpc\("program_typical_courses", \{ top_codes: codes, min_colleges: 2, per_top: 40 \}\)/.test(SRC) && /typical courses unavailable/.test(SRC)
     && /sb\.from\("coci_college_offerings"\)\s*\.select\("college, top_code, top_title, course_count"\)/.test(SRC) && /program teachers unavailable/.test(SRC));
@@ -882,7 +882,13 @@ block("11. quick list, precedent lines, flyer, the college on every course line,
     /NURVN 414 is a Licensed Vocational Nursing course at Chaffey College \(6 units\), the program the visitor wants to enter: this is the precedent for this request/.test(fullTuned));
   check("(13) the turn reads the precedent's course beside the other three, only with a holding phrase, and fails safe",
     /heldPhrases\.length > 0 \? fetchPrecedentCourses\(heldTitles, recs, adopters, sb\)\.catch\(\(\) => null\) : Promise\.resolve\(null\)/.test(SRC)
-    && /precedentCourses \}\);/.test(SRC));
+    && /geoMap, precedentCourses,\s*settled:/.test(SRC));
+  // The credit worked out from every college's exhibits takes the place of these lines: with both in the prompt, two live
+  // answers followed the older ones and left Chaffey out (December 30, 2026).
+  const settledHere = G.buildProspectiveContext(pairs5, courses, heldTitles, null, orange, ["cna"], heldTerms,
+    { ...extras, precedentCourses: info, settled: "\nPRECEDENT ON RECORD for CNA:\nNAME THIS ONE: Chaffey College has already approved NURVN 414.\n" });
+  check("(13) ⭐ where the statewide result is known, it is the block's only precedent section",
+    /NAME THIS ONE: Chaffey/.test(settledHere) && (settledHere.match(/PRECEDENT ON RECORD/g) || []).length === 1 && !/articulated Acute Care/.test(settledHere), settledHere.slice(0, 600));
 });
 
 // Smoke run 38255175428 (2026-10-12, S370): 7c opened "Start by asking Santa Ana College's
