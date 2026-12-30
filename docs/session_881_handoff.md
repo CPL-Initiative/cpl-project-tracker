@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 661 (Dec 30, 01:33Z)
+
+- **I read #5821's text and its migration, and both hold:** an empty column, a function and a trigger that fires on an insert or an update of `display` alone; no row written; it gives up after 5 seconds behind a busy table. The order after the merge is in its text (the `.apply` pull request; `step=display` with `display_college=Diablo Valley College`, about 240 rows filled; then `step=display` with no college at a quiet time: 465 requests, 25 rows a second at most, then at most 13 programs written). Measured on the real 20,433 displays: 14 rows written instead of 20,411. **Its helper still has three files changed in worktree `plan`:** wait for its last push and its report; COBIx's verdict then needs the new head. Left for me: a read of `fill_facts`, `Pace` and step 2 in `kb/_program_requirements_display_apply.py`.
+
 ## NEWEST STATE, 660 (Dec 30, 01:32Z)
 
 - **#5822 merged at 01:31:36Z; its apply is [#5825](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5825)** (`adb1283c2e`, branch `claude/apply-exhibit-search-indexes-s880`, worktree `ladders`, high-risk, ready; a job of mine posts *Ready for COBIx review* when `test` is green). After its merge `supabase-migrate.yml` runs from `main` by itself. Then: the same six-word call timed live (2.5 s at 01:04Z), the three `pg_indexes` definitions on the receipt, one question to Sierra, one line to Sam.
