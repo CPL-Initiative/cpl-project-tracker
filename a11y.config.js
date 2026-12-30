@@ -294,8 +294,9 @@ async function closeGreeting(page) {
   });
 }
 /* COBI on its front (cobi_front.js): the theme, then the panel named, by the word that opens it (the words across the
-   header, or the bar at the foot of a phone). A page that opens on any other front stops the run. */
-async function seedFront(page, theme, panel) {
+   header, or the bar at the foot of a phone), or the controls by the range that are named. A page that opens on any other
+   front stops the run. */
+async function seedFront(page, theme, panel, look) {
   await closeGreeting(page);
   await page.waitForSelector("html.cfr-ready .cfr-range svg path", { state: "attached", timeout: 15000 }).catch(() => {});
   await page.evaluate(([th, k]) => {
@@ -305,9 +306,15 @@ async function seedFront(page, theme, panel) {
     if (k && !word) { const views = seen("all"); if (views) { views.click(); word = seen(k); } }   /* on a phone the site stands first under Views */
     if (word) word.click();
   }, [theme || "", panel || ""]);
+  for (const k of look || []) await frontLook(page, k);
   await page.waitForTimeout(400);
   const stands = await page.evaluate(() => ({ front: document.documentElement.classList.contains("cfr-ready"), open: Array.from(document.querySelectorAll(".cfr-panel:not([hidden])")).map((n) => n.id).join() }));
   if (!stands.front || (panel && stands.open !== "cfr-panel-" + (panel === "all" ? "views" : panel))) throw new Error("the front is not standing as this target means it to: " + JSON.stringify(stands));
+}
+/* One of the controls by the range, pressed unless it is already on, and the seven tenths of a second the range takes to turn. */
+async function frontLook(page, k) {
+  const turned = await page.evaluate((q) => { const b = document.querySelector(`[data-cfr-how="${q}"]`), on = b.getAttribute("aria-pressed") === "true"; if (!on) b.click(); return !on; }, k);
+  if (turned) await page.waitForTimeout(1000);
 }
 /* COBI on the front before it, at ?front=old. It goes when that front does. */
 async function seedOldFront(page) {
@@ -321,7 +328,7 @@ async function seedOldFront(page) {
    the foot of this file; the cobi-front targets measure what stands in their place. */
 const FRONT_HIDES = ["script", "style", ".cobi-orgswitch", ".cfr-panel .cfr-site", ".cfr-dock", ".cfr-menu", ".cfr-menu *", ".cfr-bar > .cfr-w", ".cfr-shelf", ".cfr-shelf *", ".cfr-lg", ".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"];
 /* What the front must do for a keyboard, then the first moments of a visit (tests/cobi_front_still.js), then the words over
-   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: thirteen states, each opened and
+   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: twenty states, each opened and
    measured from its own pixels. */
 async function cobiFrontChecks(page) {
   const out = [], say = (name, ok, detail) => out.push({ name, ok, detail: JSON.stringify(detail) });
@@ -353,6 +360,17 @@ async function cobiFrontChecks(page) {
   s = await page.evaluate(() => { const r = document.querySelector(".cfr-range"), t = document.querySelector(".cfr-tip"), b = t.getBoundingClientRect(); return { now: r.getAttribute("aria-valuenow"), says: r.getAttribute("aria-valuetext"), up: !t.hidden, fits: b.left >= 0 && b.right <= innerWidth && b.top >= 0 }; });
   say("the arrow keys walk the ridges, and the college's figures stand inside the window", s.now === "3" && s.up && s.fits && /Skyline of /.test(s.says), s);
 
+  await page.focus(".cfr-yr .cfr-w");
+  const walked = [];
+  for (const k of ["names", "mountains", "bars"]) { await page.keyboard.press("Tab"); s = await at(`[data-cfr-how="${k}"]`); walked.push(s.on && s.seen); }
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(1000);
+  await page.keyboard.press("Tab");
+  s = await at(".cfr-range");
+  await page.keyboard.press("Home");
+  s = Object.assign(s, { walked }, await page.evaluate(() => { const r = document.querySelector(".cfr-range"), b = document.querySelector(".cfr-tip").getBoundingClientRect(); return { is: r.getAttribute("aria-label"), says: r.getAttribute("aria-valuetext"), pressed: document.querySelector('[data-cfr-how="bars"]').getAttribute("aria-pressed"), fits: b.width > 0 && b.left >= 0 && b.right <= innerWidth && b.top >= 0 }; }));
+  say("Tab reaches College names, Mountains and Bars; Enter lays out the bars, and the arrow keys walk them by district", walked.every(Boolean) && s.on && s.pressed === "true" && s.is === "Colleges, by district" && s.fits && / District$/.test(s.says), s);
+
   await page.focus('.cfr-bar [data-cfr-open="me"]');
   await page.keyboard.press("Enter");
   await page.waitForTimeout(150);
@@ -368,7 +386,27 @@ async function cobiFrontChecks(page) {
   await page.keyboard.press("Escape");
   s = Object.assign(await at('.cfr-dock [data-cfr-open="all"]'), { fits: s.fits, sideways: s.sideways });
   say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
-  return out.concat(await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
+  return out.concat(await cobiFrontNames(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
+}
+/* Every college's name where it stands, on the mountains and under the bars: all of them there, none on the rock, on its
+   neighbor, on the words above or out of the band, and the page itself never wider than the window. */
+async function cobiFrontNames(page) {
+  const out = [];
+  for (const [width, height] of [[1440, 900], [1280, 600], [1024, 800], [390, 844]]) for (const k of ["mountains", "bars"]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(200);
+    await frontLook(page, "names");
+    await frontLook(page, k);
+    const s = await page.evaluate(() => {
+      const range = document.querySelector(".cfr-range"), svg = range.querySelector("svg"), into = svg.getScreenCTM().inverse(), rock = [...range.querySelectorAll('.cfr-ridge>path[fill*="cfr-m"],.cfr-ridge>rect')], box = range.getBoundingClientRect();
+      const names = [...range.querySelectorAll(".cfr-name")].map((n) => ({ says: n.textContent, r: n.getBoundingClientRect() })).sort((a, b) => a.r.left - b.r.left), words = [...document.querySelectorAll(".cfr-fig,.cfr-yr .cfr-w,.cfr-how .cfr-w,.cfr-measure")].map((n) => n.getBoundingClientRect());
+      const meet = (a, b) => a.left < b.right - 0.1 && b.left < a.right - 0.1 && a.top < b.bottom && b.top < a.bottom, says = (f) => names.filter(f).map((n) => n.says).slice(0, 5);
+      const onRock = (r) => [r.top + 1, (r.top + r.bottom) / 2, r.bottom - 1].some((y) => [r.left + 1, (r.left + r.right) / 2, r.right - 1].some((x) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(into); return rock.some((f) => f.isPointInFill(q)); }));
+      return { names: new Set(names.map((n) => n.says)).size, rock: says((n) => onRock(n.r)), neighbor: says((n, i) => i && meet(n.r, names[i - 1].r)), words: says((n) => words.some((w) => meet(n.r, w))), out: says((n) => n.r.top < box.top || n.r.bottom > box.bottom), sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    out.push({ name: `every college's name stands clear, on the ${k} at ${width} by ${height}`, ok: s.names === 115 && !s.rock.length && !s.neighbor.length && !s.words.length && !s.out.length && s.sideways <= 0, detail: JSON.stringify(s) });
+  }
+  return out;
 }
 /* Opens a view of CPL Pathways by its address. The bare address is its front page (Sam, 2026-12-27); the whole state's List,
    where the College select stands, is cpl-pathways/programs. */
@@ -3192,6 +3230,16 @@ module.exports = {
     seed: (page) => seedFront(page, "dark"),
     mayHideBelow: FRONT_HIDES,
   },
+  /* The range as bars by district, with every college's name under its bar. */
+  ...Object.fromEntries(["light", "dark"].map((th) => [`cobi-front-bars${th === "dark" ? "-dark" : ""}`, {
+    file: "index.html",
+    title: `COBI's front: the colleges as bars, with every name${th === "dark" ? ", dark" : ""}`,
+    routes: [{ hash: "", name: "bars" }],
+    widths: th === "dark" ? [390, 1440] : [320, 390, 768, 1024, 1440],
+    settle: 1200,
+    seed: (page) => seedFront(page, th, "", ["names", "bars"]),
+    mayHideBelow: FRONT_HIDES,
+  }])),
   /* The front before it, at ?front=old for one week after the switch (December 28, 2026). One target keeps its header, side
      menu and large cards measured until the pull request that retires them, which takes this target with it. */
   "cobi-old-front": {

@@ -3,16 +3,17 @@
 // The menu, the three figures, the college names and the logo stand on a painted sky with light in it, so no pair of
 // colors can say whether they read. This hides the letters, keeps the soft glow behind them, takes a picture and measures
 // what is behind each one: the lowest twentieth of its box must clear 4.5, or 3 for letters of 24 pixels and up and for
-// the logo. Thirteen states: wide, tablet and phone, light and dark, 2030, one ridge alone, and views that are open.
+// the logo. Twenty states: wide, tablet and phone, light and dark, 2030, one ridge alone, every college's name, the bars, and
+// views that are open.
 //
 // It needs a browser, so `npm test` does not run it (tests/run.js runs *.test.js). `npm run a11y -- cobi-front` does, and
 // so does this, from the root of the repository:
 //   node tests/cobi_front_contrast.js            PLAYWRIGHT_CHROMIUM names the browser where it is not the default one
-const WORDS = ".cfr-bar .cfr-w,.cfr-menu .cfr-w,.cfr-shelf .cfr-w,.cfr-big .cfr-w,.cfr-say span,.cfr-to,.cfr-yr .cfr-w,.cfr-tag";
-const HIDE = ".cfr-bar .cfr-w,.cfr-menu *,.cfr-shelf *,.cfr-lead *,.cfr-tag{color:transparent!important}.cfr-say svg,.cfr-way{visibility:hidden}.cfr-mark img{opacity:0!important}.cfr-menu .cfr-w{border-color:transparent!important}";
+const WORDS = ".cfr-bar .cfr-w,.cfr-menu .cfr-w,.cfr-shelf .cfr-w,.cfr-big .cfr-w,.cfr-say span,.cfr-to,.cfr-yr .cfr-w,.cfr-how .cfr-w,.cfr-tag,.cfr-name,.cfr-measure";
+const HIDE = ".cfr-bar .cfr-w,.cfr-menu *,.cfr-shelf *,.cfr-lead *,.cfr-how *,.cfr-tag,.cfr-name,.cfr-measure{color:transparent!important}.cfr-say svg,.cfr-way{visibility:hidden}.cfr-mark img{opacity:0!important}.cfr-menu .cfr-w{border-color:transparent!important}";
 // The logo's letters are white, and its dot is the gold of the drawing (cobi_front/cobi_logo_on_blue.svg).
 const DOT = { x: 0.9, y: 0.11, w: 0.06, h: 0.16, color: "rgb(249,198,74)" };
-const press = (s) => (page) => page.evaluate((q) => document.querySelector(q).click(), s);
+const press = (...s) => (page) => page.evaluate((all) => all.forEach((q) => document.querySelector(q).click()), s), NAMES = "[data-cfr-how=names]", BARS = "[data-cfr-how=bars]";
 const STATES = [
   { name: "home", at: [1440, 900], least: 30 },
   { name: "home, dark", at: [1440, 900], dark: true, least: 30 },
@@ -23,6 +24,13 @@ const STATES = [
   { name: "2030", at: [1440, 900], then: press("[data-cfr-ahead]"), least: 22 },
   { name: "students alone", at: [1440, 900], then: press(".cfr-say[data-cfr-ridge=s]"), least: 22 },
   { name: "transcribed alone", at: [1440, 900], then: press(".cfr-say[data-cfr-ridge=t]"), least: 22 },
+  { name: "every name", at: [1440, 900], then: press(NAMES), least: 135 },
+  { name: "every name, dark", at: [1440, 900], dark: true, then: press(NAMES), least: 135 },
+  { name: "every name, phone", at: [390, 844], then: press(NAMES), least: 40 },
+  { name: "bars", at: [1440, 900], then: press(BARS), least: 25 },
+  { name: "bars and names", at: [1440, 900], then: press(BARS, NAMES), least: 135 },
+  { name: "bars and names, dark", at: [1440, 900], dark: true, then: press(BARS, NAMES), least: 135 },
+  { name: "bars and names, phone", at: [390, 844], then: press(BARS, NAMES), least: 40 },
   { name: "a view", at: [1440, 900], hash: "#implementation-funding", least: 14 },
   { name: "a view, dark", at: [1440, 900], hash: "#implementation-funding", dark: true, least: 14 },
   { name: "a view in the longest group", at: [1440, 900], hash: "#our-process", least: 24 },
