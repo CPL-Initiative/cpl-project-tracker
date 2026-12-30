@@ -993,6 +993,11 @@ jobs:
       - name: Jev AGRI families sitting (residual identities only, uncalibrated, suggests)
         if: matrix.shard == 4
         run: python3 tests/jev_agri_families_test.py
+      # Jev's scores for a credit request's evidence: on the row the page draws, never over a hand-written
+      # pair, never asked about a row the certification lacks, and never past the $3.50 stop.
+      - name: Request evidence scores (the right row, the hand's pairs, the stop)
+        if: matrix.shard == 1
+        run: python3 tests/request_evidence_scores_test.py
       # The second reader (S421, Sam's Sheet 97 ruling: Build with Grok): failing
       # records only, from the page the first reading came from, the provider sent
       # to the function, the one fingerprint for the comparison, nothing written.
