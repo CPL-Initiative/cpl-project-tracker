@@ -1,7 +1,7 @@
 ---
 title: A confirming read pages by key, never by offset
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-29
 tags: [methodology, supabase, postgrest, display, program-requirements]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -52,6 +52,9 @@ keyed reader. The fake must apply the key filter, and the reader's own stop is t
   55 minutes (run 44585137180, canceled).
 - S687, build `3361e3aa5b7d` (#3567, run 44601141904): 18,255 written, 125 already current, 0 errors, and the state
   `confirmed` from its own read in under 4 minutes. The first full build to confirm on its own read.
+- S880: the display step no longer confirms by reading the whole table. It writes only the programs whose facts changed,
+  so it asks for those rows by key. Its one read of every row still pages by key, and takes a short fingerprint
+  (`display_facts_md5`) in place of a path into the display.
 
 ## When this applies (and when it doesn't)
 

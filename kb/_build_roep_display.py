@@ -13,7 +13,9 @@ builder writes the facts once, to
   cpl_pathways_roep_data.js                       (window.CPL_PATHWAYS_ROEP, the page)
   kb/receipts/program_requirement_records_display_<date>_<build>.sql.gz
                                                   (the `display` column Sierra reads)
-and every program's facts carry the same `build` stamp in both.
+and every program's facts carry the same `build` stamp in both. The table takes only the
+programs whose facts changed (S880), so a row left alone keeps the stamp of the build that
+last changed it.
 tests/roep_display_test.py fails when the two disagree.
 
 THE RECEIPT IS NOT COMMITTED (S680, #3476; Sam, 2026-11-17: "Let's move the bloated
@@ -95,12 +97,14 @@ from collections import OrderedDict, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import _program_requirements_load as loader  # noqa: E402  (checked logic, one place)
 from _program_requirements_score import degree_reading, places_none  # noqa: E402
 import _program_confidence_bar as B  # noqa: E402
 from _program_requirements_college import file_code  # noqa: E402  (the one rewrite of a stored code)
 from _exhibit_title_spacing import find_title, title_lookup  # noqa: E402  (the one lookup of a MAP title)
+from pg_jsonb_md5 import jsonb_text  # noqa: E402,F401  (a JSON value as Postgres prints it; the loader takes it from here)
 
 PILOT = os.path.join(HERE, "program_requirements_pilot")
 MAP_READ = os.path.join(PILOT, "map_cr_by_course.json")
@@ -1612,25 +1616,15 @@ def sql_text(b: dict, prior: str | None = None, note: str | None = None) -> str:
     return "\n".join(lines) + "\n"
 
 
-def jsonb_text(v) -> str:
-    """The text Postgres prints for a jsonb value: keys shortest first, then bytewise;
-    ', ' and ': ' between items. md5 of it equals md5(display::text) on a row the
-    receipt wrote, which is how --verify-sql proves the table holds this build."""
-    if isinstance(v, dict):
-        keys = sorted(v, key=lambda k: (len(k.encode()), k.encode()))
-        return "{" + ", ".join(json.dumps(k, ensure_ascii=False) + ": " + jsonb_text(v[k]) for k in keys) + "}"
-    if isinstance(v, list):
-        return "[" + ", ".join(jsonb_text(x) for x in v) + "]"
-    return json.dumps(v, ensure_ascii=False)
-
-
 def verify_sql(b: dict) -> str:
-    rows = ",\n  ".join("(%s, %s, %s)" % (q(p["college"]), q(p["control_number"]),
-                                          q(hashlib.md5(jsonb_text(p["display"]).encode()).hexdigest()))
+    """The query that proves the table holds this build's facts, whatever build each row names: it compares the
+    fingerprint stored beside each display (display_facts_md5, S880), so it opens none."""
+    import _program_requirements_display_apply as A
+    rows = ",\n  ".join("(%s, %s, %s)" % (q(p["college"]), q(p["control_number"]), q(A.facts_md5(p["display"])))
                         for p in b["programs"])
-    return ("-- Read-only. Every row must say match; a row that says differs or missing holds another build.\n"
-            "select v.college, v.control_number, case when r.display is null then 'missing' "
-            "when md5(r.display::text) = v.md5 then 'match' else 'differs' end as state\n"
+    return ("-- Read-only. Every row must say match; a row that says differs or missing holds other facts, or none.\n"
+            "select v.college, v.control_number, case when r.display_facts_md5 is null then 'missing' "
+            "when r.display_facts_md5 = v.md5 then 'match' else 'differs' end as state\n"
             "from (values\n  %s\n) v(college, control_number, md5)\n"
             "left join public.program_requirement_records r using (college, control_number)\n"
             "order by 3, 1, 2;\n" % rows)
@@ -1712,7 +1706,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--print", action="store_true", help="print the summary; write nothing")
     ap.add_argument("--verify-sql", action="store_true",
-                    help="print a read-only query proving the table holds this build; write nothing")
+                    help="print a read-only query proving the table holds this build's facts; write nothing")
     ap.add_argument("--receipt-only", action="store_true",
                     help="the display job: write the receipt of the build the page carries, refused when the "
                          "committed records build another; the page is left as it is")
