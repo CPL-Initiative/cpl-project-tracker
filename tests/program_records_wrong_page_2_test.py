@@ -16,6 +16,8 @@ before it (tests/program_records_wrong_page_test.py).
      before the round and names 8 after it, over every record on file: the ones at the closed catalogs.
   4. the 4 that are right and the 8 that are closed are untouched, and the words that say why print.
   5. the re-read line of each college posts its new records and nothing else, and nothing an earlier record held is lost.
+     The re-read adds no row, so the one mended program with no live record, Long Beach City's Medical Assisting:
+     Administrative Option (11314), has a load line that posts it alone. The receipts say which programs have none.
   6. the undo the manifest gives puts each earlier file back, byte for byte.
 
     python3 tests/program_records_wrong_page_2_test.py
@@ -87,6 +89,18 @@ def as_printed(title, award):
     """The program as a catalog's list would print it."""
     say = {"transfer": "Associate in Science for Transfer", "certificate": "Certificate of Achievement", "aa": "Associate in Arts", "as": "Associate in Science"}
     return "%s - %s" % (title, say[kind(award)])
+
+
+def never_live(man):
+    """The programs of the round that no receipt of a load or a re-read before it shows in the live table. The receipts of
+    the round's own lines come later, and are not read."""
+    seen, slugs = collections.defaultdict(set), "|".join(sorted(man["colleges"]))
+    for path in glob.glob(os.path.join(ROOT, "kb", "receipts", "program_requirement_records*.json")):
+        if re.search(r"_(?:%s)_\d+\.json$" % slugs, path):
+            got = read(path)
+            if got["at"] < READ_AT:
+                seen[got["college"]].update(str(x) for k in ("inserted_keys", "replaced_keys", "held_keys", "kept_keys") for x in got.get(k) or [])
+    return {r["control_number"] for col in man["colleges"].values() for r in col["records"] + col["left"] if r["control_number"] not in seen[col["college"]]}
 
 
 def named_now():
@@ -243,10 +257,16 @@ def main():
     # 5. the re-read
     check(RA.check(MANIFEST) == [], "each record is the one the manifest names, and no other of its college carries its run: %r" % RA.check(MANIFEST)[:3])
     runs = {slug: col for slug, col in man["colleges"].items() if col["records"]}
-    check(len(runs) == 32 and all(re.fullmatch(r"\d{11}", col["extracted_run"]) and col["reread"] == RA.REREAD % (col["college"], col["extracted_run"]) and "load" not in col
+    check(len(runs) == 32 and all(re.fullmatch(r"\d{11}", col["extracted_run"]) and col["reread"] == RA.REREAD % (col["college"], col["extracted_run"])
                                   and all(int(r["before"]["extracted_run"]) < int(col["extracted_run"]) for r in col["records"]) for col in runs.values())
           and all((col["extracted_run"], col["reread"]) == (None, None) for slug, col in man["colleges"].items() if slug not in runs),
           "%d colleges have one line each, under a run newer than the ones it replaces" % len(runs))
+    rowless = {cn: r["verdict"] for cn, r in [(cn, r) for cn, (_, _, r) in entry.items()] + [(cn, r) for cn, (_, r) in left.items()] if r["was"] == "no_live_record"}
+    amiss = sorted(set(rowless) ^ never_live(man))
+    check(not amiss and collections.Counter(rowless.values()) == {"not_in_catalog": 7, "closed": 3, "filed": 1},
+          "the manifest names each program that no receipt shows in the live table: %r" % amiss)
+    check({slug: col["load"] for slug, col in man["colleges"].items() if "load" in col} == {entry[cn][0]: RA.LOAD % (entry[cn][1]["college"], cn) for cn, v in rowless.items() if v == "filed"},
+          "the one mended program with no live record has the load's line, by its number, and no other college has one")
     os.environ.pop("SUPABASE_SERVICE_KEY", None)
     amiss = {}
     for slug, col in runs.items():
@@ -266,6 +286,18 @@ def main():
         if {r["control_number"]: (r["checks"].get("hand_filed") or {}).get("confidence") for r in got} != want:
             amiss[slug] = sorted(r["control_number"] for r in got)
     check(not amiss, "each line posts its new records and nothing else, each with its confidence: %r" % amiss)
+    got, receipt = [], C.receipt_path("Long Beach City College", "999997")
+
+    def add(body):
+        got.extend(body["p_rows"])
+        return {"inserted_keys": [r["control_number"] for r in body["p_rows"]]}
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            C.load("Long Beach City College", "999997", post=add, only="11314")
+    finally:
+        if os.path.exists(receipt):
+            os.remove(receipt)
+    check([(r["control_number"], r["checks"]["hand_filed"]["confidence"]) for r in got] == [("11314", 95)], "the load's line posts 11314 alone, at 95: %r" % [r["control_number"] for r in got])
     whole = B.not_in_catalog_round()
     aside = {}
     for cn in absent:
@@ -350,9 +382,10 @@ def listed(programs):
     return out
 
 
+READ_AT = "2026-12-30T03:00"                                 # the receipts filed before the round
 GAP = " The college's own gap file already says so and counts it (counted_by), so it takes no letter here."
 FILED = {"05853": ("filed", "another_program"), "33556": ("filed", "another_program"), "45261": ("filed", "another_program"), "04337": ("filed", "another_program"),
-         "45709": ("filed", "another_program"), "21554": ("filed", "another_program"), "44127": ("filed", "another_program"), "11314": ("filed", "another_page"),
+         "45709": ("filed", "another_program"), "21554": ("filed", "another_program"), "44127": ("filed", "another_program"), "11314": ("filed", "no_live_record"),
          "04238": ("filed", "another_program"), "04244": ("filed", "another_program"), "04245": ("filed", "another_program")}
 CLOSED = {"33462": "clovis_community", "03768": "cypress", "35421": "cypress", "18750": "fullerton", "46253": "north_orange_continuing_education",
           "32283": "santa_monica", "31744": "southwestern", "39294": "monterey_peninsula"}

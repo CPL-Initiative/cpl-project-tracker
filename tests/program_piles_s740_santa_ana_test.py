@@ -15,8 +15,8 @@ tests/program_piles_s739_common.py's. Pinned here:
     31887 with the core at 44, 04256 with either half of its reading alone;
   * 18780's and 04230's notes quote both figures;
   * 31887 is the reverse containment (the printed 52 inside the record's 51-52), and its entry says so;
-  * the holds: 04238 was read from the entry of English A.A.-T 32436, whose page it shares; 21789's and 31859's sums
-    sit inside their printed ranges (the units within-range kind; the second reader's MAJOR on 31859); 32533 closes
+  * the holds: 04238 was read from the entry of English A.A.-T 32436, whose page it shared, and S880 read it again from
+    the A.A.'s own entry; 21789's and 31859's sums sit inside their printed ranges (the units within-range kind; the second reader's MAJOR on 31859); 32533 closes
     without its substitution list, and no kind is filed for it.
 
 Run from repo root: python3 tests/program_piles_s740_santa_ana_test.py
@@ -105,9 +105,13 @@ check(all(e.get("page") for e in M.REVIEWED.values()) and M.PAGE_READ == "458353
       "each entry carries its page's words, from the page read")
 
 # The holds.
-f = W.load("04238")
-check(W.shared_with("04238") == ["32436"] and "A.A.-T" in f["record"]["program"]["section_heading"]
-      and f["award"] == "A.A. Degree", "04238 was read from English A.A.-T 32436's entry, whose page it shares")
+# 04238 held 32436's page when this plan was written, and capture.json still names the shared page. S880 (the batch
+# reread_20261230_wrong_page_2) read it again from the A.A.'s own entry, and it passes.
+f, t2 = W.load("04238"), W.load("32436")
+check(W.shared_with("04238") == ["32436"] and "A.A.-T" in t2["record"]["program"]["section_heading"]
+      and f["record"]["program"]["section_heading"] == "English : A.A. Degree" and f["award"] == "A.A. Degree"
+      and f["source_url"] != t2["source_url"] and f["score"]["pass"],
+      "04238 was held for the page of English A.A.-T 32436, and now holds the A.A.'s own entry")
 a = B.arithmetic(W.load("21789"))
 check(a["stated"][0] < a["computed"][0] and a["computed"][1] < a["stated"][1],
       "21789: its groups add to a figure inside the printed range, matching neither end")

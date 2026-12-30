@@ -13,8 +13,8 @@ fixtures, never on the committed records:
   * the collection lane's colleges are left out (kb/collection_lane.py), and S681's plan names records at the
     seven colleges S680's lane released alone (none S680 planned, none tonight's lane holds);
   * A5 is off on every further record (d-a5-five-rows-stay-applied-s680);
-  * a paired alternative needs evidence a note does not contradict: the seven College of the Desert
-    work-experience groups never plan as pairs, and the pair call agrees with every record note that holds an
+  * a paired alternative needs evidence a note does not contradict: the College of the Desert
+    work-experience groups never plan as pairs (seven until S880, six now), and the pair call agrees with every record note that holds an
     answer (S683, #3508 round two's item 1);
   * every unit A4 writes agrees with the state's course file (unified_courses_members.js): a record that would
     break it stays as filed, and Long Beach City 44747's BIO 60L (4-5 against the file's 1) is corrected (item 2);
@@ -216,11 +216,13 @@ SI = "Sierra College"
 check(U.paired_group(chem, chem["blocks"][0]["courses"][0],
                      U.units_at(SI, {(SI, U.S.norm_code("CHEM 0003A")): 3, (SI, U.S.norm_code("CHEM 0003B")): 3}))[0]
       == "state", "two members of 3 inside a 5-6 row, no note saying 'or', still read as a pair")
-seven = [("36127", "AGEH 095A"), ("36128", "AGEH 095A"), ("36129", "AGEH 095A"), ("36130", "AGEH 095A"),
-         ("36131", "AGEH 095A"), ("41319", "AIS 095A"), ("43625", "AIS 095A")]
+# The seventh, 41319's, was 43625's row: that record held the page of BIW III (43625). The catalog prints no Business
+# Remote Worker, and the record is empty since S880, so six are read.
+six = [("36127", "AGEH 095A"), ("36128", "AGEH 095A"), ("36129", "AGEH 095A"), ("36130", "AGEH 095A"),
+       ("36131", "AGEH 095A"), ("43625", "AIS 095A")]
 st_file = U.state_units()
 seen_groups = 0
-for cn, row in seven:
+for cn, row in six:
     p = os.path.join(ROOT, "kb", "program_requirements_college", "college_of_the_desert", "records", cn + ".json")
     with open(p, encoding="utf-8") as fh:
         d = __import__("json").load(fh)
@@ -231,10 +233,10 @@ for cn, row in seven:
               "College of the Desert %s: %s and its 'or' alternatives never plan as a pair" % (cn, row))
     new, notes = U.a4_blank_alternative(d["record"], U.units_at(CD, st_file))
     check(not any(n.get("together") for n in notes), "College of the Desert %s: A4 names no group" % cn)
-check(seen_groups == 7, "the seven College of the Desert groups are all read (%d)" % seen_groups)
+check(seen_groups == 6, "the six College of the Desert groups are all read (%d)" % seen_groups)
 # S683, #3508 round two's second reader: the note-pair call is off on every further record. A regex over the notes
 # made the call and held its answer, so it scored itself right and read mixed "and"/"or" choices as one group. The
-# six records the reader named plan no row and form no group; the three S681 rows whose group rests on a note stay
+# records the reader named (six then, five since S880) plan no row and form no group; the three S681 rows whose group rests on a note stay
 # as planned; a fresh run at the released colleges plans nothing beyond the 14.
 check(U.NOTE_PAIR_ON is False and len(U.NOTE_PAIR_KEPT) == 3, "the note-pair call is off, three planned rows kept")
 files_all = [d for _, d in U.load_files()]
@@ -251,16 +253,16 @@ for c, n, row, members in U.HAND_HELD_START:
     _, nn = U.a4_blank_alternative(d["record"], U.units_at(c, st_file), True)
     check(any(x.get("together") and set(x["code"].split(" + ")) == set(members) for x in nn),
           "%s %s: with the call on, the old rule would read %s as one group" % (c, n, " + ".join(members)))
-# The score is a hand-held list, never the notes: with the six held as "not one group" and the call switched on,
+# The score is a hand-held list, never the notes: with the five held as "not one group" and the call switched on,
 # each reads wrong; switched off, each reads right. With the list empty nothing is scored wrong.
-held6 = {(c, n, row): (list(m), "not one group") for c, n, row, m in U.HAND_HELD_START}
-six_files = [by_key[(c, n)] for c, n, _, _ in U.HAND_HELD_START if (c, n) in by_key]
+held5 = {(c, n, row): (list(m), "not one group") for c, n, row, m in U.HAND_HELD_START}
+five_files = [by_key[(c, n)] for c, n, _, _ in U.HAND_HELD_START if (c, n) in by_key]
 U.NOTE_PAIR_ON = True
-on = U.pair_recall(six_files, st_file, held6)
+on = U.pair_recall(five_files, st_file, held5)
 U.NOTE_PAIR_ON = False
-off = U.pair_recall(six_files, st_file, held6)
-check(len(on["wrong"]) == 6 and on["tally"].get("pair held wrong") == 6, "the list scores the note-pair call wrong: %s" % on["tally"])
-check(not off["wrong"] and off["tally"].get("or held right") == 6, "and the switched-off call right: %s" % off["tally"])
+off = U.pair_recall(five_files, st_file, held5)
+check(len(on["wrong"]) == 5 and on["tally"].get("pair held wrong") == 5, "the list scores the note-pair call wrong: %s" % on["tally"])
+check(not off["wrong"] and off["tally"].get("or held right") == 5, "and the switched-off call right: %s" % off["tally"])
 pr = U.pair_recall(files_all, st_file)
 print("pair call against the hand-held list: %s" % ", ".join("%s %d" % kv for kv in pr["tally"].items()))
 check(not pr["wrong"] and not pr["tally"].get("note pair, unscored"),

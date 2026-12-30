@@ -54,9 +54,11 @@ the one line that puts its records in place, for the session that holds the go:
     gh workflow run program-requirements-college.yml -f step=reread -f college="<college>" -f force=<run>
 The function behind it replaces a row only while it is unchecked and from an earlier run. Its receipt
 (kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json) holds each row's before-values and the rollback.
-It reports a program with no live record as absent and adds nothing, so such a program (36139 alone) has the load's line in
-its place, which names it:
+It reports a program with no live record as absent and adds nothing, so such a program (36139 of the first batch, 11314 of
+the third) has the load's line in its place, which names it:
     gh workflow run program-requirements-college.yml -f step=load -f college="<college>" -f only=<control number>
+A program with no live record whose record is emptied needs no line: no live row holds the wrong page, so there is none to put
+right (seven of the third batch).
 
 UNDO, for the files: git cat-file blob <before.blob> > <the record's path>; for a program whose earlier read is an
 outcomes-only file (before.path) or that had no file (before is null), git rm the record. For the rows: the rollback in the
@@ -131,6 +133,7 @@ BATCHES = {
         },
         "was": {"another_program": "the record holds another program's courses",
                 "another_page": "the record names another program's page and holds no course",
+                "no_live_record": "the program has no live record, and the read on file for it is of another program's page",
                 "own_page": "the record holds its own page"},
     },
 }
@@ -280,10 +283,12 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> d
         college = vs[0]["college"]
         if len({v["college"] for v in vs}) != 1:
             raise ValueError("%s: two college names" % slug)
-        # The re-read replaces a row and adds none, so a program with no live record goes in by the load, by its number.
-        absent = [r["control_number"] for r in records if r["was"] == "no_live_record"]
+        # The re-read replaces a row and adds none, so a program with no live record goes in by the load, by its number. An
+        # emptied one needs no row: the page lists it with the programs the catalog does not print, row or none.
+        absent = [r for r in records if r["was"] == "no_live_record"]
+        added = [r["control_number"] for r in absent if r["verdict"] != "not_in_catalog"]
         plan[slug] = {"college": college, "extracted_run": run, "reread": REREAD % (college, run) if len(records) > len(absent) else None,
-                      **({"load": LOAD % (college, ",".join(absent))} if absent else {}), "records": records, "left": left}
+                      **({"load": LOAD % (college, ",".join(added))} if added else {}), "records": records, "left": left}
     for path, new in out.items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as fh:

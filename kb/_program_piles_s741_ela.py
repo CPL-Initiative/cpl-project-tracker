@@ -15,8 +15,9 @@ COLLECTED WITH A NAMED GAP (1, REVIEWED below):
         newer title (its page-mates' sections print E038169D and E038206D). The code is evidence where it matches,
         never a rule: of the 92 committed headings that print one, all East Los Angeles's, 90 carry the record's
         own control number and two carry another (33681 E046343H, 45986 E045717D; plan_code_recall, the second
-        reader's count). The record's heading carries the same code and its
-        note names the section (own_section). Its gap, on its own note: the last list's heading says 'COMPLETE FOUR
+        reader's count). Since S880 it is 91 and one: 33681, Mathematics, held the section of Mathematics 2.0 (46343),
+        which the catalog prints in its place, and its record is empty now. The record's heading carries the same code
+        and its note names the section (own_section). Its gap, on its own note: the last list's heading says 'COMPLETE FOUR
         UNITS' and its printed figure is '2-3'; the record adds the list at 2-3 (17-19), and with the heading's 4
         today's scorer gives the printed 19-20 at both ends.
 

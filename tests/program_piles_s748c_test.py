@@ -24,7 +24,8 @@ coverage with the course explained, as a reader's own 'not in the text' explains
     none; the apply and the rollback are each rebuilt from the receipts' images to the byte, with every guard
     clause once, and 19 changes to them (a guard dropped, expect moved, the confirm guard dropped, an image
     moved) each fail here;
-  * the holds: City College of San Francisco 32079 (the own-page guard) and 41315 (the capture finds the course);
+  * the holds: City College of San Francisco 32079 (the own-page guard; its record is empty since S880) and 41315 (the
+    capture finds the course);
   * where the evidence stands statewide on a record still failing, by college, for the conductor to assign.
 
 Run from repo root: python3 tests/program_piles_s748c_test.py
@@ -303,10 +304,12 @@ check(all(w.plan(write=False)["rows"] == [] for w in PILES.values()), "a second 
 
 # ── the holds ──
 W = M.CCSF
+# 32079, Mathematics, read the page of Mathematics 2.0 (46300), and the own-page guard refused it. The catalog prints that
+# degree in its place, so S880 emptied the record, and the evidence stands on it no more.
 f = W.load("32079")
-check(W.evidence(M.as_scored(f)) is not None and W.own(f, {"gap": "total_differs"}) is None
-      and "46300" in W.shared_with("32079") and "own-page guard" in W.hand["32079"] and not S.passes_live(f["score"]),
-      "32079: the capture finds MATH 115 on no line, and the own-page guard refuses the record (a page 46300 shares)")
+check(W.evidence(M.as_scored(f)) is None and f["record"]["blocks"] == [] and f["record"]["notes"][0].endswith("prints Mathematics 2.0 in its place.")
+      and W.own(f, {"gap": "total_differs"}) is None and "own-page guard" in W.hand["32079"] and not S.passes_live(f["score"]),
+      "32079: the own-page guard refused the record of a page that is 46300's, and it is empty now")
 f = W.load("41315")
 check(W.evidence(M.as_scored(f)) is None and "PSYC23" in {S.norm_code(c) for c in W.sources()["41315"]["codes_found"]}
       and W.hand["41315"].startswith("held") and not S.passes_live(f["score"]),
@@ -320,9 +323,8 @@ for f in every:
         stands[key[0]].append(key[1])
 mine = {c: sorted(v) for c, v in stands.items() if c in PILES or c == W.college}
 print("the evidence stands at: %s" % "; ".join("%s %s" % (c, ", ".join(sorted(v))) for c, v in sorted(stands.items())))
-check(mine == {"Orange Coast College": ["43100"], "Fullerton College": ["18749", "36863"], W.college: ["32079"]},
-      "at this lane's colleges the evidence stands on the plan's three rows and on 32079, which the own-page guard "
-      "holds: %s" % mine)
+check(mine == {"Orange Coast College": ["43100"], "Fullerton College": ["18749", "36863"]},
+      "at this lane's colleges the evidence stands on the plan's three rows alone: %s" % mine)
 
 print("%d checks, %d failures" % (checks[0], len(failures)))
 for m in failures:

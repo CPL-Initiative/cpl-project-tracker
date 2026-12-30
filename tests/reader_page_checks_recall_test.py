@@ -152,6 +152,15 @@ REVIEWED = REVIEWED | {("reedley", "43050")}
 # 371 and 372 where the state lists MMCTC370 to 372, Reedley's case; Hancock's prints HLTH 7001 and 7002 and places
 # neither (hunt-programs-i1read-own-page-places-none, owner Sky (Programs), recheck 2026-12-05).
 REVIEWED = REVIEWED | {("allan_hancock", "43479"), ("fresno_city", "30874")}
+# S880 (2026-12-30): five older transfer degrees join them. Each one's record held the entry of its 2.0 version, which its
+# catalog prints in its place, so kb/reference/programs/wrong_page_round_s880b_2026-12-30.json answers the degree as not in
+# the catalog and its record is empty now. An empty record places none, so the rules read the degree again, and rule A,
+# which sets a version aside, accepts the 2.0 entry for it. Rule B's change admits none of the five: the 2.0 version's own
+# record, read from that entry, holds 6 of 8, 12 of 24, 18 of 27, 5 of 8 and 7 of 10 of the courses the state lists for the
+# older degree, and the change asks for every one (RC.OWN_REST_SHARE). The check below reads the counts from the round.
+NEWER = {("berkeley_city", "41778"), ("irvine_valley", "30627"), ("saddleback", "31469"), ("san_diego_city", "32691"),
+         ("san_diego_miramar", "32568")}
+REVIEWED = REVIEWED | NEWER
 marked = with_page = by_heading = catalogs = 0
 reach = []
 reached = set()
@@ -184,6 +193,12 @@ print("rule B's change, its reach: %d marked programs at %d curriQunet catalogs,
 check(catalogs >= 20, "the committed captures hold %d curriQunet catalogs, under 20" % catalogs)
 check(reached <= REVIEWED, "rule B's change reaches a marked program whose entry no read has held to it: %s"
       % "; ".join(sorted("%s %s" % x for x in reached - REVIEWED)))
+with open(os.path.join(ROOT, "kb", "reference", "programs", "wrong_page_round_s880b_2026-12-30.json"), encoding="utf-8") as fh:
+    said = {(p["slug"], p["cn"]): re.search(r" prints (\d+) of the (\d+) courses the state lists for this one", p["evidence"])
+            for p in json.load(fh)["programs"]}
+short = {k: tuple(int(x) for x in said[k].groups()) for k in NEWER if said.get(k)}
+check(set(short) == NEWER and all(n < RC.OWN_REST_SHARE * of for n, of in short.values()),
+      "rule B's change would admit the entry of a newer version for an older degree, or its count is not on file: %r" % short)
 
 # What the rule admits, on the four entries' held text (college-page-read 45954122786): each entry's title, the
 # courses its Requirements page prints, and a Courses page of descriptions; each program's title, award and the

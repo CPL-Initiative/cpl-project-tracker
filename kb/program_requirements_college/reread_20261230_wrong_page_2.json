@@ -24,6 +24,7 @@
  "was": {
   "another_program": "the record holds another program's courses",
   "another_page": "the record names another program's page and holds no course",
+  "no_live_record": "the program has no live record, and the read on file for it is of another program's page",
   "own_page": "the record holds its own page"
  },
  "under_80": 58,
@@ -613,7 +614,7 @@
      "control_number": "11459",
      "title": "Entrepreneurship & Small Business Management",
      "award": "A.A. Degree",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "not_in_catalog",
      "why": "It named the page of Supply Chain Management, which is 22939, and held no course. The catalog's list of 176 programs prints 'Entrepreneurship and Small Business Management, Certificate of Achievement', which is 20352, holds its own record and prints 5 of the 12 courses the state lists for this one. It has no degree of that name.",
      "confidence": 20,
@@ -2093,7 +2094,7 @@
      "control_number": "18750",
      "title": "Technical Theatre",
      "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "closed",
      "why": "It names the page of Advanced Technical Theatre, which is 42491, and holds no course. The college's catalog is closed to the page reader, so no page was asked for and the record stays as it is."
     }
@@ -2716,6 +2717,7 @@
    "college": "Long Beach City College",
    "extracted_run": "52664947015",
    "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Long Beach City College\" -f force=52664947015",
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Long Beach City College\" -f only=11314",
    "records": [
     {
      "control_number": "08810",
@@ -2873,7 +2875,7 @@
      "control_number": "11314",
      "title": "Medical Assisting: Administrative Option",
      "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "filed",
      "why": "It named the page of Medical Assisting: Combined Administrative/Clinical, which is 20936, and held no course. The catalog prints 'Medical Assisting: Administrative Option - Certificate of Achievement' on a page of its own, with 21 to 23 units.",
      "confidence": 95,
@@ -3033,7 +3035,7 @@
      "control_number": "30680",
      "title": "Communication Studies",
      "award": "A.A- T Degree",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "not_in_catalog",
      "why": "It held the outcomes of Communication Studies 2.0, which is 44504, and no course. The Communication Studies department's page lists one degree, 'Communication Studies 2.0 AA-T', which is 44504 and holds its own record. It prints 12 of the 14 courses the state lists for this one. The other award on the page is 'Communication Studies CA', a certificate. The site's front page names the catalog 'Mission College Catalog 2026-2027'. The state's file marks this one for teach-out only.",
      "another_programs": [
@@ -3152,7 +3154,7 @@
      "control_number": "39294",
      "title": "Glass",
      "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "closed",
      "why": "It names the page of Ceramics and Glass, which is 22072, and holds no course. The college's catalog is closed to the page reader, so no page was asked for and the record stays as it is."
     }
@@ -3168,7 +3170,7 @@
      "control_number": "46253",
      "title": "ESL for Personal Care Aides",
      "award": "Noncredit program",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "closed",
      "why": "It names the page of ESL for Office Assistants, which is 46252, and holds no course. The college's catalog is closed to the page reader, so no page was asked for and the record stays as it is."
     }
@@ -3551,7 +3553,7 @@
      "control_number": "04054",
      "title": "Retailing and Selling",
      "award": "A.S. Degree",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "not_in_catalog",
      "why": "It named the page of Business Communications, which is 36221, and held no course. The catalog's list of 290 credit programs has no 'Retailing and Selling' as an A.S. Degree. The title's words print together on none of the 30 pages read. The nearest printed program is Marketing (A.S., 04053), which prints all 25 courses the state lists for this one and holds its own record.",
      "confidence": 20,
@@ -3587,7 +3589,7 @@
      "control_number": "22895",
      "title": "SCHOOL AGE CARE AND RECREATION",
      "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "not_in_catalog",
      "why": "It named the page of the Cal-GETC certificate, which is 44717, and held no course. The catalog's list of 290 credit programs has no 'SCHOOL AGE CARE AND RECREATION' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Early Childhood Teacher (Certificate of Achievement, 22898), which prints 25 of the 41 courses the state lists for this one and holds its own record.",
      "confidence": 20,
@@ -3623,7 +3625,7 @@
      "control_number": "22897",
      "title": "Site Supervisor",
      "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "not_in_catalog",
      "why": "It named the page of the Cal-GETC certificate, which is 44717, and held no course. The catalog's list of 290 credit programs has no 'Site Supervisor' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Early Childhood Teacher (Certificate of Achievement, 22898), which prints 27 of the 34 courses the state lists for this one and holds its own record.",
      "confidence": 20,
@@ -3659,7 +3661,7 @@
      "control_number": "22899",
      "title": "Infant Toddler Teacher",
      "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "not_in_catalog",
      "why": "It named the page of the Cal-GETC certificate, which is 44717, and held no course. The catalog's list of 290 credit programs has no 'Infant Toddler Teacher'. It prints 'EARLY CHILDHOOD TEACHER - Certificate of Achievement', which is 22898, holds its own record and prints 28 of the 34 courses the state lists for this one, and 'ASSOCIATE TEACHER LEVEL I - Certificate of Achievement'. The state's file marks this one for teach-out only.",
      "confidence": 20,
@@ -3757,7 +3759,7 @@
      "control_number": "36224",
      "title": "Business Information Worker I",
      "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-     "was": "another_page",
+     "was": "no_live_record",
      "verdict": "not_in_catalog",
      "why": "It named the page of BANKING AND FINANCE, which is 41571, and held no course. The catalog's list of 290 credit programs has no 'Business Information Worker I' as a Certificate of Achievement. The title's words print together on none of the 30 pages read. The nearest printed program is Administrative Assistant (Certificate of Achievement, 22851), which prints 3 of the 8 courses the state lists for this one and holds its own record.",
      "confidence": 20,
