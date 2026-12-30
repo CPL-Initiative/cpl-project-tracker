@@ -23,6 +23,8 @@ import gzip
 import io
 import json
 import os
+import re
+import subprocess
 import sys
 import tempfile
 
@@ -134,7 +136,21 @@ check("a full run waits for a pilot that asked the same question", (code, calls)
 code, said, calls = run(d, "--pilot")
 check("the pilot asks one call a pair, one pair from each field here", (code, calls) == (0, 2) and len(state(d)["answers"]) == 2, said)
 with open(os.path.join(d, "out", R.SHEET), encoding="utf-8") as f:
-    check("the job's log carries the reading sheet, line for line", "".join(x[len("SHEET\t"):] + "\n" for x in said.split("\n") if x.startswith("SHEET\t")) == f.read(), said)
+    printed = f.read()
+with open(R.__file__, encoding="utf-8") as f:
+    first_lines = f.read().split("import argparse")[0]
+
+
+def told(command, text):
+    """What a command written in the script's first lines makes of a text, copied from the file as it stands."""
+    return subprocess.run(["bash", "-c", re.search(command, first_lines)[1]], input=text, capture_output=True, text=True).stdout
+
+
+check("⭐ the command in the script's first lines takes the reading sheet out of the job's log",
+      told(r"\| (sed -n .*) > sheet\.tsv", "".join("2026-12-30T22:10:11.1234567Z %s\n" % x for x in said.split("\n"))) == printed and printed.startswith("row\t"), said)
+cells = [x.split("\t") for x in printed.rstrip("\n").split("\n")]
+unseen = [x.split("\t") for x in told(r"(awk -F.*) sheet\.tsv > mine\.tsv", printed).rstrip("\n").split("\n")]
+check("and the next one empties the scores and nothing else", len(cells) > 2 and unseen == [cells[0]] + [x[:5] + [""] + x[6:] for x in cells[1:]], str(unseen)[:300])
 again = run(d, "--pilot")
 check("a pilot run again pays for nothing", (again[0], again[2]) == (0, 0), again[1])
 code, said, calls = run(d, "--full")

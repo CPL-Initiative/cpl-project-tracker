@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Jev's score, 0 to 100, for each row of the evidence a credit request carries (library/adopt/evidence/).
+r"""Jev's score, 0 to 100, for each row of the evidence a credit request carries (library/adopt/evidence/).
 
 Sam, 2026-12-28 (r-request-shows-skill-to-outcome-alignment-sam-2026-12-28): "the request would be strong if it came to
 the college showing the skill and slo/objective alignment and confidence score". On 2026-12-30 Sam answered "both live" to
@@ -33,12 +33,12 @@ The pilot, and its reading sheet from the job's log (it is an artifact too, whic
     R=repos/cpl-initiative/cpl-project-tracker/actions
     gh api -X POST $R/workflows/typesafe-smoke.yml/dispatches -f ref=main -f 'inputs[evidence]=pilot'
     gh api $R/runs/RUN/jobs --jq '.jobs[] | select(.name == "request-evidence").id'
-    gh api $R/jobs/JOB/logs | sed -n 's/^.*SHEET\\t//p' > sheet.tsv
+    gh api $R/jobs/JOB/logs | sed -n 's/^.*SHEET\t//p' > sheet.tsv
 
 Write a mark, 0 to 100, in its last column and count. Marks made without seeing the scores are worth more, and the same
 marks then count a later pilot's scores too:
 
-    awk -F'\\t' -v OFS='\\t' 'NR > 1 {$6 = ""} 1' sheet.tsv > mine.tsv
+    awk -F'\t' -v OFS='\t' 'NR > 1 {$6 = ""} 1' sheet.tsv > mine.tsv
     python3 kb/_request_evidence_scores.py --count mine.tsv --scores sheet.tsv
 
 The full run goes on the branch whose pull request will carry the scores: -f ref=BRANCH -f 'inputs[evidence]=full'. Its
