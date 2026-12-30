@@ -62,13 +62,13 @@ check("(2) it says the MAP team follows up, and who keeps the records",
 check("(2) it is marked Beta draft, as the harvest is (Sam, 2026-10-04)", sec && /Beta draft/.test(sec.body));
 check("(2) the text is escaped", sec && /Business &lt;Administration&gt; 2\.0/.test(sec.body) && !/<Administration>/.test(sec.body));
 check("(2) each program names its award, control number and catalog year",
-  sec && /\(A\.S\. Degree, control number 35030, 2026-2027 catalog, checked record\)/.test(sec.body));
-// Every record is public since Sam's Open Asks Sheet 67 (2026-10-12): one no person has
-// checked says so in Sam's words, and a checked one carries no mark.
-check("(2) an unchecked record carries no not-yet mark (S758, call 3)", sec && /control number 41496, 2026-2027 catalog\)/.test(sec.body) && !/not yet confirmed/.test(sec.body));
-check("(2) a checked record names its provenance", sec && /control number 35030[^)]*checked record\)/.test(sec.body));
-check("(2) the read selects checked, so the mark can be drawn",
-  /program_record_college_items\?college=eq\.[^;]*select=[^"]*\bchecked\b/.test(fs.readFileSync("college_briefing.js", "utf8")));
+  sec && /\(A\.S\. Degree, control number 35030, 2026-2027 catalog\)/.test(sec.body)
+  && /control number 41496, 2026-2027 catalog\)/.test(sec.body), sec && sec.body);
+// The first record above was read by a person and the second was not: the page says neither (Sam, 2026-12-30: "we moved
+// away from defining confirmed programs as human curated and somehow confirmed").
+check("(2) \u2b50 no heading says whether a person read the record", sec && !/checked|confirmed/i.test(sec.body), sec && sec.body);
+check("(2) \u2b50 and the read never asks",
+  !/program_record_college_items\?college=eq\.[^;]*select=[^"]*\bchecked\b/.test(fs.readFileSync("college_briefing.js", "utf8")));
 check("(2) no emoji or symbol stands in for a word (the glyph rule)",
   sec && !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}]/u.test(sec.body));
 check("(2) the program is the CPL Initiative, never the MAP Initiative", sec && !/MAP Initiative/.test(sec.body));
@@ -81,7 +81,7 @@ check("(3) the registry turns the college_id into the harvest's name",
   /program_source_registry\?college_id=eq\." \+ id \+ "&select=college"/.test(src));
 check("(3) the items are read by that name from the view, in each record's order, every page",
   /jgetAll\(REST \+ "\/program_record_college_items\?college=eq\." \+ encodeURIComponent\(rows\[0\]\.college\)/.test(src)
-  && /select=program_title,control_number,award,catalog_year,checked,n,kind,text&order=control_number,n/.test(src));
+  && /select=program_title,control_number,award,catalog_year,n,kind,text&order=control_number,n/.test(src));
 check("(3) ⭐ My College no longer reads every record's display for its drafts",
   !/program_requirement_records\?college=eq\.[^\n]*display/.test(src));
 const iStart = src.indexOf('sec("start"'), iDrafts = src.indexOf('sec("drafts"'), iOpps = src.indexOf('sec("opps"');
