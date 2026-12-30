@@ -2,7 +2,7 @@
  "round": "wrong-page-s880-2026-12-29",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "The active COCI programs whose catalog record showed another program's page or courses, and which their college's 2026-2027 catalog does not print. The state marks four of them for teach-out only. A new read emptied each record (kb/_program_records_wrong_page.py), and this file says why. Golden West 18419 is the twenty-sixth: the round s880c already answers for it.",
+ "what": "The active COCI programs whose catalog record showed another program's page or courses, and which their college's 2026-2027 catalog does not print. The state marks four of them for teach-out only. A new read emptied each record (kb/_program_records_read_again.py), and this file says why. Golden West 18419 is the twenty-sixth: the round s880c already answers for it.",
  "answers": {
   "b": "Printed under another control number that holds a record (printed_under names it).",
   "c": "Not in the college's current catalog."

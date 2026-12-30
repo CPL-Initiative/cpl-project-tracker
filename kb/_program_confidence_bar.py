@@ -226,7 +226,7 @@ def missing_records_rounds(folder: str = os.path.join(HERE, "reference", "progra
 
 
 MISSING_RECORDS_ROUNDS = missing_records_rounds()
-# The wrong-page round (S880, kb/_program_records_wrong_page.py): the programs whose record showed another program's page
+# The wrong-page round (S880, kb/_program_records_read_again.py): the programs whose record showed another program's page
 # and which their college's 2026-27 catalog does not print. Its rows are the missing-records rounds' in every field. Each
 # program holds a record that a later read emptied, so catalog_absent() takes the finding from here.
 WRONG_PAGE_ROUND = os.path.join(HERE, "reference", "programs", "wrong_page_round_s880_2026-12-29.json")
