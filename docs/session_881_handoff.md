@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 707 (Dec 30, 05:08Z)
+
+- **Checkpoint 18 (#5836) merged at 05:08Z.** Rule 9's count starts again from it. Two memory rows went with it (`p-many-small-runs-starve-a-long-push-s880`, `p-test-that-reads-the-first-of-a-list-s880`, proposed, logged).
+- Waiting: #5827's and #5839's tests; the 113 record tests of the 15 noncredit programs (`bt9c9f4b4`, `$S/check/nch_py.log`); the reports of four helpers. The check-in stands at 05:19Z.
+
 ## NEWEST STATE, 706 (Dec 30, 05:06Z)
 
 - **#5827 is cleared by COBIx** at `cc7132cf3872586bd845d54dd35f9b231baac643` (05:01Z) and marked ready (05:05Z); its helper was told to push nothing more and report. It merges when its tests are green. **Then the load:** `bash $S/door/load_seq.sh <copy of kb/program_requirements_college/hand_filed_20261229_missing_16.json>` (4 colleges, 20 records; put the copy at `$S/door/m16.json`), a display step, **one recount** (`harvest-gap-census.yml`), one line to Sam.
