@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 334,
-    "frees": 18606,
+    "frees": 18624,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 18606,
+      "courses": 18624,
       "credentials": 847,
       "other": 5003,
       "programs": 2540
@@ -51,16 +51,16 @@
         "frees": 351
       },
       "outline_reread": {
-        "rows": 60,
-        "frees": 4585
+        "rows": 59,
+        "frees": 4413
       },
       "programs_lookup_held": {
         "rows": 1,
         "frees": 319
       },
-      "outline_prints_no_slo": {
-        "rows": 1,
-        "frees": 282
+      "outline_read_fault": {
+        "rows": 8,
+        "frees": 687
       },
       "subject_remint_evidence_bar": {
         "rows": 1,
@@ -86,9 +86,9 @@
         "rows": 2,
         "frees": 186
       },
-      "outline_read_fault": {
-        "rows": 7,
-        "frees": 387
+      "outline_not_in_index": {
+        "rows": 3,
+        "frees": 269
       },
       "queue_backlog": {
         "rows": 1,
@@ -141,10 +141,6 @@
       "programs_addenda_unread": {
         "rows": 1,
         "frees": 71
-      },
-      "outline_not_in_index": {
-        "rows": 2,
-        "frees": 97
       },
       "pile_mint_course_moves": {
         "rows": 1,
@@ -1035,6 +1031,41 @@
       "recheck_note": "S872n, 2026-12-24 about 12:17Z: unchanged on main. kb/_ncl_lookup_per_college.py still holds the same 14 colleges in HELD (seven 'plain session', seven 'off tonight', the labels of Nov 30) and kb/reference/ncl_lookup_per_college_s757.json reads 78 colleges on (14 of them held) and 40 off. No lookup ran for them tonight: 3 programs are ready to read, under tail mode's floor of 25."
     },
     {
+      "kind": "outline_read_fault",
+      "college": "San Diego City College",
+      "source": "Course outlines, read run 43566273142",
+      "reason": "a new-only reread asks for 294 courses (index 38350560193 of 2026-10-13 holds an outline for 881 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 587); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
+      "found_on": "2026-11-14",
+      "frees": {
+        "n": 300,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
+      "examples": [],
+      "recheck_on": "2026-12-09",
+      "recheck_was": "2026-11-15",
+      "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-11-14, and the reader fix that read needs is COBI's",
+      "owner": "COBI (reader fix)",
+      "pillar": "Build",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_read_fault|San Diego City College",
+      "also": [
+        {
+          "key": "hunt-courses-san-diego-city-outlines-print-no-slo-s880",
+          "source": "kb/course_outcomes/sdccd/read_43566273142_p*of*.json (the district's outlines at sdccd.curriqunet.com, read on 2026-11-14)",
+          "reason": "The district's outlines of 282 courses on San Diego City College's Active programs print no student learning outcome for City. 206 of them print outcomes for Mesa, Miramar or both, each under its own name, and 76 print none for any college. Every one of the 282 outlines opened, so the gap is in the outlines and not in the read: a second read would find the same. The college's outcomes page, https://www.sdcity.edu/faculty-staff/outcomes/index.aspx, says the faculty submit their course outcomes to Nuventive, which asks for a sign-in, and prints no list of them.",
+          "owner": "COBI",
+          "recheck_on": "2027-01-26"
+        }
+      ],
+      "examples_note": "no examples on file yet"
+    },
+    {
       "kind": "outline_reread",
       "college": "Mt. San Antonio College",
       "source": "The college's public SLO site, https://www.mtsac.edu/slo/index.html (reads 44710704435 and 52521928043 under kb/course_outcomes/mtsac), and the live read on kb/receipts/course_outcomes_mtsac_52563057782.json",
@@ -1170,36 +1201,6 @@
           "recheck_on": "2026-12-19"
         }
       ]
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-san-diego-city-outlines-print-no-slo-s880",
-      "key": "hunt-courses-san-diego-city-outlines-print-no-slo-s880",
-      "kind": "outline_prints_no_slo",
-      "college": "San Diego City College",
-      "source": "kb/course_outcomes/sdccd/read_43566273142_p*of*.json (the district's outlines at sdccd.curriqunet.com, read on 2026-11-14)",
-      "reason": "The district's outlines of 282 courses on San Diego City College's Active programs print no student learning outcome for City. 206 of them print outcomes for Mesa, Miramar or both, each under its own name, and 76 print none for any college. Every one of the 282 outlines opened, so the gap is in the outlines and not in the read: a second read would find the same. The college's outcomes page, https://www.sdcity.edu/faculty-staff/outcomes/index.aspx, says the faculty submit their course outcomes to Nuventive, which asks for a sign-in, and prints no list of them.",
-      "examples": [
-        "ACCT 120 Federal Income Tax: outcomes for Mesa and Miramar and none for City, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16132?entityType=Course&reportId=4",
-        "CISC 246 Discrete Mathematics for Computer Science: outcomes for Miramar and none for City, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20468?entityType=Course&reportId=4",
-        "AAPI 124 Introduction to Asian American and Pacific Islander Studies: the heading and no outcome, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20839?entityType=Course&reportId=4"
-      ],
-      "found_on": "2026-12-29",
-      "recheck_on": "2027-01-26",
-      "owner": "COBI",
-      "frees": {
-        "n": 282,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
-      "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines"
     },
     {
       "kind": "outline_source",
@@ -1534,40 +1535,33 @@
       "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: Sierra 1,446 rows, 68 flagged objectives_unparsed, SLOs on 560 of 597; College of San Mateo 820 rows, SLOs on 373 of 632, and DANC 390, DRAF 113, GEOL 100 and PALN 111 hold no row. The --reparse of the filed pages was not run."
     },
     {
-      "kind": "outline_reread",
+      "area": "courses",
+      "id": "hunt-courses-palomar-172-codes-not-active-in-outline-list-s866n",
+      "key": "hunt-courses-palomar-172-codes-not-active-in-outline-list-s866n",
+      "found_on": "2026-12-23",
+      "from": "Sky, the S866n night run (2026-12-23)",
+      "pillar": "Collect",
+      "kind": "outline_not_in_index",
       "college": "Palomar College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and index 51263994726 of 2026-12-23 holds an outline for 1118 of its record courses and the filed reads from palomar.curriqunet.com hold SLOs for 1118, and the index is newer than the newest read (run 50750366432), so a fresh index has nothing to add yet",
-      "found_on": "2026-12-27",
+      "source": "Outline index 51263994726 (kb/course_outline_index/index_51263994726.json: 13,731 rows on the host, 1,710 Active and 12,021 Historical; 1,503 Active codes kept); live SELECT 2026-12-22, 10:28 PM PT",
+      "reason": "172 of Palomar's Active-program course codes hold no SLO row and have no Active row in the college's outline list (palomar.curriqunet.com), under the full code or with the AP prefix dropped. 59 are carpentry apprenticeship (AP C 701 to AP C 797), 4 sound and communication (AP SC 702, 703, 704, 706), 4 sheet metal (AP SM 701, 703, 704, 711), and 105 are credit courses: ART (22), MUS (28), ARTD and ARTI (8), NURS with a lettered suffix (8), DA (5), DMT (5), ACR (5), TA (5), CHEM (3) and others. The index keeps Active rows only, so whether each has a Historical outline, a newer code, or no outline at all is not known: the 12,021 Historical rows were not read. NURS 117-MS has an Active row as NURS 117, and CHEM 115 General Chemistry may be CHEM 110 in the list; neither is joined on a guess.",
+      "examples": [
+        "ART 135 CERAMICS I (6 Active programs): no Active row in the outline list under any ART code",
+        "AP C 714 BASIC COMMERCIAL FRAMING (2 Active programs): the list holds no C subject",
+        "NURS 117-MS Introduction to Nursing Concepts: the list's Active row is NURS 117"
+      ],
+      "recheck_on": "2026-12-30",
+      "owner": "COBI (Courses)",
       "frees": {
         "n": 172,
         "what": "courses"
       },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2026-12-30",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "AAS 100",
-        "AB 105",
-        "AB 50"
-      ],
       "actions": [
         "Paste a URL",
         "Name a contact",
-        "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_reread|Palomar College",
-      "also": [
-        {
-          "key": "hunt-courses-palomar-172-codes-not-active-in-outline-list-s866n",
-          "source": "Outline index 51263994726 (kb/course_outline_index/index_51263994726.json: 13,731 rows on the host, 1,710 Active and 12,021 Historical; 1,503 Active codes kept); live SELECT 2026-12-22, 10:28 PM PT",
-          "reason": "172 of Palomar's Active-program course codes hold no SLO row and have no Active row in the college's outline list (palomar.curriqunet.com), under the full code or with the AP prefix dropped. 59 are carpentry apprenticeship (AP C 701 to AP C 797), 4 sound and communication (AP SC 702, 703, 704, 706), 4 sheet metal (AP SM 701, 703, 704, 711), and 105 are credit courses: ART (22), MUS (28), ARTD and ARTI (8), NURS with a lettered suffix (8), DA (5), DMT (5), ACR (5), TA (5), CHEM (3) and others. The index keeps Active rows only, so whether each has a Historical outline, a newer code, or no outline at all is not known: the 12,021 Historical rows were not read. NURS 117-MS has an Active row as NURS 117, and CHEM 115 General Chemistry may be CHEM 110 in the list; neither is joined on a guess.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2026-12-30"
-        }
-      ]
+      "leaves_when": "An index read that keeps the newest Historical row for these 172 codes names each as an outline to read, a course under a newer code, or a course the college's list does not hold."
     },
     {
       "kind": "outline_read_fault",
