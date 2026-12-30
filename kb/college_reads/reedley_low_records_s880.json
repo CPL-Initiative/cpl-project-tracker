@@ -1,0 +1,28 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), records that place none of the courses the state lists: Health Care Interpreter (43050), whose courses carry HCI where the state writes HLTH. The read prints each course's code, title and units, so the codes can be matched with the state's by title. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "own_page": "The program's heading, its award, and each course of its requirement list with its code, title and units or hours, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3527/3329",
+   "why": "43050",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  }
+ ]
+}
