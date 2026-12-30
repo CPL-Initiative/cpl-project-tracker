@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 10,
- "public": 9,
- "not_public": 1,
+ "records": 15,
+ "public": 13,
+ "not_public": 2,
  "refused": [],
- "with_outcomes": 10,
+ "with_outcomes": 14,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_23';",
  "colleges": {
   "coalinga": {
@@ -150,8 +150,82 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"De Anza College\" -f only=10131,23075,30957,39306,45279"
+  },
+  "foothill": {
+   "college": "Foothill College",
+   "records": [
+    {
+     "control_number": "06104",
+     "title": "General Studies: Humanities",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+     "outcomes": 3,
+     "sha256": "fd366865d99a1914c97da94383c3a7809cf59fdec30a4da9788f2f20455ef97d"
+    },
+    {
+     "control_number": "11042",
+     "title": "Diagnostic Medical Sonography",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+     "outcomes": 2,
+     "sha256": "f777a839ff337cf6756977c980a61acecb592986f6b0b8e2071ce2fb233cca73"
+    },
+    {
+     "control_number": "31970",
+     "title": "Sheet Metal Building Trades",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-sheet-metal/",
+     "outcomes": 1,
+     "sha256": "e7143e3235397dfcfba386572d316ae570139b93e81223f0f682ca437966096d"
+    },
+    {
+     "control_number": "34003",
+     "title": "Dental Hygiene",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/dental-hygiene/",
+     "outcomes": 2,
+     "sha256": "7beab23a8d9bed9526ae8572fe863429c1f1a5dc6e2f6384917d50541e86d24c"
+    },
+    {
+     "control_number": "45361",
+     "title": "Transfer Studies: Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/transfer-studies-cal-getc/",
+     "outcomes": 0,
+     "sha256": "d7d2fb7b6515ffd3f9ab81c52fb51c0c10821bd1d0085aceea82d65a223aa87d"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Foothill College\" -f only=06104,11042,31970,34003,45361"
   }
  },
- "at_or_over_public_line": 9,
+ "at_or_over_public_line": 13,
  "held_from_public_by_flag": 0
 }

@@ -1,0 +1,428 @@
+{
+ "college": "Foothill College",
+ "control_number": "34003",
+ "shape": "degree",
+ "title": "Dental Hygiene",
+ "award": "Baccalaureate of Science (B.S.) Degree.",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/dental-hygiene/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 33,
+   "listed": 39,
+   "share": 0.846,
+   "missing": [
+    "DH350A",
+    "DH350B",
+    "DH350C",
+    "DH352",
+    "DH354",
+    "DH356"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "DH50"
+   ],
+   "flagged": [
+    "DH50"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    100.5,
+    100.5
+   ],
+   "stated": [
+    100.5,
+    100.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Dental Hygiene",
+   "measure": "units",
+   "total_units": {
+    "min": 100.5,
+    "max": 100.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "California General Education Transfer Curriculum (Cal-GETC) or Foothill College General Education",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Graduates of the Bachelor of Science in Dental Hygiene program will demonstrate the values, ethical decision-making skills, application of knowledge, and use of effective communication skills in all aspects of their role as an oral health care provider and oral health care professional.",
+    "Graduates of the Bachelor of Science in Dental Hygiene program will demonstrate competency in the delivery of evidence-based practice and critical thinking skills in oral health promotion and disease prevention services to persons across the lifespan in a wide range of settings including private practice and public health."
+   ],
+   "careers": [
+    "dental hygienists",
+    "public health",
+    "dental product sales and marketing",
+    "dental hygiene education",
+    "scientific research",
+    "continuing education/professional development programs"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "CORE COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 100.5,
+     "max": 100.5
+    },
+    "courses": [
+     {
+      "code": "D H 50",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "D H 300A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 304",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 305A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IDS 300",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 300B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 305B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 306",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 308",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 312",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 314",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 305C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 316A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 318",
+      "units": 7,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 300",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HLTH 300",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 320A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 322",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 316B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 320B",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 324",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 326A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 328A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 305D",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 320C",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 326B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 328B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 330",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 320D",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 326C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 328C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "D H 332",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "DH350C",
+    "why": "printed on the same page for the completion track of licensed dental hygienists, a second road to the degree"
+   },
+   {
+    "code": "DH350B",
+    "why": "printed on the same page for the completion track of licensed dental hygienists, a second road to the degree"
+   },
+   {
+    "code": "DH350A",
+    "why": "printed on the same page for the completion track of licensed dental hygienists, a second road to the degree"
+   },
+   {
+    "code": "DH356",
+    "why": "printed on the same page for the completion track of licensed dental hygienists, a second road to the degree"
+   },
+   {
+    "code": "DH352",
+    "why": "printed on the same page for the completion track of licensed dental hygienists, a second road to the degree"
+   },
+   {
+    "code": "DH354",
+    "why": "printed on the same page for the completion track of licensed dental hygienists, a second road to the degree"
+   }
+  ],
+  "notes": [
+   "The units are quarter units. The page asks for 'a minimum of 180 units', which 'includes prerequisite courses, lower division and upper division general education, and major courses', and prints no figure for general education alone.",
+   "The core courses print as a plan of study by quarter and stand here as one list. IDS 300, BIOL 300 and HLTH 300, 14 units, are its upper division general education.",
+   "The page lists the courses a student completes before the core under 'Program Prerequisites'. They are not in this record.",
+   "The page prints a second road to the degree for licensed dental hygienists, the 'Dental Hygiene Bachelor of Science Degree Completion Track': 64 units, 24 of them as credit for prior learning. Its six courses of its own, D H 350A, D H 350B, D H 350C, D H 352, D H 354 and D H 356, are not in this record."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_23",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/dental-hygiene/",
+  "retrieved": "2026-12-30 13:12 to 13:19 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is 'Dental Hygiene', with the award 'BS = Bachelor of Science Degree'; the page prints all 39 courses the state lists, 6 of them on the completion track of licensed dental hygienists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-23-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "45a72db925b5b7fcd9e5e028b5452d0655c17bf4072112bf70ef0d265df0acc0",
+  "parser_notes": [
+   "the program's own page: 1 list, 34 course rows, 2 outcomes"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (39 listed)"
+ }
+}

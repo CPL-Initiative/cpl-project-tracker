@@ -1,0 +1,1022 @@
+{
+ "college": "Foothill College",
+ "control_number": "06104",
+ "shape": "degree",
+ "title": "General Studies: Humanities",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 5,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 84,
+   "codes": [
+    "ART2E",
+    "ART2F",
+    "ART2J",
+    "ART3",
+    "ENGL11",
+    "ENGL11H",
+    "ENGL12",
+    "ENGL14",
+    "ENGL17",
+    "ENGL22",
+    "ENGL31",
+    "ENGL40",
+    "ENGL43A",
+    "ENGL43AH",
+    "ENGL43B",
+    "ENGL43BH",
+    "ENGL45A",
+    "ENGL45AH",
+    "ENGL45B",
+    "ENGL45BH",
+    "ENGL5",
+    "ENGL7",
+    "ENGL8",
+    "HUMN1",
+    "HUMN10",
+    "HUMN10H",
+    "HUMN11",
+    "HUMN11H",
+    "HUMN12",
+    "HUMN12H",
+    "HUMN13",
+    "HUMN14",
+    "HUMN15",
+    "HUMN17",
+    "HUMN1H",
+    "HUMN2",
+    "HUMN2H",
+    "HUMN5",
+    "HUMN5H",
+    "HUMN6",
+    "HUMN6H",
+    "HUMN7",
+    "HUMN7H",
+    "HUMN8",
+    "HUMN9",
+    "MDIA1",
+    "MDIA11",
+    "MDIA11H",
+    "MDIA12",
+    "MDIA12H",
+    "MDIA13",
+    "MDIA1H",
+    "MDIA2B",
+    "MDIA2C",
+    "MUS1",
+    "MUS11B",
+    "MUS2A",
+    "MUS2AH",
+    "MUS2B",
+    "MUS2BH",
+    "MUS2C",
+    "MUS2CH",
+    "MUS2D",
+    "MUS8",
+    "MUS8H",
+    "MUS9B",
+    "PHIL11",
+    "PHIL15",
+    "PHIL2",
+    "PHIL20A",
+    "PHIL20B",
+    "PHIL24",
+    "PHIL25",
+    "PHIL4",
+    "PHOT10",
+    "PHOT10H",
+    "PHOT11",
+    "PHOT11H",
+    "PHOT8",
+    "PHOT8H",
+    "THTR1",
+    "THTR2A",
+    "THTR2F",
+    "THTR8"
+   ],
+   "flagged": [
+    "ART2E",
+    "ART2F",
+    "ART2J",
+    "ART3",
+    "ENGL11",
+    "ENGL11H",
+    "ENGL12",
+    "ENGL14",
+    "ENGL17",
+    "ENGL22",
+    "ENGL31",
+    "ENGL40",
+    "ENGL43A",
+    "ENGL43AH",
+    "ENGL43B",
+    "ENGL43BH",
+    "ENGL45A",
+    "ENGL45AH",
+    "ENGL45B",
+    "ENGL45BH",
+    "ENGL5",
+    "ENGL7",
+    "ENGL8",
+    "HUMN1",
+    "HUMN10",
+    "HUMN10H",
+    "HUMN11",
+    "HUMN11H",
+    "HUMN12",
+    "HUMN12H",
+    "HUMN13",
+    "HUMN14",
+    "HUMN15",
+    "HUMN17",
+    "HUMN1H",
+    "HUMN2",
+    "HUMN2H",
+    "HUMN5",
+    "HUMN5H",
+    "HUMN6",
+    "HUMN6H",
+    "HUMN7",
+    "HUMN7H",
+    "HUMN8",
+    "HUMN9",
+    "MDIA1",
+    "MDIA11",
+    "MDIA11H",
+    "MDIA12",
+    "MDIA12H",
+    "MDIA13",
+    "MDIA1H",
+    "MDIA2B",
+    "MDIA2C",
+    "MUS1",
+    "MUS11B",
+    "MUS2A",
+    "MUS2AH",
+    "MUS2B",
+    "MUS2BH",
+    "MUS2C",
+    "MUS2CH",
+    "MUS2D",
+    "MUS8",
+    "MUS8H",
+    "MUS9B",
+    "PHIL11",
+    "PHIL15",
+    "PHIL2",
+    "PHIL20A",
+    "PHIL20B",
+    "PHIL24",
+    "PHIL25",
+    "PHIL4",
+    "PHOT10",
+    "PHOT10H",
+    "PHOT11",
+    "PHOT11H",
+    "PHOT8",
+    "PHOT8H",
+    "THTR1",
+    "THTR2A",
+    "THTR2F",
+    "THTR8"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    28.0,
+    28.0
+   ],
+   "stated": [
+    28.0,
+    28.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Humanities",
+   "measure": "units",
+   "total_units": {
+    "min": 28,
+    "max": 28
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Foothill College General Education or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "contextualize knowledge",
+    "interpret and communicate meaning in both written and oral form",
+    "cultivate their capacity for personal as well as social change"
+   ],
+   "careers": [
+    "lawyers",
+    "Public Relations managers",
+    "journalists",
+    "educators",
+    "systems analysts",
+    "Foreign Service employees"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Core Courses: Select 16 units from the following",
+    "rule": "choose_units",
+    "minimum": 16,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "HUMN 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 1H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 2H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 3H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 4H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HUMN 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 5H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 6",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 6H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 7H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 8",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 9",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 10H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 11H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MDIA 11",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MDIA 11H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 12",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 12H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MDIA 12",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "MDIA 12H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 13",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MDIA 13",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 14",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHIL 15",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUMN 17",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Support Courses: Visual Arts",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": "Support Courses: Select at least 12 units within one of the following concentrations",
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "ART 2E",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 2F",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 2J",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 3",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHOT 8",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHOT 8H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHOT 10",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHOT 10H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHOT 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHOT 11H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Support Courses: Film/Theatre",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": "Support Courses: Select at least 12 units within one of the following concentrations",
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "MDIA 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MDIA 1H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MDIA 2A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MDIA 2B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MDIA 2C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THTR 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THTR 2A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THTR 2F",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THTR 8",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Support Courses: Literature",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": "Support Courses: Select at least 12 units within one of the following concentrations",
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "ENGL 5",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 7",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 8",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 11H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 12",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 14",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 17",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 22",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 31",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 40",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 43A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 43AH",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 43B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 43BH",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 45A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 45AH",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 45B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 45BH",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Support Courses: Music",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": "Support Courses: Select at least 12 units within one of the following concentrations",
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "MUS 1",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 2A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MUS 2AH",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 2B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MUS 2BH",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 2C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MUS 2CH",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 2D",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 8",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MUS 8H",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 9B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS 11B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Support Courses: Philosophy",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": "Support Courses: Select at least 12 units within one of the following concentrations",
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "PHIL 2",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 4",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 11",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 15",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HUMN 15",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 20A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 20B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 24",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 25",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The units are quarter units. The page prints no units beside the courses of the degree, only the 16 and the 12 of its two parts. A student takes the 12 within one of five concentrations.",
+   "The page asks for 'a minimum of 90 units', one of two general education patterns and 'additional elective course work' as needed, and prints no figure for general education or electives.",
+   "The outcomes complete the sentence 'Students will be able to synthesize their critical thinking, imaginative, cooperative, and emphatic abilities as whole persons in order to:'",
+   "HUMN 15 stands among the core courses with PHIL 15 as its other number, and PHIL 15 under Philosophy with HUMN 15. As printed: 'May be completed only once for credit to satisfy either the core or support course requirement.'",
+   "The page also prints the 20-unit certificate (35561), which has a record of its own."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_23",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+  "retrieved": "2026-12-30 13:27 to 13:34 UTC",
+  "match_confidence": 75,
+  "match_why": "the page's own heading is 'Humanities', with the award 'AA = Associate in Arts Degree', where the state's title is 'General Studies: Humanities'; the college has no other degree in humanities; the page prints all 5 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-23-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "aa23736121960da9edec6ccf7fc2bbb9a635ff21e33314d44461316a83c0aacb",
+  "parser_notes": [
+   "the program's own page: 6 lists, 91 course rows, 3 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}

@@ -2,7 +2,7 @@
  "round": "catalog-check-s880y-2026-12-30",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Coalinga College (5) and De Anza College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5) and Foothill College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course.",
+ "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them.",
  "colleges": {
   "Coalinga College": {
    "slug": "coalinga",
@@ -32,6 +32,12 @@
    "programs": 5,
    "catalog": "https://deanza.elumenapp.com/catalog/2026-2027/home",
    "index_read": "the 2026-2027 online catalog: its opening page, its page of automotive degrees and certificates, the public pages of the five programs with the content calls they draw, their sister awards, and its page of the Cal-GETC pattern. No addendum is named there"
+  },
+  "Foothill College": {
+   "slug": "foothill",
+   "programs": 5,
+   "catalog": "https://catalog.foothill.edu/",
+   "index_read": "the 2026-2027 online catalog: its opening page, its list of degrees and certificates, the pages of the five programs and of the two General Studies degrees, its page of the Cal-GETC pattern, and the addendum published December 3, 2026"
   }
  },
  "reads": [
@@ -313,20 +319,130 @@
    "sha256": "0075104e8abb8ee0",
    "pages": 1,
    "how": "the same page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/foothill_missing_programs_s880.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/",
+   "sha256": "4ba3adb775db3dab",
+   "pages": 1,
+   "how": "the catalog's opening page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/foothill_missing_programs_s880.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degrees-certificates/",
+   "sha256": "e98961b6b4958b28",
+   "pages": 1,
+   "how": "the list of degrees and certificates."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/foothill_missing_programs_s880.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degrees-certificates/dental-hygiene/",
+   "sha256": "3454208fb2e821b1",
+   "pages": 1,
+   "how": "Dental Hygiene: its own page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/foothill_missing_programs_s880.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+   "sha256": "ccb7eb1f47cf3f22",
+   "pages": 1,
+   "how": "Diagnostic Medical Sonography: its own page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/foothill_missing_programs_s880.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-sheet-metal/",
+   "sha256": "f18a6bfb61510dba",
+   "pages": 1,
+   "how": "Apprenticeship - Sheet Metal: its own page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/foothill_missing_programs_s880.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degrees-certificates/general-studies-science/",
+   "sha256": "e2c24747794e5878",
+   "pages": 1,
+   "how": "a sister degree, whose record is filed."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/foothill_missing_programs_s880_2.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/addendum/",
+   "sha256": "fa4c7969164c1273",
+   "pages": 1,
+   "how": "the addendum published December 3, 2026."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/foothill_missing_programs_s880_2.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degrees-certificates/transfer-studies-cal-getc/",
+   "sha256": "84d5696948b39382",
+   "pages": 1,
+   "how": "Transfer Studies: Cal-GETC: its own page."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/foothill_missing_programs_s880_2.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+   "sha256": "9ca311fc96104721",
+   "pages": 1,
+   "how": "Humanities: its own page."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/foothill_missing_programs_s880_2.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degrees-certificates/general-studies-social-science/",
+   "sha256": "74f318a4ca186840",
+   "pages": 1,
+   "how": "a sister degree, whose record is filed."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/foothill_missing_programs_s880_2.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degree-certificate-requirements/",
+   "sha256": "0306d7e0e4073fe9",
+   "pages": 1,
+   "how": "the page that opens the degree and certificate requirements."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/foothill_missing_programs_s880_2.json",
+   "college": "Foothill College",
+   "url": "https://catalog.foothill.edu/degree-certificate-requirements/cal-getc/",
+   "sha256": "c4cb338fd377f019",
+   "pages": 1,
+   "how": "the Cal-GETC pattern, each course with its units."
   }
  ],
  "totals": {
-  "programs": 10,
+  "programs": 15,
   "answers": {
-   "a": 10
+   "a": 15
   },
   "verdicts": {
-   "EXACT": 10
+   "CLOSE": 1,
+   "EXACT": 14
   },
   "letters": {
-   "none": 10
+   "R": 1,
+   "none": 14
   },
-  "records_filed": 10,
+  "records_filed": 15,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -355,6 +471,23 @@
     },
     "letters": {
      "none": 5
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Foothill College": {
+    "programs": 5,
+    "answers": {
+     "a": 5
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 4
+    },
+    "letters": {
+     "R": 1,
+     "none": 4
     },
     "records_filed": 5,
     "held_by_ruling": 0,
@@ -729,6 +862,228 @@
     "batch": "hand_filed_20261230_missing_23",
     "file": "kb/program_requirements_college/de_anza/records/45279.json",
     "confidence": 60
+   }
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "06104",
+   "title": "General Studies: Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "e98961b6b4958b28"
+    },
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+     "status": 200,
+     "sha256": "9ca311fc96104721"
+    },
+    {
+     "url": "https://catalog.foothill.edu/addendum/",
+     "status": 200,
+     "sha256": "fa4c7969164c1273"
+    }
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
+   "evidence": "The catalog prints the degree as 'Humanities', where the state's title is 'General Studies: Humanities'. Its list of degrees and certificates names 'General Studies: Science', 'General Studies: Social Science' and 'Humanities', and no other program in humanities. The page prints 'AA = Associate in Arts Degree' and 28 quarter units for the major, the figure the state's own list of programs carries for this degree, and all 5 courses the state lists. The addendum published December 3, 2026 names 32 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079, 52758757195",
+   "catalog_title": "Humanities",
+   "our_title": "General Studies: Humanities",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/foothill/records/06104.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "11042",
+   "title": "Diagnostic Medical Sonography",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "e98961b6b4958b28"
+    },
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+     "status": 200,
+     "sha256": "ccb7eb1f47cf3f22"
+    },
+    {
+     "url": "https://catalog.foothill.edu/addendum/",
+     "status": 200,
+     "sha256": "fa4c7969164c1273"
+    }
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+   "evidence": "The catalog's list of degrees and certificates names 'Diagnostic Medical Sonography'. Its page is headed so, and under it 'Certificate of Achievement in Diagnostic Medical Sonography', 'Units: 115': 28 courses, the core of the associate degree (30483), and two outcomes. The state lists no course to compare. The addendum published December 3, 2026 names 32 changes, none of them to this program.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079, 52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/foothill/records/11042.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "31970",
+   "title": "Sheet Metal Building Trades",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "e98961b6b4958b28"
+    },
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-sheet-metal/",
+     "status": 200,
+     "sha256": "f18a6bfb61510dba"
+    },
+    {
+     "url": "https://catalog.foothill.edu/addendum/",
+     "status": 200,
+     "sha256": "fa4c7969164c1273"
+    }
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-sheet-metal/",
+   "evidence": "The catalog's list of degrees and certificates names 'Apprenticeship - Sheet Metal'. Its page is headed so, and names 'the Associate in Science in Sheet Metal Building Trades': 24 core courses and six of seven support courses, 61-63 quarter units. It prints 31 of the 35 courses the state lists. The certificate of the same title (11830) stands on the same page. The addendum published December 3, 2026 names 32 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 35,
+    "active": 34
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079, 52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/foothill/records/31970.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "34003",
+   "title": "Dental Hygiene",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "e98961b6b4958b28"
+    },
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/dental-hygiene/",
+     "status": 200,
+     "sha256": "3454208fb2e821b1"
+    },
+    {
+     "url": "https://catalog.foothill.edu/addendum/",
+     "status": 200,
+     "sha256": "fa4c7969164c1273"
+    }
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/dental-hygiene/",
+   "evidence": "The catalog's list of degrees and certificates names 'Dental Hygiene'. Its page is headed so, with the award 'BS = Bachelor of Science Degree': 34 courses of a plan of study, 100.5 quarter units, two outcomes and six fields of work. The page prints all 39 courses the state lists, six of them on the completion track of licensed dental hygienists. The addendum published December 3, 2026 names 32 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 39,
+    "active": 39
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079, 52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/foothill/records/34003.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Foothill College",
+   "slug": "foothill",
+   "cn": "45361",
+   "title": "Transfer Studies: Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "e98961b6b4958b28"
+    },
+    {
+     "url": "https://catalog.foothill.edu/degrees-certificates/transfer-studies-cal-getc/",
+     "status": 200,
+     "sha256": "84d5696948b39382"
+    },
+    {
+     "url": "https://catalog.foothill.edu/degree-certificate-requirements/cal-getc/",
+     "status": 200,
+     "sha256": "c4cb338fd377f019"
+    },
+    {
+     "url": "https://catalog.foothill.edu/addendum/",
+     "status": 200,
+     "sha256": "fa4c7969164c1273"
+    }
+   ],
+   "url": "https://catalog.foothill.edu/degrees-certificates/transfer-studies-cal-getc/",
+   "evidence": "The catalog's list of degrees and certificates names 'Transfer Studies: Cal-GETC'. Its page is headed so, and under it 'Certificate of Achievement in Transfer Studies: Cal-GETC', 'Units: 49-56': ten lists of courses in six areas. The state lists no course to compare. The units of each course come from the catalog's own page of the pattern. The addendum published December 3, 2026 names 32 changes, none of them to this program.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757046079, 52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/foothill/records/45361.json",
+    "confidence": 80
    }
   }
  ]

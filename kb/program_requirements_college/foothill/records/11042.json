@@ -1,0 +1,405 @@
+{
+ "college": "Foothill College",
+ "control_number": "11042",
+ "shape": "certificate",
+ "title": "Diagnostic Medical Sonography",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 28,
+   "codes": [
+    "DMS50A",
+    "DMS50B",
+    "DMS51A",
+    "DMS52A",
+    "DMS52B",
+    "DMS52C",
+    "DMS53A",
+    "DMS53B",
+    "DMS53C",
+    "DMS54A",
+    "DMS54B",
+    "DMS55A",
+    "DMS55B",
+    "DMS56A",
+    "DMS56B",
+    "DMS60A",
+    "DMS60B",
+    "DMS60C",
+    "DMS60D",
+    "DMS60E",
+    "DMS60F",
+    "DMS70A",
+    "DMS70B",
+    "DMS70C",
+    "DMS70D",
+    "DMS70E",
+    "DMS72A",
+    "DMS80A"
+   ],
+   "flagged": [
+    "DMS50A",
+    "DMS50B",
+    "DMS51A",
+    "DMS52A",
+    "DMS52B",
+    "DMS52C",
+    "DMS53A",
+    "DMS53B",
+    "DMS53C",
+    "DMS54A",
+    "DMS54B",
+    "DMS55A",
+    "DMS55B",
+    "DMS56A",
+    "DMS56B",
+    "DMS60A",
+    "DMS60B",
+    "DMS60C",
+    "DMS60D",
+    "DMS60E",
+    "DMS60F",
+    "DMS70A",
+    "DMS70B",
+    "DMS70C",
+    "DMS70D",
+    "DMS70E",
+    "DMS72A",
+    "DMS80A"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    115.0,
+    115.0
+   ],
+   "stated": [
+    115.0,
+    115.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Diagnostic Medical Sonography",
+   "measure": "units",
+   "total_units": {
+    "min": 115,
+    "max": 115
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students demonstrate essential knowledge, technical proficiency, analytical ability, interpersonal skills, and diagnostic competence within the scope of practice for diagnostic medical sonography.",
+    "Students demonstrate professional values and behaviors, including adherence to confidentiality, privacy standards, and ethical conduct in the practice of diagnostic medical sonography."
+   ],
+   "careers": [
+    "diagnostic medical sonographer"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "CORE COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 115,
+     "max": 115
+    },
+    "courses": [
+     {
+      "code": "DMS 50A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 50B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 60A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 72A",
+      "units": 11.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 51A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 53A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 54A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 60B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 70A",
+      "units": 11.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 52A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 53B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 54B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 60C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 70B",
+      "units": 10.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 52B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 53C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 55A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 60D",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 70C",
+      "units": 9.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 55B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 56A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 60E",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 70D",
+      "units": 11.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 52C",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 56B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 60F",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 70E",
+      "units": 10.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DMS 80A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The units are quarter units. The certificate is 'awarded upon completion of the core courses', which the page prints once for it and for the associate degree (30483), as a plan of study by quarter.",
+   "The page lists the courses a student completes before the core under 'Program Prerequisites', and asks for them for the certificate too. They are not in this record."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_23",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
+  "retrieved": "2026-12-30 13:12 to 13:19 UTC",
+  "match_confidence": 95,
+  "match_why": "the page names 'Certificate of Achievement in Diagnostic Medical Sonography', the state's title and award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-23-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "28108ae1d36e0b9a54fb03471451bcfb0af9567efa7a172eead4231a537322d6",
+  "parser_notes": [
+   "the program's own page: 1 list, 28 course rows, 2 outcomes"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
