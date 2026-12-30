@@ -42,8 +42,8 @@ function client(tables, fails) {
       eq: (k, v) => { rows = rows.filter((r) => r[k] === v); return q; },
       in: (k, vs) => { rows = rows.filter((r) => vs.includes(r[k])); return q; },
       or: (s) => {
-        const likes = s.split(",").map((x) => new RegExp("^" + x.replace(/^course_code\.ilike\."|"$/g, "").replace(/[.+]/g, "\\$&").replace(/%/g, ".*") + "$", "i"));
-        rows = rows.filter((r) => likes.some((l) => l.test(r.course_code))); return q;
+        const likes = s.split(",").map((x) => { const m = x.match(/^(\w+)\.ilike\."(.*)"$/); return [m[1], new RegExp("^" + m[2].replace(/[.+]/g, "\\$&").replace(/%/g, ".*") + "$", "i")]; });
+        rows = rows.filter((r) => likes.some(([k, l]) => l.test(r[k]))); return q;
       },
       limit: (n) => Promise.resolve(fails === name ? { data: null, error: { message: "down" } } : { data: rows.slice(0, n), error: null }),
     };
@@ -57,7 +57,11 @@ const listRows = (which) => [].concat(...PROGRAMS.filter(([n]) => which.includes
   await block("lift", async () => {
     M = liftBlock(FN, "// ── The courses a program lists, at the one college asked", "// ── Prospective credit: the courses a held credential could count toward",
       ["asksProgramCourses", "creditCredentials", "namesCredential", "withoutCredentials", "creditKey", "fetchCredentialCheck",
-       "buildCredentialCheck", "programsShown", "buildProgramCoursesContext", "CREDENTIAL_SHORT"]);
+       "buildCredentialCheck", "programsShown", "buildProgramCoursesContext", "CREDENTIAL_SHORT", "fetchCredentialStatewide",
+       "buildCredentialStatewide", "namesFurther", "plainTitle"]);
+    // The distance helpers stand elsewhere in the file; the block above finds them by name.
+    Object.assign(global, liftBlock(FN, "const REGION_NEIGHBORS", "// ── One college under the course list's two spellings (S343)",
+      ["proximityBand", "proximityKm", "distanceText", "geoLabel"]));
   });
 
   await block("1. the credential, in the visitor's own words", async () => {
@@ -192,6 +196,48 @@ const listRows = (which) => [].concat(...PROGRAMS.filter(([n]) => which.includes
     const theirs = new Function("return " + page[1])();
     for (const k of Object.keys(M.CREDENTIAL_SHORT)) check(`${k} reads alike`, JSON.stringify(theirs[k]) === JSON.stringify(M.CREDENTIAL_SHORT[k]), JSON.stringify(theirs[k]));
     check("each credential the page shortens is here", ["emt", "aemt", "cna", "lvn", "rn", "hha", "rda", "cpr", "cdl", "post", "hvac", "ece"].every((k) => theirs[k] && M.CREDENTIAL_SHORT[k]));
+  });
+
+  // "I have a CNA certificate, which courses near me could I ask credit for?" names no college. What one has already approved is
+  // the precedent, and the live answer of 2026-12-30 left out the only one (Chaffey's NURVN 414).
+  await block("11. no one college asked: the credit already approved across the state", async () => {
+    const OC = "I have a cna cert and I want to go to a college in orange county. What CNA courses at the colleges match LVN courses so I can ask for credit?";
+    const geo = new Map([["Chaffey College", { county: "San Bernardino", region: "Inland Empire" }], ["Mission College", { county: "Santa Clara", region: "Bay Area" }],
+      ["Los Angeles Pierce College", { county: "Los Angeles", region: "Los Angeles" }], ["Lemoore College", { county: "Kings", region: "Central Valley" }]]);
+    const near = { county: "Orange", region: "Orange County", label: "Orange County" };
+    const rows = [["Mission College", "HS Credit by Exam - Nursing Assistant Fundamentals", "Credit By Exam", ["HOC 019A"]],
+      ["Chaffey College", "Acute Care Nursing Assistant: Vocational Nursing Foundations", "Credit By Exam", ["NURVN 414"]],
+      ["Los Angeles Pierce College", "Certified Nursing Assistant (CNA)", "Industry Certification", ["LACCD GE Area 7"]],
+      ["Lemoore College", "LC Faculty: Pat Example. CNA end of course", "Credit By Exam", ["HS 061"]],
+      ["Chaffey College", "Emergency Medical Technician", "Industry Certification", ["EMT 1"]]]
+      .map(([college, exhibit_title, cpl_type, courses]) => ({ college, exhibit_title, cpl_type, courses }));
+    const db = (r, fails) => client({ chatbox_exhibits: r }, fails);
+    check("the question names the credential", M.creditCredentials(OC).join() === "cna", M.creditCredentials(OC).join());
+    const got = await M.fetchCredentialStatewide(["cna"], near, geo, db(rows));
+    const text = M.buildCredentialStatewide(got, near, geo);
+    check("who gives a CNA credit, and who gives it one step on", got.own.length === 3 && got.further.map((r) => r.college).join() === "Chaffey College", JSON.stringify(got.own.map((r) => r.college)));
+    const own = text.split("FURTHER credential")[0], further = text.split("FURTHER credential")[1] || "";
+    check("a course for it: the colleges and their courses", /2 colleges give a course for it:/.test(own) && /Mission College[^\n]*: HOC 019A/.test(own) && /Lemoore College[^\n]*: HS 061/.test(own), text);
+    check("the acute care credit is named, for those who hold it", /Chaffey College \(San Bernardino County, Inland Empire[^)]*\): NURVN 414 \(Acute Care Nursing Assistant/.test(further) && !/Chaffey/.test(own), text);
+    check("general education credit stands apart", /General education or elective credit only, no course:\n  - Los Angeles Pierce College[^\n]*LACCD GE Area 7/.test(text), text);
+    check("a teacher's name in a title is never passed on", !/Pat Example|LC Faculty/.test(text) && M.plainTitle("Ms. Example, Medical Terminology") === "" && M.plainTitle("AP Art History") === "AP Art History", text);
+    check("another credential's exhibit stays out", !/EMT 1/.test(text));
+    check("the one to name is the nearest, with who it is for", /as credit a college has already approved: Chaffey College, NURVN 414, for people who hold the further credential \(Acute Care Nursing Assistant: Vocational Nursing Foundations\)\./.test(text), text);
+    const anywhere = M.buildCredentialStatewide(await M.fetchCredentialStatewide(["cna"], null, geo, db(rows)), null, geo);
+    check("no place asked: the visitor's own credential comes first", /already approved: Lemoore College, HS 061\./.test(anywhere), anywhere);
+    const only = M.buildCredentialStatewide(await M.fetchCredentialStatewide(["cna"], near, geo, db(rows.filter((r) => /Pierce/.test(r.college)))), near, geo);
+    check("general education credit alone is named as that", /already approved: Los Angeles Pierce College, general education credit \(LACCD GE Area 7\)\./.test(only), only);
+    check("the answer leads, then the precedent", /Answer what was asked first\./.test(text) && /Never say that no college has done it/.test(text) && /not a refusal/.test(text), text);
+    const emt = ["A", "B", "C"].map((x) => ({ college: x + " College", exhibit_title: "EMT Certification", cpl_type: "Industry Certification", courses: ["EMS 1"] }))
+      .concat({ college: "D College", exhibit_title: "Advanced EMT", cpl_type: "Industry Certification", courses: ["EMS 9"] });
+    const three = M.buildCredentialStatewide(await M.fetchCredentialStatewide(["emt"], null, null, db(emt)), null, null);
+    check("three colleges give it: the further one is left out", /3 colleges give a course for it/.test(three) && !/FURTHER|EMS 9/.test(three), three);
+    check("no place asked, none named", !/nearest/.test(three.split("\n--- ")[1].split("\n")[0]), three);
+    const many = Array.from({ length: 1000 }, (_, i) => ({ college: "College " + (i % 7), exhibit_title: "EMT", cpl_type: "Industry Certification", courses: ["EMS 1"] }));
+    check("a read at its limit says at least", /At least 7 colleges give/.test(M.buildCredentialStatewide(await M.fetchCredentialStatewide(["emt"], null, null, db(many)), null, null)));
+    check("exhibits unread: no block", await M.fetchCredentialStatewide(["cna"], near, geo, db(rows, "chatbox_exhibits")) === null && M.buildCredentialStatewide(null, near, geo) === "");
+    check("nothing on record: no block", M.buildCredentialStatewide(await M.fetchCredentialStatewide(["welding certification"], near, geo, db(rows)), near, geo) === "");
+    check("it fires only when no one college is asked", /\} else if \(!singleProfile\?\.college\) \{\s*const credentials = creditCredentials\(routeText\);/.test(FN));
   });
 
   let bad = 0;

@@ -4259,7 +4259,12 @@ function buildCredentialStatewide(found: any, askedGeo: any, geoMap: any): strin
   if (own.length) ctx += `${found.whole ? own.length : `At least ${own.length}`} ${own.length === 1 ? "college gives" : "colleges give"} a course for it:\n${own.slice(0, 6).map(line).join("")}`;
   if (further.length) ctx += `For people who hold a FURTHER credential in the same line, not for ${names} alone:\n${further.slice(0, 3).map(line).join("")}`;
   if (areas.length) ctx += `General education or elective credit only, no course:\n${areas.slice(0, 4).map(line).join("")}`;
-  ctx += `Answer what was asked first. Then name in one sentence the nearest course above as credit a college has already approved: the college, the course number and who it is for. Never say that no college has done it. At a college not named here nothing is on record yet, which is not a refusal: its CPL office can review a request.\n`;
+  // The one to name is settled here, by the place asked about and then by whose credential it is, and not left to the model.
+  const band = (r: any) => proximityBand((geoMap && geoMap.get(r.college)) || null, askedGeo);
+  const all = own.concat(further, areas), best = all.reduce((a: any, b: any) => (band(b) > band(a) ? b : a), all[0]);
+  const who = further.includes(best) ? `, for people who hold the further credential (${[...best.titles][0] || "a level above"})` : "";
+  const gives = best.courses.size ? [...best.courses.values()].slice(0, 3).join(", ") : `general education credit (${[...best.areas].slice(0, 2).join(", ")})`;
+  ctx += `Answer what was asked first. Then name this one in one sentence, as credit a college has already approved: ${best.college}, ${gives}${who}. Never say that no college has done it. At a college not named here nothing is on record yet, which is not a refusal: its CPL office can review a request.\n`;
   return ctx;
 }
 
