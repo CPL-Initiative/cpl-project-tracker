@@ -308,6 +308,28 @@ const own = fs.readFileSync("cpl_pathways_certs.js", "utf8");
   check("(d) and an index whose field cannot be read leaves the page as it was", !list(p).querySelector(".cplpyq-rows") && groups(head(p)).join() === "Approved: Medical Administrative Assistant, OSHA 30,Adopt: Certified Medical Scribe" && !p.errors.length, groups(head(p)));
   p.w.close();
 
+  // ── (i) its own page, and the evidence ── The Catalog's file has a page for two of them; the scribe has none there.
+  const HAS = { colleges: [[EL], [NORCO]], sectors: {}, credentials: [{ t: "CompTIA Security+", i: "CompTIA", a: [[1, 3, "CIS 1"]], c: [], m: [] }, { t: "Medical Administrative Assistant", i: "NHA", a: [[0, 3, "MA 10"]], c: [], m: [] }] };
+  const DOOR = "Colleges and classes";
+  p = await open(null, { fields: Object.assign({}, FILES, { "index.json": CREDITED }), credentials: HAS });
+  await click(p, chip(head(p), "Medical Administrative Assistant"));
+  check("⭐ (i) an approved certification's panel has the way to its own page", !!word(panel(p), DOOR) && word(panel(p), DOOR).getAttribute("aria-label") === "Colleges and classes for Medical Administrative Assistant", panel(p) && txt(panel(p)));
+  await click(p, chip(head(p), "Certified Medical Scribe"));
+  check("⭐ (i) one the Catalog does not hold has none, and no empty line", !word(panel(p), DOOR) && panel(p).querySelector(".cplpyq-door").hidden, txt(panel(p)));
+  await click(p, chip(head(p), "CompTIA Security+"));
+  check("⭐ (i) a student is shown no evidence: it is the college's to weigh", !word(panel(p), "Evidence") && !!word(panel(p), DOOR), txt(panel(p)));
+  await click(p, word(panel(p), DOOR));
+  check("⭐ (i) the word opens that page, at the college", decodeURIComponent(p.w.location.hash) === "#cpl-pathways/college/El Camino College/credential/CompTIA Security+", p.w.location.hash);
+  p.w.close();
+  p = await open("", { fields: Object.assign({}, FILES, { "index.json": CREDITED }), credentials: HAS });
+  await click(p, chip(head(p), "CompTIA Security+"));
+  check("⭐ (i) the college has Evidence beside each course CPL-AI rated", [...panel(p).querySelectorAll("li")].every((li) => !!word(li, "Evidence")) && word(panel(p), "Evidence").getAttribute("aria-label") === "Evidence: CompTIA Security+ for MA 12, in the bar below", panel(p) && txt(panel(p)));
+  await click(p, word(panel(p), "Evidence"));
+  check("⭐ (i) and it opens the skills beside the outcomes of that course at this college, in the bar", src(p) === "library/adopt/evidence/?credential=CompTIA%20Security%2B&issuer=CompTIA&college=El%20Camino%20College&course=MA%2012" && txt(bar(p).querySelector("h3")) === "Evidence", [src(p), bar(p) && txt(bar(p)).slice(0, 80)]);
+  await click(p, word(onCard(p, "MA 13"), /more$/));
+  check("(i) a course's details have it too, for those to adopt and those to request", [...panel(p).querySelectorAll("section.adopt li, section.request li")].every((li) => !!word(li, "Evidence")) && panel(p).querySelectorAll("section.request li").length === 1, txt(panel(p)));
+  p.w.close();
+
   // ── (f) a file that lands late ──
   p = await open("", { slowFields: true });
   await V.tick(2600); await p.settle();

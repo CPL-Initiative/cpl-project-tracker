@@ -1,0 +1,9 @@
+{
+"schema":"request-evidence-ratings/1",
+"_about":"How much of what the course asks for the certification covers, 0 to 100, one score for each skill area CPL-AI compared. Jev, TypeSafe's model, scored each row from its two quotes alone; a row CPL-AI did not find in the certification is 0. A pair written by hand in ratings.json wins over this file. by is the model and a fingerprint of what it was asked. kb/_request_evidence_scores.py writes this. Faculty decide.",
+"pairs":{
+"tti1_ccc000588080":{"by":"jev-1.16.0 3fbf4f81","rated_on":"2026-12-30","rows":{"Certification exam preparation and testing":{"score":12},"Study planning and time management":{"score":24},"Certification requirements and continuing education":{"score":31}}},
+"tti1_ccc000607007":{"by":"jev-1.16.0 71abc619","rated_on":"2026-12-30","rows":{"Customer-focused selling":{"score":50},"Customer service":{"score":32},"Business ethics":{"score":94},"Business writing":{"score":83},"Interpersonal communication and listening":{"score":97},"Special-interest travel":{"score":32},"Destination knowledge":{"score":26},"Marketing and promotion":{"score":79}}},
+"tti1_ccc000629192":{"by":"jev-1.16.0 d9519933","rated_on":"2026-12-30","rows":{"Professional communication and soft skills":{"score":69}}},
+"tti1_ccc000630961":{"by":"jev-1.16.0 abad3e6c","rated_on":"2026-12-30","rows":{"Professional communication":{"score":61}}}
+}}

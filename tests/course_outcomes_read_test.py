@@ -1538,9 +1538,13 @@ def _():
         assert (got["outcomes"], got["shape"], got["heading"]) == ([], "none", None), (r["code"], got["outcomes"][:3])
         assert r["outcomes"][0] == "Course Development Options" and len(got["page_words"]["slo"]["section"]) == len(r["outcomes"])
     others = [(r, reader.settle_lists(r)) for r in rows if r not in form]
-    # VESL 312V's title prints a broken dash; every other course is the row it was.
-    assert [r["code"] for r, got in others if got is not r] == ["VESL 312V"], [r["code"] for r, got in others if got is not r]
-    assert all(got["outcomes"] == r["outcomes"] for r, got in others)
+    # Six lists end with the name of another section of the form (S881), two courses' objectives hold the number of a part,
+    # and VESL 312V's title prints a broken dash; every other course is the row it was.
+    ends = [r["code"] for r, got in others if r["outcomes"][-1] == "Specifications"]
+    assert ends == ["CRIM 12", "CRIM 15", "CRIM 20", "CRIM 28", "CRIM 5", "SOCI 32"], ends
+    changed = [r["code"] for r, got in others if got is not r and r["code"] not in ends]
+    assert changed == ["BIOL C1001", "PSYC C1000", "VESL 312V"], changed
+    assert all(got["outcomes"] == (r["outcomes"][:-1] if r["code"] in ends else r["outcomes"]) for r, got in others)
     moorpark = [r for r in filed_rows("vcccd_moorpark", "52129237815") if "DELETE" in (r.get("objectives") or [])]
     assert sorted(r["code"] for r in moorpark) == ["DES M126", "PHTC M33"], [r["code"] for r in moorpark]
     for r in moorpark:
@@ -1851,6 +1855,299 @@ def _():
         try:
             fix.plan(rows, filed)
         except SystemExit:
+            continue
+        raise AssertionError("the plan went on: %s" % rows)
+
+
+# ── The outline form's own words (S881; the same module) ───────────────────────────────────────────────────────────
+HELP_LINE = ("Broader than Objectives, SLOs are often comprised of what the student can do as a result of combining several "
+             "course objectives.")
+AT_THE_END = "At the conclusion of this course, the student should be able to"
+# Lead-ins the filed reads held as a line of a list on 2026-12-30, one of each make among 97, and the lead each becomes
+# where that is not the whole line.
+LEAD_INS = [
+    ("Upon satisfactory completion of the course, students will be able to:", None),   # Crafton Hills, 1,118 lists
+    ("In the process of completing this course, students will:", None),                # Reedley, 722 lists
+    ("At the end of the course, the student will be able to:", None), ("The student will:", None), ("Student will:", None),
+    ("As a result of successful completion of this course, a student will be able to:", None),
+    ("As a result of this learning experience, the student can:", None), ("The successful student will be able to:", None),
+    ("As a result of this course, students will be able to:", None), ("Students will be able to", None),
+    ("By the end of the semester students should be able to:", None), ("By the conclusion of the course, students will be able to:", None),
+    ("Upon the successful completion of this course, the student will be able to:", None),
+    ("Upon successfully completing this course, students will be able to:", None),
+    ("In an applied setting, given instruction and/or demonstrations the student will be able to", None),
+    ("After\xa0completing\xa0the\xa0course, successful students shall:", "After completing the course, successful students shall:"),
+    ("At the end of this course, the student will....", "At the end of this course, the student will"),
+    ("Upon successful completion of this course, the student will be able to\u2026",
+     "Upon successful completion of this course, the student will be able to"),
+    (AT_THE_END + " (Identical and Required):", AT_THE_END), (AT_THE_END + ": (Identical and Required)", AT_THE_END + ":"),
+    ("Part 1 (Identical and Required): " + AT_THE_END + " (Identical and Required):", AT_THE_END),
+    ("Part 1 - " + AT_THE_END + ":", AT_THE_END + ":"), ("PART 2 " + AT_THE_END + ":", AT_THE_END + ":"),
+    ("Part 2: Course Student Learning Outcomes: " + AT_THE_END + ":", AT_THE_END + ":"),
+    ("Course objectives:\xa0 " + AT_THE_END + ":", AT_THE_END + ":"),
+    ("I Upon satisfactory completion of the course, students will be able to:",
+     "Upon satisfactory completion of the course, students will be able to:")]
+FORM_WORDS = [(HELP_LINE, "help"), ("Effective Fall 2018", "term"), ("Base Course: Course Objectives", "base_course"),
+              ("Base Course: Course Student Learning Outcomes", "base_course")] + [
+    (x, "part") for x in ("PART 2:", "Part 1:", "Part 2", "Part 1.", "Part I:", "Part II", "Part Two:", "Part # 1:", "I Part 1:",
+                          "Part 1 (Identical and Required):")]
+RUBRIC = ["Rubric", "Student Action:\xa0 Identifies relevant information and principles to apply",
+          "0 points - Does not meet. Answer is neither correct nor reasonable.", "1 point - Partially meets.\xa0 Partially correct "
+          "and complete method used.", "Scoring 4 points of the possible 6 points meets expectations."]
+# Lines of the same reads that look like them and say something: outcomes that open with a lead-in, a part or a lab; the
+# parts that have a name; the lead-ins that say which lines follow; the end of a line its page broke. The last four are
+# made up.
+SAYS_MORE = [
+    "Upon completion of this course, students will be able to develop an understanding of the operation of a commercial "
+    "bookkeeping software package. Specifically, they should be able to:",
+    "Upon successful completion of the course, the student should be able to explain three of the following four ethical theories:",
+    "At the end of the course, a successful student will be able to describe the brief history of set painters.",
+    "By the end of the course students will be able to use advanced knowledge of vocabulary and grammar to accurately interpret "
+    "and analyze written sections in target language.",
+    "Students will be able to safely hang, circuit, focus stage lighting fixtures and operate a lighting system.",
+    "A student will be able to identify conventional drafting tools.", "Students will identify and evaluate antitrust legislation.",
+    "Students will demonstrate the mastery of higher level analytical skills:", "Students will be able to assist an attorney in:",
+    "Students will learn how to:", "Upon completion of this course the student will have the following skills:",
+    "The student will be able to solve real world problems of both a technical and artistic nature (PSLO 1,2,3):",
+    "Part 2: Analyze production and costs of the firm.", "Part 1: Evaluate ethical issues in statistical practice.",
+    "Part 2: Apply knowledge of development and major theoretical frameworks to child observations.",
+    "Part 2: Local Course Objectives", "Part 1: Objectives", "Part 2: Optional objectives/outcomes:", "Part 2 Lab:", "Part 1. Words",
+    "Part 2 (Honors Enhanced).", "Part 4: Reflection (300-400 words)", "Additional Course Objectives", "LAB OBJECTIVES",
+    "In addition to the objectives above, the 2-unit student will be able to:", "The 1-unit student will be able to:",
+    "Additional Course Objectives: " + AT_THE_END + ":", "CCN Required - " + AT_THE_END + ":",
+    "Upon successful completion of the first semester of this course, the student should be able to:",
+    "Working with material appropriate to this level, students will be able to:", "II BEHAVIORAL OBJECTIVES: The student will be able to:",
+    "At the advanced beginner level, the student will:", "student will be able to:", "course, the student will be able to :",
+    "Lab: Perform lifeguarding skills", "Lecture 1: Explain pump theory.", "Specification in welding", "Specification sheets",
+    "2 points - Meets.\xa0 Complete and correct method used.", "Effective listening and principles of constructive feedback.",
+    "Rubric", "Rubrics for a weld test", "Effective Fall 2018 menus and their costs", "Base Course: Course Objectives and the honors project"]
+
+
+# Colleges whose committed reads a check here files again: nine in ten of the rows, and each reason a line leaves for.
+FORM_COLLEGES = ("Shasta College", "Crafton Hills College", "Reedley College", "Santa Ana College", "Ventura College", "Madera College",
+                 "College of the Canyons", "Allan Hancock College", "Fresno City College", "Santiago Canyon College")
+
+
+def form_misses():
+    """The lines above that the rule gives another answer than the one written beside them."""
+    form = lambda line, kind: list(reader._headings.form_lines([line], OTHER_URL, kind).values())
+    want = [(line, "lead_in") for line, _ in LEAD_INS] + FORM_WORDS + [(line, None) for line in SAYS_MORE]
+    return [line for line, why in want for kind in ("slo", "objective") if form(line, kind) != [why] * bool(why)] + [
+        line for line, lead in LEAD_INS if reader._headings.lead_in(line) != (lead or line)] + [
+        line for line in ("Lab", "Lecture", "LAB:") if [form(line, "slo"), form(line, "objective")] != [["lecture_lab"], []]] + [
+        RUBRIC[0]] * (reader._headings.form_lines(["Weld a joint."] + RUBRIC, OTHER_URL, "slo") != dict.fromkeys(range(1, 6), "rubric"))
+
+
+@check("the outline form's own words leave either list with their reason, and a lead-in becomes the lead of a list that had none")
+def _():
+    weld, cut = "Weld a joint.", "Cut a plate."
+    assert not form_misses(), form_misses()[:5]
+
+    def row(slos, objs=(), lead=None, **more):
+        return reader.settle_lists({"outcomes": list(slos), "shape": "list", "maps_to": None, "lead": lead, "heading": "SLOs",
+                                    "objectives": list(objs), "objectives_lead": lead, "report": OTHER_URL, **more})
+    for line, lead in LEAD_INS:
+        got = row([line, weld, cut], [line, weld])
+        assert (got["outcomes"], got["lead"], got["objectives"], got["objectives_lead"]) == (
+            [weld, cut], lead or line, [weld], lead or line), (line, got)
+        assert got["page_words"] == {k: {"lead_in": [line]} for k in ("slo", "objective")}, got["page_words"]
+        assert got["fingerprint"] == reader.fingerprint([weld, cut]) and got["objectives_fingerprint"] == reader.fingerprint([weld])
+        assert row([line, weld], [line, weld], "You will:")["lead"] == "You will:", "a lead the row carries stays"
+    for line, why in FORM_WORDS:
+        got = row([line, weld], [line, weld])
+        assert got["outcomes"] == got["objectives"] == [weld] and got["shape"] == "paragraph", (line, got)
+        assert got["page_words"] == {k: {why: [line]} for k in ("slo", "objective")} and got["lead"] is None, (line, got)
+    # "Lecture" and "Lab" part a long objective list, and Madera's form goes on after its SLOs alone.
+    for line, url, why in (("Lab", OTHER_URL, "lecture_lab"), ("Lecture", OTHER_URL, "lecture_lab"), ("Specifications", MADERA_URL, "section")):
+        assert lists_after([weld, line], [weld, line], url) == ([weld], [weld, line], {"slo": {why: [line]}}), line
+    assert lists_after([weld, "Specifications"], (), OTHER_URL)[2] is None
+    # The first lead-in is the lead wherever it stands, and what each outcome maps to moves with it.
+    first, second = LEAD_INS[0][0], LEAD_INS[1][0]
+    got = row([weld, first, cut, second], maps_to=["ILO 1", None, "ILO 2", None])
+    assert (got["outcomes"], got["maps_to"], got["lead"]) == ([weld, cut], ["ILO 1", "ILO 2"], first), got
+    # A page that prints a list for each college: each list takes its own.
+    got = row([], shape="none", groups=[{"outcomes": [second, weld], "shape": "list", "maps_to": None, "lead": None},
+                                        {"outcomes": [cut], "shape": "paragraph", "maps_to": None, "lead": None}])
+    assert [(g["outcomes"], g["lead"], g["shape"]) for g in got["groups"]] == [([weld], second, "paragraph"), ([cut], None, "paragraph")], got
+    # A rubric leaves with the lines right under its name; the name or the lines by themselves stay.
+    assert lists_after([weld] + RUBRIC + [cut], (), OTHER_URL) == ([weld, cut], [], {"slo": {"rubric": RUBRIC}})
+    for lines in ([weld] + RUBRIC[1:], [weld, RUBRIC[0], cut], [weld, RUBRIC[0]]):
+        assert lists_after(lines, (), OTHER_URL)[2] is None, lines
+    # A list that holds nothing else is empty, with no lead over it, and its lines are named.
+    got = row([HELP_LINE, first], [first])
+    assert (got["outcomes"], got["shape"], got["lead"], got["objectives"], got["objectives_lead"]) == ([], "none", None, [], None), got
+    assert got["page_words"] == {"slo": {"help": [HELP_LINE], "lead_in": [first]}, "objective": {"lead_in": [first]}}, got["page_words"]
+
+
+@check("GUARD: an outcome that opens like a lead-in stays as printed, and so do a part with a name and a lead-in that says which lines follow")
+def _():
+    for url in (ELUMEN_URL, OTHER_URL, MADERA_URL, None):
+        for line in SAYS_MORE:
+            row = {"outcomes": [line], "shape": "paragraph", "maps_to": None, "objectives": [line, "Weld a joint."], "report": url}
+            assert reader.settle_lists(row) is row, (line, reader.settle_lists(row).get("page_words"))
+        # Among the form's words the same lines stay, in the same order.
+        among = [x for i, line in enumerate(SAYS_MORE) for x in (FORM_WORDS[i % len(FORM_WORDS)][0], LEAD_INS[i % len(LEAD_INS)][0], line)]
+        assert lists_after(among, among, url)[:2] == (SAYS_MORE, SAYS_MORE), url
+
+
+@check("GUARD: the lines above hold the rule: with one case taken out a form's word stays, and with an end left open an outcome leaves")
+def _():
+    headings, never = reader._headings, re.compile(r"(?!)")
+    wide = lambda p: re.compile(p.pattern + ".*", p.flags)
+    bent = [(name, never) for name in ("LEAD_IN", "PART_NUMBER", "BASE_COURSE", "TERM_OF_EFFECT", "LECTURE_LAB")] + [
+        (name, wide(getattr(headings, name))) for name in ("LEAD_IN", "PART_NUMBER", "BASE_COURSE", "TERM_OF_EFFECT", "LECTURE_LAB")] + [
+        ("HELP_TEXT", None), ("RUBRIC_NAME", None)]
+    for name, other in bent:
+        own = getattr(headings, name)
+        setattr(headings, name, other)
+        try:
+            assert form_misses(), "%s: no line above sees the change to %r" % (name, other)
+        finally:
+            setattr(headings, name, own)
+    assert not form_misses(), form_misses()[:5]
+
+
+@check("Shasta's help text and Crafton Hills' and Reedley's lead-ins leave their filed lists, and every other line stays as printed")
+def _():
+    from collections import Counter
+    n, leads = Counter(), Counter()
+    for folder, run in (("shasta", "43168135589"), ("shasta", "49236150006"), ("craftonhills", "44509906805"),
+                        ("craftonhills", "52067593461"), ("reedley", "47617130972")):
+        for r in filed_rows(folder, run):
+            got = reader.settle_lists(r)
+            for kind, items, lead in (("slo", "outcomes", "lead"), ("objective", "objectives", "objectives_lead")):
+                words = (got.get("page_words") or {}).get(kind) or {}
+                gone = [x for lines in words.values() for x in lines]
+                n.update((folder, kind, why) for why in words)
+                # Four Reedley outcomes lose the number printed before them too (S880).
+                labels = "labels_off" in got and kind == "slo"
+                assert labels or got[items] == [x for x in r[items] if x not in gone], (r["code"], kind)
+                assert Counter(gone) == Counter(r[items]) - Counter(got[items]) or labels, (r["code"], kind)
+                assert got[items] or not r[items], (r["code"], "a list is left empty")
+                if got[lead] != r[lead]:
+                    assert r[lead] is None and got[lead] == words["lead_in"][0], (r["code"], got[lead])
+                    leads[folder, kind] += 1
+    assert n == {("shasta", "slo", "help"): 867, ("shasta", "slo", "lead_in"): 2, ("shasta", "slo", "rubric"): 3,
+                 ("craftonhills", "slo", "lead_in"): 541, ("craftonhills", "slo", "base_course"): 14,
+                 ("craftonhills", "objective", "lead_in"): 559, ("craftonhills", "objective", "base_course"): 27,
+                 ("reedley", "objective", "lead_in"): 722}, n
+    assert leads == {("shasta", "slo"): 2, ("craftonhills", "slo"): 541, ("craftonhills", "objective"): 559, ("reedley", "objective"): 722}, leads
+
+
+@check("the load files a list without the form's words, a lead-in as its lead, and prints each count; an outside read and an untitled group too")
+def _():
+    import tempfile
+    load = module("load_form_words", "kb", "_course_outcomes_load.py")
+    weld, cut, lead = "Weld a joint.", "Cut a plate.", LEAD_INS[0][0]
+
+    def page(code, slos, objs, **more):
+        return {"code": code, "status": 200, "report": ELUMEN_URL.replace("weld1", code.replace(" ", "").lower()),
+                "named_by": ["mission"], "shape": "list" if len(slos) > 1 else "paragraph" if slos else "none",
+                "heading": "Learning Outcomes", "lead": None, "outcomes": slos, "maps_to": None,
+                "fingerprint": load.fingerprint(slos) if slos else None, "objectives": objs,
+                "objectives_heading": "Course Objectives", "objectives_lead": None,
+                "objectives_fingerprint": load.fingerprint(objs) if objs else None, **more}
+
+    def rows_of(rows, host=""):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"run": "20261230000001", "collects": ["slo", "objective"], "rows": rows}, f)
+        try:
+            return load.rows_from([f.name], host)
+        finally:
+            os.unlink(f.name)
+    pages = [page("WELD 1", [HELP_LINE, weld, cut], [lead, weld]), page("WELD 2", [lead, weld], [lead, cut], objectives_lead="You will:"),
+             page("WELD 3", ["PART 2:", weld], ["Part 1:", weld, "Part 2:", cut]), page("WELD 4", [HELP_LINE], [weld])]
+    got, skipped = rows_of(pages)
+    assert {(r["course_code"], r["kind"]): (r["outcomes"], r["lead"], r["shape"]) for r in got} == {
+        ("WELD 1", "slo"): ([weld, cut], None, "list"), ("WELD 1", "objective"): ([weld], lead, "paragraph"),
+        ("WELD 2", "slo"): ([weld], lead, "paragraph"), ("WELD 2", "objective"): ([cut], "You will:", "paragraph"),
+        ("WELD 3", "slo"): ([weld], None, "paragraph"), ("WELD 3", "objective"): ([weld, cut], None, "list"),
+        ("WELD 4", "objective"): ([weld], None, "paragraph")}, got
+    assert all(r["fingerprint"] == load.fingerprint(r["outcomes"]) and "page_words" not in r for r in got), got
+    assert {k[1:]: v for k, v in load.PAGE_WORDS.items()} == {
+        ("slo", "help"): [1, 1], ("slo", "lead_in"): [1, 1], ("objective", "lead_in"): [2, 2], ("slo", "part"): [1, 1],
+        ("objective", "part"): [1, 2]}, load.PAGE_WORDS
+    said = "\n".join(load.page_word_lines())
+    assert "Mission College: 2 line(s) from 2 objective list(s): a lead-in, kept as the list's lead where it had none" in said, said
+    assert "Mission College: 1 line(s) from 1 SLO list(s): the form's help text" in said, said
+    assert [s["course_code"] for s in skipped] == ["WELD 4"] and "only the page's own words (Broader than" in skipped[0]["why"], skipped
+    # A row the reader settled itself loads the same way.
+    assert rows_of([reader.settle_lists(p) for p in pages])[0] == got
+    # An untitled district report files its groups as one list, under the first group's lead (Saddleback's report 198).
+    group = lambda *lines: {"group": None, "outcomes": list(lines), "lead": None, "heading": None, "maps_to": None, "shape": "list",
+                            "fingerprint": load.fingerprint(list(lines))}
+    row = page("WELD 5", [], [], shape="groups", groups=[group(lead, weld), group(cut)], named_by=["saddleback"],
+               report="https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9?entityType=Course&reportId=198")
+    assert load.untitled_groups("saddleback", row), "the report no longer reads as untitled"
+    got, _skipped = rows_of([row], "saddleback")
+    assert [(r["outcomes"], r["lead"]) for r in got] == [([weld, cut], lead)], got
+
+
+@check("the form-words migration, its undo and its receipt agree line by line, and the load files the same rows from the committed reads")
+def _():
+    fix = module("form_words_fix", "kb", "_outcome_form_words_fix.py")
+    rec, up, undo = json.loads(fix.read(fix.RECEIPT)), fix.read(fix.FORWARD), fix.read(fix.UNDO)
+    assert not fix.problems(rec, up, undo), fix.problems(rec, up, undo)[:3]
+    assert rec["rows"] == {"updated": len(rec["updated"]), "given_a_lead": sum(1 for e in rec["updated"] if e["lead"])}, rec["rows"]
+    for text in (up, undo):
+        assert text.startswith("-- declared-rows: public.course_outcomes %d\n" % len(rec["updated"])), text[:80]
+        assert len(text.encode()) < 475000, len(text.encode())   # the largest the runner has applied is 474,994 bytes
+        assert "All %d or nothing is written" % len(rec["updated"]) in text and not re.search(r"^\s*(begin|commit)\b", text, re.I | re.M)
+    # Every line that left is one the receipt names once, with the times it left, and an undo puts each back.
+    from collections import Counter
+    times = Counter(n for e in rec["updated"] for n in e["lines"])
+    assert times == {x["n"]: x["times"] for x in rec["lines"]} and len({x["line"] for x in rec["lines"]}) == len(rec["lines"])
+    # The check itself fails on a changed place, a changed fingerprint, a lead that is not the lead-in's and a changed file.
+    for bend in (lambda r: r["updated"][0]["places"].append(9), lambda r: r["updated"][5].update(to="0" * 32),
+                 lambda r: next(x for x in r["lines"] if x["why"] == "lead_in").update(lead="You will:"),
+                 lambda r: r["updated"][0].update(lead=None if r["updated"][0]["lead"] else 2)):
+        bent = json.loads(json.dumps(rec))
+        bend(bent)
+        assert fix.problems(bent, up, undo), bent["updated"][0]
+    assert fix.problems(rec, up.replace("the", "a", 1), undo) == ["%s is not what the receipt gives" % fix.FORWARD]
+    assert fix.problems(rec, up, undo.replace("the", "a", 1)) == ["%s is not what the receipt gives" % fix.UNDO]
+    if "applied" not in rec:   # after the apply the receipt is a record, and the rule may grow
+        bent = json.loads(json.dumps(rec))
+        bent["lines"][0]["line"] = "Weld a joint."
+        assert "row %d loses a line the rule keeps" % next(e["id"] for e in rec["updated"] if 1 in e["lines"]) in fix.problems(bent, up, undo)
+        # The largest and the most mixed colleges here; --check reads the committed reads of all 40.
+        some = {c: fix.FOLDERS[c] for c in FORM_COLLEGES}
+        compared, differs = fix.load_problems(rec, some)
+        assert not differs and compared == sum(1 for e in rec["updated"] if e["college"] in some) > 2500, (compared, differs[:3])
+        bent = json.loads(json.dumps(rec))
+        e = next(e for e in bent["updated"] if e["college"] == "Shasta College")
+        e["places"] = [p + 1 for p in e["places"]]
+        assert fix.load_problems(bent, {"Shasta College": fix.FOLDERS["Shasta College"]})[1], "a changed place is not seen"
+
+
+@check("the form-words plan names each line once and each row's places, and stops at a case its SQL has no answer for")
+def _():
+    fix = module("form_words_plan", "kb", "_outcome_form_words_fix.py")
+    weld, cut, lead = "Weld a joint.", "Cut a plate.", LEAD_INS[0][0]
+    marked = "Part 1 - " + AT_THE_END + ":"
+
+    def row(i, code, lines, kind="slo", **more):
+        return {**dict.fromkeys(fix.COLUMNS), "id": i, "college": "Mission College", "course_code": code, "outcomes": lines,
+                "shape": fix.shape(lines), "fingerprint": reader.fingerprint(lines), "kind": kind, "read_run": 1,
+                "source_url": ELUMEN_URL + code, **more}
+    p = fix.plan([row(5, "A", [HELP_LINE, weld, cut]), row(4, "B", [lead, weld], "objective"), row(3, "C", [weld, cut]),
+                  row(2, "D", ["Part 1:", marked, weld, lead]), row(1, "E", [lead, weld], lead="You will:")])
+    assert [(x["n"], x["why"], x["times"], x["line"], x.get("lead")) for x in p["lines"]] == [
+        (1, "help", 1, HELP_LINE, None), (2, "lead_in", 3, lead, lead), (3, "lead_in", 1, marked, AT_THE_END + ":"),
+        (4, "part", 1, "Part 1:", None)], p["lines"]
+    assert [(e["id"], e["places"], e["lines"], e["lead"], e["shape"]) for e in p["updated"]] == [
+        (1, [0], [2], None, ["list", "paragraph"]), (2, [0, 1, 3], [4, 3, 2], 3, ["list", "paragraph"]),
+        (4, [0], [2], 2, ["list", "paragraph"]), (5, [0], [1], None, ["list", "list"])], p["updated"]
+    assert p["updated"][3]["to"] == reader.fingerprint([weld, cut]) and p["updated"][3]["from"] == reader.fingerprint([HELP_LINE, weld, cut])
+    for rows, why in (([row(1, "A", [HELP_LINE])], "holds nothing but the form's own words"),
+                      ([row(1, "A", [HELP_LINE, weld], maps_to=[None, "ILO 1"])], "says what each outcome maps to"),
+                      ([row(1, "A", [HELP_LINE, weld], fingerprint="0" * 32)], "is not the list its fingerprint names"),
+                      ([row(1, "A", [HELP_LINE, weld], shape="paragraph")], "names another shape than its list has"),
+                      ([row(1, "A", [HELP_LINE, "SLO 1: Weld a joint."])], "changes in a way the places do not give")):
+        try:
+            fix.plan(rows)
+        except SystemExit as e:
+            assert str(e).endswith("(slo): the list " + why), (str(e), why)
             continue
         raise AssertionError("the plan went on: %s" % rows)
 

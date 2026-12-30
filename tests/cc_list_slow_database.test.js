@@ -28,6 +28,7 @@ const ROWS = ["Welding Technology", "Culinary Arts"].map((t, i) => ({ college: "
   };
   const list = () => [...d.querySelectorAll("[data-ccol-root] tbody tr")].map(txt).join(" ");
   const root = () => d.querySelector("[data-ccol-root]"), says = () => txt(root()), again = () => d.getElementById("ccol-again");
+  const part = () => txt(d.querySelector('[data-ccol-root] [data-part="program_plos"]'));
   const words = () => [...d.querySelectorAll("[data-ccol-root] .ccol-tools button")].map(txt);
   const until = async (f, ms) => { for (let t = 0; t < ms && !f(); t += 40) await M.settle(40); return f(); };
 
@@ -45,7 +46,7 @@ const ROWS = ["Welding Technology", "Culinary Arts"].map((t, i) => ({ college: "
   check("Try again says it is reading, and stops offering itself", /Reading this list/.test(says()) && !again(), says().slice(0, 300));
   await until(() => /Welding Technology/.test(says()), 4000);
   check("⭐ a slow answer inside the limit is kept", asks > before && /Welding Technology/.test(says()) && /Culinary Arts/.test(says()) && !again(), says().slice(0, 500));
-  check("⭐ and the count is there once the list is", words().some((x) => /^All \(\d+\)$/.test(x) && x !== "All (0)"), words());
+  check("⭐ and the count is there once the list is", /^Local program PLOs \([1-9]\d*\)$/.test(part()), part());
 
   check("⭐ with no failure line left", !/did not answer|could not be read|took too long/.test(says()), says().slice(0, 500));
 

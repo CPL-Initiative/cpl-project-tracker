@@ -483,6 +483,17 @@ async function seedWay(page, theme, what) {
   await page.waitForTimeout(400);
 }
 
+/* The classes near a college that lead to a certification its pathway gives credit for (cpl_pathways_school.js), on the
+   pathway's Before college stop, from the site's own files. */
+const CPLPW_CLASSES = cplpwCollege("San Diego Miramar College", "record/05100/before/public");
+async function seedClasses(page, theme) {
+  await cplpwAt(page, CPLPW_CLASSES);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, "ul.cplpy-near li");
+  await closeGreeting(page);
+  await page.waitForTimeout(400);
+}
+
 /* A course beside its program's page, Get credit below it, and the list to take along (cpl_pathways_course.js,
    cpl_pathways_list.js), each at its own address on the Cerritos record. The sweep reads no table, so the course's outcomes
    and the colleges on its shared ID are answered here, in the live reads' shape. ticked: the word that opens the part from
@@ -1503,13 +1514,19 @@ async function seedCommonsOutcomes(page, theme, tab) {
   const plo = (n, title, said) => ({ college: "Example College", program_title: title, award: "A.S. Degree", control_number: n, plos: said, record: { program: { outcomes: said } } });
   const rows = { course_outcomes: [slo(1, "WELD 100", "Welding Fundamentals", ["Identify the parts of a welding circuit.", "Lay a flat bead to a stated standard."]), slo(2, "ENGL C1000", "Academic Reading and Writing", ["Support a claim with evidence from a text."])],
     program_requirement_records: [plo("00001", "Welding Technology", ["Read a shop drawing and build the part it shows.", "Work safely in a shop."]), Object.assign(plo("00002", "Automotive Technology", ["Find and repair a fault in a brake system."]), { plo_flag: "outcomes_set_by_the_department" })] };
-  await page.route(/supabase\.co\/rest\/v1\/(course_outcomes|program_requirement_records)/, (r) => { const L = rows[/v1\/(\w+)/.exec(r.request().url())[1]], from = Number(/offset=(\d+)/.exec(r.request().url())?.[1] || (/^(\d+)-/.exec(r.request().headers().range || "") || [])[1] || 0);
+  // The unique lists' table, a statement of many courses first: its count's names and "Show more" both draw. A read of one statement's ids answers with them.
+  const many = Array.from({ length: 130 }, (_, i) => slo(i + 1, "WELD " + (100 + i), "Welding Fundamentals", [])), first = (x) => (x.course_code ? [x.course_code, x.course_title, x.college] : [x.program_title, x.award, x.college]);
+  const once = (kind, key, statement, L) => ({ kind, statement_key: key, statement, used_in: L.length, colleges: 1, first_names: L.slice(0, 8).map(first), used_ids: L.map((x) => (x.id ? x.id : [x.college, x.control_number])) });
+  rows.outcome_statements = tab === "plos" ? [once("plo", "p1", "Work safely in a shop.", rows.program_requirement_records), once("plo", "p2", "Find and repair a fault in a brake system.", rows.program_requirement_records.slice(1))]
+    : [once("slo", "s1", "Identify the parts of a welding circuit.", many), once("slo", "s2", "Support a claim with evidence from a text, and answer the strongest reading of the other side.", rows.course_outcomes.slice(1))];
+  await page.route(/supabase\.co\/rest\/v1\/(course_outcomes|program_requirement_records|outcome_statements)/, (r) => { const named = /[?&]id=in\.\(([^)]*)/.exec(decodeURIComponent(r.request().url())), L = named ? many.filter((x) => named[1].split(",").includes(String(x.id))) : rows[/v1\/(\w+)/.exec(r.request().url())[1]], from = Number(/offset=(\d+)/.exec(r.request().url())?.[1] || (/^(\d+)-/.exec(r.request().headers().range || "") || [])[1] || 0);
     const out = from ? [] : L; return r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "content-range", "content-range": (out.length ? "0-" + (out.length - 1) : "*") + "/" + L.length }, body: JSON.stringify(out) }); });
   await seedCommonsLists(page, theme);
   await page.evaluate((t) => { location.hash = "commons/lists/" + t; }, tab);
   await page.waitForFunction((t) => { const c = document.querySelector('#commons-root [data-part][aria-pressed="true"], #commons-root [data-part][aria-selected="true"], #commons-root [data-part].is-on'); return !!c && !!document.querySelector("#commons-root .ccol-table tbody tr td") && location.hash.indexOf(t) > 0; }, tab, { timeout: 60000 });
   await page.evaluate(() => { const r = document.querySelector("#commons-root .ccol-table tbody tr"); if (r) r.click(); });
   await page.waitForTimeout(900);
+  if (tab === "slos" || tab === "plos") await page.evaluate(() => { const b = document.querySelector("#commons-root [data-count]"); if (b) b.focus({ preventScroll: true }); });   // the names on focus
 }
 
 // The canonical lists' own tools (Sam, 2026-12-24): every list's key numbers open and one list hidden, then the AI Assist
@@ -3654,6 +3671,14 @@ module.exports = {
     title: "A request's evidence (public)",
     seed: (page) => page.waitForSelector("#ev-rows-h", { timeout: 20000 }),
   },
+  // a pair the model scored: a number on every row and no written reason beside it
+  "public-adopt-evidence-scored": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=ServSafe%20Food%20Protection%20Manager%20Certification&college=Riverside%20City%20College&course=CUL%2050",
+    title: "A request's evidence (public), scored by the model",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector(".ev-meter", { timeout: 20000 }),
+  },
   "public-adopt-evidence-dark": {
     file: "library/adopt/evidence/index.html",
     query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
@@ -4646,6 +4671,22 @@ module.exports = {
     seed: (page) => seedCommonsOutcomes(page, "light", "slos"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "commons-lists-unique-slos-dark": {
+    file: "index.html",
+    title: "College Collections: the SLO card, by statement, dark",
+    routes: [{ hash: "commons/lists/slos", name: "lists-unique-slos-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "dark", "slos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-unique-plos": {
+    file: "index.html",
+    title: "College Collections: the PLO card, by statement",
+    routes: [{ hash: "commons/lists/plos", name: "lists-unique-plos" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "light", "plos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "commons-lists-plos-dark": {
     file: "index.html",
     title: "College Collections: the PLO card, by program, dark",
@@ -5462,6 +5503,22 @@ module.exports = {
     routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/career/public"), name: "way-career-dark" }],
     widths: [390, 1440],
     seed: (page) => seedWay(page, "dark", "career"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-classes": {
+    file: "index.html",
+    title: "CPL Pathways: the classes near a college that lead to a certification",
+    routes: [{ hash: CPLPW_CLASSES, name: "way-classes" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedClasses(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-classes-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the classes near a college that lead to a certification, dark",
+    routes: [{ hash: CPLPW_CLASSES, name: "way-classes-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedClasses(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-program": {

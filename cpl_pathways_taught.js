@@ -159,6 +159,21 @@
     return out;
   }
 
+  /* Where a group of the Adult Ed page opens, given its titles in the list and how many colleges give credit for each (n):
+     { cred }, the credential it is tied to, or the one that leads the rest two to one; else { words }, the list searched for
+     the words its credentials share (ASE, OSHA 30); and where they share none, the one most colleges give credit for. own
+     says it stands in the list under its own name. Null for a group that names no one certification. */
+  function opensAt(name, titles, n, own) {
+    var tied = titles.slice().sort(function (a, b) { return n[b] - n[a]; }), each, said;
+    if (!tied.length) return own ? { cred: name } : null;
+    if (tied.length > 1 && n[tied[0]] < 2 * n[tied[1]]) {
+      each = tied.map(words);
+      said = uniq((tied[0].match(/[A-Za-z0-9+&]+/g) || []).filter(function (w) { return !SMALL.test(w) && each.every(function (e) { return e.indexOf(one(w.toLowerCase())) >= 0; }); }));
+      if (said.length) return { words: said.join(" ") };
+    }
+    return { cred: tied[0] };
+  }
+
   /* ── The file, and what the list holds of it ── */
   var reading = null, core = null, made = null;
   function read() {
@@ -218,8 +233,13 @@
       });
     });
     Object.keys(rows).forEach(function (t) { delete tally(rows[t]).had; });
+    function page(name) {
+      var f = core.fams.filter(function (x) { return x.name === name; })[0], n = {};
+      D.credentials.forEach(function (c) { n[c.t] = (c.a || []).length; });
+      return f ? opensAt(name, ties[f.id], n, asks.some(function (c) { return c.t === name; })) : null;
+    }
     ensureCss();
-    return (made = { D: D, rows: rows, asks: asks, rest: rest, region: function (c) { return regions[collegeKey(c)] || ""; },
+    return (made = { D: D, rows: rows, asks: asks, rest: rest, page: page, region: function (c) { return regions[collegeKey(c)] || ""; },
       label: label, sum: sum, passes: passes, cell: cell, under: under, panel: panel, request: request, foot: foot });
   }
   /* A certification no college gives credit for: its row, and what a request for it names. The Credential Catalog's own
@@ -347,5 +367,5 @@
     ].join("\n") }));
   }
 
-  window.CPL_PATHWAYS_TAUGHT = { read: read, of: of, join: join };
+  window.CPL_PATHWAYS_TAUGHT = { read: read, of: of, join: join, opensAt: opensAt };
 })();

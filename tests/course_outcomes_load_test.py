@@ -344,9 +344,10 @@ def _():
         assert load.LABEL_CLEANED["rows"] == 0 and load.LABEL_CLEANED["placeholder"] == 0, load.LABEL_CLEANED
     # The full read, pinned after the clean (S713, the second reader on 51bee0ca): a regression in any case fails here.
     # Since S880 the shared rule for an empty field's mark takes 7 of the 8 placeholders first ("None" and "N/A", each
-    # the whole of its list); the rows the read files did not change.
+    # the whole of its list), and since S881 the rule for a part's number takes 24 of the 26 Part lines first (the other
+    # two carry an objective); the rows the read files did not change.
     rows, skipped = load.rows_from(LAN_READ, "lan")
-    assert load.LABEL_CLEANED == {"colon": 233, "scans": 284, "part": 26, "placeholder": 1, "note": 12, "rows": 0}, \
+    assert load.LABEL_CLEANED == {"colon": 233, "scans": 284, "part": 2, "placeholder": 1, "note": 12, "rows": 0}, \
         load.LABEL_CLEANED
     assert load.DROPPED == {"lines": 9, "rows": 0}, load.DROPPED
     per = {}
@@ -363,9 +364,9 @@ def _():
     assert not [o for o in items if re.search(r"won['’]?t (allow )?delete|duplicate to be removed", o, re.I)]
 
 
-@check("CONTROL: the same filed lines at a host LABEL_CLEAN_HOSTS does not name load exactly as filed, SCANS, Part "
-       "headings and ': ' alike, and the filed read's own fingerprints stand; a list that says only None loads at no "
-       "host (the shared rule, S880)")
+@check("CONTROL: the same filed lines at a host LABEL_CLEAN_HOSTS does not name load exactly as filed, SCANS, labeled "
+       "Part lines and ': ' alike, and the filed read's own fingerprints stand; a list that says only None, and a line "
+       "that says only 'Part 2', load at no host (the shared rule, S880 and S881)")
 def _():
     assert load.LABEL_CLEAN_HOSTS == {"lan"}
     head, picked = lan_rows()
@@ -375,8 +376,11 @@ def _():
         rows, skipped = load.rows_from([path], "cabrillo")
         by = {(r["course_code"], r["kind"]): r for r in rows}
         for r in picked:
-            assert by[(r["code"], "objective")]["outcomes"] == r["objectives"], r["code"]
-            assert by[(r["code"], "objective")]["fingerprint"] == r["objectives_fingerprint"], r["code"]
+            lines = [x for x in r["objectives"] if x not in ("Part 2", "Part 2:")]
+            assert (lines != r["objectives"]) == (r["code"] in ("ARTH C1100", "COMM C1004")), r["code"]
+            assert by[(r["code"], "objective")]["outcomes"] == lines, r["code"]
+            assert by[(r["code"], "objective")]["fingerprint"] == (
+                r["objectives_fingerprint"] if lines == r["objectives"] else load.fingerprint(lines)), r["code"]
             assert r["outcomes"] == ["None"] or by[(r["code"], "slo")]["outcomes"] == r["outcomes"], r["code"]
         assert ("HIST 056", "slo") not in by and [s["course_code"] for s in skipped] == ["HIST 056"], skipped
         assert load.LABEL_CLEANED == {"colon": 0, "scans": 0, "part": 0, "placeholder": 0, "note": 0, "rows": 0}

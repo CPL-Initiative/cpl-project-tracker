@@ -678,6 +678,20 @@ function pick(d, id, key, on) {
   ln = await load(named({ credential: "Cardiology", issuer: "American Board of Internal Medicine", college: "Alpha College" }), { more: GRAD });
   await tick(60);
   check("an older link to it opens the same words, and nothing is sent", opened(ln).open && opened(ln).h === "Cardiology" && !opened(ln).form && /doctor’s license first/.test(ln.d.getElementById("pn-body").textContent) && ln.posts.length === 0);
+  // The way to the credential's own page on CPL Pathways (Sam, 2026-12-30: "pick the best features from each view"): a settled
+  // credential has one there, for the one college chosen; a credential no list has settled has none, so it offers no link.
+  {
+    const way = (x) => Array.from(x.d.querySelectorAll('#pn-body a[href*="#cpl-pathways/"]')).map((e) => [e.getAttribute("href"), e.target, e.textContent].join(" | "));
+    const first = DATA.credentials[0], home = DATA.colleges[first.a.length ? first.a[0][0] : 0][0];
+    const one = await load("?credential=" + encodeURIComponent(first.t) + "&issuer=" + encodeURIComponent(first.i)), of = await load("?credential=" + encodeURIComponent(first.t) + "&issuer=" + encodeURIComponent(first.i) + "&college=" + encodeURIComponent(home));
+    await tick(60);
+    check("⭐ a settled credential leads to its own page on CPL Pathways, for the college chosen, in the whole window",
+      way(one).join() === "../../index.html#cpl-pathways/credential/" + encodeURIComponent(first.t) + " | _top | Degree route for " + first.t
+      && way(of).join() === "../../index.html#cpl-pathways/college/" + encodeURIComponent(home) + "/credential/" + encodeURIComponent(first.t) + " | _top | Degree route for " + first.t, [way(one), way(of)]);
+    const bare = await load(named({ credential: "Cardiology", issuer: "American Board of Internal Medicine", college: "Alpha College" }), { more: GRAD });
+    await tick(60);
+    check("⭐ a credential with no page there offers no such link", opened(bare).open && !way(bare).length, way(bare));
+  }
   const AJS = JS;
   check("the Library's story hero cycles here too: no stock slide, the shared component loaded first, the stories read from the story view",
     !/class="hero-slide[ "]/.test(PAGE) && /<div class="hero-slides" id="ad-hero-slides" aria-hidden="true"><\/div>/.test(PAGE) && /id="ad-hero-pause"/.test(PAGE)

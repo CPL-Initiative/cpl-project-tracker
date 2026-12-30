@@ -89,6 +89,13 @@
     if (x.lk === "broken") return '<span class="lk-broken">Issuer’s page not found' + (x.lc ? " on " + esc(x.lc) : "") + "</span>";
     return "<a" + (cls ? ' class="' + cls + '"' : "") + ' href="' + esc(x.u) + '" target="_blank" rel="noopener">Issuer’s page</a>';
   }
+  // A settled credential's own page on CPL Pathways: the classes toward it, the credit and the degree, for the college in
+  // hand. The rest of this list has no page there. The whole window follows it, so a bar it was opened in closes with it.
+  function degreeRoute(c, at) {
+    var one = Object.keys(state.sc || {}), i = at != null ? at : one.length === 1 ? one[0] : null;
+    return D.credentials.indexOf(c) < 0 ? "" : '<a href="../../index.html#cpl-pathways/' + (i == null ? "" : "college/" + encodeURIComponent(D.colleges[i][0]) + "/")
+      + "credential/" + encodeURIComponent(c.t) + '" target="_top">Degree route<span class="sr-only"> for ' + esc(c.t) + "</span></a>";
+  }
   function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
   function units(u) { u = Number(u || 0); return (Math.round(u * 10) / 10).toString(); }
   function unitWords(u) { u = units(u); return u + (u === "1" ? " unit" : " units"); }
@@ -1092,11 +1099,11 @@
     var c = R[ci], sc = state.sc, p = $("ad-panel");
     if (state.link && state.link.on !== c) unlink();
     state.sel = at != null ? [ci, at] : null;
-    var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", ");
+    var types = (c.y || []).map(function (i) { return D.types[i]; }).join(", "), ways = [degreeRoute(c, at), issuerPage(c)].filter(Boolean);
     var html = "<h2>" + esc(c.t) + '</h2><p class="meta">' + esc([c.i, types || c.k, groupLabel(D, groupKey(c))].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill ' + (c.std === "harvested" ? "harv" : c.std === "awarded" ? "here" : "std") + '">' + esc(STD[stdOf(c, sc)]) + "</span>" + badgeBtns(c, false) + "</div>"
       + (c.std !== "awarded" && evidence(c, true) ? '<p class="ev">' + esc(evidence(c, true)) + "</p>" : "")
-      + (c.u ? '<p class="lines">' + issuerPage(c) + "</p>" : "");
+      + (ways.length ? '<p class="lines">' + ways.join(" · ") + "</p>" : "");
     html += skillsBlock(c);
     if (at != null) {
       var cell = cellOf(c, at), who = D.colleges[at][0];

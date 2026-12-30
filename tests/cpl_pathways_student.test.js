@@ -257,7 +257,16 @@ const LISTS = [
   p.w.close();
   p = await fire(ON);
   await p.ask("I have a zebra card and want to stay at norco"); await p.settle(); await p.settle();
-  check("⭐ (i) where no program holds its course, the credential's own page opens", p.at() === "#cpl-pathways/college/Norco%20College/search/zebra", p.at());
+  check("⭐ (i) where no program holds its course, the credential's own page opens", p.at() === "#cpl-pathways/college/Norco%20College/credential/Zebra%20Card", [p.at(), p.line()]);
+  const own = p.at(), steps = p.w.history.length;
+  await p.ask("I have a zebra card"); await p.settle(); await p.settle();
+  check("(i) said again there, it is answered in place", p.at() === own && p.w.history.length === steps, [p.at(), p.w.history.length, steps, p.line()]);
+  p.w.close();
+  p = await fire("#cpl-pathways/search/firefighter%201");
+  await p.ask("I also have a zebra card"); await p.settle(); await p.settle();
+  check("⭐ (i) with no college named, the credential's page for the whole state opens, and her line offers no second way to it", p.at() === "#cpl-pathways/credential/Zebra%20Card" && !/See where/.test(p.line()), [p.at(), p.line()]);
+  await p.ask("I also have something nobody lists"); await p.settle(); await p.settle();
+  check("(i) words that name no credential leave the page alone", p.at() === "#cpl-pathways/credential/Zebra%20Card", p.at());
   p.w.close();
   let land; p = await fire(ON, new Promise((r) => { land = r; }));
   await p.ask(SAID); await p.press("CPL Pathways"); const home = p.at(); land(); await p.settle(); await p.settle();
