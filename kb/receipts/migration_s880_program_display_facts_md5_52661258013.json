@@ -17,5 +17,22 @@
  "status": 201,
  "response": "[{\"migration\":\"program display facts md5\",\"triggers\":1}]",
  "ledger_status": 201,
- "ledger_response": "[]"
+ "ledger_response": "[]",
+ "live_read": {
+  "at": "2026-12-30T02:17:22Z",
+  "column": "display_facts_md5 stands on public.program_requirement_records",
+  "trigger": "program_requirement_records_facts_md5 stands on it",
+  "first_run": {
+   "run": "52661594501",
+   "scope": "Diablo Valley College",
+   "rows": 242,
+   "fingerprints_filled": 242,
+   "planned": 1,
+   "written": 1,
+   "errors": 0,
+   "read_at": "2026-12-30T02:21:27Z",
+   "rows_with_a_fingerprint": 242,
+   "note": "the step before it would have written all 242 rows again"
+  }
+ }
 }
