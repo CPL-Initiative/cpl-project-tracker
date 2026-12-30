@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 683 (Dec 30, 03:24Z)
+
+- **`main` is red by the same check, and the cause is good news:** Allan Hancock College, the first in the list, has **no program left to pass** (223 programs, gap 0, since round 15's load), so it has no list file and the page says *No program list on file.* where it should say that the count does not list that program. **The fix** (`commons_data.js` lines 1380 to 1386, branch `claude/complete-college-program-words-s880`, worktree `verify`, label `fixes-main`): a college on the live basis with a gap of 0 and no list file gets the live sentence; `tests/commons_data_controls.test.js` *bases 5* then checks one college with a list and one with none left. #5819 waits for it (its `test` runs again on the new `main`: the merge workflow does that for a cleared pull request that failed behind `main`).
+
 ## NEWEST STATE, 682 (Dec 30, 03:21Z)
 
 - **The whole display run goes well:** 4,501 fingerprints at 03:10Z, 12,082 at 03:17Z, 16,728 at 03:21Z, one active session each time.
