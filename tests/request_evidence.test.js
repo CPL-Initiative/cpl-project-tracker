@@ -177,12 +177,12 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   /* E. What cannot be read */
   for (const [name, no] of [["the Catalog's join", /adopt_ai/], ["the Catalog's cards", /adopt_data/], ["the rest of the Catalog's cards", /adopt_more/], ["the comparison's own file", /shards/]]) {
     p = await open(q("CompTIA SecurityX", "CompTIA"), { no });
-    check("⭐ E " + name + " unread: the page says so and claims nothing", txt(p.body) === "The comparison could not be read just now.Try again in a moment." && txt(p.d.querySelector("h1")) === "Credit for a certification in a course", txt(p.body).slice(0, 160));
+    check("⭐ E " + name + " unread: the page says so and claims nothing", txt(p.body) === "The comparison did not load.Try again in a moment." && txt(p.d.querySelector("h1")) === "Credit for a certification in a course", txt(p.body).slice(0, 160));
   }
   p = await open(q("CompTIA SecurityX", "CompTIA"), { no: /course_outcomes/ });
   check("⭐ E the outcomes unread: no quote is placed in a part we do not hold, and none is added", quotes(p.d.querySelector(".ev-tbl")).every((x) => ["", "Description", "Assignment"].includes(x.part)) && !/this page adds|college’s own words/.test(txt(p.body)) && rowsOf(p.d).length === 10, [...new Set(quotes(p.d.querySelector(".ev-tbl")).map((x) => x.part))].join());
   p = await open(q("Certified Ethical Hacker (CEH)", "EC-Council"), { no: /course_outcomes|credential_skills/ });
-  check("E both lists unread: said as unread, never as not collected", /The issuer’s skills could not be read just now\./.test(txt(p.body)) && /The course’s outcomes could not be read just now\./.test(txt(p.body)) && !/not collected|have been found/.test(txt(p.body)), txt(p.body).slice(0, 300));
+  check("E both lists unread: said as unread, never as not collected", /The issuer’s skills did not load\./.test(txt(p.body)) && /The course’s outcomes did not load\./.test(txt(p.body)) && !/not collected|have been found/.test(txt(p.body)), txt(p.body).slice(0, 300));
   p = await open(q("CompTIA SecurityX", "CompTIA"), { no: /ratings/ });
   const plain = rowsOf(p.d).map((r) => PARTS.indexOf(quotes(r.querySelectorAll("td")[1])[0].part));
   check("⭐ E the ratings unread: the quotes stand, what the course asks for first, without a confidence", rowsOf(p.d).length === 10 && !p.d.querySelector(".ev-meter, .ev-c") && plain[0] === 0 && plain.every((n, i) => !i || n >= plain[i - 1]), plain.join());

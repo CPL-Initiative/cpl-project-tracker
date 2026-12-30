@@ -889,7 +889,7 @@
         if (there) linkedRequest(p);  // the block grew under a reader who has not moved: the request's own heading comes to the top
       });
     }
-    function show() { loadEvidence().then(draw).catch(function () { $("pn-see-mini").innerHTML = '<p class="lines">The comparison could not be read just now.</p>'; }); }
+    function show() { loadEvidence().then(draw).catch(function () { $("pn-see-mini").innerHTML = '<p class="lines">The comparison did not load.</p>'; }); }
     if ($("pn-see-course")) $("pn-see-course").onchange = function () { at = Number(this.value); $("pn-see-copied").textContent = ""; show(); };
     $("pn-see-open").onclick = function () { var b = this; loadEvidence().then(function (E) { openSourceBar(E.address(ask()), b, "Evidence for the college"); }); };
     $("pn-see-copy").onclick = function () { loadEvidence().then(function (E) { E.copy(E.address(ask()), $("pn-see-copied")); }); };

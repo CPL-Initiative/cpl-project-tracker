@@ -147,8 +147,8 @@
   function items(name, ts) { return ts.length ? "<h3>" + name + "</h3><ul>" + ts.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : ""; }
   // No comparison to show: what the issuer says the certification covers beside what the course asks for, and no score.
   function beside(m) {
-    var asks = m.unread ? "<p>The course’s outcomes could not be read just now.</p>" : items("Outcomes", m.slo) + items("Objectives", m.objective) || "<p>This course’s outcomes are not collected yet.</p>";
-    return '<div class="ev-two ev-beside"><section><h2>Skills the issuer publishes</h2>' + (!m.areas ? "<p>The issuer’s skills could not be read just now.</p>" : m.areas.length ? '<ul class="ev-cols">' + m.areas.map(function (a) { return "<li>" + esc(a[0]) + (a[1] ? ' <span class="ev-w">' + esc(a[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>"
+    var asks = m.unread ? "<p>The course’s outcomes did not load.</p>" : items("Outcomes", m.slo) + items("Objectives", m.objective) || "<p>This course’s outcomes are not collected yet.</p>";
+    return '<div class="ev-two ev-beside"><section><h2>Skills the issuer publishes</h2>' + (!m.areas ? "<p>The issuer’s skills did not load.</p>" : m.areas.length ? '<ul class="ev-cols">' + m.areas.map(function (a) { return "<li>" + esc(a[0]) + (a[1] ? ' <span class="ev-w">' + esc(a[1]) + "</span>" : "") + "</li>"; }).join("") + "</ul>"
         : "<p>No skills from the issuer have been found for this certification yet.</p>") + "</section>"
       + (m.code ? "<section><h2>The course’s outcomes and objectives</h2>" + asks + "</section>" : "") + colleges(m) + "</div>";
   }
@@ -203,7 +203,7 @@
     ".ev-tbl-wrap { margin-top: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); overflow: hidden; }",
     ".ev-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .95rem; } .ev-tbl :is(th, td) { text-align: left; vertical-align: top; padding: 13px 16px; border-bottom: 1px solid var(--line); overflow-wrap: break-word; } .ev-tbl tbody tr:last-child > * { border-bottom: 0; }",
     ".ev-tbl thead th { padding-block: 9px; font-size: .86rem; color: var(--heading); background: var(--grp-bg); } .ev-tbl tbody th { font-weight: 700; color: var(--heading); }",
-    ".ev-tbl thead th:nth-child(1) { width: 16%; } .ev-tbl thead th:nth-child(2) { width: 27%; } .ev-tbl thead th:nth-child(3) { width: 34%; } .plain .ev-tbl thead th:nth-child(1) { width: 20%; } .plain .ev-tbl thead th:nth-child(2) { width: 36%; } .plain .ev-tbl thead th:nth-child(3) { width: 44%; }",
+    ".ev-tbl tbody th { hyphens: auto; } .ev-tbl thead th:nth-child(1) { width: 18%; } .ev-tbl thead th:nth-child(2) { width: 26%; } .ev-tbl thead th:nth-child(3) { width: 33%; } .plain .ev-tbl thead th:nth-child(1) { width: 20%; } .plain .ev-tbl thead th:nth-child(2) { width: 36%; } .plain .ev-tbl thead th:nth-child(3) { width: 44%; }",
     ".ev-q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; } .ev-q.open { display: block; } .ev-q + .ev-q, .ev-more + .ev-q { margin-top: 8px; } .ev-q b { font-size: .86em; color: var(--muted); padding-right: 2px; } .ev-none, .ev-w { color: var(--muted); }",
     ".ev-bar { display: inline-block; width: 96px; height: 8px; margin-right: 8px; border-radius: 4px; background: var(--line); overflow: hidden; vertical-align: middle; } .ev-bar i { display: block; height: 100%; background: var(--accent); }",
     ".ev-c b { font-variant-numeric: tabular-nums; color: var(--heading); } .ev-why { display: block; margin-top: 5px; font-size: .92rem; }",
@@ -366,7 +366,7 @@
       window.addEventListener("resize", function () { fold($("ev-body")); });
       return m;
     }, function (e) {
-      return e.unknown ? say("The Credential Catalog does not hold the certification or the college this link names.", open) : say("The comparison could not be read just now.", "Try again in a moment.");
+      return e.unknown ? say("The Credential Catalog does not hold the certification or the college this link names.", open) : say("The comparison did not load.", "Try again in a moment.");
     });
   }
 
