@@ -5523,6 +5523,14 @@ module.exports = {
     seed: (page) => seedCredential(page, "light", CPLPW_CRED_AT),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "cpl-pathways-credential-school-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the EMT certification from one adult school's class, dark",
+    routes: [{ hash: CPLPW_CRED_AT + "/class/Chino%20Valley%20Adult%20School", name: "credential-school-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCredential(page, "dark", CPLPW_CRED_AT + "/class/Chino%20Valley%20Adult%20School"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "cpl-pathways-credential-statewide-dark": {
     file: "index.html",
     title: "CPL Pathways: the EMT certification at every college, dark",

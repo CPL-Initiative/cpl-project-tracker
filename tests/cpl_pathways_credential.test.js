@@ -75,6 +75,23 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   c = ctxOf(p); page = C.draw(c); await tick();
   check("(f) with no college picked, the route asks for one and names no degree", stops(page).length === 4 && /^Credit37 colleges/.test(stops(page)[2]) && /^ProgramPick a college/.test(stops(page)[3]), stops(page));
 
+  // ── (g) a school's own route: its name first, on the page and on paper; a school that does not teach it changes nothing ──
+  c = ctxOf(p, { school: "Fresno Adult School" }); page = C.draw(c); await tick();
+  const first = stops(page)[0], near = body(page, 0).map((r) => txt(r.cells[0]));
+  check("⭐ (g) the school leads the route and the page's title", /^ClassFresno\ Adult\ School/.test(first) && c.trail !== undefined && /^Fresno\ Adult\ School: Emergency Medical Technician$/.test(txt(p.w.document.querySelector(".cplpf-head h1, .cplpf-head h2") || p.w.document.body).trim().slice(0, 60)) , [first, txt(p.w.document.querySelector(".cplpf-head") || p.w.document.body).slice(0, 120)]);
+  check("⭐ (g) with no college picked, the colleges in its region come first", near.length > 0 && c.region(near[0]) === "Central Valley", near);
+  check("(g) its page is marked, so that paper leaves the other schools out", page.classList.contains("cplpcr-own"));
+  const css = p.w.document.getElementById("cplpcr-css").textContent, paper = css.slice(css.indexOf("@media print"));
+  check("(g) and paper leaves out the controls, the colleges that could adopt it and the regions", ["cplpcr-share", "cplpcr-could", "cplps-acts", "cplpcr-regions", "cplpf-guide", "cplpf-trail"].every((x) => paper.includes(x)) && paper.includes(".cplpcr-own :is(.cplpcr-classes"));
+  let sent = ""; Object.defineProperty(p.w.navigator, "clipboard", { configurable: true, value: { writeText: (t) => { sent = t; return Promise.resolve(); } } });
+  press(page, "Copy link"); await tick(); check("⭐ (g) Copy link copies this page's address and says so", sent === p.w.location.href && txt(page.querySelector(".cplpcr-said")) === "Copied", [sent]);
+  Object.defineProperty(p.w.navigator, "clipboard", { configurable: true, value: undefined });
+  press(page, "Copy link"); await tick(); check("(g) where the browser refuses, the address stands there to select", txt(page.querySelector(".cplpcr-said")) === p.w.location.href);
+  c = ctxOf(p, { school: "No Such School" }); page = C.draw(c); await tick();
+  check("(g) a school that teaches nothing toward it leaves the route as every reader sees it", !page.classList.contains("cplpcr-own") && !stops(page).join().includes("No Such School"), stops(page)[0]);
+  c = ctxOf(p); page = C.draw(c); await tick(); part(page, 2).querySelector("tbody button").click();
+  check("⭐ (g) a school's name in Classes opens its own route", c.went.pop()[1].school === txt(part(page, 2).querySelector("tbody button")), c.went);
+
   const bad = results.filter((r) => !r[1]);
   bad.forEach((r) => console.log("FAIL  " + r[0] + "  " + JSON.stringify(r[2])));
   console.log((results.length - bad.length) + "/" + results.length + " checks passed: one credential on CPL Pathways");

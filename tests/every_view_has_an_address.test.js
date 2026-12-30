@@ -77,8 +77,10 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "coci-lookup
   check("(E) ⭐ a search, a college's page and the List of each open from their addresses and report themselves",
     /pickedCollege = plan\.college \|\| "";/.test(PATHS) && /openList\(pickedCollege, \{ words: plan\.search, f: plan\.f, [^}]*list: !!plan\.words\.programs \}, true\);/.test(PATHS)
     && /if \(pickedCollege\) p\.push\("college", pickedCollege\);/.test(PATHS) && /return \["search", q\]\.concat\([^;]*L\.list && viewOf\("search"\) \? \["programs"\] : \[\]\);/.test(PATHS));
-  check("(E) ⭐ a credential's page opens from its address and reports itself",
-    /openList\(pickedCollege, \{[^}]*cred: plan\.credential,/.test(PATHS) && /if \(L\.cred\) return \["credential", L\.cred\];/.test(PATHS));
+  check("(E) ⭐ a credential's page, and a school's own route on it, open from their addresses and report themselves",
+    /openList\(pickedCollege, \{[^}]*cred: plan\.credential, school: plan\.school,/.test(PATHS)
+    && /if \(w === "class" && v && plan\.credential\) \{ plan\.school = v; i\+\+; continue; \}/.test(PATHS)
+    && /if \(L\.cred\) return \["credential", L\.cred\]\.concat\(L\.school \? \["class", L\.school\] : \[\]\);/.test(PATHS));
   const WAYS = fs.readFileSync("cpl_pathways_way.js", "utf8");
   check("(E) ⭐ a stop of a pathway opens from its address and reports itself",
     /if \(\/\^\(before\|apprenticeship\|bachelor\|career\)\$\/\.test\(w\) && plan\.record\) plan\.at = w;/.test(PATHS) && /if \(wayAt\) p\.push\(wayAt\);/.test(PATHS)
