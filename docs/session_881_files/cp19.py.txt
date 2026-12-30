@@ -1,0 +1,113 @@
+# Checkpoint 19. Run once, from a fresh worktree off origin/main: python3 ../cp19.py ../cp19_args.json
+# args: {"hh":"08:40","pt":"12:40 AM","ptday":"December 30","open":[5837],"records":0,"held":0,"without":0,"passing":0,"colleges":0,"t17":"2026-12-30T..Z","twp":"2026-12-30T..Z","counted":"12:30 AM PT"}
+import re, sys, json, glob
+A = json.load(open(sys.argv[1])); hh, pt, ptday, opened = A['hh'], A['pt'], A['ptday'], A['open']
+rd = lambda p: open(p, encoding='utf-8').read()
+def wr(p, s): open(p, 'w', encoding='utf-8').write(s)
+def swap(s, start, new):
+    m = re.findall(r'(?m)^' + re.escape(start) + r'.*$', s); assert len(m) == 1, (start, len(m)); return s.replace(m[0], new)
+def once(s, a, b):
+    assert s.count(a) == 1, (s.count(a), a[:90]); return s.replace(a, b)
+pr = lambda n: f'[#{n}](https://github.com/CPL-Initiative/cpl-project-tracker/pull/{n})'
+n_ = lambda x: format(int(x), ',')
+rounds = sorted(glob.glob('kb/program_requirements_college/hand_filed_*_missing_*.json')); filed = 0
+for f in rounds:
+    d = json.loads(rd(f)); filed += sum(len(v['records']) for v in d['colleges'].values())
+print('rounds', len(rounds), 'records filed', filed)
+# 1. the handoff
+p = 'docs/session_881_handoff.md'; s = rd(p)
+s = re.sub(r'(?m)^updated: 2026-12-\d\d$', 'updated: 2026-12-30', s, count=1)
+s = re.sub(r'\(from Sky 880, 2026-12-\d\d UTC\)', '(from Sky 880, 2026-12-30 UTC)', s, count=1)
+s, n = re.subn(r'(Spend: not available; 2026-12-27T12:54Z to )2026-12-\d\dT\d\d:\d\dZ', r'\g<1>2026-12-30T' + hh + 'Z', s, count=1); assert n == 1
+i = s.index(', and it refreshes this file at its close.'); i = s.rindex('(about ', 0, i); j = s.index('\n', i)
+s = s[:i] + f"(about {pt} PT, {ptday}), and it refreshes this file at its close. It is the session's nineteenth. The stretch wrote data with receipts and an undo: 57 catalog records at eight colleges, 81 records checked against their pages, 15 records from units to hours, the credit figure of 11 programs, and four search indexes. **Two questions wait for Sam:** the 37 course subjects ruled in another chat ({pr(5837)}, asked at 8:50 PM PT, December 29), and the one in two parts of December 28. Nothing on either moves before the answer." + s[j:]
+s = swap(s, '4. **State at this save:**', f"4. **State at this save:** ({pt} PT) Open: {', '.join(pr(n) for n in opened) or 'none'}. **The display step writes only what changed**: anyone may start it, one heavy job at a time, never in minutes 08 to 20 of a night hour. A good log ends *written N of N*, errors 0, not confirmed 0. The database runs on Supabase's Micro size. A recount costs it about 10 seconds, 34 before ({pr(5840)}). Sierra's service is deployed from `main` with {pr(5820)}; her two searches read indexes ({pr(5822)}, {pr(5838)}).")
+i = s.index('## What shipped since the last save'); j = s.index('## Next, in order')
+s = s[:i] + f"""## What shipped since the last save (8:41 PM PT, December 29)
+- **Catalog records:** round 16 (20 at Alameda, Palomar and San Diego City, {pr(5827)}) and round 17 (37 at Copper Mountain, Grossmont, Mendocino, Solano and Yuba, {pr(5843)}) are live.
+- **Records that showed another program's page, round 2** ({pr(5835)}): 81 checked, 11 mended, 58 emptied because the 2026-27 catalog no longer prints the program, 4 right, 8 closed to the page reader.
+- **No program shows more credit than it holds** ({pr(5839)}): 11 were above their total, none now. **15 noncredit programs show hours** ({pr(5842)}); eight more state a total in units and their pages are being opened.
+- **Sierra's program search** went from 436 thousandths of a second to 16 on the LVN question ({pr(5838)}, {pr(5841)}). Her answer named nine colleges right and gave a wrong statewide count (about 65; 37 hold an active program of their own), so the count moves into code.
+- **The recount is lighter** ({pr(5840)}): its course lists cost the database about 10 seconds a run, 34 before.
+- **Counted live at {A['counted']}:** {n_(A['records'])} catalog records; {n_(A['held'])} of 20,282 active programs hold one and {n_(A['without'])} do not; {n_(A['passing'])} pass every check at {A['colleges']} colleges.
+
+""" + s[j:]
+s = swap(s, '7. **Colleges with no catalog record**', f"7. **Colleges with no catalog record** ([plan](plans/missing_pieces_run_plan.md)): {n_(A['without'])} of 20,282 active programs at {A['counted']}. Most have an answer from a round, usually *not in this year's catalog*. **Under way, each with a helper:** round 18 (MiraCosta, Feather River, East Los Angeles, Crafton Hills, Sequoias, and Foothill 06103, whose lists were read wrong), round 19 (Cosumnes River, Long Beach City, Mission, Norco, San Diego Miramar, and seven noncredit programs whose totals read as units), round 20 (Chaffey, Coastline, Lake Tahoe, Lassen, Bakersfield, Berkeley City, and Grossmont 21389, 21390 and 43515). **Then** Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced and Porterville, and the smaller ones. 125 stand at colleges the reader may not open or that are Sam's own hunt (Southwestern, North Orange, Santa Monica, Clovis, Citrus, Cañada). **Each round:** a sample read by hand, COBIx, the load one college at a time, a display step, one recount. **Outcomes printed for records that hold none** are the next wave: Los Angeles Trade-Technical, Pierce, San Mateo, Santa Rosa, Ohlone, San Jose City, Copper Mountain 14751 and 43854, Mendocino 10593 and 03457, Yuba 07031 and 07007.")
+s = swap(s, '**Held by Sky 880 at this save:**', f"**Held by Sky 880 at this save:** four helpers (rounds 18, 19 and 20, and Sierra's count of colleges), the subscriptions of the open pull requests above, and one check-in. The closing save names every check-in, subscription and watch it lets go.")
+a = '- **Many small runs starve a longer one.**'; assert s.count(a) == 1
+s = s.replace(a, "- **A paged read that asks for an exact count pays that count on every page** ([note](kb-notes/methodology-a-paged-read-pays-its-count-on-every-page.md)).\n- **Read a whole answer before calling it right.** Sierra's nine colleges were right and her statewide count was not.\n" + a)
+b = '- **About 4:27 PM PT:** *"just did a free upgrad. let me know if it\'s enough"*'
+if s.count(b) == 1:
+    k = s.index('\n', s.index(b)); s = s[:k] + '\n- **About 4:31 PM PT**, on hearing that it is: *"Great! Thanks:)"*' + s[k:]
+wr(p, re.sub(r'\n{3,}', '\n\n', s)); print('handoff', len(s.encode()), 'bytes')
+# 3. the lanes
+D = 'docs/reference/lanes/'
+def lane(name, f):
+    p = D + name; s = rd(p); n0 = len(s.encode()); s = f(s); n1 = len(s.encode()); print(name, n0, '->', n1); assert n1 < 20000; wr(p, s)
+def harvest(s):
+    s, n = re.subn(r'\*\*375 CATALOG RECORDS are LIVE, in ten rounds:\*\* the last are [^;]*?\(#5767\); earlier rounds #5747 and before;', f"**{filed} CATALOG RECORDS are LIVE, in {len(rounds)} rounds:** the last are #5827 (20) and #5843 (37);", s); assert n == 1, n
+    i = s.index('49 active ones hold none yet. **NEXT:** '); j = s.index('\n', i)
+    return s[:i] + "round 2 (#5835) read 81 more: 11 mended, 58 emptied, 4 right. **NEXT:** rounds 18 to 20, then the outcomes their pages print; the handoff has the order." + s[j:]
+lane('program-requirements-harvest.md', harvest)
+def absences(s):
+    i = s.index('**NEXT:** `search_college_programs`, now her slowest read'); j = s.index('\n', i) if '\n' in s[i:] else len(s)
+    return s[:i] + "Her program search reads four indexes (#5838, #5841): the LVN question 436 to 16 ms. **NEXT:** the number of colleges with a program, worked out in code: she said about 65 for LVN, 37 hold an active one of their own (branch `claude/sierra-program-count-s880`)." + s[j:]
+lane('sierra-false-absences.md', absences)
+# 4. the lessons and the note
+p = 'docs/program_requirements_harvest_lessons.md'; s = rd(p).rstrip('\n')
+s += f"""
+
+## S880, December 29 and 30 (2026), before {pt} PT: figures that could not be true, and a count paid on every page
+
+- **A figure above its own total is a reader's or a printer's fault, and one query finds all of them.** 11 of 20,553 programs showed more credit than they hold. Ten were lists read as wholly required; one (Los Angeles Trade-Technical 21842) was right, its evening option adds to a unit more than the total the catalog states. The figure stops at the total now, and the page says what the lists add to (#5839).
+- **A noncredit course carries no units,** so a noncredit program with a total in units is a question about the page. 15 of 23 were hours (#5842); the page decides the other eight.
+- **Emptying a record can move a count somewhere else.** Two course codes stood at Saddleback only through an emptied record, and a pinned count fell from 1,306 to 1,304. After emptying records, run every test that reads them.
+- **A college's own table can name programs the state's list does not hold.** Ten numbers in Los Angeles Trade-Technical's table are on no state row, so they are no missing records.
+- **Three joins in one night is the price of one built file.** Every record round rebuilds `cpl_pathways_roep_data.js`, so each merge puts the next in conflict. Send a cleared round through before the next one that builds the file, and tell each helper when `main` moved.
+"""
+wr(p, s if s.endswith('\n') else s + '\n')
+wr('docs/kb-notes/methodology-a-paged-read-pays-its-count-on-every-page.md', """---
+title: "Methodology — a paged read pays its exact count on every page"
+created: 2026-12-30
+updated: 2026-12-30
+tags: [methodology, database, performance, supabase]
+kb-status: published
+obsidian-folder: cpl-project-tracker/kb-notes
+artifacts:
+  - kb/_commons_data_live.py
+  - tests/commons_data_live_test.py
+related:
+  - methodology-a-refresh-writes-only-what-changed.md
+  - methodology-index-the-text-a-search-works-out.md
+---
+
+# A paged read pays its exact count on every page
+
+**The rule.** A read that walks a large table a thousand rows at a time and asks each page for an exact count makes the database count the whole table on every page. Ask for the count once, before and after, and read each part by a key that has an index.
+
+**The measured case (December 30, 2026, UTC).** The recount of the Commons read the 313,710 rows of the programs' course lists in pages, each with an exact count of the whole table. Six runs made 1,896 page reads and cost the database 204.5 seconds, 34 a run, about 108 thousandths of a second a page. The read now names one college at a time, whose rows an index finds, and counts the whole table twice (#5840). The next two runs made 1,222 small reads in 14.9 seconds and four counts in 2.2: 8 to 10 seconds a run.
+
+**What must stay true.** The old read proved that nothing was missed, because the count and the rows agreed. The new one keeps that proof: the table's count before and after agree, each college's rows equal its own count, and rows of a college outside the list are named with their number.
+
+**The sign to look for.** In `extensions.pg_stat_statements`, one statement with many calls whose mean time hardly changes with the page's offset: the count is the cost, not the rows.
+
+**Where it does not help:** a small table, a read of one page, and a read whose filter has no index.
+""")
+# 5. the index history, the oldest line to the archive
+p = 'docs/INDEX.md'; s = rd(p); h = s.index('## Update history'); bl = re.findall(r'(?m)^- .*$', s[h:]); assert len(bl) == 8, len(bl)
+new = "- **2026-12-30 UTC (Sky 880, a nineteenth checkpoint, full, that saves):** 57 catalog records at eight colleges, 81 records checked against their pages, no program above its own total, Sierra's program search in 16 ms, a recount at a third of its cost. The handoff is [`session_881_handoff.md`](session_881_handoff.md)."
+s = s.replace(bl[0], new + '\n' + bl[0], 1); s = s.replace('\n' + bl[-1], '', 1); s = re.sub(r'(?m)^updated: 2026-\d\d-\d\d$', 'updated: 2026-12-30', s, count=1); wr(p, s)
+p = 'docs/roadmap_archive_12.md'; a = rd(p).rstrip('\n'); wr(p, a + '\n\n## Moved from INDEX.md, *Update history* (S880, nineteenth checkpoint)\n\n' + bl[-1] + '\n')
+# 6. the progress file's words
+p = 'kb/status/program-requirements.json'; raw = rd(p); d = json.loads(raw); assert d['changes'][0]['at'] == '2026-12-30T04:39:00Z', d['changes'][0]['at']
+d['changes'] = [
+    {"at": A['t17'], "text": "37 programs at Copper Mountain, Grossmont, Mendocino, Solano and Yuba gained a catalog record (PR 5843)."},
+    {"at": A['twp'], "text": "81 records that looked like another program's were read again: 11 mended, 58 emptied because the 2026-27 catalog no longer prints the program, 4 right (PR 5835)."},
+    {"at": "2026-12-30T06:26:00Z", "text": "15 noncredit programs show hours instead of units (PR 5842)."},
+    {"at": "2026-12-30T05:47:00Z", "text": "No program shows more credit than it holds. Eleven were corrected (PR 5839)."},
+    {"at": "2026-12-30T05:20:00Z", "text": "20 programs at Alameda, Palomar and San Diego City gained a catalog record (PR 5827)."},
+] + d['changes']
+d['next_step'] = {"title": "The next catalog records, one college at a time", "text": "Three rounds are being read at sixteen colleges, from Chaffey to San Diego Miramar. Then come the outcomes that program pages print and our records do not hold yet."}
+ind = next(i for i in (1, 2, 4) if json.dumps(json.loads(raw), ensure_ascii=False, indent=i)[:60] == raw[:60])
+wr(p, json.dumps(d, ensure_ascii=False, indent=ind) + ('\n' if raw.endswith('\n') else ''))
+print('done')
