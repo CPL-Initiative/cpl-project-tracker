@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 857 (Dec 30, 16:59Z): THE WALL'S PICTURES ARE CHOSEN; THE RECEIPT IS CLEARED
+
+- **#5879 (the receipt of the 37 subjects): COBIx, No blockers on `07a25ee8e5`, 16:58Z;** merges at the next sweep.
+- **#5880 (the outcomes' write):** its first test run was replaced by a second (16:37Z), still in *fast* at 16:58Z; job `byrm1r2td` posts the Ready line and follows it.
+- **The wall, looked at by me:** the picture of a program page (San Diego Miramar's Fire Technology, with green checks and *Adopt* chips) reads far better in the large window than the search form. **Keep the program picture.** `$S/walk_mock/20261230_Front_wall_program.png` is the one to send Sam. `fold` holds one commit (16b55a041d, the wall) and the Admin card in progress; `links` holds the names and bars with their tests (028d9908cd) and its last small edits.
+- **One line for Sam with the pictures:** the menu, and so the wall, still calls College Collections *CPL Commons* (`index.html` 5323, `commons.js` 15 and 124, `commons_data.js` 2073 and four tests). Sam named the view College Collections on December 25. Ask whether the menu should say so too; nothing changes before the answer.
+
 ## NEWEST STATE, 856 (Dec 30, 16:39Z): THE CHECKPOINT NOW HOLDS THE FRONT PAGE AND THE OUTCOMES
 
 - **`cp21_edit4.py` is applied** to `$S/cp21.py` and `$S/cp21_handoff.py` (do not run it again; copies in `docs/session_881_files/tools/`): Sam's front page words as a `sam_rulings.md` row, a new section at the end of `docs/plans/cobi_front_end_live_build.md`, two new lines under *What shipped*. **Blanks to fill in `cp21_args.json`:** `order`, `sierra`, `display`, `asks`, `flight`, `smoke`, `letgo`, `front`, `front_plan`, `plo6`.
