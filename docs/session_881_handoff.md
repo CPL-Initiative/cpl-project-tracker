@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 655 (Dec 30, 01:20Z)
+
+- **Round 14: six of its 22 records read (20632, 42678, 04223, 12331, 45097, 31594), none wrong;** each says how it differs from the state's title. **Merge order, for the three that rebuild the same generated files:** #5808 first (one check left), then #5819 takes `main` in once (its helper `a7bdb336fcd75b399`, worktree `links`, is told so and waits for the word), ready, merge; then #5817 the same way (worktree `front`). A verdict carries over when later commits only merged `main`.
+
 ## NEWEST STATE, 654 (Dec 30, 01:20Z)
 
 - **Round 14's helper reported** (#5819, worktree `links`): 68 programs answered. Cerro Coso 10 filed and 8 not in the catalog; Santa Ana 9 and 8; Laney 1 and 16; Hartnell 2 filed, 1 held, 2 under another number, 11 not in the catalog. Confidence: 90 twice, 85 eleven times, 80 five times, 75 for 42678, 04223, 12331, and 70 for 20632 (the last four are close matches).
