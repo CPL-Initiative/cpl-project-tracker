@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 792 (Dec 30, 12:41Z)
+
+- **The common numbers' lookup is open as #5861** (head `fa0daf9b73`, label `cobix-review`, ready; 11 of 11 Python and 26 of 26 browser tests, generated files current). It goes side by side with #5858: whichever merges second joins `main` and rebuilds the page file (`python3 kb/_build_roep_display.py`), and a COBIx verdict carries over a merge of `main` with a rebuilt generated file. **One display step after both are in** serves both: `$S/door/after21.sh` ends with it, so start that one once #5858 is ready.
+- Round 21's helper has the lowered confidence committed (`3e815200ec`), not pushed at 12:41Z.
+
 ## NEWEST STATE, 791 (Dec 30, 12:30Z)
 
 - **Sierra's rows are open as #5860 (draft, head `4faec821ba` at the first look):** 1,000 rows, *California* and a county's name out of the program words, own programs before bridges, a bridge on its own line, the closest title first when the words settle no program, and the credential a question names picked right (189 of 189 rated titles, 105 before). Electrical counts 52 colleges, welding 62, paramedic 33, real estate 61, LVN 38. **Asked of its helper before it goes out:** keep *A+* as a word (a question that holds *A+* and *network security* must pick A+), and print the marked precedent line first (question 7c: Chaffey's NURVN 414 reaches her prompt, last of four lines, so the omission is the model's own).
