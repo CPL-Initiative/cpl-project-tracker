@@ -2,7 +2,7 @@
  "session": "S880",
  "college": "Shasta College",
  "table": "public.program_requirement_records",
- "status": "handed over, not applied",
+ "status": "applied",
  "round": 6,
  "migration": "kb/migrations/2026-12-27_s880_plo_round_6.sql",
  "rollback": "kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql",
@@ -2192,5 +2192,11 @@
   "with_outcomes": 22,
   "outcomes": 143
  },
- "live_select_result": null
+ "live_select_result": {
+  "rows": 22,
+  "with_outcomes": 22,
+  "outcomes": 143,
+  "read_at": "2026-12-30T17:03Z",
+  "apply_run": 52797462754
+ }
 }
