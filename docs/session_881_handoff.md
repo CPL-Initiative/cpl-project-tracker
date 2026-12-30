@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 628 (Dec 30, 00:34Z)
+
+- **Sam: "Great! Thanks:)"** (about 4:31 PM PT). Nothing asked.
+- **Sierra's Try again: head `779e81780a`** (both pinned tests mended: `sierra_origin_and_quota` 105/105, `sierra_viewer` 63/63; the other 40 pass; `tests/sierra_unanswered.test.js` 32/32). Looked at in light, dark and on a phone (`$S/stud/again_look.js`, `again.jpg`): *I couldn't answer just now.* over *Try again*, 77 by 32 pixels, no underline at rest. **Next: accessibility of Sierra's targets, then the pull request.**
+- **`main`'s newest finished test run is red (52638174749, `lints (1)`): the receipt check met a file `main` had gained since; the next run (52639823411) holds the file and is on its last job.** #5796 is green and waits only for that. No action unless that run fails too.
+- Four memory rows filed and logged (write only what changed; a credential at a college; no endless wait; the Micro size).
+
 ## NEWEST STATE, 627 (Dec 30, 00:30Z)
 
 - **THE DATABASE IS BACK (started 00:24:55Z, answers from 00:27:11Z; every check since answered at once).** 20,431 program records, 20,282 active programs, 165,837 outcome rows, 12,421 exhibits: nothing lost.
