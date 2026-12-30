@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 643 (Dec 30, 01:06Z)
+
+- **COBIx: No blockers on #5808** (round 15, `fc37edf4b6`, comment 8205585477, 01:04Z); it merges on a green `test`. Its load waits with round 13's for the refresh's mend. An idea of COBIx's for later: treat Cal-GETC and IGETC certificate records the same way at every college (Irvine Valley 44990, Cerritos 45455, Allan Hancock 45033).
+- **#5821 is the display step's draft** (the helper has not reported yet; wait for its report, then read it closely: high-risk). #5817's suites are green, still a draft.
+- **Sam was told at 01:06Z** of the slow search's cause and fix, and where each pull request stands.
+- Jobs of mine that wait to post *Ready for COBIx review*: #5820 (`ba6raetl3`), #5808 (`b0ymevuz7`; harmless, COBIx has cleared it), #5822 (`bmus6gfm6`).
+
 ## NEWEST STATE, 642 (Dec 30, 01:05Z)
 
 - **The exhibit search's indexes are [#5822](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5822)** (head `46e2d6cc6c4101b739d903e387f4b278a74b6f6e`, worktree `ladders`, high-risk, ready). The migration file itself, run twice and undone on the private database (`bash $S/search/pg2.sh`), gives the same rows in 30 of 30 questions; the runner's rehearsal accepts it. A job of mine posts *Ready for COBIx review* when `test` is green. **After COBIx's No blockers and the merge:** the `.apply` pull request (`file=kb/migrations/2026-12-30_s880_exhibit_search_indexes.sql`, `name=s880_exhibit_search_indexes`), then `explain (analyze)` of the six-word call (2.5 s at 01:04Z), one question to Sierra, one line to Sam.
