@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 759 (Dec 30, 10:45Z)
+
+- **After the 81st compact:** re-grounded (rules, shared page, rulings to December 29, blocks 755 to 758, COBIx's newest); the one line is posted on #3358.
+- **#5854's code change read whole:** the two rules are the ones I wrote and tested, nothing more; its helper left nothing unpushed. It was marked ready before that helper's own report came in (I had told Sam *after*), so read the report when it comes and correct Sam if it names a fault.
+
 ## NEWEST STATE, 758 (Dec 30, 10:44Z)
 
 - **#5854 (the loader's fix) is ready,** head `f8f3c30c98b79846045dbff48cd15bc67e50c5ab`, `test` green at 10:42Z; a job posts its Ready line. Its helper `aced2d20c7c3a3a65` may still hand back. After the merge: load the three with `inputs[only]` (Hartnell 31590; MiraCosta 15183, 22006; batch file `hand_filed_20261230_held_3.json`), one display step.
