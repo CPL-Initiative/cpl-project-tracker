@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Los Angeles Valley College's 7 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The college's page of catalogs links an addendum to its 2026-2027 catalog (run 52715673163). This read prints the addendum, for its date and the programs it revises. A line that may name staff prints as left out. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Valley College",
+ "questions": {
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "pdf_page_cap": 60,
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://www.lavc.edu/academics/catalogs",
+   "why": "the college's page of catalogs, and the 2026-2027 addendum it links",
+   "links": "2026-2027",
+   "links_cap": 20,
+   "follow": "2026-2027 Addendum"
+  }
+ ]
+}
