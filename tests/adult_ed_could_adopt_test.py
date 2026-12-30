@@ -81,5 +81,29 @@ with tempfile.TemporaryDirectory() as d:
         code = A.main()
     check("a run that would take away more than one pairing in ten writes nothing", code == 3 and open(A.CORE).read() == before and "REFUSED" in said.getvalue(), code)
     A.CORE, A.ADOPTION, sys.argv = was
+# The exhibits to adopt follow MAP too (S881): one for each college, the page's own rows first and in their place.
+core = {"regionColleges": {"Inland Empire/Desert": ["Norco", "Chaffey", "Riverside"], "Orange County": ["Fullerton"]},
+        "fams": [{"id": "sec", "builders": [["Norco", "Inland Empire/Desert", "https://x/?Exhibit=MAP-1", "Security+", "MAP-1"]],
+                  "credit": [["Chaffey", "Inland Empire/Desert", 0]], "potential": []},
+                 {"id": "osha-10", "builders": [], "credit": [], "potential": []}, {"id": "none", "builders": []}]}
+adoption = {"colleges": ["Norco College", "Chaffey College", "Fullerton College"], "credentials": {
+    "Security+": {"a": {"0": [3, []], "1": [3, []]}, "c": {}, "x": [["MAP-1", "Security+", 3], ["MAP-0", "Prep for it", 3],
+                  ["MAP-H&B", "Security+", 3], ["MAP-4", "Security+", 3], ["MAP-5", "Nobody's", 3]]},
+    "OSHA 10 Card": {"a": {"2": [1, []]}, "c": {}, "x": [["MAP-O", "OSHA 10", 1]]}}}
+catalog = {"colleges": [["Norco College"], ["Chaffey College"]],
+           "credentials": [{"m": [["MAP-1", 0, ""], ["MAP-0", 1, ""], ["MAP-H&B", 1, ""], ["MAP-4", 0, ""]]}]}
+rows, homeless = A.exhibits_to_adopt(core, adoption, catalog)
+check("one exhibit for each college: its own row stays, and the one titled as the credential is joins", [r[0::4] for r in rows["sec"]] == [["Norco", "MAP-1"], ["Chaffey", "MAP-H&B"]], rows["sec"])
+check("a MAP link spells out an id's &", rows["sec"][1][2] == A.MAP_PAGE % "MAP-H%26B", rows["sec"][1][2])
+check("an exhibit with no college on file is counted, never dropped in silence", homeless == [("sec", "MAP-5")], homeless)
+check("a credential joined by name takes its lone exhibit's one college", [r[0::4] for r in rows["osha-10"]] == [["Fullerton", "MAP-O"]], rows["osha-10"])
+check("a credential MAP does not hold keeps an empty list", rows["none"] == [], rows["none"])
+for f in core["fams"]:
+    f["builders"] = rows[f["id"]]
+credit = A.credit_lists(core, adoption)[0]
+check("a college's name opens its own exhibit", credit["sec"] == [["Chaffey", "Inland Empire/Desert", 1], ["Norco", "Inland Empire/Desert", 0]], credit["sec"])
+check("and OSHA 10 names the college that gives credit", credit["osha-10"] == [["Fullerton", "Orange County", 0]], credit["osha-10"])
+check("a second run adds nothing", A.exhibits_to_adopt(core, adoption, catalog)[0] == rows)
+
 print("\n%s" % ("all checks passed" if not fails else "%d failed" % fails))
 sys.exit(1 if fails else 0)

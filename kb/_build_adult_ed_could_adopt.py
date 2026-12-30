@@ -16,7 +16,7 @@ For each credential family on the page this build:
      the page already shows giving credit (`credit`), as [page college, region, [exhibit titles], [course codes]].
 
 **Get credit at, first (S881, 2026-12-30).** The page's `credit` lists were written once in November too, so the page
-showed 255 pairings of a credential with a college that gives credit where the Credential Catalog had 334 for the same
+showed 255 pairings of a credential with a college that gives credit where the Credential Catalog had 344 for the same
 credentials, and CompTIA Security+ read 1 college against 25. `credit_lists()` lists the colleges in those credentials'
 `a` (gives credit in MAP today). A college MAP no longer lists leaves, and is printed: nine did on the first run, seven of
 them colleges that wrote the exhibit and list no credit for it, so the page sent students to a college with nothing to
@@ -26,6 +26,10 @@ pairing in ten writes nothing and exits 3, since a short MAP export is likelier 
 What the page counts from those lists follows them (`settle()`): a credential's `status` (no college gives credit:
 `build`; one: `thin`; more: `adopt`), which files it under a tab and a card, and the two totals of noncredit programs
 whose own college gives credit or could adopt it. Security+ stood under "only one college gives credit" with 25.
+
+**The exhibits to adopt (S881).** Each credential's `builders` list was as old: Security+ offered one college's exhibit
+where MAP files eleven. `exhibits_to_adopt()` adds MAP's, one for each college, with the college from the Credential
+Catalog's file. Two credentials had no exhibit to join by, so they are joined by name (SAME_CREDENTIAL).
 
 A family with no exhibit to adopt keeps an empty list: the page has nothing to offer it. A college the page's region
 list cannot place is counted and printed (nothing drops silently).
