@@ -35,7 +35,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from missing_records_common import COUNT, FAILS, LIVE, N, NO_DEGREE, R, S, SPOILS, a_list, check, differs, ends, read  # noqa: E402
+from missing_records_common import COUNT, FAILS, LIVE, N, NO_DEGREE, R, S, SPOILS, a_list, check, differs, ends, read, seen_by_rounds  # noqa: E402
 from missing_records_s880g_test import shasta  # noqa: E402  (Shasta's catalog prints this emphasis as it prints the others)
 import _program_outcomes_add as O  # noqa: E402
 import _program_records_read_again as RA  # noqa: E402
@@ -556,14 +556,15 @@ def main():
     check({cn: len(r["another_programs"]) for cn, (_, _, r) in entry.items() if r.get("another_programs")} == {"36761": 2},
           "the two careers of Building Inspection that Construction Technology's earlier record held are named as another program's")
 
-    # An earlier round that counted one of these programs sees the read it looked at, and the new record stays this batch's file.
-    # Reedley's Assistant Teacher (30465) stood in that round with no outcome; its new page prints five.
-    rounds = {(slug, cn): O.records(slug).get(cn) for cn, (slug, _, _) in entry.items() if slug in O.COLLEGES}
-    check(rounds and all(rec and rec["source_url"] == entry[cn][2]["before"]["source_url"]
-                         and O.held(rec) == ([] if "plo_handover" in ours[cn] else entry[cn][2]["before"]["outcomes"]) for (_, cn), rec in rounds.items())
+    # A round of outcomes that counted one of these programs sees the record it looked at, and the new record stays this batch's file.
+    # Reedley's Assistant Teacher (30465) stood in the round of Dec 27 with no outcome; its new page prints five. The round of Dec 30
+    # found Shasta's 18152 as this batch filed it.
+    rounds, wrong = seen_by_rounds(entry, ours, RA.BATCH)
+    check(len(rounds) == sum(slug in O.COLLEGES for slug, _, _ in entry.values()) and not wrong
+          and rounds["reedley", "30465"] is False and rounds["shasta", "18152"] is True
           and len(ours["30465"]["record"]["program"]["outcomes"]) == 5 and entry["30465"][2]["before"]["outcomes"] == []
           and "30465" not in {r["control_number"] for r in O.rechecks() if r["slug"] == "reedley"},
-          "the outcomes round of Dec 27, 2026 sees each of the %d programs it counted as it found them: %r" % (len(rounds), sorted(rounds)))
+          "the outcomes rounds of Dec 27 and Dec 30, 2026 see each of the %d programs they counted as they found them: %r" % (len(rounds), wrong))
 
     # 5. the list
     every = [(slug, r) for slug, col in man["colleges"].items() for r in col["records"] + col["left"]]

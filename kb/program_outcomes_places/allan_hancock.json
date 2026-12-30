@@ -1,0 +1,61 @@
+{
+ "_readme": "Where Allan Hancock College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/allan_hancock.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "Allan Hancock College",
+ "slug": "allan_hancock",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52621629279",
+  "52723917539"
+ ],
+ "lists": [
+  {
+   "address": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31731",
+   "heading": "72",
+   "outcomes": "73; 74; 75; 76",
+   "then": "Suggested Course Sequence",
+   "programs": [
+    {
+     "record": "05898",
+     "title": "Cosmetology",
+     "award": "Associate in Science",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30994",
+   "heading": "346",
+   "outcomes": "347; 348; 349; 350; 351",
+   "then": "Suggested Course Sequence",
+   "programs": [
+    {
+     "record": "18574",
+     "title": "Liberal Arts: Arts and Humanities",
+     "award": "Associate in Arts",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31154",
+   "heading": "105",
+   "outcomes": "106; 107; 108",
+   "then": "Suggested Course Sequence",
+   "programs": [
+    {
+     "record": "31832",
+     "title": "Administration of Justice",
+     "award": "Associate in Science for Transfer",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "33594": "the lines under its page's heading are the degree's requirements, and the page prints no outcomes"
+ }
+}

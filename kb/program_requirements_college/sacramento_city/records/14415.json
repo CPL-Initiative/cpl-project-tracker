@@ -147,7 +147,13 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "demonstrate an understanding of classical and contemporary human communication theories and their intra- and interdisciplinary natures.",
+    "critically analyze a wide array of evidence and reasoning to identify and provide appropriate and credible support for written and oral communication.",
+    "identify and demonstrate effective and appropriate written and oral communication skills, both verbal and nonverbal, in a variety of communication contexts and with diverse populations.",
+    "identify and demonstrate ethical communication across a variety of contexts.",
+    "perform as an active listener and provide appropriate feedback."
+   ],
    "careers": []
   },
   "blocks": [
@@ -337,5 +343,69 @@
   ]
  },
  "extracted_run": 45771862247,
- "read_run": "39047070975"
+ "read_run": "39047070975",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sacramento_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=249",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Communication",
+   "printed_award": "A.A.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sacramento_city.json",
+   "key": "p.249 Communication – A.A."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "demonstrate an understanding of classical and contemporary human communication theories and their intra- and interdisciplinary natures.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "critically analyze a wide array of evidence and reasoning to identify and provide appropriate and credible support for written and oral communication.",
+    "lines": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "identify and demonstrate effective and appropriate written and oral communication skills, both verbal and nonverbal, in a variety of communication contexts and with diverse populations.",
+    "lines": [
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "identify and demonstrate ethical communication across a variety of contexts.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "perform as an active listener and provide appropriate feedback.",
+    "lines": [
+     13
+    ]
+   }
+  ]
+ }
 }

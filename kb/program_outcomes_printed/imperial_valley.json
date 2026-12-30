@@ -1,0 +1,106 @@
+{
+ "_readme": "The learning outcomes Imperial Valley College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Imperial Valley College",
+ "slug": "imperial_valley",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52608072813",
+  "52615876973",
+  "52723917539"
+ ],
+ "places": "kb/program_outcomes_places/imperial_valley.json",
+ "counts": {
+  "programs": 4,
+  "with_outcomes": 4,
+  "with_control_number": 0,
+  "outcomes": 6
+ },
+ "programs": [
+  {
+   "key": "APPRENTICESHIP: CONTROL OPERATOR – CERTIFICATE",
+   "title": "APPRENTICESHIP: CONTROL OPERATOR",
+   "award": "CERTIFICATE",
+   "control_number": null,
+   "department": null,
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8280",
+   "heading": "Learning Outcome(s):",
+   "lines": [
+    "Learning Outcome(s):",
+    "Students will be prepared through the completion of classroom instruction and 7,200 of the on-the-job training hours to successfully pass the State of California journeyman examination and receive the journeyman certification."
+   ],
+   "outcomes": [
+    "Students will be prepared through the completion of classroom instruction and 7,200 of the on-the-job training hours to successfully pass the State of California journeyman examination and receive the journeyman certification."
+   ],
+   "named": [
+    "APPRENTICESHIP: CONTROL OPERATOR (CERTIFICATE)"
+   ],
+   "page_sha256": "97d4927bbed52ae888023efff9607b1f27afd6cf8555bf7a0a2729eef36a2ade"
+  },
+  {
+   "key": "APPRENTICESHIP: POWER LINEMAN – CERTIFICATE",
+   "title": "APPRENTICESHIP: POWER LINEMAN",
+   "award": "CERTIFICATE",
+   "control_number": null,
+   "department": null,
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8286",
+   "heading": "Learning Outcome(s):",
+   "lines": [
+    "Learning Outcome(s):",
+    "Students will be prepared through the completion of classroom instruction and 7,200 of the on-the-job training hours to successfully pass the State of California journeyman examination and receive the journeyman certification."
+   ],
+   "outcomes": [
+    "Students will be prepared through the completion of classroom instruction and 7,200 of the on-the-job training hours to successfully pass the State of California journeyman examination and receive the journeyman certification."
+   ],
+   "named": [
+    "APPRENTICESHIP: POWER LINEMAN (CERTIFICATE)"
+   ],
+   "page_sha256": "1f473a3b00fce099582dc1f9fdb8c4710094d2ef0ba9577fd54a257f2374f5e4"
+  },
+  {
+   "key": "APPRENTICESHIP: SUBSTATION-ELECTRICIAN – A.S.",
+   "title": "APPRENTICESHIP: SUBSTATION-ELECTRICIAN",
+   "award": "A.S.",
+   "control_number": null,
+   "department": null,
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8294",
+   "heading": "Learning Outcome(s):",
+   "lines": [
+    "Learning Outcome(s):",
+    "Students will be prepared through the completion of classroom instruction and 7,200 of the on-the-job training hours to successfully pass the State of California journeyman examination and receive the journeyman certification."
+   ],
+   "outcomes": [
+    "Students will be prepared through the completion of classroom instruction and 7,200 of the on-the-job training hours to successfully pass the State of California journeyman examination and receive the journeyman certification."
+   ],
+   "named": [
+    "APPRENTICESHIP: SUBSTATION-ELECTRICIAN (MAJOR - A.S.)"
+   ],
+   "page_sha256": "e087e570d37042b4ef3e1da8f82dc35496254a1289061e75b24983ecf5480f98"
+  },
+  {
+   "key": "MICROSOFT OFFICE & WINDOWS – CERTIFICATE",
+   "title": "MICROSOFT OFFICE & WINDOWS",
+   "award": "CERTIFICATE",
+   "control_number": null,
+   "department": null,
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8641",
+   "heading": "Learning Outcome(s):",
+   "lines": [
+    "Learning Outcome(s):",
+    "Utilize Microsoft Windows and Office applications to enhance productivity, streamline tasks, and effectively manage data, communications, and projects.",
+    "Produce spreadsheets to demonstrate and analyze business solutions.",
+    "Share your thoughts and ideas by producing a PowerPoint presentation."
+   ],
+   "outcomes": [
+    "Utilize Microsoft Windows and Office applications to enhance productivity, streamline tasks, and effectively manage data, communications, and projects.",
+    "Produce spreadsheets to demonstrate and analyze business solutions.",
+    "Share your thoughts and ideas by producing a PowerPoint presentation."
+   ],
+   "named": [
+    "MICROSOFT OFFICE & WINDOWS (CERTIFICATE)"
+   ],
+   "page_sha256": "7e5e8f279df35b83c1b4f80557d07356e8d9f3e5fc625de5e302fb2d94b60030"
+  }
+ ]
+}

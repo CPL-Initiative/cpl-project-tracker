@@ -1,0 +1,890 @@
+{
+ "_readme": "The learning outcomes Shasta College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Shasta College",
+ "slug": "shasta",
+ "road": "catalog_pdf",
+ "source": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf",
+ "read_date": "2026-12-29",
+ "read_runs": [
+  "52466978463"
+ ],
+ "places": "kb/program_outcomes_places/shasta.json",
+ "text_sha256": "e0df12121907825be1d824ea728e5cfcea69add265e495ac58afbd07ceedb454",
+ "counts": {
+  "programs": 22,
+  "with_outcomes": 22,
+  "with_control_number": 0,
+  "outcomes": 143
+ },
+ "programs": [
+  {
+   "key": "p.36 Agriculture Sciences – ASSOCIATE OF ARTS DEGREE",
+   "title": "Agriculture Sciences",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• Agriculture Sciences",
+    "Agriculture Sciences",
+    "University Studies – 18 Unit Emphasis",
+    "SC Program: AA.1491",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.36 Allied Health – ASSOCIATE OF ARTS DEGREE",
+   "title": "Allied Health",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• Allied Health",
+    "Allied Health",
+    "University Studies – 32 Unit Emphasis",
+    "SC Program: AA.1511",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.36 Business Administration – ASSOCIATE OF ARTS DEGREE",
+   "title": "Business Administration",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• Business Administration",
+    "Business Administration",
+    "University Studies – 20-21 Unit Emphasis:",
+    "SC Program: AA.1492",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.36 Engineering – ASSOCIATE OF ARTS DEGREE",
+   "title": "Engineering",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• Engineering",
+    "Engineering",
+    "University Studies – 27-30 Unit Emphasis:",
+    "SC Program: AA.1494",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.36 Liberal Studies – Teaching Prep – ASSOCIATE OF ARTS DEGREE",
+   "title": "Liberal Studies – Teaching Prep",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• Liberal Studies–Teaching Prep",
+    "Liberal Studies – Teaching Prep",
+    "University Studies – 29 Unit Emphasis:",
+    "SC Program: AA.1504",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.36 Natural Sciences – ASSOCIATE OF ARTS DEGREE",
+   "title": "Natural Sciences",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• Natural Sciences",
+    "Natural Sciences",
+    "University Studies – 18 Unit Emphasis:",
+    "SC Program: AA.1512",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.36 Physical Education – ASSOCIATE OF ARTS DEGREE",
+   "title": "Physical Education",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• Physical Education",
+    "Physical Education",
+    "University Studies – 18 Unit Emphasis:",
+    "SC Program: AA.1493",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.36 Physical Sciences – ASSOCIATE OF ARTS DEGREE",
+   "title": "Physical Sciences",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• Physical Sciences",
+    "Physical Sciences",
+    "University Studies – 22 Unit Emphasis:",
+    "SC Program: AA.1510",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.36 World Languages – ASSOCIATE OF ARTS DEGREE",
+   "title": "World Languages",
+   "award": "ASSOCIATE OF ARTS DEGREE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "heading": "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a University Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various",
+    "formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF ARTS DEGREE – UNIVERSITY STUDIES REQUIREMENTS",
+    "• World Languages",
+    "World Languages",
+    "University Studies – 18 Unit Emphasis:",
+    "SC Program: AA.1514",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For University Studies Degree Learning Outcomes, see page 28."
+   ]
+  },
+  {
+   "key": "p.39 Business – General Business – ASSOCIATE OF SCIENCE",
+   "title": "Business – General Business",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a General Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF SCIENCE – GENERAL STUDIES DEGREE REQUIREMENTS",
+    "• Business – General Business",
+    "Business – General Business",
+    "General Studies – 18 Unit Emphasis:",
+    "SC Program: AS.1497",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For General Studies Degree Learning Outcomes, see page 31."
+   ]
+  },
+  {
+   "key": "p.39 EMS – Emergency Medical Response – ASSOCIATE OF SCIENCE",
+   "title": "EMS – Emergency Medical Response",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a General Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF SCIENCE – GENERAL STUDIES DEGREE REQUIREMENTS",
+    "• EMS – Emergency Medical Response",
+    "EMS – Emergency Medical Response",
+    "General Studies – 20.5 Unit Emphasis:",
+    "SC Program: AS.1508",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For General Studies Degree Learning Outcomes, see page 31."
+   ]
+  },
+  {
+   "key": "p.39 Fire – Fire Service Command, Company Officer – ASSOCIATE OF SCIENCE",
+   "title": "Fire – Fire Service Command, Company Officer",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a General Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF SCIENCE – GENERAL STUDIES DEGREE REQUIREMENTS",
+    "• Fire – Fire Service Command, Company",
+    "Officer"
+   ]
+  },
+  {
+   "key": "p.39 Human Development – ASSOCIATE OF SCIENCE",
+   "title": "Human Development",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a General Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF SCIENCE – GENERAL STUDIES DEGREE REQUIREMENTS",
+    "• Human Development",
+    "Human Development",
+    "General Studies – 18 Unit Emphasis:",
+    "SC Program: AS.1501",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For General Studies Degree Learning Outcomes, see page 31."
+   ]
+  },
+  {
+   "key": "p.39 Humanities – ASSOCIATE OF SCIENCE",
+   "title": "Humanities",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a General Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF SCIENCE – GENERAL STUDIES DEGREE REQUIREMENTS",
+    "• Humanities",
+    "General Studies – 18 Unit Emphasis:",
+    "SC Program: AS.1515",
+    "The Humanities emphasis permits students to explore the arts, ideas,",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For General Studies Degree Learning Outcomes, see page 31."
+   ]
+  },
+  {
+   "key": "p.39 Industrial Technologies – ASSOCIATE OF SCIENCE",
+   "title": "Industrial Technologies",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a General Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF SCIENCE – GENERAL STUDIES DEGREE REQUIREMENTS",
+    "• Industrial Technologies",
+    "Industrial Technologies",
+    "General Studies – 18 Unit Emphasis:",
+    "SC Program: AS.1500",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For General Studies Degree Learning Outcomes, see page 31."
+   ]
+  },
+  {
+   "key": "p.39 Office and Computer Technologies – ASSOCIATE OF SCIENCE",
+   "title": "Office and Computer Technologies",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a General Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF SCIENCE – GENERAL STUDIES DEGREE REQUIREMENTS",
+    "• Office and Computer Technologies",
+    "Office and Computer Technologies",
+    "General Studies – 18 Unit Emphasis:",
+    "SC Program: AS.1498",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For General Studies Degree Learning Outcomes, see page 31."
+   ]
+  },
+  {
+   "key": "p.39 Public Safety and Services – ASSOCIATE OF SCIENCE",
+   "title": "Public Safety and Services",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "lines": [
+    "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+    "After successful completion of a General Studies degree, the student should be able to meet the following learning outcomes:",
+    "1. Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "2. Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "3. Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "4. Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "5. Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social,",
+    "academic and professional goals.",
+    "6. Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "7. Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and",
+    "cross-cultural awareness."
+   ],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
+   "named": [
+    "ASSOCIATE OF SCIENCE – GENERAL STUDIES DEGREE REQUIREMENTS",
+    "• Public Safety and Services",
+    "Public Safety and Services",
+    "General Studies – 18 Unit Emphasis:",
+    "SC Program: AS.1503",
+    "PROGRAM LEARNING OUTCOMES:",
+    "For General Studies Degree Learning Outcomes, see page 31."
+   ]
+  },
+  {
+   "key": "p.59 Business Administration 2.0 – Associate in Science for Transfer",
+   "title": "Business Administration 2.0",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=59",
+   "heading": "PROGRAM LEARNING OUTCOMES:",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES:",
+    "Upon successful completion of this degree, the student should be able",
+    "to:",
+    "1. Express the accounting equation; identify and perform the processes",
+    "of the accounting cycle; and prepare and interpret the basic financial",
+    "statements for service and merchandising organizations in",
+    "accordance with generally accepted accounting principles.",
+    "2. Identify and illustrate fundamental accounting concepts,",
+    "classifications, cost systems, cost-volume-profit relationships,",
+    "budgeting and profit planning to support planning, control and",
+    "decision making activities of management.",
+    "3. Prepare and process payroll records and payroll tax returns in",
+    "compliance with applicable federal and state laws and regulations.",
+    "4. Apply the Internal Revenue Code and related Treasury Regulations",
+    "as they relate to individual, partnership and corporation income",
+    "taxes; prepare simple individual income tax returns.",
+    "5. Identify and apply business and finance concepts to advance into",
+    "upper division coursework as business majors in the fields of",
+    "accounting, finance, marketing, management and information",
+    "technology and services."
+   ],
+   "outcomes": [
+    "Express the accounting equation; identify and perform the processes of the accounting cycle; and prepare and interpret the basic financial statements for service and merchandising organizations in accordance with generally accepted accounting principles.",
+    "Identify and illustrate fundamental accounting concepts, classifications, cost systems, cost-volume-profit relationships, budgeting and profit planning to support planning, control and decision making activities of management.",
+    "Prepare and process payroll records and payroll tax returns in compliance with applicable federal and state laws and regulations.",
+    "Apply the Internal Revenue Code and related Treasury Regulations as they relate to individual, partnership and corporation income taxes; prepare simple individual income tax returns.",
+    "Identify and apply business and finance concepts to advance into upper division coursework as business majors in the fields of accounting, finance, marketing, management and information technology and services."
+   ],
+   "named": [
+    "Business Administration 2.0",
+    "Associate in Science for Transfer:",
+    "SC Program: AS-T.2008"
+   ]
+  },
+  {
+   "key": "p.64 Medical Office Professional – Associate in Science",
+   "title": "Medical Office Professional",
+   "award": "Associate in Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=64",
+   "heading": "PROGRAM LEARNING OUTCOMES:",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES:",
+    "Upon successful completion of this degree, the student should be able",
+    "to:",
+    "1. Effectively use appointment scheduling and patient recall software.",
+    "2. Identify the legal and ethical issues related to working in a medical",
+    "practice.",
+    "3. Plan, design, and create a worksheet."
+   ],
+   "outcomes": [
+    "Effectively use appointment scheduling and patient recall software.",
+    "Identify the legal and ethical issues related to working in a medical practice.",
+    "Plan, design, and create a worksheet."
+   ],
+   "named": [
+    "Medical Office Professional",
+    "Associate in Science:"
+   ]
+  },
+  {
+   "key": "p.77 Geosciences Technician – AS",
+   "title": "Geosciences Technician",
+   "award": "AS",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=77",
+   "heading": "PROGRAM LEARNING OUTCOMES:",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES:",
+    "Upon successful completion of this degree, the student should be able",
+    "to:",
+    "1. Describe the fundamental materials of the Earth, inclusive of their",
+    "origins and processes that manipulate them both within the Earth",
+    "and upon Earth’s surface.",
+    "2. Explain the various scales used to study life from cellular, to species,",
+    "to community and ecosystem levels, describing the importance of",
+    "such scales in understanding interrelationships among organisms",
+    "and the physical world.",
+    "3. Solve basic mathematical problems involving algebraic and",
+    "geometric evaluations.",
+    "4. Describe qualities of atoms and molecules noting what makes them",
+    "chemically reactive by stoichiometrically illustrating products and",
+    "likely reactants.",
+    "5. Spatially relate different aspects of Earth, depending on emphasis,",
+    "such as rock and soil maps, weather and forecast maps or habitat",
+    "maps, to provide an analysis of local to regional interactions.",
+    "6. Compile a report on a field investigation that includes inventory,",
+    "measured factors/qualities, graphics that support analysis of data,",
+    "and interpretations supported by data and analysis."
+   ],
+   "outcomes": [
+    "Describe the fundamental materials of the Earth, inclusive of their origins and processes that manipulate them both within the Earth and upon Earth’s surface.",
+    "Explain the various scales used to study life from cellular, to species, to community and ecosystem levels, describing the importance of such scales in understanding interrelationships among organisms and the physical world.",
+    "Solve basic mathematical problems involving algebraic and geometric evaluations.",
+    "Describe qualities of atoms and molecules noting what makes them chemically reactive by stoichiometrically illustrating products and likely reactants.",
+    "Spatially relate different aspects of Earth, depending on emphasis, such as rock and soil maps, weather and forecast maps or habitat maps, to provide an analysis of local to regional interactions.",
+    "Compile a report on a field investigation that includes inventory, measured factors/qualities, graphics that support analysis of data, and interpretations supported by data and analysis."
+   ],
+   "named": [
+    "Geosciences Technician",
+    "General Studies – 26-30 Unit Emphasis",
+    "SC Program: AS.1602",
+    "Emphasis in Coastal Science Technician:"
+   ]
+  },
+  {
+   "key": "p.86 Nursing – Associate Degree Nursing – Associate in Science",
+   "title": "Nursing – Associate Degree Nursing",
+   "award": "Associate in Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=86",
+   "heading": "PROGRAM LEARNING OUTCOMES:",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES:",
+    "Upon successful completion of this degree, the student should be able",
+    "to:",
+    "1. Synthesize principles of holistic nursing practice to provide evidence",
+    "based care to clients and their families throughout the lifespan.",
+    "2. Integrate principles of critical thinking and the nursing process to",
+    "enhance care delivery, and protect clients and healthcare staff.",
+    "3. Apply evidence based concepts of nursing practice to provide care",
+    "and comfort, promote health and wellness, manage health care",
+    "alterations, and reduce risk potential across the healthcare",
+    "continuum for clients and their families.",
+    "4. Incorporate the concepts of therapeutic communication and",
+    "evidence based nursing care to promote and support the emotional,",
+    "mental, and social well-being of clients, families and the community."
+   ],
+   "outcomes": [
+    "Synthesize principles of holistic nursing practice to provide evidence based care to clients and their families throughout the lifespan.",
+    "Integrate principles of critical thinking and the nursing process to enhance care delivery, and protect clients and healthcare staff.",
+    "Apply evidence based concepts of nursing practice to provide care and comfort, promote health and wellness, manage health care alterations, and reduce risk potential across the healthcare continuum for clients and their families.",
+    "Incorporate the concepts of therapeutic communication and evidence based nursing care to promote and support the emotional, mental, and social well-being of clients, families and the community."
+   ],
+   "named": [
+    "Nursing – Associate Degree Nursing",
+    "Associate in Science:"
+   ]
+  },
+  {
+   "key": "p.98 Recording Arts – Certificate",
+   "title": "Recording Arts",
+   "award": "Certificate",
+   "control_number": null,
+   "department": null,
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=98",
+   "heading": "PROGRAM LEARNING OUTCOMES:",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES:",
+    "Upon successful completion of this certificate, the student should be able",
+    "to:",
+    "1. Demonstrate proficiency in DAWs and signal flow.",
+    "2. Apply microphone techniques for studio and live settings.",
+    "3. Execute basic and intermediate mixing and mastering techniques.",
+    "4. Collaborate on professional-quality audio projects.",
+    "5. Troubleshoot signal paths and audio hardware/software issues.",
+    "6. Demonstrate fundamental musicianship through music theory,",
+    "ensemble participation, and applied music."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in DAWs and signal flow.",
+    "Apply microphone techniques for studio and live settings.",
+    "Execute basic and intermediate mixing and mastering techniques.",
+    "Collaborate on professional-quality audio projects.",
+    "Troubleshoot signal paths and audio hardware/software issues.",
+    "Demonstrate fundamental musicianship through music theory, ensemble participation, and applied music."
+   ],
+   "named": [
+    "Recording Arts",
+    "Certificate:"
+   ]
+  }
+ ]
+}

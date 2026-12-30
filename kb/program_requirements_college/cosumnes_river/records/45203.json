@@ -147,7 +147,19 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify the modes of inquiry that characterize the different areas of human thought: the nature of the questions that can be addressed, the way questions are formulated, the way analysis is conducted, and the validity and implications of the answers obtained.",
+    "Recognize the contributions to knowledge, civilization, and society that have been made by men, women, and members of various ethnic or cultural groups.",
+    "Understand the nature and richness of human culture and social structures through a comparative approach and have a pronounced historical perspective.",
+    "Develop varied and flexible strategies for generating, drafting, and revising in multiple genres for multiple communities/audiences.",
+    "Develop and refine critical thinking skills necessary to evaluate and produce academic and argumentative writing.",
+    "Communicate ideas of an informative and persuasive nature in the public speaking mode, and to critically evaluate the speeches of others.",
+    "Develop, present, use, and critique quantitative arguments.",
+    "Analyze and appreciate works of philosophical, historical, literary, aesthetic, religious and cultural importance.",
+    "Examine how individuals, organizations, institutions, and societies interact and/or behave within socially-constructed dynamics.",
+    "Develop a comprehension of the basic scientific concepts of the physical and biological aspects of the world as well as an understanding of science as a human endeavor including its limitations and power.",
+    "Demonstrate an understanding of Ethnic Studies as the interdisciplinary and comparative study of race and ethnicity with special focus on four historically defined racialized groups: Native Americans, African Americans, Asian Americans & Pacific Islanders, and Latina/o Americans."
+   ],
    "careers": []
   },
   "blocks": [
@@ -2422,5 +2434,129 @@
    "Read in 2 parts, because one reply could not hold the whole record."
   ]
  },
- "extracted_run": "39047009824"
+ "extracted_run": "39047009824",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_cosumnes_river_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=377",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "printed_award": "Certificate",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/cosumnes_river.json",
+   "key": "p.377 California General Education Transfer Curriculum (Cal-GETC) – Certificate"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the modes of inquiry that characterize the different areas of human thought: the nature of the questions that can be addressed, the way questions are formulated, the way analysis is conducted, and the validity and implications of the answers obtained.",
+    "lines": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Recognize the contributions to knowledge, civilization, and society that have been made by men, women, and members of various ethnic or cultural groups.",
+    "lines": [
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Understand the nature and richness of human culture and social structures through a comparative approach and have a pronounced historical perspective.",
+    "lines": [
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop varied and flexible strategies for generating, drafting, and revising in multiple genres for multiple communities/audiences.",
+    "lines": [
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop and refine critical thinking skills necessary to evaluate and produce academic and argumentative writing.",
+    "lines": [
+     17,
+     18
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Communicate ideas of an informative and persuasive nature in the public speaking mode, and to critically evaluate the speeches of others.",
+    "lines": [
+     19,
+     20,
+     21
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Develop, present, use, and critique quantitative arguments.",
+    "lines": [
+     22,
+     23
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Analyze and appreciate works of philosophical, historical, literary, aesthetic, religious and cultural importance.",
+    "lines": [
+     24,
+     25
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Examine how individuals, organizations, institutions, and societies interact and/or behave within socially-constructed dynamics.",
+    "lines": [
+     26,
+     27,
+     28
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "Develop a comprehension of the basic scientific concepts of the physical and biological aspects of the world as well as an understanding of science as a human endeavor including its limitations and power.",
+    "lines": [
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "Demonstrate an understanding of Ethnic Studies as the interdisciplinary and comparative study of race and ethnicity with special focus on four historically defined racialized groups: Native Americans, African Americans, Asian Americans & Pacific Islanders, and Latina/o Americans.",
+    "lines": [
+     33,
+     34,
+     35,
+     36,
+     37
+    ]
+   }
+  ]
+ }
 }

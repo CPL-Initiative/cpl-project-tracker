@@ -120,7 +120,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Describe and discuss building inspection standards and testing criteria to assure quality construction.",
+    "Explain the intent of various code requirements.",
+    "Identify and explain graphics and terms of structural design and engineering."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -231,5 +235,50 @@
   },
   "staged_sha256": "6d6b470db25ac0f495c18b6bdbf2ed279af309eefa72981e32bd87437101600a",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Building Inspection",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/building-inspection-as.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Building Inspection",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "Building Inspection – Associate in Science Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe and discuss building inspection standards and testing criteria to assure quality construction.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain the intent of various code requirements.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and explain graphics and terms of structural design and engineering.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

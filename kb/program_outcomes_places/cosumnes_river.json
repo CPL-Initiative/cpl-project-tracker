@@ -1,0 +1,166 @@
+{
+ "_readme": "Where Cosumnes River College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/cosumnes_river.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "Cosumnes River College",
+ "slug": "cosumnes_river",
+ "source": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52696876345"
+ ],
+ "lists": [
+  {
+   "heading": "182:1",
+   "lead": "182:2",
+   "outcomes": "182:3-9; 10-11; 12-13; 14-16; 17-19; 20-21; 22-23; 24-25; 26-27; 28-29; 30-32; 33-35; 36-37",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "35412",
+     "title": "Automotive Mechanics Technology (Ford ASSET)",
+     "award": "A.S.",
+     "control_number": null,
+     "named": "180:77-78"
+    }
+   ]
+  },
+  {
+   "heading": "238:9",
+   "lead": "238:10",
+   "outcomes": "238:11-12; 13-15; 16-17; 18-20; 21-22",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "42792",
+     "title": "Communication Studies 2.0",
+     "award": "A.A.-T.",
+     "control_number": null,
+     "named": "237:31"
+    }
+   ]
+  },
+  {
+   "heading": "273:9",
+   "lead": "273:10",
+   "outcomes": "273:11-14; 15-16; 17-19",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "37337",
+     "title": "Construction Pre-Apprenticeship",
+     "award": "Certificate",
+     "control_number": null,
+     "named": "272:71-72"
+    }
+   ]
+  },
+  {
+   "heading": "324:1",
+   "lead": "324:2",
+   "outcomes": "324:3-5; 6-8; 9-10; 11-12; 13-15; 16-17; 18; 19-22; 23-25; 26-27; 28-30",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "39354",
+     "title": "Emergency Medical Technician",
+     "award": "Certificate",
+     "control_number": null,
+     "named": "323:33-34"
+    }
+   ]
+  },
+  {
+   "heading": "377:68",
+   "lead": "377:69",
+   "outcomes": "377:70-74; 75-77; 78-80; 81-83; 378:1-2; 3-5; 6-7; 8-9; 10-12; 13-16; 17-21",
+   "aside": "377:84-85",
+   "then": "Honors Certificate",
+   "programs": [
+    {
+     "record": "45203",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate",
+     "control_number": null,
+     "named": "377:52-53"
+    }
+   ]
+  },
+  {
+   "heading": "417:72",
+   "lead": "417:73",
+   "outcomes": "417:74-75; 76-78; 79-81; 82-84; 85-88; 89-91",
+   "then": "Programs of Study – Horticulture",
+   "programs": [
+    {
+     "record": "20153",
+     "title": "Horticulture, Sustainable Landscape Technology",
+     "award": "Certificate",
+     "control_number": null,
+     "named": "417:26-27"
+    }
+   ]
+  },
+  {
+   "heading": "433:1",
+   "lead": "433:2",
+   "outcomes": "433:3-5; 6-9; 10-11; 12-14",
+   "then": "A.S. in Liberal Arts - Math and Science",
+   "programs": [
+    {
+     "record": "17870",
+     "title": "Liberal Arts - Social and Behavioral Sciences",
+     "award": "A.A.",
+     "control_number": null,
+     "named": "431:32-33"
+    }
+   ]
+  },
+  {
+   "heading": "504:6",
+   "lead": "504:7",
+   "outcomes": "504:8-9; 10-11; 12-13; 14-15",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "45615",
+     "title": "Music Theory",
+     "award": "Certificate",
+     "control_number": null,
+     "named": "503:66"
+    }
+   ]
+  },
+  {
+   "heading": "625:10",
+   "lead": "625:11",
+   "outcomes": "625:12-13; 14-15; 16-17; 18-19; 20-21; 22; 23-24; 25-26",
+   "then": "Career Information",
+   "programs": [
+    {
+     "record": "04584",
+     "title": "Veterinary Technology",
+     "award": "A.S.",
+     "control_number": null,
+     "named": "623:2"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "04611": "its catalog page prints no outcomes",
+  "07302": "the catalog does not print this program",
+  "07320": "the catalog does not print this program",
+  "11320": "its catalog page prints no outcomes",
+  "11330": "the catalog does not print this program",
+  "11348": "the catalog names this program in its list of degrees and certificates only, and prints no section for it",
+  "12725": "its catalog page prints no outcomes",
+  "12726": "its catalog page prints no outcomes",
+  "12741": "the catalog does not print this program",
+  "12790": "its catalog page prints no outcomes",
+  "20204": "the catalog does not print this program",
+  "20220": "its catalog page prints no outcomes",
+  "30720": "the only list the catalog prints for this transfer degree is another program's (its newer version, Communication Studies 2.0, 42792)",
+  "35350": "the catalog does not print this program",
+  "35408": "the catalog does not print this program",
+  "35742": "the catalog names this program in its list of degrees and certificates only, and prints no section for it"
+ }
+}

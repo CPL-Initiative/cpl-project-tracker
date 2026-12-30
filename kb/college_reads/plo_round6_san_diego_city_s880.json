@@ -1,0 +1,214 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 6 of the program outcomes: San Diego City College. The records that hold no outcomes and whose own page no saved read holds. Two pages read on December 29 (09469, 43523) print them in the entry's Summary, and one (18100) prints none. Each page once, no model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the pages print is filed in kb/program_outcomes_printed by kb/_program_outcomes_printed.py.",
+ "college": "San Diego City College",
+ "questions": {
+  "outcomes": "The program's title and award, and its learning outcomes, line for line, or that the page prints none."
+ },
+ "keywords": [
+  "[Oo]utcomes?",
+  "OUTCOMES?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15725",
+   "why": "09457 San Diego Gas and Electric Company Lineman Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15733",
+   "why": "09461 San Diego Trolley Inc Wayside Lineman Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15705",
+   "why": "09462 Heating, Ventilation, and Air Conditioning Systems Design; 37623 Advanced HVAC/R Mechanical Systems Installation and Repair",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15813",
+   "why": "18099 Liberal Arts and Sciences: Visual and Performing Arts",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15810",
+   "why": "18101 Liberal Arts and Sciences: Scientific Studies in Biological Science",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15811",
+   "why": "18102 Liberal Arts and Sciences: Scientific Studies Mathematics and Pre-Engineering",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15972",
+   "why": "18103 Liberal Arts and Sciences: Scientific Studies Physical and Earth Sciences Specialization",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15812",
+   "why": "18107 Liberal Arts and Sciences: Social and Behavioral Sciences",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15728",
+   "why": "19254 San Diego Transit Electronic Technician Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15727",
+   "why": "19255 San Diego Transit Electronic Technician Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15726",
+   "why": "22334 San Diego Gas and Electric Company Lineman Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15734",
+   "why": "22337 San Diego Trolley Inc Wayside Lineman Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15741",
+   "why": "22358 Solar Turbines, Incorporated Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15814",
+   "why": "31168 Licensed Vocational Nurse to Registered Nurse",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15613",
+   "why": "31169 Registered Nurse: Generic",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15704",
+   "why": "37621 HVAC/R Mechanical Systems Installation and Repair",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15730",
+   "why": "38311 San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15729",
+   "why": "38313 San Diego Trolley Inc Light Rail Vehicle Lineman Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15732",
+   "why": "38367 San Diego Trolley Inc Revenue Maintainer Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15731",
+   "why": "38369 San Diego Trolley Inc Revenue Maintainer Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15821",
+   "why": "22352 Honeywell Tool and Die Apprenticeship",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15760",
+   "why": "38732 Certified Public Accountant (CPA) Preparatory Program",
+   "cq_view": true,
+   "cq_catalog": 69
+  }
+ ]
+}

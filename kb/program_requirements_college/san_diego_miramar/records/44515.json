@@ -103,7 +103,17 @@
    },
    "open_elective_units": null,
    "ge_pattern": "Lower division: SDCCD General Education and/or District Requirements (Option 1 or Option 4), Cal-GETC (Option 6), or completion through an earned baccalaureate degree (Option 5); plus 9 units of upper division general education",
-   "outcomes": [],
+   "outcomes": [
+    "Identify the roles and recognize the interactions of various emergency management and public safety providers within the context of the communities they serve.",
+    "Analyze and categorize the historical, economic, psychological, ethical, legal, social, and political forces that influence human behavior and their effects on society.",
+    "Integrate emergency management principles, regulations, budgeting, and research into managing disasters throughout all phases of the emergency life cycle.",
+    "Create plans for all-risk emergency preparedness utilizing data analysis based on local, tribal, state, territorial and federal government initiatives that reflect effective risk assessment strategies and consider socio-cultural, economic, international relations and political influences.",
+    "Integrate equity into all facets of disaster policy, programs, and practice with the goal of increasing cultural competence and mitigating the harmful impacts of bias on underserved groups in local communities.",
+    "Assess opportunities to strengthen resilience in communities that have been impacted by emergencies through understanding of whole community approach to risk reduction.",
+    "Design effective leadership, management, and communication strategies to meet the needs of stakeholders throughout a variety of emergency management phases.",
+    "Assess the impact of critical thinking skills, written and oral communication skills, and technological competencies on the public safety realm in conjunction with the student’s career and personal philosophy.",
+    "Develop a personal and professional philosophy that reflects an ethical obligation to social justice and contributes to self-growth, respect for others, and professional commitment to disaster and emergency management, community crisis and public safety needs in the 21st century."
+   ],
    "careers": []
   },
   "blocks": [
@@ -331,5 +341,91 @@
    "The emphasis heading reads 'Complete One of Three Upper Division Public Safety Management Emphasis' (9.0 units); each of the three emphases is recorded as its own block in option_group 'Emphasis'."
   ]
  },
- "extracted_run": "38275241459"
+ "extracted_run": "38275241459",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_miramar_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21070",
+   "heading": "Learning Outcome(s): Students who complete the Public Safety Management Program will be able to:",
+   "printed_title": "Public Safety Management",
+   "printed_award": "Bachelor of Science",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_miramar.json",
+   "key": "Public Safety Management – Bachelor of Science"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify the roles and recognize the interactions of various emergency management and public safety providers within the context of the communities they serve.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze and categorize the historical, economic, psychological, ethical, legal, social, and political forces that influence human behavior and their effects on society.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Integrate emergency management principles, regulations, budgeting, and research into managing disasters throughout all phases of the emergency life cycle.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Create plans for all-risk emergency preparedness utilizing data analysis based on local, tribal, state, territorial and federal government initiatives that reflect effective risk assessment strategies and consider socio-cultural, economic, international relations and political influences.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Integrate equity into all facets of disaster policy, programs, and practice with the goal of increasing cultural competence and mitigating the harmful impacts of bias on underserved groups in local communities.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Assess opportunities to strengthen resilience in communities that have been impacted by emergencies through understanding of whole community approach to risk reduction.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Design effective leadership, management, and communication strategies to meet the needs of stakeholders throughout a variety of emergency management phases.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Assess the impact of critical thinking skills, written and oral communication skills, and technological competencies on the public safety realm in conjunction with the student’s career and personal philosophy.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "Develop a personal and professional philosophy that reflects an ethical obligation to social justice and contributes to self-growth, respect for others, and professional commitment to disaster and emergency management, community crisis and public safety needs in the 21st century.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }

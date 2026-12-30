@@ -1,0 +1,2196 @@
+{
+ "session": "S880",
+ "college": "Shasta College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 6,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_6.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql",
+ "batch": "plo_shasta_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_shasta_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/shasta.json"
+ ],
+ "counts": {
+  "records": 128,
+  "programs_filled": 22,
+  "outcomes_added": 143,
+  "by_rule": {
+   "own_page": {
+    "programs": 3,
+    "outcomes": 14,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_set_of_the_program": {
+    "programs": 17,
+    "outcomes": 119,
+    "flag": "outcomes_shared_by_the_programs_options",
+    "confidence": 75,
+    "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
+   },
+   "own_page_title_spelled": {
+    "programs": 1,
+    "outcomes": 4,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
+   },
+   "own_page_title_renamed": {
+    "programs": 1,
+    "outcomes": 6,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 65,
+    "rule": "the record's catalog page carries another name for what looks like the same program"
+   }
+  },
+  "kept_as_they_are": 101,
+  "left_with_none": 5,
+  "left_with_none_by_reason": {
+   "it is a general education pattern, and its catalog page prints no outcomes": 3,
+   "the catalog does not print this program": 2
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "06409",
+   "title": "Agriculture - Equipment Operations and Maintenance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06412",
+   "title": "Business Administration - Accounting Concentration",
+   "award": "A.S. Degree",
+   "holds": 13,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06423",
+   "title": "Diesel Technology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06424",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06430",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06433",
+   "title": "Art",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06434",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06441",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06444",
+   "title": "Human Services",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06453",
+   "title": "Early Childhood Education",
+   "award": "A.S. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06454",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "06457",
+   "title": "Hospitality - Culinary Arts Concentration",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09115",
+   "title": "Medical Office Specialist",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09477",
+   "title": "Computer and Information Systems - Systems Management",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09478",
+   "title": "Business - Management",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09485",
+   "title": "Business Information Systems Professional",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09497",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09501",
+   "title": "Agriculture - Horticulture and Landscaping",
+   "award": "A.S. Degree",
+   "holds": 13,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09505",
+   "title": "Agriculture - Natural Resources",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09506",
+   "title": "Water/Wastewater Treatment",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09513",
+   "title": "Dental Hygiene",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10718",
+   "title": "Hospitality - Hotel/Restaurant Management Concentration",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11074",
+   "title": "Firefighter II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12657",
+   "title": "Firefighter I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "13196",
+   "title": "Business Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17479",
+   "title": "Agriculture - Forest Science and Technology",
+   "award": "A.S. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17964",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "it is a general education pattern, and its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "17965",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "it is a general education pattern, and its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "18063",
+   "title": "Agriculture: Natural Resources",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18064",
+   "title": "Automotive Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18065",
+   "title": "Welding Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18083",
+   "title": "University Studies - Biological Sciences",
+   "award": "A.A. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18088",
+   "title": "University Studies - Humanities",
+   "award": "A.A. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18089",
+   "title": "University Studies - Language Arts",
+   "award": "A.A. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18096",
+   "title": "University Studies - Quantitative Reasoning",
+   "award": "A.A. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18097",
+   "title": "University Studies - Social Sciences",
+   "award": "A.A. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18146",
+   "title": "General Studies - Fire - Fire Investigation",
+   "award": "A.S. Degree",
+   "holds": 0,
+   "why": "the catalog does not print this program"
+  },
+  {
+   "control_number": "18152",
+   "title": "General Studies - Health",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18157",
+   "title": "General Studies - Language Arts",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18158",
+   "title": "General Studies - Natural Sciences",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18160",
+   "title": "General Studies - Social Sciences",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18626",
+   "title": "General Studies - Geosciences Technician",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18655",
+   "title": "University Studies - Earth Sciences",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18658",
+   "title": "University Studies - Oceanography and Marine Sciences",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18659",
+   "title": "University Studies - Earth Science Teacher",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19640",
+   "title": "Accounting Professional",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19642",
+   "title": "Business Information Systems Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19647",
+   "title": "Hospitality - Culinary Arts Concentration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19650",
+   "title": "Diesel Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30491",
+   "title": "Agriculture Science, Education, and Management",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30579",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30580",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31130",
+   "title": "English As  a Second Language",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31267",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31844",
+   "title": "Geographic Information Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31845",
+   "title": "Geographic Information Systems",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31846",
+   "title": "Early Childhood Education",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31988",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32039",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 9,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32051",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32162",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32173",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32213",
+   "title": "Agriculture - Pest Control Advisor Preparation",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32486",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32493",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32573",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32755",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33268",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33929",
+   "title": "Health Information Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "34005",
+   "title": "Health Information Management",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35160",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 10,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35244",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35407",
+   "title": "Medical Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35606",
+   "title": "Agriculture Plant Science",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35607",
+   "title": "Agriculture Business",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35817",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35896",
+   "title": "Agriculture Animal Sciences",
+   "award": "A.S. T Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35929",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36060",
+   "title": "Physical Therapist Assistant",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37749",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37774",
+   "title": "Hospitality Management",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38138",
+   "title": "Business - Marketing and Finance",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39382",
+   "title": "Web Master",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "the catalog does not print this program"
+  },
+  {
+   "control_number": "39682",
+   "title": "Heavy Equipment Logging Operations and Maintenance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39683",
+   "title": "Business Administration - Business Entrepreneurship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39957",
+   "title": "Sustainable Landscape",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41382",
+   "title": "Wine Essentials",
+   "award": "Noncredit program",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41514",
+   "title": "Emergency Medical Services Specialization",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41515",
+   "title": "Small Business/Entrepreneurship Start-up",
+   "award": "Noncredit program",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41811",
+   "title": "Level 2 Case Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41937",
+   "title": "PLC Automation",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42267",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42346",
+   "title": "Customer Service Academy",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43618",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43879",
+   "title": "Addiction Studies",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43880",
+   "title": "Addiction Studies",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43972",
+   "title": "Career and Life Success",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44358",
+   "title": "Integrative Health and Wellness Coaching",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44492",
+   "title": "Health and Wellness Coaching",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44718",
+   "title": "Health Sciences",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44921",
+   "title": "Early Childhood Education - Competency Based",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45111",
+   "title": "Small Farm Operations",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45360",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "it is a general education pattern, and its catalog page prints no outcomes"
+  },
+  {
+   "control_number": "45747",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45839",
+   "title": "Accounting Foundations",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45847",
+   "title": "Accounting Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "06440",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Nursing – Associate Degree Nursing",
+   "printed": "p.86 Nursing – Associate Degree Nursing – Associate in Science",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=86",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Synthesize principles of holistic nursing practice to provide evidence based care to clients and their families throughout the lifespan.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Integrate principles of critical thinking and the nursing process to enhance care delivery, and protect clients and healthcare staff.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply evidence based concepts of nursing practice to provide care and comfort, promote health and wellness, manage health care alterations, and reduce risk potential across the healthcare continuum for clients and their families.",
+     "lines": [
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Incorporate the concepts of therapeutic communication and evidence based nursing care to promote and support the emotional, mental, and social well-being of clients, families and the community.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09113",
+   "title": "Medical Office Professional",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.64 Medical Office Professional – Associate in Science",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=64",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Effectively use appointment scheduling and patient recall software.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify the legal and ethical issues related to working in a medical practice.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Plan, design, and create a worksheet.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18080",
+   "title": "University Studies - Agriculture Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 Agriculture Sciences – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18081",
+   "title": "University Studies - Allied Health",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 Allied Health – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18084",
+   "title": "University Studies - Business Administration",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 Business Administration – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18087",
+   "title": "University Studies - Engineering",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 Engineering – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18090",
+   "title": "University Studies - Liberal Studies - Teaching Prep",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 Liberal Studies – Teaching Prep – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18093",
+   "title": "University Studies - Natural Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 Natural Sciences – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18094",
+   "title": "University Studies - Physical Education",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 Physical Education – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18095",
+   "title": "University Studies: Physical Sciences",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 Physical Sciences – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18098",
+   "title": "University Studies - World Languages",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page",
+   "printed": "p.36 World Languages – ASSOCIATE OF ARTS DEGREE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=36",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18143",
+   "title": "General Studies - Business - General Business",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page",
+   "printed": "p.39 Business – General Business – ASSOCIATE OF SCIENCE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18144",
+   "title": "General Studies - Office and Computer Technologies",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page",
+   "printed": "p.39 Office and Computer Technologies – ASSOCIATE OF SCIENCE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18145",
+   "title": "General Studies - EMS - Emergency Medical Response",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page",
+   "printed": "p.39 EMS – Emergency Medical Response – ASSOCIATE OF SCIENCE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18147",
+   "title": "General Studies - Fire - Fire Service Command, Company Officer",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the General Studies degree, on its page 31, which names this emphasis among the degree's; the catalog prints no entry for it",
+   "printed": "p.39 Fire – Fire Service Command, Company Officer – ASSOCIATE OF SCIENCE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18154",
+   "title": "General Studies - Human Development",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page",
+   "printed": "p.39 Human Development – ASSOCIATE OF SCIENCE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18155",
+   "title": "General Studies - Humanities",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page",
+   "printed": "p.39 Humanities – ASSOCIATE OF SCIENCE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18156",
+   "title": "General Studies - Industrial Technologies",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page",
+   "printed": "p.39 Industrial Technologies – ASSOCIATE OF SCIENCE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18159",
+   "title": "General Studies - Public Safety and Services",
+   "award": "A.S. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page",
+   "printed": "p.39 Public Safety and Services – ASSOCIATE OF SCIENCE",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18625",
+   "title": "General Studies - Coastal Oceanographic Studies",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_renamed",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 65,
+   "why": "the page says Geosciences Technician, and the record is its Emphasis in Coastal Science Technician; the set is for every emphasis",
+   "printed": "p.77 Geosciences Technician – AS",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=77",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe the fundamental materials of the Earth, inclusive of their origins and processes that manipulate them both within the Earth and upon Earth’s surface.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain the various scales used to study life from cellular, to species, to community and ecosystem levels, describing the importance of such scales in understanding interrelationships among organisms and the physical world.",
+     "lines": [
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Solve basic mathematical problems involving algebraic and geometric evaluations.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe qualities of atoms and molecules noting what makes them chemically reactive by stoichiometrically illustrating products and likely reactants.",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Spatially relate different aspects of Earth, depending on emphasis, such as rock and soil maps, weather and forecast maps or habitat maps, to provide an analysis of local to regional interactions.",
+     "lines": [
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Compile a report on a field investigation that includes inventory, measured factors/qualities, graphics that support analysis of data, and interpretations supported by data and analysis.",
+     "lines": [
+      19,
+      20,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42367",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.59 Business Administration 2.0 – Associate in Science for Transfer",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=59",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Express the accounting equation; identify and perform the processes of the accounting cycle; and prepare and interpret the basic financial statements for service and merchandising organizations in accordance with generally accepted accounting principles.",
+     "lines": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify and illustrate fundamental accounting concepts, classifications, cost systems, cost-volume-profit relationships, budgeting and profit planning to support planning, control and decision making activities of management.",
+     "lines": [
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Prepare and process payroll records and payroll tax returns in compliance with applicable federal and state laws and regulations.",
+     "lines": [
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply the Internal Revenue Code and related Treasury Regulations as they relate to individual, partnership and corporation income taxes; prepare simple individual income tax returns.",
+     "lines": [
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Identify and apply business and finance concepts to advance into upper division coursework as business majors in the fields of accounting, finance, marketing, management and information technology and services.",
+     "lines": [
+      17,
+      18,
+      19,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46491",
+   "title": "Recording Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.98 Recording Arts – Certificate",
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=98",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in DAWs and signal flow.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply microphone techniques for studio and live settings.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Execute basic and intermediate mixing and mastering techniques.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Collaborate on professional-quality audio projects.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Troubleshoot signal paths and audio hardware/software issues.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate fundamental musicianship through music theory, ensemble participation, and applied music.",
+     "lines": [
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Shasta College statement empties the 22 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_shasta_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-30T11:02Z",
+  "rows_with_no_outcome": 27,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_shasta_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 22,
+  "with_outcomes": 22,
+  "outcomes": 143
+ },
+ "live_select_result": null
+}

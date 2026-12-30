@@ -131,7 +131,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate the ability to conduct research, gather information, write clearly and correctly, and present relevant news or persuasive information at a professional level.",
+    "Think critically, creatively, and independently; evaluate their own work and the work of others for accuracy, fairness, clarity, style, and correctness.",
+    "Demonstrate an understanding of the history of mass communications (journalism, cinema, broadcasting), the diversity of groups in a global society in relationship to communications, and the role of mass communications in society.",
+    "Demonstrate an understanding of the ethical concepts, legal implications, considerations, and practices that guide the mass media professions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -291,5 +296,65 @@
    "Electives: 'Select at least 6 semester units from the following' printed with 6-7."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=130",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "JOURNALISM",
+   "printed_award": "Associate of Arts Degree",
+   "printed_control_number": "02822",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.130 JOURNALISM – Associate of Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate the ability to conduct research, gather information, write clearly and correctly, and present relevant news or persuasive information at a professional level.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Think critically, creatively, and independently; evaluate their own work and the work of others for accuracy, fairness, clarity, style, and correctness.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate an understanding of the history of mass communications (journalism, cinema, broadcasting), the diversity of groups in a global society in relationship to communications, and the role of mass communications in society.",
+    "lines": [
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate an understanding of the ethical concepts, legal implications, considerations, and practices that guide the mass media professions.",
+    "lines": [
+     13,
+     14,
+     15
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,25 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), round 6 of the program outcomes: Los Angeles Pierce College. The section of Forensics, Evidence and Investigation (46477) starts on page 153 of the 2026-27 catalog. The read of the whole catalog (run 52608072813) left that page out because it holds an address or a list of staff, and page 154 starts in the middle of the program's list. This read prints the program's section alone, from its heading to its table of courses, and leaves out any line that may name staff. No model call, no table write; the reading stops at the first refusal, sign-in page or robots.txt rule. What the section prints is filed in kb/program_outcomes_places/los_angeles_pierce.json.",
+ "college": "Los Angeles Pierce College",
+ "questions": {
+  "outcomes": "The program's title, award and state code, and its learning outcomes, line for line, or that its section prints none."
+ },
+ "keywords": [
+  "Forensics, Evidence"
+ ],
+ "stop_on_refusal": true,
+ "pdf_section": {
+  "from": "(?-i:^FORENSICS)|STATE CODE 46477",
+  "to": "^CERTIFICATE - REQUIRED COURSES",
+  "lines": 80
+ },
+ "pages": [
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
+   "why": "46477 Forensics, Evidence and Investigation: its own section, from page 153"
+  }
+ ]
+}

@@ -142,7 +142,12 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Critically analyze business management concepts and principles as applied to a business situation.",
+    "Explain the role of human resources in an organization.",
+    "Apply leadership and team building theories in the workplace.",
+    "Understand the role of management and unique operations in the non-profit sector."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -530,5 +535,57 @@
   "staged_sha256": "4815986051ff436dcd1623288d1b0dd9de4a096324bf706062e4c62f5a8525ea",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "units check is unequal; catalog match confidence 70 (one title contains the other (Business Management vs Management))"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Management",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/management-aa.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Management",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "Management – Associate in Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critically analyze business management concepts and principles as applied to a business situation.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain the role of human resources in an organization.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply leadership and team building theories in the workplace.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Understand the role of management and unique operations in the non-profit sector.",
+    "lines": [
+     6
+    ]
+   }
+  ]
  }
 }

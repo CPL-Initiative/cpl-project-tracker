@@ -1,0 +1,2364 @@
+{
+ "session": "S880",
+ "college": "Los Angeles Pierce College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 6,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_6.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql",
+ "batch": "plo_los_angeles_pierce_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_los_angeles_pierce_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/los_angeles_pierce.json"
+ ],
+ "counts": {
+  "records": 206,
+  "programs_filled": 19,
+  "outcomes_added": 88,
+  "by_rule": {
+   "own_page_own_number": {
+    "programs": 19,
+    "outcomes": 88,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 95,
+    "rule": "the record's own catalog page prints the set, with the record's control number"
+   }
+  },
+  "kept_as_they_are": 187,
+  "left_with_none": 0,
+  "left_with_none_by_reason": {}
+ },
+ "skipped": [
+  {
+   "control_number": "02808",
+   "title": "Agriculture: General",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02810",
+   "title": "Veterinary Technology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02811",
+   "title": "Horticulture: General",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02814",
+   "title": "Architectural Technology",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02816",
+   "title": "General Business",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02817",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02818",
+   "title": "Marketing",
+   "award": "A.A. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02821",
+   "title": "Legal Office Procedures",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02824",
+   "title": "Programming for Computer Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02826",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02827",
+   "title": "Electronics and Electric Technology: Electronics",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02828",
+   "title": "Automotive Service Technology",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02831",
+   "title": "Numerical Control Programming",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02834",
+   "title": "Art",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02835",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02836",
+   "title": "Theater",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02837",
+   "title": "Theater: Technical",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "02839",
+   "title": "Italian",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08308",
+   "title": "Pre-Veterinary Medicine",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08311",
+   "title": "Landscape Design and Management",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08315",
+   "title": "Management and Supervision",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08316",
+   "title": "International Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08318",
+   "title": "CAOT: General Administrative",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08319",
+   "title": "Office Communications",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08320",
+   "title": "Computer Applications",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08321",
+   "title": "Photojournalism",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08322",
+   "title": "Programming for Business",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08323",
+   "title": "Cybersecurity & Networking Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08325",
+   "title": "American Sign Language/Interpreting",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08326",
+   "title": "Cloud, Networking, and Cybersecurity",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08327",
+   "title": "Theater: Costume",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08330",
+   "title": "Child Development",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "08333",
+   "title": "Latin American Studies",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10349",
+   "title": "Preschool Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10350",
+   "title": "Child Development: Associate Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10729",
+   "title": "Electronics: Digital",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10730",
+   "title": "Electronics: Communications",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10731",
+   "title": "Electronics: Analog",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10733",
+   "title": "Drawing",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10734",
+   "title": "Painting",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10735",
+   "title": "Sculpture",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "11814",
+   "title": "Office Administration: Advanced Computer Applications",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12188",
+   "title": "Addiction Studies",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "14233",
+   "title": "Retail Management (WAFC)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15032",
+   "title": "Preschool Director",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15057",
+   "title": "Infant Care Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15058",
+   "title": "School Age Child Care Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15074",
+   "title": "Word Processing: Microsoft Word for Windows",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15079",
+   "title": "Personal Computer Service Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15084",
+   "title": "Graphic Design for the Web",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15092",
+   "title": "Automotive Emission Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15093",
+   "title": "Automotive Light Service Technician",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15094",
+   "title": "Automotive Powertrain Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15097",
+   "title": "Marketing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15101",
+   "title": "Tax Preparation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16756",
+   "title": "Criminal Justice",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17794",
+   "title": "Computerized Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17797",
+   "title": "Website Development",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "17800",
+   "title": "Office Clerical",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18837",
+   "title": "Legal Office Skills",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19007",
+   "title": "Automotive Performance Applications",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19008",
+   "title": "Preschool",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19015",
+   "title": "Technical Theatre",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19181",
+   "title": "General Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19182",
+   "title": "General Studies: Science, Technology, Engineering & Mathematics",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19183",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21781",
+   "title": "Equine Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21800",
+   "title": "Floral Design and Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21806",
+   "title": "Administrative Professional",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21807",
+   "title": "CAOT: General Administrative",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21808",
+   "title": "Legal Office Procedures",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21810",
+   "title": "Programming for Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21812",
+   "title": "Automotive Service Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21814",
+   "title": "Numerical Control Programming",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21816",
+   "title": "Graphic Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21817",
+   "title": "Addiction Studies",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22923",
+   "title": "Mathematics",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30477",
+   "title": "General Studies: Gender Studies",
+   "award": "A.A. Degree",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32336",
+   "title": "Engineering Graphics and Design Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32408",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32484",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32520",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32523",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32620",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32621",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33036",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33055",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33088",
+   "title": "Geography",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33253",
+   "title": "Public Relations",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33721",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33773",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35018",
+   "title": "Routing Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35019",
+   "title": "Geographic Information Systems",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35196",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35282",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35307",
+   "title": "Agriculture Plant Science",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35334",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35460",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35462",
+   "title": "Film, Television, and Electronic Media",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35464",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35897",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35898",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35975",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35979",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36027",
+   "title": "Social Justice: General",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36038",
+   "title": "Workplace Success",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36039",
+   "title": "Essential English Communication Skills",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36040",
+   "title": "Speaking English as a Second Language",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36044",
+   "title": "Chicana and Chicano Studies",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36294",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36587",
+   "title": "Custodial Technician Preparation",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36613",
+   "title": "Phlebotomy Technician I",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36785",
+   "title": "American Sign Language Studies",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36879",
+   "title": "Geriatric Caregiver",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36910",
+   "title": "Gas and Electric Welding",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36911",
+   "title": "Gas and Electric Welding",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36946",
+   "title": "Photography",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36947",
+   "title": "Photography",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37084",
+   "title": "Medical Assistant: Front and Back Office",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37184",
+   "title": "EKG Technician",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37217",
+   "title": "Agriculture Animal Sciences",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37234",
+   "title": "American Sign Language/Interpreting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37835",
+   "title": "Custodial Scheduling Supervisor Training",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37957",
+   "title": "Japanese",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37976",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38338",
+   "title": "Bookkeeper",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38339",
+   "title": "Community Health Worker",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38606",
+   "title": "Cloud Computing and Networking for Amazon Web Services",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38673",
+   "title": "Hospitality Management",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39277",
+   "title": "Theater: Dance",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39501",
+   "title": "Workplace Success: Managing Anger",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39954",
+   "title": "Landscape Technician",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39969",
+   "title": "Cloud Computing Fundamentals for Amazon Web Services",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40273",
+   "title": "Social Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40634",
+   "title": "Teacher Assistant Paraprofessional",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41088",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41780",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41890",
+   "title": "Payroll Accounting",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41891",
+   "title": "Small Business Accounting",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41935",
+   "title": "Financial Literacy",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41946",
+   "title": "Citizenship",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42018",
+   "title": "GED Preparation and Foundational Skills",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42270",
+   "title": "Level 4 - English as a Second Language for Life Skills",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42274",
+   "title": "Level 2 - English as a Second Language for Life Skills",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42275",
+   "title": "Level 3 - English as a Second Language for Life Skills",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42276",
+   "title": "Level 1 - English as a Second Language for Life Skills",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42404",
+   "title": "Career Exploration: Biotechnology Careers",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42426",
+   "title": "Integrated Education Training for Community Health Worker",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42427",
+   "title": "Tutor Training",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42428",
+   "title": "Medical Front Office Assistant",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42439",
+   "title": "Real Estate Fundamentals",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42512",
+   "title": "UCTP Chemistry",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42945",
+   "title": "Biotechnology Lab Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43098",
+   "title": "Biotechnology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43219",
+   "title": "Biotechnology Research Lab Assistant",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43458",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43510",
+   "title": "Acting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43713",
+   "title": "Crime and Intelligence Analysis",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43745",
+   "title": "GED Preparation for Spanish Speakers",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43746",
+   "title": "Internship Workplace Support",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43780",
+   "title": "Early Childhood Fundamentals for Success",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44232",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44966",
+   "title": "Commercial Music",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44998",
+   "title": "Music Theory and Musicianship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45035",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 8,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45038",
+   "title": "Applied Music",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45475",
+   "title": "Success Skills for the First-Time Hospitality Supervisor",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45479",
+   "title": "Health Science",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45502",
+   "title": "Dance Studio Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45546",
+   "title": "Recording Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45551",
+   "title": "Hospitality Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45605",
+   "title": "English Pronunciation for the English Language Learner",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45608",
+   "title": "Vocational Education Exploration and Foundational Skills",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45703",
+   "title": "Basic GIS and GPS Skills",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45705",
+   "title": "Tutor Leadership Skills",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45726",
+   "title": "Automotive Electric Vehicle Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46078",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46088",
+   "title": "Mathematics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46089",
+   "title": "Physics 2.0",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46100",
+   "title": "Everyday English Conversation for ESL Students",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46329",
+   "title": "Chemical Technology",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46331",
+   "title": "Chemical Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46335",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46342",
+   "title": "Public Health",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46407",
+   "title": "College Readiness",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46408",
+   "title": "Academic Bridge",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46549",
+   "title": "Chicana/o Studies, Latina/o Studies",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "02809",
+   "title": "Equine Science",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.76 EQUINE SCIENCE – Associate of Science Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=76",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Provide horses with the care and feeding recommended by experts and accepted by industry.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Work with horses safely, effectively and efficiently both on the ground and under saddle.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Maintain equestrian facilities in a manner consistent with industry standards.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Plan and manage equestrian events.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Use current best-practices in the operation of a horse-industry business.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02820",
+   "title": "Administrative Professional",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.100 ADMINISTRATIVE PROFESSIONAL – Associate of Arts Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=100",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop methods for retaining information about computer software applications so that the information may be applied in practical situations and in solving challenging problems.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply a range of business concepts to the management of office operations, including employee supervision, administrative support, financial statements, and customer service.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate competence in the use of state-of-the-art business-related software to create documents, spreadsheets, presentations, databases, and financial records.",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate efficiently the use of the Internet to complete the following business-related activities: communication, research, and e-commerce.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop a proficiency level in the operation of the computer and other office technologies that will ensure a smooth transition into learning new applications and devices.",
+     "lines": [
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Compose and create business documents—such as letters, memos, e-mail messages, reports, graphs and charts—using correct grammar, spelling, punctuation, language style, and formats.",
+     "lines": [
+      18,
+      19,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02822",
+   "title": "Journalism",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.130 JOURNALISM – Associate of Arts Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=130",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to conduct research, gather information, write clearly and correctly, and present relevant news or persuasive information at a professional level.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Think critically, creatively, and independently; evaluate their own work and the work of others for accuracy, fairness, clarity, style, and correctness.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of the history of mass communications (journalism, cinema, broadcasting), the diversity of groups in a global society in relationship to communications, and the role of mass communications in society.",
+     "lines": [
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of the ethical concepts, legal implications, considerations, and practices that guide the mass media professions.",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02838",
+   "title": "French",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.137 FRENCH – Associate of Arts Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=137",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate oral proficiency in the French language (at the appropriate level as measured by the ACTFL rubric).",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate proficiency in the grammar (structure, tense, mood and syntax) of the French language.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate Intermediate High to Advanced Low proficiency in writing and reading comprehension in the French language.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will exhibit basic knowledge of the social, political, cultural and economic conditions in the countries in which the French language is spoken.",
+     "lines": [
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "02841",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.143 NURSING – Associate of Science Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=143",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate the nursing process while utilizing Doenges’ and Moorhouse’s Diagnostic Divisions (DMDD) in patient assessment to differentiate normal from abnormal health indicators.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Formulate realistic and scientifically based patient care plans using (NANDA*) nursing diagnoses.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Provide timely, safe, and effective patient-centered care to a group of patients while applying clinical judgment to determine correct nursing actions.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Perform continual evaluation of patient care interventions and revise plans and care as required.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Consistently demonstrate ethical and professional behavior while performing patient care.",
+     "lines": [
+      13,
+      14
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Use Evidence-Based Practices (EBP) and clinical expertise to deliver patient care.",
+     "lines": [
+      15,
+      16
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Communicate effectively and collaborate with patients, families, and members of the healthcare team to support safe, patient-centered care.",
+     "lines": [
+      17,
+      18,
+      19
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Use information and technology to communicate, manage knowledge, mitigate error, and support decision making.",
+     "lines": [
+      20,
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "08328",
+   "title": "Graphic Design",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.85 GRAPHIC DESIGN – Associate of Arts Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=85",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Articulate foundational knowledge of the history of art, inclusive of methods, media and cultural context.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate functional levels of drawing skills with varied media and subjects.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate a working vocabulary articulating concepts as they relate to studio applications.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate functional levels of painting.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate an understanding of two- and/or three-dimensional design concepts, vocabulary, materials and processes through the construction of two- and/or three-dimensional objects or images.",
+     "lines": [
+      10,
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10726",
+   "title": "Gardening: Advanced",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.78 GARDENING: ADVANCED – Certificate of Achievement",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=78",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and practice the safe use of tools, equipment, and supplies used in horticulture careers, including the maintenance of trees and shrubs from youth to specimen maturity, in such careers as gardening or landscape technician.",
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Propagate, grow, and maintain plants in horticulture production systems utilizing fundamental principles of soils, botany, and principles of horticulture.",
+     "lines": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and categorize regional and California plants by common name, growth, morphological characteristics, genus, and species.",
+     "lines": [
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Install and maintain irrigation systems meeting varying specifications as outlined by blueprint drawings.",
+     "lines": [
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop solutions for a wide variety of plant health issues, including common pests and microbial diseases.",
+     "lines": [
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10736",
+   "title": "Ceramic Design",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.84 CERAMIC DESIGN – Associate of Arts Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=84",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Articulate foundational knowledge of the history of art, inclusive of methods, media and cultural context.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate functional level of drawing skills with varied media and subjects. Demonstrate a working vocabulary articulating concepts as they relate to studio applications.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of three-dimensional design concepts, vocabulary, materials and processes through the construction of two and/or three-dimensional objects.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of design concepts appropriate to ceramics, vocabulary, materials and processes through the construction of three-dimensional objects.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15085",
+   "title": "Web Development, Programming and Scripting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.115 WEB DEVELOPMENT, PROGRAMMING AND SCRIPTING – Certificate of Achievement",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=115",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop a static website containing images, text, tables, forms and other related web page elements where all linked pages have a common design and appearance.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Create and manipulate web-optimized digital images and interactive/animated content for inclusion in web environments.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Use a variety of web development tools to create dynamic, data-driven, interactive web pages that include server-side and client-side behaviors.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Integrate web and database systems to accept, store, analyze, and retrieve data to populate dynamic web content.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "19006",
+   "title": "Desktop Publishing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.104 DESKTOP PUBLISHING – Certificate of Achievement",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=104",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency in the use of graphic design and desktop publishing principles.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate competence in the use of state-of-the-art graphic design software to create professional-looking business documents.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop methods for retaining information about computer software applications so that the information may be applied in practical situations and in solving challenging problems.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21801",
+   "title": "Architectural Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.83 ARCHITECTURAL TECHNOLOGY – Certificate of Achievement",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=83",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize and critically analyze the elements and principles of architectural design and construction.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Display competency with graphic communication of ideas.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Create architectural projects utilizing research, planning, analysis, and concept.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop critical understanding of the practice of architecture and its components.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Recognize and express structural, material and building system components as well as the code, safety, and site factors that go into construction and design.",
+     "lines": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Recognize and execute cognitive, cultural, physical, social and sustainable factors in planning construction and the execution of architectural designs.",
+     "lines": [
+      13,
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32244",
+   "title": "Public Relations",
+   "award": "A.A. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.133 PUBLIC RELATIONS – Associate of Arts Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=133",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the effectiveness of persuasive communication in terms of various mass media.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply public relations communication theory in order to create essential public relations tools including news releases and strategic public relations plan for a client.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Formulate a publicity campaign using effective communication strategies.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32318",
+   "title": "Engineering Graphics and Design Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.150 ENGINEERING GRAPHICS AND DESIGN TECHNOLOGY – Associate of Science Degree",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=150",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create, modify, and analyze models, assemblies, and drawings using 2D and 3D CAD software.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate and apply knowledge of the engineering design process, manufacturing processes, and materials to design and/or manufacturing projects.",
+     "lines": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply and interpret dimensioning and tolerancing in accordance with industry standards.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Collaborate and communicate effectively as members of a project team.",
+     "lines": [
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate proficiency in the use of computer software to control machine tools.",
+     "lines": [
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Apply skills and knowledge in one or more of the following fields to engineering design: GIS, Architecture, Welding, and/or Electronics.",
+     "lines": [
+      14,
+      15,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33110",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.44 ANTHROPOLOGY – Associate in Arts for Transfer Degree (AA-T)",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=44",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and compare the core concepts and theoretical perspectives in anthropology, including the physical, archaeological, cultural, and linguistic subfields.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate the ability to apply methods used by contemporary anthropologists to explore human biological and cultural change through time.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and interpret anthropological data as it is applied within anthropology, including the physical archaeological, cultural, and linguistic subfields.",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36137",
+   "title": "Business Information Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.101 BUSINESS INFORMATION WORKER – Certificate of Achievement",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=101",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Basic oral and written communications.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Basic computer application skills, including beginning Excel, Word, and Outlook.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "The fundamentals of computer systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Critical thinking and problem-solving skills.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Workplace skills to succeed in the business environment.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "43779",
+   "title": "Electric Vehicle Services for Light-Duty Zero-Emission Vehicles",
+   "award": "Noncredit program",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.163 ELECTRIC VEHICLE SERVICES FOR LIGHT-DUTY ZERO-EMISSION VEHICLES – Certificate of Completion",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=163",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate the ability to safely maintain and service a vehicle that uses a high voltage battery as a fuel source for the main propulsion.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Assess the safety aspects of servicing a Zero Emission Vehicle (ZEV).",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Assess battery proficiency, network connections, and safely locate lift points of ZEVs.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Distinguish the difference of ZEV ranges, battery connections, and a vast variety of charging stations.",
+     "lines": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "45552",
+   "title": "Biomanufacturing Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.127 BIOMANUFACTURING TECHNICIAN – Certificate of Achievement",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=127",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply cGMP, safety, and ethical practices to carry out biomanufacturing operations with accurate documentation and regulatory compliance.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Perform upstream and downstream bioprocess operations (cell culture, bioreactors, purification, and QC assays) using industry-standard instrumentation and techniques.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Collaborate effectively in a regulated work environment, demonstrating professionalism, problem-solving, and awareness of industry expectations.",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46459",
+   "title": "Biomanufacturing",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.40 BIOMANUFACTURING – Bachelor of Science (BS)",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=40",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and critically analyze two viable options for a biomanufacturing process. The critical analysis will include the technical, financial, and environmental impact of the two options as well as the identification of the benefits and disadvantages of each.",
+     "lines": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Produce a professional report and presentation representing their opinion regarding the advantages of selecting a specific biomanufacturing process.",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate the skills needed to conduct an investigation and analysis of an Out of Specification (OOS) deviation that occurred during a production step in the manufacturing of a pharmaceutical protein. The student will be able to determine the impact of the OOS deviation on the batch of protein.",
+     "lines": [
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Produce a written Corrective Action Preventive Action report in a format standard to the industry. The report will include evidence to justify their conclusions and action plans.",
+     "lines": [
+      18,
+      19,
+      20
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the ability to apply Quality by Design (QbD) principles (understanding of the product, the process, and the process control) as adopted by the U.S. Food and Drug Administration (FDA) to design a robust, stable, and controlled manufacturing process for a protein pharmaceutical that can be carried out under current Good Manufacturing Practices (cGMPs). This includes the ability to predetermine values and potential ranges of the critical quality attributes (CQAs) of the product and the critical material attributes (CMAs) of the materials. Students will also be able to determine which parameters would benefit from a Design of Experiments (DoE) approach for their optimization and construct a strategy for experimental planning and data analysis.",
+     "lines": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Use a quality risk assessment approach to perform a critical assessment to determine the Critical Process Parameters (CPPs) that would need to be monitored and controlled.",
+     "lines": [
+      34,
+      35,
+      36
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "46477",
+   "title": "Forensics, Evidence and Investigation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.153 FORENSICS, EVIDENCE AND INVESTIGATION – Certificate of Achievement",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=153",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop core competencies in forensic science – equip students with knowledge of forensics principles, including crime scene analysis, evidence collection, and forensic technology.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Enhance investigative and analytical skills – train students in investigative techniques, critical thinking, and the application of forensic methodologies.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Promote ethical and legal awareness – ensure students understand legal frameworks, ethical considerations, and procedural requirements related to evidence handling and investigation.",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Prepare for professional roles in forensics – provide practical skills applicable to careers in forensic science, legal support, and private investigation.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Los Angeles Pierce College statement empties the 19 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_los_angeles_pierce_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-30T11:02Z",
+  "rows_with_no_outcome": 19,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_los_angeles_pierce_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 19,
+  "with_outcomes": 19,
+  "outcomes": 88
+ },
+ "live_select_result": null
+}

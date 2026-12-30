@@ -29,7 +29,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from missing_records_common import FAILS, LIVE, N, R, ROOT, S, check, read  # noqa: E402
+from missing_records_common import FAILS, LIVE, N, R, ROOT, S, check, read, seen_by_rounds  # noqa: E402
 import _course_outcomes_headings as LETTERS  # noqa: E402
 import _build_pathways_index as INDEX  # noqa: E402
 import _harvest_gap_census as G  # noqa: E402
@@ -271,10 +271,9 @@ def main():
     full["control_number"] = "46515"
     check(B.catalog_absent("taft", full) is None and B.catalog_absent("taft", ours["46515"]) == B.NOT_IN_CATALOG["C"] and B.catalog_absent("taft", dict(ours["46515"], control_number="00001")) is None
           and B.catalog_absent(None, ours["46515"]) is None, "a record that holds a course is measured by its courses, whatever a round says of its program")
-    looked = {(slug, cn): O.records(slug).get(cn) for cn, (slug, _, _) in entry.items() if slug in O.COLLEGES}
-    seen = {k: (rec["source_url"] == entry[k[1]][2]["before"]["source_url"]) for k, rec in looked.items() if rec}
-    check(seen and all(seen.values()) and {k[1] for k in seen} >= {"20762", "37742", "01757", "07603"},
-          "the outcomes rounds see the %d programs they counted as they found them: %r" % (len(seen), [k for k, ok in seen.items() if not ok]))
+    seen, wrong = seen_by_rounds(entry, ours, RA.WRONG_PAGE)
+    check(not wrong and {k[1] for k, after in seen.items() if not after} >= {"20762", "37742", "01757", "07603"} and seen["sacramento_city", "42373"] is True,
+          "the outcomes rounds see the %d programs they counted as they found them: %r" % (len(seen), wrong))
     check(not {r["control_number"] for r in O.by_hand()} & set(absent), "an emptied record is not put on the list of records to look at again for outcomes")
 
     # 6. the filing

@@ -1,0 +1,586 @@
+{
+ "_readme": "The learning outcomes Los Angeles Trade Technical College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Los Angeles Trade Technical College",
+ "slug": "los_angeles_trade_technical",
+ "road": "catalog_pdf",
+ "source": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52639257898"
+ ],
+ "places": "kb/program_outcomes_places/los_angeles_trade_technical.json",
+ "text_sha256": "e49e769c34eb58a0fa53509aff382aacd48217c82627dec63e3b5e55349e2328",
+ "counts": {
+  "programs": 18,
+  "with_outcomes": 18,
+  "with_control_number": 18,
+  "outcomes": 53
+ },
+ "programs": [
+  {
+   "key": "p.108 SPECIALIZING IN PROGRAM ADMINISTRATION – Certificate of Achievement",
+   "title": "SPECIALIZING IN PROGRAM ADMINISTRATION",
+   "award": "Certificate of Achievement",
+   "control_number": "31063",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=108",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Certificate programs, students are able to:",
+    "• Students will be able to employ appropriate responsive care techniques",
+    "when providing care for children from infancy to school age in diverse",
+    "populations, including special needs children, in adherence with Title 22",
+    "Regulations for licensed childhood programs.",
+    "• Students will be able to administrer appropriate supervision practices",
+    "for children from infancy to school age in diverse populations, including",
+    "special needs children, in adherence with Title 5 and Title 22 Regulations",
+    "for licensed childhood programs.",
+    "• Students will be able to demonstrate the use of systematic child",
+    "assessment strategies to plan learning activities and guide decisions",
+    "about curriculum and teaching strategies."
+   ],
+   "outcomes": [
+    "Students will be able to employ appropriate responsive care techniques when providing care for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 22 Regulations for licensed childhood programs.",
+    "Students will be able to administrer appropriate supervision practices for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 5 and Title 22 Regulations for licensed childhood programs.",
+    "Students will be able to demonstrate the use of systematic child assessment strategies to plan learning activities and guide decisions about curriculum and teaching strategies."
+   ],
+   "named": [
+    "Specializing",
+    "in Program",
+    "Administration",
+    "T031063D C 43 43",
+    "SPECIALIZING IN PROGRAM",
+    "ADMINISTRATION",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.108 SPECIALIZING IN SCHOOL AGE PROGRAMS – Certificate of Achievement",
+   "title": "SPECIALIZING IN SCHOOL AGE PROGRAMS",
+   "award": "Certificate of Achievement",
+   "control_number": "31062",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=108",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Certificate programs, students are able to:",
+    "• Students will be able to employ appropriate responsive care techniques",
+    "when providing care for children from infancy to school age in diverse",
+    "populations, including special needs children, in adherence with Title 22",
+    "Regulations for licensed childhood programs.",
+    "• Students will be able to administrer appropriate supervision practices",
+    "for children from infancy to school age in diverse populations, including",
+    "special needs children, in adherence with Title 5 and Title 22 Regulations",
+    "for licensed childhood programs.",
+    "• Students will be able to demonstrate the use of systematic child",
+    "assessment strategies to plan learning activities and guide decisions",
+    "about curriculum and teaching strategies."
+   ],
+   "outcomes": [
+    "Students will be able to employ appropriate responsive care techniques when providing care for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 22 Regulations for licensed childhood programs.",
+    "Students will be able to administrer appropriate supervision practices for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 5 and Title 22 Regulations for licensed childhood programs.",
+    "Students will be able to demonstrate the use of systematic child assessment strategies to plan learning activities and guide decisions about curriculum and teaching strategies."
+   ],
+   "named": [
+    "Specializing in School",
+    "Age Programs T031062D C 32 32",
+    "SPECIALIZING IN SCHOOL AGE PROGRAMS",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.120 MANAGEMENT/SUPERVISION – Certificate of Achievement",
+   "title": "MANAGEMENT/SUPERVISION",
+   "award": "Certificate of Achievement",
+   "control_number": "21829",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=120",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Apply project management skills through the use of appropriate technology to",
+    "implement, track and manage data reporting.",
+    "• Implement organizational policies and procedures for recruiting, interviewing,",
+    "orienting, training and assessing performance.",
+    "• Apply leadership theories and skills to create a supportive and ethical work",
+    "environment.",
+    "• Facilitate the management of change, conflict, and diversity in an organization.",
+    "• Demonstrate effective facilitation skills to systematically solve problems while",
+    "building a team environment.",
+    "• Ensure compliance with federal, state and local laws that pertain to businesses",
+    "and organizations.",
+    "• Apply continuous improvement strategies to processes and systems to maximize",
+    "productivity and quality.",
+    "• Employ effective speaking, listening coaching, assertiveness, and time and",
+    "stress management skills.",
+    "• Utilize critical thinking to bridge conceptual ideas into practice."
+   ],
+   "outcomes": [
+    "Apply project management skills through the use of appropriate technology to implement, track and manage data reporting.",
+    "Implement organizational policies and procedures for recruiting, interviewing, orienting, training and assessing performance.",
+    "Apply leadership theories and skills to create a supportive and ethical work environment.",
+    "Facilitate the management of change, conflict, and diversity in an organization.",
+    "Demonstrate effective facilitation skills to systematically solve problems while building a team environment.",
+    "Ensure compliance with federal, state and local laws that pertain to businesses and organizations.",
+    "Apply continuous improvement strategies to processes and systems to maximize productivity and quality.",
+    "Employ effective speaking, listening coaching, assertiveness, and time and stress management skills.",
+    "Utilize critical thinking to bridge conceptual ideas into practice."
+   ],
+   "named": [
+    "MANAGEMENT/SUPERVISION",
+    "Management /",
+    "Supervision T021829D C 33 - 33",
+    "MANAGEMENT/SUPERVISION",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.122 MARKETING AND PUBLIC RELATIONS – Certificate of Achievement",
+   "title": "MARKETING AND PUBLIC RELATIONS",
+   "award": "Certificate of Achievement",
+   "control_number": "21831",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=122",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Understand and communicate the stakeholder point of view in order to",
+    "develop long range company strategies.",
+    "• Analyse consumer trends and development tactical marketing solutions."
+   ],
+   "outcomes": [
+    "Understand and communicate the stakeholder point of view in order to develop long range company strategies.",
+    "Analyse consumer trends and development tactical marketing solutions."
+   ],
+   "named": [
+    "MARKETING AND PUBLIC",
+    "RELATIONS",
+    "Marketing and Public",
+    "Relations T021831D C 33 - 33",
+    "MARKETING AND PUBLIC RELATIONS",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.125 REAL ESTATE – Certificate of Achievement",
+   "title": "REAL ESTATE",
+   "award": "Certificate of Achievement",
+   "control_number": "21832",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=125",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Demonstrate knowledge of real estate principles and practices in fulfillment of",
+    "Department of Real Estate Licensure requirements."
+   ],
+   "outcomes": [
+    "Demonstrate knowledge of real estate principles and practices in fulfillment of Department of Real Estate Licensure requirements."
+   ],
+   "named": [
+    "REAL ESTATE",
+    "Real Estate T021832D C 30 - 30",
+    "REAL ESTATE",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.127 SMALL BUSINESS ENTREPRENEURSHIP – Certificate of Achievement",
+   "title": "SMALL BUSINESS ENTREPRENEURSHIP",
+   "award": "Certificate of Achievement",
+   "control_number": "08469",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=127",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Understand the fundamentals of management, marketing, finance, and",
+    "organizational skills required to operate a small business.",
+    "• Identify accounting and other finance concepts that will enable the",
+    "student to interpret financial data and use it to make informed decisions",
+    "about the operating performance and financial position of a company.",
+    "• Apply leadership and workplace relationship skills that will enable them to",
+    "deal with customer, employee, and supplies needs, while understanding",
+    "the legal issues of operating a business."
+   ],
+   "outcomes": [
+    "Understand the fundamentals of management, marketing, finance, and organizational skills required to operate a small business.",
+    "Identify accounting and other finance concepts that will enable the student to interpret financial data and use it to make informed decisions about the operating performance and financial position of a company.",
+    "Apply leadership and workplace relationship skills that will enable them to deal with customer, employee, and supplies needs, while understanding the legal issues of operating a business."
+   ],
+   "named": [
+    "SMALL BUSINESS",
+    "ENTREPRENEURSHIP",
+    "Small Business",
+    "Entrepreneurship T008469D C 32 - 32",
+    "SMALL BUSINESS ENTREPRENEURSHIP",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.135 ELECTRICAL CONSTRUCTION & MAINTENANCE: CONSTRUCTION TECHNICIAN – Associate in Arts Degree",
+   "title": "ELECTRICAL CONSTRUCTION & MAINTENANCE: CONSTRUCTION TECHNICIAN",
+   "award": "Associate in Arts Degree",
+   "control_number": "08481",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=135",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate programs, students are able to:",
+    "• Use electrical trade hand and power tools in accordance with industry and safety",
+    "standards.",
+    "• Analyze and solve mathematical problems related to the electrical trade.",
+    "• Locate and interpret technical information from the National Electrical Code."
+   ],
+   "outcomes": [
+    "Use electrical trade hand and power tools in accordance with industry and safety standards.",
+    "Analyze and solve mathematical problems related to the electrical trade.",
+    "Locate and interpret technical information from the National Electrical Code."
+   ],
+   "named": [
+    "Electrical Construction and",
+    "Maintenance: Construction",
+    "Technician —(evening",
+    "only)",
+    "T008481C A.A. 21* 40 8 48",
+    "ELECTRICAL CONSTRUCTION & MAINTENANCE:",
+    "CONSTRUCTION TECHNICIAN",
+    "▌ Associate in Arts Degree"
+   ]
+  },
+  {
+   "key": "p.135 ELECTRICAL CONSTRUCTION & MAINTENANCE: CONSTRUCTION TECHNICIAN – Certificate of Achievement",
+   "title": "ELECTRICAL CONSTRUCTION & MAINTENANCE: CONSTRUCTION TECHNICIAN",
+   "award": "Certificate of Achievement",
+   "control_number": "21852",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=135",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate programs, students are able to:",
+    "• Use electrical trade hand and power tools in accordance with industry and safety",
+    "standards.",
+    "• Analyze and solve mathematical problems related to the electrical trade.",
+    "• Locate and interpret technical information from the National Electrical Code."
+   ],
+   "outcomes": [
+    "Use electrical trade hand and power tools in accordance with industry and safety standards.",
+    "Analyze and solve mathematical problems related to the electrical trade.",
+    "Locate and interpret technical information from the National Electrical Code."
+   ],
+   "named": [
+    "Electrical Construction and",
+    "Maintenance: Construction",
+    "Technician* —(evening",
+    "only)",
+    "T021852D C 40 8 48",
+    "ELECTRICAL CONSTRUCTION &",
+    "MAINTENANCE: CONSTRUCTION TECHNICIAN",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.167 BAKING PROFESSIONAL – Certificate of Achievement",
+   "title": "BAKING PROFESSIONAL",
+   "award": "Certificate of Achievement",
+   "control_number": "21868",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=167",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Recognize industry standards for entry, supervisory, and management level",
+    "employment.",
+    "• Demonstrate professional baking techniques according to industry",
+    "standards and competencies.",
+    "• Evaluate proper practices in various industry segments."
+   ],
+   "outcomes": [
+    "Recognize industry standards for entry, supervisory, and management level employment.",
+    "Demonstrate professional baking techniques according to industry standards and competencies.",
+    "Evaluate proper practices in various industry segments."
+   ],
+   "named": [
+    "BAKING PROFESSIONAL",
+    "Baking Professional T021868D C 48 - 48",
+    "BAKING PROFESSIONAL",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.168 CULINARY ARTS – Certificate of Achievement",
+   "title": "CULINARY ARTS",
+   "award": "Certificate of Achievement",
+   "control_number": "21869",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=168",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Recognize industry standards for entry, supervisory, and management",
+    "level employment.",
+    "• Demonstrate professional culinary techniques according to industry",
+    "standards.",
+    "• Evaluate proper practices in various industry segments."
+   ],
+   "outcomes": [
+    "Recognize industry standards for entry, supervisory, and management level employment.",
+    "Demonstrate professional culinary techniques according to industry standards.",
+    "Evaluate proper practices in various industry segments."
+   ],
+   "named": [
+    "CULINARY ARTS",
+    "Culinary Arts T021869D C 48 - 48",
+    "CULINARY ARTS",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.179 FASHION DESIGN – Associate in Arts Degree",
+   "title": "FASHION DESIGN",
+   "award": "Associate in Arts Degree",
+   "control_number": "02925",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=179",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Design and construct apparel, from conception to finished garment, using",
+    "industry standard tools.",
+    "• Develop industry recognized documents and technical specifications for",
+    "production and product development of apparel."
+   ],
+   "outcomes": [
+    "Design and construct apparel, from conception to finished garment, using industry standard tools.",
+    "Develop industry recognized documents and technical specifications for production and product development of apparel."
+   ],
+   "named": [
+    "Fashion Design —",
+    "(day only) T002925C AA 21* 46 2 48",
+    "FASHION DESIGN",
+    "▌ Associate in Arts Degree"
+   ]
+  },
+  {
+   "key": "p.182 FASHION MERCHANDISING – Certificate of Achievement",
+   "title": "FASHION MERCHANDISING",
+   "award": "Certificate of Achievement",
+   "control_number": "21867",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=182",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Students will develop operational and promotional activities necessary to launch and",
+    "sell brands / private labels for a retail or wholesale business."
+   ],
+   "outcomes": [
+    "Students will develop operational and promotional activities necessary to launch and sell brands / private labels for a retail or wholesale business."
+   ],
+   "named": [
+    "FASHION MERCHANDISING",
+    "Fashion Merchandising T021867D C - 33 5 38",
+    "FASHION MERCHANDISING",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.188 TAILORING – Certificate of Achievement",
+   "title": "TAILORING",
+   "award": "Certificate of Achievement",
+   "control_number": "02926",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=188",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Certificate program, students are able to:",
+    "• Students will be able to draft and construct tailored men’s style clothing",
+    "using custom and industry techniques."
+   ],
+   "outcomes": [
+    "Students will be able to draft and construct tailored men’s style clothing using custom and industry techniques."
+   ],
+   "named": [
+    "TAILORING",
+    "Tailoring T002926D C 18 2 20",
+    "TAILORING",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.205 CAL-GETC – Certificate of Achievement",
+   "title": "CAL-GETC",
+   "award": "Certificate of Achievement",
+   "control_number": "45285",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=205",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Certificate program, students are able to:",
+    "• Select, evaluate, and use information to solve problems, investigate a point of",
+    "view, support a conclusion, or engage in creative expression.",
+    "• Use language to effectively convey an idea or set of facts, including the ability",
+    "to use source material and evidence according to institutional and discipline",
+    "standards.",
+    "• Understand and interpret various points of view that emerge from a diverse world",
+    "of peoples and/or cultures.",
+    "• Represent complex data in various mathematical forms (e.g., equations, graphs,",
+    "diagrams, tables, and words) and analyze these data to make judgments and",
+    "draw appropriate conclusions."
+   ],
+   "outcomes": [
+    "Select, evaluate, and use information to solve problems, investigate a point of view, support a conclusion, or engage in creative expression.",
+    "Use language to effectively convey an idea or set of facts, including the ability to use source material and evidence according to institutional and discipline standards.",
+    "Understand and interpret various points of view that emerge from a diverse world of peoples and/or cultures.",
+    "Represent complex data in various mathematical forms (e.g., equations, graphs, diagrams, tables, and words) and analyze these data to make judgments and draw appropriate conclusions."
+   ],
+   "named": [
+    "CALIFORNIA GENERAL EDUCATION",
+    "TRANSFER CURRICULUM (CAL-GETC)",
+    "CERTIFICATE",
+    "Cal-GETC T045285D C 34 - 34",
+    "CAL-GETC",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.208 INTERDISCIPLINARY STUDIES: ARTS AND SCIENCES – Associate in Arts Degree",
+   "title": "INTERDISCIPLINARY STUDIES: ARTS AND SCIENCES",
+   "award": "Associate in Arts Degree",
+   "control_number": "18856",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=208",
+   "heading": "PROGRAM LEARNING OUTCOMES(PLO’s)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES(PLO’s)",
+    "Students who complete a degree in the Interdisciplinary Studies Program will be",
+    "able to:",
+    "• Evaluate real-world issues by integrating perspectives and evidence",
+    "from multiple disciplines across the arts and sciences.",
+    "• Examine diverse human cultures, societies, and creative expressions by",
+    "applying concepts from the humanities and social sciences.",
+    "• Apply scientific and quantitative reasoning methods to analyze problems",
+    "related to the physical and natural world."
+   ],
+   "outcomes": [
+    "Evaluate real-world issues by integrating perspectives and evidence from multiple disciplines across the arts and sciences.",
+    "Examine diverse human cultures, societies, and creative expressions by applying concepts from the humanities and social sciences.",
+    "Apply scientific and quantitative reasoning methods to analyze problems related to the physical and natural world."
+   ],
+   "named": [
+    "Interdisciplinary Studies:",
+    "Arts and Sciences T018856C A.A. 21* 18 - 18",
+    "INTERDISCIPLINARY STUDIES: ARTS AND",
+    "SCIENCES",
+    "▌ Associate in Arts Degree"
+   ]
+  },
+  {
+   "key": "p.78 ELECTRONICS COMMUNICATIONS – Associate in Science Degree",
+   "title": "ELECTRONICS COMMUNICATIONS",
+   "award": "Associate in Science Degree",
+   "control_number": "02902",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=78",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Read electronic symbols and schematic diagrams.",
+    "• Perform mathematical calculations and measurements related to",
+    "electronics circuit analysis.",
+    "• Troubleshoot and construct electronics communication devices, such",
+    "as semiconductors devices and digital circuits, utilizing electronics",
+    "communications, microcomputer, and/or cabling theory."
+   ],
+   "outcomes": [
+    "Read electronic symbols and schematic diagrams.",
+    "Perform mathematical calculations and measurements related to electronics circuit analysis.",
+    "Troubleshoot and construct electronics communication devices, such as semiconductors devices and digital circuits, utilizing electronics communications, microcomputer, and/or cabling theory."
+   ],
+   "named": [
+    "ELECTRONICS COMMUNICATIONS",
+    "Electronics",
+    "Communications T002902C A.S. 21* 39 - 39",
+    "ELECTRONICS COMMUNICATIONS",
+    "▌ Associate in Science Degree"
+   ]
+  },
+  {
+   "key": "p.78 ELECTRONICS COMMUNICATIONS – Certificate of Achievement",
+   "title": "ELECTRONICS COMMUNICATIONS",
+   "award": "Certificate of Achievement",
+   "control_number": "21841",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=78",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Read electronic symbols and schematic diagrams.",
+    "• Perform mathematical calculations and measurements related to",
+    "electronics circuit analysis.",
+    "• Troubleshoot and construct electronics communication devices, such",
+    "as semiconductors devices and digital circuits, utilizing electronics",
+    "communications, microcomputer, and/or cabling theory."
+   ],
+   "outcomes": [
+    "Read electronic symbols and schematic diagrams.",
+    "Perform mathematical calculations and measurements related to electronics circuit analysis.",
+    "Troubleshoot and construct electronics communication devices, such as semiconductors devices and digital circuits, utilizing electronics communications, microcomputer, and/or cabling theory."
+   ],
+   "named": [
+    "ELECTRONICS COMMUNICATIONS",
+    "Electronics",
+    "Communications T021841D C 39 - 39",
+    "ELECTRONICS COMMUNICATIONS",
+    "▌ Certificate of Achievement"
+   ]
+  },
+  {
+   "key": "p.83 MACHINE SHOP: CNC – Certificate of Achievement",
+   "title": "MACHINE SHOP: CNC",
+   "award": "Certificate of Achievement",
+   "control_number": "21860",
+   "department": null,
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=83",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES (PLOs)",
+    "Upon completion of the Degree/Certificate program, students are able to:",
+    "• Demonstrate the correct use of machine tools, such as lathes, milling",
+    "machines, and machining centers, to produce machined products that",
+    "meet precise specifications.",
+    "• Demonstrate knowledge of the working properties of metals in the",
+    "production of precision metal parts.",
+    "• Program computer numerically controlled (CNC) machines to perform all",
+    "of the necessary cuts to create a part."
+   ],
+   "outcomes": [
+    "Demonstrate the correct use of machine tools, such as lathes, milling machines, and machining centers, to produce machined products that meet precise specifications.",
+    "Demonstrate knowledge of the working properties of metals in the production of precision metal parts.",
+    "Program computer numerically controlled (CNC) machines to perform all of the necessary cuts to create a part."
+   ],
+   "named": [
+    "MACHINE SHOP: CNC",
+    "Machine Shop CNC T021860D C 48 - 48",
+    "MACHINE SHOP: CNC",
+    "▌ Certificate of Achievement"
+   ]
+  }
+ ]
+}

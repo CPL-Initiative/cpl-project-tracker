@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Compose and analyze music based in tonal harmony.",
+    "Apply knowledge of music notation and piano performance technique to create performances of musical works.",
+    "Define and interpret the fundamentals of digital audio production.",
+    "Evaluate and apply various techniques utilizing recording equipment and hardware in order to create a best-usage practice with the end result being a professional quality product."
+   ],
    "careers": [
     "audio",
     "recording engineer",
@@ -334,5 +339,58 @@
    "'audio' recorded as a career field from 'career opportunities in the field of audio'; reviewer may drop it if only specific career paths are wanted."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=190",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "RECORDING ARTS AND TECHNOLOGY",
+   "printed_award": "ASSOCIATE OF ARTS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.190 RECORDING ARTS AND TECHNOLOGY – ASSOCIATE OF ARTS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Compose and analyze music based in tonal harmony.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply knowledge of music notation and piano performance technique to create performances of musical works.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Define and interpret the fundamentals of digital audio production.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Evaluate and apply various techniques utilizing recording equipment and hardware in order to create a best-usage practice with the end result being a professional quality product.",
+    "lines": [
+     6,
+     7
+    ]
+   }
+  ]
+ }
 }

@@ -124,7 +124,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a broad exposure of general education topics that complement the Culinary Arts Management major requirements.",
+    "Define culinary terms and describe culinary techniques.",
+    "Identify suitable career options in food service for their skills and interests.",
+    "Demonstrate professionalism in appearance, time management, interpersonal skills, teamwork, decision making, and initiative needed for foodservice.",
+    "Demonstrate station organization, purchasing, storage, menu writing, and sanitation principles as they apply to food handling.",
+    "Identify problems in food preparation and presentation and solve these problems.",
+    "Demonstrate skills and apply industry standards in food handling, beverage service, baking, food preparation, equipment selection, use, and maintenance."
+   ],
    "careers": [
     "chef",
     "kitchen manager",
@@ -357,5 +365,81 @@
    "The text says 'such as chef, kitchen manager, ...'; these are recorded as careers."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=142",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "CULINARY ARTS MANAGEMENT",
+   "printed_award": "ASSOCIATE OF SCIENCE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.142 CULINARY ARTS MANAGEMENT – ASSOCIATE OF SCIENCE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a broad exposure of general education topics that complement the Culinary Arts Management major requirements.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Define culinary terms and describe culinary techniques.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify suitable career options in food service for their skills and interests.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate professionalism in appearance, time management, interpersonal skills, teamwork, decision making, and initiative needed for foodservice.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate station organization, purchasing, storage, menu writing, and sanitation principles as they apply to food handling.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Identify problems in food preparation and presentation and solve these problems.",
+    "lines": [
+     10
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Demonstrate skills and apply industry standards in food handling, beverage service, baking, food preparation, equipment selection, use, and maintenance.",
+    "lines": [
+     11,
+     12
+    ]
+   }
+  ]
+ }
 }

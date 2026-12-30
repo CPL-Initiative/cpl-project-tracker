@@ -102,7 +102,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize industry standards for entry, supervisory, and management level employment.",
+    "Demonstrate professional baking techniques according to industry standards and competencies.",
+    "Evaluate proper practices in various industry segments."
+   ],
    "careers": []
   },
   "blocks": [
@@ -267,5 +271,51 @@
   },
   "staged_sha256": "b4a576b98be8542c5da782b88f8caec2ac08569d54ba87c40a1cbf47f3acdcdc",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_trade_technical_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=167",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "printed_title": "BAKING PROFESSIONAL",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "21868",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_trade_technical.json",
+   "key": "p.167 BAKING PROFESSIONAL – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize industry standards for entry, supervisory, and management level employment.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate professional baking techniques according to industry standards and competencies.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate proper practices in various industry segments.",
+    "lines": [
+     7
+    ]
+   }
+  ]
  }
 }

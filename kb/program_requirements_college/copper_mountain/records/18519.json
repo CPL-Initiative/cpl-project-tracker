@@ -200,7 +200,10 @@
     "max": 40
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and Personal Development)",
+    "Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes to diverse audiences. (ILOs: Communication and Information Competency)"
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -537,5 +540,47 @@
    "words": "MINIMUM TRANSFERABLE UNITS"
   }
  ],
- "read_run": "45855512160"
+ "read_run": "45855512160",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_copper_mountain_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the catalog prints one set for the A.A. degree in Liberal Arts, above its areas of emphasis, and this is one of them",
+  "source": {
+   "address": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=109",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "LIBERAL ARTS: Social & Behavioral Sciences",
+   "printed_award": "Associate in Arts",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/copper_mountain.json",
+   "key": "p.109 LIBERAL ARTS: Social & Behavioral Sciences – Associate in Arts"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and Personal Development)",
+    "lines": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes to diverse audiences. (ILOs: Communication and Information Competency)",
+    "lines": [
+     7,
+     8
+    ]
+   }
+  ]
+ }
 }

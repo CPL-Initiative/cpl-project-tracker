@@ -1,0 +1,1210 @@
+{
+ "session": "S880",
+ "college": "College of San Mateo",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 6,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_6.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql",
+ "batch": "plo_college_of_san_mateo_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_college_of_san_mateo_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/college_of_san_mateo.json"
+ ],
+ "counts": {
+  "records": 96,
+  "programs_filled": 15,
+  "outcomes_added": 55,
+  "by_rule": {
+   "own_page": {
+    "programs": 7,
+    "outcomes": 23,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_title_spelled": {
+    "programs": 8,
+    "outcomes": 32,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
+   }
+  },
+  "kept_as_they_are": 81,
+  "left_with_none": 0,
+  "left_with_none_by_reason": {}
+ },
+ "skipped": [
+  {
+   "control_number": "05744",
+   "title": "Architecture",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05745",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05746",
+   "title": "Accounting",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05755",
+   "title": "Computer & Information Science",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05756",
+   "title": "CIS: Applications and Development AS",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05758",
+   "title": "Major in Engineering",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05764",
+   "title": "Apprenticeship: Electrical Technology: Inside Wireman",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05766",
+   "title": "Computer Aided Drafting",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05771",
+   "title": "Fine Arts: General Studio Art",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05772",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05773",
+   "title": "Art: Photography",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05779",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "holds": 13,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05782",
+   "title": "Dental Assisting",
+   "award": "A.S. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05783",
+   "title": "English",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05785",
+   "title": "Communication Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05787",
+   "title": "Mathematics",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05788",
+   "title": "Physical Science",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05790",
+   "title": "Chemistry",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05793",
+   "title": "Geological Sciences",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05796",
+   "title": "Fire Technology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05799",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "05805",
+   "title": "Cosmetology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09079",
+   "title": "Biology:Pre-Nursing",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "09111",
+   "title": "Film",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10926",
+   "title": "Addiction Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10927",
+   "title": "Business Administration",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19388",
+   "title": "Apprenticeship: Electrical Technology: Inside Wireman",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19389",
+   "title": "Fire Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19390",
+   "title": "Dental Assisting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "19394",
+   "title": "Cosmetology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21837",
+   "title": "Accounting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21963",
+   "title": "Computer Aided Drafting",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21967",
+   "title": "Electronic Music",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "22217",
+   "title": "Addiction Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30446",
+   "title": "Art: Art History",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30460",
+   "title": "Art History",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30817",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31224",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31254",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31255",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31269",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31360",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31554",
+   "title": "Digital Media: Broadcast and Electronic Media",
+   "award": "A.A. Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31558",
+   "title": "Digital Media: Web Design/Multimedia",
+   "award": "A.A. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31564",
+   "title": "Digital Media: Mobile App and Web Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31576",
+   "title": "Digital Media: Graphic Design",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31577",
+   "title": "Digital Media: Graphic Production",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33042",
+   "title": "Web and Mobile Application Development",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33267",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33348",
+   "title": "Web and Mobile Application Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33393",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33860",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33879",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33912",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35024",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35574",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35666",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35881",
+   "title": "Critical Pacific Islands & Oceania Studies",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "37013",
+   "title": "Kinesiology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38487",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A- T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "39408",
+   "title": "Astronomy",
+   "award": "A.S. Degree",
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41976",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42094",
+   "title": "Entrepreneurship and Small Business Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42139",
+   "title": "Business Analytics",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42996",
+   "title": "Leadership",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43063",
+   "title": "Creative Writing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43071",
+   "title": "Public and Non-Profit Administration",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43072",
+   "title": "Public and Non-Profit Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43193",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43844",
+   "title": "Music and Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44067",
+   "title": "Music and Technology",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "44288",
+   "title": "Esthetics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45220",
+   "title": "Interdisciplinary Studies: Business and Public Service",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45244",
+   "title": "Interdisciplinary Studies: STEM",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45245",
+   "title": "Interdisciplinary Studies: Arts and Media",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45246",
+   "title": "Interdisciplinary Studies: Language Arts and Social Science",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45291",
+   "title": "Interdisciplinary Studies: Health and Wellness",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45354",
+   "title": "University Transfer Option A: California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45506",
+   "title": "Modern Policing",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45547",
+   "title": "Mental Imagery",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45948",
+   "title": "Proficiency in English for Academic and Career Success (PEACS)",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "05748",
+   "title": "Business Management",
+   "award": "A.A. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Management",
+   "printed": "Management – Associate in Arts Degree",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/management-aa.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically analyze business management concepts and principles as applied to a business situation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain the role of human resources in an organization.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply leadership and team building theories in the workplace.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Understand the role of management and unique operations in the non-profit sector.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "05770",
+   "title": "Building Inspection Technology",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Building Inspection",
+   "printed": "Building Inspection – Associate in Science Degree",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/building-inspection-as.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe and discuss building inspection standards and testing criteria to assure quality construction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain the intent of various code requirements.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and explain graphics and terms of structural design and engineering.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "05789",
+   "title": "Physics",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "Physics – Associate in Science Degree",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Students will be able to apply the Laws of Physics to real-world problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to collect and analyze data to verify physical principles.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be prepared for upper division course at a 4-year college.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "05795",
+   "title": "Administration of Justice: 1 General",
+   "award": "A.S. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Administration of Justice",
+   "printed": "Administration of Justice – Associate in Science Degree",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/administration-of-justice-as.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and classify the various components and goals of the Criminal Justice System, and explain how the components function as a team.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize and discuss the development and practical application of law in society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain and demonstrate the importance of developing interpersonal and written communication skills necessary to function within the Criminal Justice System and society at large.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe and demonstrate the value and necessity of ethics, integrity, and professionalism in law enforcement careers.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09103",
+   "title": "Electronic Music",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "Electronic Music – Associate in Arts Degree",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compose, produce, record and mix original electronic music pieces using various electronic music technologies and techniques.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design original sounds using analog synthesis, digital synthesis and sampling.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Create and synchronize original sound effects, Foley, music and dialogue to visuals.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Analyze the compositional elements, production qualities and musical aesthetics of their own works and the works of other electronic musicians, producers and composers.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "09110",
+   "title": "Basic Police Academy",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Basic Police Academy (AJPS)",
+   "printed": "Basic Police Academy (AJPS) – Certificate of Achievement",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/basic-police-academy-ajps-ca.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Recognize crime elements, classifications and associated concepts relating to criminal law, property crimes, crimes against persons, general crime statues, crimes against children, sex crimes, juvenile law, alcohol and controlled substances, domestic violence, crimes against the justice system, and weapons violations.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Discuss the principles and procedures of the criminal justice system as they relate to constitutional rights, juvenile law, laws of arrest, search and seizure, presentation of evidence, management of crime scenes and the collection of evidence, use of force, and custody.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate effective communication (verbal, non-verbal, and written) for composing investigative reports, testifying in court, requesting information, and interactions with peers, superiors and the community.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the prescribed competencies for psychomotor skills, including vehicle operations, arrest and control techniques, first aid/CPR, Firearms and Chemical Agents, as determined by the Commission on Peace Officer Standards and Training (POST).",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate the appropriate physical conditioning and lifestyle choices required for a career in law enforcement.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21843",
+   "title": "Business Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Management",
+   "printed": "Management – Certificate of Achievement",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/management-ca.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Critically analyze business management concepts and principles as applied to a business situation",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain the role of human resources in an organization",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Apply leadership and team building theories in the workplace",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21925",
+   "title": "CIS: Applications and Development",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Computer Science Applications and Development",
+   "printed": "Computer Science Applications and Development – Certificate of Achievement",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/computer-science-applications-and-development-ca.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Create and debug code for given specifications and write appropriate documentation.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a comprehensive understanding of one or more computer programming languages.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency in using data analysis and data management tools.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate proficiency in using one or more internet programming languages to design and implement a web based program.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Communicate effectively orally, in writing and in media.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Work collaboratively and ethically in teams on projects.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "21965",
+   "title": "Building Inspection Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Building Inspection",
+   "printed": "Building Inspection – Certificate of Achievement",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/building-inspection-ca.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Describe and discuss Building Inspection standards and testing criteria to assure quality construction.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain the intent of code requirements.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and explain graphics and terms of structural design and engineering.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "22218",
+   "title": "Administration of Justice: 1 General",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Administration of Justice",
+   "printed": "Administration of Justice – Certificate of Achievement",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/administration-of-justice-ca.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify and classify the various components and goals of the Criminal Justice System, and explain how the components function as a team.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize and discuss the development and practical application of law in society.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain and demonstrate the importance of developing interpersonal and written communication skills necessary to function within the Criminal Justice System and society at large.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe and demonstrate the value and necessity of ethics, integrity, and professionalism in law enforcement careers.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31435",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "History – Associate in Arts Degree for Transfer",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/history-aa-t.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Evaluate the evidence, ideas, and models needed to perceive how people(s) have related to each other in specific historical contexts and over discrete periods of time.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Read, write, and speak critically, mastering how to make informed historical judgments based on primary and secondary evidence.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Comprehend the historical and social context of major political, intellectual, religious, economic, and cultural developments in the area/time relevant to the course.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32203",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "English – Associate in Arts Degree for Transfer",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/english-aa-t.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze and respond critically to literary and expository texts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate knowledge of a variety of authors, literary genres, and literary devices.",
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "41970",
+   "title": "International Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "International Business – Certificate of Achievement",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/international-business-ca.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Exhibit proficiency in basic economics and business concepts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate key issues in cultural, political, geographical and ethical differences when conducting international business.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop an entry and trade strategies into other markets recognizing the nature of institutions and forces governing the process of globalization.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate a general understanding of functional areas of business.",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42023",
+   "title": "International Business",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "International Business – Associate in Science Degree",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/international-business-as.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Exhibit proficiency in basic economics and business concepts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Evaluate key issues in cultural, political, geographical and ethical differences when conducting international business.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Develop an entry and trade strategies into other markets recognizing the nature of institutions and forces governing the process of globalization.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "42137",
+   "title": "Business Analytics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "Business Analytics – Certificate of Achievement",
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/business-analytics-ca.php",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the methods, techniques, and tools relevant to business analytics",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Solve organizational problems by applying the methods, techniques, and tools relevant to systems analysis and design",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate predictive analytics techniques to common business scenarios",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Examine large datasets and articulate their analysis to a non-technical audience",
+     "lines": [
+      6
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its College of San Mateo statement empties the 15 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_college_of_san_mateo_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-30T11:02Z",
+  "rows_with_no_outcome": 15,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_college_of_san_mateo_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 15,
+  "with_outcomes": 15,
+  "outcomes": 55
+ },
+ "live_select_result": null
+}

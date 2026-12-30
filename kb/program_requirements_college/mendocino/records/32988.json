@@ -156,7 +156,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Through the creation of works of art explore and express personal creativity.",
+    "Through group and individual critiques, verbally articulate elements and principles governing visual arts.",
+    "By completing portfolio requirements, create objects of art employing a variety of materials and techniques.",
+    "Through the creation of individual works of art that have personal importance and by viewing and critiquing other students work, describe the relativity of the arts in individual lives and culture as a whole."
+   ],
    "careers": []
   },
   "blocks": [
@@ -322,5 +327,57 @@
    "No program learning outcomes or careers are printed in this section."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=101",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "STUDIO ARTS FOR TRANSFER",
+   "printed_award": "ASSOCIATE IN ARTS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.101 STUDIO ARTS FOR TRANSFER – ASSOCIATE IN ARTS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Through the creation of works of art explore and express personal creativity.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Through group and individual critiques, verbally articulate elements and principles governing visual arts.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "By completing portfolio requirements, create objects of art employing a variety of materials and techniques.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Through the creation of individual works of art that have personal importance and by viewing and critiquing other students work, describe the relativity of the arts in individual lives and culture as a whole.",
+    "lines": [
+     5,
+     6
+    ]
+   }
+  ]
+ }
 }

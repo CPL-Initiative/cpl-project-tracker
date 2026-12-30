@@ -141,7 +141,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze the strengths and weaknesses of the fundamental theories of theoretical human behavior (e.g., psychoanalytic, behavioral, cognitive, and humanistic).",
+    "Justify that Psychology is a science, apply scientific principles to evaluate and analyze human behavior.",
+    "Compare individual characteristics with theories of development and behavior, based on personal experiences, cultural influences and gender identification.",
+    "Compare and contrast the environmental and biological factors that influence mental health and wellness.",
+    "Determine and implement psychological principles to enhance mental health and wellness, personal growth, communication and social interactions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -301,5 +307,66 @@
    "No program learning outcomes or careers appear in this excerpt; the section may continue on the following page, which was not provided."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=204",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "PSYCHOLOGY FOR TRANSFER",
+   "printed_award": "ASSOCIATE IN ARTS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.204 PSYCHOLOGY FOR TRANSFER – ASSOCIATE IN ARTS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze the strengths and weaknesses of the fundamental theories of theoretical human behavior (e.g., psychoanalytic, behavioral, cognitive, and humanistic).",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Justify that Psychology is a science, apply scientific principles to evaluate and analyze human behavior.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Compare individual characteristics with theories of development and behavior, based on personal experiences, cultural influences and gender identification.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Compare and contrast the environmental and biological factors that influence mental health and wellness.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Determine and implement psychological principles to enhance mental health and wellness, personal growth, communication and social interactions.",
+    "lines": [
+     8,
+     9
+    ]
+   }
+  ]
+ }
 }

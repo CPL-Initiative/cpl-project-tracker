@@ -1,0 +1,310 @@
+{
+ "_readme": "The learning outcomes Santa Rosa Junior College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Santa Rosa Junior College",
+ "slug": "santa_rosa_junior",
+ "road": "catalog_pdf",
+ "source": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+ "read_date": "2026-12-29",
+ "read_runs": [
+  "52607990633"
+ ],
+ "places": "kb/program_outcomes_places/santa_rosa_junior.json",
+ "text_sha256": "7005c5bd7a422a1314d7864984d2c8eeb0b6f3422597e42173babc3ab89c14a0",
+ "counts": {
+  "programs": 7,
+  "with_outcomes": 7,
+  "with_control_number": 0,
+  "outcomes": 52
+ },
+ "programs": [
+  {
+   "key": "p.128 Child Development – AA",
+   "title": "Child Development",
+   "award": "AA",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=128",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "1. Integrate an understanding of the potential, the characteristics,",
+    "and the multiple influences on the development of children into the",
+    "delivery of high quality care and education programs;",
+    "2. Design, implement and evaluate play based environments and",
+    "activities that support developmentally appropriate learning",
+    "outcomes for all young children;",
+    "3. Apply effective guidance and interaction strategies that support all",
+    "children's social learning, identity and self-esteem;",
+    "4. develop strategies that promote relationships between programs,",
+    "teachers, families and their communities; and",
+    "5. Demonstrate ethical standards and professional behaviors that",
+    "reflect understanding, knowledge and a commitment to the field of",
+    "early childhood education and care."
+   ],
+   "outcomes": [
+    "Integrate an understanding of the potential, the characteristics, and the multiple influences on the development of children into the delivery of high quality care and education programs;",
+    "Design, implement and evaluate play based environments and activities that support developmentally appropriate learning outcomes for all young children;",
+    "Apply effective guidance and interaction strategies that support all children's social learning, identity and self-esteem;",
+    "develop strategies that promote relationships between programs, teachers, families and their communities; and",
+    "Demonstrate ethical standards and professional behaviors that reflect understanding, knowledge and a commitment to the field of early childhood education and care."
+   ],
+   "named": [
+    "Child Development (AA)"
+   ]
+  },
+  {
+   "key": "p.138 CS Web Full-Stack Developer – AS",
+   "title": "CS Web Full-Stack Developer",
+   "award": "AS",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=138",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "1. Work as an effective member of a web or mobile development team;",
+    "2. Use principles of software design to analyze programming problems",
+    "and develop solutions;",
+    "3. Create and test web- and mobile-based computer programs that",
+    "incorporate complex data structures and algorithms along with",
+    "object-oriented programming methods; and",
+    "4. Produce an online, multi-screen web or mobile application with",
+    "consistency throughout the design and implementation of the",
+    "application."
+   ],
+   "outcomes": [
+    "Work as an effective member of a web or mobile development team;",
+    "Use principles of software design to analyze programming problems and develop solutions;",
+    "Create and test web- and mobile-based computer programs that incorporate complex data structures and algorithms along with object-oriented programming methods; and",
+    "Produce an online, multi-screen web or mobile application with consistency throughout the design and implementation of the application."
+   ],
+   "named": [
+    "CS Web Full-Stack Developer (AS)"
+   ]
+  },
+  {
+   "key": "p.161 HVAC Refrigeration Apprentice – AS",
+   "title": "HVAC Refrigeration Apprentice",
+   "award": "AS",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=161",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "1. Describe and demonstrate electrical/ plumbing principles and",
+    "regulations related to heating, ventilation, air conditioning, and",
+    "refrigeration trade.",
+    "2. Apply best practices in practical environment related to heating,",
+    "ventilation, air conditioning, and refrigeration trade.?"
+   ],
+   "outcomes": [
+    "Describe and demonstrate electrical/ plumbing principles and regulations related to heating, ventilation, air conditioning, and refrigeration trade.",
+    "Apply best practices in practical environment related to heating, ventilation, air conditioning, and refrigeration trade.?"
+   ],
+   "named": [
+    "HVAC Refrigeration Apprentice (AS)"
+   ]
+  },
+  {
+   "key": "p.197 Psychology – AA-T",
+   "title": "Psychology",
+   "award": "AA-T",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=197",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "1. Identify the major theoretical approaches, theorists, and historical",
+    "trends in psychology;",
+    "2. Understand and use basic research methods in psychology, including",
+    "design, data analysis and interpretation;",
+    "3. Apply psychological knowledge to personal, social, and cultural",
+    "issues;",
+    "4. Develop interpersonal skills to foster an understanding of self and",
+    "others in a diverse cultural context;",
+    "5. Apply critical thinking to psychological theories, research, and",
+    "personal assumptions; and",
+    "6. Articulate thoughts effectively in written and oral communication."
+   ],
+   "outcomes": [
+    "Identify the major theoretical approaches, theorists, and historical trends in psychology;",
+    "Understand and use basic research methods in psychology, including design, data analysis and interpretation;",
+    "Apply psychological knowledge to personal, social, and cultural issues;",
+    "Develop interpersonal skills to foster an understanding of self and others in a diverse cultural context;",
+    "Apply critical thinking to psychological theories, research, and personal assumptions; and",
+    "Articulate thoughts effectively in written and oral communication."
+   ],
+   "named": [
+    "Psychology (AA-T)"
+   ]
+  },
+  {
+   "key": "p.317 Engine Machining – Certificate of Achievement",
+   "title": "Engine Machining",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=317",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "1. Demonstrate the correct use of safety procedures utilized by a mobile",
+    "equipment repair technician.",
+    "2. Locate and interpret technical manuals from online computerized",
+    "databases.",
+    "3. Demonstrate the appropriate use and maintenance of hand, shop, and",
+    "precision tools.",
+    "4. Prepare initial, revised, and final repair orders in compliance with",
+    "California law (BAR).",
+    "5. Identify engine block assembly components and configurations.",
+    "6. Demonstrate the proper steps to remove a cylinder head; inspect",
+    "gasket condition; install cylinder head and gasket; tighten according",
+    "to manufacturer's specification and procedure.",
+    "7. Demonstrate the proper steps for performing a timing belt",
+    "replacement and setting the timing belt, crankshaft, and camshafts in",
+    "proper positions.",
+    "8. Demonstrate the proper use of a Digital Multimeter (DMM) during",
+    "diagnosis of electrical circuit problems, including: source voltage,",
+    "voltage drop, current flow, and resistance.",
+    "9. Analyze and diagnose a mobile equipment charging system using",
+    "appropriate electrical tools and equipment.",
+    "10. Analyze and diagnose a mobile equipment starting system using",
+    "appropriate electrical tools and equipment.",
+    "11. Analyze and diagnose a mobile equipment low-voltage battery",
+    "system using appropriate electrical tools and equipment.",
+    "12. Machine a thread to industry specifications.",
+    "13. Determine high and low limits for a manufactured part.",
+    "14. Perform a milling operation to blueprint specifications.",
+    "15. Write a program using General Function (G) Miscellaneous Function",
+    "(M) code.",
+    "16. Identify basic CNC machining tools.",
+    "17. Describe the basic classification of metals, crystal structures and",
+    "various material properties.",
+    "18. Explain the manufacturing, identification, phase diagram, heat",
+    "treatment processes and deformation of iron and iron alloys.",
+    "19. Analyze engineering drawings and blueprints to determine their parts,",
+    "features, sizes, locations, tolerances, relationships, fits, finishes and",
+    "material conditions.",
+    "20. Effectively express and exchange ideas through various modes of",
+    "communication.",
+    "21. Demonstrate technical skills in keeping with the demands of their",
+    "field of study.",
+    "22. Analyze engineering blueprints and drawings to identify feature",
+    "control frames, tolerances, and measurement practices.",
+    "23. Demonstrate technical skills in keeping with the demands of 21st",
+    "century manufacturing."
+   ],
+   "outcomes": [
+    "Demonstrate the correct use of safety procedures utilized by a mobile equipment repair technician.",
+    "Locate and interpret technical manuals from online computerized databases.",
+    "Demonstrate the appropriate use and maintenance of hand, shop, and precision tools.",
+    "Prepare initial, revised, and final repair orders in compliance with California law (BAR).",
+    "Identify engine block assembly components and configurations.",
+    "Demonstrate the proper steps to remove a cylinder head; inspect gasket condition; install cylinder head and gasket; tighten according to manufacturer's specification and procedure.",
+    "Demonstrate the proper steps for performing a timing belt replacement and setting the timing belt, crankshaft, and camshafts in proper positions.",
+    "Demonstrate the proper use of a Digital Multimeter (DMM) during diagnosis of electrical circuit problems, including: source voltage, voltage drop, current flow, and resistance.",
+    "Analyze and diagnose a mobile equipment charging system using appropriate electrical tools and equipment.",
+    "Analyze and diagnose a mobile equipment starting system using appropriate electrical tools and equipment.",
+    "Analyze and diagnose a mobile equipment low-voltage battery system using appropriate electrical tools and equipment.",
+    "Machine a thread to industry specifications.",
+    "Determine high and low limits for a manufactured part.",
+    "Perform a milling operation to blueprint specifications.",
+    "Write a program using General Function (G) Miscellaneous Function (M) code.",
+    "Identify basic CNC machining tools.",
+    "Describe the basic classification of metals, crystal structures and various material properties.",
+    "Explain the manufacturing, identification, phase diagram, heat treatment processes and deformation of iron and iron alloys.",
+    "Analyze engineering drawings and blueprints to determine their parts, features, sizes, locations, tolerances, relationships, fits, finishes and material conditions.",
+    "Effectively express and exchange ideas through various modes of communication.",
+    "Demonstrate technical skills in keeping with the demands of their field of study.",
+    "Analyze engineering blueprints and drawings to identify feature control frames, tolerances, and measurement practices.",
+    "Demonstrate technical skills in keeping with the demands of 21st century manufacturing."
+   ],
+   "named": [
+    "Engine Machining (Certificate of",
+    "Achievement)"
+   ]
+  },
+  {
+   "key": "p.361 Surveying Technology – Certificate of Achievement",
+   "title": "Surveying Technology",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=361",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "1. Define and describe land surveying terminology, methods, procedures,",
+    "standards and technology;",
+    "2. Perform mathematical, computer and statistical computations",
+    "related to location, elevation, grade, distance, direction, area, and",
+    "volume;",
+    "3. Communicate clearly and effectively in oral, written and graphic",
+    "formats;",
+    "4. Prepare land surveying maps, plats, documents and drawings using",
+    "computer-aided drafting and geographic information systems",
+    "technology;",
+    "5. Operate terrestrial and global positioning surveying instruments for",
+    "various types of surveys; and",
+    "6. Research, file, retrieve, analyze, locate and prepare descriptions",
+    "of land, drawings, maps, plats, documents, records, reports and",
+    "correspondence related to land surveying."
+   ],
+   "outcomes": [
+    "Define and describe land surveying terminology, methods, procedures, standards and technology;",
+    "Perform mathematical, computer and statistical computations related to location, elevation, grade, distance, direction, area, and volume;",
+    "Communicate clearly and effectively in oral, written and graphic formats;",
+    "Prepare land surveying maps, plats, documents and drawings using computer-aided drafting and geographic information systems technology;",
+    "Operate terrestrial and global positioning surveying instruments for various types of surveys; and",
+    "Research, file, retrieve, analyze, locate and prepare descriptions of land, drawings, maps, plats, documents, records, reports and correspondence related to land surveying."
+   ],
+   "named": [
+    "Surveying Technology (Certificate of",
+    "Achievement)"
+   ]
+  },
+  {
+   "key": "p.371 Theatre Arts: Costuming – Certificate of Achievement",
+   "title": "Theatre Arts: Costuming",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=371",
+   "heading": "Program Student Learning Outcomes",
+   "lines": [
+    "Program Student Learning Outcomes",
+    "1. Work effectively with common materials, equipment, and techniques",
+    "when constructing theatrical costumes and accessories;",
+    "2. Apply fundamental techniques of wardrobe management when",
+    "participating in the backstage functions of a performance;",
+    "3. Demonstrate basic skills in one or more of the following areas of",
+    "specialization: wardrobe maintenance, safe application and use of",
+    "shop equipment and tools, fabric composition and modification,",
+    "draping, flat pattern drafting and manipulation, costume construction",
+    "and dressmaker details, fittings and alterations, millinery techniques,",
+    "understructures, tailoring techniques, footwear, masks, armor, jewelry,",
+    "makeup and hair design;",
+    "4. Work collaboratively with other theater professionals and contribute",
+    "basic artistic knowledge of Costume and Makeup Design;",
+    "5. Integrate knowledge of theatre history and literature when",
+    "constructing theatrical elements; and",
+    "6. Perform for the stage at a beginning level using fundamental",
+    "techniques of voice, movement, and the actor's craft."
+   ],
+   "outcomes": [
+    "Work effectively with common materials, equipment, and techniques when constructing theatrical costumes and accessories;",
+    "Apply fundamental techniques of wardrobe management when participating in the backstage functions of a performance;",
+    "Demonstrate basic skills in one or more of the following areas of specialization: wardrobe maintenance, safe application and use of shop equipment and tools, fabric composition and modification, draping, flat pattern drafting and manipulation, costume construction and dressmaker details, fittings and alterations, millinery techniques, understructures, tailoring techniques, footwear, masks, armor, jewelry, makeup and hair design;",
+    "Work collaboratively with other theater professionals and contribute basic artistic knowledge of Costume and Makeup Design;",
+    "Integrate knowledge of theatre history and literature when constructing theatrical elements; and",
+    "Perform for the stage at a beginning level using fundamental techniques of voice, movement, and the actor's craft."
+   ],
+   "named": [
+    "Theatre Arts: Costuming (Certificate",
+    "of Achievement)"
+   ]
+  }
+ ]
+}

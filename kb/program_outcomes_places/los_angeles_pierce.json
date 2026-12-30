@@ -1,0 +1,306 @@
+{
+ "_readme": "Where Los Angeles Pierce College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/los_angeles_pierce.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "Los Angeles Pierce College",
+ "slug": "los_angeles_pierce",
+ "source": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52608072813",
+  "52739070514"
+ ],
+ "whole_words": [
+  "moorhouse"
+ ],
+ "section_page": 153,
+ "lists": [
+  {
+   "heading": "44:93",
+   "lead": "44:94",
+   "outcomes": "44:95-97; 98-100; 101-103",
+   "then": null,
+   "programs": [
+    {
+     "record": "33110",
+     "title": "ANTHROPOLOGY",
+     "award": "Associate in Arts for Transfer Degree (AA-T)",
+     "control_number": "33110",
+     "named": "44:55; 58-59"
+    }
+   ]
+  },
+  {
+   "heading": "76:65",
+   "lead": "76:66",
+   "outcomes": "76:67-68; 69-70; 71-72; 73; 74-75",
+   "then": "MAJOR - REQUIRED COURSES",
+   "programs": [
+    {
+     "record": "02809",
+     "title": "EQUINE SCIENCE",
+     "award": "Associate of Science Degree",
+     "control_number": "02809",
+     "named": "76:41-43"
+    }
+   ]
+  },
+  {
+   "heading": "78:77",
+   "lead": "78:78",
+   "outcomes": "78:79-82; 83-85; 86-87; 88-89; 90-91",
+   "then": "CERTIFICATE - REQUIRED COURSES",
+   "programs": [
+    {
+     "record": "10726",
+     "title": "GARDENING: ADVANCED",
+     "award": "Certificate of Achievement",
+     "control_number": "10726",
+     "named": "78:58-60"
+    }
+   ]
+  },
+  {
+   "heading": "83:85",
+   "lead": "83:86",
+   "outcomes": "83:87-88; 89; 90-91; 92-93; 94-96; 97-99",
+   "then": null,
+   "programs": [
+    {
+     "record": "21801",
+     "title": "ARCHITECTURAL TECHNOLOGY",
+     "award": "Certificate of Achievement",
+     "control_number": "21801",
+     "named": "83:65-67"
+    }
+   ]
+  },
+  {
+   "heading": "84:83",
+   "lead": "84:84",
+   "outcomes": "84:85-86; 87-89; 90-92; 93-95",
+   "then": "MAJOR - REQUIRED COURSES",
+   "programs": [
+    {
+     "record": "10736",
+     "title": "CERAMIC DESIGN",
+     "award": "Associate of Arts Degree",
+     "control_number": "10736",
+     "named": "84:67-69"
+    }
+   ]
+  },
+  {
+   "heading": "85:86",
+   "lead": "85:87",
+   "outcomes": "85:88-89; 90-91; 92-93; 94; 95-97",
+   "then": null,
+   "programs": [
+    {
+     "record": "08328",
+     "title": "GRAPHIC DESIGN",
+     "award": "Associate of Arts Degree",
+     "control_number": "08328",
+     "named": "85:69-71"
+    }
+   ]
+  },
+  {
+   "heading": "100:66",
+   "lead": "100:67",
+   "outcomes": "100:68-70; 71-73; 74-76; 77-79; 80-82; 83-85",
+   "then": "MAJOR - REQUIRED COURSES",
+   "programs": [
+    {
+     "record": "02820",
+     "title": "ADMINISTRATIVE PROFESSIONAL",
+     "award": "Associate of Arts Degree",
+     "control_number": "02820",
+     "named": "100:36-38"
+    }
+   ]
+  },
+  {
+   "heading": "101:99",
+   "lead": "101:100",
+   "outcomes": "101:101; 102:4-5; 6; 7; 8",
+   "aside": "102:1-3",
+   "then": "CERTIFICATE - REQUIRED COURSES",
+   "programs": [
+    {
+     "record": "36137",
+     "title": "BUSINESS INFORMATION WORKER",
+     "award": "Certificate of Achievement",
+     "control_number": "36137",
+     "named": "101:77-79"
+    }
+   ]
+  },
+  {
+   "heading": "104:86",
+   "lead": "104:87",
+   "outcomes": "104:88-89; 90-92; 93-95",
+   "then": null,
+   "programs": [
+    {
+     "record": "19006",
+     "title": "DESKTOP PUBLISHING",
+     "award": "Certificate of Achievement",
+     "control_number": "19006",
+     "named": "104:72-74"
+    }
+   ]
+  },
+  {
+   "heading": "115:89",
+   "lead": "115:90",
+   "outcomes": "115:91-93; 94-95; 96-98; 99-100",
+   "then": null,
+   "programs": [
+    {
+     "record": "15085",
+     "title": "WEB DEVELOPMENT, PROGRAMMING AND SCRIPTING",
+     "award": "Certificate of Achievement",
+     "control_number": "15085",
+     "named": "115:74-77"
+    }
+   ]
+  },
+  {
+   "heading": "127:94",
+   "lead": "127:95",
+   "outcomes": "127:96-98; 99-101; 102-104",
+   "then": null,
+   "programs": [
+    {
+     "record": "45552",
+     "title": "BIOMANUFACTURING TECHNICIAN",
+     "award": "Certificate of Achievement",
+     "control_number": "45552",
+     "named": "127:70-72"
+    }
+   ]
+  },
+  {
+   "heading": "130:75",
+   "lead": "130:76",
+   "outcomes": "130:77-79; 80-82; 83-86; 87-89",
+   "then": "MAJOR - REQUIRED COURSES",
+   "programs": [
+    {
+     "record": "02822",
+     "title": "JOURNALISM",
+     "award": "Associate of Arts Degree",
+     "control_number": "02822",
+     "named": "130:50-52"
+    }
+   ]
+  },
+  {
+   "heading": "133:83",
+   "lead": "133:84",
+   "outcomes": "133:85-86; 87-89; 90-91",
+   "then": "MAJOR - REQUIRED COURSES",
+   "programs": [
+    {
+     "record": "32244",
+     "title": "PUBLIC RELATIONS",
+     "award": "Associate of Arts Degree",
+     "control_number": "32244",
+     "named": "133:58-60"
+    }
+   ]
+  },
+  {
+   "heading": "137:89",
+   "lead": "137:90",
+   "outcomes": "137:91-92; 93-94; 95-97; 98-100",
+   "then": null,
+   "programs": [
+    {
+     "record": "02838",
+     "title": "FRENCH",
+     "award": "Associate of Arts Degree",
+     "control_number": "02838",
+     "named": "137:43-45"
+    }
+   ]
+  },
+  {
+   "heading": "143:61",
+   "lead": "143:62",
+   "outcomes": "143:63-65; 66-67; 68-70; 71-72; 73-74; 75-76; 77-79; 80-81",
+   "then": "REQUIREMENTS FOR ADMISSION",
+   "programs": [
+    {
+     "record": "02841",
+     "title": "NURSING",
+     "award": "Associate of Science Degree",
+     "control_number": "02841",
+     "named": "143:17-19"
+    }
+   ]
+  },
+  {
+   "heading": "150:76",
+   "lead": "150:77",
+   "outcomes": "150:78-79; 80-82; 83-84; 85-86; 87-88; 89-91",
+   "then": "MAJOR - REQUIRED COURSES",
+   "programs": [
+    {
+     "record": "32318",
+     "title": "ENGINEERING GRAPHICS AND DESIGN TECHNOLOGY",
+     "award": "Associate of Science Degree",
+     "control_number": "32318",
+     "named": "150:51-54"
+    }
+   ]
+  },
+  {
+   "heading": "163:85",
+   "lead": "163:86",
+   "outcomes": "163:87-89; 90-91; 92-93; 94-95",
+   "then": null,
+   "programs": [
+    {
+     "record": "43779",
+     "title": "ELECTRIC VEHICLE SERVICES FOR LIGHT-DUTY ZERO-EMISSION VEHICLES",
+     "award": "Certificate of Completion",
+     "control_number": "43779",
+     "named": "163:71-74"
+    }
+   ]
+  },
+  {
+   "heading": "40:55",
+   "lead": "40:56",
+   "outcomes": "40:58-62; 63-65; 67-71; 72-74; 75-87; 88-90",
+   "labels": "40:57; 66",
+   "then": "PREREQUISITE COURSEWORK",
+   "programs": [
+    {
+     "record": "46459",
+     "title": "BIOMANUFACTURING",
+     "award": "Bachelor of Science (BS)",
+     "control_number": "46459",
+     "named": "40:4-8"
+    }
+   ]
+  },
+  {
+   "heading": "153:21",
+   "lead": "153:22",
+   "outcomes": "153:23-25; 26-28; 32-34; 35-37",
+   "aside": "153:29-31",
+   "then": null,
+   "programs": [
+    {
+     "record": "46477",
+     "title": "FORENSICS, EVIDENCE AND INVESTIGATION",
+     "award": "Certificate of Achievement",
+     "control_number": "46477",
+     "named": "153:1-4"
+    }
+   ]
+  }
+ ],
+ "without": {}
+}

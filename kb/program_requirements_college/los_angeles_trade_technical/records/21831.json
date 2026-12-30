@@ -103,7 +103,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand and communicate the stakeholder point of view in order to develop long range company strategies.",
+    "Analyse consumer trends and development tactical marketing solutions."
+   ],
    "careers": []
   },
   "blocks": [
@@ -237,5 +240,43 @@
   "staged_sha256": "36a76562a61bee96a16005858a1f78f7cf5935d61320d686705c061620207610",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "units check is unequal"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_trade_technical_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=122",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "printed_title": "MARKETING AND PUBLIC RELATIONS",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "21831",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_trade_technical.json",
+   "key": "p.122 MARKETING AND PUBLIC RELATIONS – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand and communicate the stakeholder point of view in order to develop long range company strategies.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyse consumer trends and development tactical marketing solutions.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

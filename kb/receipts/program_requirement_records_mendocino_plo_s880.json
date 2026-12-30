@@ -1,0 +1,1546 @@
+{
+ "session": "S880",
+ "college": "Mendocino College",
+ "table": "public.program_requirement_records",
+ "status": "handed over, not applied",
+ "round": 6,
+ "migration": "kb/migrations/2026-12-27_s880_plo_round_6.sql",
+ "rollback": "kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql",
+ "batch": "plo_mendocino_20261227",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_mendocino_20261227'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/mendocino.json"
+ ],
+ "counts": {
+  "records": 117,
+  "programs_filled": 15,
+  "outcomes_added": 75,
+  "by_rule": {
+   "own_page": {
+    "programs": 11,
+    "outcomes": 56,
+    "flag": "outcomes_from_the_catalog_page",
+    "confidence": 90,
+    "rule": "the record's own catalog page prints the set; the page prints no control number"
+   },
+   "own_page_set_of_the_program": {
+    "programs": 1,
+    "outcomes": 6,
+    "flag": "outcomes_shared_by_the_programs_options",
+    "confidence": 75,
+    "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
+   },
+   "own_page_title_spelled": {
+    "programs": 3,
+    "outcomes": 13,
+    "flag": "outcomes_title_printed_differently",
+    "confidence": 80,
+    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
+   }
+  },
+  "kept_as_they_are": 101,
+  "left_with_none": 1,
+  "left_with_none_by_reason": {
+   "the catalog does not print this program": 1
+  }
+ },
+ "skipped": [
+  {
+   "control_number": "03424",
+   "title": "Agriculture - Horticulture",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03425",
+   "title": "Natural Resources",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03426",
+   "title": "Biological Science",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03428",
+   "title": "Accounting",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03429",
+   "title": "Business - Management",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03433",
+   "title": "Information Technology",
+   "award": "A.S. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03438",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03441",
+   "title": "Music - Vocal",
+   "award": "A.A. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03442",
+   "title": "Theatre Arts",
+   "award": "A.A. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03447",
+   "title": "Textiles/Clothing Construction",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03454",
+   "title": "Administration of Justice",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03455",
+   "title": "Child Development/Family Relations",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03458",
+   "title": "Ethnic Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03461",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "03462",
+   "title": "Addiction and Recovery Counseling",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "07775",
+   "title": "Agriculture - Nursery Production",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "07776",
+   "title": "Agriculture: Landscape Practices",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "07780",
+   "title": "Computer Applications and Office Administration",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "07782",
+   "title": "Ceramics - Master Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "07783",
+   "title": "Theatre Arts: Dance",
+   "award": "A.A. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10578",
+   "title": "Computer Applications & Office Administration",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10588",
+   "title": "Automotive Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10589",
+   "title": "Automotive Chassis Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10590",
+   "title": "Automotive Tune-Up and Electronics Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10591",
+   "title": "Art - Painting",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10592",
+   "title": "Art - Ceramics",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12278",
+   "title": "Culinary Arts Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12660",
+   "title": "IT Specialist",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "12876",
+   "title": "Web Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "15174",
+   "title": "Health Sciences",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "16539",
+   "title": "Registered Nurse",
+   "award": "A.S. Degree",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "18732",
+   "title": "Real Estate",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21968",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21969",
+   "title": "Business-Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21971",
+   "title": "Child Development",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21972",
+   "title": "Addiction and Recovery Counseling",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "21973",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30501",
+   "title": "Advanced ESL Preparation",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30601",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30672",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30677",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30693",
+   "title": "Human Services Paraprofessional",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30857",
+   "title": "Sustainable Construction and Energy Technology - Building Efficiency and Performance",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30858",
+   "title": "Sustainable Construction and Energy Technology - Construction",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30859",
+   "title": "Sustainable Construction and Energy Technology - Renewable Energy",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31067",
+   "title": "Human Services Paraprofessional",
+   "award": "A.S. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31424",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31425",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31446",
+   "title": "Geology",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31447",
+   "title": "Administration of Justice",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31465",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31957",
+   "title": "Liberal Arts and Sciences Native American Studies",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "31958",
+   "title": "Liberal Arts and Sciences in Kinesiology & Health",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32049",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32084",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32095",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32678",
+   "title": "Business Retail Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32680",
+   "title": "Business Entrepreneurship",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32708",
+   "title": "Recording Arts and Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32788",
+   "title": "Viticulture Skills",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32803",
+   "title": "Sustainable Small Farms Management",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32985",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32986",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33016",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33595",
+   "title": "Computer Science",
+   "award": "A.S. T Degree",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33796",
+   "title": "Allied Health",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "33886",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35137",
+   "title": "Fine Woodworking I",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35138",
+   "title": "Fine Woodworking II",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35168",
+   "title": "LVN to RN",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 7,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35224",
+   "title": "Art - Printmaking",
+   "award": "A.A. Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "35331",
+   "title": "Digital Arts and Media",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36053",
+   "title": "Physical Therapist Assistant",
+   "award": "A.S. Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36246",
+   "title": "Business Information Worker I",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36290",
+   "title": "Basic Academic Skills",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36589",
+   "title": "Employment Work Skills",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "36788",
+   "title": "CSU GE Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "the catalog does not print this program"
+  },
+  {
+   "control_number": "37283",
+   "title": "Basic Computer Skills",
+   "award": "Noncredit program",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38656",
+   "title": "Social Justice: General Studies",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "38659",
+   "title": "Social Justice: Ethnic Studies",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40466",
+   "title": "Introduction to the Construction Trades",
+   "award": "Noncredit program",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "40730",
+   "title": "Technical Theatre",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41091",
+   "title": "Chemistry UCTP",
+   "award": "A.S. T Degree",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "41511",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42202",
+   "title": "Word Processing",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42219",
+   "title": "Presentations",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42220",
+   "title": "Spreadsheets",
+   "award": "Noncredit program",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42496",
+   "title": "Business Information Worker II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42666",
+   "title": "Advanced Automotive Hybrid and Electric Vehicles",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42667",
+   "title": "Automotive Chassis Specialist",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42668",
+   "title": "Advanced Automotive Chassis Specialist",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "42863",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43158",
+   "title": "Intermediate ESL Preparation",
+   "award": "Noncredit program",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43366",
+   "title": "Fire Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 4,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43562",
+   "title": "Cybersecurity",
+   "award": "A.S. Degree",
+   "holds": 6,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43563",
+   "title": "Network Defense",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43564",
+   "title": "Penetration Test Professional",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43565",
+   "title": "Digital Forensics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "43585",
+   "title": "Communication Skills ESL Preparation",
+   "award": "Noncredit program",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45263",
+   "title": "STEM Preparation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 3,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "45314",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 5,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "46062",
+   "title": "Hospitality Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "holds": 2,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
+  }
+ ],
+ "rows": [
+  {
+   "control_number": "03457",
+   "title": "Fire Science",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.158 FIRE SCIENCE – ASSOCIATE OF SCIENCE",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=158",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the causes of fire, determine extinguishing agents and methods of extinguishment, differentiate the stages of fire, and compare methods of heat transfer.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and firefighter health and safety.",
+     "lines": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe fire behavior and how urban interface and climate changes impact fire seasons.",
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "10593",
+   "title": "Music - Instrumental",
+   "award": "A.A. Degree",
+   "rule": "own_page_set_of_the_program",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "why": "the page prints one set for the A.A. degree in Music, which has a vocal and an instrumental option; the record is the instrumental one",
+   "printed": "p.188 MUSIC – ASSOCIATE OF ARTS",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=188",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of the fundamental melodic, harmonic, and rhythmic structure of music through Music Theory.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate fluency with the language of music in written and aural form through Musicianship.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform on their instrument (or voice) at college sophomore level.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Perform effectively in a musical ensemble through their major performing ensemble.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Utilize the piano keyboard to demonstrate and apply musical concepts through Piano Proficiency.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate a broad-based understanding of the historical and aesthetic development of music through Music History.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "15513",
+   "title": "Human Service Worker",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.171 HUMAN SERVICE WORKER – CERTIFICATE OF ACHIEVEMENT",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=171",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use verbal and writing skills to effectively and professionally communicate with co-workers, supervisors and clients.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Accurately describe and analyze the historical and contemporary role of behavioral health-related occupations in their communities and society at large.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Perform essential, entry-level behavioral health paraprofessional tasks in a competent and ethical manner, with an understanding of and sensitivity to the diverse populations which they will serve.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe and analyze the principles and key concepts underlying behavioral health-related occupations.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "16540",
+   "title": "Earth Science",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.148 EARTH SCIENCE – ASSOCIATE OF SCIENCE",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=148",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Utilize mathematical techniques for analytical problem solving.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply statistical analyses to address practical problems.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Utilize natural science laboratory and field methods to study physical problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Work on practical problems in geology and related physical science fields that have applications to the earth.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "18733",
+   "title": "Real Estate",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.207 REAL ESTATE – ASSOCIATE OF SCIENCE",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=207",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Use in-depth knowledge of California Real Estate principles and laws to successfully complete licensure requirements for licensee and broker.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Satisfy Department of Real Estate's and Office of Real Estate Appraisers' educational requirements for state licensing.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify and apply California real estate laws to a variety of real property transactions, including sales, inspections, mortgage loan originations and mortgage processing.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate the ability to communicate effectively and ethically with the principals involved in a real property transaction.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Describe the necessary skills required for marketing and negotiating real estate transactions.",
+     "lines": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31959",
+   "title": "Liberal Arts and Sciences in Social Science",
+   "award": "A.A. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Liberal Arts and Sciences with an Emphasis in Social Science",
+   "printed": "p.181 LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN SOCIAL SCIENCE – ASSOCIATE OF ARTS",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=181",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Distinguish different approaches to understanding and researching human behavior and social interactions, including both qualitative and quantitative methodologies.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate effective use of Internet resources, electronic databases and other digital and traditional sources of social scientific information.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Describe and analyze the impact of major societal institutions that influence and are influenced by individual and group behavior; these may include governmental, religious, educational and economic structures.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate competing interpretations of historic or contemporary political issues or social problems.",
+     "lines": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31960",
+   "title": "Liberal Arts and Sciences in Education",
+   "award": "A.A. Degree",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page says Liberal Arts and Sciences with an Emphasis in Education",
+   "printed": "p.177 LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN EDUCATION – ASSOCIATE OF ARTS",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=177",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply the basic principles and theories of communication.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Explain human development theories and approaches.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Recognize biological processes and concepts.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Describe the important events and their impacts in the early history of the United States.",
+     "lines": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "31969",
+   "title": "LVN to RN Career Ladder",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.196 LVN-TO-RN CAREER LADDER – ASSOCIATE OF SCIENCE",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=196",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Integrate evidence-based practice, clinical reasoning, and the nursing process to deliver safe, patient-centered care across diverse healthcare settings.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Collaborate with patients, families, and interprofessional team members to achieve optimal health outcomes through effective communication and teamwork.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Exhibit professional accountability by adhering to ethical, legal, and regulatory standards and the ANA Code of Ethics in all areas of nursing practice.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Employ leadership and management principles to delegate, prioritize, and coordinate safe, high-quality care within complex healthcare systems.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Utilize information and technology to communicate effectively, manage data, and support sound clinical decision-making that enhances patient outcomes.",
+     "lines": [
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Promote health and wellness by providing culturally competent education, health promotion, and patient advocacy across the lifespan.",
+     "lines": [
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Engage in lifelong learning and quality improvement to maintain clinical competence and advance professional nursing practice.",
+     "lines": [
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32085",
+   "title": "Theatre Arts",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.221 THEATRE ARTS FOR TRANSFER – ASSOCIATE IN ARTS",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=221",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Express ideas and feelings creatively through the creation of theatre performances.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Understand the history of theatre within the context of various cultural traditions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Critically analyze works of theatre.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate competence in fundamental acting performance skills.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate a high level of self-discipline and personal responsibility.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Function cooperatively as members of a performance ensemble, whether as a performer, technician, designer, or director.",
+     "lines": [
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Identify the roles and responsibilities of the various artists involved in creating performances.",
+     "lines": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32089",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.204 PSYCHOLOGY FOR TRANSFER – ASSOCIATE IN ARTS",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=204",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Analyze the strengths and weaknesses of the fundamental theories of theoretical human behavior (e.g., psychoanalytic, behavioral, cognitive, and humanistic).",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Justify that Psychology is a science, apply scientific principles to evaluate and analyze human behavior.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Compare individual characteristics with theories of development and behavior, based on personal experiences, cultural influences and gender identification.",
+     "lines": [
+      5,
+      6
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Compare and contrast the environmental and biological factors that influence mental health and wellness.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Determine and implement psychological principles to enhance mental health and wellness, personal growth, communication and social interactions.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "32988",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.101 STUDIO ARTS FOR TRANSFER – ASSOCIATE IN ARTS",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=101",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Through the creation of works of art explore and express personal creativity.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Through group and individual critiques, verbally articulate elements and principles governing visual arts.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "By completing portfolio requirements, create objects of art employing a variety of materials and techniques.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Through the creation of individual works of art that have personal importance and by viewing and critiquing other students work, describe the relativity of the arts in individual lives and culture as a whole.",
+     "lines": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33148",
+   "title": "Recording Arts and Technology",
+   "award": "A.A. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.190 RECORDING ARTS AND TECHNOLOGY – ASSOCIATE OF ARTS",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=190",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Compose and analyze music based in tonal harmony.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply knowledge of music notation and piano performance technique to create performances of musical works.",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Define and interpret the fundamentals of digital audio production.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate and apply various techniques utilizing recording equipment and hardware in order to create a best-usage practice with the end result being a professional quality product.",
+     "lines": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "33597",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.214 SPANISH FOR TRANSFER – ASSOCIATE IN ARTS",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=214",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Discuss appropriately on the cultural diversity of Spanish speakers in Latin America and Spain, and Latinos in the US.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Identify and compare various aspects of the Spanish-speaking world, including cultural norms, linguistic varieties, values, histories, customs, and events, across different Spanish-speaking regions.",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify phrases, idiomatic expressions, and ideas, and interpret complex arguments in oral speech in a variety of situations and contexts.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Express ideas orally in Spanish in a wide range of concrete and abstract topics in both spontaneous conversation and formal presentations using accurate grammar, appropriate vocabulary, and comprehensible pronunciation.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Interpret and discuss written texts and distinguish their basic elements in a variety of formats, including personal and professional correspondence, news reports, non-fiction articles, and short literary works.",
+     "lines": [
+      11,
+      12
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Organize, compose, and edit clear, detailed texts in a variety of formats and on a wide range of subjects using accurate Spanish structures and appropriate vocabulary.",
+     "lines": [
+      13,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "36789",
+   "title": "California General Education Transfer Curriculum",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page adds the short name, Cal-GETC, to the title",
+   "printed": "p.150 CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (Cal-GETC) – CERTIFICATE OF ACHIEVEMENT",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply critical thinking and information competency skills to reach well-supported factual or judgmental conclusions which are effectively communicated in written and oral English.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply the scientific method, principles and concepts in order to test scientific hypotheses and theories.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain and apply mathematical concepts to solve problems through quantitative reasoning.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Express themselves subjectively as well as objectively when engaging with the creative arts and humanities in various cultural contexts.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply methods of social scientific inquiry to analyze key current and historical social, political, economic and individual issues in a variety of cultural contexts.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "control_number": "39213",
+   "title": "Culinary Arts Management",
+   "award": "A.S. Degree",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.142 CULINARY ARTS MANAGEMENT – ASSOCIATE OF SCIENCE",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=142",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Demonstrate a broad exposure of general education topics that complement the Culinary Arts Management major requirements.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Define culinary terms and describe culinary techniques.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Identify suitable career options in food service for their skills and interests.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate professionalism in appearance, time management, interpersonal skills, teamwork, decision making, and initiative needed for foodservice.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate station organization, purchasing, storage, menu writing, and sanitation principles as they apply to food handling.",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Identify problems in food preparation and presentation and solve these problems.",
+     "lines": [
+      10
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Demonstrate skills and apply industry standards in food handling, beverage service, baking, food preparation, equipment selection, use, and maintenance.",
+     "lines": [
+      11,
+      12
+     ]
+    }
+   ]
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Mendocino College statement empties the 15 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_mendocino_20261227'.",
+ "live_check_before": {
+  "read_at": "2026-12-30T11:02Z",
+  "rows_with_no_outcome": 16,
+  "same_records_as_committed": true
+ },
+ "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_mendocino_20261227') group by college order by college;",
+ "live_select_expected": {
+  "rows": 15,
+  "with_outcomes": 15,
+  "outcomes": 75
+ },
+ "live_select_result": null
+}

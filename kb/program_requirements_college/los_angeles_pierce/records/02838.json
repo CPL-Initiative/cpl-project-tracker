@@ -124,7 +124,12 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will demonstrate oral proficiency in the French language (at the appropriate level as measured by the ACTFL rubric).",
+    "Students will demonstrate proficiency in the grammar (structure, tense, mood and syntax) of the French language.",
+    "Students will demonstrate Intermediate High to Advanced Low proficiency in writing and reading comprehension in the French language.",
+    "Students will exhibit basic knowledge of the social, political, cultural and economic conditions in the countries in which the French language is spoken."
+   ],
    "careers": []
   },
   "blocks": [
@@ -179,5 +184,62 @@
    "The catalog prints codes with leading zeros (FRENCH 002, 003, 004, 010). These match closed-list FRENCH 2, 3, 4 and 10."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=137",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "FRENCH",
+   "printed_award": "Associate of Arts Degree",
+   "printed_control_number": "02838",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.137 FRENCH – Associate of Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will demonstrate oral proficiency in the French language (at the appropriate level as measured by the ACTFL rubric).",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will demonstrate proficiency in the grammar (structure, tense, mood and syntax) of the French language.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will demonstrate Intermediate High to Advanced Low proficiency in writing and reading comprehension in the French language.",
+    "lines": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will exhibit basic knowledge of the social, political, cultural and economic conditions in the countries in which the French language is spoken.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   }
+  ]
+ }
 }

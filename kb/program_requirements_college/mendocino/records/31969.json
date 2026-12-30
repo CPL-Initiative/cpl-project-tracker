@@ -140,7 +140,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Integrate evidence-based practice, clinical reasoning, and the nursing process to deliver safe, patient-centered care across diverse healthcare settings.",
+    "Collaborate with patients, families, and interprofessional team members to achieve optimal health outcomes through effective communication and teamwork.",
+    "Exhibit professional accountability by adhering to ethical, legal, and regulatory standards and the ANA Code of Ethics in all areas of nursing practice.",
+    "Employ leadership and management principles to delegate, prioritize, and coordinate safe, high-quality care within complex healthcare systems.",
+    "Utilize information and technology to communicate effectively, manage data, and support sound clinical decision-making that enhances patient outcomes.",
+    "Promote health and wellness by providing culturally competent education, health promotion, and patient advocacy across the lifespan.",
+    "Engage in lifelong learning and quality improvement to maintain clinical competence and advance professional nursing practice."
+   ],
    "careers": []
   },
   "blocks": [
@@ -414,5 +422,84 @@
    "No program learning outcomes printed in this text. No specific career titles named beyond describing graduates as members of the healthcare team and eligible for NCLEX-RN licensure; careers left empty."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=196",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "LVN-TO-RN CAREER LADDER",
+   "printed_award": "ASSOCIATE OF SCIENCE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.196 LVN-TO-RN CAREER LADDER – ASSOCIATE OF SCIENCE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Integrate evidence-based practice, clinical reasoning, and the nursing process to deliver safe, patient-centered care across diverse healthcare settings.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Collaborate with patients, families, and interprofessional team members to achieve optimal health outcomes through effective communication and teamwork.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Exhibit professional accountability by adhering to ethical, legal, and regulatory standards and the ANA Code of Ethics in all areas of nursing practice.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Employ leadership and management principles to delegate, prioritize, and coordinate safe, high-quality care within complex healthcare systems.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Utilize information and technology to communicate effectively, manage data, and support sound clinical decision-making that enhances patient outcomes.",
+    "lines": [
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Promote health and wellness by providing culturally competent education, health promotion, and patient advocacy across the lifespan.",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Engage in lifelong learning and quality improvement to maintain clinical competence and advance professional nursing practice.",
+    "lines": [
+     14,
+     15
+    ]
+   }
+  ]
+ }
 }

@@ -109,7 +109,11 @@
    },
    "open_elective_units": null,
    "ge_pattern": "Cal-GETC",
-   "outcomes": []
+   "outcomes": [
+    "Identify and understand critical environmental, cultural, and social challenges of the past, present and future, at a variety of scales and use that knowledge to navigate life and career.",
+    "Utilize resources, field equipment, spatial technology, and map data to research and identify various ways of understanding geographic patterns, challenges, problems and solutions.",
+    "Analyze culture, society and the natural environment from a geographic perspective, with emphasis placed on regional patterns and the geographic theme of location."
+   ]
   },
   "blocks": [
    {
@@ -289,5 +293,49 @@
   ]
  },
  "extracted_run": 44046021561,
- "read_run": 43609971090
+ "read_run": 43609971090,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_norco_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5580",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Geography",
+   "printed_award": "Associate in Arts for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/norco.json",
+   "key": "Geography – Associate in Arts for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and understand critical environmental, cultural, and social challenges of the past, present and future, at a variety of scales and use that knowledge to navigate life and career.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Utilize resources, field equipment, spatial technology, and map data to research and identify various ways of understanding geographic patterns, challenges, problems and solutions.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze culture, society and the natural environment from a geographic perspective, with emphasis placed on regional patterns and the geographic theme of location.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

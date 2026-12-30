@@ -124,7 +124,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Use in-depth knowledge of California Real Estate principles and laws to successfully complete licensure requirements for licensee and broker.",
+    "Satisfy Department of Real Estate's and Office of Real Estate Appraisers' educational requirements for state licensing.",
+    "Identify and apply California real estate laws to a variety of real property transactions, including sales, inspections, mortgage loan originations and mortgage processing.",
+    "Demonstrate the ability to communicate effectively and ethically with the principals involved in a real property transaction.",
+    "Describe the necessary skills required for marketing and negotiating real estate transactions."
+   ],
    "careers": [
     "real estate sales",
     "land development",
@@ -290,5 +296,67 @@
    "The page also lists a Certificate of Achievement in Real Estate; its section is not in the provided text."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=207",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "REAL ESTATE",
+   "printed_award": "ASSOCIATE OF SCIENCE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.207 REAL ESTATE – ASSOCIATE OF SCIENCE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Use in-depth knowledge of California Real Estate principles and laws to successfully complete licensure requirements for licensee and broker.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Satisfy Department of Real Estate's and Office of Real Estate Appraisers' educational requirements for state licensing.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and apply California real estate laws to a variety of real property transactions, including sales, inspections, mortgage loan originations and mortgage processing.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the ability to communicate effectively and ethically with the principals involved in a real property transaction.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Describe the necessary skills required for marketing and negotiating real estate transactions.",
+    "lines": [
+     10
+    ]
+   }
+  ]
+ }
 }
