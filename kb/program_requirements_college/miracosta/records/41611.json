@@ -88,7 +88,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of this program, students will be able to demonstrate the skills needed to enter the workforce as entry-level office clerks."
+   ],
    "careers": []
   },
   "blocks": [
@@ -172,6 +174,36 @@
   "why_below_80": "the record names 1 course(s) that the state course list does not list for this program (flag course_added), which caps confidence at 50",
   "filed_changes": [
    "December 30, 2026: the figures are hours, for a noncredit course carries no units."
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_miracosta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "Program Student Learning Outcome",
+   "printed_title": "Office Clerk",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/miracosta.json",
+   "key": "Office Clerk – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of this program, students will be able to demonstrate the skills needed to enter the workforce as entry-level office clerks.",
+    "lines": [
+     2
+    ]
+   }
   ]
  }
 }

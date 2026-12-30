@@ -86,7 +86,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of this program, students will demonstrate intermediate use of Microsoft Excel including Excel shortcuts, creating and formatting spreadsheets, using formulas and functions to calculate data, selecting appropriate chart types to convey data, and managing large and multifaceted workbooks utilizing filters, what-if scenarios and sorting."
+   ],
    "careers": []
   },
   "blocks": [
@@ -146,6 +148,36 @@
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "filed_changes": [
    "December 30, 2026: the figures are hours, for a noncredit course carries no units."
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_miracosta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "Program Student Learning Outcome",
+   "printed_title": "Computer Applications - Microsoft Excel",
+   "printed_award": "Certificate of Completion",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/miracosta.json",
+   "key": "Computer Applications - Microsoft Excel – Certificate of Completion"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of this program, students will demonstrate intermediate use of Microsoft Excel including Excel shortcuts, creating and formatting spreadsheets, using formulas and functions to calculate data, selecting appropriate chart types to convey data, and managing large and multifaceted workbooks utilizing filters, what-if scenarios and sorting.",
+    "lines": [
+     2
+    ]
+   }
   ]
  }
 }

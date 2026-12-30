@@ -133,7 +133,14 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and critically analyze two viable options for a biomanufacturing process. The critical analysis will include the technical, financial, and environmental impact of the two options as well as the identification of the benefits and disadvantages of each.",
+    "Produce a professional report and presentation representing their opinion regarding the advantages of selecting a specific biomanufacturing process.",
+    "Demonstrate the skills needed to conduct an investigation and analysis of an Out of Specification (OOS) deviation that occurred during a production step in the manufacturing of a pharmaceutical protein. The student will be able to determine the impact of the OOS deviation on the batch of protein.",
+    "Produce a written Corrective Action Preventive Action report in a format standard to the industry. The report will include evidence to justify their conclusions and action plans.",
+    "Demonstrate the ability to apply Quality by Design (QbD) principles (understanding of the product, the process, and the process control) as adopted by the U.S. Food and Drug Administration (FDA) to design a robust, stable, and controlled manufacturing process for a protein pharmaceutical that can be carried out under current Good Manufacturing Practices (cGMPs). This includes the ability to predetermine values and potential ranges of the critical quality attributes (CQAs) of the product and the critical material attributes (CMAs) of the materials. Students will also be able to determine which parameters would benefit from a Design of Experiments (DoE) approach for their optimization and construct a strategy for experimental planning and data analysis.",
+    "Use a quality risk assessment approach to perform a critical assessment to determine the Critical Process Parameters (CPPs) that would need to be monitored and controlled."
+   ],
    "careers": []
   },
   "blocks": [
@@ -384,5 +391,96 @@
    "PLNT SC 726 OR PLNT SC 727 recorded as one entry with alternative."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=40",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "BIOMANUFACTURING",
+   "printed_award": "Bachelor of Science (BS)",
+   "printed_control_number": "46459",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.40 BIOMANUFACTURING – Bachelor of Science (BS)"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and critically analyze two viable options for a biomanufacturing process. The critical analysis will include the technical, financial, and environmental impact of the two options as well as the identification of the benefits and disadvantages of each.",
+    "lines": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Produce a professional report and presentation representing their opinion regarding the advantages of selecting a specific biomanufacturing process.",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate the skills needed to conduct an investigation and analysis of an Out of Specification (OOS) deviation that occurred during a production step in the manufacturing of a pharmaceutical protein. The student will be able to determine the impact of the OOS deviation on the batch of protein.",
+    "lines": [
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Produce a written Corrective Action Preventive Action report in a format standard to the industry. The report will include evidence to justify their conclusions and action plans.",
+    "lines": [
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate the ability to apply Quality by Design (QbD) principles (understanding of the product, the process, and the process control) as adopted by the U.S. Food and Drug Administration (FDA) to design a robust, stable, and controlled manufacturing process for a protein pharmaceutical that can be carried out under current Good Manufacturing Practices (cGMPs). This includes the ability to predetermine values and potential ranges of the critical quality attributes (CQAs) of the product and the critical material attributes (CMAs) of the materials. Students will also be able to determine which parameters would benefit from a Design of Experiments (DoE) approach for their optimization and construct a strategy for experimental planning and data analysis.",
+    "lines": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Use a quality risk assessment approach to perform a critical assessment to determine the Critical Process Parameters (CPPs) that would need to be monitored and controlled.",
+    "lines": [
+     34,
+     35,
+     36
+    ]
+   }
+  ]
+ }
 }

@@ -144,7 +144,15 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness."
+   ],
    "careers": []
   },
   "blocks": [
@@ -657,5 +665,80 @@
   "CIS92",
   "HEOC11"
  ],
- "source_coverage": 0.797
+ "source_coverage": 0.797,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_shasta_20261227",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_set_of_the_program",
+  "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page",
+  "source": {
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=39",
+   "heading": "GENERAL STUDIES DEGREE LEARNING OUTCOMES:",
+   "printed_title": "Office and Computer Technologies",
+   "printed_award": "ASSOCIATE OF SCIENCE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/shasta.json",
+   "key": "p.39 Office and Computer Technologies – ASSOCIATE OF SCIENCE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critical Thinking: Critical thinking is the ability to comprehend, communicate, or engage in problem-solving or strategy-building techniques.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Information Competency: Information competency is the ability to find, evaluate, use and communicate information in all its various formats.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Effective Communication: Effective communication is the ability to effectively use written, oral and nonverbal communication.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Quantitative Reasoning: Quantitative reasoning is the ability to use appropriate mathematical methods.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Self-Efficacy: Self-efficacy is the confidence and ability to perform the courses of action required to effectively meet personal, social, academic and professional goals.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Workplace Skills: Workplace skills provide the ability to perform effectively at work.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Community and Global Awareness: Community and global awareness includes an understanding of community and global issues and cross-cultural awareness.",
+    "lines": [
+     10,
+     11
+    ]
+   }
+  ]
+ }
 }

@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Utilize Microsoft Windows and Office applications to enhance productivity, streamline tasks, and effectively manage data, communications, and projects.",
+    "Produce spreadsheets to demonstrate and analyze business solutions.",
+    "Share your thoughts and ideas by producing a PowerPoint presentation."
+   ],
    "careers": []
   },
   "blocks": [
@@ -202,5 +206,49 @@
    "The description text is cut off at the end ('PowerPoin'); no program learning outcomes or careers appear in the supplied text."
   ]
  },
- "extracted_run": "39691376155"
+ "extracted_run": "39691376155",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_imperial_valley_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8641",
+   "heading": "Learning Outcome(s):",
+   "printed_title": "MICROSOFT OFFICE & WINDOWS",
+   "printed_award": "CERTIFICATE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/imperial_valley.json",
+   "key": "MICROSOFT OFFICE & WINDOWS – CERTIFICATE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Utilize Microsoft Windows and Office applications to enhance productivity, streamline tasks, and effectively manage data, communications, and projects.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Produce spreadsheets to demonstrate and analyze business solutions.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Share your thoughts and ideas by producing a PowerPoint presentation.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

@@ -149,7 +149,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate college-level skills in written English, oral communications, math, and critical thinking;",
+    "Demonstrate a basic grasp of the disciplines most commonly taught in elementary schools in California, including physical science, biology, art, literature in a cultural or geographic context, world geography, United States history, and United States government; and",
+    "Demonstrate a basic grasp of child growth and development."
+   ],
    "careers": []
   },
   "blocks": [
@@ -433,5 +437,54 @@
    "The 60-unit sentence is the generic ADT requirement, not recorded as a degree total."
   ]
  },
- "extracted_run": "39006464249"
+ "extracted_run": "39006464249",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_rosa_junior_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Elementary Teacher Education: Integrated Programs",
+  "source": {
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=145",
+   "heading": "Program Student Learning Outcomes",
+   "printed_title": "Elementary Teacher Education: Integrated Programs",
+   "printed_award": "AA-T",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/santa_rosa_junior.json",
+   "key": "p.145 Elementary Teacher Education: Integrated Programs – AA-T"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate college-level skills in written English, oral communications, math, and critical thinking;",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate a basic grasp of the disciplines most commonly taught in elementary schools in California, including physical science, biology, art, literature in a cultural or geographic context, world geography, United States history, and United States government; and",
+    "lines": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate a basic grasp of child growth and development.",
+    "lines": [
+     8
+    ]
+   }
+  ]
+ }
 }

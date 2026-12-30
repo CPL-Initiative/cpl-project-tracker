@@ -148,7 +148,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Understand the interdisciplinary nature of criminal justice issues in law enforcement, courts, and corrections.",
+    "Effectively communicate key terms, concepts, and theories in criminal justice.",
+    "Reflect critically on criminal justice policy and its relationship in society."
+   ],
    "careers": [
     "law enforcement",
     "probation",
@@ -256,5 +260,49 @@
    "No program learning outcomes are printed in the text."
   ]
  },
- "extracted_run": "38843474519"
+ "extracted_run": "38843474519",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_allan_hancock_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31154",
+   "heading": "The graduate of the Associate in Science for Transfer in Administration of Justice will:",
+   "printed_title": "Administration of Justice",
+   "printed_award": "Associate in Science for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/allan_hancock.json",
+   "key": "Administration of Justice – Associate in Science for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Understand the interdisciplinary nature of criminal justice issues in law enforcement, courts, and corrections.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Effectively communicate key terms, concepts, and theories in criminal justice.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Reflect critically on criminal justice policy and its relationship in society.",
+    "lines": [
+     4
+    ]
+   }
+  ]
+ }
 }

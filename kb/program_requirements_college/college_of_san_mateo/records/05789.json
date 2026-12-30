@@ -126,7 +126,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to apply the Laws of Physics to real-world problems.",
+    "Students will be able to collect and analyze data to verify physical principles.",
+    "Students will be prepared for upper division course at a 4-year college."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -293,5 +297,49 @@
   "parser_notes": [],
   "found_in_catalog_after_all": true,
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Physics",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "Physics – Associate in Science Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to apply the Laws of Physics to real-world problems.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to collect and analyze data to verify physical principles.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be prepared for upper division course at a 4-year college.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

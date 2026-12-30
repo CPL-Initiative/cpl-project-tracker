@@ -146,7 +146,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Analyze the causes of fire, determine extinguishing agents and methods of extinguishment, differentiate the stages of fire, and compare methods of heat transfer.",
+    "Identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and firefighter health and safety.",
+    "Describe fire behavior and how urban interface and climate changes impact fire seasons."
+   ],
    "careers": [
     "fire prevention and protection",
     "firefighter",
@@ -345,5 +349,52 @@
    "The page also lists a Certificate of Achievement in Fire Science, but its section is not included in the text; only the A.S. section was read."
   ]
  },
- "extracted_run": "39006339282"
+ "extracted_run": "39006339282",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_mendocino_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=158",
+   "heading": "Program Level Student Learning Outcomes:",
+   "printed_title": "FIRE SCIENCE",
+   "printed_award": "ASSOCIATE OF SCIENCE",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/mendocino.json",
+   "key": "p.158 FIRE SCIENCE – ASSOCIATE OF SCIENCE"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Analyze the causes of fire, determine extinguishing agents and methods of extinguishment, differentiate the stages of fire, and compare methods of heat transfer.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and firefighter health and safety.",
+    "lines": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe fire behavior and how urban interface and climate changes impact fire seasons.",
+    "lines": [
+     7
+    ]
+   }
+  ]
+ }
 }

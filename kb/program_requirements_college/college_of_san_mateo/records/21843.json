@@ -97,7 +97,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Critically analyze business management concepts and principles as applied to a business situation",
+    "Explain the role of human resources in an organization",
+    "Apply leadership and team building theories in the workplace"
+   ],
    "careers": []
   },
   "blocks": [
@@ -187,5 +191,50 @@
   "staged_sha256": "7c2091dee77a817f34f64dcaea5993f0af2f161ba79cc0bb2385a6aee95af018",
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "catalog match confidence 70 (one title contains the other (Business Management vs Management))"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Management",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/management-ca.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Management",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "Management – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Critically analyze business management concepts and principles as applied to a business situation",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain the role of human resources in an organization",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply leadership and team building theories in the workplace",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

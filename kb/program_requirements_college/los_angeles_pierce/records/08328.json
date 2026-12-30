@@ -133,7 +133,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Articulate foundational knowledge of the history of art, inclusive of methods, media and cultural context.",
+    "Demonstrate functional levels of drawing skills with varied media and subjects.",
+    "Demonstrate a working vocabulary articulating concepts as they relate to studio applications.",
+    "Demonstrate functional levels of painting.",
+    "Demonstrate an understanding of two- and/or three-dimensional design concepts, vocabulary, materials and processes through the construction of two- and/or three-dimensional objects or images."
+   ],
    "careers": []
   },
   "blocks": [
@@ -314,5 +320,68 @@
    "ARTH C1100 and ARTH C1200 are not in the closed list and are marked as catalog additions; they appear to replace ART 101 and ART 102."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=85",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "GRAPHIC DESIGN",
+   "printed_award": "Associate of Arts Degree",
+   "printed_control_number": "08328",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.85 GRAPHIC DESIGN – Associate of Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Articulate foundational knowledge of the history of art, inclusive of methods, media and cultural context.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate functional levels of drawing skills with varied media and subjects.",
+    "lines": [
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate a working vocabulary articulating concepts as they relate to studio applications.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate functional levels of painting.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate an understanding of two- and/or three-dimensional design concepts, vocabulary, materials and processes through the construction of two- and/or three-dimensional objects or images.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   }
+  ]
+ }
 }

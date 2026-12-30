@@ -92,7 +92,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize crime elements, classifications and associated concepts relating to criminal law, property crimes, crimes against persons, general crime statues, crimes against children, sex crimes, juvenile law, alcohol and controlled substances, domestic violence, crimes against the justice system, and weapons violations.",
+    "Discuss the principles and procedures of the criminal justice system as they relate to constitutional rights, juvenile law, laws of arrest, search and seizure, presentation of evidence, management of crime scenes and the collection of evidence, use of force, and custody.",
+    "Demonstrate effective communication (verbal, non-verbal, and written) for composing investigative reports, testifying in court, requesting information, and interactions with peers, superiors and the community.",
+    "Demonstrate the prescribed competencies for psychomotor skills, including vehicle operations, arrest and control techniques, first aid/CPR, Firearms and Chemical Agents, as determined by the Commission on Peace Officer Standards and Training (POST).",
+    "Demonstrate the appropriate physical conditioning and lifestyle choices required for a career in law enforcement."
+   ],
    "careers": []
   },
   "blocks": [
@@ -146,5 +152,64 @@
   },
   "staged_sha256": "47199edfedc98c7d3d7592613433de35bd5bbd862b2a801f6ca77d2bd6e5b2e5",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 80,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_spelled",
+  "why": "the page says Basic Police Academy (AJPS)",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/basic-police-academy-ajps-ca.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Basic Police Academy (AJPS)",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "Basic Police Academy (AJPS) – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize crime elements, classifications and associated concepts relating to criminal law, property crimes, crimes against persons, general crime statues, crimes against children, sex crimes, juvenile law, alcohol and controlled substances, domestic violence, crimes against the justice system, and weapons violations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Discuss the principles and procedures of the criminal justice system as they relate to constitutional rights, juvenile law, laws of arrest, search and seizure, presentation of evidence, management of crime scenes and the collection of evidence, use of force, and custody.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate effective communication (verbal, non-verbal, and written) for composing investigative reports, testifying in court, requesting information, and interactions with peers, superiors and the community.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate the prescribed competencies for psychomotor skills, including vehicle operations, arrest and control techniques, first aid/CPR, Firearms and Chemical Agents, as determined by the Commission on Peace Officer Standards and Training (POST).",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate the appropriate physical conditioning and lifestyle choices required for a career in law enforcement.",
+    "lines": [
+     7
+    ]
+   }
+  ]
  }
 }

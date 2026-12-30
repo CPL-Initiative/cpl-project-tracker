@@ -133,7 +133,9 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Upon completion of this program, the student will be able to develop communication, critical thinking, and intellectual skills that effectively prepare them for lifelong learning and advanced study in a wide range of majors at the university level."
+   ],
    "careers": []
   },
   "blocks": [
@@ -538,6 +540,36 @@
   "why_below_80": "units check is incomplete; the record does not cover every course on the state course list",
   "filed_changes": [
    "7 bare alternative codes written as objects"
+  ]
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_miracosta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.miracosta.edu/disciplines/addendumbusinesstechnology/",
+   "heading": "Program Student Learning Outcome",
+   "printed_title": "Liberal Arts: Business and Technology",
+   "printed_award": "Associate in Arts Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/miracosta.json",
+   "key": "Liberal Arts: Business and Technology – Associate in Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Upon completion of this program, the student will be able to develop communication, critical thinking, and intellectual skills that effectively prepare them for lifelong learning and advanced study in a wide range of majors at the university level.",
+    "lines": [
+     2
+    ]
+   }
   ]
  }
 }

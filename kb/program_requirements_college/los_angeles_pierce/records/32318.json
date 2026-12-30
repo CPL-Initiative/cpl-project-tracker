@@ -136,7 +136,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Create, modify, and analyze models, assemblies, and drawings using 2D and 3D CAD software.",
+    "Evaluate and apply knowledge of the engineering design process, manufacturing processes, and materials to design and/or manufacturing projects.",
+    "Apply and interpret dimensioning and tolerancing in accordance with industry standards.",
+    "Collaborate and communicate effectively as members of a project team.",
+    "Demonstrate proficiency in the use of computer software to control machine tools.",
+    "Apply skills and knowledge in one or more of the following fields to engineering design: GIS, Architecture, Welding, and/or Electronics."
+   ],
    "careers": []
   },
   "blocks": [
@@ -317,5 +324,78 @@
   ],
   "notes": []
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=150",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "ENGINEERING GRAPHICS AND DESIGN TECHNOLOGY",
+   "printed_award": "Associate of Science Degree",
+   "printed_control_number": "32318",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.150 ENGINEERING GRAPHICS AND DESIGN TECHNOLOGY – Associate of Science Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Create, modify, and analyze models, assemblies, and drawings using 2D and 3D CAD software.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate and apply knowledge of the engineering design process, manufacturing processes, and materials to design and/or manufacturing projects.",
+    "lines": [
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Apply and interpret dimensioning and tolerancing in accordance with industry standards.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Collaborate and communicate effectively as members of a project team.",
+    "lines": [
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Demonstrate proficiency in the use of computer software to control machine tools.",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Apply skills and knowledge in one or more of the following fields to engineering design: GIS, Architecture, Welding, and/or Electronics.",
+    "lines": [
+     14,
+     15,
+     16
+    ]
+   }
+  ]
+ }
 }
