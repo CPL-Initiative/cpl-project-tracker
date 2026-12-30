@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 761 (Dec 30, 10:56Z)
+
+- **#5854 merged 10:55:07Z** (COBIx 10:53:58Z, *No blockers on f8f3c30c98*). Job `b3ji6d5xn` (`$S/door/after_held3.sh`) loads its three programs (Hartnell 10:56Z done, MiraCosta next), then one display step; then one line to Sam.
+- **#5855 (round 20) is being joined with `main` in worktree `plan`, the merge not yet committed:** five conflicts settled by `$S/join20.py` (both batches stand: `MISSING_20` and `HELD_3`; the rounds' check takes main's half on named gaps and this round's half on a retired certificate at a held college); ladders and local subject recommendations rebuilt; the page file builds in job `b9gcm1jte` (log `$S/page20.log`). **Next:** `git add` the five files, the page file and any rebuilt status file; run `tests/catalog_check_round_s880_test.py`, `catalog_check_round_test.py`, `missing_records_s880v_test.py`, `missing_records_s880p_test.py`, `missing_records_s880t_test.py`, `program_requirements_hand_filed_s811_test.py`, `no_hard_gates_guard_test.py`, `program_requirements_named_gaps_s703_test.py`; commit, push once, `ready_for_review`, `$S/ready2.sh 5855 <sha>`; an `after20.sh` from `after19.sh` (five colleges, Grossmont's reread `force=20261230` between the loads and the display, as in `after18.sh`).
+- COBIx's two optional ideas on #5854: one shared list of award words for `_AWARD_AHEAD`; a short flag on 15183 (*the state's list is older than the catalog*).
+
 ## NEWEST STATE, 760 (Dec 30, 10:48Z)
 
 - **#5854 is with COBIx:** its helper `aced2d20c7c3a3a65` reported (nothing refused, no fault named); Ready line posted (comment 8218342338). Load after the merge: `college="Hartnell College" only=31590`, `college="MiraCosta College" only=15183,22006`, then one display step. Then join `main` into #5855, build the page file, *ready*.
