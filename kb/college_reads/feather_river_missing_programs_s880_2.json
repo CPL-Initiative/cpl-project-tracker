@@ -1,0 +1,34 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Feather River College's 10 active programs with no catalog record (live list 2026-12-30 03:32 UTC), second read. *Degrees and Certificates* (1464) holds one list without a title (1466) of 84 entries. This read prints that list with every entry's number, so each program is looked for by its title, and the next plan reads the entries it names. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Feather River College",
+ "outside_hosts": {
+  "curriqunet.com": "Feather River College (frc.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+   "why": "the list of degrees and certificates, every entry with its number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1461",
+   "why": "General Education Patterns: its two entries",
+   "capture_view": true
+  }
+ ]
+}
