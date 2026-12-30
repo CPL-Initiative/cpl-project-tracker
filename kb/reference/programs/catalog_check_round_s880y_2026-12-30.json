@@ -2,10 +2,10 @@
  "round": "catalog-check-s880y-2026-12-30",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5), Foothill College (5), Madera College (5), Moreno Valley College (5) and American River College (4) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5), Foothill College (5), Madera College (5), Moreno Valley College (5), American River College (4) and Compton College (4) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
-  "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
   "c": "Not in the college's current catalog.",
   "d": "Could not be read (why says what stood in the way). No program here."
  },
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them. Moreno Valley College prints Fire Service Leadership and the modular peace officer academy each as a degree and a certificate in one entry; one of each pair had a record and the other gets it here. Its two older general education certificates, CSU General Education and IGETC, are retired for Cal-GETC. American River College's catalog prints Music, Social Science and the Cal-GETC certificate, each with a section of its own. The modular police academy's three courses print as courses of the Regional Public Safety Training Center, and no certificate holds them.",
+ "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them. Moreno Valley College prints Fire Service Leadership and the modular peace officer academy each as a degree and a certificate in one entry; one of each pair had a record and the other gets it here. Its two older general education certificates, CSU General Education and IGETC, are retired for Cal-GETC. American River College's catalog prints Music, Social Science and the Cal-GETC certificate, each with a section of its own. The modular police academy's three courses print as courses of the Regional Public Safety Training Center, and no certificate holds them. Compton College's catalog prints Automotive Technology, Cosmetology and Physical Science as associate degrees, each under its own heading with its outcomes. Of mathematics it prints the newer transfer degree alone, Mathematics 2.0.",
  "colleges": {
   "Coalinga College": {
    "slug": "coalinga",
@@ -56,6 +56,12 @@
    "programs": 4,
    "catalog": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
    "index_read": "the catalog's list of 413 degrees and certificates (PDF pp.108-119), the sections of the three programs it prints, and the sections of Administration of Justice and the Regional Public Safety Training Center, in the college's catalog PDF of 999 pages. The college's host answers the page reader with 404, so the read used the copy filed by hand"
+  },
+  "Compton College": {
+   "slug": "compton",
+   "programs": 4,
+   "catalog": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf",
+   "index_read": "the college's catalog PDF of 262 pages: its table of degrees and certificates (PDF pp.70-72), its list of 47 degrees open to financial aid (PDF p.16), and the sections of the three degrees it prints and of Mathematics 2.0. The catalog names no addendum"
   }
  },
  "reads": [
@@ -508,26 +514,36 @@
    "sha256": "acbbaa39569e9fc7",
    "pages": 999,
    "how": "The whole 2026-27 catalog as one PDF, 999 pages, its publication date printed as January 1, 2027, from the copy filed by hand on December 25, 2026. An edition the college may have made since was not read."
+  },
+  {
+   "run": "52757309657",
+   "plan": "kb/college_reads/compton_missing_programs_s880.json",
+   "college": "Compton College",
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf",
+   "sha256": "11c642311d6ec1ff",
+   "pages": 262,
+   "how": "The whole 2026-2027 catalog as one PDF, 262 pages. The reader printed 245 of them and left out 17 that name none of its search words."
   }
  ],
  "totals": {
-  "programs": 29,
+  "programs": 33,
   "answers": {
-   "a": 24,
+   "a": 27,
+   "b": 1,
    "c": 5
   },
   "verdicts": {
    "CLOSE": 2,
-   "EXACT": 22,
-   "NOT LISTED": 3,
+   "EXACT": 25,
+   "NOT LISTED": 4,
    "RETIRED": 2
   },
   "letters": {
-   "D": 3,
+   "D": 4,
    "R": 2,
-   "none": 24
+   "none": 27
   },
-  "records_filed": 24,
+  "records_filed": 27,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -628,6 +644,24 @@
      "D": 1,
      "R": 1,
      "none": 2
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Compton College": {
+    "programs": 4,
+    "answers": {
+     "a": 3,
+     "b": 1
+    },
+    "verdicts": {
+     "EXACT": 3,
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1,
+     "none": 3
     },
     "records_filed": 3,
     "held_by_ruling": 0,
@@ -1800,6 +1834,193 @@
     "file": "kb/program_requirements_college/american_river/records/44845.json",
     "confidence": 80
    }
+  },
+  {
+   "college": "Compton College",
+   "slug": "compton",
+   "cn": "37970",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=16",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    }
+   ],
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
+   "evidence": "The catalog names 'Automotive Technology AS' in its table of degrees and certificates (PDF p.70) and in its list of 47 degrees open to financial aid (PDF p.16). Its section, headed 'AUTOMOTIVE TECHNOLOGY', stands on PDF p.76: 'Program Requirements for A.S. Degree', 10 courses, 36-40 units and 3 outcomes. It prints 10 of the 11 active courses the state lists, all but WELD 105.",
+   "state_courses": {
+    "listed": 17,
+    "active": 11
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/compton/records/37970.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Compton College",
+   "slug": "compton",
+   "cn": "38172",
+   "title": "Cosmetology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=16",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=70",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    }
+   ],
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
+   "evidence": "The catalog names 'Cosmetology AS' in its table of degrees and certificates (PDF p.70) and in its list of 47 degrees open to financial aid (PDF p.16). Its section, headed 'COSMETOLOGY', stands on PDF p.85: 'Program Requirements for A.S. Degree', 5 courses, 32 units and 3 outcomes. It prints all 4 active courses the state lists.",
+   "state_courses": {
+    "listed": 5,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/compton/records/38172.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Compton College",
+   "slug": "compton",
+   "cn": "38175",
+   "title": "Physical Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=16",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=107",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=108",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    }
+   ],
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=107",
+   "evidence": "The catalog names 'Physical Science AS' in its table of degrees and certificates (PDF p.72) and in its list of 47 degrees open to financial aid (PDF p.16). Its section, headed 'PHYSICAL SCIENCE', stands on PDF pp.107-108: 'Program Requirements for A.S. Degree', 22 courses, 18-22 units and 3 outcomes. It prints 22 of the 23 active courses the state lists, all but PHYS 252.",
+   "state_courses": {
+    "listed": 30,
+    "active": 23
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/compton/records/38175.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Compton College",
+   "slug": "compton",
+   "cn": "38312",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=16",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=72",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=102",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    }
+   ],
+   "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=102",
+   "evidence": "The catalog's table of degrees and certificates (PDF p.72) and its list of 47 degrees open to financial aid (PDF p.16) name one transfer degree in mathematics, 'Mathematics 2.0 AS-T', and no 'Mathematics' as an A.S.-T Degree. Its section, headed 'MATHEMATICS 2.0' (PDF p.102), prints 24-25 units. That is the newer version, 46580, which holds its own record; it prints 4 of the 9 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657",
+   "printed_under": [
+    {
+     "cn": "46580",
+     "title": "Mathematics 2.0",
+     "award": "A.S.-T",
+     "page": {
+      "page": 102
+     }
+    }
+   ]
   }
  ]
 }

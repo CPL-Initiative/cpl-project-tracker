@@ -1,0 +1,214 @@
+{
+ "college": "Compton College",
+ "control_number": "38172",
+ "shape": "degree",
+ "title": "Cosmetology",
+ "award": "A.S. Degree",
+ "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 4,
+   "listed": 4,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "COSM101"
+   ],
+   "flagged": [
+    "COSM101"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    32.0,
+    32.0
+   ],
+   "stated": [
+    32.0,
+    32.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "COSMETOLOGY",
+   "measure": "units",
+   "total_units": {
+    "min": 32,
+    "max": 32
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Licensure Exam: pass the written portion of the California State Board of Barbering and Cosmetology cosmetologist license exam with a score of 70% or higher.",
+    "Cosmetology Practicum: perform a permanent wave procedure on a mannequin, following manufacturer’s directions for applying the waving solution and neutralizer",
+    "Advanced Cosmetology: perform three unique haircuts requested by salon owners as part of the interview/hiring process."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "COSM 101",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Introduction to Cosmetology",
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "COSM 101",
+      "units": 16,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "COSM 104/105",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Introduction to Cosmetology",
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "COSM 104",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COSM 105",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Program Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "COSM 110",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COSM 112",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The first line is a choice: COSM 101, 16 units, or COSM 104 and 105 together, 16 units. The section prints the pair's units as one figure, and each course's own description prints 8 (PDF p.162).",
+   "The outcomes print once for the program, for the 'degree or certificate program'.",
+   "A note above the outcomes says that students who do not complete at least 1000 hours with these courses take additional classes to apply for the state board's written examination. Those classes are not required for the degree.",
+   "The section prints no degree total and names no general education pattern."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_23",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
+  "retrieved": "2026-12-30 13:19 to 13:26 UTC",
+  "match_confidence": 95,
+  "match_why": "the section is headed COSMETOLOGY, the state's title, and prints 'Program Requirements for A.S. Degree'; all 4 active courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-23-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "4239947d35bd8caa83c5fa613541bbc222bf715db8a2b581564f773201d82f26",
+  "parser_notes": [
+   "the program's own section, PDF p.85; 3 lists, 5 course rows, 3 outcomes"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}

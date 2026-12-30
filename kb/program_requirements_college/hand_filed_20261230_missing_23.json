@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 24,
- "public": 21,
+ "records": 27,
+ "public": 24,
  "not_public": 3,
  "refused": [],
- "with_outcomes": 21,
+ "with_outcomes": 24,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_23';",
  "colleges": {
   "american_river": {
@@ -127,6 +127,47 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Coalinga College\" -f only=19021,20332,20333,20334,45288"
+  },
+  "compton": {
+   "college": "Compton College",
+   "records": [
+    {
+     "control_number": "37970",
+     "title": "Automotive Technology",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
+     "outcomes": 3,
+     "sha256": "a5c780fb7ea8947a2e707035a6f537e04e825e7cd28634586fe5e197d5592c72"
+    },
+    {
+     "control_number": "38172",
+     "title": "Cosmetology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
+     "outcomes": 3,
+     "sha256": "6306433042a2bb712ed705f06b3927afa8a5d7423adf5bbc5bec044fbb46c399"
+    },
+    {
+     "control_number": "38175",
+     "title": "Physical Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=107",
+     "outcomes": 3,
+     "sha256": "6840bab2962ce62b15261677b42f55226da5b0306de5f2381dbf16631edb724c"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Compton College\" -f only=37970,38172,38175"
   },
   "de_anza": {
    "college": "De Anza College",
@@ -358,6 +399,6 @@
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Moreno Valley College\" -f only=30139,37431,38874"
   }
  },
- "at_or_over_public_line": 21,
+ "at_or_over_public_line": 24,
  "held_from_public_by_flag": 0
 }
