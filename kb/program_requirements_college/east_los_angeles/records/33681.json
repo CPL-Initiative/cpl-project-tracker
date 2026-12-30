@@ -4,131 +4,67 @@
  "shape": "adt",
  "title": "Mathematics",
  "award": "A.S. T Degree",
- "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=263",
+ "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=265",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9816,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9816,
-    "output_tokens": 2054,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2054,
-  "output_tokens_details": {
-   "thinking_tokens": 625
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.08034,
- "ms": 17348,
- "seconds": 18.1,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 5,
+   "placed": 0,
    "listed": 7,
-   "share": 0.714,
+   "share": 0.0,
    "missing": [
+    "MATH261",
+    "MATH262",
+    "MATH263",
+    "MATH270",
+    "MATH275",
     "STATC1000",
     "STATC1000E"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "MATH261",
+    "MATH262",
+    "MATH263",
+    "MATH270",
+    "MATH275",
+    "STATC1000",
+    "STATC1000E"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 10,
-   "codes": [
-    "CS111",
-    "CS113",
-    "CS116",
-    "CS119",
-    "CS136",
-    "CS216",
-    "ENGGEN122",
-    "MATH173",
-    "MATH261S",
-    "PHYSICS101"
-   ],
-   "flagged": [
-    "CS111",
-    "CS113",
-    "CS116",
-    "CS119",
-    "CS136",
-    "CS216",
-    "ENGGEN122",
-    "MATH173",
-    "MATH261S",
-    "PHYSICS101"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    24.0,
-    26.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    24.0,
-    26.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     58.0,
-     60.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "within": true
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 6,
+   "program": 0,
    "courses": 0,
-   "count": 6,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -138,204 +74,66 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Associate in Science in Mathematics 2.0 for Transfer (Academic Plan E046343H)",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 24,
-    "max": 26
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Compose a program.",
-    "Solve a problem requiring derivatives.",
-    "Solve a problem requiring integration.",
-    "Apply mathematical concepts to proofs, definitions and problem solving.",
-    "Find and graph a function.",
-    "Apply mathematical and scientific principles to areas of sciences."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 21,
-     "max": 21
-    },
-    "courses": [
-     {
-      "code": "MATH 261",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "MATH 261S",
-        "units": 5,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 262",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 263",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 275",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 270",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "LIST A: SELECT ONE OF THE FOLLOWING COURSES",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 5
-    },
-    "courses": [
-     {
-      "code": "CS 113",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS 116",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS 111",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS 119",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS 136",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS 216",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENG GEN 122",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH 173",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHYSICS 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "STAT C1000",
-    "why": "named only in the A.A. and A.S. sections, not in the A.S.-T section"
-   },
-   {
-    "code": "STAT C1000E",
-    "why": "named only in the A.A. and A.S. sections, not in the A.S.-T section"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The page prints Mathematics A.A., Mathematics A.S., and the A.S.-T (Mathematics 2.0 for Transfer); only the A.S.-T section was read.",
-   "ge_units 34 comes from the general ADT requirement text on the page ('Cal-GETC ... 34 semester/45 quarter units'); the 'Cal-GETC GE Pattern' line itself prints no units.",
-   "Degree total 60 printed as 'Total ... 60'; the page says students must complete 60 transferable units but prints no explicit electives line, so electives_fill_degree left false.",
-   "Outcomes list is similar to (but ordered differently from) the A.A./A.S. lists; the A.S.-T section prints its own list, recorded as printed.",
-   "The A.S.-T description names no careers; career fields mentioned in the A.A./A.S. descriptions were not used.",
-   "Note in catalog: this ADT replaces the previous ADT in Mathematics for Transfer; students with prior catalog rights follow earlier catalog."
+   "The 2026-27 catalog prints Mathematics 2.0 in its place.",
+   "The Mathematics Department's section prints one degree for transfer, 'Associate in Science in Mathematics 2.0 for Transfer (Academic Plan E046343H)', which is 46343 and holds its own record (PDF p.265). It says that 'this new ADT degree replaces the previous ADT in Mathematics for Transfer', and sends students with rights to an earlier catalog to that catalog. It prints 5 of the 8 courses the state lists for this one. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "44475516022",
  "catalog_year": "2026-2027",
- "source_sha": "914b6dc9317d1ffe",
- "source_codes": [
-  "MATH261",
-  "MATH262",
-  "MATH263",
-  "MATH270",
-  "MATH275",
-  "STATC1000",
-  "STATC1000E"
- ],
- "source_coverage": 1.0
+ "extracted_run": "52501160566",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=265",
+  "retrieved": "2026-12-29 02:28-02:43 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "c1d6173ba3db70bb4a2da2a1b1fd9b5496ac173eaee3c71a75b5404a91c6e4d6",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (7 listed)"
+ }
 }

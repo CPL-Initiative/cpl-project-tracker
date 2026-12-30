@@ -111,7 +111,8 @@ def spoiled(record):
     yield "a course left out", a(lambda r: r["blocks"][first]["courses"].pop(0))
     yield "a course the page does not print", a(lambda r: r["blocks"][first]["courses"].append(
         {"code": "ZZZ 901", "units": None, "units_max": None, "alternatives": [], "catalog_addition": True}))
-    yield "two courses changed about", a(lambda r: r["blocks"][first]["courses"].insert(0, r["blocks"][first]["courses"].pop()))
+    two = next((i for i, b in enumerate(record["blocks"]) if len(b["courses"]) > 1), first)
+    yield "two courses changed about", a(lambda r: r["blocks"][two]["courses"].insert(0, r["blocks"][two]["courses"].pop()))
     yield "a course's units", a(lambda r: r["blocks"][first]["courses"][0].update(units=97))
     yield "the total", a(lambda r: r["program"]["total_units"].update(max=981.5))
     yield "a word of an outcome", a(lambda r: r["program"]["outcomes"].__setitem__(0, r["program"]["outcomes"][0] + " always"))

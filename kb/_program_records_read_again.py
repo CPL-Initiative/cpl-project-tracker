@@ -39,6 +39,16 @@ verdict in its manifest:
                    (kb/reference/programs/wrong_page_round_s880_2026-12-29.json); the round's letter is then its bar and its
                    one flag (catalog_absent, kb/_program_confidence_bar.py). The program stays Active.
 
+THE THIRD BATCH, reread_20261230_wrong_page_2 (apply DIR --batch reread_20261230_wrong_page_2). The rule of the second round
+(names_another, kb/_program_confidence_bar.py) named 65 more records whose page heading is the exact title of another program
+of the college, and the rounds before it left 16 suspects. Each of the 81 has one verdict in its manifest: right, filed and
+not_in_catalog as above, and
+  closed           the college's catalog is closed to the page reader, so the record stays as it is until a person looks.
+About half are older transfer degrees whose page now prints the newer version, Mathematics beside Mathematics 2.0. Where the
+college's own list prints only the newer one, the older program is not in the current catalog: its record holds no course and
+its first note says so in one sentence, "The 2026-27 catalog prints Mathematics 2.0 in its place."
+(kb/reference/programs/wrong_page_round_s880b_2026-12-30.json).
+
 THE LIVE ROWS. This script reads and writes files only: no network, no database. Each college's row in the manifest has
 the one line that puts its records in place, for the session that holds the go:
     gh workflow run program-requirements-college.yml -f step=reread -f college="<college>" -f force=<run>
@@ -54,7 +64,8 @@ receipt of the re-read or the load.
 
     python3 kb/_program_records_read_again.py apply DIR [--batch BATCH]   # file the staged records, write the manifest
     python3 kb/_program_records_read_again.py --check     # each record on file is the one its batch's manifest names
-Guards: tests/program_records_read_again_test.py, and tests/program_records_wrong_page_test.py for the second batch.
+Guards: tests/program_records_read_again_test.py, tests/program_records_wrong_page_test.py for the second batch, and
+tests/program_records_wrong_page_2_test.py for the third.
 """
 from __future__ import annotations
 
@@ -88,6 +99,7 @@ WAS = {"no_course": "the live record holds no course", "another_program": "the l
        "no_live_record": "the program has no live record, and the read on file for it holds no course"}
 WHAT = "New catalog reads in place of program records that held no course, or another program's courses"
 WRONG_PAGE = "reread_20261229_wrong_page_1"
+WRONG_PAGE_2 = "reread_20261230_wrong_page_2"
 # Each batch's own words. The first keeps its names, which its test and the scripts that read its manifest use.
 BATCHES = {
     BATCH: {"what": WHAT, "handoff": HANDOFF, "verdicts": VERDICTS, "was": WAS},
@@ -105,6 +117,20 @@ BATCHES = {
                 "another_page": "the record names another program's page and holds no course",
                 "broken_letters": "the record is the program's own, with letters its PDF's font broke",
                 "live_row_alone": "the live record holds one long list of courses, and the repository holds no file of it",
+                "own_page": "the record holds its own page"},
+    },
+    WRONG_PAGE_2: {
+        "what": "One verdict for each of 81 program records whose page is, or may be, another program's, and a new record where one was",
+        "handoff": {"branch": "claude/wrong-page-records-2-s880", "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+                    "filed_by": "S880, 2026-12-30"},
+        "verdicts": {
+            "right": "the record is the program's own, and it stays as it is",
+            "filed": "the current catalog prints the program, and the new record stands in the old one's place",
+            "not_in_catalog": "the current catalog prints no such program: the new record holds no course, and its round says why",
+            "closed": "the catalog is closed to the page reader, so the record stays as it is until a person looks",
+        },
+        "was": {"another_program": "the record holds another program's courses",
+                "another_page": "the record names another program's page and holds no course",
                 "own_page": "the record holds its own page"},
     },
 }
@@ -226,7 +252,7 @@ def apply(src: str, dest: str = COLLEGE_DIR, log=print, batch: str = BATCH) -> d
             if gone:
                 raise ValueError("%s %s: the earlier record's %r would be lost" % (slug, cn, gone[:3]))
             emptied = v["verdict"] == "not_in_catalog"
-            if emptied != (not s["record"]["blocks"]) and batch == WRONG_PAGE:
+            if emptied != (not s["record"]["blocks"]) and batch != BATCH:
                 raise ValueError("%s %s: %s, and its record holds %d lists" % (slug, cn, v["verdict"], len(s["record"]["blocks"])))
             if emptied and not (held(s) == {"courses": 0, "outcomes": [], "careers": []} and absent_from_catalog(slug, s)):
                 raise ValueError("%s %s: no round finds the program absent from the catalog, so its record is not emptied" % (slug, cn))

@@ -272,14 +272,17 @@ check(energy["rule"] == "public_view_own_number" and len(energy["added"]) == 2 a
 # Rio Hondo: the title and the award both have to be the record's.
 rio = json.loads(read(A.receipt_path("rio_hondo")))
 rio_recs, rio_rows = A.records("rio_hondo"), {r["key"]: r for r in A.printed("rio_hondo")["programs"]}
-wrong = []
+wrong, bare = [], {r["control_number"] for r in rio["rows"] if gave_back("rio_hondo", r["control_number"])}
 for r in rio["rows"]:
+    if r["control_number"] in bare:             # a later read took the other program's page off it, so it has no section left
+        continue
     head = A.RH_HEADING.match(A.squash(rio_recs[r["control_number"]]["record"]["program"]["section_heading"]))
     p = rio_rows[r["printed"]]
     if (A.title_key(head.group(1)) == A.title_key(p["title"]) and A.award_kind(r["award"]) in A.RH_AWARDS[p["award"]]) \
-            != (r["rule"] in ("section_title_and_award", "section_printed_twice")) and r["control_number"] != "33785":
+            != (r["rule"] in ("section_title_and_award", "section_printed_twice")):
         wrong.append(r["control_number"])
-check(not wrong or set(wrong) <= {"37869"}, "Rio Hondo: a row without its own flag has the section's exact title and award", wrong)
+check(set(wrong) <= {"37869"} and bare == {"33785"}, "Rio Hondo: a row without its own flag has the section's exact title and award; Social Work, "
+      "which held the transfer degree's page, has given it back", [wrong, bare])
 check({s["control_number"] for s in rio["skipped"]} >= {"45795", "32258"},
       "Rio Hondo: the bachelor's degree's set is not filed on the A.S. degree, nor Physics 2.0's on Physics")
 fire = row_of("rio_hondo", "37869")

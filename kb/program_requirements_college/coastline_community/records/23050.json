@@ -4,116 +4,62 @@
  "shape": "certificate",
  "title": "Business Administration",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
- "record_shape": 4,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6314,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6314,
-    "output_tokens": 2892,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2892,
-  "output_tokens_details": {
-   "thinking_tokens": 673
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.0831,
- "ms": 24640,
- "seconds": 25.0,
- "parts": null,
+ "source_url": "https://catalog.cccd.edu/coastline/programs/",
+ "record_shape": 6,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 10,
+   "placed": 0,
    "listed": 11,
-   "share": 0.909,
+   "share": 0.0,
    "missing": [
-    "ECONC110"
+    "ACCTC116",
+    "BUSC100",
+    "BUSC101",
+    "BUSC110",
+    "BUSC118",
+    "BUSC150",
+    "BUSC283",
+    "BUSC284",
+    "ECONC110",
+    "ECONC170",
+    "ECONC175"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "ACCTC116",
+    "BUSC100",
+    "BUSC101",
+    "BUSC110",
+    "BUSC118",
+    "BUSC150",
+    "BUSC283",
+    "BUSC284",
+    "ECONC110",
+    "ECONC170",
+    "ECONC175"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 19,
-   "codes": [
-    "ACCTC100",
-    "ACCTC101",
-    "ACCTC102",
-    "BUSC120",
-    "BUSC139",
-    "BUSC141",
-    "BUSC281",
-    "BUSC282",
-    "CISC100",
-    "CISC105",
-    "CISC111",
-    "CISC205",
-    "CMSTC100",
-    "CMSTC150",
-    "COMMC1000",
-    "CYBRC101",
-    "MGMTC100",
-    "MGMTC115",
-    "PHILC140"
-   ],
-   "flagged": [
-    "ACCTC100",
-    "ACCTC101",
-    "ACCTC102",
-    "BUSC120",
-    "BUSC139",
-    "BUSC141",
-    "BUSC281",
-    "BUSC282",
-    "CISC100",
-    "CISC105",
-    "CISC111",
-    "CISC205",
-    "CMSTC100",
-    "CMSTC150",
-    "COMMC1000",
-    "CYBRC101",
-    "MGMTC100",
-    "MGMTC115",
-    "PHILC140"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": false,
-   "status": "unequal",
+   "status": "incomplete",
    "computed": [
-    24.0,
-    24.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    24.0,
-    26.0
-   ],
+   "stated": null,
+   "against": null,
    "why": [
-    "the blocks sum to 24.0-24.0; the catalog states 24.0-26.0"
+    "the record names no total"
    ]
   },
   "repeated": {
@@ -121,335 +67,78 @@
    "pass": true
   },
   "outcomes": {
-   "program": 4,
+   "program": 0,
    "courses": 0,
-   "count": 4,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "pass": true
+  },
+  "degree": {
+   "status": "n/a"
   },
   "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Management, Certificate of Achievement",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 24,
-    "max": 26
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
-   "outcomes": [
-    "Effectively communicate solutions to business problems, using appropriate language and tools and demonstrating understanding of business terms and concepts.",
-    "Analyze and recommend effective business decisions/solutions using a systematic, evaluative, and data-driven approach.",
-    "Develop and exhibit high standards of professional practice, demonstrating awareness of ethical and social responsibilities in today’s multicultural, team-oriented, rapidly-changing global environment.",
-    "Formulate strategies that embrace diversity within organizations and create inclusive organizational cultures."
-   ],
-   "careers": [
-    "General and Operations Managers",
-    "Administrative Services Managers",
-    "Industrial Production Managers"
-   ]
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Core",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "BUS C100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS C110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "CMST C100",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS C139",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MGMT C100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MGMT C115",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CIS C105",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Concentration: Accounting",
-    "rule": "choose_units",
-    "minimum": 6,
-    "option_group": "Required Concentration",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ACCT C100",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ACCT C116",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Concentration: Business Operations",
-    "rule": "choose_units",
-    "minimum": 6,
-    "option_group": "Required Concentration",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "BUS C101",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS C141",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Concentration: Technology",
-    "rule": "choose_units",
-    "minimum": 6,
-    "option_group": "Required Concentration",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CIS C100",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "CIS C205",
-        "units": null,
-        "catalog_addition": true
-       },
-       {
-        "code": "CYBR C101",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Concentration: General Management Studies",
-    "rule": "choose_units",
-    "minimum": 6,
-    "option_group": "Required Concentration",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ACCT C101",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ACCT C102",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUS C118",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS C120",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUS C150",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CIS C100",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "CIS C111",
-        "units": null,
-        "catalog_addition": true
-       },
-       {
-        "code": "CYBR C101",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "CMST C100",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "COMM C1000",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CMST C150",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON C170",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON C175",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHIL C140",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUS C281",
-      "units": null,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "BUS C282",
-        "units": null,
-        "catalog_addition": true
-       },
-       {
-        "code": "BUS C283",
-        "units": null,
-        "catalog_addition": false
-       },
-       {
-        "code": "BUS C284",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ECON C110",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The program named in the request is Business Administration, but the source page is the Management, Certificate of Achievement (Banner 3_CN_MGMT, Control Number 20356); a reviewer should confirm this is the right page for the award.",
-   "Concentration courses are printed without units beside them; units are recorded as null.",
-   "Required Concentration: 'Select a minimum of 6 units from one concentration below'; each concentration is recorded as its own block in option_group 'Required Concentration'. Courses used for Core may not count toward the concentration.",
-   "Concentration: Technology lists only one choice (CIS C100 or CIS C205 or CYBR C101), which seems unable to reach 6 units alone; the rule may be ambiguous or the list incomplete.",
-   "COMM C1000 is printed as 'COMM C1000 (COMM C110)', apparently a renumbering; recorded under COMM C1000.",
-   "CMST C100 appears both as an alternative to BUS C110 in the Core and as a General Management Studies course.",
-   "Courses marked # are required in the Business Administration 2.0 AS-T; courses marked * also satisfy Cal-GETC GE.",
-   "The page prints one Program Learning Outcomes list for this certificate; recorded as printed."
+   "The 2026-27 catalog prints Business, a certificate of achievement, and not this one.",
+   "The catalog's list of 176 programs prints 'Business, Certificate of Achievement', which is 23044, holds its own record and prints 12 of the 16 courses the state lists for this one. The one Business Administration entry on the list is 'Business Administration 2.0, Associate in Science Degree for Transfer'. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "38445051060"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://catalog.cccd.edu/coastline/programs/",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "28cb0f0c7986a8fe61549c6554d47d1be77a40ab3d2a296002cc887d79c0b37b",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
 }

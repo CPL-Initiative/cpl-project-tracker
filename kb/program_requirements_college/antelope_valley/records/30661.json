@@ -4,85 +4,61 @@
  "shape": "adt",
  "title": "Mathematics",
  "award": "A.S. T Degree",
- "source_url": "https://avc.elumenapp.com/catalog/2026-27/program/mathematics-2-0-as-t-fall-2026",
+ "source_url": "https://avc.elumenapp.com/catalog/2026-27/department/mathematics",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7968,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7968,
-    "output_tokens": 1934,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1934,
-  "output_tokens_details": {
-   "thinking_tokens": 803
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.07055,
- "ms": 15940,
- "seconds": 16.3,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 7,
+   "placed": 0,
    "listed": 10,
-   "share": 0.7,
+   "share": 0.0,
    "missing": [
     "MATH116",
+    "MATH150",
+    "MATH150H",
+    "MATH160",
+    "MATH220",
+    "MATH230",
+    "MATH250",
+    "PHYS110",
     "STATC1000",
     "STATC1000H"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "MATH116",
+    "MATH150",
+    "MATH150H",
+    "MATH160",
+    "MATH220",
+    "MATH230",
+    "MATH250",
+    "PHYS110",
+    "STATC1000",
+    "STATC1000H"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "CS120",
-    "CS122"
-   ],
-   "flagged": [
-    "CS120",
-    "CS122"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    24.0,
-    25.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    24.0,
-    25.0
-   ],
-   "against": "program",
-   "why": []
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
@@ -109,22 +85,22 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Mathematics 2.0 AS-T",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 24,
-    "max": 25
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
     "min": null,
     "max": null
@@ -134,177 +110,36 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Solve mathematical problems, including computational, real world, and proof, independently.",
-    "Effectively communicate solutions to mathematical problems using both words and mathematical symbols."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Courses - Choose one",
-    "rule": "choose_units",
-    "minimum": 5,
-    "option_group": null,
-    "stated": {
-     "min": 5,
-     "max": 5
-    },
-    "courses": [
-     {
-      "code": "MATH150",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "MATH150H",
-        "units": 5,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Required Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 16,
-     "max": 16
-    },
-    "courses": [
-     {
-      "code": "MATH160",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH220",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH230",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH250",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "List A: Choose one",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "CS120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS122",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHYS110",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "MATH 116",
-    "why": "not in the text"
-   },
-   {
-    "code": "STAT C1000",
-    "why": "not in the text"
-   },
-   {
-    "code": "STAT C1000H",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "Major total 'Total 24 - 25' recorded in total_units; the 'Required Core (Total 21)' heading groups the first two blocks.",
-   "The 60-semester-unit requirement is printed as the generic ADT requirement list (with 'minimum of 18-semester units in a major'), not as a printed total for this award, so degree_total is left null.",
-   "MATH150 and MATH150H are printed as a 'Choose one' list ('Complete the following number of credits: 5'); recorded MATH150H as the honors alternative of MATH150.",
-   "List A says 'Complete the following number of credits: 3-4' under 'Choose one'; recorded as choose one course with stated 3-4.",
-   "Codes are printed without a space (e.g., MATH150); matched to closed-list codes such as MATH 150.",
-   "The page prints 'Program Goals and Objectives' with objectives a-e but no section labeled program learning outcomes; objectives were not recorded as outcomes. Reviewer may wish to check.",
-   "Recommended Pathway lists GE areas and 'General Elective' units (1.0 and 3.0) as a sample schedule only; not recorded as requirements.",
-   "No careers named; the text mentions transfer and further study in science and engineering only."
+   "The 2026-27 catalog prints Mathematics 2.0 in its place.",
+   "The Mathematics department's page lists one program, 'Mathematics 2.0 AS-T', which is 46238 and holds its own record. It prints 7 of the 10 courses the state lists for this one."
   ]
  },
- "extracted_run": "38979725726",
- "plo_handover": {
-  "session": "S880",
-  "batch": "plo_antelope_valley_20261227",
-  "flag": "outcomes_from_the_public_elumen_view",
-  "confidence": 95,
-  "application": "public_view",
-  "action": "add_outcomes_to_existing_record",
-  "rule": "public_view_own_number",
-  "source": {
-   "address": "https://avc.elumenapp.com/public/?orgEntityId=55",
-   "heading": "Learning Outcomes",
-   "printed_title": "Mathematics AS-T",
-   "printed_award": "Associate of Science (A.S.) degree",
-   "printed_control_number": "30661",
-   "printed_sets": [
-    "Mathematics AS-T"
-   ],
-   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
-   "key": "78fa4e05-14a3-11f0-9fda-13d216e425ae"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://avc.elumenapp.com/catalog/2026-27/department/mathematics",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
   },
-  "before": {
-   "outcomes": []
-  },
-  "added": [
-   {
-    "seq": 1,
-    "text": "Solve mathematical problems, including computational, real world, and proof, independently.",
-    "lines": [
-     2
-    ]
-   },
-   {
-    "seq": 2,
-    "text": "Effectively communicate solutions to mathematical problems using both words and mathematical symbols.",
-    "lines": [
-     3
-    ]
-   }
-  ]
+  "staged_sha256": "76f65e1e89ecf67745e7516876d8cba5427898ceed1877f42ccbbada4c65ce24",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (10 listed)"
  }
 }

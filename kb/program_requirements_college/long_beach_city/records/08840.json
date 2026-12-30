@@ -4,43 +4,9 @@
  "shape": "degree",
  "title": "Nutrition Assistant",
  "award": "A.A. Degree",
- "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/",
- "record_shape": 4,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9435,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9435,
-    "output_tokens": 1379,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1379,
-  "output_tokens_details": {
-   "thinking_tokens": 405
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.06532,
- "ms": 12136,
- "seconds": 12.4,
- "parts": null,
+ "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+ "record_shape": 6,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -64,7 +30,22 @@
     "NUTR34",
     "NUTR35"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "NUTR20",
+    "NUTR21",
+    "NUTR227",
+    "NUTR230A",
+    "NUTR230B",
+    "NUTR236",
+    "NUTR240A",
+    "NUTR240B",
+    "NUTR25",
+    "NUTR26",
+    "NUTR28",
+    "NUTR32",
+    "NUTR34",
+    "NUTR35"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -82,6 +63,7 @@
     0.0
    ],
    "stated": null,
+   "against": null,
    "why": [
     "the record names no total"
    ]
@@ -105,87 +87,67 @@
    "not_verbatim": [],
    "pass": true
   },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
   "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Nutrition and Dietetics",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
     "max": null
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [],
    "careers": []
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "NUTR 20",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 21",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 227",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 230A",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 230B",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 236",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 240A",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 240B",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 25",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 26",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 28",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 32",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 34",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   },
-   {
-    "code": "NUTR 35",
-    "why": "not in the text as a requirement; appears only in the Courses tab descriptions"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The supplied text contains only the site navigation menu, the Nutrition and Dietetics department overview, and the Courses tab (course descriptions). It does not include the Programs tab section for the Nutrition Assistant A.A. Degree, so no requirement blocks, total units, GE pattern or program outcomes could be recorded. The award's section should be retrieved and re-read.",
-   "section_heading is set to the page heading 'Nutrition and Dietetics' because no heading for the Nutrition Assistant A.A. Degree appears in the text.",
-   "The department overview mentions 'trained food service professionals' and 'entry-level jobs' for the Nutrition and Dietetics program as a whole. These were not recorded as careers for this award because the award's own section is absent; a reviewer may decide otherwise.",
-   "The Courses tab text is cut off mid-description at NUTR 252."
+   "The 2026-27 catalog prints Nutrition Assistant as an Associate in Science degree, and not this one.",
+   "The catalog's list of 395 awards prints one degree of this name, 'Nutrition Assistant - Associate in Science', which is 40984, holds its own record and prints 14 of the 16 courses the state lists for this one. It has no 'Nutrition Assistant' as an A.A. Degree. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "38185403454"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52664947015",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "8685d25475794a45589dfe56746bdafee6a68e2a2d5cd859b79fb5f33bdd5399",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (14 listed)"
+ }
 }

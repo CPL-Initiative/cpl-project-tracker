@@ -4,129 +4,99 @@
  "shape": "certificate",
  "title": "Business Information Worker - Legal Office Specialist",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=107",
+ "source_url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9535,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9535,
-    "output_tokens": 2573,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2573,
-  "output_tokens_details": {
-   "thinking_tokens": 1105
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.0896,
- "ms": 20926,
- "seconds": 21.4,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 0,
    "listed": 13,
-   "share": 0.615,
+   "share": 0.0,
    "missing": [
+    "AIS6",
     "AJ1",
     "AJ2",
     "AJ4",
     "AJ5A",
+    "BUMA20A",
+    "BUMA32",
+    "BUMA64",
+    "BUMA94",
+    "BUMA95A",
+    "CIS10",
+    "CIS95A",
     "LIS1"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "AIS6",
+    "AJ1",
+    "AJ2",
+    "AJ4",
+    "AJ5A",
+    "BUMA20A",
+    "BUMA32",
+    "BUMA64",
+    "BUMA94",
+    "BUMA95A",
+    "CIS10",
+    "CIS95A",
+    "LIS1"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 7,
-   "codes": [
-    "AIS71",
-    "AIS95A",
-    "CJ1",
-    "CJ2",
-    "CJ4",
-    "CJ5",
-    "CJ95A"
-   ],
-   "flagged": [
-    "AIS71",
-    "AIS95A",
-    "CJ1",
-    "CJ2",
-    "CJ4",
-    "CJ5",
-    "CJ95A"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    21.0,
-    21.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    21.0,
-    21.0
-   ],
-   "against": "program",
-   "why": []
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 2,
+   "program": 0,
    "courses": 0,
-   "count": 2,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 3,
+   "count": 0,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
    "status": "n/a"
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "BIW IV: Legal Ofﬁce Specialist Certiﬁcate of Achievement",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 21,
-    "max": 21
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -143,175 +113,36 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Students will be prepared for an entry-level position managing legal documents and sensitive information either in a legal or court ofﬁce.",
-    "Students will be prepared to conduct basic research applicable to business law and criminal justice."
-   ],
-   "careers": [
-    "entry-level legal ofﬁce support positions",
-    "entry-level research clerks",
-    "administrative assistants"
-   ]
+   "outcomes": [],
+   "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 18,
-     "max": 18
-    },
-    "courses": [
-     {
-      "code": "AIS 006",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUMA 020A",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUMA 094",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CIS 010",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "AIS 071",
-        "units": 4,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "CJ 001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CJ 005",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Elective Courses",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "BUMA 032",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUMA 064",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CJ 002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CJ 004",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUMA 095A",
-      "units": 1,
-      "units_max": 5,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CIS 095A",
-      "units": 1,
-      "units_max": 5,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AIS 095A",
-      "units": 1,
-      "units_max": 5,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CJ 095A",
-      "units": 1,
-      "units_max": 5,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "AJ 005A",
-    "why": "not in the text; catalog prints CJ 005 Racial Issues and the Police instead"
-   },
-   {
-    "code": "AJ 1",
-    "why": "not in the text; catalog prints CJ 001 Introduction to Criminal Justice (likely renamed subject)"
-   },
-   {
-    "code": "AJ 2",
-    "why": "not in the text; catalog prints CJ 002 Concepts of Criminal Law (likely renamed subject)"
-   },
-   {
-    "code": "AJ 4",
-    "why": "not in the text; catalog prints CJ 004 Criminal Court Process (likely renamed subject)"
-   },
-   {
-    "code": "LIS 1",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The lines at the top of page 107 ending 'Certificate Total 20' (BUMA 010, AIS 095A or CIS/BUMA/BUHM/BUAC 095A) sit under a running header but belong to the preceding program's requirements; they were not used.",
-   "CJ 001, CJ 002, CJ 004 appear to be the closed list's AJ 1, AJ 2, AJ 4 under a renamed subject (same titles); recorded as printed with catalog_addition true. CJ 005 (Racial Issues and the Police) differs in title from AJ 005A (Community and the Justice System).",
-   "CIS 010 is titled 'Introduction to Information Systems' in the catalog but 'Computer Literacy' in the closed list.",
-   "Work experience courses in the elective list carry the note 'Maximum of 3 units may be used for work experience'."
+   "The 2026-27 catalog prints BIW IV: Legal Office Specialist in its place.",
+   "The catalog's table of 267 programs has no 'Business Information Worker - Legal Office Specialist'. It prints 'BIW IV: Legal Office Specialist', which is 43627, holds its own record and prints 8 of the 13 courses the state lists for this one. BIW stands for Business Information Worker."
   ]
  },
- "extracted_run": "39056007346"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52478355153",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
+  "retrieved": "2026-12-29 00:06-00:08 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "93baaaf347ed545048a6fae7c7be655515ae9a0f338517f20917714db90b277e",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (13 listed)"
+ }
 }

@@ -4,125 +4,53 @@
  "shape": "degree",
  "title": "Plant Science",
  "award": "A.S. Degree",
- "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=95",
+ "source_url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=98",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 12402,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 12402,
-    "output_tokens": 2374,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2374,
-  "output_tokens_details": {
-   "thinking_tokens": 1039
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.09709,
- "ms": 20147,
- "seconds": 20.5,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 3,
+   "placed": 9,
    "listed": 9,
-   "share": 0.333,
-   "missing": [
-    "AGBU59A",
-    "AGBU59B",
-    "AGPS2",
-    "AGPS32",
-    "BUAC66",
-    "CIS10"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 5,
-   "codes": [
-    "AGEH5",
-    "BUMA3",
-    "CH3",
-    "ECONC2001",
-    "STATC1000"
-   ],
-   "flagged": [
-    "AGEH5",
-    "BUMA3",
-    "CH3",
-    "ECONC2001",
-    "STATC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    21.0,
-    22.0
+    61.0,
+    61.0
    ],
    "stated": [
-    21.0,
-    22.0
+    61.0,
+    61.0
    ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     55.0,
-     56.0
-    ],
-    "stated": [
-     60.0,
-     60.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "fill": [
-     4.0,
-     5.0
-    ]
-   }
+   "against": "degree",
+   "ge": [
+    23.0,
+    23.0
+   ],
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 5,
    "courses": 0,
-   "count": 3,
+   "count": 5,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -130,7 +58,7 @@
    "pass": true
   },
   "careers": {
-   "count": 13,
+   "count": 7,
    "not_verbatim": [],
    "pass": true
   },
@@ -141,61 +69,64 @@
  },
  "record": {
   "program": {
-   "section_heading": "Agriculture Plant Science AS-T",
+   "section_heading": "Plant Science AS Degree (employment preparation)",
    "measure": "units",
    "total_units": {
-    "min": 21,
-    "max": 22
+    "min": null,
+    "max": null
    },
-   "open_elective_units": null,
+   "open_elective_units": 15,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": "COD General Education Pattern",
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": 61,
+    "max": 61
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": 23,
+    "max": 23
    },
-   "electives_fill_degree": true,
+   "electives_fill_degree": false,
    "outcomes": [
-    "Demonstrate the ability to communicate with clients and assess landscape or nursery for ecological and economic sustainability.",
-    "Explain and apply basic principles of botany to horticulture practices, plant growth, development and harvest.",
-    "Meet the requirements for transfer to a California State University with a major in Plant Science or Horticulture."
+    "Fulfill the requirements for an entry-level position in their field.",
+    "Apply critical thinking skills to execute daily duties in their area of employment.",
+    "Apply critical thinking skills to research, evaluate, analyze, and synthesize information.",
+    "Display the skills and aptitude necessary to qualify for certification exams in their field.",
+    "Exhibit effective written, oral communication and interpersonal skills."
    ],
    "careers": [
-    "plant scientist",
-    "agriculture teacher",
-    "biotechnologist",
-    "agronomist",
-    "crop scientist",
-    "turf manager",
-    "farm manager",
-    "weed scientist",
-    "entomologist",
-    "nursery manager",
-    "garden specialist",
-    "researcher",
-    "landscape manager"
+    "horticulture",
+    "landscape irrigation",
+    "water management",
+    "soil science and conservation",
+    "agricultural biology",
+    "entomology",
+    "environmental protection of water, farmlands, open spaces, and landscaped areas"
    ]
   },
   "blocks": [
    {
-    "name": "Required Core Courses",
+    "name": "Required Courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 21,
-     "max": 22
+     "min": 23,
+     "max": 23
     },
     "courses": [
      {
       "code": "AGPS 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AGPS 002",
       "units": 4,
       "units_max": null,
       "alternatives": [],
@@ -216,76 +147,70 @@
       "catalog_addition": false
      },
      {
-      "code": "AGEH 005",
+      "code": "AGPS 032",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AGBU 059A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AGBU 059B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUAC 066",
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
-      "code": "CH 003",
+      "code": "CIS 010",
       "units": 4,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON C2001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "STAT C1000",
-      "units": 3,
-      "units_max": 4,
-      "alternatives": [
-       {
-        "code": "BUMA 003",
-        "units": null,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
+      "catalog_addition": false
      }
     ]
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "AGBU 059A",
-    "why": "not in the Plant Science AS-T section; listed in other agriculture programs"
-   },
-   {
-    "code": "AGBU 059B",
-    "why": "not in the Plant Science AS-T section; listed in other agriculture programs"
-   },
-   {
-    "code": "AGPS 2",
-    "why": "not in the Plant Science AS-T section; listed in Agriculture Technician certificate and other programs"
-   },
-   {
-    "code": "AGPS 32",
-    "why": "not in the Plant Science AS-T section; listed in other agriculture programs"
-   },
-   {
-    "code": "BUAC066",
-    "why": "not in the Plant Science AS-T section; appears only as an elective in the Environmental Horticulture certificate"
-   },
-   {
-    "code": "CIS 10",
-    "why": "not in the Plant Science AS-T section; listed in other agriculture programs"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The only Plant Science section in the text is the Agriculture Plant Science AS-T (Associate in Science for Transfer); its printed heading falls before the extract, so section_heading uses the name given in the description ('Agriculture Plant Science AS-T').",
-   "The closed list (AGBU 059A/B, AGPS 2, AGPS 32, BUAC066, CIS 10) matches a local agriculture A.S. (e.g., General Agriculture) better than this AS-T; the state record may describe an older local Plant Science A.S. not printed in this catalog. Reviewer should confirm the correct section.",
-   "total_units taken from 'Required Subtotal 21-22'; the 3-4 units on the STAT C1000 / BUMA 003 row are recorded on STAT C1000.",
-   "Transferable electives fill to 60 units with no units printed; Cal-GETC 34 units, and footnote says major units may double count for Cal-GETC.",
-   "The statement 'A minimum of 18 semester units in a major' is the general AS-T rule, not this award's total."
+   "The page prints 23 units of required courses, 15 units of electives with an advisor's approval, and 23 units of general education: 61 units in all.",
+   "The state lists this program under two control numbers, 45709 and 04337, with the same title, award and nine courses. The catalog prints it once, and both records hold that page.",
+   "Units for the major may be double counted for COD General Education, confer with a Counselor."
   ]
  },
- "extracted_run": "39056007346"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52478355153",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=98",
+  "retrieved": "2026-12-29 00:06-00:08 PT",
+  "match_confidence": 99,
+  "match_why": "the section's heading is the program's title and award, and it prints all nine courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "dbead326d0a701227f12356fa10840d7c46adc4a4e6b4a11ab24ee867a09374a",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
 }
