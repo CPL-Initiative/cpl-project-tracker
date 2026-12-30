@@ -223,6 +223,7 @@ INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_on
 #   s880u  Cosumnes River, Long Beach City, Mission, Norco and San Diego Miramar (9 each)
 #   s880v  Chaffey (10), Lake Tahoe and Lassen (8 each), Coastline, Bakersfield and Berkeley City (7 each)
 #   s880w  Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced and Porterville (7 each)
+#   s880x  Los Angeles City, San Diego Mesa and West Valley (6 each), Chabot, Moorpark, Ventura, the Siskiyous and Taft (5 each)
 ROUND_NAME = re.compile(r"^catalog_check_round_(s\d+[a-z]?)_(20\d\d-\d\d-\d\d)\.json$")
 
 

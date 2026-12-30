@@ -7,7 +7,7 @@
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
   "c": "Not in the college's current catalog.",
-  "d": "Could not be read (why says what stood in the way)."
+  "d": "Could not be read (why says what stood in the way, and unread names the tracked row that waits on it)."
  },
  "letters": {
   "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
@@ -1091,7 +1091,8 @@
    "read_on": "2026-11-29",
    "reader": "missing-records worker (S880)",
    "run": "45602612349, 46234851409",
-   "why": "The college's robots.txt disallows automated reads of its site, and the reads of November kept no text of this page."
+   "why": "The college's robots.txt disallows automated reads of its site, and the reads of November kept no text of this page.",
+   "unread": "hunt-programs-west-valley-cal-getc-s880"
   },
   {
    "college": "Chabot College",
