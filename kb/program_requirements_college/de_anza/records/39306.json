@@ -1,0 +1,228 @@
+{
+ "college": "De Anza College",
+ "control_number": "39306",
+ "shape": "certificate",
+ "title": "Mandarin Translation and Interpretation",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 8,
+   "listed": 8,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    36.0
+   ],
+   "stated": [
+    36.0,
+    36.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 8,
+   "courses": 0,
+   "count": 8,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 10,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Mandarin Translation and Interpretation",
+   "measure": "units",
+   "total_units": {
+    "min": 36,
+    "max": 36
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Differentiate between translation and interpreting",
+    "Identify text type and audience in order to execute translation decisions",
+    "Demonstrate appropriate grammar terminology through a verbal discussion",
+    "Apply grammar and composition rules accurately",
+    "Apply the terminology used in translation and interpreting",
+    "Apply the appropriate use of sight translation in various settings",
+    "Interpret complex proceedings at speeds of 145+ words per minute",
+    "Use consecutive interpretation in the appropriate situations in court, hospital and social services settings"
+   ],
+   "careers": [
+    "administrative hearing interpreters",
+    "Braille translators",
+    "conference interpreters",
+    "court interpreters",
+    "escort interpreters",
+    "guide interpreters",
+    "legal translators",
+    "literary translators",
+    "localization translators",
+    "medical interpreters and medical translators"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core - Certificate of Achievement",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "MAND 51",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MAND 52",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MAND 53",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MAND 54",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "MAND 55A",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MAND 55B",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MAND 56A",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MAND 56B",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The units are quarter units.",
+   "The page's award is 'Certificate of Achievement-Advanced (COA-A)'.",
+   "The page's first list, 'Required Core - Certificate of Achievement', is the whole of the shorter certificate of the same title (39305)."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_23",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025",
+  "retrieved": "2026-12-30 13:27 to 13:34 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is 'Mandarin Translation and Interpretation', with the award 'Certificate of Achievement-Advanced (COA-A)'; the page prints all 8 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-23-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "8820769c2954efbb17a93f7480b68ed32b0c26afbd62cc0b9d8a7fefe13a5afd",
+  "parser_notes": [
+   "the program's own page: 2 lists, 8 course rows, 8 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
+}

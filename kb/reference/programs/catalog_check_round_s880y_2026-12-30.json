@@ -2,7 +2,7 @@
  "round": "catalog-check-s880y-2026-12-30",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Coalinga College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from the college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Coalinga College (5) and De Anza College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
@@ -19,13 +19,19 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units.",
+ "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course.",
  "colleges": {
   "Coalinga College": {
    "slug": "coalinga",
    "programs": 5,
    "catalog": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/index.php",
    "index_read": "the 2026-2027 online catalog: its opening page, its list of programs, the pages of the five programs and of two beside them, its transfer and graduation requirements, and the whole catalog in one PDF. No addendum is named there"
+  },
+  "De Anza College": {
+   "slug": "de_anza",
+   "programs": 5,
+   "catalog": "https://deanza.elumenapp.com/catalog/2026-2027/home",
+   "index_read": "the 2026-2027 online catalog: its opening page, its page of automotive degrees and certificates, the public pages of the five programs with the content calls they draw, their sister awards, and its page of the Cal-GETC pattern. No addendum is named there"
   }
  },
  "reads": [
@@ -136,24 +142,210 @@
    "sha256": "586ce331ea841a18",
    "pages": 237,
    "how": "the whole catalog in one PDF: its list of courses, with each course's code and units."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/home",
+   "sha256": "51acddae7170270a",
+   "pages": 1,
+   "how": "the catalog's opening page."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/automotive-technology-degrees-and-certificates",
+   "sha256": "27a8911cb92bd6d0",
+   "pages": 1,
+   "how": "the page of automotive degrees and certificates."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,insurance-and-coding-fall-2022?tenant=deanza.elumenapp.com",
+   "sha256": "6facca93e4877871",
+   "pages": 1,
+   "how": "Insurance and Coding, Certificate of Achievement (COA): its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,automotive-chassis-technology-fall-2025?tenant=deanza.elumenapp.com",
+   "sha256": "5b90547554483a40",
+   "pages": 1,
+   "how": "Automotive Chassis Technology, Certificate of Achievement-Advanced (COA-A): its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,automotive-chassis-technology-fall-2025v2?tenant=deanza.elumenapp.com",
+   "sha256": "cbbe8520326bbca5",
+   "pages": 1,
+   "how": "Automotive Chassis Technology, Associate in Science (A.S.) Degree: its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,automotive-chassis-technology-fall-2022?tenant=deanza.elumenapp.com",
+   "sha256": "dee8a7f03e396d91",
+   "pages": 1,
+   "how": "Automotive Chassis Technology, Certificate of Achievement (COA): its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,advanced-engine-performance-technology-fall-2022?tenant=deanza.elumenapp.com",
+   "sha256": "488406dcd8195daa",
+   "pages": 1,
+   "how": "Advanced Engine Performance Technology, Certificate of Achievement (COA): its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,advanced-engine-performance-technology-fall-2022v2?tenant=deanza.elumenapp.com",
+   "sha256": "d3aa2a2d4443ff07",
+   "pages": 1,
+   "how": "Advanced Engine Performance Technology, Certificate of Achievement-Advanced (COA-A): its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,advanced-engine-performance-technology-fall-2025?tenant=deanza.elumenapp.com",
+   "sha256": "a8cdb6ac1b8a04e2",
+   "pages": 1,
+   "how": "Advanced Engine Performance Technology, Associate in Science (A.S.) Degree: its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,mandarin-translation-and-interpretation-fall-2025?tenant=deanza.elumenapp.com",
+   "sha256": "e683909227e3b703",
+   "pages": 1,
+   "how": "Mandarin Translation and Interpretation, Certificate of Achievement-Advanced (COA-A): its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,mandarin-translation-and-interpretation-fall-2025v2?tenant=deanza.elumenapp.com",
+   "sha256": "a4440ed7ba3828be",
+   "pages": 1,
+   "how": "Mandarin Translation and Interpretation, Certificate of Achievement (COA): its own page, by the content call it draws."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,cal-getc-fall-2026?tenant=deanza.elumenapp.com",
+   "sha256": "f8f76bfcc1bb769c",
+   "pages": 1,
+   "how": "Cal-GETC, Certificate of Achievement-Advanced (COA-A): its own page, by the content call it draws."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880_2.json",
+   "college": "De Anza College",
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/insurance-and-coding-fall-2022",
+   "sha256": "6e2e5ed135eaa2da",
+   "pages": 1,
+   "how": "Insurance and Coding, Certificate of Achievement (COA): its public page."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880_2.json",
+   "college": "De Anza College",
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2025",
+   "sha256": "93ea2fbaec169512",
+   "pages": 1,
+   "how": "Automotive Chassis Technology, Certificate of Achievement-Advanced (COA-A): its public page."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880_2.json",
+   "college": "De Anza College",
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-engine-performance-technology-fall-2022",
+   "sha256": "bd3e13dee441847a",
+   "pages": 1,
+   "how": "Advanced Engine Performance Technology, Certificate of Achievement (COA): its public page."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880_2.json",
+   "college": "De Anza College",
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025",
+   "sha256": "e73ce2c8345599f6",
+   "pages": 1,
+   "how": "Mandarin Translation and Interpretation, Certificate of Achievement-Advanced (COA-A): its public page."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880_2.json",
+   "college": "De Anza College",
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/cal-getc-fall-2026",
+   "sha256": "b1e1e3f44a4debe6",
+   "pages": 1,
+   "how": "Cal-GETC, Certificate of Achievement-Advanced (COA-A): its public page."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880_2.json",
+   "college": "De Anza College",
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/cal-getc-requirements",
+   "sha256": "582f06e4fa35c61a",
+   "pages": 1,
+   "how": "the catalog's own page of the Cal-GETC pattern, which names no course."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/de_anza_missing_programs_s880_2.json",
+   "college": "De Anza College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,cal-getc-requirements?tenant=deanza.elumenapp.com",
+   "sha256": "0075104e8abb8ee0",
+   "pages": 1,
+   "how": "the same page, by the content call it draws."
   }
  ],
  "totals": {
-  "programs": 5,
+  "programs": 10,
   "answers": {
-   "a": 5
+   "a": 10
   },
   "verdicts": {
-   "EXACT": 5
+   "EXACT": 10
   },
   "letters": {
-   "none": 5
+   "none": 10
   },
-  "records_filed": 5,
+  "records_filed": 10,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
    "Coalinga College": {
+    "programs": 5,
+    "answers": {
+     "a": 5
+    },
+    "verdicts": {
+     "EXACT": 5
+    },
+    "letters": {
+     "none": 5
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "De Anza College": {
     "programs": 5,
     "answers": {
      "a": 5
@@ -371,6 +563,172 @@
     "batch": "hand_filed_20261230_missing_23",
     "file": "kb/program_requirements_college/coalinga/records/45288.json",
     "confidence": 80
+   }
+  },
+  {
+   "college": "De Anza College",
+   "slug": "de_anza",
+   "cn": "10131",
+   "title": "Insurance and Coding",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/insurance-and-coding-fall-2022",
+     "status": 200,
+     "sha256": "6e2e5ed135eaa2da"
+    }
+   ],
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/insurance-and-coding-fall-2022",
+   "evidence": "The program's own page of the 2026-2027 catalog prints 'Insurance and Coding' with the award 'Certificate of Achievement (COA)': twelve courses, 24 quarter units, and two outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/de_anza/records/10131.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "De Anza College",
+   "slug": "de_anza",
+   "cn": "23075",
+   "title": "Automotive Chassis Technology",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2025",
+     "status": 200,
+     "sha256": "93ea2fbaec169512"
+    }
+   ],
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2025",
+   "evidence": "The program's own page of the 2026-2027 catalog prints 'Automotive Chassis Technology' with the award 'Certificate of Achievement-Advanced (COA-A)': eight courses, 49 quarter units, and four outcomes. The degree (10118) and a shorter certificate of 18 units (30956) have pages of their own. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/de_anza/records/23075.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "De Anza College",
+   "slug": "de_anza",
+   "cn": "30957",
+   "title": "Advanced Engine Performance Technology",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-engine-performance-technology-fall-2022",
+     "status": 200,
+     "sha256": "bd3e13dee441847a"
+    }
+   ],
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-engine-performance-technology-fall-2022",
+   "evidence": "The program's own page of the 2026-2027 catalog prints 'Advanced Engine Performance Technology' with the award 'Certificate of Achievement (COA)': four courses, 18 quarter units, and one outcome. The degree (11784) and a longer certificate of 58 units (23077) have pages of their own. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/de_anza/records/30957.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "De Anza College",
+   "slug": "de_anza",
+   "cn": "39306",
+   "title": "Mandarin Translation and Interpretation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025",
+     "status": 200,
+     "sha256": "e73ce2c8345599f6"
+    }
+   ],
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025",
+   "evidence": "The program's own page of the 2026-2027 catalog prints 'Mandarin Translation and Interpretation' with the award 'Certificate of Achievement-Advanced (COA-A)': two lists of four courses, 36 quarter units, eight outcomes and ten careers. They are all 8 courses the state lists. The shorter certificate of 18 units (39305) has a page of its own.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/de_anza/records/39306.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "De Anza College",
+   "slug": "de_anza",
+   "cn": "45279",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/cal-getc-fall-2026",
+     "status": 200,
+     "sha256": "b1e1e3f44a4debe6"
+    },
+    {
+     "url": "https://deanza.elumenapp.com/catalog/2026-2027/cal-getc-requirements",
+     "status": 200,
+     "sha256": "582f06e4fa35c61a"
+    }
+   ],
+   "url": "https://deanza.elumenapp.com/catalog/2026-2027/program/cal-getc-fall-2026",
+   "evidence": "The program's own page of the 2026-2027 catalog prints 'Cal-GETC' with the award 'Certificate of Achievement-Advanced (COA-A)': 45 quarter units and five outcomes, and no course. It says 'See Cal-GETC pattern found at deanza.edu/articulation/ge-requirements.' The catalog's own page of the pattern sends the reader to the college's site for the list of courses, and that site answers the page reader with a refusal, so the record names the total and no course.",
+   "state_courses": {
+    "listed": 365,
+    "active": 309
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/de_anza/records/45279.json",
+    "confidence": 60
    }
   }
  ]

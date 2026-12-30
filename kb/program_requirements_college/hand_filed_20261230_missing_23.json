@@ -5,15 +5,15 @@
  "handoff": {
   "branch": "claude/missing-records-23-s880",
   "folder": "kb/college_reads",
-  "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283",
+  "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 5,
- "public": 5,
- "not_public": 0,
+ "records": 10,
+ "public": 9,
+ "not_public": 1,
  "refused": [],
- "with_outcomes": 5,
+ "with_outcomes": 10,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_23';",
  "colleges": {
   "coalinga": {
@@ -30,7 +30,7 @@
      ],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-area-of-emphasis-for-arts-and-humanities.php",
      "outcomes": 3,
-     "sha256": "82f8630e3b8e388d9f2efebe094e36276d1a59f66fd85c3cc57e00ff2b9d8a2e"
+     "sha256": "95a2aed255c81261c68a75882b3e3aa125b5034bbe0e4d713be5d86d19701384"
     },
     {
      "control_number": "20332",
@@ -41,7 +41,7 @@
      "flags": [],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-bookkeeping-cert.php",
      "outcomes": 4,
-     "sha256": "b19b46323940eea3c164513b715e7d68af67f872f0894f281396d9088686d019"
+     "sha256": "f1f6661d176dc4642bcf015c07dc85e06a7b0f90557b32807bba8905dd999e01"
     },
     {
      "control_number": "20333",
@@ -52,7 +52,7 @@
      "flags": [],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-management-cert.php",
      "outcomes": 5,
-     "sha256": "75807152d9b117f1ded1d20c248d8eb73d94fe63cda444b3a5e2681c7001002b"
+     "sha256": "f7165c04fe11f971f4912ff7ae9fcdb9cfdacedd89ffcd3c58ae61674b71ecd5"
     },
     {
      "control_number": "20334",
@@ -63,7 +63,7 @@
      "flags": [],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-retail-business-management-cert.php",
      "outcomes": 4,
-     "sha256": "9196541271291f6a00dfb65e4a978a5bf7b1a6330c8d288aeadd23b9756a0aa7"
+     "sha256": "c5d48f12443b67e718da2198db8578e76f87c758e95aca691123122907be15d6"
     },
     {
      "control_number": "45288",
@@ -76,12 +76,82 @@
      ],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/transfer-studies-cal-getc.php",
      "outcomes": 6,
-     "sha256": "cbe8b0886d0b64e13311e22ce6161cf2d93009724ba8b68674c1f02048ca7c4c"
+     "sha256": "394360ab774217f4d5a0295423a9ad3fb096c9a9fc91a793c19b9755d0a92647"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Coalinga College\" -f only=19021,20332,20333,20334,45288"
+  },
+  "de_anza": {
+   "college": "De Anza College",
+   "records": [
+    {
+     "control_number": "10131",
+     "title": "Insurance and Coding",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/insurance-and-coding-fall-2022",
+     "outcomes": 2,
+     "sha256": "6ec7133e89b9ac42f41dea6d514fd2375d4ad538c13db845d0bbbf4a4ea8962b"
+    },
+    {
+     "control_number": "23075",
+     "title": "Automotive Chassis Technology",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2025",
+     "outcomes": 4,
+     "sha256": "ccd996fa38b61789c543494e228a3dfe7559b51a29ae486592c972f904c6ab4d"
+    },
+    {
+     "control_number": "30957",
+     "title": "Advanced Engine Performance Technology",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-engine-performance-technology-fall-2022",
+     "outcomes": 1,
+     "sha256": "973c48c73fab7bd66aae0107c0cac7129a7a44e8e2880025d0c3c20f6cb32db2"
+    },
+    {
+     "control_number": "39306",
+     "title": "Mandarin Translation and Interpretation",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025",
+     "outcomes": 8,
+     "sha256": "a12198264d246a006d8a20b7e1f6114fb7e4d3af7ed843372ec6903f88ba269d"
+    },
+    {
+     "control_number": "45279",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "current_catalog_prints_totals_only",
+      "courses_not_read"
+     ],
+     "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/cal-getc-fall-2026",
+     "outcomes": 5,
+     "sha256": "5109c23d6e653236b30c9f1aa7b0c47d88769b66d34b389101bd50b0b332f974"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"De Anza College\" -f only=10131,23075,30957,39306,45279"
   }
  },
- "at_or_over_public_line": 5,
+ "at_or_over_public_line": 9,
  "held_from_public_by_flag": 0
 }

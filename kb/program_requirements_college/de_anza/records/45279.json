@@ -1,0 +1,1976 @@
+{
+ "college": "De Anza College",
+ "control_number": "45279",
+ "shape": "certificate",
+ "title": "Cal-GETC",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/cal-getc-fall-2026",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 365,
+   "share": 0.0,
+   "missing": [
+    "ADMJ29",
+    "AFAM10",
+    "AFAM11",
+    "AFAM12A",
+    "AFAM12B",
+    "AFAM25",
+    "ANTH1",
+    "ANTH12",
+    "ANTH14",
+    "ANTH16",
+    "ANTH1H",
+    "ANTH1L",
+    "ANTH2",
+    "ANTH2H",
+    "ANTH3",
+    "ANTH4",
+    "ANTH5",
+    "ANTH6",
+    "ANTH7",
+    "ANTH8",
+    "ARTS1A",
+    "ARTS1B",
+    "ARTS2A",
+    "ARTS2B",
+    "ARTS2C",
+    "ARTS2D",
+    "ARTS2F",
+    "ARTS2G",
+    "ARTS2H",
+    "ARTS2J",
+    "ARTS3TC",
+    "ARTS3TE",
+    "ASAM1",
+    "ASAM10",
+    "ASAM11",
+    "ASAM12",
+    "ASAM13",
+    "ASAM20",
+    "ASAM21",
+    "ASAM22",
+    "ASAM30",
+    "ASAM32",
+    "ASAM33",
+    "ASAM40",
+    "ASAM41",
+    "ASTR10",
+    "ASTR15L",
+    "ASTR4",
+    "BIOL10",
+    "BIOL10H",
+    "BIOL11",
+    "BIOL13",
+    "BIOL26",
+    "BIOL40C",
+    "BIOL6A",
+    "BIOL6AH",
+    "BIOL6B",
+    "BIOL6C",
+    "BIOL6CH",
+    "CD10G",
+    "CD10H",
+    "CD12",
+    "CETH10",
+    "CETH11",
+    "CETH13",
+    "CETH19",
+    "CETH29",
+    "CETH8",
+    "CHEM10",
+    "CHEM1A",
+    "CHEM1AH",
+    "CHEM1B",
+    "CHEM1BH",
+    "CHEM1C",
+    "CHEM1CH",
+    "CHEM25",
+    "CHEM30A",
+    "CHEM30B",
+    "CHLX10",
+    "CHLX11",
+    "CHLX12",
+    "CHLX13",
+    "CHLX26",
+    "CHLX35",
+    "COMM10",
+    "COMM10H",
+    "COMM7",
+    "COMM7H",
+    "COMM9",
+    "COMM9H",
+    "COMMC1000",
+    "COMMC1000H",
+    "DANC38A",
+    "ECON1",
+    "ECON1H",
+    "ECON3",
+    "ECON3H",
+    "ECON4",
+    "ECON5",
+    "ECONC2001",
+    "ECONC2001H",
+    "ELIT10",
+    "ELIT10H",
+    "ELIT11",
+    "ELIT17",
+    "ELIT17H",
+    "ELIT19",
+    "ELIT21",
+    "ELIT22",
+    "ELIT24",
+    "ELIT28",
+    "ELIT38",
+    "ELIT39",
+    "ELIT40",
+    "ELIT41",
+    "ELIT41H",
+    "ELIT46A",
+    "ELIT46AH",
+    "ELIT46B",
+    "ELIT46BH",
+    "ELIT46C",
+    "ELIT46CH",
+    "ELIT47A",
+    "ELIT47B",
+    "ELIT48A",
+    "ELIT48AH",
+    "ELIT48B",
+    "ELIT48BH",
+    "ELIT48C",
+    "ELIT48CH",
+    "ELIT8",
+    "ENGLC1000",
+    "ENGLC1000H",
+    "ENGLC1001",
+    "ENGLC1001H",
+    "ENGLC1002",
+    "ENGLC1003",
+    "ENGLC1003H",
+    "ES1",
+    "ES3",
+    "ES4",
+    "ESCI1",
+    "ESCI19",
+    "ESCI1L",
+    "ESL5",
+    "ESL6",
+    "FREN3",
+    "FTV1",
+    "FTV10",
+    "FTV10H",
+    "FTV1H",
+    "FTV2A",
+    "FTV2AH",
+    "FTV2AW",
+    "FTV2AWH",
+    "FTV2B",
+    "FTV2BH",
+    "FTV2BW",
+    "FTV2BWH",
+    "FTV2C",
+    "FTV2CH",
+    "FTV2CW",
+    "FTV2CWH",
+    "FTV3A",
+    "FTV75G",
+    "FTV75K",
+    "GEO1",
+    "GEO10",
+    "GEO4",
+    "GEO5",
+    "GEOL10",
+    "GEOL11",
+    "GEOL20",
+    "GERM3",
+    "GERM4",
+    "HIST10",
+    "HIST10H",
+    "HIST16A",
+    "HIST16B",
+    "HIST17A",
+    "HIST17AH",
+    "HIST17B",
+    "HIST17BH",
+    "HIST17C",
+    "HIST17CH",
+    "HIST19A",
+    "HIST19B",
+    "HIST3A",
+    "HIST3AH",
+    "HIST3B",
+    "HIST3BH",
+    "HIST3C",
+    "HIST3CH",
+    "HIST6A",
+    "HIST6AH",
+    "HIST6B",
+    "HIST6BH",
+    "HIST6C",
+    "HIST6CH",
+    "HIST7A",
+    "HIST7B",
+    "HIST9",
+    "HIST9H",
+    "HNDI3",
+    "HUMA10",
+    "HUMA10H",
+    "HUMI1",
+    "HUMI10",
+    "HUMI13",
+    "HUMI15",
+    "HUMI16",
+    "HUMI18",
+    "HUMI18H",
+    "HUMI1H",
+    "HUMI2",
+    "HUMI20",
+    "HUMI5",
+    "HUMI6",
+    "HUMI7",
+    "HUMI9",
+    "HUMI9H",
+    "ICS17",
+    "ICS17H",
+    "ICS19",
+    "ICS25",
+    "ICS26",
+    "ICS27",
+    "ICS27H",
+    "ICS36",
+    "INTL1",
+    "INTL33",
+    "INTL5",
+    "ITAL3",
+    "JAPN3",
+    "JAPN4",
+    "JAPN5",
+    "JAPN6",
+    "JOUR2",
+    "KNES47",
+    "KORE3",
+    "LING1",
+    "MAND3",
+    "MAND4",
+    "MAND5",
+    "MAND6",
+    "MATH11",
+    "MATH11H",
+    "MATH12",
+    "MATH17",
+    "MATH1A",
+    "MATH1AH",
+    "MATH1B",
+    "MATH1BH",
+    "MATH1C",
+    "MATH1CH",
+    "MATH1D",
+    "MATH1DH",
+    "MATH22",
+    "MATH22H",
+    "MATH23",
+    "MATH2A",
+    "MATH2AH",
+    "MATH2B",
+    "MATH2BH",
+    "MATH31",
+    "MATH31H",
+    "MATH32",
+    "MATH32H",
+    "MATH4",
+    "MATH44",
+    "MET10",
+    "MET10L",
+    "MET12",
+    "MET20L",
+    "MUSI1A",
+    "MUSI1B",
+    "MUSI1C",
+    "MUSI1D",
+    "MUSI5",
+    "NAIS11",
+    "NAIS12",
+    "NAIS13",
+    "NAIS14",
+    "NAIS15",
+    "NAIS16",
+    "NAIS31",
+    "NAIS32",
+    "PHIL1",
+    "PHIL11",
+    "PHIL2",
+    "PHIL20A",
+    "PHIL20B",
+    "PHIL20C",
+    "PHIL24",
+    "PHIL3",
+    "PHIL30",
+    "PHIL49",
+    "PHIL8",
+    "PHIL8H",
+    "PHTG21",
+    "PHTG7",
+    "PHYS10",
+    "PHYS2A",
+    "PHYS4A",
+    "POLI15",
+    "POLI16",
+    "POLI17",
+    "POLI17H",
+    "POLI2",
+    "POLI20",
+    "POLI3",
+    "POLI5",
+    "POLSC1000",
+    "POLSC1000H",
+    "PSYC10G",
+    "PSYC10H",
+    "PSYC12",
+    "PSYC14",
+    "PSYC15",
+    "PSYC2",
+    "PSYC24",
+    "PSYC3",
+    "PSYC4",
+    "PSYC5",
+    "PSYC8",
+    "PSYC9",
+    "PSYCC1000",
+    "READ10",
+    "RUSS3",
+    "SIGN3",
+    "SOC1",
+    "SOC14",
+    "SOC15",
+    "SOC20",
+    "SOC28",
+    "SOC29",
+    "SOC35",
+    "SOC5",
+    "SPAN3",
+    "SPAN4",
+    "SPAN5",
+    "SPAN6",
+    "STATC1000",
+    "STATC1000H",
+    "THEA1",
+    "VIET3",
+    "VIET4",
+    "VIET5",
+    "VIET6",
+    "WMST1",
+    "WMST12",
+    "WMST21",
+    "WMST22",
+    "WMST24",
+    "WMST25",
+    "WMST26",
+    "WMST27",
+    "WMST28",
+    "WMST29",
+    "WMST31",
+    "WMST3C",
+    "WMST49",
+    "WMST8",
+    "WMST9",
+    "WMST9H"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    45.0,
+    45.0
+   ],
+   "stated": [
+    45.0,
+    45.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Cal-GETC",
+   "measure": "units",
+   "total_units": {
+    "min": 45,
+    "max": 45
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Communicate effectively both orally and in writing",
+    "Critically analyze and solve problems using applicable techniques, incorporating the appropriate use of logic, mathematical and quantitative reasoning concepts, scientific theories, data and the scientific method, while considering value systems and ethics associated with human inquiry",
+    "Critically examine the interrelationship between the self and the creative arts and of the humanities in a variety of cultural and historical perspectives, through the study of the arts, history, literature, philosophy and foreign languages",
+    "Critically analyze issues in their contemporary and historical settings and in a variety of cultural contexts, while exploring the principles, methodologies, value systems and ethics employed in social scientific inquiry",
+    "Critically analyze race and racism within historical context, engaging with anti-racist thoughts, issues, and movements affecting the African American, Asian American, Latina/o/x American and Native American communities"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Program Requirements See Cal-GETC pattern found at deanza.edu/articulation/ge-requirements.",
+    "rule": "choose_units",
+    "minimum": 45,
+    "option_group": null,
+    "stated": {
+     "min": 45,
+     "max": 45
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "F TV 02AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 02AW",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 02BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 02BW",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 02CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 02CW",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 2CWH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 003A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SOC 28",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SOC 35",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SOC 29",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SPAN 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SPAN 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SPAN 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SPAN 6",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "STAT C1000",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "STAT C1000H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "VIET 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "VIET 6",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 9",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 003C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 8",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 22",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 24",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 25",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 27",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 28",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 29",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 31",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 49",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ADMJ 29",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "AFAM 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "AFAM 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "AFAM 012A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "AFAM 25",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 002H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 001H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 14",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 001A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 001B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 002A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 002C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 002D",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 6",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 8",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 03TE",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 21",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 002G",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 002H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 03TC",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 22",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 32",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 41",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASTR 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 006A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 006B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 010H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 06CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 13",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 26",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 040C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "C D 010G",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "C D 010H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CETH 8",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASTR 015L",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 006C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "BIOL 06AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 001A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 01AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 001B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CETH 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CETH 13",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CETH 29",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 001C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 01CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 25",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 030A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 030B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHEM 01BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "COMM 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "COMM 010H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "COMM C1000",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "COMM C1000H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "E S 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "E S 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "E S 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHLX 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHLX 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHLX 13",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHLX 35",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "COMM 007H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ECON 001H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ECON C2001H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 8",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 010H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ECON 003H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 017H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 21",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 24",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 28",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 17",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 19",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 22",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 047B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 048A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 048B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 041H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 046A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 46BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 048C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 46AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ENGL C1000H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ESCI 19",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 48CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ENGL C1000",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ENGL C1001H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 001H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ESL 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ESL 6",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 002A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 002B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 002C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 2AWH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GEO 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GERM 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GERM 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 003A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "FREN 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GEOL 20",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 03CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 006A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 06CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 009H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 010H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 9",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 17BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 17CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 019A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 016A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 016B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 017B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 017C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMA 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 001H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 2",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 6",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 7",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HNDI 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMA 010H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 13",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 15",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 009H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 018H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 20",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 16",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 18",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ICS 19",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ICS 25",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ICS 17",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ICS 26",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ICS 36",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ICS 27",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ICS 027H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "INTL 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "INTL 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "INTL 33",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ITAL 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "JAPN 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "JAPN 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "KNES 47",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "JAPN 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "JAPN 6",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "KORE 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MAND 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MAND 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MAND 6",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 001B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "LING 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 01AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 01BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 002A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 002B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 02AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 011H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 02BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 23",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 31",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 031H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 32",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 17",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 22",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 022H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MET 010L",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MET 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MET 020L",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MUSI 001A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 44",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "NAIS 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MUSI 001D",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "NAIS 15",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "NAIS 16",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "NAIS 32",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "NAIS 13",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "NAIS 14",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 24",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 30",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHTG 7",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHTG 21",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHYS 002A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHYS 004A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 2",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 008H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 020A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLI 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHYS 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLI 2",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLI 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLI 017H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLI 15",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLI 16",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLI 17",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 8",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLI 20",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLS C1000",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "POLS C1000H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 2",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 010H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 9",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 010G",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC C1000",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SIGN 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SOC 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 15",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "RUSS 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SOC 14",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SOC 15",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SOC 20",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "SOC 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 001L",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 2",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 7",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ANTH 16",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 002B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 002F",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ARTS 002J",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 13",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 20",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 40",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASTR 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "C D 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CETH 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CETH 19",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GEO 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GEOL 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 003B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 003C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 03AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 03BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 006B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 006C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 06AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 06BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 007A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 007B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 017A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 17AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HUMI 9",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ICS 017H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MAND 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 001A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 001C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 001D",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 01CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 01DH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 032H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MET 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MUSI 001B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MUSI 001C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "NAIS 12",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "NAIS 31",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 8",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 020B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 020C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PHIL 49",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 14",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "READ 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM030",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "JOUR002",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ASAM 33",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GEOL 11",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "HIST 019B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MUSI 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "PSYC 24",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ENGL C1003",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ENGL C1003H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "MATH 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 075G",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 075K",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "THEA 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "VIET 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "VIET 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 009H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 21",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "WMST 26",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "AFAM 012B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHLX 10",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "CHLX 26",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "COMM 7",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "COMM 9",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "COMM 009H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "DANC 038A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ECON 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ECON C2001",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ECON 3",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ECON 4",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ECON 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 38",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 39",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 40",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 41",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 046B",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 046C",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 047A",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 46CH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 48AH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ELIT 48BH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ENGL C1001",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ESCI 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ESCI 001L",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "ENGL C1002",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 2BWH",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "F TV 010H",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GEO 1",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   },
+   {
+    "code": "GEO 5",
+    "why": "the catalog prints no course of the pattern and sends the reader to the college's own site, which was not read"
+   }
+  ],
+  "notes": [
+   "This award is the Cal-GETC pattern itself, so ge_pattern is null. The units are quarter units.",
+   "The page prints no course. It says 'See Cal-GETC pattern found at deanza.edu/articulation/ge-requirements.', and the catalog's own page of the pattern says 'Cal-GETC requirements for the 2026-2027 catalog year are maintained by the Articulation and Transfer Services office. For the current list of approved courses by area, visit the Cal-GETC Requirements 2026-2027 page.' The college's site answers the page reader with a refusal, so that list was not read.",
+   "The page's text speaks of 'the six areas outlined below' and prints none of them."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_23",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/cal-getc-fall-2026",
+  "retrieved": "2026-12-30 13:27 to 13:34 UTC",
+  "match_confidence": 95,
+  "match_why": "exact title and award ('Cal-GETC', 'Certificate of Achievement-Advanced (COA-A)'); the page prints no course, so none of the 365 courses the state lists could be compared",
+  "machine_bar": 0,
+  "flags": [
+   "current_catalog_prints_totals_only",
+   "courses_not_read"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-23-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "3ddea1c444b3c948b76a8ad4cae79cbd1969fcfb8d829a0e02cc6b52d981be0f",
+  "parser_notes": [
+   "the program's own page: 1 list, 0 course rows, 5 outcomes"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (365 listed)"
+ }
+}
