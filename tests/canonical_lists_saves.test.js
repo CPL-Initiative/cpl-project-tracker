@@ -102,7 +102,7 @@ async function openCurate(m, tab) {
   // (1)-(3) signed in, Subjects
   let m = mount("#commons/lists/subjects", { signedIn: true });
   await openCurate(m, "subjects");
-  check("(1) a discipline with no code cannot be confirmed as it stands", button(m.d, "Confirm as it stands").disabled === true);
+  check("(1) a discipline with no code cannot be confirmed as is", button(m.d, "Confirm as is").disabled === true);
   button(m.d, "Edit").click();
   await settle();
   let input = m.d.querySelector(".ccol-side input");
@@ -162,7 +162,7 @@ async function openCurate(m, tab) {
   await openCurate(m, "subjects");
   const side = m.d.querySelector(".ccol-side").textContent;
   check("(4) ⭐ phrase only: the panel says a save needs the magic link", /a save needs your magic link/.test(side) && !!m.d.querySelector("[data-ccol-signin]"));
-  check("(4) phrase only: no save control is drawn", !button(m.d, "Edit") && !button(m.d, "Hold") && !button(m.d, "Confirm as it stands"));
+  check("(4) phrase only: no save control is drawn", !button(m.d, "Edit") && !button(m.d, "Hold") && !button(m.d, "Confirm as is"));
   check("(4) phrase only: nothing is sent", m.writes.length === 0);
 
   // (5) person-settled read-back
@@ -188,7 +188,7 @@ async function openCurate(m, tab) {
   const CRS = [{ group_key: "english composition", canonical: "3 hours in  english composition", decision: "deferred", note: "" }];
   m = mount("#commons/lists/crs", { signedIn: true, crs: CRS });
   await openCurate(m, "crs");
-  button(m.d, "Confirm as it stands").click();
+  button(m.d, "Confirm as is").click();
   await settle();
   const c = m.writes[0];
   check("(6) ⭐ CR Confirm saves the text exactly as it stands, confirmed, on its group key",
@@ -204,7 +204,7 @@ async function openCurate(m, tab) {
   // (7) refused
   m = mount("#commons/lists/crs", { signedIn: true, crs: CRS, refuse: true });
   await openCurate(m, "crs");
-  button(m.d, "Confirm as it stands").click();
+  button(m.d, "Confirm as is").click();
   await settle();
   check("(7) ⭐ a refused save says nothing changed, and the row stays to curate",
     /Not saved/.test(m.d.querySelector(".ccol-side").textContent) && /1 left/.test(m.d.querySelector(".ccol-side-h").textContent));
@@ -215,13 +215,13 @@ async function openCurate(m, tab) {
     loadScript: function (name, global, done) { release = done; } });
   await openCurate(m, "subjects");
   const noControls = function () { return !button(m.d, "Edit") && !button(m.d, "Hold") && !button(m.d, "Confirm") &&
-    !Array.prototype.some.call(m.d.querySelectorAll(".ccol-side button"), function (b) { return /^Confirm all/.test(b.textContent.trim()); }); };
+    !Array.prototype.some.call(m.d.querySelectorAll(".ccol-side button"), function (b) { return /^Confirm /.test(b.textContent.trim()); }); };
   check("(8) ⭐ while the save tools load, Curate says so and draws no save control",
     /Loading the save tools/.test(m.d.querySelector(".ccol-side").textContent) && noControls());
   if (release) release();
   await settle();
   check("(8) ⭐ if the save tools fail to load, Curate says nothing can be saved, still with no control",
-    /did not load, so nothing here can be saved/.test(m.d.querySelector(".ccol-side").textContent) && noControls() && m.writes.length === 0);
+    /The save tools did not load\. Reload to try again\./.test(m.d.querySelector(".ccol-side").textContent) && noControls() && m.writes.length === 0);
 
   // (9) Wave 2 PR 7: Subjects adapter writes CSR's note field
   m = mount("#commons/lists/subjects", { signedIn: true });
@@ -255,17 +255,17 @@ async function openCurate(m, tab) {
   await openCurate(m, "subjects");
   check("(10) ⭐ opening Curate on two disciplines that share CNSC does not call window.confirm",
     m.confirms.length === 0);
-  check("(10) Confirm as it stands stays enabled for a colliding code",
-    button(m.d, "Confirm as it stands") && button(m.d, "Confirm as it stands").disabled === false);
-  button(m.d, "Confirm as it stands").click();
+  check("(10) Confirm as is stays enabled for a colliding code",
+    button(m.d, "Confirm as is") && button(m.d, "Confirm as is").disabled === false);
+  button(m.d, "Confirm as is").click();
   await settle();
   check("(10) ⭐ declining Confirm asks once and sends no write",
-    m.confirms.length === 1 && /CNSC is already the Common SUBJ of/.test(m.confirms[0]) &&
-    m.writes.length === 0 && /left as it stands/.test(m.d.querySelector(".ccol-side").textContent));
+    m.confirms.length === 1 && /CNSC is already the common subject code of/.test(m.confirms[0]) &&
+    m.writes.length === 0 && /The code did not change\./.test(m.d.querySelector(".ccol-side").textContent));
 
   m = mount("#commons/lists/subjects", { signedIn: true, subjects: COLLIDE, confirmAnswer: true });
   await openCurate(m, "subjects");
-  button(m.d, "Confirm as it stands").click();
+  button(m.d, "Confirm as is").click();
   await settle();
   const c1 = m.writes[0];
   check("(10) ⭐ accepting Confirm saves the shared code",
@@ -282,8 +282,8 @@ async function openCurate(m, tab) {
   button(m.d, "Save").click();
   await settle();
   check("(10) ⭐ declining Edit of Ethnic Studies onto ENGL asks once and sends no write",
-    m.confirms.length === 1 && /ENGL is already the Common SUBJ of English/.test(m.confirms[0]) &&
-    m.writes.length === 0 && /left as it stands/.test(m.d.querySelector(".ccol-side").textContent));
+    m.confirms.length === 1 && /ENGL is already the common subject code of English/.test(m.confirms[0]) &&
+    m.writes.length === 0 && /The code did not change\./.test(m.d.querySelector(".ccol-side").textContent));
 
   m = mount("#commons/lists/subjects", { signedIn: true, confirmAnswer: true });
   await openCurate(m, "subjects");

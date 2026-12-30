@@ -167,7 +167,7 @@
      yet, what earns credit at another college. */
   function credit(p, key, counting) {
     var F = kit(), by = key === "here" ? "here" : "adopt", r = figure(p, by), n = r ? r[by] : 0;
-    if (!r) return [p.stops.some(function (s) { return s.row && s.row[by] == null; }) ? counting ? "Reading the credit" : "Its courses are not counted yet" : "Its catalog page lists no course"];
+    if (!r) return [p.stops.some(function (s) { return s.row && s.row[by] == null; }) ? counting ? "Reading the credit" : "Credit not counted yet" : "No courses listed"];
     if (n) return [F.el("b", null, courses(n, r.courses)), key === "here" ? (n === 1 ? " earns credit" : " earn credit") : key === "there" ? (n === 1 ? " earns" : " earn") + " credit at another college" : " could take " + (r.here * 2 > r.courses ? "another credential" : "credit")];
     return key === "adopt" && r.here ? credit(p, "here", counting) : ["No course earns credit yet"];
   }
@@ -217,12 +217,12 @@
       var short = words().award(a.award), what = [short ? short + " degree" : words().upper(ONE[words().level(a.award)] || ONE.other), where ? a.college : ""].filter(Boolean).join(", ");
       return F.el("li", null, [F.el("div", null, [F.el("span", "cplps-t", a.title), F.el("p", null, what + ", control number " + a.control + "."), F.el("p", "cplps-low", [bar(a.bar), ". " + a.says.join(" ")])])]);
     });
-    return F.el("details", "cplps-gone", [F.el("summary", null, "Not in " + (where ? "a" : "the college’s") + " current catalog (" + num(list.length) + ")"),
-      F.el("p", "cplpf-quiet", "The state’s list names " + (list.length === 1 ? "this program" : "these programs") + " as active. No figure on this page counts " + (list.length === 1 ? "it. " : "them. ") + "Ask the college before you plan on " + (list.length === 1 ? "it." : "one.")), l.ul, l.more]);
+    var head = F.el("summary", null, "Not in current catalog (" + num(list.length) + ")");
+    head.title = "Active on the state’s list, and in no figure on this page.";
+    return F.el("details", "cplps-gone", [head, F.el("p", "cplpf-quiet", "Ask the college before you plan on " + (list.length === 1 ? "it." : "one.")), l.ul, l.more]);
   }
 
   /* ── The search ── */
-  function sentence(t) { t = String(t || "").trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
   // search.json's rows: [college, id, title, [[level, control number, title, careers?], ...], reaches?], a college and a level by place.
   // A title COCI prints in capitals reads in title case here too, by the tab's one rule; the file keeps COCI's print.
   function shown(title) { var tab = window.CPL_PATHWAYS_TAB || {}; return tab._shownTitle ? tab._shownTitle(title) : title; }
@@ -265,11 +265,11 @@
     n = Object.keys(at).length; h = Object.keys(on).length;
     if (ctx.college || n === 1 && got.named.length > 1) {
       n = got.named.length; h = got.named.filter(function (p) { return counts(p, "here"); }).length;
-      if (n) return W.many(n, "pathway") + " at " + (ctx.college || got.named[0].college) + "." + (h ? " Credit for prior learning already counts in " + (h < n ? num(h) + " of them." : n === 1 ? "it." : "all of them.") : "");
+      if (n) return W.many(n, "pathway") + " at " + (ctx.college || got.named[0].college) + "." + (h ? " Credit counts in " + (h < n ? num(h) + " of them." : n === 1 ? "it." : "all of them.") : "");
     }
-    if (n) return n === 1 ? "One college offers it." + (h ? " Credit for prior learning already counts there." : "") : num(n) + " colleges offer it." + (h ? " Credit for prior learning already counts at " + (h < n ? num(h) + " of them." : n === 2 ? "both." : "all of them.") : "");
-    if (creds && creds.length) return W.many(creds.length, "credential") + " by that name" + (creds.length === 1 ? " can" : " can each") + " earn credit" + (ctx.college ? " at a California community college." : ".");
-    return got.work.length ? "Programs that lead to this work." : "";
+    if (n) return n === 1 ? "One college offers it." + (h ? " Credit counts there." : "") : num(n) + " colleges offer it." + (h ? " Credit counts at " + (h < n ? num(h) + " of them." : n === 2 ? "both." : "all of them.") : "");
+    if (creds && creds.length) return W.many(creds.length, "credential") + " by that name" + (creds.length === 1 ? " earns" : " earn") + " credit" + (ctx.college ? " at a California community college." : ".");
+    return "";
   }
 
   var V = null, now = null, file, got = null;   // file: undefined while it is read, null where it could not be
@@ -297,17 +297,17 @@
   function paintNone(ctx, creds) {
     var F = kit(), p = F.el("p", "cplpf-big", "No program" + (ctx.college ? " at " + ctx.college : "") + " is named “" + ctx.words + "”. "), parts = ctx.words.split(/\s+/), any = got.work.length || creds && creds.length;
     p.setAttribute("role", "status");
-    if (any) p.appendChild(document.createTextNode((got.work.length ? "These pathways name it among their careers." : "Credentials carry that name.") + " "));
+    if (any) p.appendChild(document.createTextNode((got.work.length ? "These pathways lead to it." : "Credentials carry that name.") + " "));
     else if (parts.length > 1) parts.forEach(function (w) {
       var has = ctx.find(w), n = /^\d{1,4}$/.test(w) ? 0 : ctx.rows.filter(function (r) { return (!ctx.college || r.college === ctx.college) && has(r); }).length;
       if (!n) return;
       any = true;
-      p.appendChild(F.word(sentence(w) + " (" + num(n) + ")", function () { ctx.go({ college: ctx.college, words: w }); }));
+      p.appendChild(F.word(ctx.titled(w) + " (" + num(n) + ")", function () { ctx.go({ college: ctx.college, words: w }); }));
       p.appendChild(document.createTextNode(" "));
     });
     if (ctx.college) p.appendChild(F.word("Search every college", function () { ctx.go({ words: ctx.words }); }));
-    else if (!any) p.appendChild(document.createTextNode("A shorter word, or the name of the field, finds more."));
-    var input = F.el("input"), label = F.el("label", null, ["A career, a program or a credential", input]), go = F.next("Find pathways"), form = F.el("form", "cplps-again", [label, go]);
+    else if (!any) p.appendChild(document.createTextNode("Try a shorter word or the field’s name."));
+    var input = F.el("input"), label = F.el("label", null, ["Career, program or credential", input]), go = F.next("Find pathways"), form = F.el("form", "cplps-again", [label, go]);
     input.type = "search"; input.value = ctx.words; input.autocomplete = "off"; input.setAttribute("enterkeyhint", "search");
     go.type = "submit";
     if (credentialLeads(ctx, creds)) go.classList.add("second");   // the page's next step is the credential's first program
@@ -323,17 +323,18 @@
   function paint(ctx, creds) {
     var led = credentialLeads(ctx, creds);
     V.page.insertBefore(V.creds, led ? V.box : V.gone);
-    var F = kit(), W = words(), key = F.say.view === "college" ? "adopt" : "here", where = !ctx.college, every = "See every program as a list";
+    var F = kit(), W = words(), key = F.say.view === "college" ? "adopt" : "here", where = !ctx.college;
     function list(host, items, few, more) {
       var out = listed(items, few, function (p, i) {
         return row(p, { go: ctx.go, key: key, where: where, counting: ctx.counting, control: "Open the pathway", first: !led && !more && !i, tags: !more && !i, among: p.among, more: more ? more(p) : null });
       });
-      fill(host, [more ? heading("Pathways that name this work among their careers") : null, out.ul, out.left() ? out.more : null]);
+      fill(host, [more ? heading("Pathways to this career") : null, out.ul, out.left() ? out.more : null]);
     }
     if (got.named.length) list(V.box, got.named, FEW); else paintNone(ctx, creds);
-    // Only where a pathway gathers several. Its own words where every one of them carries the name; else the number is of those that do.
-    fill(V.foot, [got.programs > 1 && got.all > got.named.length ? (got.programs === got.all ? "The catalogs print these as " + num(got.programs) + " separate programs. Each pathway gathers its own. " : "The catalogs print " + num(got.programs) + " programs by this name. Each pathway gathers its own. ") : null,
-      F.word(every, function () { ctx.go(got.programs ? { college: ctx.college, words: ctx.words, list: true } : { college: ctx.college, list: true }); })]);
+    // The List the word opens holds this many programs. A pathway gathers several, and its hover says so.
+    var every = F.word(got.programs > 1 ? "See all " + num(got.programs) + " programs" : got.programs ? "See as a list" : "See all programs", function () { ctx.go(got.programs ? { college: ctx.college, words: ctx.words, list: true } : { college: ctx.college, list: true }); });
+    if (got.programs > 1 && got.all > got.named.length) every.title = "The catalogs print " + num(got.programs) + " programs by this name. A pathway gathers several.";
+    fill(V.foot, [every]);
     if (got.work.length) list(V.work, got.work, FEW_CAREERS, function (p) { return "Careers: " + W.said(p.work.slice(0, 3)) + "."; }); else fill(V.work, []);
     var S = F.seek(ctx.words);
     fill(V.gone, [gone(ctx.absent.filter(function (a) { return (!ctx.college || a.college === ctx.college) && S.finds({ words: F.wordsOf(a.title), whole: F.wordsOf(a.college + " " + a.control) }); }), where)]);
@@ -358,33 +359,32 @@
         F.el("p", null, [ctx.college ? (c.st === "Earns credit here" ? "It earns credit here. " : W.short(ctx.college) + " teaches " + taught(c.course) + ". ") : null, F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " awards credit." : " award credit."]),
         c.n ? b : null, names]);
     });
-    var as = F.word("See every credential as a list", function () { ctx.go({ college: ctx.college, words: ctx.words, lens: "creds" }); });
+    var as = F.word("See all credentials", function () { ctx.go({ college: ctx.college, words: ctx.words, lens: "creds" }); });
     l.more.appendChild(as);
     fill(V.creds, [heading("Credentials that earn credit"), l.ul, l.more]);
   }
   /* A credential that earns credit at the college on screen: how much, in which courses, and the programs those courses
      count toward, each with the way into its pathway. The first one opens by itself when it leads the page. */
-  var TOWARD = "See the programs it counts toward";
   function earnsHere(c, ctx, open) {
-    var F = kit(), W = words(), e = earned(c.course), box = F.el("div", "cplps-in"), b = F.word(TOWARD, function () { show(b.getAttribute("aria-expanded") !== "true"); });
-    box.hidden = true; box.id = "cplps-in-" + (++ids);
+    var F = kit(), W = words(), e = earned(c.course), box = F.el("div", "cplps-in"), b = F.word("See programs", function () { show(b.getAttribute("aria-expanded") !== "true"); });
+    b.setAttribute("aria-label", "See programs that count " + c.t); box.hidden = true; box.id = "cplps-in-" + (++ids);
     b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", box.id);
     function show(on) {
-      box.hidden = !on; b.setAttribute("aria-expanded", on ? "true" : "false"); b.textContent = on ? "Hide the programs" : TOWARD;
+      box.hidden = !on; b.setAttribute("aria-expanded", on ? "true" : "false"); b.textContent = on ? "Hide programs" : "See programs"; b.setAttribute("aria-label", b.textContent + " that count " + c.t);
       if (!on || box.firstChild) return;
-      fill(box, [F.el("p", "cplpf-quiet", "Reading the programs it counts toward\u2026")]);
+      fill(box, [F.el("p", "cplpf-quiet", "Reading the programs\u2026")]);
       ctx.countsIn(c.t).then(function (list) {
-        if (!list.length) return fill(box, [F.el("p", null, "No program read so far at " + ctx.college + " names these courses. Ask the college how the units can count.")]);
-        fill(box, [F.el("p", null, "It counts toward " + W.many(list.length, "program") + " at " + ctx.college + ". Most courses first."), F.el("ul", null, list.map(function (p, i) {
+        if (!list.length) return fill(box, [F.el("p", null, "No program on file at " + ctx.college + " lists these courses. Ask the college how the units count.")]);
+        fill(box, [F.el("p", null, W.many(list.length, "program") + " at " + ctx.college), F.el("ul", null, list.map(function (p, i) {
           var go = function () { ctx.go({ college: ctx.college, control: p.control }); }, way = open && !i ? F.next("Open the pathway", go) : F.word("Open the pathway", go);
           way.setAttribute("aria-label", "Open the pathway: " + p.title + ", " + p.award);
           return F.el("li", null, [F.el("div", null, [F.el("b", null, p.title), F.el("p", null, W.award(p.award) || p.award)]), F.el("p", null, [F.el("b", null, W.many(p.codes.length, "course") + ": "), W.said(p.codes)]), way]);
         }))]);
-      }, function () { fill(box, [F.el("p", null, "The programs could not be read just now. Close this and open it again to retry.")]); });
+      }, function () { fill(box, [F.el("p", null, "The programs did not load. Reload to try again.")]); });
     }
     if (open) show(true);
     return F.el("li", "cplps-here", [F.el("div", null, [F.el("span", "cplps-t", c.t), c.i ? F.el("p", null, c.i) : null]),
-      F.el("p", null, [F.el("b", null, "Earns " + (c.u ? "up to " + W.amount(c.u, null, "units") : "credit") + " at " + W.short(ctx.college)), e.n ? ", in " + (e.more ? W.many(e.n, "course") + ", " + W.said(e.codes) + " among them." : W.said(e.codes) + ".") : "."]), b, box]);
+      F.el("p", null, [F.el("b", null, c.u ? "Up to " + W.amount(c.u, null, "units") : "Earns credit"), e.n ? ", " + (e.more ? W.many(e.n, "course") : W.said(e.codes)) : null]), b, box]);
   }
   // "CJ 4: 3 hours in Community Relations; CJ 51: 3 hours in Introduction to Corrections; and 6 more", as the Catalog lists them.
   function earned(list) {
@@ -418,17 +418,16 @@
       if (got) paint(ctx, creds);
       else {
         [V.foot, V.work, V.gone].forEach(function (n) { fill(n, []); });
-        fill(V.box, [F.el("p", "cplpf-big", ctx.failed ? "The live record could not be read just now, so no program is shown. Reload the page to try again." : "Reading the pathways…")]);
+        fill(V.box, [F.el("p", "cplpf-big", ctx.failed ? "The live record did not load. Reload to try again." : "Reading the pathways…")]);
       }
     }
     key = JSON.stringify([ctx.words, ctx.college, !!creds]);
     if (V.credKey !== key) { V.credKey = key; paintCredentials(ctx, creds); }
     if (!ctx.credentials(ctx.college)) ctx.loadCredentials().then(function () { if (F.onScreen(V.page) && now.credentials(now.college)) now.again(); });
-    F.set({ shape: "small", trail: ctx.trail, title: sentence(ctx.words), lead: lead(ctx, got, creds), views: true, ask: true, tools: ctx.tools });
+    F.set({ shape: "small", trail: ctx.trail, title: ctx.titled(ctx.words), lead: lead(ctx, got, creds), views: true, ask: true, tools: ctx.tools });
     return V.page;
   }
-  function line() { return got && !got.named.length ? "Try the name of the work, or of the training you have." : "Each row is one whole pathway. The one with the most credit comes first."; }
 
-  window.CPL_PATHWAYS_SEARCH = { draw: draw, page: function () { return V && V.page; }, line: line, found: found, waysIn: waysIn,
+  window.CPL_PATHWAYS_SEARCH = { draw: draw, page: function () { return V && V.page; }, found: found, waysIn: waysIn,
     rows: { ensureCss: ensureCss, gather: gather, figure: figure, counts: counts, most: most, holds: holds, tags: tags, row: row, listed: listed, gone: gone, taught: taught, num: num, fill: fill, heading: heading } };
 })();

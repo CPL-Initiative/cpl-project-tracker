@@ -124,15 +124,15 @@ const ready = (x) => until(() => rowOf(x, "PEDS M1029"));
   // (9) COBIx on #5526: a link whose words stand in another order, and a person who leaves before the files arrive
   const O = open("#commons/bar/more/gather?to=PEDS%20M1029&w=adapt"); O.boot(); await ready(O);
   check("(9) ⭐ a link in another order opens, and the address takes Gather's own order", await until(() => O.w.location.hash === "#commons/bar/more/gather?w=adapt&to=PEDS%20M1029"), O.w.location.hash);
-  const GONE = open("#commons/bar/more/gather?w=adapt"); GONE.boot(); await until(() => /Loading today/.test(txt(GONE.d.querySelector(".cdd"))));
-  const left = Array.from(GONE.d.querySelectorAll('.cdd [role="status"]')).filter((p) => /Loading today/.test(txt(p)))[0].parentNode; left.remove();
+  const GONE = open("#commons/bar/more/gather?w=adapt"); GONE.boot(); await until(() => /Loading the courses/.test(txt(GONE.d.querySelector(".cdd"))));
+  const left = Array.from(GONE.d.querySelectorAll('.cdd [role="status"]')).filter((p) => /Loading the courses/.test(txt(p)))[0].parentNode; left.remove();
   await until(() => HEAVY.every((f) => GONE.loads.includes(f))); await sleep(150);
-  check("(9) ⭐ one who left before the files came gets nothing drawn behind them", !left.querySelector(".cg-wrap") && /Loading today/.test(txt(left)), txt(left).slice(0, 120));
+  check("(9) ⭐ one who left before the files came gets nothing drawn behind them", !left.querySelector(".cg-wrap") && /Loading the courses/.test(txt(left)), txt(left).slice(0, 120));
   // (6) a file that does not arrive
   for (const f of ["unified_courses_members.js", "coci_lookup.js"]) {
     const M = open("#commons/bar/more/gather?w=adapt", { missing: f }); M.boot();
     const said = await until(() => Array.from(M.d.querySelectorAll('.cdd [role="alert"]')).filter((p) => /Gather/.test(txt(p)))[0]);
-    check("(6) " + f + " does not arrive: the page names it, and the words stay", said && txt(said).indexOf(f + " did not arrive") >= 0 && M.w.location.hash === "#commons/bar/more/gather?w=adapt", txt(said) + " " + M.w.location.hash);
+    check("(6) " + f + " does not arrive: the page says so and the way back, names no file, and the words stay", said && txt(said) === "Gather could not be loaded. Reload to try again." && M.w.location.hash === "#commons/bar/more/gather?w=adapt", txt(said) + " " + M.w.location.hash);
   }
   // (7) the old address and the old page
   check("(7) a Collect address with words lands in the bar with them", A.w.CPL_COMMONS.collectToBar("#collect/gather?w=adapt%20pe") === "commons/bar/more/gather?w=adapt%20pe", A.w.CPL_COMMONS.collectToBar("#collect/gather?w=adapt%20pe"));

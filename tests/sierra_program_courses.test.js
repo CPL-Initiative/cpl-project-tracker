@@ -234,8 +234,9 @@ block("13. Sierra reads complete records only, by her own filter", () => {
   check("the block says the record was read from the catalog and checked against the state's file",
     /read from the catalog and checked against the state's Program Course File/.test(FN));
   check("the handler passes the records into the block",
-    /const reqs = await fetchCheckedRequirements\(singleProfile\.college, listRows, sb\);/.test(FN)
-    && /singleProfile\.college\)\), reqs\);/.test(FN));
+    /fetchCheckedRequirements\(singleProfile\.college, listRows, sb\),/.test(FN)
+    && /const plain = settled && reqs \? new Map\(.*\) : reqs;/.test(FN)
+    && /singleProfile\.college, listRows, expandWithSynonyms\(asked\), plain as any, named\);/.test(FN));
   const { execFileSync } = require("child_process");
   let out = "";
   try { out = execFileSync("python3", ["kb/_program_requirements_load.py", "--check"], { encoding: "utf8" }); }

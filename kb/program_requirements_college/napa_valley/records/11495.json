@@ -1,0 +1,165 @@
+{
+ "college": "Napa Valley College",
+ "control_number": "11495",
+ "shape": "degree",
+ "title": "University Preparation in a Specific Major",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog's program page, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     18.0,
+     18.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": null,
+    "why": [],
+    "fill": [
+     42.0,
+     42.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "UNIVERSITY PREPARATION FOR A SPECIFIC MAJOR: ASSOCIATE OF ARTS DEGREE",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Program Requirements",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page names no course. The student chooses one major of a four-year university from ASSIST and completes at least 18 units of its lower division preparation.",
+   "The page asks for the general education requirements of 'NVC GE or Cal-GETC' and prints no figure for either.",
+   "The page prints no learning outcomes. Under Career Opportunities it names two examples of majors and no career."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_12",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+  "retrieved": "2026-12-29 12:34-12:40 PT",
+  "match_confidence": 90,
+  "match_why": "the page's title is 'University Preparation for a Specific Major', and its text opens with the state's own, 'University Preparation in a Specific Major'; the same award; the page prints no course, and the state lists none",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "current_catalog_prints_totals_only"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-12-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52607990633, 52609631746, 52615136649 and 52615878127",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "20228f5af58614ec3f9de6db976e000a13f7f5a44a019dd4282bfde254dc11e8",
+  "parser_notes": [
+   "the program's own page: one rule, and no course"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

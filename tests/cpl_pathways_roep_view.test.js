@@ -99,9 +99,9 @@ let opened = null;
     const f = p.display.figure, c = p.display.counts, says = DRIVE.pageParts(root).says, unit = p.measure === "hours" ? "hours" : "units";
     const size = f.total && f.total.min > 0 ? amt(f.total.min, f.total.max, unit) : "";
     let want;
-    if (c.here && c.here >= c.courses) { kinds.each++; want = c.courses === 1 ? "its one course" : "each of its " + c.courses + " courses"; }
+    if (c.here && c.here >= c.courses) { kinds.each++; want = c.courses === 1 ? "the one course" : "all " + c.courses + " courses"; }
     else if (f.up_to) { kinds.some++; want = size ? "can earn up to " + f.up_to + " of its " + size : "can earn up to " + amt(f.up_to, null, unit); }
-    else { kinds.none++; want = "No course here earns credit for prior learning at " + p.college + " yet."; }
+    else { kinds.none++; want = "No course here earns credit yet."; }
     if (!says.includes(want) || (size && !says.includes(size))) wrong.push(p.key + ": " + says);
   });
   check("(b) every record's sentence states the display build's figures", !wrong.length && kinds.each && kinds.some && kinds.none, wrong.join(" | ") || JSON.stringify(kinds));
@@ -138,7 +138,7 @@ let opened = null;
 
   // (d) a program whose map has not been read offers none, and says nothing of it
   check("(d) no fold for a map nobody has read, and none of the build's note about it",
-    ![...root.querySelectorAll("summary")].some((s2) => /term by term/.test(s2.textContent)) && rec.display.map.text && !root.textContent.includes(rec.display.map.text));
+    ![...root.querySelectorAll("summary")].some((s2) => /term.by.term/i.test(s2.textContent)) && rec.display.map.text && !root.textContent.includes(rec.display.map.text));
 
   // (e) the checks and the gaps
   const quiet = () => !root.querySelector(".cplpw-rgaps") && !root.querySelector(".cplpw-rchecks") && !root.querySelector(".cplpy-review");
@@ -186,7 +186,7 @@ let opened = null;
   const none = w.CPL_PATHWAYS_ROEP.programs.find((p) => !p.display.figure.up_to);
   T._renderRoepProgram(root, none);
   check("(b) a program with no CPL says so instead of printing zero",
-    DRIVE.pageParts(root).says.includes("No course here earns credit for prior learning at " + none.college + " yet.") && !/up to 0|\b0 units|0 of \d+ courses/i.test(root.textContent), DRIVE.pageParts(root).says);
+    DRIVE.pageParts(root).says.includes("No course here earns credit yet.") && !/up to 0|\b0 units|0 of \d+ courses/i.test(root.textContent), DRIVE.pageParts(root).says);
   check("(g) a record without outcomes shows no outcomes section",
     (none.record.program.outcomes || []).length > 0 || !root.querySelector(".cplpw-routcomes"));
 
@@ -203,16 +203,16 @@ let opened = null;
     return root.querySelector("details.cplpw-routcomes").textContent;
   };
   check("(g) the catalog's own outcomes say the catalog, and nothing about a department",
-    [null, "own_page", "catalog_section"].every((a) => /as the catalog prints them \(2\)/.test(said(a)) && /Copied word for word from the \S* ?catalog;/.test(said(a)) && !/department/.test(said(a))), said(null));
+    [null, "own_page", "catalog_section"].every((a) => /^Program learning outcomes \(2\)/.test(said(a)) && /Copied word for word from the \S* ?catalog\./.test(said(a)) && !/department/.test(said(a))), said(null));
   check("(g) a department's list says who set it, and names the college's outcomes page instead of the catalog",
-    /as the college prints them \(2\)/.test(said("department_set")) && /Set by the department for all its programs\./.test(said("department_set"))
-    && /from the college’s learning outcomes page;/.test(said("department_set")) && !/catalog/.test(said("department_set")), said("department_set"));
+    /^Program learning outcomes \(2\)/.test(said("department_set")) && /Set by the department for all its programs\./.test(said("department_set"))
+    && /from the college’s learning outcomes page\./.test(said("department_set")) && !/catalog/.test(said("department_set")), said("department_set"));
   check("(g) outcomes from the public curriculum view name it instead of the catalog",
-    /from the college’s public curriculum view;/.test(said("public_view")) && !/catalog|department/.test(said("public_view")), said("public_view"));
+    /from the college’s public curriculum view\./.test(said("public_view")) && !/catalog|department/.test(said("public_view")), said("public_view"));
 
   const broken = { key: "x", college: "X", title: "Y" };
   T._renderRoepProgram(root, broken);
-  check("(b) a record the build lacks says so", /unavailable/.test(root.textContent));
+  check("(b) a record the build lacks says so", /This program’s catalog record did not load\./.test(root.textContent));
 
   // Record shape 5 (Sam, Open Asks Sheet 78 card 2): a page that prints the degree total with
   // general education and no major total names both figures, and the bar stays off.
@@ -244,7 +244,7 @@ let opened = null;
     T._renderRoepProgram(root, rec);
     const m = rec.display.map;
     const fold = root.querySelector(".cplpw-rmap").closest("details");
-    check("(h) the map is one fold, open where the address says by term", fold.open && fold.querySelector("summary").textContent === "The college’s map, term by term");
+    check("(h) the map is one fold, open where the address says by term", fold.open && fold.querySelector("summary").textContent === "Term-by-term map");
     const terms = [...root.querySelectorAll(".cplpw-rterm")];
     check("(h) one box per term the map prints, labeled as printed",
       terms.length === m.terms.length && terms.every((t, i) => t.querySelector("h4").textContent.startsWith(m.terms[i].label)),
@@ -266,10 +266,10 @@ let opened = null;
     check("(h) and keeps the build's own note about it for reviewers", !root.textContent.includes(m.text));
     // Sheet 47 card 9: the figure along a read map, stated from the build.
     check("(h) the fold states the figure along the college's map, from the build",
-      root.querySelector(".cplpw-rmap").textContent.includes("Along this map, " + rec.display.figure.path + " units can come from credit for prior learning."), root.querySelector(".cplpw-rmap").textContent.slice(0, 200));
+      root.querySelector(".cplpw-rmap").textContent.includes("Up to " + rec.display.figure.path + " units of credit along this map."), root.querySelector(".cplpw-rmap").textContent.slice(0, 200));
     const cer = w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158");
     T._renderRoepProgram(root, cer);
-    check("(h) a program with no read map states no figure along one", !root.querySelector(".cplpw-rmap") && !/Along this map/.test(root.textContent));
+    check("(h) a program with no read map states no figure along one", !root.querySelector(".cplpw-rmap") && !/along this map/i.test(root.textContent));
     T._roepView.lay = "req";
     T._renderRoepProgram(root, rec);
     check("(h) the fold starts closed otherwise", !root.querySelector(".cplpw-rmap").closest("details").open);
@@ -361,15 +361,15 @@ let opened = null;
     check("(j) each off-list course shows in its term", JSON.stringify(outs.map((li) => li.getAttribute("data-codes")))
       === JSON.stringify(["KINF 51A", "KINF 51B", "KINF 52A"]), outs.map((li) => li.getAttribute("data-codes")).join(","));
     check("(j) each says in words that the college recommends it outside the program",
-      outs.every((li) => /Recommended by the college outside the program/.test(li.textContent)));
+      outs.every((li) => /Recommended, outside the program/.test(li.textContent)));
     check("(j) the note names the off-list courses once",
-      /names 3 courses the program does not list \(KINF 51A, KINF 51B, KINF 52A\)/.test(root.querySelector(".cplpw-rmap").textContent));
+      /The map also names 3 courses outside the program: KINF 51A, KINF 51B, KINF 52A\./.test(root.querySelector(".cplpw-rmap").textContent));
     check("(j) a listed course carries no outside mark",
       ![...root.querySelectorAll(".cplpw-rterm li.outside")].some((li) => /FIRE/.test(li.getAttribute("data-codes") || "")));
     const smc = w.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "smc_43767");
     T._renderRoepProgram(root, smc);
     check("(j) a map with nothing off the list shows no outside mark and no such note",
-      !root.querySelector("li.outside") && !/does not list/.test(root.querySelector(".cplpw-rmap").textContent));
+      !root.querySelector("li.outside") && !/also names/.test(root.querySelector(".cplpw-rmap").textContent));
     T._roepView.lay = "req";
   }
 }
@@ -434,9 +434,8 @@ let opened = null;
   const line = root.querySelector(".cplpy-main .cplpw-requiv");
   const e = rec && rec.display.equivalent_units;
   check("(m) a noncredit program states its hours as estimated equivalent units, not awarded units",
-    !!line && /^Estimated equivalent units/.test(line.textContent) && line.textContent.indexOf("at the lecture rate, 16–18 hours a unit (Title 5 section 55002.5)") > -1 &&
-    /For estimating only: equivalents, not awarded units\.$/.test(line.textContent) &&
-    Math.abs(Number((line.textContent.match(/is about ([0-9.]+) units?/) || [])[1]) - e.total.min) < 0.05,
+    !!line && /^About [0-9.]+ equivalent units?\. An estimate, not awarded units\.$/.test(line.textContent) && line.title.indexOf("at the lecture rate, 16–18 hours a unit (Title 5 section 55002.5)") > -1 &&
+    Math.abs(Number((line.textContent.match(/^About ([0-9.]+) equivalent units?/) || [])[1]) - e.total.min) < 0.05,
     line && line.textContent);
   const hourly = rec && allCards(w, root).find((t) => ((rec.display.courses[t.getAttribute("data-code")] || {}).equivalent_units || [])[0]);
   check("(m) a course's card states its printed hours alone", !!hourly && /^[0-9.,]+( to [0-9.,]+)? hours$/.test(hourly.querySelector(".u").textContent), hourly && hourly.querySelector(".u").textContent);
@@ -448,7 +447,7 @@ let opened = null;
   const root2 = w2.document.getElementById("cpl-pathways-root");
   w2.CPL_PATHWAYS_TAB._roepView.lay = "req";
   w2.CPL_PATHWAYS_TAB._renderRoepProgram(root2, w2.CPL_PATHWAYS_ROEP.programs.find((p) => p.key === "cerritos_42158"));
-  check("(m) a units program shows no equivalent line", !root2.querySelector(".cplpw-requiv") && !/estimated equivalent/.test(root2.textContent));
+  check("(m) a units program shows no equivalent line", !root2.querySelector(".cplpw-requiv") && !/estimated equivalent|equivalent units/.test(root2.textContent));
 }
 
 // ── (l) Recommended electives as their own block, and the careers the catalog names (Sam, 2026-10-11) ──
@@ -471,7 +470,7 @@ let opened = null;
   const lone = Object.assign({}, rec, { college: "Example College", control_number: "99999" });
   T._renderRoepProgram(root, lone);
   const last = DRIVE.pageParts(root).stops.pop();
-  check("(l) the careers the catalog names are the page's last stop", !!last && last.textContent === "CareerIronworkerand 1 more career the catalog names", last && last.textContent);
+  check("(l) the careers the catalog names are the page's last stop", !!last && last.textContent === "CareerIronworkerand 1 more career", last && last.textContent);
 }
 
 opened.then(() => {

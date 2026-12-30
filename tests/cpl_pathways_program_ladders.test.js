@@ -89,7 +89,7 @@ function cards(root) {
       && c[2].title === "B.S., Field Ironworker Supervisor" && c[2].side === OUT, JSON.stringify(c.map((x) => [x.side, x.title, x.kind])));
   const sec = root.querySelector(".cplpw-rstack"), grid = root.querySelector(".cplpy-cards"), fold = sec && sec.closest("details");
   check("(a) in one closed fold under the courses, which says how many it holds", !!fold && !fold.open
-    && fold.querySelector("summary").textContent === "Programs that share its courses (3)" && !!(grid.compareDocumentPosition(fold) & w.Node.DOCUMENT_POSITION_FOLLOWING), fold && fold.querySelector("summary").textContent);
+    && fold.querySelector("summary").textContent === "Programs sharing courses (3)" && !!(grid.compareDocumentPosition(fold) & w.Node.DOCUMENT_POSITION_FOLLOWING), fold && fold.querySelector("summary").textContent);
   // (b) the words on a card
   check("(b) the certificates read Certificate with their units, and Every course carries in",
     c[0] && c[0].award === "Certificate, 34 units" && c[0].kind === "Every course carries in" && c[1].award === "Certificate, 38 units",

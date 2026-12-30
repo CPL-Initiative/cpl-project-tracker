@@ -38,8 +38,8 @@
   var CR_FILTERS = [
     { id: "todo", label: "Needs a decision" },
     { id: "suggested", label: "Suggested groups" },
-    { id: "auto", label: "Folded by a rule" },
-    { id: "held", label: "Held by a screen" },
+    { id: "auto", label: "Folded by rule" },
+    { id: "held", label: "Held by screen" },
     { id: "done", label: "Decided" },
     { id: "open", label: "No rule or decision" },
     { id: "names", label: "Name to check" },
@@ -54,7 +54,7 @@
     { id: "college_noncredit", label: "College noncredit" },
     { id: "outside_provider", label: "Outside providers" },
     { id: "not_recorded", label: "Not recorded" },
-    { id: "credential", label: "Matched to a credential" },
+    { id: "credential", label: "Credential matched" },
     { id: "national_online_catalog", label: "Online catalogs" }
   ];
   var OFFER_WORD = { adult_school: "Adult school", rop: "ROP", college_noncredit: "College noncredit", outside_provider: "Outside provider",
@@ -76,32 +76,32 @@
   function hasPath(code) { return function (r) { return !r.again && pathsOf(r).some(function (p) { return p[0] === code; }); }; }
   var QUEUES = {
     subjects: { list: [{ id: "look", label: "To look at", is: function (r) { return (r.mq.gaps || []).length > 0; } }, { id: "masters", label: "Master’s degree", is: asks("masters") },
-      { id: "specific", label: "A specific degree", is: asks("specific") }, { id: "anydegree", label: "Any degree", is: asks("any") }, { id: "noncredit", label: "Noncredit", is: function (r) { return !!r.mq.noncredit; } }],
+      { id: "specific", label: "Specific degree", is: asks("specific") }, { id: "anydegree", label: "Any degree", is: asks("any") }, { id: "noncredit", label: "Noncredit", is: function (r) { return !!r.mq.noncredit; } }],
       name: "Show", all: "All common subjects" },
-    local_codes: { list: [{ id: "open", label: "No curated common subject", is: function (r) { return r.open; } },
+    local_codes: { list: [{ id: "open", label: "Not curated", is: function (r) { return r.open; } },
       { id: "elsewhere", label: "Name points elsewhere", is: function (r) { return !!r.elsewhere; } },
       { id: "none", label: "Not a subject", is: function (r) { return r.none; } }, { id: "noncredit", label: "Noncredit only", is: function (r) { return !r.credit && r.noncredit > 0; } },
-      { id: "catalog", label: "Only the catalog prints it", is: function (r) { return r.side === "catalog"; } }, { id: "state", label: "Only the state list has it", is: function (r) { return r.side === "state"; } }],
+      { id: "catalog", label: "Catalog only", is: function (r) { return r.side === "catalog"; } }, { id: "state", label: "State list only", is: function (r) { return r.side === "state"; } }],
       of: { under: { is: function (r, v) { return r.common === v; }, label: function (r) { return "Under " + r.stands; } }, at: { code: true, is: function (r, v) { return r.slug === v; }, label: function (r) { return r.college; } } },
       name: "Show", all: "All local subject codes" },
-    noncredit_titles: { list: [{ id: "none", label: "No common subject", is: function (r) { return !r.common; } }, { id: "shared", label: "Printed by more than one program", is: function (r) { return r.at > 1; } }],
+    noncredit_titles: { list: [{ id: "none", label: "No common subject", is: function (r) { return !r.common; } }, { id: "shared", label: "Shared titles", is: function (r) { return r.at > 1; } }],
       of: { under: { is: function (r, v) { return r.common === v; }, label: function (r) { return "Under " + r.stands; } } }, name: "Show", all: "All noncredit titles" },
     courses: { list: [{ id: "nodesc", label: "No description yet", file: true }], name: "Show", all: "All common courses" },
     crs: { list: CR_FILTERS, name: "Queue", all: "All queues" },
     offerings: { list: OFFER_FILTERS.concat([{ id: "unmatched", label: "No credential matched", is: function (r) { return !r.credential && inQueue("offerings", r, "all"); } }]), name: "Show", all: "All but online catalogs" },
-    credentials: { list: [{ id: "taught", label: "Taught by learning partners" }, { id: "noskills", label: "No skills from the issuer yet", is: noSkills },
-      { id: "inmapnoskills", label: "In MAP, no skills yet", is: function (r) { return noSkills(r) && /^In MAP/.test(r.statusRaw); } }], name: "Show", all: "All credentials" },
+    credentials: { list: [{ id: "taught", label: "Taught by learning partners" }, { id: "noskills", label: "No issuer skills", is: noSkills },
+      { id: "inmapnoskills", label: "In MAP, no skills", is: function (r) { return noSkills(r) && /^In MAP/.test(r.statusRaw); } }], name: "Show", all: "All credentials" },
     ppm: { list: [{ id: "unasked", label: "Not asked yet", is: statusIs(/not yet asked/) }, { id: "refused", label: "Refuse COBI’s reader", is: statusIs(/refuses/) }], name: "Show", all: "All mappers" },
-    agency_issuers: { list: [{ id: "notinmap", label: "Not in MAP", is: statusIs(/^Not in MAP/) }, { id: "nocredit", label: "In MAP, no credit yet", is: statusIs(/not yet articulated/) }], name: "Show", all: "All issuers" },
+    agency_issuers: { list: [{ id: "notinmap", label: "Not in MAP", is: statusIs(/^Not in MAP/) }, { id: "nocredit", label: "In MAP, no credit", is: statusIs(/not yet articulated/) }], name: "Show", all: "All issuers" },
     training_agencies: { list: [{ id: "nocredit", label: "No credit yet", is: statusIs(/no articulation/) }, { id: "unnamed", label: "Name no agency", is: statusIs(/^Placeholder/) }], name: "Show", all: "All training agencies" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
       { id: "rename", label: "Waiting for a rename" }, { id: "renamed", label: "Past names" }, { id: "waiting", label: "Combinations waiting" },
-      { id: "open", label: "Local titles not reviewed yet", is: function (r) { return r.openTitles > 0; } },
-      { id: "nocredit", label: "No college in MAP gives credit", file: true }, { id: "noagency", label: "No issuing agency", file: true },
+      { id: "open", label: "Local titles not reviewed", is: function (r) { return r.openTitles > 0; } },
+      { id: "nocredit", label: "No credit in MAP", file: true }, { id: "noagency", label: "No issuing agency", file: true },
       { id: "nosubject", label: "No common subject", is: function (r) { return !r.pending && !r.record && !r.primary && !state.subjUnread; } },
       { id: "statewide", label: "Statewide credit recommendation", file: true }, { id: "flagged", label: "Reads like a course title", is: function (r) { return !!r.flagged; } },
-      { id: "low", label: "A MAP title placed below 60", is: function (r) { return r.least < 60; } },
+      { id: "low", label: "Confidence below 60", is: function (r) { return r.least < 60; } },
       { id: "spacing", label: "Spacing to correct in MAP", is: function (r) { return !!(r.spacing && r.spacing.length); } }], name: "Show", all: "All exhibits", menus: true }
   };
   Object.keys(PATHS).forEach(function (c) { QUEUES.exhibits.list.push({ id: "path/" + c, label: PATHS[c], kind: "CPL type", is: hasPath(c) }); });
@@ -203,12 +203,12 @@
     var name = it ? (it.list === "sam" ? "job " + it.list_n + ", " : "") + it.name : PRIO.data ? "a job that is no longer on the Priority List" : "this job";
     /* An item the list does not carry is counted here, never dropped in silence. */
     var here = r && r.by ? bagFor(state.tab).rows.filter(function (x) { return r.by[x.code || x.title]; }).length : 0, off = r && r.by && bagFor(state.tab).rows.length ? r.n - here : 0;
-    var said = !r ? "Reading " + name + "…" : r.failed ? "The items of " + name + " could not be read, so the whole list shows." : r.by
+    var said = !r ? "Reading " + name + "…" : r.failed ? "Could not read " + name + ". The whole list shows." : r.by
       ? "Filtered to " + name + ": " + fmt(rows.length) + (rows.length === 1 ? " row" : " rows") + (r.words ? ", " + r.words : "") + "." + (off > 0 ? " " + fmt(off) + (off === 1 ? " more is" : " more are") + " not on this list now." : "")
-      : "Working on " + name + ". This list cannot show its items as rows, so the whole list shows and the job is beside it.";
-    return el("p", { class: "ccol-src", id: "ccol-job-line", role: "status" }, [said + " ", wordBtn(r && r.by ? "Clear the job filter" : "Close the job", function () { clearJob(); repaint("#ccol-ai-open"); }, { id: "ccol-job-clear" }),
+      : "Working on: " + name + ". This list is not filtered.";
+    return el("p", { class: "ccol-src", id: "ccol-job-line", role: "status" }, [said + " ", wordBtn(r && r.by ? "Clear job filter" : "Close job", function () { clearJob(); repaint("#ccol-ai-open"); }, { id: "ccol-job-clear" }),
       /* A row's Details or Curate takes the panel's place, so the way back to the job stays on the page. */
-      state.desk === "assist" && state.ai.view && state.ai.job === state.job ? null : wordBtn("Show the job", function () {
+      state.desk === "assist" && state.ai.view && state.ai.job === state.job ? null : wordBtn("Show job", function () {
         startJob(state.job, true);
         repaint("#ccol-desk-h");
       }, { id: "ccol-job-show" })]);
@@ -230,19 +230,19 @@
       label: "Subjects",
       mission: "Local subject codes aligned under common subjects to support finding, comparing and crediting courses throughout the system",
       canonical: "Yes. Every subject is curated.",
-      source: "kb/discipline_canonical_subj4.json",
-      where: "kb/discipline_canonical_subj4.json",
-      caption: "Common SUBJ disciplines. A code is Curated when the file assigns a 4-letter Common SUBJ. Reviewed-by addresses are not shown.",
-      relies: "Every common course number starts with its subject's four-letter code, so creating and renumbering common courses depends on this list. It also decides which subject a common course or a credit recommendation sits under, lines our subjects up with the state's faculty discipline list, and sets the order of work on the Commons priority list. What a Common SUBJ is: prototype/common_subj_explainer.html"
+      source: "COBI's subject list",
+      about: "One row for each discipline. Curated means it has its own four-letter common subject code.",
+      caption: "",
+      relies: "Numbering common courses, placing courses and credit recommendations under a subject, matching the state's faculty discipline list, and the order of work on the Priority List."
     },
     courses: {
       label: "Courses",
       mission: "Local course outlines of record (CORs) aligned as equivalent courses to support recommended adoption and credit throughout the system",
       codeLabel: "M-ID",
       canonical: "Yes, still being reviewed.",
-      source: "unified_courses_index.js (kind Course) + live public.kb_curation cross-listed disciplines",
-      where: "unified_courses_data.js, public.kb_curation",
-      caption: "Common courses whose id is an M-ID (kind Course in the unified course index). Stand-alone local rows, C-IDs, and CCNs are different identities and are not mixed into this list. How to spot course IDs: CCNs start with C + 4 digits (for example, ENGL C1000), C-IDs are a subject plus a 3-digit number with no letter prefix (for example, ENGL 100), and M-IDs start with M + 4 digits (for example, HIST M1129; M9xxx for noncredit).",
+      source: "COBI's common course list",
+      about: "Local courses with no common course are not on it.",
+      caption: "M-ID courses only, like HIST M1129. C-IDs (ENGL 100) and CCNs (ENGL C1000) are not on this list.",
       relies: "Creating and renumbering common courses, the articulations CPL Pathways suggests a college adopt, matching credit recommendations to courses, statewide counts of articulations, and attaching outcome statements to a course."
     },
     crs: {
@@ -250,18 +250,18 @@
       mission: "Credit recommendations (CRs), the course credits each exhibit merits, aligned with common courses to support faculty approval and credit throughout the system",
       codeLabel: "Group key",
       canonical: "Yes, the rows a reviewer confirmed.",
-      source: "kb/cr_reference_worklist.json, with live public.cr_reference_decisions over it",
-      where: "kb/cr_reference_worklist.json, public.cr_reference_decisions",
-      caption: "Every credit-recommendation group from the daily worklist. A queue filter keeps the rows that still need a decision, that a rule folded, or that a person already decided. The item is the canonical text. A signed-out read keeps the worklist's own decision, so a group a person already confirmed does not show as uncurated.",
+      source: "COBI's daily worklist and reviewers' decisions",
+      about: "One row for each group of like recommendations, built daily.",
+      caption: "",
       relies: "Matching MAP exhibits to college courses, the articulations CPL Pathways suggests a college adopt, and linking military and industry training to common courses."
     },
     exhibits: {
       label: "Exhibits",
       mission: "CPL exhibits built by college CPL teams, aligned under common titles to support adoption of approved credit throughout the system",
       canonical: "Yes, the Common Exhibit Reference.",
-      source: "kb/unified_titles.json",
-      where: "kb/unified_titles.json",
-      caption: "Canonical exhibit titles, one row per unified title, folded from the local MAP titles in kb/unified_titles.json. Local titles still waiting for a canonical title, titles the nightly check asks about, and titles waiting for a rename are rows too until someone decides them. Past names stand apart as a record, outside the counts.",
+      source: "COBI's common exhibit titles",
+      about: "One row for each common title, with the local MAP titles filed under it. Titles waiting for a name, a rename or another look are rows too. Past names are not counted.",
+      caption: "",
       relies: "Statewide counts of what colleges have articulated, the articulations CPL Pathways suggests a college adopt, and linking industry and military credentials to credit recommendations."
     },
     credentials: {
@@ -269,91 +269,86 @@
       mission: "Licenses, certifications and training matched to issuers, skills and credit to support recognition of what people have already earned",
       codeLabel: "Catalog ID",
       canonical: "A catalog, with names as each issuer publishes them.",
-      source: "kb/it_ai_credential_catalog.json",
-      where: "kb/it_ai_credential_catalog.json",
-      caption: "Industry credentials, the ASE tests colleges use in MAP, and what learning partners teach. Open one to see its skills, the colleges that give credit for it, or the programs that teach it.",
+      source: "COBI's industry credential catalog",
+      about: "Industry credentials, the ASE tests colleges use in MAP, and what learning partners teach.",
+      caption: "",
       relies: "Matching a credential's skills to courses, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and lining credentials up with workforce certifications."
     },
     programs: {
       label: "Programs",
       mission: "Local degree and certificate programs collected with their requirements and outcomes to support informed choices and completion throughout the system",
-      canonical: "Not yet. These are each college's own program titles.",
-      source: "live public.coci_college_programs",
-      where: "public.coci_college_programs",
-      caption: "Active COCI program records, paged live. The Common subject column shows the program TOP area. A Common SUBJ in parentheses is a display hint from the TOP code, not a discipline decision.",
+      canonical: "Not yet. Each college's own titles.",
+      source: "COCI, the state's program inventory",
+      caption: "Programs active in COCI. Common subject is a hint from the TOP code.",
       relies: "Mapping a program's required courses and pathway, applying CPL credit toward a degree or certificate, attaching program outcomes, and comparing programs across colleges."
     },
     slos: {
       label: "Unique SLOs", read: "courses",
       mission: "Student learning outcomes (SLOs) consolidated to their most basic forms to support course alignment and credit throughout the system",
-      canonical: "No. These are each college's own statements.",
-      source: "live public.course_outcomes (kind = slo)",
-      where: "public.course_outcomes",
-      caption: "Each statement as a college wrote it, one row for each course that uses it, so the same words can show more than once. The list loads as you scroll.",
+      canonical: "No. Each college's own statements.",
+      source: "College catalogs and course outlines",
+      caption: "One row per course, so a statement can repeat.",
       relies: "Comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete."
     },
     course_slos: {
       label: "SLOs", part: "Local course SLOs",
       mission: "Student learning outcomes (SLOs) written by local faculty, collected course by course to support credit for learning gained anywhere",
-      canonical: "No. These are each college's own statements, course by course.",
-      source: "live public.course_outcomes (kind = slo), one row per college and course code",
-      where: "public.course_outcomes",
-      caption: "Local college courses that have SLO rows, paged live. Choose a college to narrow the read. The subject filter matches the start of the local course code. Open a row to read that course's SLOs.",
+      canonical: "No. Each college's own statements.",
+      source: "College catalogs and course outlines",
+      caption: "Only courses with SLOs on file.",
       relies: "Attaching outcome statements to a course, comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete."
     },
     plos: {
       label: "Unique PLOs", read: "programs",
       mission: "Program learning outcomes (PLOs) consolidated to their most basic forms to support program alignment and career attainment throughout the system",
-      canonical: "No. These are each college's own statements.",
-      source: "live public.program_requirement_records (record.program.outcomes)",
-      where: "public.program_requirement_records",
-      caption: "Each statement as a college wrote it, one row for each program that uses it, so the same words can show more than once. The list loads as you scroll.",
+      canonical: "No. Each college's own statements.",
+      source: "COBI's program records, read from college catalogs",
+      caption: "One row per program, so a statement can repeat.",
       relies: "Lining CPL up with a program's outcomes, checking degree and certificate outcomes, and matching credential skills to programs."
     },
     program_plos: {
       label: "PLOs", part: "Local program PLOs",
       mission: "Program learning outcomes (PLOs) written by local faculty, collected program by program to support clear paths from college to career",
-      canonical: "No. These are each college's own statements, program by program.",
-      source: "live public.program_requirement_records joined to public.coci_college_programs for TOP code",
-      where: "public.program_requirement_records, public.coci_college_programs",
-      caption: "Local programs with the outcomes stored on their requirement record, paged live. College narrows the read. Subject filters by a TOP prefix when this page has one for that Common SUBJ. Open a row to read that program's PLOs.",
+      canonical: "No. Each college's own statements.",
+      source: "COBI's program records, read from college catalogs",
+      caption: "Only programs with PLOs on file.",
       relies: "Attaching outcomes to a program, lining CPL up with a program's outcomes, checking degree and certificate outcomes, and matching credential skills to programs."
     },
     skills: {
       label: "Skills",
       mission: "Skills drawn from the issuers' own standards and matched to credentials to support course credit, hiring and career growth",
-      canonical: "No. This is each issuer's own wording.",
-      source: "library/adopt/credential_skills.json",
-      where: "library/adopt/credential_skills.json",
-      caption: "Distinct skill lines the issuer published, from library/adopt/credential_skills.json. A line with no source text is not invented from the credential title.",
+      canonical: "No. Each issuer's own wording.",
+      source: "The issuers' own published standards",
+      about: "Each line as its issuer published it.",
+      caption: "",
       relies: "Matching credential skills to courses, comparing industry training with college courses, and sorting skills into one shared set of terms for CPL Pathways."
     },
     ppm: {
       label: "PPM",
       mission: "Program maps drawn by colleges in the Program Pathways Mapper (PPM), connected to courses and credit to support planning term by term",
       codeLabel: "Entry point",
-      canonical: "No separate list. COBI records each college's Program Pathways Mapper with its program sources.",
-      source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from public.program_source_registry and kb/supabase_program_source_ppm_hosts_s444.sql",
-      where: "public.program_source_registry, kb/supabase_program_source_ppm_hosts_s444.sql",
-      caption: "Colleges COBI records with a Program Pathways Mapper. The entry-point link opens that college's PPM in a new tab. Membership is the verified Dec 18, 2026 fold (the member list plus Napa Valley College).",
+      canonical: "No separate list.",
+      source: "The PPM member list and COBI's program sources",
+      about: "The PPM member list, and Napa Valley College.",
+      caption: "Colleges with a Program Pathways Mapper, as of December 18, 2026.",
       relies: "Mapping a program's courses and their order, and how COBI collects each college's program information."
     },
     agency_issuers: {
       label: "Agency Issuers",
       mission: "Issuing agencies matched to the credentials they stand behind to support trusted recognition and credit throughout the system",
       canonical: "No. Names as each issuer publishes them.",
-      source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from kb/it_ai_credential_catalog.json and kb/credentials.json",
-      where: "kb/it_ai_credential_catalog.json, kb/credentials.json",
-      caption: "Distinct agency issuers from the industry credential catalog and from issuing agencies recorded on MAP exhibits. Schools, districts, ROPs, adult schools, and placeholders were left out of the verified fold.",
+      source: "The industry credential catalog and MAP exhibits",
+      about: "Agencies in the credential catalog or on a MAP exhibit. ROPs, adult schools and placeholders are left out too.",
+      caption: "As of December 18, 2026. Schools and districts are left out.",
       relies: "Matching credentials and their skills, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and looking up licensing boards."
     },
     training_agencies: {
       label: "Training Agencies",
       mission: "Training partners matched to the credentials they prepare people for to support credit for learning outside the classroom",
       canonical: "No. Names as they appear on MAP exhibits.",
-      source: "kb/status/canonical_lists_registry.json (verified Dec 18, 2026) from kb/credentials.json, credential_reference_data.js, and public.chatbox_credentials",
-      where: "kb/credentials.json, credential_reference_data.js, public.chatbox_credentials",
-      caption: "Distinct training agency names recorded on MAP exhibits. COBI has no training-agency table. The names include high schools, districts, ROPs, apprenticeship sponsors, academies, and a few placeholders.",
+      source: "MAP exhibits",
+      about: "High schools, districts, ROPs, apprenticeship sponsors, academies and a few placeholders.",
+      caption: "Names on MAP exhibits, as of December 18, 2026.",
       relies: "Telling the agency that issues a credential apart from the one that trains for it, articulating apprenticeships and academies, and credit by exam with high schools and ROPs."
     },
     connections: {
@@ -361,61 +356,61 @@
       mission: "Partner systems, from COCI to the Program Pathways Mapper, connected to support shared data and clear pathways throughout the system",
       readOnly: true,
       find: "Find a connection or its owner",
-      canonical: "Yes. One entry for each connection.",
-      source: "COBI's record of its integrations",
-      where: "kb/cdc_integrations.json",
-      caption: "Outside datasets and platforms that share information with COBI, or could. Each row says where the connection stands, who owns it, and what it replaces or would replace.",
+      canonical: "Yes.",
+      source: "COBI's record of its connections",
+      about: "Systems that share data with COBI, or could.",
+      caption: "",
       relies: "How quickly the Commons can collect, what collecting costs, and how much still has to be gathered by hand."
     },
     offerings: {
       label: "Learning partner offerings (CAEP)",
       readOnly: true,
       find: "Find a program, school, county or credential",
-      canonical: "No. Program names as each school recorded them.",
-      source: "California Adult Education Program (CAEP) noncredit inventory, export of 2026-11-23",
-      where: "kb/caep_offerings.json, kb/caep_descriptions.json",
-      caption: "Career programs that adult schools, regional occupational programs and college noncredit divisions reported to the California Adult Education Program. A credential shows when the school's record names it or the program's name matches it, with how sure the match is. The listings that schools resell from national online catalogs (ed2go, UGotClass) are hidden until you choose Online catalogs.",
+      canonical: "No. Each school's own names.",
+      source: "California Adult Education Program (CAEP), November 23, 2026",
+      about: "Adult school, ROP and college noncredit programs. A credential shows where the school's record names it or the program's name matches it. Listings resold from national online catalogs show under Online catalogs.",
+      caption: "Career programs reported to the California Adult Education Program, as of November 23, 2026.",
       relies: "Finding which learning partner prepares students for a credential, and which partner's program could carry college credit."
     },
     local_codes: {
       label: "Local subject codes",
       late: true,   /* its files are 7.6 MB, so they are read once someone opens it; its count comes with the Subjects list */
       readOnly: true,
-      find: "Find a local subject code, its name, a college or a common subject",
-      canonical: "No. Local subject codes as each college prints them.",
-      source: "Each college's catalog and the state course list",
-      where: "kb/status/local_subject_titles.json, kb/status/statewide_subject_codes.json",
-      caption: "Every subject code a college puts on its own courses, with the common subject it stands for. One code can mean different subjects at different colleges, so each college has its own row.",
+      find: "Find a code, name, college or common subject",
+      canonical: "No. Each college's own codes.",
+      source: "College catalogs and the state course list",
+      about: "One code can mean different subjects at different colleges.",
+      caption: "One row per code per college.",
       relies: "Placing each local course under a common subject, which decides the common course it can join."
     },
     noncredit_titles: {
       label: "Noncredit subject titles",
       readOnly: true,
-      find: "Find a noncredit title, a code or a college",
-      canonical: "No. The headings noncredit programs print in their catalogs, one row for each title.",
+      find: "Find a title, code or college",
+      canonical: "No. Each program's own titles.",
       source: "The catalogs of the large noncredit programs",
-      where: "kb/status/noncredit_subject_titles.json",
-      caption: "Every subject title a large noncredit program prints over its courses, with the common subject it stands for. A title that several programs print is one row.",
+      about: "A title that several programs print is one row.",
+      caption: "Large noncredit programs only.",
       relies: "Giving a noncredit course its subject. The state keeps noncredit disciplines apart from credit ones."
     },
     held_codes: {
-      label: "Local subject codes with courses held",
+      label: "Local subject codes, held",
       readOnly: true,
-      find: "Find a local subject code, college or course title",
-      canonical: "No. Local subject codes as each college records them.",
-      source: "The held local courses, grouped by the subject code on them",
-      where: "kb/status/held_subject_codes.json",
-      caption: "Local subject codes with practicum, seminar, fieldwork, apprenticeship and like courses that COBI holds without an M-ID. Such a title does not say what the course teaches, so picking a common subject for the code does not release them.",
+      find: "Find a code, college or course title",
+      canonical: "No. Each college's own codes.",
+      source: "The local courses COBI holds",
+      about: "The title of such a course does not say what it teaches.",
+      caption: "Practicum, seminar and like courses, held without an M-ID. A common subject does not release them.",
       relies: "Seeing which colleges and codes hold these courses before a rule for their titles is set."
     }
   };
 
   var GLOSSARY = [
-    { re: "cross-listed disciplines|cross-listing|cross-listed|secondary subjects|secondary subject", def: "Additional disciplines that also teach this common course or credit recommendation at some colleges, kept beside the primary subject so no department loses coverage." },
+    { re: "cross-listed disciplines|cross-listing|cross-listed|secondary subjects|secondary subject", def: "Additional disciplines that also teach this common course or credit recommendation at some colleges, kept beside the common subject so no department loses coverage." },
     { re: "\\bsplit\\b", def: "Held back from merging into one common course or credit recommendation because colleges teach different content under a similar title." },
     { re: "CPL Pathways Adopt", def: "The COBI view that shows a college which articulated credentials and courses it already offers locally and can adopt for credit for prior learning." },
-    { re: "Common SUBJ|Common subject", def: "COBI's 4-letter subject code for a discipline (for example, HIST). An M-ID's prefix matches its primary Common SUBJ." },
-    { re: "Credit Recs|Common CRs|Common CR", def: "Common credit recommendation: a canonical statement of college credit for military, industry, or exam learning." },
+    { re: "Common SUBJ|Common subject", def: "COBI's 4-letter subject code for a discipline (for example, HIST). An M-ID starts with its common subject." },
+    { re: "Credit Recs|Common CRs|Common CR", def: "Common credit recommendation: a common statement of college credit for military, industry, or exam learning." },
     { re: "Auditor score", def: "An automated 0.00 to 1.00 score of how cleanly local courses sit inside a common course. This list shows a score only when a source row carries one." },
     { re: "Proposed title", def: "A name proposed for an item that is not curated yet. It shows only when it differs from the item's own name." },
     { re: "TOP codes|TOP code|TOP category|TOP area", def: "Taxonomy of Programs: the California Community Colleges' classification code for courses and programs. It is informational and never decides a discipline." },
@@ -571,6 +566,7 @@
   function esc(s) { return String(s == null ? "" : s); }
   function cleanDetail(s) {
     return esc(s)
+      .replace(/ \(403\)$/, "")
       .replace(/Confirmed by Sam/gi, "Confirmed by reviewer")
       .replace(/Sam Lee\s+(bulk|batch)\s+confirm/gi, "Reviewer $1 confirm")
       .replace(/Sam Lee\s+ruling/gi, "Reviewer ruling")
@@ -602,7 +598,7 @@
     if (row.pending) return esc(row.pending.proposed);
     var raw = esc(row.title).trim();
     var cleaned = raw
-      .replace(/^\d+\s*[-.)]\s*/, "")
+      .replace(/^\d{1,3}(?:[.)]\s+|\s+-\s+)/, "")   // a list's own number ("1. Welding"), never a number of the title's (2-D, 15-Hour)
       .replace(/\s+/g, " ")
       .replace(/\s*…$/, "")
       .trim();
@@ -650,9 +646,8 @@
     var own = otherOwners(code, esc(row.title));
     if (!own.length) return "";
     if (typeof window.confirm === "function" && window.confirm(
-      code + " is already the Common SUBJ of " + own.join(" + ") +
-      ".\n\nTwo disciplines sharing one code will collide at the SUBJ4 fold re-mint. " +
-      "Save anyway (e.g. an intentional convergence)?") === false) return "declined";
+      code + " is already the common subject code of " + own.join(" and ") +
+      ".\n\nTwo disciplines on one code will collide when courses are renumbered. Save anyway?") === false) return "declined";
     return "";
   }
   /* ── Exhibits: the titles that wait for a person ── */
@@ -681,10 +676,10 @@
   }
   /* Why a press may not save now, or "". A save made before the saved titles are read could replace one unseen. */
   function exhStop(row) {
-    if (!row.pending) return "This title is already in the reference. Correct it, in its details, renames it or joins it to another.";
+    if (!row.pending) return "Already in the reference. To change it, use Edit this title in its details.";
     var off = state.readOff.exhibits;
     if (off === "reading") return "Saving waits until the saved titles are read.";
-    if (off) return "Saving is off: the titles saved since this list was built could not be read, and a save could replace one. Reload to read them.";
+    if (off) return "Saving is off: the latest saves could not be read. Reload to try again.";
     return "";
   }
   /* A rename needs a name of its own. One the reference holds, or one another title here was just given, would combine
@@ -698,7 +693,7 @@
   function exhRename(row, title) {
     var p = row.pending;
     if (title === p.current) return exhKept(row);
-    if (exhNameTaken(row, title)) return { error: title + " is already in the reference. A rename here keeps two titles apart; to join them, look this one up under Correct an exhibit title." };
+    if (exhNameTaken(row, title)) return { error: title + " is already in the reference. To join the two, use Edit this title." };
     return { put: [{ course_id: CRED_PREFIX + p.current, field: CRED_TITLE, value: title, stamp: true }], shown: title };
   }
   function exhKept(row) {
@@ -716,9 +711,9 @@
       saves: function (row) { return !!row.pending; },
       key: function (row) { return row.pending && row.pending.kind === "rename" ? CRED_PREFIX + row.pending.current : row.pending && row.pending.raws.length === 1 ? EXH_PREFIX + row.pending.raws[0] : EXH_HOLD + esc(row.uid); },
       holdKey: function (row) { return EXH_HOLD + esc(row.uid); },
-      confirmLabel: "Use the proposed title",
-      confirmAllLabel: function (n) { return n === 1 ? "Use the proposed title" : "Use the proposed titles for all " + n; },
-      asideLabel: "Keep the current title",
+      confirmLabel: "Use proposed title",
+      confirmAllLabel: function (n) { return n === 1 ? "Use proposed title" : "Use " + n + " proposed titles"; },
+      asideLabel: "Keep current title",
       /* A conflict, a title someone already saved, and a name with no official source each wait for their own press. */
       bulk: function (row) { var p = row.pending; return !!p && p.kind !== "title" || (!!p && !p.conflict && !p.saved && !p.needsName); },
       confirm: function (row) {
@@ -730,7 +725,7 @@
       edit: function (row, text, issuer) {
         var stop = exhStop(row), title = esc(text).replace(/\s+/g, " ").trim(), p = row.pending;
         if (stop) return { error: stop };
-        if (!title) return { error: "Type a canonical title first." };
+        if (!title) return { error: "Type a title first." };
         if (p.kind === "look" && title === p.current) return exhKept(row);
         return exhSave(row, title, issuer);
       },
@@ -760,7 +755,7 @@
       },
       read: function (rows) { return readExhibitSaves(rows || []); },
       settle: settleExhibits,
-      editLabel: "Canonical title",
+      editLabel: "Common title",
       editValue: function (row) { return row.pending ? row.pending.proposed || row.pending.current || row.pending.raws[0].trim() : ""; },
       /* A rename carries the title's name only; its issuer stays as the reference has it. */
       secondLabel: function (row) { return row.pending && row.pending.kind === "rename" ? "" : "Issuer"; },
@@ -770,7 +765,7 @@
       key: function (row) { return "_CANON_SUBJ4::" + esc(row.title); },
       confirm: function (row) {
         var code = esc(row.code).trim();
-        if (!SUBJ4_RE.test(code)) return { error: "This discipline has no common subject code to confirm. Use Edit to file one." };
+        if (!SUBJ4_RE.test(code)) return { error: "No common subject code to confirm. Use Edit to add one." };
         return { put: [{ course_id: ADAPTERS.subjects.key(row), field: "canonical_subj4", value: code }], shown: code };
       },
       edit: function (row, text) {
@@ -795,7 +790,7 @@
       },
       edit: function (row, text) {
         var t = esc(text).trim();
-        if (!t) return { error: "Type the canonical text first." };
+        if (!t) return { error: "Type the wording first." };
         if (!esc(row.code)) return { error: "This row has no group key to save under." };
         return { decide: [crPayload(row, "confirmed", t)], shown: t };
       },
@@ -810,7 +805,7 @@
       },
       hold: function (row, note) { return { put: [saver().holdRow(ADAPTERS.crs.holdKey(row), note)] }; },
       read: function () { return readCuration("_CR_LIST::", ["list_hold", "list_flag"]); },
-      editLabel: "Canonical text",
+      editLabel: "Common wording",
       editValue: function (row) { return syntheticTitle("crs", row) || esc(row.title); }
     }
   };
@@ -912,7 +907,7 @@
       var join = by[CRED_PREFIX + row.title + "|" + CRED_JOIN], name = by[CRED_PREFIX + row.title + "|" + CRED_TITLE], to = join ? esc(join.value).trim() : "";
       if (row.pending || !to || !name || esc(name.value).trim() !== to || to === row.title || (state.famOf || {})[row.title] === to) return;
       row.queues = Object.assign({}, row.queues, { waiting: true });
-      row.fields = [{ label: "Combination waiting", value: "Saved as one title with " + to + ". The nightly build joins them, and this row leaves the list then." }].concat(row.fields || []);
+      row.fields = [{ label: "Combination waiting", value: "Saved as one title with " + to + ". The nightly build joins them." }].concat(row.fields || []);
     });
   }
   function holdNote(v) {
@@ -1014,6 +1009,10 @@
   function fieldsOf(pairs) {
     return pairs.map(function (p) { return field(p[0], p[1]); }).filter(Boolean);
   }
+  /* The registry file's own labels, in the page's words; "" leaves one out. Its words for a file or a run are left out of the values too. */
+  var REG_LABEL = { "Entry-point link": "", "Entry-point link basis": "", "Registry sequence source": "", "Last reader check": "", "Recorded in": "", "PPM mapper host (registry sequence_host)": "Mapper host", "Host listed on the PPM member list": "Host on the member list",
+    "On PPM member list (programmapper.org/ppm-schools, copied Oct 21, 2026)": "On the PPM member list", "Mapper access for COBI's reader": "Access for COBI's reader", "Reader note": "Note", "Active COCI programs at this college": "Active COCI programs",
+    "Issuer name variants in COBI": "Other names in COBI", "MAP exhibits naming this issuer": "MAP exhibits", "MAP exhibits naming this trainer": "MAP exhibits", "Adopting colleges (chatbox_credentials)": "Adopting colleges" };
   function fromArrays(pack) {
     var L = pack.L || [];
     return (pack.R || []).map(function (r) {
@@ -1022,8 +1021,8 @@
       for (i = 0; i < L.length; i++) {
         var v = r[5 + i];
         if (v == null || v === "") continue;
-        if (L[i] === "Entry-point link") continue;
-        f.push({ label: L[i], value: cleanDetail(v) });
+        var label = L[i] in REG_LABEL ? REG_LABEL[L[i]] : L[i];
+        if (label) f.push({ label: label, value: cleanDetail(v).replace(/ \((?:kb\/|registry )[^)]*\)/g, "") });
       }
       var code = r[2] == null ? "" : String(r[2]);
       return {
@@ -1061,8 +1060,8 @@
       function section(k) { return /^CCR/.test(P[k] && P[k].section || "") ? P[k].section : ""; }
       return { row: r, fields: [
         ["Name in the handbook", at.names.filter(function (n) { return n !== name; }).join("; ")],
-        ["Included in the handbook", r.areas || ""],
-        ["Degree the handbook asks for", (r.types || []).map(function (t) { return file.types[t]; }).join(". Also: ")],
+        ["Areas included", r.areas || ""],
+        ["Minimum qualification", (r.types || []).map(function (t) { return file.types[t]; }).join(". Also: ")],
         ["Title 5 rule", rules.map(own).join("; ")],
         ["Title 5 section", r.cite || rules.map(section).filter(Boolean).join("; ")],
         ["State noncredit categories", (r.noncredit_categories || []).join(", ")],
@@ -1129,14 +1128,14 @@
         var variants = d.local_subject_variants || {};
         var vk = Object.keys(variants).sort(function (a, b) { return variants[b] - variants[a]; });
         var basis = [];
-        basis.push(name + " is a discipline on the state's Minimum Qualifications list for faculty (the MQ disciplines). Each MQ discipline gets one common subject code.");
+        basis.push(name + " is on the state's Minimum Qualifications list for faculty. Each discipline there gets one common subject code.");
         if (d.canonical_subj4) basis.push("Code " + d.canonical_subj4 + ": " + (plainNote(d.basis_words) || "chosen by the Common Subjects Reference") + ".");
         basis.push((d.cid_subject_codes || []).length || d.ccn_subject_code
-          ? "Statewide codes that name this discipline's courses: " + [(d.cid_subject_codes || []).length ? "C-ID " + d.cid_subject_codes.join(", ") : "", d.ccn_subject_code ? "CCN " + d.ccn_subject_code : ""].filter(Boolean).join("; ") + "."
-          : "No C-ID or CCN subject code is recorded for this discipline yet.");
-        if (vk.length) basis.push("Subject codes colleges put on these courses, with the number of courses: " + vk.slice(0, 6).map(function (k) { return k + " " + fmt(variants[k]); }).join(", ") + (vk.length > 6 ? ", and " + fmt(vk.length - 6) + " more" : "") + ".");
-        if (top6) basis.push("The TOP code most of its courses carry is " + top6 + (d.top_modal_title ? " " + d.top_modal_title : "") + ". TOP and CIP are labels here; neither decides the subject.");
-        if (d.reviewed_at) basis.push((person ? "Confirmed one by one by a person on " : "Accepted in a reviewed batch on ") + d.reviewed_at.slice(0, 10) + ".");
+          ? "Statewide codes: " + [(d.cid_subject_codes || []).length ? "C-ID " + d.cid_subject_codes.join(", ") : "", d.ccn_subject_code ? "CCN " + d.ccn_subject_code : ""].filter(Boolean).join("; ") + "."
+          : "No C-ID or CCN subject code yet.");
+        if (vk.length) basis.push("Local subject codes, with their courses: " + vk.slice(0, 6).map(function (k) { return k + " " + fmt(variants[k]); }).join(", ") + (vk.length > 6 ? ", and " + fmt(vk.length - 6) + " more" : "") + ".");
+        if (top6) basis.push("Most common TOP code: " + top6 + (d.top_modal_title ? " " + d.top_modal_title : "") + ". TOP and CIP never decide the subject.");
+        if (d.reviewed_at) basis.push((person ? "Confirmed by a person on " : "Accepted in a reviewed batch on ") + d.reviewed_at.slice(0, 10) + ".");
         var narrative = { noSlos: true };
         if (dr.description) { narrative.description = dr.description; narrative.descriptionSource = "Synthesized draft. " + (dr.description_from || ""); }
         if (dr.plos && dr.plos.length) narrative.plos = dr.plos.map(function (t, i) { return { text: t, source: i === dr.plos.length - 1 ? "Synthesized draft. " + (dr.plos_from || "") : "" }; });
@@ -1153,13 +1152,11 @@
           narrative: narrative,
           basis: basis,
           fields: fieldsOf([
-            ["Common SUBJ code", d.canonical_subj4 || ""],
-            ["Code owner", "Common Subjects Reference"],
             ["Reviewed on", (d.reviewed_at || "").slice(0, 10)],
             ["Common courses", ccText],
-            ["Local subject codes seen", d.local_subject_total != null ? fmt(d.local_subject_total) : ""],
+            ["Local courses", d.local_subject_total != null ? fmt(d.local_subject_total) : ""],
             ["CIP sector", fam ? fam + (cipFam[fam] ? " " + cipFam[fam] : "") : ""],
-            ["CIP code", cip ? cip.cip + " " + cip.title + " (the CIP code most programs with this TOP code carry: " + Math.round((cip.share || 0) * 100) + "% of " + fmt(cip.programs || 0) + ")" : ""],
+            ["CIP code", cip ? cip.cip + " " + cip.title + " (" + Math.round((cip.share || 0) * 100) + "% of " + fmt(cip.programs || 0) + " programs with this TOP code)" : ""],
             ["TOP code", top6 ? top6 + (d.top_modal_title ? " " + d.top_modal_title : "") : ""],
             ["TOP category", d.top_category_title ? (d.top_category_2digit ? d.top_category_2digit + " " : "") + d.top_category_title : ""],
             ["C-ID subject codes", (d.cid_subject_codes || []).join(", ")]
@@ -1181,10 +1178,8 @@
       secondary: "",
       fields: fieldsOf([
         ["M-ID", id],
-        ["Number format", "M-ID: it starts with M and four digits."],
         ["Units", r[4] == null ? "" : String(r[4])],
-        ["Local subject codes on this course", r[2] || ""],
-        ["Index kind", "Course"]
+        ["Local subject codes", r[2] || ""]
       ])
     };
   }
@@ -1402,7 +1397,7 @@
     return page(0).then(function (pack) { return pack; }, function () { return { by: by, mode: "failed" }; });
   }
   function loadCrs() {
-    return crTimed("kb/cr_reference_worklist.json", "The credit recommendation worklist").then(function (pack) {
+    return crTimed("kb/cr_reference_worklist.json", "It").then(function (pack) {
       var W = pack.body || {};
       var groups = W.groups || [];
       if (!Array.isArray(groups)) throw new Error("The credit recommendation worklist has no groups.");
@@ -1410,11 +1405,11 @@
         var rows = groups.map(function (g) { return crGroupRow(g, dec.by[g.key] || null); });
         crStampQueues(rows);
         var error = "";
-        if (dec.mode === "failed") error = "Could not read the decisions table, so a decision saved since the last build is not shown. This is a failed read, not an empty table.";
+        if (dec.mode === "failed") error = "The latest decisions could not be read, so some may not show. Reload to try again.";
         return { rows: rows, total: rows.length, error: error };
       });
     }).catch(function (e) {
-      throw new Error("Could not load the credit recommendation worklist. " + (e && e.message || e));
+      throw new Error("Could not load the credit recommendation worklist. " + (/did not answer/.test(e && e.message) ? e.message : "Reload to try again."));
     });
   }
 
@@ -1424,13 +1419,13 @@
     state.exhibitErr = "";
     function read(url, what) {
       return getJSON(url).then(function (d) { return d && typeof d === "object" ? d : {}; }, function () {
-        state.exhibitErr += (state.exhibitErr ? " " : "") + what + " could not be read, so they are not in this list. Reload to try again.";
+        state.exhibitErr += (state.exhibitErr ? " " : "") + what + " could not be read and are missing here. Reload to try again.";
         return {};
       });
     }
-    return Promise.all([read("kb/exhibits_review.json", "The titles waiting for a canonical title"),
-      read("kb/exhibits_sweep.json", "The Another look titles"),
-      read("kb/exhibits_related.json", "The titles waiting for a rename")]).then(function (got) {
+    return Promise.all([read("kb/exhibits_review.json", "Titles waiting for a common title"),
+      read("kb/exhibits_sweep.json", "Another look titles"),
+      read("kb/exhibits_related.json", "Titles waiting for a rename")]).then(function (got) {
       var rows = [], names = got[0].colleges || [], built = Date.parse(got[0].written_at || "") || 0, swept = Date.parse(got[1].generated_at || "") || 0;
       (got[0].held || []).forEach(function (h) {
         if (!h || !esc(h.raw).trim()) return;
@@ -1444,8 +1439,8 @@
             ["Proposed issuer", h.issuer],
             ["Source of the proposal", h.from],
             ["Official name", h.needs_official_name ? "No issuer page on file names it yet. Check the name before you save it." : ""],
-            ["Title someone saved", h.saved],
-            ["Colleges that hold it", ((h.colleges && h.colleges.length ? h.colleges : h.art) || []).map(function (i) { return names[i] || ""; }).filter(Boolean).join(", ")],
+            ["Earlier saved title", h.saved],
+            ["Colleges", ((h.colleges && h.colleges.length ? h.colleges : h.art) || []).map(function (i) { return names[i] || ""; }).filter(Boolean).join(", ")],
             ["Credit recommendations", (h.local_courses || []).length ? "" : (h.credit_recs || []).map(function (c) { return [].concat(c).filter(Boolean).join(": "); }).join("; ")]
           ]) });
       });
@@ -1459,9 +1454,9 @@
           pending: { kind: "look", raws: raws, proposed: esc(c.proposed).trim(), issuer: esc(c.issuer), current: esc(c.current), built: swept },
           fields: fieldsOf([
             ["Issuer", c.issuer],
-            ["Local titles that would move", raws.join("; ")],
-            ["The proposed title", c.proposed_exists ? "Already in the reference, with " + fmt(c.proposed_locals) + " local title" + (c.proposed_locals === 1 ? "" : "s") : "New to the reference"],
-            ["Colleges that hold it", Object.keys(where).sort().join(", ")],
+            ["Local titles to move", raws.join("; ")],
+            ["Proposed title on file", c.proposed_exists ? "Yes, with " + fmt(c.proposed_locals) + " local title" + (c.proposed_locals === 1 ? "" : "s") : "No, it is new"],
+            ["Colleges", Object.keys(where).sort().join(", ")],
             ["Credit recommendations", c.locals.map(function (l) { return [l.course, l.credit].filter(Boolean).join(": "); }).filter(Boolean).join("; ")]
           ]) });
       });
@@ -1532,8 +1527,8 @@
       box.appendChild(el("p", { class: "ccol-dd" }, [el("strong", { text: esc(c[2]) || "No course title on file" }),
         el("span", { text: "\n" + [b.colleges[c[0]] || "", c[1], units].filter(Boolean).join(", ") + (c[5] ? "\nCredit recommendation: " + c[5] : "")
           + "\n" + (d ? "Catalog description: " + d : "No catalog description on file.")
-          + (d && !c[3] ? "\nRead it as a lead only: descriptions of noncredit courses are often out of date or copied from another course."
-            : d && d.length < THIN_DESC ? "\nRead it as a lead only: the description is too short to settle the title." : "") })]));
+          + (d && !c[3] ? "\nA lead only: noncredit descriptions are often out of date or copied."
+            : d && d.length < THIN_DESC ? "\nA lead only: too short to settle the title." : "") })]));
     });
     return box;
   }
@@ -1563,17 +1558,17 @@
     if (!M || !M.members) {
       if (MEMBERS.state === "loading") return say("Reading the local courses…");
       if (MEMBERS.state === "failed") say("The local courses could not be read.");
-      box.appendChild(wordBtn(MEMBERS.state === "failed" ? "Try again" : "Show its local courses", loadMembers, { id: "ccol-course-members" }));
+      box.appendChild(wordBtn(MEMBERS.state === "failed" ? "Try again" : "Show local courses", loadMembers, { id: "ccol-course-members" }));
       return box;
     }
     all = (M.members[r.code] || []).map(function (c) { return { at: (M.colleges || [])[c.c] || "College not named", code: c.n || "", title: c.t || "", units: c.u }; })
       .sort(function (a, b) { return a.at.localeCompare(b.at) || a.code.localeCompare(b.code, "en", { numeric: true }); });
-    if (!all.length) return say("No local course is under this number today.");
+    if (!all.length) return say("No local courses today.");
     all.forEach(function (c) { at[c.at] = 1; });
     say(fmt(all.length) + (all.length === 1 ? " local course" : " local courses") + " at " + fmt(Object.keys(at).length) + (Object.keys(at).length === 1 ? " college." : " colleges."));
     L = MEMBERS.all === r.code ? all : all.slice(0, FIRST_COURSES);
     L.forEach(function (c) { say(c.at + ": " + esc((c.code + " " + c.title).trim()) + (c.units ? ", " + c.units + (c.units === 1 ? " unit" : " units") : "")); });
-    if (L.length < all.length) box.appendChild(wordBtn("Show all " + fmt(all.length) + " local courses", function () { MEMBERS.all = r.code; paint(); }, { id: "ccol-course-members-all" }));
+    if (L.length < all.length) box.appendChild(wordBtn("Show all " + fmt(all.length), function () { MEMBERS.all = r.code; paint(); }, { id: "ccol-course-members-all", "aria-label": "Show all " + fmt(all.length) + " local courses" }));
     return box;
   }
   function codeCourses(r) {
@@ -1593,7 +1588,7 @@
         (c[at.cid] ? ", C-ID " + c[at.cid] : "") + (c[at.ccn] ? ", common course number " + c[at.ccn] : "") }));
     });
     if (L.length < all.length) {
-      var more = el("button", { type: "button", class: "ccol-word", id: "ccol-code-all", text: "Show all " + fmt(all.length) + " courses" });
+      var more = el("button", { type: "button", class: "ccol-word", id: "ccol-code-all", text: "Show all " + fmt(all.length), "aria-label": "Show all " + fmt(all.length) + " courses" });
       more.addEventListener("click", function () { C.all = r.code; paint(); });
       box.appendChild(more);
     }
@@ -1653,23 +1648,23 @@
         statusRaw: "Waiting for a rename" + (why ? ": " + why : ""),
         pending: { kind: "rename", raws: [], proposed: esc(r.proposed).trim(), issuer: esc(r.issuer), current: r.current, built: built },
         fields: fieldsOf([["Issuer", r.issuer]].concat(fields, [
-          ["Effect of a rename", "The old title stays as a search alias, and its local titles, colleges and students move with it."]])) });
+          ["Effect of a rename", "The old title still finds it. Its local titles, colleges and students move with it."]])) });
     }
     (rel.batches || []).forEach(function (b) {
       (b.rows || []).forEach(function (r) {
         add(r, esc(r.kind_label).toLowerCase() + (r.why ? ", " + r.why : ""), [
-          ["Title format of this issuer", b.format],
-          ["The ruling", rule.words ? (rule.date ? rule.date + ": " : "") + rule.words : ""],
+          ["Issuer's title format", b.format],
+          ["Ruling", rule.words ? (rule.date ? rule.date + ": " : "") + rule.words : ""],
           ["Local titles", fmt(r.locals)],
-          ["Colleges that articulate it", r.adopted ? fmt(r.adopted) : "None in MAP"]]);
+          ["Colleges with credit", r.adopted ? fmt(r.adopted) : "None in MAP"]]);
       });
     });
     state.famOf = {};
     Object.keys(rel.families || {}).forEach(function (name) {
       Object.keys(rel.families[name].members || {}).forEach(function (t) { state.famOf[t] = name; });
       (rel.families[name].exceptions || []).forEach(function (e) {
-        add({ current: e.title, proposed: "", issuer: rel.families[name].issuer }, "the parser cannot read its mix" + (e.why ? ", " + e.why : ""), [
-          ["Family", name], ["Its mix as written", e.mix], ["ASE tests", (e.tests || []).join(", ")], ["With", (e.with || []).join(", ")]]);
+        add({ current: e.title, proposed: "", issuer: rel.families[name].issuer }, "its tests could not be read" + (e.why ? ", " + e.why : ""), [
+          ["Family", name], ["Tests as written", e.mix], ["ASE tests", (e.tests || []).join(", ")], ["With", (e.with || []).join(", ")]]);
       });
     });
     return out;
@@ -1678,7 +1673,7 @@
      A record kept in case one needs to come back, so it saves nothing. */
   function renamedRows(list) {
     return (list || []).filter(function (r) { return r && r.title; }).map(function (r) {
-      return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "kb/exhibits_review.json", now: r.now || "",
+      return { title: r.title, uid: "renamed:" + r.title, code: "", primary: "", queues: { renamed: true }, record: "COBI's record of past names", now: r.now || "",
         statusRaw: "Past name", fields: fieldsOf([["Name change", r.words]]) };
     });
   }
@@ -1702,7 +1697,7 @@
       var mine = got[0], courses = got[1] && got[1].exhibit_subjects;
       state.subjNames = names;
       state.subjUnread = unread || !courses;
-      if (state.subjUnread) state.exhibitErr += (state.exhibitErr ? " " : "") + "Some common subjects could not be read, so those rows say Not read. Reload to try again.";
+      if (state.subjUnread) state.exhibitErr += (state.exhibitErr ? " " : "") + "Some common subjects could not be read. Reload to try again.";
       return function (row) {
         var c = (courses || {})[row.title] || [], first = mine[row.title] || c[0] || "";
         if (!row.primary) row.primary = first;
@@ -1741,11 +1736,11 @@
           primary: g.discipline || "",
           fields: fieldsOf([
             ["Issuer", F.issuer || (F.colleges == null ? "" : "None on file")],
-            ["Colleges that articulate it", F.colleges == null ? "" : F.colleges ? fmt(F.colleges) : "None in MAP"],
+            ["Colleges with credit", F.colleges == null ? "" : F.colleges ? fmt(F.colleges) : "None in MAP"],
             ["Earlier names", (F.earlier || []).join("; ")],
-            ["Local MAP titles folded in", fmt(g.n)],
-            ["Local titles not reviewed yet", g.open && !F.saved ? fmt(g.open) : ""],
-            ["Quality flag", g.flagged ? "One of its MAP titles reads like a course title, not a credential" : ""]
+            ["Local MAP titles", fmt(g.n)],
+            ["Local titles not reviewed", g.open && !F.saved ? fmt(g.open) : ""],
+            ["Quality flag", g.flagged ? "A MAP title here reads like a course, not a credential" : ""]
           ])
         };
       });
@@ -1766,7 +1761,7 @@
       if (!d) return;
       var text = typeof d === "string" ? d : (d.domain || d[0] || "");
       if (!esc(text).trim()) return;
-      out.push({ text: text, source: block.source_url || block.u || "Issuer skill text on the credential catalog" });
+      out.push({ text: text, source: block.source_url || block.u || "The issuer's published standards" });
     });
     return out;
   }
@@ -1782,7 +1777,7 @@
         var key = (esc(c.issuer) + "|" + esc(c.name)).toLowerCase();
         var more = extra[key];
         var skills = skillLines(c.skills);
-        if (more) skillLines(more).forEach(function (s) { skills.push({ text: s.text, source: more.u || "library/adopt/credential_skills.json" }); });
+        if (more) skillLines(more).forEach(function (s) { skills.push({ text: s.text, source: more.u || "The issuer's published standards" }); });
         var articulated = c.map_status === "articulated";
         return {
           title: c.name || c.id || "",
@@ -1818,8 +1813,8 @@
       });
       state.partnerError = "";
       return by;
-    }, function (e) {
-      state.partnerError = "The learning partner programs did not load (" + (e && e.message || e) + "). Reload the page to try again.";
+    }, function () {
+      state.partnerError = "The learning partner programs could not be read. Reload to try again.";
       return {};
     });
   }
@@ -1894,8 +1889,8 @@
             fields: fieldsOf([["Issuer", t.issuer], ["Also known as", t.earlier.join("; ")]]) };
         });
       });
-    }).then(function (rows) { state.aseError = ""; return rows; }, function (e) {
-      state.aseError = "The ASE titles from the credential reference did not load (" + (e && e.message || e) + "). Reload the tab to try again.";
+    }).then(function (rows) { state.aseError = ""; return rows; }, function () {
+      state.aseError = "The ASE titles could not be read. Reload to try again.";
       return [];
     });
   }
@@ -1905,10 +1900,10 @@
     var A = window.CPL_COMMONS_ASE;
     A.ready().then(function (M) {
       box.textContent = "";
-      box.appendChild(A.section(M, row.title) || el("p", { class: "ccol-dd ccol-empty", text: "No credit record names this title." }));
-    }, function (e) {
+      box.appendChild(A.section(M, row.title) || el("p", { class: "ccol-dd ccol-empty", text: "No college credit on file." }));
+    }, function () {
       box.textContent = "";
-      box.appendChild(el("p", { class: "ccol-dd ccol-empty", role: "status", text: "Each college's credit could not be read (" + (e && e.message || e) + "). Open the row again to retry." }));
+      box.appendChild(el("p", { class: "ccol-dd ccol-empty", role: "status", text: "Each college's credit could not be read. Open the row again to retry." }));
     });
     return box;
   }
@@ -1916,7 +1911,7 @@
   function programRow(r) {
     return {
       title: r.program_title || "",
-      statusRaw: "Local title, no canonical program yet",
+      statusRaw: "Local title, no common program yet",
       code: r.control_number || "",
       college: r.college || "",
       topCode: r.top_code || "",
@@ -1940,11 +1935,13 @@
     });
   }
 
+  /* Where a statement comes from, in words: the college, its course and the document read. */
+  function outcomeSource(c) { return [[c.college, c.course_code].filter(Boolean).join(" "), String(c.source_kind || "").replace(/_/g, " ")].filter(Boolean).join(", "); }
   function sloRowsFromCourses(list) {
     var rows = [];
     (list || []).forEach(function (c) {
       var outs = Array.isArray(c.outcomes) ? c.outcomes : [];
-      var source = "public.course_outcomes, kind slo, " + (c.college || "") + " " + (c.course_code || "");
+      var source = outcomeSource(c);
       outs.forEach(function (text) {
         if (!esc(text).trim()) return;
         rows.push({
@@ -1967,7 +1964,7 @@
   }
   function courseSloRow(c) {
     var outs = Array.isArray(c.outcomes) ? c.outcomes : [];
-    var source = "public.course_outcomes, kind slo" + (c.source_kind ? ", " + c.source_kind : "") + ", " + (c.college || "") + " " + (c.course_code || "");
+    var source = outcomeSource(c);
     var prefix = (esc(c.course_code).match(/^[A-Za-z]+/) || [""])[0].toUpperCase();
     return {
       title: c.course_title || c.course_code || "",
@@ -2024,7 +2021,7 @@
     return restGet(q, { count: !ctx.query, range: off + "-" + (off + PAGE - 1) }).then(function (res) {
       var rows = [];
       res.rows.forEach(function (rec) {
-        var source = "public.program_requirement_records, " + (rec.college || "") + " " + (rec.program_title || "");
+        var source = [rec.college, "program record"].filter(Boolean).join(", ");
         ploStatements(rec).forEach(function (text) {
           rows.push({
             title: text,
@@ -2059,7 +2056,7 @@
     if (ctx.query) q += "&program_title=ilike.*" + encodeURIComponent(ctx.query) + "*";
     return restGet(q, { count: true, range: off + "-" + (off + PAGE - 1) }).then(function (res) {
       var rows = res.rows.filter(function (rec) { return ploStatements(rec).length; }).map(function (rec) {
-        var source = "public.program_requirement_records record.program.outcomes, " + (rec.college || "");
+        var source = [rec.college, "program record"].filter(Boolean).join(", ");
         return {
           title: rec.program_title || "",
           statusRaw: "Raw local program PLOs",
@@ -2115,11 +2112,10 @@
             title: text,
             statusRaw: "Issuer wording",
             code: "",
-            narrative: { skills: [{ text: text, source: rec.u ? ("Issuer text, " + rec.u) : "library/adopt/credential_skills.json" }] },
+            narrative: { skills: [{ text: text, source: rec.u ? ("Issuer text, " + rec.u) : "The issuer's published standards" }] },
             fields: fieldsOf([
-              ["Credential key", key],
-              ["Line kind", line[1] || ""],
-              ["Registry record", rec.u || ""]
+              ["Credential", key.replace("|", ", ")],
+              ["Issuer page", rec.u || ""]
             ])
           });
         });
@@ -2144,7 +2140,7 @@
   }
   function offerDescription(id) {
     if (!offerText) return "Loading…";
-    if (offerText.failed) return "The descriptions could not be read. Reload the page to try again.";
+    if (offerText.failed) return "The descriptions could not be read. Reload to try again.";
     return offerText.of[id] == null ? "None on file." : offerText.texts[offerText.of[id]];
   }
 
@@ -2184,7 +2180,7 @@
   /* The local subject codes with courses held (kb/_held_subject_codes.py), the most courses first. Read-only. */
   function loadLocalCodes() {
     var L = (jobTable() || {}).localCodes;
-    if (!L) return Promise.reject(new Error("The rule that says which codes are curated could not be loaded."));
+    if (!L) return Promise.reject(new Error("no rule"));
     return Promise.all(L.files.map(getJSON)).then(function (a) {
       var F = {}; L.files.forEach(function (f, i) { F[f] = a[i]; });
       var rows = L.rows(F).map(function (c) {
@@ -2195,16 +2191,16 @@
           fields: fieldsOf([
             ["Local subject code", c.code],
             ["College", c.college],
-            ["Name the college prints for it", c.name],
+            ["Printed name", c.name],
             ["Source of the name", c.nameFrom],
             ["Common subject", c.none ? "None. It is marked as not a subject." : c.common ? c.common + " " + c.subject + (c.open ? ", not curated" : "") : ""],
             ["Source of the common subject", c.from],
-            ["Subject this name points to", c.elsewhere ? fmt(c.elsewhere.n) + " colleges file this name under " + c.elsewhere.code + " " + c.elsewhere.subject + ", and " + fmt(c.elsewhere.own) + " under " + c.common : ""],
+            ["Same name elsewhere", c.elsewhere ? fmt(c.elsewhere.n) + " colleges file this name under " + c.elsewhere.code + " " + c.elsewhere.subject + ", and " + fmt(c.elsewhere.own) + " under " + c.common : ""],
             ["Confidence", c.sure == null ? "" : c.sure + " of 100"],
             ["Credit courses", c.credit ? fmt(c.credit) : ""],
             ["Noncredit courses", c.noncredit ? fmt(c.noncredit) : ""],
-            ["Courses in the catalog", c.catalog ? fmt(c.catalog) : ""],
-            ["Listed in", c.side === "both" ? "The college's catalog and the state course list" : c.side === "catalog" ? "The college's catalog only" : "The state course list only"]
+            ["Catalog courses", c.catalog ? fmt(c.catalog) : ""],
+            ["Listed in", c.side === "both" ? "Catalog and state list" : c.side === "catalog" ? "Catalog only" : "State list only"]
           ])
         };
       });
@@ -2220,7 +2216,7 @@
         return { title: t.title, uid: "noncredit:" + t.title, code: t.common_code || "", common: t.common_code || "", statusRaw: "", stands: stands.trim(), at: t.programs,
           fields: fieldsOf([
             ["Common subject", t.common_code ? stands.trim() : ""],
-            ["State noncredit categories of its courses", (t.categories || []).map(function (c) { return c[0] + " (" + fmt(c[1]) + ")"; }).join("; ")],
+            ["State noncredit categories", (t.categories || []).map(function (c) { return c[0] + " (" + fmt(c[1]) + ")"; }).join("; ")],
             ["Headings as printed", (t.printed_as || []).join("; ")],
             ["Printed in", (t.members || []).map(function (m) { return (names[m.college] || m.college) + ", " + m.code + ": " + m.heading; }).join("; ")]
           ]) };
@@ -2236,15 +2232,15 @@
           title: esc(c.code) + (name ? " · " + name : ""), uid: "held:" + c.key, code: esc(c.code), statusRaw: "", held: c.held, at: c.colleges.length,
           fields: fieldsOf([
             ["Local subject code", c.code],
-            ["Names colleges print for it", (c.printed_names || []).join("; ")],
+            ["Printed names", (c.printed_names || []).join("; ")],
             ["Courses held", fmt(c.held)],
             ["Colleges", c.colleges.map(function (x) { return x.college + " (" + fmt(x.held) + ")"; }).join("; ")],
             ["Examples", (c.examples || []).map(function (x) { return x.title + ", " + x.college; }).join("; ")],
-            ["Common subject its other courses carry most", g && g.subj4 ? g.subj4 + ", " + Math.round(100 * g.share) + "% of " + fmt(g.votes) + " courses" : ""]
+            ["Common subject of its other courses", g && g.subj4 ? g.subj4 + ", " + Math.round(100 * g.share) + "% of " + fmt(g.votes) + " courses" : ""]
           ])
         };
       });
-      if (rows.length !== j.totals.codes) throw new Error("The file says " + fmt(j.totals.codes) + " codes and holds " + fmt(rows.length) + ".");
+      if (rows.length !== j.totals.codes) throw new Error("the count is off");
       return { rows: rows, total: rows.length };
     });
   }
@@ -2270,9 +2266,9 @@
           fields: fieldsOf([
             ["School or college", o.institution],
             ["Taught by", OFFER_WORD[o.taught_by] || o.taught_by],
-            ["Provider, as recorded", o.provider],
-            ["Reason for the match", OFFER_WHY[o.match_flag] || o.match_flag],
-            ["Credential the school names", o.credential_stated],
+            ["Provider", o.provider],
+            ["Match", OFFER_WHY[o.match_flag] || o.match_flag],
+            ["Credential, as recorded", o.credential_stated],
             ["Hours", o.hours],
             ["Area of study", o.cip_title],
             ["Consortium", o.consortium],
@@ -2281,7 +2277,7 @@
           ])
         };
       });
-      if (rows.length !== j.count) throw new Error("The file says " + fmt(j.count) + " programs and holds " + fmt(rows.length) + ".");
+      if (rows.length !== j.count) throw new Error("the count is off");
       return rows;
     });
   }
@@ -2413,8 +2409,8 @@
       bag.loading = false;
       bag.ready = true;
       bag.error = /timeout|canceling statement/i.test(e.message || "")
-        ? "That read timed out. Choose a college to narrow it, then try again."
-        : (e.message || "The list did not load.");
+        ? "The read timed out. " + (FILTERS[tab] ? "Choose a college, then try again." : "Reload to try again.")
+        : /^Could not load /.test(e.message) ? e.message : "This list could not be read. Reload to try again.";
       return bag;
     });
   }
@@ -2640,7 +2636,7 @@
       ".ccol-table th{position:sticky;top:0;z-index:1;background:var(--cmn-head-bg);color:var(--cmn-heading);text-align:center;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--cmn-line);}",
       ".ccol-table th button{font-weight:700;}",
       ".ccol-table th.ccol-item{text-align:left;}",
-      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:4px 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{position:relative;padding:0 6px;border:1px solid var(--border-strong);border-radius:3px;background:none;color:var(--cmn-ink-2);font-size:11px;font-weight:400;line-height:18px;white-space:nowrap;text-decoration:none;}a.ccol-chip::after{content:'';position:absolute;inset:-3px 0;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
+      ".ccol-tagged,.ccol-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;}.ccol-chips{gap:0 6px;}.ccol-tagged>.ccol-item-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:inherit;}.ccol-chip{position:relative;padding:0 7px;background:none;color:var(--cmn-ink-2);font-size:11px;font-weight:400;line-height:24px;white-space:nowrap;text-decoration:none;}.ccol-chip::after{content:'';position:absolute;inset:2px 0;border:1px solid var(--border-strong);border-radius:3px;pointer-events:none;}.ccol-chip:hover{text-decoration:underline;}.ccol-chip:focus-visible{outline:2px solid var(--cmn-link);outline-offset:2px;}.ccol-side-chips{padding:0 16px 10px;}",
       ".ccol-table tbody tr{background:var(--cmn-surface);}",
       ".ccol-table td{padding:3px 8px;border-bottom:1px solid var(--cmn-line-soft);vertical-align:middle;}",
       ".ccol-nowrap td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
@@ -2849,7 +2845,7 @@
     box.appendChild(el("div", { class: "ccol-dt" }, [glossaryNode(OUTCOME[tab])]));
     if (row.usedBy) row.usedBy.forEach(function (u) { box.appendChild(el("p", { class: "ccol-dd", text: u })); });
     else if (own.length) box.appendChild(el("ul", { class: "ccol-dd" }, own.map(function (it) { return el("li", { text: it.text }); })));
-    else box.appendChild(el("p", { class: "ccol-dd ccol-empty", text: "No " + OUTCOME[tab] + " are stored on this record." }));
+    else box.appendChild(el("p", { class: "ccol-dd ccol-empty", text: "None on file." }));
     if (row.setBy) box.appendChild(el("p", { class: "ccol-src", text: row.setBy }));
     if (own.length && own[0].source) box.appendChild(el("p", { class: "ccol-src", text: "Source: " + own[0].source }));
     return [box];
@@ -2872,10 +2868,10 @@
       return box;
     }
     var desc = n.description ? [{ text: n.description, source: n.descriptionSource || "Synthesized description" }] : [];
-    blocks.push(lines(/^Draft /.test(n.descriptionSource || "") ? "Description, a draft" : "Description", desc, "No synthesized description is on file for this record. Nothing here is written from the title."));
-    if (!row.noSlos) blocks.push(lines("SLOs", n.slos, "No student learning outcomes are stored on this record."));
-    blocks.push(lines("PLOs", n.plos, "No program learning outcomes are stored on this record."));
-    blocks.push(lines("Skills", n.skills, "No skill statements are stored on this record."));
+    blocks.push(lines(/^Draft /.test(n.descriptionSource || "") ? "Description, a draft" : "Description", desc, "None on file."));
+    if (!row.noSlos) blocks.push(lines("SLOs", n.slos, "None on file."));
+    blocks.push(lines("PLOs", n.plos, "None on file."));
+    blocks.push(lines("Skills", n.skills, "None on file."));
     if (n.draftNote) blocks.push(el("p", { class: "ccol-src", text: n.draftNote }));
     return blocks;
   }
@@ -2890,7 +2886,7 @@
       var det = window.CPL_UC_DETAILS[row.code];
       row.narrative = row.narrative || {};
       row.narrative.description = det.d;
-      row.narrative.descriptionSource = (det.s ? det.s + ". " : "") + "File: unified_courses_details.js.";
+      row.narrative.descriptionSource = det.s ? det.s + "." : "";
       if (state.picked[state.tab] === rowKey(state.tab, row)) paint();
     }
   }
@@ -2911,7 +2907,7 @@
   // Columns a reader can hide on a tab (Sam, 2026-12-19). Item always stays.
   // Proposed title starts hidden on Subjects, where every row is curated.
   var COL_MIN = 24, COL_MAX = 2000;
-  var PAST_WORDS = "A record of past names, kept in case one needs to come back. Nothing to do here: each shows its name in use today.";
+  var PAST_WORDS = "A record only, in case a name needs to be restored. Nothing to do here.";
   var COL_LABEL = { subject: "Subject", proposed: "Proposed title", status: "Status" };
   function colHidden(tab, col) {
     var h = state.hidden[tab];
@@ -2984,14 +2980,14 @@
       { card: "courses", metric: "cards_blank_description", w: "common courses with no description", o: "common course with no description", p: "Collect", href: "#commons/lists/courses/nodesc" }],
     crs: [
       { live: function () { return queued("crs", "todo"); }, w: "groups that need a decision", o: "group that needs a decision", p: "Curate", href: "#commons/lists/crs/todo" },
-      { card: "cr", metric: "cr_pairs_open", w: "ACE recommendations worded differently in MAP, or missing ACE’s text", o: "ACE recommendation worded differently in MAP, or missing ACE’s text", p: "Curate", href: "" }],
+      { card: "cr", metric: "cr_pairs_open", w: "ACE recommendations that do not match ACE’s text", o: "ACE recommendation that does not match ACE’s text", p: "Curate", href: "" }],
     exhibits: [
       { card: "exhibit", metric: "titles_filed", left: true, w: "exhibit titles to completion", o: "exhibit title to completion", p: "Curate", href: "#commons/lists/exhibits/open" },
       { live: function () { return queued("exhibits", "titles"); }, w: "titles waiting for a common title", o: "title waiting for a common title", p: "Curate", href: "#commons/lists/exhibits/titles", by: "exhibit" },
       { card: "exhibit", metric: "credentials_no_subject", w: "credentials with no common subject", o: "credential with no common subject", p: "Curate", href: "#commons/lists/exhibits/job/nosubj", by: "nosubj" }],
     credentials: [
-      { gate: "credentials", left: true, w: "credentials in MAP with no skills from their issuer", o: "credential in MAP with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials/inmapnoskills", by: "skills" },
-      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials no college in MAP gives credit for", o: "credential no college in MAP gives credit for", p: "Connect", href: "#commons/lists/exhibits/nocredit" },
+      { gate: "credentials", left: true, w: "credentials in MAP with no issuer skills", o: "credential in MAP with no issuer skills", p: "Collect", href: "#commons/lists/credentials/inmapnoskills", by: "skills" },
+      { card: "credentials", metric: "credentials_with_credit", left: true, w: "credentials with no credit in MAP", o: "credential with no credit in MAP", p: "Connect", href: "#commons/lists/exhibits/nocredit" },
       { live: function () { return counted("offerings", "unmatched"); }, w: "learning partner programs with no credential matched", o: "learning partner program with no credential matched", p: "Connect", href: "#commons/lists/offerings/unmatched" }],
     programs: [
       { card: "programs", metric: "programs_neither", w: "programs still to collect", o: "program still to collect", p: "Collect", href: "#commons/lists/programs/job/programs", by: "programs" },
@@ -3003,7 +2999,7 @@
     program_plos: [
       { job: "catalogdata", re: /Program outcomes ([\d,]+)/, w: "programs with no outcomes yet", o: "program with no outcomes yet", p: "Collect", href: "#commons/lists/programs/job/catalogdata", by: "catalogdata" }],
     skills: [
-      { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no skills from their issuer", o: "industry credential with no skills from its issuer", p: "Collect", href: "#commons/lists/credentials/noskills", by: "skills" }],
+      { card: "credentials", metric: "industry_skills", left: true, w: "industry credentials with no issuer skills", o: "industry credential with no issuer skills", p: "Collect", href: "#commons/lists/credentials/noskills", by: "skills" }],
     ppm: [
       { live: function () { return counted("ppm", "unasked"); }, w: "mappers COBI has not asked yet", o: "mapper COBI has not asked yet", p: "Collect", href: "#commons/lists/ppm/unasked" },
       { live: function () { return counted("ppm", "refused"); }, w: "mappers that refuse COBI’s reader", o: "mapper that refuses COBI’s reader", p: "Collect", href: "#commons/lists/ppm/refused" }],
@@ -3101,7 +3097,7 @@
     if (!PRIO.asked) PRIO.asked = getJSON(PRIORITY).then(function (j) {
       if (!j || !Array.isArray(j.items) || !Array.isArray(j.card_items)) throw new Error("shape");
       return bots.then(function () { PRIO.data = j; PRIO.error = ""; });
-    }).catch(function () { PRIO.asked = null; PRIO.error = "The Priority List could not be read. Reload the page to try again."; })
+    }).catch(function () { PRIO.asked = null; PRIO.error = "The Priority List could not be read. Reload to try again."; })
       .then(function () { paintKeys(); });
     return PRIO.asked;
   }
@@ -3487,7 +3483,7 @@
     read(at);
     var off = D.filter(function (d) { return d.change; }).map(function (d) { return phaseDay(d.day, true); });
     return el("figure", { class: "ccol-phase-fig" }, [el("figcaption", { text: title }),
-      el("p", { class: "ccol-phase-scale", text: "Up to " + fmt(top) + " a day." + (typeof need === "number" ? " Dashed: the " + fmt(need) + " a day the date needs." : "") + (off.length ? " Left off the line: " + off.join(" and ") + ", when what is counted changed." : "") }), plot,
+      el("p", { class: "ccol-phase-scale", text: "Peak " + fmt(top) + " a day." + (typeof need === "number" ? " Dashed: " + fmt(need) + " a day needed." : "") + (off.length ? " Left out: " + off.join(" and ") + ", when the count changed." : "") }), plot,
       el("p", { class: "ccol-phase-days" }, [el("span", { text: phaseDay(D[0].day, true) }), el("span", { text: phaseDay(D[n - 1].day, true) })]), say]);
   }
   function phaseCharts(P) {
@@ -3508,7 +3504,7 @@
       var t = new Date(iso);
       return !iso || isNaN(t) ? "TBA" : t.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
     }
-    var heads = ["Line", "Done", "Left", "Last 14 days", "Last 7 days", "The date needs", "ETA"];
+    var heads = ["Line", "Done", "Left", "Last 14 days", "Last 7 days", "Needed", "ETA"];
     return el("div", { class: "ccol-phase-details", id: "ccol-phase-details" }, [
       el("div", { class: "ccol-phase-scroll", role: "region", "aria-label": "Phase 1, line by line", tabindex: "0" }, [el("table", { class: "ccol-phase-table" }, [
         el("thead", {}, [el("tr", {}, heads.map(function (h) { return el("th", { scope: "col", text: h }); }))]),
@@ -3517,8 +3513,8 @@
             .map(function (t) { return el("td", { text: t }); })));
         }))])]),
       phaseCharts(P),
-      el("p", { text: "Collect. " + ((P.notes || {}).collect || "TBA") }), el("p", { text: "Curate. " + ((P.notes || {}).curate || "TBA") + " The four lists are exhibit titles, common courses, credit recommendations and common subjects." }),
-      el("p", { class: "ccol-phase-asof", text: "Each date is estimated from the last 14 days, and it can move. Collect was counted on " + (P.census_at ? stamp(P.census_at) : phaseDay(P.collect_day)) + ", Curate on " + phaseDay(P.curate_day) + "." }),
+      el("p", { text: "Collect. " + ((P.notes || {}).collect || "TBA") }), el("p", { text: "Curate. " + ((P.notes || {}).curate || "TBA") + " Lists: exhibit titles, common courses, credit recommendations and common subjects." }),
+      el("p", { class: "ccol-phase-asof", text: "Dates estimated from the last 14 days. Collect counted " + (P.census_at ? stamp(P.census_at) : phaseDay(P.collect_day)) + "; Curate, " + phaseDay(P.curate_day) + "." }),
       /* Phase 1 is the first of three; the plan and the bar's own card hold the other two. */
       el("p", {}, ["All three phases: ", el("a", { class: "ccol-word", href: "library/college-collections-plan/", text: "College Collections Plan" }), " · ",
         el("a", { class: "ccol-word", href: "#commons/bar/more/eta", text: "Collection ETA" })])]);
@@ -3576,8 +3572,8 @@
   /* AI Assist: the Priority List's open jobs in its order, then each key number above zero that no open job covers. */
   function whyOf(it) {
     var o = it.order || {}, r = it.rank || {}, why = [], stages = (((PRIO.data || {}).order_of_operations || {}).stages || []).length;
-    if (o.gate_job && !o.gate_met) why.push("It holds up stage " + o.stage + " (" + o.stage_name + ")" + (o.stage < stages ? " and the stages after it." : "."));
-    if (r.unit && r.courses > 0) why.push("It affects about " + fmt(r.courses) + " courses.");
+    if (o.gate_job && !o.gate_met) why.push("Holds up stage " + o.stage + " (" + o.stage_name + ")" + (o.stage < stages ? " and later stages." : "."));
+    if (r.unit && r.courses > 0) why.push("About " + fmt(r.courses) + " courses.");
     return why.join(" ");
   }
   /* The Priority List's first open job, when it is off this card and comes before it: an earlier stage, or a gate this
@@ -3590,7 +3586,7 @@
     var waits = [], next = mine.depends_on.slice(), k;
     while ((k = next.pop())) if (waits.indexOf(k) < 0) { waits.push(k); next = next.concat((card(k) || { depends_on: [] }).depends_on); }
     var earlier = mine.stage != null && o.stage != null && o.stage < mine.stage, gate = o.gate_job && !o.gate_met && waits.indexOf(o.card) >= 0;
-    return earlier || gate ? { id: first.id, name: first.name, to: to, why: whyOf(first) || "It is stage " + o.stage + " (" + o.stage_name + "), before this list." } : null;
+    return earlier || gate ? { id: first.id, name: first.name, to: to, why: whyOf(first) || "Stage " + o.stage + " (" + o.stage_name + ") comes before this list." } : null;
   }
   function assistItems(scope, pillar) {
     var out = [], unread = 0, seen = {}, jobs = (PRIO.data || {}).items || [];
@@ -3606,7 +3602,7 @@
         if (q.n == null) { unread++; return; }
         if (!q.n || (q.by && jobOf(q.by)) || seen[q.words]) return;
         seen[q.words] = true;
-        out.push({ kind: "number", id: k + ":" + q.words, name: fmt(q.n) + " " + q.words, metric: q.done, pillar: q.pillar, lists: [k], who: "", why: "No job on the Priority List covers this yet.", href: q.href });
+        out.push({ kind: "number", id: k + ":" + q.words, name: fmt(q.n) + " " + q.words, metric: q.done, pillar: q.pillar, lists: [k], who: "", why: "No job covers this yet.", href: q.href });
       });
     });
     return { items: out, unread: unread };
@@ -3665,9 +3661,9 @@
     }));
   }
   /* A section under the numbered jobs, closed until a person opens it. */
-  function deskSection(id, title, lead, body) {
+  function deskSection(id, title, body) {
     return el("section", { class: "ccol-ai-sec", id: id, "aria-labelledby": id + "-h" }, [el("div", { class: "ccol-ai-sech" }, [el("h4", { id: id + "-h", text: title }), foldBtn(id + "-b", title, ["Show", "Hide"])]),
-      state.ai.folds[id + "-b"] ? el("div", {}, [el("p", { class: "ccol-src", text: lead }), body()]) : null]);
+      state.ai.folds[id + "-b"] ? el("div", {}, [body()]) : null]);
   }
   function countOf(n, one, many) { return fmt(n) + " " + (n === 1 ? one : many); }
   /* A job's two actions, and no link to an old view (Sam, 2026-12-25): its list, filtered to it, with the job beside it;
@@ -3728,7 +3724,7 @@
   function roundSend(st, go) {
     st.busy = true; st.msg = "Saving…"; repaint("#ccol-round");
     return go().then(function () { st.busy = false; repaint("#ccol-round"); }, function () {
-      st.busy = false; st.msg = "Not saved. The page could not reach COBI’s records just now. Try again."; repaint("#ccol-round");
+      st.busy = false; st.msg = "Not saved. COBI’s records could not be reached. Try again."; repaint("#ccol-round");
     });
   }
   /* sub is the one course a confirm's Change works on: it takes the doubt round's answers, and the round stays on its subject. */
@@ -3798,7 +3794,7 @@
     return roundSend(st, function () {
       return saver().take(e.take).then(function (res) {
         if (!res.ok || !res.taken) { st.msg = res.ok ? refusalText({ reason: "nothing_of_yours" }) : refusalText(res); return; }
-        back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + (e.take.some(function (k) { return k.value !== undefined; }) ? ". Someone changed the save since, so the others stay." : ". The others changed since, so they stay.") : "Undone. Your save was taken back.");
+        back(res.taken < e.take.length ? "Undone for " + fmt(res.taken) + " of " + fmt(e.take.length) + (e.take.some(function (k) { return k.value !== undefined; }) ? ". Someone changed the save since, so the others stay." : ". The others changed since, so they stay.") : "Undone.");
         roundRows(st, e.off || [], true);
         /* A row saved twice in this round has a new time now, so the older save's Undo looks for that one. */
         (res.rows || []).forEach(function (r) { st.log.forEach(function (o) { (o.take || []).forEach(function (k) { if (k.course_id === r.course_id && k.field === r.field) k.at = r.reviewed_at; }); }); });
@@ -3896,7 +3892,7 @@
     }
     if (st.K.one && x.open.length > 1) {
       var all = st.K.all ? [["", x.open.length === 2 ? "Both courses" : "All " + x.open.length + " courses"]] : [];
-      box.appendChild(el("p", { text: all.length ? "One answer covers them all, or give one course an answer of its own." : "Give one course an answer of its own. The others stay in this item." }));
+      box.appendChild(el("p", { text: all.length ? "One answer for all, or choose one course." : "The other courses stay in this item." }));
       pick("ccol-round-course", "Course", all.concat(x.open.map(function (c) { return [c.id, c.name || c.id + " " + titleOf(c.id)]; })), E.course, function (v) { E.course = v; if (st.K.all) E.ruling = v ? st.K.one(x, v, titleOf).other : x.other; });
     }
     var own = it.answers || K.answers;
@@ -3946,11 +3942,11 @@
   function roundView(it) {
     var st = state.round && state.round.job === it.id ? state.round : startRound(it.id), K = st.K, box = el("section", { class: "ccol-round", id: "ccol-round", tabindex: "0", "aria-label": "Lightning round" });
     function say(text, cls) { if (text) box.appendChild(el("p", { class: cls || "ccol-src", role: "status", text: text })); }
-    if (st.loading) { say("Reading the items and the latest rulings…"); return box; }
+    if (st.loading) { say("Reading the items…"); return box; }
     var S = saver(), can = !!S && S.standing() === "signed_in", x = st.i < st.end ? st.items[st.i] : null, left = st.items.length - st.i;
     /* save: true for a press that writes, so it waits for a signed-in reviewer. */
     function press(text, key, go, save, main) {
-      var b = el("button", { type: "button", class: main ? "ccol-next" : "ccol-word", text: text, "aria-keyshortcuts": key || null, disabled: st.busy || (save && !can) ? "" : null });
+      var b = el("button", { type: "button", class: main ? "ccol-next" : "ccol-word", text: text, "aria-keyshortcuts": key || null, title: key ? "Key: " + key : null, disabled: st.busy || (save && !can) ? "" : null });
       b.addEventListener("click", go);
       return b;
     }
@@ -3962,8 +3958,8 @@
       if (did.length) box.appendChild(el("p", { text: "This batch: " + n("save") + " saved, " + n("hold") + " on hold, " + n("skip") + " skipped." }));
       if (!left) box.appendChild(el("p", { text: K.ask ? K.ask : st.skipped.length || st.held.length ? "No other " + K.noun + " is waiting." : "Every " + K.noun + " in this job has a ruling." }));
       box.appendChild(el("div", { class: "ccol-ai-acts" }, [left ? press("Next " + Math.min(10, left), "", function () { st.from = st.i; st.end = Math.min(st.i + 10, st.items.length); st.msg = ""; repaint("#ccol-round"); }, false, true) : K.ask ? null : nextJob(it),
-        !left && st.skipped.length ? press("Go through the skipped (" + fmt(st.skipped.length) + ")", "", function () { var L = st.skipped; st.skipped = []; roundAgain(L); }) : null,
-        !left && st.held.length ? press("Go through those on hold (" + fmt(st.held.length) + ")", "", function () { var L = st.held; st.held = []; roundAgain(L); }) : null, undo]));
+        !left && st.skipped.length ? press("Review skipped (" + fmt(st.skipped.length) + ")", "", function () { var L = st.skipped; st.skipped = []; roundAgain(L); }) : null,
+        !left && st.held.length ? press("Review holds (" + fmt(st.held.length) + ")", "", function () { var L = st.held; st.held = []; roundAgain(L); }) : null, undo]));
     } else {
       box.appendChild(el("p", { class: "ccol-src", text: "Item " + fmt(st.i - st.from + 1) + " of " + fmt(st.end - st.from) + (st.found ? " for " + st.found + "." : " in this batch. " + fmt(left) + (left === 1 ? " " + K.noun + " waits." : " " + K.noun + "s wait.")) + (st.held.length ? " " + fmt(st.held.length) + " on hold." : "") }));
       var titles = {}, titleOf = function (id) { return titles[id] || ""; };
@@ -3982,17 +3978,17 @@
       if (st.edit) box.appendChild(roundForm(st, x, function (t, k, go, main) { return press(t, k, go, !!main, !!main); }, titleOf));
       if (x.start) {
         box.appendChild(el("div", { class: "ccol-ai-acts" }, [press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
-        box.appendChild(el("p", { class: "ccol-src", text: "Keys: a saves, s Skip, h Hold, u Undo. " + K.note }));
+        if (K.note) box.appendChild(el("p", { class: "ccol-src", text: K.note }));
       } else if (!st.edit) {
         var acts = x.reads.map(function (r, i) {
           return r.ruling === "split" ? press("Split it", i ? "" : "a", function () { roundEdit(st, x, r); }, true, !i) : press("Save: " + roundSaid(st, x, r), i ? "" : "a", function () { roundSave(r); }, true, !i);
         });
         box.appendChild(el("div", { class: "ccol-ai-acts" }, acts));
         box.appendChild(el("div", { class: "ccol-ai-acts" }, [press(K.one && !K.all && x.open.length > 1 ? "Change one course" : "Change", "c", function () { roundEdit(st, x, x.reads[0]); }, true), press("Skip", "s", roundSkip), press("Hold", "h", roundHold, true), undo]));
-        box.appendChild(el("p", { class: "ccol-src", text: "Keys: a takes the first answer, c Change, s Skip, h Hold, u Undo. " + K.note }));
+        if (K.note) box.appendChild(el("p", { class: "ccol-src", text: K.note }));
       }
-      if (state.jobRead[it.id].offline) say("The latest rulings could not be read, so a " + K.noun + " someone already ruled on may show here. Each save reads them again first.");
-      if (!S) say("Saving is not available on this page right now. Reload it to try again.", "ccol-err");
+      if (state.jobRead[it.id].offline) say("The latest rulings could not be read, so a " + K.noun + " already ruled on may show. Each save checks first.");
+      if (!S) say("Saving is off. Reload to try again.", "ccol-err");
       else if (!can) box.appendChild(signInBlock());
     }
     box.addEventListener("keydown", function (ev) {
@@ -4025,7 +4021,7 @@
       var H = window.CPL_HANDOVER;
       if (H) { node.replaceChild(H.box(h.subject, { apiHeading: "h4", apis: h.apis, onChange: standing }), say); standing(); return; }
       delete kept[at];   /* asked for again at the next repaint */
-      say.className = "ccol-err"; say.textContent = "The hand-over box could not be loaded. Reload the page to try again.";
+      say.className = "ccol-err"; say.textContent = "The hand-over box could not be loaded. Reload to try again.";
     }
     if (!window.CPL_HANDOVER && window.CPL_TABS && CPL_TABS.loadScript) CPL_TABS.loadScript("commons_handover.js", "CPL_HANDOVER", done);
     else done();
@@ -4052,13 +4048,13 @@
     function press(id, text, go, off, main) { var b = el("button", { type: "button", class: main ? "ccol-next" : "ccol-word", id: id, text: text, disabled: F.busy || off ? "" : null }); b.addEventListener("click", go); return b; }
     function done(text) { F.busy = false; F.said = text; if (state.swap === F) repaint("#ccol-swap"); }
     function named(n) { return fmt(n) + (n === 1 ? " title" : " titles"); }
-    function lost() { done("COBI’s records could not be read just now. Try again."); }
+    function lost() { done("COBI’s records could not be read. Try again."); }
     function show() {
       if (!F.find) return done("Type the words to find.");
-      F.busy = true; F.plan = null; F.took = []; F.said = "Reading the titles and what people saved…"; repaint("#ccol-swap");
+      F.busy = true; F.plan = null; F.took = []; F.said = "Reading the titles…"; repaint("#ccol-swap");
       return loadSaver().then(function () { return T.items(titles); }).then(function (items) {
         F.plan = T.rows(items, F); F.plan.forEach(function (r) { r.on = !r.lack; });
-        done(F.plan.length ? named(F.plan.length) + " would change." + (F.plan.length > SWAP_MOST ? " The first " + fmt(SWAP_MOST) + " are here; show the changes again after saving them." : "") : "None of these " + fmt(titles.length) + " titles holds those words there.");
+        done(F.plan.length ? named(F.plan.length) + " would change." + (F.plan.length > SWAP_MOST ? " The first " + fmt(SWAP_MOST) + " show. Save them, then show changes again." : "") : "No match in " + (titles.length === 1 ? "this title." : "these " + fmt(titles.length) + " titles."));
       }).catch(lost);
     }
     function mine() { return (F.plan || []).slice(0, SWAP_MOST).filter(function (r) { return r.on && !r.lack && !r.saved; }); }
@@ -4115,12 +4111,12 @@
     var pick = el("select", { id: "ccol-swap-in", "aria-label": "Look in" });
     SWAP_IN.forEach(function (o) { pick.appendChild(el("option", { value: o[0], text: o[1] })); }); pick.value = F.col;
     pick.addEventListener("change", function () { F.col = pick.value; });
-    box.appendChild(el("p", { text: "The words change in " + (titles.length === 1 ? "the one title" : "the " + fmt(titles.length) + " titles") + " the list shows now. Every change is shown first." }));
+    box.appendChild(el("p", { text: "Covers the " + (titles.length === 1 ? "one title" : fmt(titles.length) + " titles") + " the list shows." }));
     box.appendChild(el("div", { class: "ccol-ai-picks" }, [el("label", { class: "ccol-ai-pick ccol-swap-in" }, [el("span", { text: "Look in" }), pick]), field("ccol-swap-find", "Find", F.find, function (v) { F.find = v; }), field("ccol-swap-rep", "Replace with", F.rep, function (v) { F.rep = v; })]));
-    box.appendChild(el("div", { class: "ccol-ai-acts" }, [tick("ccol-swap-case", "Match capitals", F.mcase, function (v) { F.mcase = v; }), tick("ccol-swap-whole", "The whole value only", F.whole, function (v) { F.whole = v; })]));
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [tick("ccol-swap-case", "Match capitals", F.mcase, function (v) { F.mcase = v; }), tick("ccol-swap-whole", "Whole value only", F.whole, function (v) { F.whole = v; })]));
     var ready = mine().length;
-    box.appendChild(el("div", { class: "ccol-ai-acts" }, [ready ? press("ccol-swap-save", "Save " + (ready === 1 ? "this change" : "these " + fmt(ready) + " changes"), save, !can, true) : null,
-      press("ccol-swap-show", "Show the changes", show, !titles.length, !ready), F.took.length ? press("ccol-swap-undo", "Undo this replace", undo) : null]));
+    box.appendChild(el("div", { class: "ccol-ai-acts" }, [ready ? press("ccol-swap-save", "Save " + (ready === 1 ? "this change" : fmt(ready) + " changes"), save, !can, true) : null,
+      press("ccol-swap-show", "Show changes", show, !titles.length, !ready), F.took.length ? press("ccol-swap-undo", "Undo replace", undo) : null]));
     box.appendChild(say);
     if (F.plan && F.plan.length) box.appendChild(el("ul", { class: "ccol-swap-list", "aria-label": "The changes" }, F.plan.slice(0, SWAP_MOST).map(function (r, i) {
       var t = el("input", { type: "checkbox", id: "ccol-swap-" + i, disabled: r.lack || r.saved || F.busy ? "" : null }), name = r.item.key;
@@ -4128,13 +4124,13 @@
       return el("li", {}, [el("label", { class: "ccol-swap-tick" }, [t, el("span", {}, [F.col === "name" ? null : el("span", { class: "ccol-ai-name", text: name }), el("span", { class: "ccol-swap-was", text: "Now: " + r.was }), el("span", { class: "ccol-swap-now", text: "After: " + (r.now || "nothing") })])]),
         el("p", { class: r.stop ? "ccol-err" : "ccol-src", text: r.saved ? "Saved." : r.stop || r.lack || (F.col === "name" && /^join it to /.test(T.said(r.item, r.ans)) ? "This will " + T.said(r.item, r.ans) + "." : "") })]);
     })));
-    if (!S) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "Saving is not available on this page right now. Reload it to try again." }));
+    if (!S) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "Saving is off. Reload to try again." }));
     else if (!can) box.appendChild(signInBlock());
     return box;
   }
   function jobDesk() {
     var A = state.ai, J = jobTable(), it = jobHere(A.job), box = el("div", { id: "ccol-ai", "data-view": A.view, "data-job": A.job });
-    box.appendChild(wordBtn("Back to the jobs", function () { A.view = A.job = A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-back" }));
+    box.appendChild(wordBtn("Back to jobs", function () { A.view = A.job = A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-back" }));
     if (!it) { box.appendChild(el("p", { class: PRIO.error ? "ccol-err" : "ccol-src", role: "status", text: PRIO.error || (PRIO.data ? "This job is not on the Priority List now." : "Reading the Priority List…") })); return box; }
     var b = J.bot(it), r = state.jobRead[it.id];
     box.appendChild(el("div", { class: "ccol-ai-name", text: (it.list === "sam" ? "Job " + it.list_n + ": " : "") + it.name }));
@@ -4154,7 +4150,7 @@
       return box;
     }
     if (roundOf(it.id) && !(r && (r.failed || !r.round))) {
-      box.appendChild(r && r.round ? roundView(it) : el("p", { class: "ccol-src", role: "status", text: "Reading the items and the latest rulings…" }));
+      box.appendChild(r && r.round ? roundView(it) : el("p", { class: "ccol-src", role: "status", text: "Reading the items…" }));
       box.appendChild(el("div", { class: "ccol-ai-name", text: "About this job" }));
     }
     box.appendChild(metricNode({ metric: it.metric, lines: it.metric_lines }) || el("span"));
@@ -4166,7 +4162,7 @@
     var hand = it.id === "replace" ? swapNode() : handNode(it.id); if (hand) box.appendChild(hand);
     var acted = actedNode(it); if (acted) box.appendChild(acted);
     if ((it.parked || []).length) { box.appendChild(el("div", { class: "ccol-ai-name", text: "Done and parked" })); box.appendChild(parkedNode(it)); }
-    if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "The items of this job could not be read. Reload the page to try again." }));
+    if (r && r.failed) box.appendChild(el("p", { class: "ccol-err", role: "status", text: "This job's items could not be read. Reload to try again." }));
     if (r && r.items.length && !r.round) {   /* a round walks its items itself, in its own order */
       var shown = A.all ? r.items : r.items.slice(0, 10);
       box.appendChild(el("p", { class: "ccol-src", text: "Showing " + fmt(shown.length) + " of " + fmt(r.items.length) + "." }));
@@ -4194,7 +4190,7 @@
     var before = jobBefore(A.scope);
     if (before) box.appendChild(el("p", { class: "ccol-ai-first", "data-first": before.id }, ["Higher-priority job first? " + before.name + ". " + before.why, el("span", {}, [
       wordBtn("Switch", function () { A.scope = before.to; A.pillar = ""; A.all = A.prompt = false; A.said = ""; repaint("#ccol-desk-h"); }, { id: "ccol-ai-switch", "aria-label": "Switch to " + before.name }),
-      wordBtn("Stay on this card", function () { state.stay[A.scope] = before.id; repaint("#ccol-desk-h"); }, { id: "ccol-ai-stay" })])]));
+      wordBtn("Stay here", function () { state.stay[A.scope] = before.id; repaint("#ccol-desk-h"); }, { id: "ccol-ai-stay" })])]));
     var mine = L.items.filter(function (x) { return !x.cobi; }), cobi = L.items.filter(function (x) { return x.cobi; }), parked = L.items.filter(function (x) { return (x.parked || []).length; });
     var shown = A.all ? mine : mine.slice(0, 5), groups = parked.reduce(function (n, x) { return n + x.parked.length; }, 0);
     box.appendChild(el("p", { class: "ccol-src", role: "status", text: mine.length ? "Showing " + fmt(shown.length) + " of " + fmt(mine.length) + ", the most pressing first." : L.unread || PRIO.error ? "Nothing to show from the figures this page could read."
@@ -4207,14 +4203,13 @@
     }
     box.appendChild(el("ol", { id: "ccol-ai-list" }, shown.map(itemLi)));
     if (mine.length > shown.length) box.appendChild(wordBtn("Show all " + fmt(mine.length), function () { A.all = true; repaint("#ccol-desk-h"); }, { id: "ccol-ai-all" }));
-    if (cobi.length) box.appendChild(deskSection("ccol-ai-cobi", "COBI is working on: " + countOf(cobi.length, "job", "jobs"), "Nothing here waits on a person. A job comes back to the list above as soon as something new needs a ruling.",
+    if (cobi.length) box.appendChild(deskSection("ccol-ai-cobi", "COBI is working on: " + countOf(cobi.length, "job", "jobs"),
       function () { return el("ul", { class: "ccol-ai-jobs" }, cobi.map(itemLi)); }));
     if (parked.length) box.appendChild(deskSection("ccol-ai-park", "Done and parked: " + countOf(groups, "group", "groups") + " on " + countOf(parked.length, "job", "jobs"),
-      "Nothing here waits on a person. Each group is loaded, queued on COBI, covered by a ruling, or waiting on a college. It returns to its job when it needs a ruling.",
       function () { return el("ul", { class: "ccol-ai-jobs" }, parked.map(function (x) { return el("li", { "data-ai": x.id }, [el("div", { class: "ccol-ai-name", text: x.name }), parkedNode(x)]); })); }));
-    if (L.unread) box.appendChild(el("p", { class: "ccol-src", text: fmt(L.unread) + (L.unread === 1 ? " number reads TBA: its source is not read yet." : " numbers read TBA: their source is not read yet.") }));
-    var owner = A.scope ? listBot(A.scope) : null, chat = owner ? "in the " + owner.area + " bot" : "into a Claude chat", ask = owner ? "For a second opinion" : "For Claude’s own judgment";
-    box.appendChild(el("p", { class: "ccol-src", text: "This order comes from set rules and the figures above. " + ask + ", copy the prompt and paste it " + chat + ". " + asOfWords() }));
+    if (L.unread) box.appendChild(el("p", { class: "ccol-src", text: fmt(L.unread) + (L.unread === 1 ? " number is" : " numbers are") + " TBA: not read yet." }));
+    var owner = A.scope ? listBot(A.scope) : null, chat = owner ? "in the " + owner.area + " bot" : "into a Claude chat";
+    box.appendChild(el("p", { class: "ccol-src", text: asOfWords() }));
     var acts = box.appendChild(el("div", { class: "ccol-ai-acts" }));
     acts.appendChild(wordBtn("Copy prompt", function () {
       A.prompt = true; A.said = "Select the prompt below and copy it.";
@@ -4233,7 +4228,7 @@
 
   function arrangeDesk() {
     var L = layout(), box = el("div", { id: "ccol-arr" }), shown = shownLists().length;
-    box.appendChild(el("p", { class: "ccol-src", text: "Move a list, or hide it. This browser remembers your choice; other people see their own. A hidden list’s work still shows in AI Assist." }));
+    box.appendChild(el("p", { class: "ccol-src", text: "Saved in this browser only." }));
     function done(sel, said) { state.deskSaid = said; keepLayout(); repaint(sel); }
     function at(k, to) { return '[data-arr="' + k + ":" + to + '"]:not([disabled])'; }
     var ol = el("ol", { class: "ccol-arr" });
@@ -4251,7 +4246,7 @@
           { "data-arr": k + ":hide", "aria-label": (hid ? "Show: " : "Hide: ") + name, disabled: !hid && shown === 1 ? "" : null })])]));
     });
     box.appendChild(ol);
-    box.appendChild(wordBtn("Use the standard arrangement", function () { L.order = TABS.slice(); L.hidden = []; done("#ccol-arr-reset", "The standard arrangement is back."); }, { id: "ccol-arr-reset" }));
+    box.appendChild(wordBtn("Reset arrangement", function () { L.order = TABS.slice(); L.hidden = []; done("#ccol-arr-reset", "The standard arrangement is back."); }, { id: "ccol-arr-reset", "aria-label": "Reset arrangement: the standard order, with every list showing" }));
     box.appendChild(el("p", { class: "ccol-src", role: "status", id: "ccol-arr-said", text: state.deskSaid || "" }));
     return box;
   }
@@ -4350,20 +4345,22 @@
     });
     return a;
   }
-  /* What 100% means for the card this list stands for (Sam, 2026-12-02: on every card), in the words of
-     kb/reference/commons_card_goals.json, which come with the Priority List. A list with no card of its own says nothing. */
   /* The card's line above its list, for a phone or a tablet, where nothing hovers. */
   function forNode(tab) { return el("p", { class: "ccol-cap ccol-for", text: META[cardOf(tab)].mission || "" }); }
+  /* What 100% means for the card this list stands for (Sam, 2026-12-02: on every card), in the words of kb/reference/commons_card_goals.json,
+     which come with the Priority List. It is a method note, so it stands in the details, under About this list (Sam, 2026-12-29: "Put method
+     notes behind a hover or the sidebar"). A list with no card of its own says nothing. */
   function goalNode(tab) {
     var card = LIST_CARD[cardOf(tab)], P = PRIO.data || {};
     var has = card && ((P.order_of_operations || {}).cards || []).concat(P.card_items || []).filter(function (c) { return c.card === card && c.goal; })[0];
-    return el("p", { class: "ccol-cap ccol-goal", id: "ccol-goal", hidden: has ? null : "" }, has ? [el("strong", { text: "100% means:" }), " " + has.goal] : []);
+    return el("div", { class: "ccol-long", id: "ccol-goal", hidden: has ? null : "" }, has ? [el("div", { class: "ccol-dt", text: "100% means" }), el("p", { class: "ccol-dd", text: has.goal })] : []);
   }
   /* What stands where the list would, for a visitor with no team phrase and no sign-in. */
   function lockNode() {
     if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.lockedBanner === "function") return CPL_TEAM_PHRASE.lockedBanner({
-      what: "This list is team working material. A reviewer magic link also opens it. Each list" });
-    return el("p", { "data-tp-locked": "", text: "This list is team working material. Unlock it with the team phrase or a reviewer magic link, at the top right of the page (Account on a phone)." });
+      what: "This list" });
+    /* With no Unlock box beside it, the line says where the two keys are, in the words every other locked page uses. */
+    return el("p", { "data-tp-locked": "", text: "This list is team only. Enter the team phrase, or sign in, at the top right of the page (Account on a phone)." });
   }
   /* The filters of a long list, one drop-down of tick boxes a kind. Its button says what is picked, each box its count; a kind with
      nothing to show has no drop-down. It stays open while a person ticks, and closes on Escape, on its button, or on a press outside. */
@@ -4432,7 +4429,7 @@
     main.appendChild(panel);
     if (!session()) {
       panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: partLabel(tab) })]));
-      panel.appendChild(forNode(tab)); panel.appendChild(goalNode(tab));
+      panel.appendChild(forNode(tab));
       panel.appendChild(lockNode());
       if (state.desk) { frame.appendChild(sideGripEl()); frame.appendChild(deskPanel()); }
       return;
@@ -4444,16 +4441,14 @@
       b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
       return b;
     })));
-    var cap = el("p", { class: "ccol-cap" });
-    cap.appendChild(glossaryNode(meta.caption));
-    panel.appendChild(cap);
-    panel.appendChild(forNode(tab)); panel.appendChild(goalNode(tab));
+    if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(meta.caption)]));
+    panel.appendChild(forNode(tab));
     if (bag.error) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
-    if (bag.ready && filterUnread(tab)) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: "COBI could not read which rows this filter holds. Reload to try again." }));
+    if (bag.ready && filterUnread(tab)) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: "This filter could not be read. Reload to try again." }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
     if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.partnerError }));
     if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.exhibitErr }));
-    if (!bag.ready) panel.appendChild(el("p", { class: "ccol-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded." }));
+    if (!bag.ready && (bag.loading || !bag.error)) panel.appendChild(el("p", { class: "ccol-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded. Reload to try again." }));
 
     var rowsAll = shownRows();
     var counts = statusCounts(bag.rows);
@@ -4519,11 +4514,11 @@
       if (one) qBtn(state.queueFilter, ofIt[0] ? one.label(ofIt[0]) : one.words, ofIt.length);
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
-    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + queue.length + ")") });
+    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + fmt(queue.length) + ")") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly && !pastOnly(tab)) tools.appendChild(cur);   /* nothing to curate among past names */
     /* Beside Curate, a button like it and outlined, for Curate is the one filled step (Sam, 2026-12-29). */
-    var assistBtn = el("button", { type: "button", class: "ccol-assist ccol-second", "data-assist": cardOf(tab), text: "AI Assist for this list" });
+    var assistBtn = el("button", { type: "button", class: "ccol-assist ccol-second", "data-assist": cardOf(tab), text: "AI Assist", "aria-label": "AI Assist for this list" });
     assistBtn.addEventListener("click", function () { openAssist(cardOf(tab)); });
     if (!pastOnly(tab)) tools.appendChild(assistBtn);
     if (state.job) panel.appendChild(jobLine(rowsAll));
@@ -4555,10 +4550,9 @@
 
     var note = el("div", { class: "ccol-note" });
     var shown = rowsAll.slice(0, state.visible);
-    var ofTotal = bag.total != null ? fmt(bag.total) : fmt(bag.rows.length);
-    note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : meta.read ? ", " + readFrom(tab, bag.total) : " (" + ofTotal + " in this read)") + "." }));
+    note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : meta.read ? ", " + readFrom(tab, bag.total) : bag.total > rowsAll.length ? ", " + fmt(bag.total) + " in all" : "") + "." }));
     if (state.sortCol) {
-      var clearSort = el("button", { type: "button", class: "ccol-word", text: "Clear the sort" });
+      var clearSort = el("button", { type: "button", class: "ccol-word", text: "Clear sort" });
       clearSort.addEventListener("click", function () { state.sortCol = null; state.sortDir = 1; paint(); });
       note.appendChild(clearSort);
     }
@@ -4567,7 +4561,7 @@
     note.appendChild(wrap);
     /* The rows as they are filtered and sorted, in the columns on show (Sam, 2026-12-26, kept from the old Exhibits list). */
     if (rowsAll.length) {
-      var sheet = el("button", { type: "button", class: "ccol-word", id: "ccol-download", text: "Download " + (rowsAll.length === 1 ? "this row" : "these " + fmt(rowsAll.length)) + " as a spreadsheet" }), got = el("span", { role: "status" });
+      var sheet = el("button", { type: "button", class: "ccol-word", id: "ccol-download", text: "Download CSV (" + fmt(rowsAll.length) + ")" }), got = el("span", { role: "status" });
       sheet.addEventListener("click", function () {
         got.textContent = saveSheet("college-collections-" + tab.replace(/_/g, "-"), sheetHeads(hr), rowsAll.map(function (r) { return sheetCells(rowTr(r)); }));
       });
@@ -4648,7 +4642,7 @@
     }
     if (tab === "offerings") {
       hr.appendChild(th("", "taught", "Taught by"));
-      hr.appendChild(th("", "credential", "Credential it matches"));
+      hr.appendChild(th("", "credential", "Credential"));
       hr.appendChild(th("", "sure", "Confidence"));
     }
     if (tab === "local_codes") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "sure", "Confidence")); hr.appendChild(th("", "n", "Courses")); }
@@ -4713,12 +4707,12 @@
     var remaining = rowsAll.length - shown.length;
     if (remaining > 0 || (SERVER[tab] && !bag.done)) {
       var moreWrap = el("div", { class: "ccol-more" });
-      var moreBtn = el("button", { type: "button", class: "ccol-act ccol-quiet", text: bag.loading ? "Loading…" : ("Load " + PAGE + " more" + (remaining > 0 ? " (" + fmt(remaining) + " loaded remaining)" : "")) });
+      var moreBtn = el("button", { type: "button", class: "ccol-act ccol-quiet", text: bag.loading ? "Loading…" : "Load " + PAGE + " more" });
       moreBtn.addEventListener("click", function () { more(); });
       moreWrap.appendChild(moreBtn);
       scroller.appendChild(moreWrap);
     }
-    if (!shown.length && bag.ready) scroller.appendChild(el("p", { class: "ccol-cap", text: "No row in this read matches." }));
+    if (!shown.length && bag.ready && !bag.error) scroller.appendChild(el("p", { class: "ccol-cap", text: "No rows match. Clear the find box or a filter." }));
     split.appendChild(scroller);
 
     /* AI Assist and Arrange lists take the sidebar's place beside the whole page; one sidebar at a time. */
@@ -4732,12 +4726,11 @@
     panel.appendChild(split);
 
     panel.appendChild(el("h3", { text: "COBI Collections (current status)" }));
-    panel.appendChild(el("p", { class: "ccol-cap", text: "Each count is the rows this page has read, or an as-of figure named in the list. A list that has not been opened yet has not been counted." }));
     var sum = el("table", { class: "ccol-sum" });
     var sh = el("thead");
     var shr = el("tr");
     var sumCols = el("colgroup");
-    ["List", "In COBI", "Official list?", "Location"].forEach(function (h, i) {
+    ["List", "In COBI", "Official list", "Source"].forEach(function (h, i) {
       var w = state.widths["sum" + i];
       sumCols.appendChild(el("col", w || i < 3 ? { style: "width:" + px(w || ["20%", "16%", "24%"][i]) } : {}));
       shr.appendChild(el("th", { scope: "col" }, [el("div", { style: "position:relative;padding-right:12px" }, [el("span", { text: h }), grip("sum" + i, h)])]));
@@ -4749,12 +4742,12 @@
     LISTS.forEach(function (key) {
       var b = bagFor(key);
       var m = META[key];
-      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (m.read ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : "Not loaded yet");
+      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (m.read ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : "Not loaded");
       var tr = el("tr");
       tr.appendChild(el("th", { scope: "row", text: m.label }));
       tr.appendChild(el("td", { text: count }));
       tr.appendChild(el("td", { text: m.canonical }));
-      tr.appendChild(el("td", { text: m.where }));
+      tr.appendChild(el("td", { text: m.source }));
       sb.appendChild(tr);
     });
     sum.appendChild(sb);
@@ -4803,7 +4796,7 @@
     bar.appendChild(el("span", { text: "Next " + batch.length + " of " + queue.length + " to curate" }));
     var confirmable = batch.filter(function (r) { return bulkOk(A, r) && !state.held[rowKey(tab, r)]; });
     if (signed && confirmable.length) {
-      var all = el("button", { type: "button", class: "ccol-act", text: A.confirmAllLabel ? A.confirmAllLabel(confirmable.length) : "Confirm all " + confirmable.length + " as they stand" });
+      var all = el("button", { type: "button", class: "ccol-act", text: A.confirmAllLabel ? A.confirmAllLabel(confirmable.length) : "Confirm " + confirmable.length + " as is" });
       all.addEventListener("click", function () { act(tab, confirmable, "confirm"); });
       bar.appendChild(all);
     }
@@ -4844,7 +4837,7 @@
         card.appendChild(nSave);
         card.appendChild(nCancel);
       } else if (signed) {
-        var ok = el("button", { type: "button", class: "ccol-act", text: A.confirmLabel || "Confirm as it stands" });
+        var ok = el("button", { type: "button", class: "ccol-act", text: A.confirmLabel || "Confirm as is" });
         if (A.confirm(r).error || state.busy[rk]) ok.disabled = true;
         ok.addEventListener("click", function () { act(tab, [r], "confirm"); });
         var edit = el("button", { type: "button", class: "ccol-act ccol-quiet", text: "Edit" });
@@ -4957,7 +4950,7 @@
          can ask whether a row is confirmable without popping window.confirm (COBIx, #5249). */
       if (tab === "subjects" && (kind === "confirm" || kind === "edit")) {
         var code = kind === "edit" ? esc(text).trim().toUpperCase() : esc(r.code).trim();
-        if (canonCollision(r, code) === "declined") { state.msg[rowKey(tab, r)] = "The code was left as it stands."; return; }
+        if (canonCollision(r, code) === "declined") { state.msg[rowKey(tab, r)] = "The code did not change."; return; }
       }
       /* A Confirm or Edit settles a held row, so the same batch files an empty hold for this person. The newest
          person's hold is the one that counts and an empty one reads as no hold, so the row stops showing held
@@ -5071,7 +5064,7 @@
       var X = got[0], st = state.assist;
       if (!st || st.tab !== tab) return;
       st.loading = false;
-      if (!X) { st.error = "The grouping rules did not load, so AI Assist cannot group items. Reload the page to try again."; paint(); return; }
+      if (!X) { st.error = "The grouping rules did not load. Reload to try again."; paint(); return; }
       var sig = assistSignal(tab);
       return (sig.prepare ? sig.prepare() : Promise.resolve()).then(function () {
         if (state.assist !== st) return;
@@ -5099,7 +5092,7 @@
         function () { said.textContent = "Copy was blocked. Select the prompt below and copy it."; });
     } else said.textContent = "Select the prompt below and copy it.";
   }
-  /* One press in the round. kind: accept (Confirm as it stands), change (Edit with the typed text), aside (Keep the
+  /* One press in the round. kind: accept (Confirm as is), change (Edit with the typed text), aside (Keep the
      current title, where the tab has it), hold, skip. */
   function assistAct(tab, kind, text, second) {
     var st = state.assist, m = st.members[st.i];
@@ -5110,7 +5103,7 @@
     if (plan.error) { st.msg = plan.error; paint(); return Promise.resolve(); }
     if (tab === "subjects" && (kind === "accept" || kind === "change")) {
       var code = kind === "change" ? esc(text).trim().toUpperCase() : esc(r.code).trim();
-      if (canonCollision(r, code) === "declined") { st.msg = "The code was left as it stands."; paint(); return Promise.resolve(); }
+      if (canonCollision(r, code) === "declined") { st.msg = "The code did not change."; paint(); return Promise.resolve(); }
     }
     if (kind !== "hold") plan = withHoldCleared(tab, r, plan);
     var before = { code: r.code, primary: r.primary, statusRaw: r.statusRaw, queues: r.queues, curated: state.curated[rk], held: state.held[rk] };
@@ -5182,7 +5175,7 @@
         if (e.before.held) state.held[rk] = e.before.held; else delete state.held[rk]; }
       else { delete state.curated[rk]; delete state.held[rk]; }
       if (!e.batch) st.i = e.i;
-      st.msg = "Undone. Your save was taken back.";
+      st.msg = "Undone.";
       paint();
     });
   }
@@ -5206,7 +5199,7 @@
     var n = st.members.length, sig = assistSignal(tab);
     body.appendChild(el("p", { class: "ccol-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + sig.label + "." }));
     if (st.msg) body.appendChild(el("p", { class: "ccol-cap", role: "status", text: st.msg }));
-    body.appendChild(el("p", { class: "ccol-cap", text: ADAPTERS[tab] ? "These titles are already in the reference, so this round saves nothing. Copy the prompt and work the group with " + botName(tab) + "." : "This list does not save from the page yet. Copy the prompt and work the group with " + botName(tab) + "." }));
+    body.appendChild(el("p", { class: "ccol-cap", text: "This group does not save here. Copy the prompt to work it with " + botName(tab) + "." }));
     var said = el("p", { class: "ccol-cap", role: "status" }), pre = el("pre", { class: "ccol-cap ccol-prompt" });
     var cp = el("button", { type: "button", class: "ccol-act", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
@@ -5217,7 +5210,7 @@
     st.members.forEach(function (m, i) {
       var li = el("li");
       var d = sig.detail ? sig.detail(m.item) : "";
-      li.appendChild(el("div", { text: esc(m.item.title) + (d ? " · " + d : "") + (i === 0 ? " (the item you started from)" : "") }));
+      li.appendChild(el("div", { text: esc(m.item.title) + (d ? " · " + d : "") }));
       li.appendChild(bar100(m.score));
       list.appendChild(li);
     });
@@ -5234,7 +5227,7 @@
     if (st.loading) { body.appendChild(el("p", { class: "ccol-empty", role: "status", text: "Grouping like items." })); return; }
     if (st.error) { body.appendChild(el("p", { class: "ccol-empty", role: "status", text: st.error })); return; }
     var n = st.members.length;
-    body.appendChild(el("p", { class: "ccol-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + assistSignal(tab).label + ". Nothing saves until you press." }));
+    body.appendChild(el("p", { class: "ccol-cap", text: n + " like item" + (n === 1 ? "" : "s") + ", grouped by shared words and " + assistSignal(tab).label + "." }));
     var said = el("p", { class: "ccol-cap", role: "status" }), pre = el("pre", { class: "ccol-cap ccol-prompt" });
     var cp = el("button", { type: "button", class: "ccol-word", text: "Copy prompt" });
     cp.addEventListener("click", function () { copyAssist(tab, pre, said); });
@@ -5251,7 +5244,7 @@
       round.appendChild(undoLast);
     } else if (st.rest) {
       var rest = st.members.slice(st.i).filter(function (m) { return bulkOk(a, m.item); });
-      round.appendChild(el("p", { text: a.asideLabel ? "Accept the rest: these " + rest.length + " take their proposed titles." : "Accept the rest: these " + rest.length + " values save as they stand." }));
+      round.appendChild(el("p", { text: rest.length + (a.asideLabel ? " to take their proposed titles" : " to save as is") }));
       var ul = el("ul", { class: "ccol-cap" });
       rest.forEach(function (m) { ul.appendChild(el("li", { text: esc(m.item.title) + (tab === "subjects" ? " · " + esc(m.item.code) : (m.item.pending ? " becomes " + m.item.pending.proposed : "")) })); });
       round.appendChild(ul);
@@ -5263,7 +5256,7 @@
       round.appendChild(go); round.appendChild(no);
     } else {
       var m = st.members[st.i], r = m.item, label2 = a.secondLabel ? a.secondLabel(r) : "";
-      round.appendChild(el("div", { class: "ccol-src", text: "Item " + (st.i + 1) + " of " + n + (st.i === 0 ? ", the item you started from" : "") }));
+      round.appendChild(el("div", { class: "ccol-src", text: "Item " + (st.i + 1) + " of " + n }));
       round.appendChild(el("div", { text: esc(r.title) + (tab === "subjects" && esc(r.code) ? " · " + esc(r.code) : "") }));
       if (r.pending) waitingLines(r).forEach(function (x) { round.appendChild(x); });
       round.appendChild(bar100(m.score));
@@ -5303,7 +5296,6 @@
         btn("Undo", "u", function () { assistUndo(tab); }, st.busy || !st.log.length);
         if (n - st.i > 1) btn("Accept the rest", "r", function () { st.rest = true; paint(); }, busy);
         round.appendChild(acts);
-        round.appendChild(el("p", { class: "ccol-cap", text: "Keys: a Accept, c Change, " + (a.asideLabel ? "k Keep, " : "") + "s Skip, h Hold, u Undo, r Accept the rest." }));
       }
     }
     if (st.msg) round.appendChild(el("p", { class: "ccol-cap", role: "status", text: st.msg }));
@@ -5333,8 +5325,8 @@
     var spot = el("div");
     box.appendChild(spot);
     if (window.CPL_REVIEWER_SIGNIN && typeof CPL_REVIEWER_SIGNIN.mountInto === "function") {
-      try { CPL_REVIEWER_SIGNIN.mountInto(spot, { title: "Sign in to save", blurb: "A one-time link sent to your email. Your address must be on the reviewer list.", returnTab: "commons" }); } catch (e) { /* the header control still signs in */ }
-    } else spot.appendChild(el("p", { class: "ccol-cap", text: "Sign in from the control in COBI's header." }));
+      try { CPL_REVIEWER_SIGNIN.mountInto(spot, { title: "Sign in to save", blurb: "Reviewers only.", returnTab: "commons" }); } catch (e) { /* the header control still signs in */ }
+    } else spot.appendChild(el("p", { class: "ccol-cap", text: "Sign in at the top of the page." }));
     return box;
   }
 
@@ -5367,7 +5359,7 @@
            here, Curate shows that it is loading, and if it cannot load, says so (COBIx on #5147). */
         if (state.saverFailed) {
           body.appendChild(el("p", { class: "ccol-empty", role: "status",
-            text: "The save tools did not load, so nothing here can be saved. Reload the page to try again." }));
+            text: "The save tools did not load. Reload to try again." }));
         } else {
           body.appendChild(el("p", { class: "ccol-empty", role: "status", text: "Loading the save tools." }));
           loadSaver().then(function (S) {
@@ -5393,7 +5385,7 @@
         batch.forEach(function (r, idx) {
           var rk = rowKey(tab, r);
           var card = el("div", { class: "ccol-card" });
-          cardTop(card, "#" + (idx + 1) + (state.held[rk] ? " · held" : "") + " · Raw: " + r.title, tab, r, queue, state.editing !== rk);
+          cardTop(card, "#" + (idx + 1) + (state.held[rk] ? " · held" : "") + (rowProposed(tab, r) && rowProposed(tab, r) !== r.title ? " · Raw: " + r.title : ""), tab, r, queue, state.editing !== rk);
           if (state.editing === rk) {
             var input = el("input", { class: "ccol-find", value: state.draft, "aria-label": "Canonical title" });
             input.addEventListener("input", function () { state.draft = input.value; });
@@ -5430,7 +5422,7 @@
     shown.forEach(function (r) { if (rowKey(tab, r) === state.picked[tab]) selected = r; });
     if (!selected && shown.length) selected = shown[0];
     if (!selected) {
-      aside.appendChild(el("div", { class: "ccol-side-b ccol-empty", text: "Open a row to see its details here." }));
+      aside.appendChild(el("div", { class: "ccol-side-b ccol-empty", text: "Open a row for its details." }));
       return aside;
     }
     if (!state.picked[tab]) state.picked[tab] = rowKey(tab, selected);
@@ -5463,7 +5455,7 @@
       else block.appendChild(el("p", { class: "ccol-dd", text: value }));
       into.appendChild(block);
     }
-    if (tab === "offerings" && selected.credentials.length) addItem("Credential it matches", "", el("div", {}, selected.credentials.map(function (c) {
+    if (tab === "offerings" && selected.credentials.length) addItem("Credential", "", el("div", {}, selected.credentials.map(function (c) {
       return wordBtn(c, function () { openRow("credentials", function (x) { return x.taught && x.taught.some(function (y) { return y.code === selected.code; }) && esc(x.title).trim().toLowerCase() === c.trim().toLowerCase(); }); });
     })));
     if (tab === "offerings") addItem("Description", "", el("p", { class: "ccol-dd", style: "white-space:pre-line", text: offerDescription(selected.code) }));
@@ -5482,13 +5474,13 @@
       addItem(meta.codeLabel, "", p);
     } else if (selected.code && meta.codeLabel) addItem(meta.codeLabel, selected.code);
     if (tab === "exhibits" && !selected.record) addItem("Common subject", commonSubject(tab, selected));
-    else if (selected.primary) addItem("Primary subject", selected.primary);
-    if (tab === "courses" && selected.code && jobTable()) addItem("Correct it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-course-round", href: jobTable().address("course") + "/" + encodeURIComponent(selected.code),
-      text: "Confirm or change its common subject, or correct its name" }))]));
+    else if (selected.primary) addItem("Common subject", selected.primary);
+    if (tab === "courses" && selected.code && jobTable()) body2.appendChild(el("p", { class: "ccol-dd ccol-long" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-course-round", href: jobTable().address("course") + "/" + encodeURIComponent(selected.code),
+      text: "Edit this course", "aria-label": "Edit this course: its common subject or its name" }))]));
     if (tab === "subjects" && selected.note) addItem("Note", selected.note);
     if (selected.secondary && tab !== "exhibits") addItem("Secondary subjects", selected.secondary);
-    if (tab === "credentials" && selected.taught) addItem("Learning partners that teach it", "", taughtBlock(selected.taught));
-    if (selected.ase) addItem("Credit at each college", "", aseBlock(selected));
+    if (tab === "credentials" && selected.taught) addItem("Learning partners", "", taughtBlock(selected.taught));
+    if (selected.ase) addItem("Credit by college", "", aseBlock(selected));
     else if (!meta.readOnly && !selected.pending && !selected.partner && tab !== "exhibits") narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     if (!selected.usedBy) (selected.fields || []).forEach(function (f) {   // Used by says them already
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
@@ -5496,9 +5488,9 @@
     });
     /* The one thing to do here stands under the facts, on a line of its own. A past name is a record, so it has none. */
     if (tab === "exhibits" && !selected.pending && !selected.record && jobTable()) body2.appendChild(el("p", { class: "ccol-dd ccol-long" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-title-round",
-      href: jobTable().address("title") + "/" + encodeURIComponent(selected.title), text: "Correct its name, its issuing agency or where it is taught" }))]));
+      href: jobTable().address("title") + "/" + encodeURIComponent(selected.title), text: "Edit this title", "aria-label": "Edit this title: its name, its issuing agency or where it is taught" }))]));
     if (tab === "exhibits" && selected.spacing && selected.spacing.length) addItem("Spacing to correct in MAP", "", spacingList(selected.spacing));
-    if (tab === "exhibits" && selected.locals) addItem("The MAP titles under it, the least sure first", "", localTitles(selected.locals));
+    if (tab === "exhibits" && selected.locals) addItem("MAP titles, least sure first", "", localTitles(selected.locals));
     /* An exhibit holds no description, outcome or skill of its own, so what it does hold comes first. */
     if (tab === "exhibits" && !selected.pending && !meta.readOnly) narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     if (tab === "exhibits" && selected.pending) {
@@ -5510,28 +5502,32 @@
     if (tab === "courses" && selected.code) {
       addItem("Local courses", "", memberCourses(selected));
       /* SkyView stays (Sam, 2026-12-25). */
-      addItem("Its outline", "", el("p", { class: "ccol-dd" }, [el("a", { href: "prototype/skyview.html#outline/" + encodeURIComponent(selected.code), target: "_blank", rel: "noopener", text: "Open in SkyView",
+      addItem("Outline", "", el("p", { class: "ccol-dd" }, [el("a", { href: "prototype/skyview.html#outline/" + encodeURIComponent(selected.code), target: "_blank", rel: "noopener", text: "Open in SkyView",
         "aria-label": "Open " + selected.code + " in SkyView, opens in a new tab" })]));
     }
     if (tab === "local_codes") {
       if (selected.address) addItem("Catalog page", "", el("p", { class: "ccol-dd" }, [el("a", { href: selected.address, target: "_blank", rel: "noopener noreferrer", text: siteOf(selected.address), "aria-label": siteOf(selected.address) + ", " + selected.college + "'s catalog page for " + selected.code + ", opens in a new tab" })]));
-      if (selected.credit) addItem("Curate it", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-code-round", href: jobTable().address("codes") + "/" + encodeURIComponent(selected.code + ", " + selected.college),
-        text: selected.common ? "Change its common subject or its name" : "Give it a common subject or correct its name" }))]));
-      if (selected.common) addItem("Every local code under this common subject", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/local_codes/under/" + selected.common, text: selected.stands }))]));
-      addItem("Courses under this code", "", codeCourses(selected));
+      if (selected.credit) body2.appendChild(el("p", { class: "ccol-dd ccol-long" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-code-round", href: jobTable().address("codes") + "/" + encodeURIComponent(selected.code + ", " + selected.college),
+        text: "Edit this code", "aria-label": "Edit this code: its common subject or its name" }))]));
+      if (selected.common) body2.appendChild(el("p", { class: "ccol-dd ccol-long" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/local_codes/under/" + selected.common, text: "See all " + selected.common + " codes" }))]));
+      addItem("Courses", "", codeCourses(selected));
     }
-    if (tab === "subjects" && selected.localCodes === 0) addItem("Local subject codes", "No college has a code of its own under it yet.");
+    if (tab === "subjects" && selected.localCodes === 0) addItem("Local subject codes", "None yet.");
     if (tab === "subjects" && selected.noncreditTitles) addItem("Noncredit subject titles", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-subject-noncredit", href: "#commons/lists/noncredit_titles/under/" + selected.code,
-      text: "The titles noncredit programs print under " + selected.code + " (" + fmt(selected.noncreditTitles) + ")" }))]));
-    if (tab === "noncredit_titles" && selected.common) addItem("Every noncredit title under this common subject", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/noncredit_titles/under/" + selected.common, text: selected.stands }))]));
+      text: fmt(selected.noncreditTitles) + (selected.noncreditTitles === 1 ? " title" : " titles"), "aria-label": fmt(selected.noncreditTitles) + (selected.noncreditTitles === 1 ? " title" : " titles") + ", the noncredit subject titles under " + selected.code }))]));
+    if (tab === "noncredit_titles" && selected.common) body2.appendChild(el("p", { class: "ccol-dd ccol-long" }, [goes(el("a", { class: "ccol-ai-go", href: "#commons/lists/noncredit_titles/under/" + selected.common, text: "See all " + selected.common + " titles" }))]));
     if (tab === "subjects" && selected.localCodes) addItem("Local subject codes", "", el("p", { class: "ccol-dd" }, [goes(el("a", { class: "ccol-ai-go", id: "ccol-subject-codes", href: "#commons/lists/local_codes/under/" + selected.code,
-      text: "The colleges' own codes under " + selected.code + " (" + fmt(selected.localCodes) + ")" }))]));
+      text: fmt(selected.localCodes) + (selected.localCodes === 1 ? " code" : " codes"), "aria-label": fmt(selected.localCodes) + (selected.localCodes === 1 ? " code" : " codes") + ", the local subject codes under " + selected.code }))]));
     /* The same for every row of the list, so it folds away under the row's own facts. */
     into = el("details", { class: "ccol-about" }, [el("summary", { text: "About this list" })]);
     body2.appendChild(into);
-    addItem("Official list", selected.partner ? "No. The name learning partner programs are matched to; no single catalog entry has it." : meta.canonical);
-    addItem("Source", selected.partner ? META.offerings.source : selected.ase ? "kb/exhibits_related.json, the credential reference's titles" :
-      selected.pending ? { look: "kb/exhibits_sweep.json", rename: "kb/exhibits_related.json" }[selected.pending.kind] || "kb/exhibits_review.json" : selected.record || meta.source);
+    if (meta.about) addItem("Contents", meta.about);
+    into.appendChild(goalNode(tab));
+    addItem("Official list", selected.partner ? "No. Learning partner programs are matched to this name; no catalog entry has it." : meta.canonical);
+    addItem("Source", selected.partner ? META.offerings.source : selected.ase ? "COBI's credential reference" :
+      selected.pending ? { look: "The nightly title check", rename: "Titles waiting for a rename" }[selected.pending.kind] || "Titles waiting for review" : selected.record || meta.source);
+    /* Sam, 2026-11-04: a simple explanation of a common subject, "available by link on our subjects common view". */
+    if (tab === "subjects") addItem("Explainer", "", el("p", { class: "ccol-dd" }, [el("a", { href: "prototype/common_subj_explainer.html", target: "_blank", rel: "noopener", text: "Common subjects", "aria-label": "Common subjects, the explainer, opens in a new tab" })]));
     addItem("Work that depends on this list", meta.relies);
     if (selected.basis && selected.basis.length) {
       var bnode = el("div");

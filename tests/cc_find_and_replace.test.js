@@ -67,7 +67,7 @@ const plain = REAL.map((r) => r.ut).filter((t) => /^[A-Z][A-Za-z ]{12,}$/.test(t
   w.CPL_SESSION = { get: () => s, isFresh: () => true, ensureFresh: () => Promise.resolve(s), authHeaders: (x) => Object.assign({ apikey: "k", Authorization: "Bearer k" }, x || {}) };
   M.go(P, "#commons/lists/exhibits/job/replace");
   await M.settle(300);
-  check("(B) ⭐ the address opens the box over the Exhibits list", await until(() => $("#ccol-swap") && /titles the list shows now/.test(txt($("#ccol-swap"))) && !/ 0 titles/.test(txt($("#ccol-swap")))), txt($("#ccol-swap")).slice(0, 200));
+  check("(B) ⭐ the address opens the box over the Exhibits list", await until(() => $("#ccol-swap") && /Covers the [\d,]+ titles the list shows\./.test(txt($("#ccol-swap"))) && !/ 0 titles/.test(txt($("#ccol-swap")))), txt($("#ccol-swap")).slice(0, 200));
   check("(B) ⭐ a word beside the list opens it", $("#ccol-replace") && $("#ccol-replace").getAttribute("href") === "#commons/lists/exhibits/job/replace" && txt($("#ccol-replace")) === "Find and replace", txt($("#ccol-replace")));
   const show = async () => { $("#ccol-swap-show").click(); await until(() => $("#ccol-swap-show") && !$("#ccol-swap-show").disabled && !/^Reading/.test(txt($("#ccol-swap-said")))); };
   $("#ccol-swap-whole").click();

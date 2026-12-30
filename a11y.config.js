@@ -658,7 +658,7 @@ async function seedPathways(page, theme, what, view) {
     b.click();
   }, words);
   if (view) await press(view);
-  if (what === "guide" || what === "end") for (const w of ["A student, or thinking about college", "A career", "Starting fresh"].concat(what === "end" ? ["Any college"] : [])) await press(w);
+  if (what === "guide" || what === "end") for (const w of ["Student or future student", "Career", "Starting fresh"].concat(what === "end" ? ["Any college"] : [])) await press(w);
   await page.waitForTimeout(400);
 }
 
@@ -1190,7 +1190,7 @@ async function seedCommonsHome(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons") location.hash = "commons"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector("#commons-root #ccol-refresh", { state: "attached", timeout: 60000 });
-  await page.waitForSelector("#commons-root #ccol-goal:not([hidden])", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#commons-root #ccol-phase-more", { state: "attached", timeout: 60000 });
   await page.evaluate(() => ["#ccol-ai-open", "#ccol-keys-all", "#ccol-phase-more"].forEach((q) => document.querySelector("#commons-root " + q).click()));
   await page.evaluate(() => { const all = document.querySelector("#ccol-ai-scope"); if (all) { all.value = ""; all.dispatchEvent(new Event("change", { bubbles: true })); } });
   await page.waitForSelector("#commons-root #ccol-ai [data-prompt]", { state: "attached", timeout: 60000 });
@@ -1334,7 +1334,7 @@ async function seedCommonsExhibits(page, theme, where) {
     if (c) c.click();
   });
   await page.waitForFunction(() => Array.prototype.some.call(document.querySelectorAll("#commons-root .ccol-side button"),
-    (b) => b.textContent.trim() === "Use the proposed title"), null, { timeout: 60000 });
+    (b) => b.textContent.trim() === "Use proposed title"), null, { timeout: 60000 });
   await page.waitForTimeout(500);
 }
 
@@ -1366,7 +1366,7 @@ async function seedCommonsListsAssist(page, theme) {
   await page.waitForTimeout(300);
 }
 
-// Learning partner offerings (CAEP), the read-only list with its own filter words, on Matched to a credential so the
+// Learning partner offerings (CAEP), the read-only list with its own filter words, on Credential matched so the
 // confidence bars are drawn.
 async function seedCommonsOfferings(page, theme, at) {
   await page.evaluate(() => { try { localStorage.setItem("cpl_team_pass", "seed"); } catch (e) {} window.dispatchEvent(new Event("cpl-team-pass-unlocked")); });
@@ -4469,7 +4469,7 @@ module.exports = {
   // The list inside the Subjects card, with its two number columns. It draws as the offerings list does.
   "commons-lists-held": {
     file: "index.html",
-    title: "CPL Commons: Local subject codes with courses held",
+    title: "CPL Commons: Local subject codes, held",
     routes: [{ hash: "commons/lists/held_codes", name: "lists-held" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsOfferings(page, "light", "commons/lists/held_codes"),
@@ -5381,7 +5381,7 @@ module.exports = {
     title: "CPL Pathways: the list to take along, two trainings on it",
     routes: [{ hash: cplpwPart("list/public"), name: "part-list" }],
     widths: [320, 390, 768, 1440],
-    seed: (page) => seedPart(page, "light", "list/public", ".cplpyl .sum", "Print"),
+    seed: (page) => seedPart(page, "light", "list/public", ".cplpyl .sum", "Open the list"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-list-dark": {
@@ -5496,7 +5496,7 @@ module.exports = {
     title: "CPL Pathways: a search, with Sierra beside it",
     routes: [{ hash: "cpl-pathways/search/ironworker", name: "search" }],
     widths: [320, 390, 768, 1024, 1440],
-    seed: (page) => seedFound(page, "light", "cpl-pathways/search/ironworker", "", ["Not in a current catalog"]),
+    seed: (page) => seedFound(page, "light", "cpl-pathways/search/ironworker", "", ["Not in current catalog"]),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-search-dark": {
@@ -5520,7 +5520,7 @@ module.exports = {
     title: "CPL Pathways: a college's page, viewed as a student",
     routes: [{ hash: cplpwCollege("Cerritos College"), name: "college" }],
     widths: [320, 390, 768, 1024, 1440],
-    seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College"), "Student", ["Not in the college\u2019s current catalog"]),
+    seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College"), "Student", ["Not in current catalog"]),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-college-dark": {
@@ -5528,7 +5528,7 @@ module.exports = {
     title: "CPL Pathways: a college's page, viewed as a college by a signed-in reviewer, dark",
     routes: [{ hash: cplpwCollege("Cerritos College"), name: "college-dark" }],
     widths: [390, 768, 1440],
-    seed: (page) => seedFound(page, "dark", cplpwCollege("Cerritos College"), "College", ["Not in the college\u2019s current catalog"], true),
+    seed: (page) => seedFound(page, "dark", cplpwCollege("Cerritos College"), "College", ["Not in current catalog"], true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-programs": {

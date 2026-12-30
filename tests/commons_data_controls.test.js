@@ -180,9 +180,9 @@ function audit(x, where, bad, seen) {
       tabs.catalog[0] === "#collect/college/ridge-college/catalog" && tabs.catalog[1] === "https://catalog.ridge.example.edu/current/"
       && tabs.run[1] === "https://github.com/cpl-initiative/cpl-project-tracker/actions/runs/39035209486"
       && tabs.pathways[1] === "#cpl-pathways/college/Ridge%20College" && tabs.capture[1] === "#collect/college/ridge-college/capture"
-      && tabs.capture[2] === "What the capture holds", tabs);
+      && tabs.capture[2] === "Programs on file", tabs);
     check("row 4: the failed checks name their base, the records extracted",
-      /Records failing each machine check, of the 53 records extracted as the capture read them/.test(txt(m)) && /Units arithmetic\s*16/.test(txt(m)) && !/invented\s*0/i.test(txt(m)));
+      /Records failing a check, of 53 \(one can fail several\)/.test(txt(m)) && /Units arithmetic\s*16/.test(txt(m)) && !/invented\s*0/i.test(txt(m)));
     audit(f, "fixture row", bad, seen);
   }
   check("list: the count line and the order line do not say the same thing",
@@ -304,12 +304,12 @@ function audit(x, where, bad, seen) {
       await b4.M.boot(); await settle();
       const bn = b4.d.querySelector('#cdd-panel [data-census-basis="live"]');
       check("causes 4b ⭐ (review of #3261, finding 1): the cause box names its basis, the gap census's database count, and its list equals its count",
-        bn && /database count/.test(txt(bn)) && b4.d.querySelectorAll("#cdd-panel ul.cdd-progs > li").length === causesOf(lc)[lk], [lc.name, lk]);
+        bn && /^As of .*, from our saved program records;/.test(txt(bn)) && b4.d.querySelectorAll("#cdd-panel ul.cdd-progs > li").length === causesOf(lc)[lk], [lc.name, lk]);
     }
     const f4 = load("#collect/college/ridge-college/cause/places_none", FIX);
     await f4.M.boot(); await settle();
     check("causes 4c: without the census's counts the box says its causes come from the committed files only",
-      /From the committed files only/.test(txt(f4.d.querySelector('#cdd-panel [data-census-basis="committed files only"]'))));
+      /From the saved files only/.test(txt(f4.d.querySelector('#cdd-panel [data-census-basis="committed files only"]'))));
   }
   /* The fixture: the address opens the panel at a cause, the word folds it again, and a missing file says so. */
   {
@@ -367,7 +367,7 @@ function audit(x, where, bad, seen) {
         opened++;
         const box = p6.d.querySelector("#cdd-panel:not([hidden])"), nt = box && box.querySelector("a.cdd-newtab");
         const want = "#collect/college/" + p6.D.slugOf(c) + "/" + k;
-        if (!box || !txt(p6.d.querySelector("#cdd-panel-h")) || !nt || !nt.getAttribute("href") || p6.w.location.hash !== want || txt(box).length < 80)
+        if (!box || !txt(p6.d.querySelector("#cdd-panel-h")) || !nt || !nt.getAttribute("href") || p6.w.location.hash !== want || (txt(box).length < 80 && !box.querySelector("iframe[title]")))   /* a framed view is its own content */
           off.push(c.name + " " + k + ": " + p6.w.location.hash + " tab " + (nt && nt.getAttribute("href")));
         if (c === DATA.colleges[0]) audit(p6, "pane " + k, bad, seen);
         p6.D.closePanel();
@@ -385,7 +385,7 @@ function audit(x, where, bad, seen) {
     const rows = Array.from(sv.d.querySelectorAll("#cdd-slos-table tbody tr")).map((r) => r.getAttribute("data-slos-row")).sort();
     check("slos 1 ⭐: Colleges with collected SLOs lists exactly the colleges the database count holds SLOs or objectives for, and says how many are not read",
       DATA.live.state !== "read" || (rows.length === held.length && held.length > 0 && JSON.stringify(rows) === JSON.stringify(held.map((c) => c.name).sort())
-        && new RegExp("The other " + (DATA.colleges.length - held.length) + " colleges have not been read yet").test(txt(sv.d.querySelector("#cdd-slos-sum")))),
+        && new RegExp(" " + (DATA.colleges.length - held.length) + " are not read yet\\.").test(txt(sv.d.querySelector("#cdd-slos-sum")))),
       [rows.length, held.length]);
     const np = held.filter((c) => c.objectives_printed === false).map((c) => c.name).sort();
     const npRows = Array.from(sv.d.querySelectorAll('#cdd-slos-table td[data-noobj]')).map((td) => td.closest("tr").getAttribute("data-slos-row")).sort();
@@ -569,16 +569,16 @@ function audit(x, where, bad, seen) {
     const ridgeOut = { schema: 1, college: "Ridge College", slug: "ridge", courses: { slo_courses: 1, objective_courses: 0, by_subject: [{ subject: "BIO", slo_courses: 1, objective_courses: 0 }] }, programs: [] };
     const y = load("#collect/college/ridge-college/slos", nf, { [SIDE + "ridge.outcomes.json"]: ridgeOut }, () => []);
     await y.M.boot(); await settle();
-    check("plo 2: an empty programs list says no committed record carries PLOs, in the SLO pane",
-      /No committed record carries PLOs for this college\./.test(txt(y.d.querySelector("#cdd-panel"))) && !y.d.querySelector("#cdd-panel details.cdd-plo"), txt(y.d.querySelector("#cdd-panel")).slice(0, 300));
+    check("plo 2: an empty programs list says no PLOs are on file, in the SLO pane",
+      /No PLOs on file\./.test(txt(y.d.querySelector("#cdd-panel"))) && !y.d.querySelector("#cdd-panel details.cdd-plo"), txt(y.d.querySelector("#cdd-panel")).slice(0, 300));
     const yb = y.d.querySelector('#cdd-panel button[data-subj="BIO"]');
     if (yb) { yb.click(); await settle(); }
     check("drill 7: a subject the live table holds nothing for says so in a sentence",
       yb && /No BIO course has collected SLO or objective text in the live table yet\./.test(txt(y.d.getElementById(yb.getAttribute("aria-controls")))));
     const v = load("#collect/college/ridge-college/slos", FIX, null, () => []);
     await v.M.boot(); await settle();
-    check("plo 3: no committed outcomes file says the committed files hold no program record with PLOs",
-      /The committed files hold no program record with PLOs for this college\./.test(txt(v.d.querySelector("#cdd-panel"))), txt(v.d.querySelector("#cdd-panel")).slice(0, 300));
+    check("plo 3: with no committed outcomes file it says the same",
+      /No PLOs on file\./.test(txt(v.d.querySelector("#cdd-panel"))), txt(v.d.querySelector("#cdd-panel")).slice(0, 300));
   }
   check("controls ⭐: every element styled as a control is a button with a handler or a link with a destination", seen.n > 200 && !bad.length, bad.slice(0, 8).concat(["walked " + seen.n]));
 

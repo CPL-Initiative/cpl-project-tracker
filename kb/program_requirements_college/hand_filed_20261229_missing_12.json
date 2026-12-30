@@ -1,0 +1,283 @@
+{
+ "batch": "hand_filed_20261229_missing_12",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-12-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52607990633, 52609631746, 52615136649 and 52615878127",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 14,
+ "public": 8,
+ "not_public": 6,
+ "refused": [],
+ "with_outcomes": 12,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_12';",
+ "replaces": {
+  "santa_rosa_junior": [
+   "37016"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "santa_rosa_junior",
+   "control_number": "37016",
+   "why": "an empty read (run 39006464249): no course list, no outcome and no career",
+   "before_sha256": "6862dd27c7a90d14e3191fda62f53a751f80b02c6b1c5b4173c4b83efec2c9b4",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "877eb881c3f1813db6d1b7028d9217a8ce9eb266976a6a89bab32e03d7095e17",
+   "before": {
+    "college": "Santa Rosa Junior College",
+    "control_number": "37016",
+    "shape": "certificate",
+    "title": "SRJC Local GE",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=94",
+    "record_shape": 6,
+    "stop_reason": "max_tokens",
+    "usage": {
+     "input_tokens": 76315,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "output_tokens": 35632
+    },
+    "cost_usd": 1.0179,
+    "ms": 109105,
+    "seconds": 109.9,
+    "parts": 3,
+    "error": "part 1 of 3: the record ran past max_tokens",
+    "score": null,
+    "record": null,
+    "extracted_run": "39006464249"
+   }
+  }
+ ],
+ "colleges": {
+  "cuesta": {
+   "college": "Cuesta College",
+   "records": [
+    {
+     "control_number": "37255",
+     "title": "NONCREDIT ENGLISH AS A SECOND LANGUAGE GRAMMAR",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/30208",
+     "outcomes": 2,
+     "sha256": "2b34f8a97170e58c3f72847268a560016a247debe048c6b694b06cdbb3a768be"
+    },
+    {
+     "control_number": "45182",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://cuesta.curriqunet.com/catalog/iq/30065/30067/32548",
+     "outcomes": 0,
+     "sha256": "a98c8b8aee95f29016d97ec0709112615d2c0a60562d50532f417ad3aa19b753"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cuesta College\" -f only=37255,45182"
+  },
+  "diablo_valley": {
+   "college": "Diablo Valley College",
+   "records": [
+    {
+     "control_number": "45039",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-california-general-education-transfer-curriculum-cal-getc-fall-2026",
+     "outcomes": 10,
+     "sha256": "fd1aeec8b738d480ba3e138b2c9f1da4023c09a35149c9a9c8c389f1e1297785"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Diablo Valley College\" -f only=45039"
+  },
+  "napa_valley": {
+   "college": "Napa Valley College",
+   "records": [
+    {
+     "control_number": "03698",
+     "title": "Psychiatric Technician",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-as/",
+     "outcomes": 3,
+     "sha256": "5e47b06ac71e3a5e26fbfa6d65a16dea0689a88c6d023dfcbe4dcf93250a6f07"
+    },
+    {
+     "control_number": "11495",
+     "title": "University Preparation in a Specific Major",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "current_catalog_prints_totals_only"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/counseling/university-preparation-aa/",
+     "outcomes": 0,
+     "sha256": "4e2b357b9fd9c8a2ee2e132e52414b22ee09dac9265f9d5a69ea948803437fd6"
+    },
+    {
+     "control_number": "12909",
+     "title": "Law Enforcement",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
+     "outcomes": 6,
+     "sha256": "d157f15620ad502753ae282b4b987f927f555661a8c64d90a55adb1a1dbad295"
+    },
+    {
+     "control_number": "19947",
+     "title": "Psychiatric Technician",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/psychiatric-technician/psychiatric-technician-three-semester-certificate-of-achievement/",
+     "outcomes": 3,
+     "sha256": "fee7e3302dedf452c7f1a1ddb942cb20c7ed3a926dc2f33e824428bcc8ee6e12"
+    },
+    {
+     "control_number": "35806",
+     "title": "Elementary Teacher Education",
+     "award": "A.A- T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/child-and-family-studies-and-education/elementary-teacher-education-aa-t/",
+     "outcomes": 2,
+     "sha256": "a62fce3f7ea8b20465aeaaf70a4c691b5be0ae187fad5dc10a626af96956f136"
+    },
+    {
+     "control_number": "45286",
+     "title": "CalGETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://catalog.napavalley.edu/areas-of-study/counseling/calgetc-coa/",
+     "outcomes": 15,
+     "sha256": "e191a2e85226a15f87e66361720692bc3ae29df5b461158c7923f04548504920"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Napa Valley College\" -f only=03698,11495,12909,19947,35806,45286"
+  },
+  "santa_rosa_junior": {
+   "college": "Santa Rosa Junior College",
+   "records": [
+    {
+     "control_number": "13898",
+     "title": "CS Computer Science",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=132",
+     "outcomes": 3,
+     "sha256": "695d15ef79a2c7639d97ae3c691785fbb62af61a48fb8d7742ea6dcc7a428f32"
+    },
+    {
+     "control_number": "35878",
+     "title": "Kines: Sports Medicine Prep",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=164",
+     "outcomes": 3,
+     "sha256": "e73f53688a470cbc4191b0eb31b150423dfbc42fd827b596946020def6ee1eeb"
+    },
+    {
+     "control_number": "36080",
+     "title": "AE: Starting a Small Business",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=231",
+     "outcomes": 2,
+     "sha256": "98378b3cd8c9d6472419b917d0d82691c6c224e04b74d9fcedc5aa04962795b7"
+    },
+    {
+     "control_number": "37014",
+     "title": "Cal-GETC GE Pattern",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=272",
+     "outcomes": 3,
+     "sha256": "2a208df42139cd93ff93979df9f2ddf35a4d3cbd38c2876bd89b723de6a7d911"
+    },
+    {
+     "control_number": "37016",
+     "title": "SRJC Local GE",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=359",
+     "outcomes": 3,
+     "sha256": "4925916aa6e2ff1648683b62ae2a0c493bdd2945aaa1094af8f06eaeca7afe74"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Santa Rosa Junior College\" -f only=13898,35878,36080,37014,37016"
+  }
+ },
+ "at_or_over_public_line": 8,
+ "held_from_public_by_flag": 0
+}

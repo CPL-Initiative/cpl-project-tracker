@@ -146,7 +146,7 @@ M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
   check("(3) ⭐ the band and the panel share one set of picks: COMIS on in the band is on in the panel's levers",
     V.root.querySelector('#cdd-panel [data-eta="lever-comis"]').getAttribute("aria-pressed") === "true");
   V.root.querySelector('[data-eta-top] [data-eta="eta-mode"]').click();
-  check("(3) the card's figure follows the picks (COBIx on #3373)", !/December 21, 2026/.test(txt(V.root.querySelector('[data-pane-tile="clock"]'))) && /latest pace, projected/.test(txt(V.root.querySelector('[data-pane-tile="clock"]'))));
+  check("(3) the card's figure follows the picks (COBIx on #3373)", !/December 21, 2026/.test(txt(V.root.querySelector('[data-pane-tile="clock"]'))) && /latest pace, with the chips that are on/.test(txt(V.root.querySelector('[data-pane-tile="clock"]'))));
   V.root.querySelector('[data-eta-top] [data-eta="eta-mode"]').click();
   V.root.querySelector('[data-eta-top] [data-eta="comis"]').click();
   V.root.querySelector('#cdd-panel [data-eta="lever-comis"]').click();
@@ -268,7 +268,7 @@ M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
   const X = dom("#collect/eta", { "kb/status/commons_data.json": M0 });
   await X.w.CPL_COMMONS_DATA.boot(X.root, "eta");
   await flush(X.w);
-  check("(5) without the headline series the view says TBA and why", /TBA\. The daily count of programs active in COCI collected could not be read/.test(txt(X.root)));
+  check("(5) without the headline series the view says TBA and why", /TBA\. The daily program count could not be read\. Reload to try again\./.test(txt(X.root)));
   const css = E.CSS.replace(/--eta-[a-z-]+:(#[0-9A-Fa-f]{3,6}|rgba\([^)]*\))/g, "");
   check("(5) tokens only: a hex appears only inside an --eta token definition", !/#[0-9a-fA-F]{3,6}\b/.test(css));
   check("(5) every header cell on the page is scoped", [...V.root.querySelectorAll("[data-eta-view] th")].every((th) => th.getAttribute("scope")));

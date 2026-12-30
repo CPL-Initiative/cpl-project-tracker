@@ -20,7 +20,7 @@
   if (window.CPL_PATHWAYS_FRONT) return;
   var STORIES = "library/my-cpl-story/";
   var TITLE = "CPL Pathways";
-  var LEAD = "Every California community college program, with the credit a student can earn for work, service, training and exams.";
+  var LEAD = "California community college programs, with credit for work, service, training and exams.";
   var SEARCHES = ["Ironworker", "Welding", "Construction", "Dental hygiene"];
   var IN = "#tab-cpl-pathways .cplpf-front";
   var CSS = [
@@ -232,8 +232,8 @@
     V.sayGo = F.next("Ask Sierra"); V.sayGo.type = "submit";
     V.sierra = F.el("form", null, [h2,
       F.el("div", "cplpf-say", [F.el("label", null, [V.sayText = document.createTextNode(""), V.say]), V.sayGo]), V.sayNote,
-      F.el("p", "cplpf-quiet", ["She opens the pathway that fits, and you can ask her again at any step. No sign-in needed. ",
-        F.word("Tap a few choices instead", function () { now.go({ view: "guide" }); })])]);
+      F.el("p", "cplpf-quiet", ["Leave out personal details. ",
+        F.word("Guided choices", function () { now.go({ view: "guide" }); })])]);
     V.sierra.setAttribute("aria-labelledby", "cplpf-guided");
     V.sierra.addEventListener("submit", function (e) { e.preventDefault(); askHer(); });
     V.searches = F.el("p", "cplpf-try", ["Popular searches"].concat(SEARCHES.map(function (w) {
@@ -272,10 +272,10 @@
   // The same question for both readers, asked in the order each thinks of it: a student by the career, a college by its name.
   function paintAsk(view) {
     var college = view === "college", order = college ? [V.collegeLabel, V.wordsLabel] : [V.wordsLabel, V.collegeLabel];
-    V.wordsText.nodeValue = college ? "A program or a credential" : "A career, a program or a credential";
+    V.wordsText.nodeValue = college ? "Program or credential" : "Career, program or credential";
     V.collegeText.nodeValue = college ? "Your college" : "College";
     V.words.placeholder = "Every program";
-    V.sayText.nodeValue = college ? "Tell Sierra what you are looking for" : "Tell Sierra what you have and where you want to go";
+    V.sayText.nodeValue = college ? "Tell Sierra what you need" : "Tell Sierra what you have and where you want to go";
     // The sentence's college is another one each day, so no college is typed in here and every one takes its turn.
     var all = now && now.colleges || [], day = all[Math.floor(Date.now() / 864e5) % all.length];
     V.say.placeholder = college ? "Credentials our college could adopt in welding" : "I have a POST certificate and want to go to " + (day || "college");
@@ -335,10 +335,10 @@
   function paintFigures(ctx, f, view) {
     var read = ctx.reading ? "Reading" : ctx.failed ? "TBA" : null;
     var counted = read || (ctx.counting && f.uncounted ? "Reading" : f.uncounted && f.uncounted === f.all ? "TBA" : null);
-    var here = [counted || f.here, "programs where credit already counts", function () { now.go({ f: "here" }); }];
+    var here = [counted || f.here, "programs where credit counts", function () { now.go({ f: "here" }); }];
     var all = [read || f.all, "programs in all", function () { now.go({}); }];
     var set = view === "college"
-      ? [[counted || f.adopt, "programs with a course that another college already credits", function () { now.go({ f: "adopt" }); }], here, all]
+      ? [[counted || f.adopt, "programs with credit to adopt", function () { now.go({ f: "adopt" }); }], here, all]
       : [here, all, [read || f.colleges, "colleges", function () { now.go({ lens: "colleges" }); }]];
     V.across.textContent = read ? "Across every college" : "Across " + num(f.colleges) + " colleges";
     set.forEach(function (x, i) { paintFigure(i, x[0], x[1], x[2]); });
@@ -357,7 +357,7 @@
     var n = F.word(num(f.checked), function () { now.go({ f: "conf" }); });
     n.className += " cplpf-fig";
     V.checks.appendChild(F.el("ul", "cplpf-three", [
-      F.card([n, F.el("p", null, "program records a person has confirmed")]),
+      F.card([n, F.el("p", null, "records a person confirmed")]),
       F.card([F.word("Records that fail a check", function () { now.checks(); }), F.el("p", null, "Every college, in Program Requirements")])]));
   }
   function draw(ctx) {

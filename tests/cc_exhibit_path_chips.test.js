@@ -65,8 +65,11 @@ const TITLES = file.titles.map((t) => ({ title: t[0], paths: (t[6] || []).filter
   check("(3) ⭐ a title with no path shows no chip, on its row or in its details", !!none && !chips(r0).length && (r0.querySelector(".ccol-item-btn").click(), await M.settle(150), !$("#commons-root .ccol-side-chips")), none);
 
   /* (4) Quiet by design: the design system's own tokens, no color for a type, a ring for the keyboard. */
-  const css = $$("style").map((x) => x.textContent).join("\n"), rule = (/\.ccol-chip\{([^}]*)\}/.exec(css) || [])[1] || "";
-  check("(4) the chip is quiet: small regular type, no fill, a squarish border and no color of its own", /border-radius:3px/.test(rule) && /background:none/.test(rule) && /font-weight:400/.test(rule) && /var\(--border-strong\)/.test(rule) && !/#[0-9a-f]{3}/i.test(rule) && !/ccol-chip-(ic|cx|pr|sa|other)/.test(css), rule);
+  const css = $$("style").map((x) => x.textContent).join("\n"), rule = (/\.ccol-chip\{([^}]*)\}/.exec(css) || [])[1] || "",
+    edge = (/\.ccol-chip::after\{([^}]*)\}/.exec(css) || [])[1] || "";
+  check("(4) the chip is quiet: small regular type, no fill, a squarish border and no color of its own", /border-radius:3px/.test(edge) && /background:none/.test(rule) && /font-weight:400/.test(rule) && /var\(--border-strong\)/.test(edge) && !/#[0-9a-f]{3}/i.test(rule + edge) && !/ccol-chip-(ic|cx|pr|sa|other)/.test(css), rule);
+  check("(4) \u2b50 a chip is 24 pixels tall to press, its thin edge drawn inside, and the edge never takes the press", /line-height:24px/.test(rule) && /inset:2px 0/.test(edge) && /pointer-events:none/.test(edge), [rule, edge]);
+  check("(4) a path with no filter of its own is plain text and keeps the same edge", /\.ccol-chip::after\{/.test(css) && !/a\.ccol-chip::after/.test(css));
   const wrap = (css.match(/\.ccol-tagged,\.ccol-chips\{[^}]*\}/) || [""])[0];
   check("(4) ⭐ title and chips share one box that wraps, so on a phone the chips go under the title", /display:flex/.test(wrap) && /flex-wrap:wrap/.test(wrap) && r2.querySelector(".ccol-tagged > .ccol-item-btn") !== null && r2.querySelector(".ccol-tagged > .ccol-chips") !== null, wrap);
   check("(4) a chip in focus shows a ring", /\.ccol-chip:focus-visible\{outline:2px solid/.test(css));

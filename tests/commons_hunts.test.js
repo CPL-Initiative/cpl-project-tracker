@@ -110,7 +110,7 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
     recheck_cause: "outcome not recorded: the weekly census next runs on 2026-12-06", frees: { n: 9, what: "courses" }, owner: "COBI", examples: ["X 1", "X 2"] }] });
   check("(2) a passed recheck with no outcome keeps its old date, states its cause and shows its new date",
     /The recheck of 2026-10-19 passed: outcome not recorded: the weekly census next runs on 2026-12-06\./.test(txt(moved.sec)) &&
-    /1 row's recheck passed with no outcome recorded; each names its cause and its new date \(1 no machine route/.test(txt(moved.sec)) &&
+    /1 row's recheck passed with no outcome recorded \(1 no machine route/.test(txt(moved.sec)) &&
     moved.sec.querySelector("tbody tr").getAttribute("data-due") === "no", txt(moved.sec).slice(0, 400));
   const b = await draw(null, false);
   check("(2) an unread file says so", /could not be read/.test(txt(b.sec)), txt(b.sec));

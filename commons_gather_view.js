@@ -13,7 +13,7 @@
 (function () {
   "use strict";
   var KEY = "gather", TITLE = "Gather courses";
-  var LEDE = "Finds the courses whose titles hold your words, lets you uncheck any that do not belong, and joins the rest into one common course.";
+  var LEDE = "Joins local courses with like titles into one common course.";
   var api = null, shown = null;
   function wordsOf(address) { var a = String(address || ""), i = a.indexOf("?"); return i < 0 ? "" : a.slice(i); }
   function say(node, role, text) {
@@ -39,8 +39,8 @@
     D.signIn = function (mount) {
       var SI = window.CPL_REVIEWER_SIGNIN;
       if (SI && typeof SI.mountInto === "function") SI.mountInto(mount, { title: "Sign in to gather courses", returnTab: "commons",
-        blurb: "A reviewer signed in with the magic link saves a gather: one merge or move row per course, each one undoable." });
-      else say(mount, "status", "The sign-in box did not load here; sign in from the header, then come back.");
+        blurb: "Reviewers only." });
+      else say(mount, "status", "Sign in at the top of the page.");
     };
     return window.CPL_COMMONS_GATHER.create(D);
   }
@@ -50,13 +50,13 @@
     /* The same words draw the same Gather again (a renewed sign-in), with what the person unchecked. New words are a new gather. */
     if (api && wordsOf(api.address()) !== host.words()) api = null;
     if (api) { api.render(node); return node; }
-    say(node, "status", "Loading today's common courses and their local courses…");
+    say(node, "status", "Loading the courses…");
     load().then(function () {
       if (node !== shown || !node.isConnected) return;   /* the view was drawn again, or left, while its files loaded */
       api = make(host);
       node.textContent = ""; api.render(node);
       host.setWords(wordsOf(api.address()));   /* the words in Gather's own order, so a link typed in another order is the same gather on the next draw */
-    }, function (e) { say(node, "alert", "Gather could not be loaded (" + (e && e.message ? e.message : e) + "). Reload the page to try again."); });
+    }, function () { say(node, "alert", "Gather could not be loaded. Reload to try again."); });
     return node;
   }
   var ext = { id: KEY, views: {}, ledes: {}, view: view, words: true };

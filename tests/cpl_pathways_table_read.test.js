@@ -193,7 +193,7 @@ function pickRecord(w, root, title) {
     const root = w.document.getElementById("cpl-pathways-root");
     const before = f.calls.length;
     pickRecord(w, root, "Table Program Two");
-    check("(c) the page says it is reading, under the program's name", onScreen(root).title === "Table Program Two" && /Reading its courses from the college’s record/.test(onScreen(root).main) && !onScreen(root).cards, onScreen(root));
+    check("(c) the page says it is reading, under the program's name", onScreen(root).title === "Table Program Two" && /Reading the courses…/.test(onScreen(root).main) && !onScreen(root).cards, onScreen(root));
     await settle();
     const rec = f.calls.slice(before).filter((c) => /control_number=eq\./.test(c.url));
     check("(c) one record read, by college and control number", rec.length === 1
@@ -229,11 +229,11 @@ function pickRecord(w, root, title) {
     await settle();
     const note = root.querySelector(".cplpy > .cplpy-note"), CODES = /answered|\(|display build|[0-9a-f]{12}/;
     check("(d) with a file copy, the copy renders", onScreen(root).cards > 0, onScreen(root));
-    check("(d) and a visitor reads one plain sentence, with no error and no build", !!note && note.textContent === "The live record could not be read just now, so this is a saved copy.", note && note.textContent);
+    check("(d) and a visitor reads one plain sentence, with no error and no build", !!note && note.textContent === "Saved copy. The live record did not load.", note && note.textContent);
     pickRecord(w, root, "Table Program One");
     await settle();
     const tried = (r) => [...r.querySelectorAll(".cplpy-main button")].some((b) => b.textContent === "Try again");
-    check("(d) with no copy, the page says the read failed, in plain words, and offers to try again", onScreen(root).title === "Table Program One" && /record could not be read just now\./.test(onScreen(root).main) && !CODES.test(onScreen(root).main)
+    check("(d) with no copy, the page says the read failed, in plain words, and offers to try again", onScreen(root).title === "Table Program One" && /record did not load\./.test(onScreen(root).main) && !CODES.test(onScreen(root).main)
       && !onScreen(root).cards && tried(root), onScreen(root));
     w.close();
 
@@ -246,11 +246,11 @@ function pickRecord(w, root, title) {
     pickRecord(w2, root2, checkedFile.title);
     await settle();
     const note2 = root2.querySelector(".cplpy > .cplpy-note");
-    check("(d) signed in, the note says the table failed and names the build", !!note2 && /table could not be read \(program_requirement_records answered 503\)/.test(note2.textContent)
-      && /pilot file, display build/.test(note2.textContent), note2 && note2.textContent);
+    check("(d) signed in, the note says the table failed and names the build", !!note2 && /The live record did not load \(program_requirement_records answered 503\)\./.test(note2.textContent)
+      && /^Saved copy, display build [0-9a-f]+\./.test(note2.textContent), note2 && note2.textContent);
     pickRecord(w2, root2, "Table Program One");
     await settle();
-    check("(d) signed in, and with no copy, the page says which read failed", /record could not be read just now \(program_requirement_records answered 503\)/.test(onScreen(root2).main) && tried(root2), onScreen(root2));
+    check("(d) signed in, and with no copy, the page says which read failed", /record did not load \(program_requirement_records answered 503\)/.test(onScreen(root2).main) && tried(root2), onScreen(root2));
     w2.close();
   }
 
@@ -264,7 +264,7 @@ function pickRecord(w, root, title) {
     const opts = recordTexts(w, root);
     check("(e) the file's programs stand in", opts.length === FILE.length, opts.length + " of " + FILE.length);
     const note = root.querySelector(".cplpw-rnote");
-    check("(e) and the page says why", !!note && /pilot file for now: the table could not be read \(program_requirement_records answered 500\)/.test(note.textContent), note && note.textContent);
+    check("(e) and the page says why", !!note && /^Saved copy, .*The live records did not load \(program_requirement_records answered 500\)\./.test(note.textContent), note && note.textContent);
     check("(e) once", root.querySelectorAll(".cplpw-rnote").length === 1);
     // One view sets the note on the blue band and another on white (2026-12-28: white words read 1.01:1 on the second), so it brings its ground along.
     check("(e) \u2b50 the note names its own ground beside its color", /"\.cplpw-rnote \{ color: var\(--text-body\); background: var\(--surface-2\);/.test(SRC));
@@ -273,9 +273,9 @@ function pickRecord(w, root, title) {
     DRIVE.chooseCollege(w, root, "Cerritos College");
     const note2 = root.querySelector(".cplpw-rnote");
     check("(e) the note counts the pilot records shown for the college", !!note2 && nCerritos > 1
-      && note2.textContent.indexOf("Showing the " + nCerritos + " pilot records for Cerritos College.") >= 0, note2 && note2.textContent);
+      && note2.textContent.indexOf("Saved copy, " + nCerritos + " records for Cerritos College.") >= 0, note2 && note2.textContent);
     check("(e) and the college's card counts them, with no Reading line", !/Reading/.test((root.querySelector(".cplpw-card-n") || {}).textContent || "")
-      && !/Reading Cerritos College's programs/.test(root.textContent), root.querySelector(".cplpw-card-n") && root.querySelector(".cplpw-card-n").textContent);
+      && !/Reading the programs/.test(root.textContent), root.querySelector(".cplpw-card-n") && root.querySelector(".cplpw-card-n").textContent);
   }
 
   // ── (e) with no pilot file either, the page still says so ──
@@ -291,7 +291,7 @@ function pickRecord(w, root, title) {
     await settle();
     const note = w.document.querySelector(".cplpw-rnote");
     check("(e) no file and no table: the page says the records could not be read", !!note
-      && /Catalog records could not be read just now \(program_requirement_records answered 500\)/.test(note.textContent), note && note.textContent);
+      && /The catalog records did not load \(program_requirement_records answered 500\)/.test(note.textContent), note && note.textContent);
   }
 
   // ── (f) a later pick wins over a slower earlier read ──
@@ -507,9 +507,9 @@ function pickRecord(w, root, title) {
     const cardS = () => (root.querySelector(".cplpw-card-s") || {}).textContent;
     const maps = DRIVE.listTitles(root);
     check("(l) before the table answers, the Pathways card does not read the pilot count", cardN() === "Reading" && cardN() !== String(pilot.length + maps.length), cardN());
-    check("(l) the card says it is reading the college's programs", cardS() === "Reading Cerritos College's programs…", cardS());
+    check("(l) the card says it is reading the college's programs", cardS() === "Reading the programs…", cardS());
     const lines = [...root.querySelectorAll("#cplpw-list .cplpw-nopath")].map((n) => n.textContent);
-    check("(l) the List says so too", lines.indexOf("Reading Cerritos College's programs…") >= 0, lines);
+    check("(l) the List says so too", lines.indexOf("Reading the programs…") >= 0, lines);
     check("(l) no pilot record is listed", !pilot.some((p) => maps.indexOf(p.title) >= 0) && maps.length === 2, maps);
     check("(l) the college's course maps stay", maps.indexOf("Field Ironworker Supervisor") >= 0, maps);
     check("(l) the CPL here figure waits too", (root.querySelector('.cplpw-card[data-filter="here"] .cplpw-card-n') || {}).textContent === "Reading");
@@ -518,7 +518,7 @@ function pickRecord(w, root, title) {
     indexHold.forEach((go) => go());
     await settle(12);
     check("(l) after the table answers, the card shows the table's count", cardN() === String(rows.length + maps.length), cardN());
-    check("(l) and the Reading line is gone", !/Reading Cerritos College's programs/.test(root.textContent));
+    check("(l) and the Reading line is gone", !/Reading the programs/.test(root.textContent));
     check("(l) the List holds the table's programs", DRIVE.listTitles(root).indexOf("Cerritos Table Program 11") >= 0, DRIVE.listTitles(root).length);
     // S816: the table's programs carry no counts row here; once the reads have finished the figure is a number,
     // the chip's, with the line that says so, never "Reading" for good.

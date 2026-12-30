@@ -95,7 +95,7 @@ led by Cerritos 573 and Mt. San Antonio 541.
    and San Diego College of Continuing Education, done that night** ([#5716](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5716), [#5722](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5722);
    `catalog_check_round_s880c_2026-12-29.json`): of 164 programs, 57 print (44 are live, two of them Cal-GETC, which is outside
    the program count; 13 come with #5722), 11 print under a number that holds a record, and 96 are not in the 2026-27
-   catalog. San Diego's 13 are live too. Eight more colleges followed on December 29 (#5730, #5731): 113 records. Marin, Rio Hondo and Contra Costa added 31 (#5747), and 38 records with no course or another program's were read again (#5748). #5749 added 56 at four colleges. #5768 added 41 at three. #5767 added 61 at four. **Next:** 151 programs at eight colleges, in two rounds.
+   catalog. San Diego's 13 are live too. Eight more colleges followed on December 29 (#5730, #5731): 113 records. Marin, Rio Hondo and Contra Costa added 31 (#5747), and 38 records with no course or another program's were read again (#5748). #5749 added 56 at four colleges. #5768 added 41 at three. #5767 added 61 at four. **Next:** 281 programs at sixteen colleges, in four rounds, and 59 records that look like another program's page.
 3. For the 3,133 records with no outcomes, open two program pages at each college. Either the catalog prints none, or
    the reader misses the heading. A reader fix frees a whole college. **Found December 27** at 22 of the 25 colleges
    that lack the most, for 2,606 of 2,826 records: 15 print them on the record's own page, 7 on another page of theirs

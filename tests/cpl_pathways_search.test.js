@@ -23,7 +23,7 @@ function check(name, ok, why) { results.push([name, !!ok, why]); }
 const at = (words, more) => "#cpl-pathways/search/" + encodeURIComponent(words) + (more || "");
 const box = (p, i) => p.root.querySelectorAll(".cplps > .cplpf-box")[i];
 const lines = (n) => [...n.querySelectorAll(".cplps-rows > li")].map(txt);
-const CAREERS = "Pathways that name this work among their careers", CREDS = "Credentials that earn credit";
+const CAREERS = "Pathways to this career", CREDS = "Credentials that earn credit";
 
 (async () => {
   // ── (a) and (b) on the real file: every program of every college, once ──
@@ -59,11 +59,11 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   // ── (b) and (c) as a reader sees it ──
   p = await V.open({ hash: at("ironworker") });
   check("⭐ (b) one row a pathway, the most credit first, each by its own title", p.ways(box(p, 0)).join("|") === "Field Ironworkers|Construction Technology|Ironworker Safety", p.ways(box(p, 0)));
-  check("(b) the title is the search, and its line counts the colleges in the rows", p.title() === "Ironworker" && p.lead() === "2 colleges offer it. Credit for prior learning already counts at both.", [p.title(), p.lead()]);
+  check("(b) the title is the search, and its line counts the colleges in the rows", p.title() === "Ironworker" && p.lead() === "2 colleges offer it. Credit counts at both.", [p.title(), p.lead()]);
   check("⭐ (b) the pathway that names it only among its careers comes second, under its own heading, with the career that says so", p.ways(p.part(CAREERS)).join() === "Welding" && /Careers: Structural Ironworker\./.test(txt(p.part(CAREERS))), p.part(CAREERS) && txt(p.part(CAREERS)));
   const first = lines(box(p, 0));
   check("⭐ (c) a row prints one program's figure", /All 24 courses earn credit/.test(first[0]) && /3 of 12 courses earn credit/.test(first[1]), first);
-  check("⭐ (c) a program nobody has counted says so, never zero", /Its courses are not counted yet/.test(first[2]) && !/\b0 of/.test(first[2]), first[2]);
+  check("⭐ (c) a program nobody has counted says so, never zero", /Credit not counted yet/.test(first[2]) && !/\b0 of/.test(first[2]), first[2]);
   check("(c) a pathway says what it holds, and which of its programs carries the name", /Norco College\. A certificate, an associate degree and a bachelor’s degree, Ironworking Fundamentals among them\./.test(first[1]), first[1]);
   check("(c) the first row names its stops, and it alone", box(p, 0).querySelectorAll(".cplps-tags").length === 1 && [...box(p, 0).querySelectorAll("li:first-child .cplps-tags li")].map(txt).join() === "Associate degree,Bachelor’s degree, Spring 2027", [...box(p, 0).querySelectorAll(".cplps-tags li")].map(txt));
   check("(c) and carries the page's one filled button", p.root.querySelectorAll(".cplps .cplpf-go:not(.second)").length === 1 && box(p, 0).querySelector("li").contains(p.root.querySelector(".cplps .cplpf-go:not(.second)")));
@@ -86,9 +86,9 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("⭐ (f) and Back returns to it", p.at() === at("ironworker") && p.title() === "Ironworker", p.at());
 
   // ── (f) the List of the same words ──
-  const says = txt(p.root.querySelector(".cplps-foot"));
-  await p.press("See every program as a list");
-  check("⭐ (f) the List holds the programs the line counts, at an address of its own", says.startsWith("The catalogs print 3 programs by this name.") && p.at() === at("ironworker", "/programs") && p.rows().length === 3 && /^3 programs at 2 colleges\./.test(p.lead()), [says, p.at(), p.rows(), p.lead()]);
+  const says = p.root.querySelector(".cplps-foot button"), why = says.title;
+  await p.press("See all 3 programs");
+  check("⭐ (f) the List holds the programs the line counts, at an address of its own", why === "The catalogs print 3 programs by this name. A pathway gathers several." && p.at() === at("ironworker", "/programs") && p.rows().length === 3 && /^3 programs at 2 colleges\./.test(p.lead()), [why, p.at(), p.rows(), p.lead()]);
   check("(f) its trail leads back to the search", p.trail() === "CPL Pathways / Ironworker / Programs", p.trail());
   p.w.CPL_SESSION.stashReturnTab("cpl-pathways");
   check("(f) a sign-in link returns to it", JSON.parse(p.local.cpl_sb_return_tab).tab === at("ironworker", "/programs").slice(1), p.local.cpl_sb_return_tab);
@@ -101,7 +101,7 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   const held = pick(); held.focus();
   await p.choose(held, "Norco College");
   check("⭐ (h) a college picked keeps the words, and the keyboard stays on the list of colleges", p.at() === "#cpl-pathways/college/Norco%20College/search/ironworker" && p.ways(box(p, 0)).join() === "Construction Technology" && p.w.document.activeElement === held && pick() === held, [p.at(), p.ways(box(p, 0)), p.w.document.activeElement.className]);
-  check("(h) its line counts the college's own pathways, and the row leaves the college unsaid", p.lead() === "1 pathway at Norco College. Credit for prior learning already counts in it." && !/Norco College\./.test(lines(box(p, 0))[0]), [p.lead(), lines(box(p, 0))]);
+  check("(h) its line counts the college's own pathways, and the row leaves the college unsaid", p.lead() === "1 pathway at Norco College. Credit counts in it." && !/Norco College\./.test(lines(box(p, 0))[0]), [p.lead(), lines(box(p, 0))]);
   await p.choose(pick(), "");
   check("(h) and Every college widens it again", p.at() === at("ironworker") && p.ways(box(p, 0)).length === 3, p.at());
   check("⭐ (h) nothing is stored, and no request holds the words typed", !Object.keys(p.local).length && !Object.keys(p.per).length && !p.asked.some((a) => /iron/i.test(decodeURIComponent(a.url + a.body)) || a.method !== "GET"), [p.local, p.per, p.asked.map((a) => a.url).filter((u) => /iron/i.test(u))]);
@@ -120,9 +120,9 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   await p.press("Ironworker (3)");
   check("(e) which finds what it says", p.at() === at("ironworker") && p.ways(box(p, 0)).length === 3, p.at());
   p.w.location.hash = at("zither"); await V.tick(20); await p.settle();
-  check("(e) with nothing at all, the sentence says what finds more, and no row and no count stands", /^No program is named “zither”\. A shorter word, or the name of the field, finds more\.$/.test(txt(box(p, 0).querySelector("p"))) && !p.ways().length && p.lead() === "" && !/\b0\b/.test(txt(p.root)), txt(p.root).slice(0, 300));
+  check("(e) with nothing at all, the sentence says what to try, and no row and no count stands", /^No program is named “zither”\. Try a shorter word or the field’s name\.$/.test(txt(box(p, 0).querySelector("p"))) && !p.ways().length && p.lead() === "" && !/\b0\b/.test(txt(p.root)), txt(p.root).slice(0, 300));
   const again = box(p, 0).querySelector("input");
-  check("(e) the words stay in a box with its own name", again.value === "zither" && again.closest("label").firstChild.nodeValue === "A career, a program or a credential");
+  check("(e) the words stay in a box with its own name", again.value === "zither" && again.closest("label").firstChild.nodeValue === "Career, program or credential");
   again.value = "  dental   hygienist "; box(p, 0).querySelector("form").dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true })); await p.settle();
   check("⭐ (e) and a second try is a search", p.at() === at("dental hygienist") && p.ways(box(p, 0)).join() === "Dental Hygiene", [p.at(), p.ways()]);
   await p.choose(p.root.querySelector(".cplpf-tools select"), "Norco College");
@@ -131,19 +131,19 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("(e) and it asks them", p.at() === at("dental hygienist") && p.ways(box(p, 0)).length === 1, p.at());
   await p.press("Dental Hygiene");
   p.w.location.hash = at("ironwork zither"); await V.tick(20); await p.settle();
-  await p.press("See every program as a list");
+  await p.press("See all programs");
   check("(e) with no program by that name, the List is every program", p.at() === "#cpl-pathways/programs" && p.rows().length === V.ROWS.length, [p.at(), p.rows().length]);
   p.w.close();
 
   // ── (g) a credential ──
   p = await V.open({ hash: at("osha 30") });
   const cred = p.part(CREDS), see = [...cred.querySelectorAll("button")].find((b) => txt(b) === "See the colleges");
-  check("⭐ (g) a credential typed in is found by its name, with the colleges that award it counted", p.ways(cred).join() === "OSHA 30" && [...cred.querySelectorAll("li p")].map(txt).join("|").startsWith("OSHA|2 colleges award credit.") && p.lead() === "1 credential by that name can earn credit.", [txt(cred), p.lead()]);
+  check("⭐ (g) a credential typed in is found by its name, with the colleges that award it counted", p.ways(cred).join() === "OSHA 30" && [...cred.querySelectorAll("li p")].map(txt).join("|").startsWith("OSHA|2 colleges award credit.") && p.lead() === "1 credential by that name earns credit.", [txt(cred), p.lead()]);
   check("(g) the first line says that no program has the name, and points to it", /No program is named “osha 30”\. Credentials carry that name\./.test(txt(box(p, 0))), txt(box(p, 0)));
   see.click(); await p.settle();
   const by = cred.querySelector(".cplps-names");
   check("⭐ (g) it leads to its colleges, and says no program of theirs", see.getAttribute("aria-expanded") === "true" && see.getAttribute("aria-controls") === by.id && [...by.querySelectorAll("button")].map(txt).join() === "Cerritos College,Norco College", txt(by));
-  await p.press("See every credential as a list");
+  await p.press("See all credentials");
   check("(g) and the list of them is one press away", p.at() === at("osha 30", "/credentials") && p.rows().join() === "OSHA 30" && p.trail() === "CPL Pathways / Osha 30 / Credentials", [p.at(), p.rows(), p.trail()]);
   await p.back();
   check("(g) and Back finds its colleges still open", p.part(CREDS).contains(by) && p.shown(by) && p.at() === at("osha 30"), p.at());
@@ -161,7 +161,7 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("⭐ (i) and the rows stand once it lands, at the address it was opened by", p.ways(box(p, 0)).join() === "Management for Welding Shops,Welding" && p.at() === at("welding"), [p.ways(), p.at()]);
   p.w.close();
   p = await V.open({ hash: at("welding"), down: true });
-  check("⭐ (i) with the database out of reach the page says the live record could not be read, and never that nothing was found", /The live record could not be read just now, so no program is shown\. Reload the page to try again\./.test(txt(box(p, 0))) && !/No program is named/.test(txt(p.root)) && p.lead() === "" && !p.ways(box(p, 0)).length, txt(p.root).slice(0, 300));
+  check("⭐ (i) with the database out of reach the page says the live record did not load, and never that nothing was found", /The live record did not load\. Reload to try again\./.test(txt(box(p, 0))) && !/No program is named/.test(txt(p.root)) && p.lead() === "" && !p.ways(box(p, 0)).length, txt(p.root).slice(0, 300));
   check("(i) the address stays, so a reload tries it again", p.at() === at("welding"), p.at());
   p.w.close();
   p = await V.open({ hash: at("ironworker"), ladders: { "search.json": null } });
@@ -186,7 +186,7 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   p = await V.open({ hash: at("ironworking"), list: marked });
   check("⭐ (j) a general education pattern is in no search", !p.ways().some((t) => /GETC/.test(t)) && !/GETC/.test(txt(p.root)), p.ways());
   const fold = p.root.querySelector("details.cplps-gone");
-  check("⭐ (j) a program out of its college's current catalog stands apart, folded, in no count, with its bar and the reason", fold && !fold.open && txt(fold.querySelector("summary")) === "Not in a current catalog (1)" && [...fold.querySelector("li").children[0].children].map(txt).join("|") === "Ironworking, Old Form|Certificate, Norco College, control number 50020.|Confidence 20 of 100. A read of the college's whole catalog found no page for this program." && !p.ways(box(p, 0)).includes("Ironworking, Old Form") && /^The catalogs print 3 programs/.test(txt(p.root.querySelector(".cplps-foot"))), [fold && txt(fold), txt(p.root.querySelector(".cplps-foot"))]);
+  check("⭐ (j) a program out of its college's current catalog stands apart, folded, in no count, with its bar and the reason", fold && !fold.open && txt(fold.querySelector("summary")) === "Not in current catalog (1)" && [...fold.querySelector("li").children[0].children].map(txt).join("|") === "Ironworking, Old Form|Certificate, Norco College, control number 50020.|Confidence 20 of 100. A read of the college's whole catalog found no page for this program." && !p.ways(box(p, 0)).includes("Ironworking, Old Form") && txt(p.root.querySelector(".cplps-foot")) === "See all 3 programs", [fold && txt(fold), txt(p.root.querySelector(".cplps-foot"))]);
   check("⭐ (j) a record with a low bar is shown, with its bar and what its checks found", /Ironworking Fundamentals: Confidence 40 of 100. The page prints only some of the courses the state lists\./.test(lines(box(p, 0)).join(" ")), lines(box(p, 0)));
   check("(j) and no program is called taught out", !/teach\s*-?out|taught out/i.test(txt(p.root)));
   p.w.close();
@@ -208,7 +208,8 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   const order = p.ways(box(p, 0)).join("|");
   await p.press("College");
   check("⭐ (k) where no course earns credit yet, the one with the most to open comes first, and one not counted comes last, on both sides", order === "Applied Botany|Botany for Gardens|Botany Basics|Botany Arts" && p.ways(box(p, 0)).join("|") === order, [order, p.ways(box(p, 0))]);
-  check("(k) programs that all stand alone are not said to be gathered", txt(p.root.querySelector(".cplps-foot")) === "See every program as a list", txt(p.root.querySelector(".cplps-foot")));
+  const foot = p.root.querySelector(".cplps-foot button");
+  check("(k) programs that all stand alone are counted, and not said to be gathered", txt(p.root.querySelector(".cplps-foot")) === "See all 4 programs" && !foot.title, [txt(p.root.querySelector(".cplps-foot")), foot.title]);
   p.w.close();
 
   // ── (l) the look ──
@@ -220,7 +221,7 @@ const CAREERS = "Pathways that name this work among their careers", CREDS = "Cre
   check("(l) no heading opens on How, What, Where, When, Why, Who or Which", [...p.root.querySelectorAll("h1,h2,h3,h4")].every((h) => !/^(How|What|Where|When|Why|Who|Which)\b/.test(txt(h))));
   check("⭐ (l) no two controls of a kind share a name: each says which pathway it opens", (() => { const n = p.buttons().map((b) => b.getAttribute("aria-label") || txt(b)).filter((t) => /^Open/.test(t)); return n.length > 3 && new Set(n).size === n.length; })(), p.buttons().map((b) => b.getAttribute("aria-label") || txt(b)));
   check("(l) a control's spoken name starts with the words on it", p.buttons().every((b) => !b.getAttribute("aria-label") || b.getAttribute("aria-label").startsWith(txt(b))), p.buttons().filter((b) => b.getAttribute("aria-label") && !b.getAttribute("aria-label").startsWith(txt(b))).map((b) => [txt(b), b.getAttribute("aria-label")]));
-  check("(l) Sierra has one line for it", (/^Sierra\. Each row is one whole pathway\. The one with the most credit comes first\./.test(txt(p.root.querySelector(".cplps .cplpf-guide")))), txt(p.root.querySelector(".cplpf-guide")));
+  check("(l) Sierra stands beside it, her box and nothing to read", /^Ask Sierra ?Hide ?Ask$/.test(txt(p.root.querySelector(".cplps .cplpf-guide"))), txt(p.root.querySelector(".cplpf-guide")));
   check("(l) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_search.js"));
   p.w.close();
 

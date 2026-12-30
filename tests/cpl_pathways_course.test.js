@@ -121,10 +121,10 @@ const collected = /collected/i;
   for (const [who, more] of [["student", "/public"], ["college", ""]]) {
     p = await open(COURSE + more, { outcomes: "down" });
     s = panel(p).querySelector(".learn");
-    check("⭐ (b) " + who + ": a read that failed says so, and never that none were collected", /The learning outcomes could not be read just now\./.test(txt(s)) && !collected.test(txt(panel(p))), txt(s));
+    check("⭐ (b) " + who + ": a read that failed says so, and never that none were collected", /The learning outcomes did not load\./.test(txt(s)) && !collected.test(txt(panel(p))), txt(s));
     p.answer.outcomes = OUTCOMES;
     await click(p, word(s, "Try again"));
-    check("(b) " + who + ": and Try again reads them", s.querySelectorAll("li").length === 2 && !/could not be read/.test(txt(s)), txt(s));
+    check("(b) " + who + ": and Try again reads them", s.querySelectorAll("li").length === 2 && !/did not load/.test(txt(s)), txt(s));
     p.w.close();
   }
   p = await open(COURSE + "/public");
@@ -168,26 +168,27 @@ const collected = /collected/i;
   s = panel(p).querySelector(".cplpw-rhere");
   check("⭐ (c) a student reads each credential that earns the course, once, and no code", txt(s.querySelector("h4")) === "Credentials that earn it at Cerritos" && [...s.querySelectorAll("li")].map(txt).join("|") === "Ironworker Apprenticeship, Lead Hazard|Ironworker Apprenticeship, Reinforcing, Period 4|Ironworker Apprenticeship, Structural, Period 4", [...s.querySelectorAll("li")].map(txt));
   await click(p, code(p, "IWAP 41.09"));
-  await click(p, word(panel(p), "Get credit for this course"));
-  check("⭐ (c) a code MAP cannot open keeps its credential on the list, and the rest open the page", /OSHA 30/.test(txt(bar(p).querySelector(".list"))) && /Find MAP exhibit MAPCXA-E&R-1-001 on the college’s page: MAP cannot open it by its code\./.test(txt(bar(p).querySelector(".list"))) && src(p) === LANDING + "?Exhibit=MAPICA-RA4P7-1-001", [txt(bar(p).querySelector(".list")), src(p)]);
+  await click(p, word(panel(p), "Get credit"));
+  check("⭐ (c) a code MAP cannot open keeps its credential on the list, and the rest open the page", /OSHA 30/.test(txt(bar(p).querySelector(".list"))) && /Find MAP exhibit MAPCXA-E&R-1-001 on the college’s page\./.test(txt(bar(p).querySelector(".list"))) && src(p) === LANDING + "?Exhibit=MAPICA-RA4P7-1-001", [txt(bar(p).querySelector(".list")), src(p)]);
   p.w.close();
   p = await open("", { hash: at(NORCO, "50001", "/course/RIG%201") });
   s = [...panel(p).querySelectorAll(".cplpw-rhere li")];
-  check("⭐ (c) a college reads each one's type and exhibit, and why one opens no page", s.length === 3 && txt(s[0]) === "Rigging CardIndustry certification · MAP exhibit MAPX-R&G-1-001Find it on the college’s credit page: MAP cannot open it by its code." && txt(s[1]) === "Rigging ExamCredit by exam · MAP exhibit MAPX-RIG-1-001Get credit on this exhibit" && txt(s[2]) === "Rigging PortfolioPortfolio review", s.map(txt));
-  await click(p, word(s[1], "Get credit on this exhibit"));
+  check("⭐ (c) a college reads each one's type and exhibit, and where to find one MAP cannot open", s.length === 3 && txt(s[0]) === "Rigging CardIndustry certification · MAP exhibit MAPX-R&G-1-001Find it on the college’s credit page." && txt(s[1]) === "Rigging ExamCredit by exam · MAP exhibit MAPX-RIG-1-001Get credit" && txt(s[2]) === "Rigging PortfolioPortfolio review", s.map(txt));
+  check("(c) and its button says which exhibit to a screen reader", word(s[1], "Get credit").getAttribute("aria-label") === "Get credit on MAP exhibit MAPX-RIG-1-001", s[1].innerHTML);
+  await click(p, word(s[1], "Get credit"));
   check("(c) one exhibit opens the page on itself", src(p) === LANDING + "?Exhibit=MAPX-RIG-1-001", src(p));
   await click(p, code(p, "TEN 1"));
   s = panel(p).querySelector(".cplpw-rhere");
   check("(c) five of a long list show, and one word opens the rest", s.querySelectorAll("li:not([hidden])").length === 5 && !!word(s, "See all 11 credentials"));
   await click(p, card(p, "TEN 1").querySelector(".cplpw-rcpl"));
-  check("⭐ (c) more exhibits than MAP opens at once still open the page, on every course, and the line says so", src(p) === LANDING && txt(bar(p).querySelector(".via")) === "Every course that earns credit at Norco College" && bar(p).querySelectorAll(".list li").length === 11, [src(p), txt(bar(p).querySelector(".via"))]);
+  check("⭐ (c) more exhibits than MAP opens at once still open the page, on every course, and the line says so", src(p) === LANDING && txt(bar(p).querySelector(".via")) === "Norco College’s credit page, all courses" && bar(p).querySelectorAll(".list li").length === 11, [src(p), txt(bar(p).querySelector(".via"))]);
   p.w.close();
 
   // ── (d) the same course at other colleges ──
   p = await open(COURSE + "/public");
   s = panel(p).querySelector(".same");
   check("⭐ (d) the same course elsewhere, by college, never this one's own", [...s.querySelectorAll("li")].map(txt).join("|") === "American River CollegeIW 160, Lead Hazard, 2 units|San Jose City CollegeIRON 160, Lead Hazard, First Aid, 1.5 units", txt(s));
-  check("⭐ (d) as evidence, on its shared ID, with no transfer guarantee", /^Planned Shared ID INDT M1149\. If you took one of these, the match is evidence for the evaluator, who decides\. It carries no transfer guarantee\.$/.test(txt(s.querySelector(".src"))), txt(s.querySelector(".src")));
+  check("⭐ (d) as evidence, on its shared ID, with no transfer guarantee", /^Planned Shared ID INDT M1149\. An evaluator decides\. No transfer guarantee\.$/.test(txt(s.querySelector(".src"))), txt(s.querySelector(".src")));
   for (const c of ["IWAP 40.11", "IWAP 41.03"]) {
     await click(p, code(p, c));
     check("⭐ (d) " + c + ", whose shared ID no other college is on, prints no line", !!panel(p) && txt(panel(p).querySelector("h3")) === c && !txt(panel(p).querySelector(".same")) && !/other colleges/i.test(txt(panel(p))), txt(panel(p).querySelector(".same")));
@@ -197,7 +198,7 @@ const collected = /collected/i;
   check("⭐ (d) nor would a file that listed only this college's own", !txt(panel(p).querySelector(".same")), txt(panel(p).querySelector(".same")));
   p.w.close();
   p = await open(COURSE + "/public", { elsewhere: "down" });
-  check("(d) a file that did not come says so, and names no college", txt(panel(p).querySelector(".same")) === "Matches at other collegesThe other colleges’ courses could not be read just now.", txt(panel(p).querySelector(".same")));
+  check("(d) a file that did not come says so, and names no college", txt(panel(p).querySelector(".same")) === "Matches at other collegesThe other colleges’ courses did not load.", txt(panel(p).querySelector(".same")));
   p.w.close();
   p = await open("", { hash: at(NORCO, "50001", "/course/MID%201") });
   s = panel(p).querySelector(".same");
@@ -219,22 +220,22 @@ const collected = /collected/i;
   p.w.close();
   p = await open("", { hash: at(NORCO, "50001", "/course/CID%201"), official: "down" });
   s = panel(p).querySelector(".desc");
-  check("⭐ (e) the state's file not read says so, and no other text takes its place", /The official description could not be read just now\./.test(txt(s)) && !/COCI/.test(txt(s)), txt(s));
+  check("⭐ (e) the state's file not read says so, and no other text takes its place", /The official description did not load\./.test(txt(s)) && !/COCI/.test(txt(s)), txt(s));
   p.w.close();
 
   // ── (f) the college's side, and the student's ──
   p = await open(COURSE);
   s = panel(p);
-  check("⭐ (f) a college sees what else could earn it, who credits it, and one Request Adopt", heads(s).includes("Another credential could also earn it") && /Iron Workers Apprenticeship, H07\/H47\/H75\/H77American River College awards credit for it/.test(txt(s.querySelector(".could"))) && s.querySelectorAll(".could .cplpf-go").length === 1 && txt(s.querySelector(".could .cplpf-go")) === "Request Adopt", txt(s.querySelector(".could")));
-  check("(f) and no ask of its own", !word(s, "Get credit for this course") && !s.querySelector(".ask"));
+  check("⭐ (f) a college sees what else could earn it, who credits it, and one Request Adopt", heads(s).includes("Credentials that could earn it") && /Iron Workers Apprenticeship, H07\/H47\/H75\/H77Credited at American River College/.test(txt(s.querySelector(".could"))) && s.querySelectorAll(".could .cplpf-go").length === 1 && txt(s.querySelector(".could .cplpf-go")) === "Request Adopt", txt(s.querySelector(".could")));
+  check("(f) and no ask of its own", ![...s.querySelectorAll("button")].some((b) => /^Get credit for/.test(b.getAttribute("aria-label"))) && !s.querySelector(".ask"));
   await click(p, code(p, "IWAP 40.50"));
   check("(f) a course nothing else could earn offers none", !panel(p).querySelector(".could"));
   await click(p, word(p.root.querySelector(".cplpf-who"), "Student"));
   await click(p, code(p, "IWAP 40.63"));
   // Sam, 2026-12-28: "should be an opportunity for everyone to see what's already approved and what could be adopted or requested".
   s = panel(p);
-  check("⭐ (f) a student sees what else could earn it too, after their own next step, and asks for it with a quiet word", txt(s.querySelector(".ask .cplpf-go")) === "Get credit for this course" && !!(s.querySelector(".ask").compareDocumentPosition(s.querySelector(".could")) & 4)
-    && /American River College awards credit for it/.test(txt(s.querySelector(".could"))) && !s.querySelector(".could .cplpf-go") && !!word(s.querySelector(".could"), "Request Adopt"), txt(s));
+  check("⭐ (f) a student sees what else could earn it too, after their own next step, and asks for it with a quiet word", txt(s.querySelector(".ask .cplpf-go")) === "Get credit" && s.querySelector(".ask .cplpf-go").getAttribute("aria-label") === "Get credit for IWAP 40.63" && !!(s.querySelector(".ask").compareDocumentPosition(s.querySelector(".could")) & 4)
+    && /Credited at American River College/.test(txt(s.querySelector(".could"))) && !s.querySelector(".could .cplpf-go") && !!word(s.querySelector(".could"), "Request Adopt"), txt(s));
   p.w.close();
   p = await open("", { hash: at(NORCO, "50001", "/course/BARE%201/public") });
   s = panel(p).querySelector(".ask");
@@ -243,16 +244,16 @@ const collected = /collected/i;
 
   // ── Get credit ──
   p = await open(COURSE + "/public");
-  await click(p, word(panel(p), "Get credit for this course"));
+  await click(p, word(panel(p), "Get credit"));
   s = bar(p);
   check("⭐ (a) Get credit takes the panel's place, below the page, at its own address", !panel(p) && !!s && p.at() === iron(COURSE + "/credit/public") && txt(s.querySelector(".cplpw-gbar-top h3")) + " " + txt(s.querySelector(".what")) === "Get credit at Cerritos College for IWAP 40.63", p.at());
-  check("(c) the list to bring, the next step, and the college's own page", heads(s).join("|") === "Your list to bring|Your next step|Not enrolled yet?|Still choosing a college?" && s.querySelectorAll(".list li").length === 3 && src(p) === LANDING + "?Exhibit=MAPCXA-ILH-1-001,MAPICA-RA4P3-1-001,MAPICA-SA4P3-1-001", [heads(s), src(p)]);
-  check("(c) a student's line on the page holds no code", txt(s.querySelector(".via")) === "Cerritos College’s own credit page, opened on what earns IWAP 40.63.", txt(s.querySelector(".via")));
+  check("(c) the list to bring, the next step, and the college's own page", heads(s).join("|") === "Your list to bring|Your next step|Not enrolled yet?|Still choosing?" && s.querySelectorAll(".list li").length === 3 && src(p) === LANDING + "?Exhibit=MAPCXA-ILH-1-001,MAPICA-RA4P3-1-001,MAPICA-SA4P3-1-001", [heads(s), src(p)]);
+  check("(c) a student's line on the page holds no code", txt(s.querySelector(".via")) === "Cerritos College’s credit page", txt(s.querySelector(".via")));
   // Sam, 2026-12-29: "it's not really clear from a student point of view what to do--go to cfby.org or go to the college landing page."
-  check("⭐ (c) one filled button, the college's own page, opened on what earns the course", s.querySelectorAll(".steps .cplpf-go").length === 1 && /^Request credit at Cerritos College/.test(txt(s.querySelector(".steps .cplpf-go"))) && s.querySelector(".steps .cplpf-go").href === src(p), txt(s.querySelector(".steps")));
+  check("⭐ (c) one filled button, the college's own page, opened on what earns the course", s.querySelectorAll(".steps .cplpf-go").length === 1 && /^Request credit ?\(opens in a new tab\)$/.test(txt(s.querySelector(".steps .cplpf-go"))) && s.querySelector(".steps .cplpf-go").getAttribute("aria-label") === "Request credit at Cerritos College (opens in a new tab)" && s.querySelector(".steps .cplpf-go").href === src(p), txt(s.querySelector(".steps")));
   check("⭐ (c) the statewide site is a quiet word, for a student who has not picked a college", word(s, /^Credit for Being You/).href === "https://creditforbeingyou.org/main/student" && !word(s, /^Credit for Being You/).classList.contains("cplpf-go") &&
-    /Still choosing a college\? ?Credit for Being You/.test(txt(s.querySelector(".steps")).replace(/\(opens in a new tab\)/g, "").replace(/\s+/g, " ")), txt(s.querySelector(".steps")));
-  check("(c) the way to enroll is there, and the decision stays with the college", word(s, /^Apply to Cerritos through CCCApply/).href === "https://cccapply.org/us/" && /the college decides\./.test(txt(s.querySelector(".steps"))), txt(s.querySelector(".steps")));
+    /Still choosing\? ?Compare every college at Credit for Being You/.test(txt(s.querySelector(".steps")).replace(/\(opens in a new tab\)/g, "").replace(/\s+/g, " ")), txt(s.querySelector(".steps")));
+  check("(c) the way to enroll is there, and the decision stays with the college", word(s, /^Apply through CCCApply/).href === "https://cccapply.org/us/" && /The college decides\./.test(txt(s.querySelector(".steps"))), txt(s.querySelector(".steps")));
   await click(p, word(s, "Close"));
   check("⭐ (a) Close goes back to the course it came from", !bar(p) && !!panel(p) && p.at() === iron(COURSE + "/public") && p.w.document.activeElement === panel(p).querySelector("h3"), p.at());
   await click(p, word(panel(p), "Close"));
@@ -260,7 +261,7 @@ const collected = /collected/i;
   check("(a) the CPL mark on a card opens it too", !!bar(p) && p.at() === iron(COURSE + "/credit/public"), p.at());
   await click(p, word(bar(p), "Close"));
   check("⭐ (a) and from there Close is the program", !bar(p) && !panel(p) && p.at() === iron() && p.w.document.activeElement === card(p, "IWAP 40.63").querySelector(".cplpw-rcpl"), p.at());
-  await p.press("Get credit at Cerritos College");
+  await p.press("Get credit");
   s = bar(p);
   check("⭐ (a) Get credit for the whole program, at its address", p.at() === iron("/credit/public") && !s.querySelector(".what") && /These count for the most courses here\./.test(txt(s.querySelector(".list"))) && src(p) === LANDING, [p.at(), src(p)]);
   p.w.close();
@@ -268,18 +269,18 @@ const collected = /collected/i;
   check("⭐ (a) and an address opens it the same", !!bar(p) && !panel(p) && /for IWAP 40\.63$/.test(txt(bar(p).querySelector(".w"))) && !bar(p).contains(p.w.document.activeElement), p.at());
 
   // ── (g) what a student has ──
-  await click(p, word(bar(p), "Add a course or training you have"));
+  await click(p, word(bar(p), "Add what you have"));
   s = panel(p);
   check("⭐ (g) the list to tick takes Get credit's place, so neither covers the other", !!s && s.classList.contains("cplpy-adds") && !bar(p) && p.at() === iron(), p.at());
   const box = [...s.querySelectorAll(".cplpy-ticks input")][0];
   box.checked = true; box.dispatchEvent(new p.w.Event("change", { bubbles: true })); await p.settle();
-  await click(p, word(s, "Get credit at Cerritos College"));
+  await click(p, word(s, "Get credit"));
   s = bar(p);
   check("⭐ (g) and Get credit brings what was ticked, with what each asks for", !!s && !panel(p) && [...s.querySelectorAll(".list li")].map(txt).join() === "Ironworker Apprenticeship, ReinforcingBring your certificate, a transcript of the training and the dates." && !p.root.querySelector(".cplpy.adding"), [...s.querySelectorAll(".list li")].map(txt));
   await click(p, word(p.root.querySelector(".cplpy-have"), "Clear"));
-  check("⭐ (g) cleared, the open list says so at once", /Nothing is on it yet\./.test(txt(bar(p).querySelector(".list"))), txt(bar(p).querySelector(".list")));
+  check("⭐ (g) cleared, the open list says so at once", /Nothing yet\./.test(txt(bar(p).querySelector(".list"))), txt(bar(p).querySelector(".list")));
   await click(p, word(bar(p), "Close"));
-  await p.press("Add a course or training you have");
+  await p.press("Add what you have");
   const b2 = [...panel(p).querySelectorAll(".cplpy-ticks input")][0];
   b2.checked = true; b2.dispatchEvent(new p.w.Event("change", { bubbles: true })); await p.settle();
   await click(p, code(p, "IWAP 40.63"));
@@ -299,8 +300,8 @@ const collected = /collected/i;
   const floats = () => p.chips[p.chips.length - 1];
   const pages = { program: floats() };
   await click(p, code(p, "IWAP 40.63")); pages.course = floats();
-  await click(p, word(panel(p), "Get credit for this course")); pages.credit = floats();
-  await click(p, word(bar(p), "Print or save this list")); pages.list = floats();
+  await click(p, word(panel(p), "Get credit")); pages.credit = floats();
+  await click(p, word(bar(p), "Open the list")); pages.list = floats();
   check("⭐ (h) no floating button over a pathway, a course, Get credit or the list", Object.values(pages).every((x) => x === false) && p.at() === iron("/list/public"), [pages, p.at()]);
   check("(h) her line stands on the page, with a field to ask her (Sam, 2026-12-29)", !!p.root.querySelector(".cplpf-guide .cplpf-gask input"));
   await p.back(); await p.back(); await p.back();
@@ -327,8 +328,8 @@ const collected = /collected/i;
   p = await open(COURSE + "/public");
   const said = [];
   const gather = (n) => n && n.querySelectorAll("h3, h4, button, a, summary, b").forEach((x) => said.push(txt(x)));
-  gather(panel(p)); await click(p, word(panel(p), "Get credit for this course")); gather(bar(p));
-  await click(p, word(bar(p), "Print or save this list")); gather(p.root.querySelector(".cplpyl"));
+  gather(panel(p)); await click(p, word(panel(p), "Get credit")); gather(bar(p));
+  await click(p, word(bar(p), "Open the list")); gather(p.root.querySelector(".cplpyl"));
   const asks = said.filter((x) => /^(how|what|where|when|why|who|which)\b/i.test(x)), marks = said.filter((x) => /[^\x20-\x7e’“”–—·…]/.test(x));
   check("⭐ (i) no label opens on a question word, and none is a glyph", said.length > 25 && !asks.length && !marks.length, [said.length, asks, marks]);
   check("(i) the panel and the bar take the keyboard's focus by name", (() => { const n = p.root.querySelectorAll(".cplpw-cside-body, .cplpw-gbar-body"); return [...n].every((x) => x.tabIndex === 0 && (x.getAttribute("aria-label") || x.getAttribute("aria-labelledby"))); })());
