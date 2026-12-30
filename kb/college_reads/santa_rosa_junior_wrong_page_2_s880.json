@@ -1,0 +1,24 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 33164 Hospitality, Event and Tourism Management was read from the page of Hospitality Management (42872). Every page that names hospitality. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Rosa Junior College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program under its own title and award, beside the newer version its record was read from."
+ },
+ "keywords": [
+  "Hospitality"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pdf_page_cap": 30,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+   "why": "33164: the lists and the sections that name it"
+  }
+ ]
+}

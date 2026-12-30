@@ -112,12 +112,19 @@ check(set(LANE_1_S703) <= set(plan["held_colleges"]), "the receipt names the six
 with open(os.path.join(ROOT, "kb", "migrations", "2026-11-22_s703_prreq_named_gaps_apply.sql"), encoding="utf-8") as fh:
     sql_keys = set(re.findall(r"^\s*\(\d+, '([^']+)', '(\d{5})', \d+,", fh.read(), re.M))
 check(sql_keys == keys, "the guarded UPDATE names exactly the plan's rows (%d of %d)" % (len(sql_keys), len(keys)))
+# S880 emptied one plan row's record (the batch reread_20261230_wrong_page_2): Rio Hondo 33785, the A.A. in Social Work,
+# held the page of the AA-T, 39982. The catalog prints the AA-T alone, so the record holds no course and files no gap.
+EMPTIED = {("Rio Hondo College", "33785")}
+check(EMPTIED <= keys, "the emptied record is a plan row")
 for college, cn in sorted(keys):
     with open(os.path.join(ROOT, "kb", "program_requirements_college", C.slug_of(college), "records", cn + ".json"),
               encoding="utf-8") as fh:
         filed = json.load(fh)
-    check([g.get("gap") for g in filed["score"].get("gaps") or []] == ["ge_units_not_read"],
-          "%s %s: the record files the gap" % (college, cn))
+    gaps = [g.get("gap") for g in filed["score"].get("gaps") or []]
+    if (college, cn) in EMPTIED:
+        check(filed["record"]["blocks"] == [] and not gaps, "%s %s: the emptied record files no gap (%s)" % (college, cn, gaps))
+        continue
+    check(gaps == ["ge_units_not_read"], "%s %s: the record files the gap" % (college, cn))
 
 # #3678 second reader, findings 1 and 2 (d-ge-gap-only-where-no-figure-s703): a record whose page prints a GE
 # figure is held out, by key or by its own words, and the gap's claim is measured on the records of its shape.

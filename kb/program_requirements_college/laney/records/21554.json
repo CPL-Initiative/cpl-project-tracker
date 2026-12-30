@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "Carpentry",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44282",
+ "source_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44283",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6876,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6876,
-    "output_tokens": 2082,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2082,
-  "output_tokens_details": {
-   "thinking_tokens": 888
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.06914,
- "ms": 17976,
- "seconds": 18.3,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -55,22 +20,12 @@
    "pass": true
   },
   "invented": {
-   "count": 6,
+   "count": 1,
    "codes": [
-    "CARP208",
-    "CARP221",
-    "CARP230",
-    "CARP231",
-    "CARP240A",
-    "CARP240B"
+    "MATH221"
    ],
    "flagged": [
-    "CARP208",
-    "CARP221",
-    "CARP230",
-    "CARP231",
-    "CARP240A",
-    "CARP240B"
+    "MATH221"
    ],
    "pass": true
   },
@@ -78,12 +33,12 @@
    "pass": true,
    "status": "equal",
    "computed": [
-    38.5,
-    38.5
+    22.0,
+    22.0
    ],
    "stated": [
-    38.5,
-    38.5
+    22.0,
+    22.0
    ],
    "against": "program",
    "why": []
@@ -114,11 +69,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "Advanced Carpentry - Certificate of Achievement",
+   "section_heading": "Carpentry - Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": 38.5,
-    "max": 38.5
+    "min": 22,
+    "max": 22
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -136,7 +91,7 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Communicate effectively in the technical language of the Carpentry/Construction Trades, including written, verbal and mathematical computation skills.",
+    "Communicate effectively in the technical language of the Carpentry/Construction Trades",
     "Develop a foundation of core skills necessary to safely operate power tools and equipment used to build, repair and remodel homes to current code requirements.",
     "Analyze building components in order to determine the proper execution of construction or repair."
    ],
@@ -148,13 +103,13 @@
   },
   "blocks": [
    {
-    "name": "Core Courses:",
+    "name": "Core Courses (22 units)",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 38.5,
-     "max": 38.5
+     "min": 22,
+     "max": 22
     },
     "courses": [
      {
@@ -179,13 +134,6 @@
       "catalog_addition": false
      },
      {
-      "code": "CARP 221",
-      "units": 3.5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
       "code": "CARP 223",
       "units": 2,
       "units_max": null,
@@ -198,20 +146,6 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "CARP 230",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CARP 231",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      },
      {
       "code": "CARP 232",
@@ -228,31 +162,17 @@
       "catalog_addition": false
      },
      {
-      "code": "CARP 240A",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CARP 240B",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CARP 208",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
       "code": "CARP 207",
       "units": 3,
       "units_max": null,
-      "alternatives": [],
+      "alternatives": [
+       {
+        "code": "MATH 221",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
       "catalog_addition": false
      }
     ]
@@ -261,11 +181,30 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The text prints only the 'Advanced Carpentry - Certificate of Achievement' section, titled differently from the named program 'Carpentry'. Its printed total (38.50 units) exceeds the award level named (16 to fewer than 30 semester units). The closed list sums to 22 units and is a subset of this section. The state file may reflect an earlier, smaller version of this certificate, or this page may belong to a different award. A reviewer should confirm the page matches the program.",
-   "CARP 207 is marked '( Historical )' in the catalog listing but is still printed in the core course list and counted in the 38.50 total.",
-   "Six core courses (CARP 221, 230, 231, 240A, 240B, 208) are not in the closed list and are marked as catalog additions.",
-   "The printed course units sum to the stated 38.50."
+   "CARP 207 can be substituted with MATH 221 or completion of any higher level MATH course (algebra and above)."
   ]
  },
- "extracted_run": "38935141023"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44177/44283",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": 98,
+  "match_why": "the page's heading is the program's title and award, and it prints all eight courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "b2ee2be78e693197eb475fc102fef05b636f7e2bd6ea087b853a1d0c984aaf08",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
 }

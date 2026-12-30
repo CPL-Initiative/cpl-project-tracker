@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "Japanese Language and Culture",
  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
- "source_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44204/44522",
+ "source_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44204/44523",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6674,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6674,
-    "output_tokens": 1364,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1364,
-  "output_tokens_details": {
-   "thinking_tokens": 536
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05398,
- "ms": 12198,
- "seconds": 12.6,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -55,27 +20,21 @@
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "JAPAN2A",
-    "JAPAN2B"
-   ],
-   "flagged": [
-    "JAPAN2A",
-    "JAPAN2B"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    20.0,
-    20.0
+    10.0,
+    10.0
    ],
    "stated": [
-    20.0,
-    20.0
+    10.0,
+    10.0
    ],
    "against": "program",
    "why": []
@@ -85,9 +44,9 @@
    "pass": true
   },
   "outcomes": {
-   "program": 3,
+   "program": 1,
    "courses": 0,
-   "count": 3,
+   "count": 1,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -106,11 +65,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "Advanced Japanese Language and Culture - Certificate of Achievement",
+   "section_heading": "Japanese Language and Culture - Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": 20,
-    "max": 20
+    "min": 10,
+    "max": 10
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -128,8 +87,6 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Describe, analyze and interpret literary, historical, and cultural texts, films, documentaries, and videos to better understand the identity of Japanese or Japanese American in and outside United States.",
-    "Demonstrate oral competence in the Japanese Language: correctly apply grammar and use an advanced level of vocabulary in the Japanese language.",
     "Demonstrate written competence in the Japanese Language: correctly apply grammar and use an advanced level of vocabulary in the Japanese language."
    ],
    "careers": [
@@ -141,13 +98,13 @@
   },
   "blocks": [
    {
-    "name": "Core Courses:",
+    "name": "Core Courses (10 units)",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 20,
-     "max": 20
+     "min": 10,
+     "max": 10
     },
     "courses": [
      {
@@ -163,31 +120,33 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "JAPAN 002A",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "JAPAN 002B",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      }
     ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": [
-   "The only section in the text is headed 'Advanced Japanese Language and Culture - Certificate of Achievement' and totals 20 units, while the requested program is 'Japanese Language and Culture' in the 8 to fewer than 16 unit range, and the closed list holds only JAPAN 001A and 001B (10 units). The source page may belong to a different (advanced) certificate; reviewer should verify the correct catalog page.",
-   "JAPAN 002A and JAPAN 002B are not on the closed list and are recorded as catalog additions.",
-   "Careers taken from the description ('fields of translation and interpretation') and the Career Opportunities text ('English-Japanese Interpreter and translator'); workplaces such as educational and medical institutions, department stores, hospitals were not recorded as careers."
-  ]
+  "notes": []
  },
- "extracted_run": "38935141023"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://lan.curriqunet.com/catalog/view/iq/44166/44204/44523",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": 98,
+  "match_why": "the page's heading is the program's title and award, and it prints both courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "04d245bf1ab168659147dd419780b17ecfa684ed39dd6dc4b7a6a8f8fe6308f6",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
 }

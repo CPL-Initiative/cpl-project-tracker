@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 237,
+  "rows": 239,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 68,
-   "programs": 114,
+   "programs": 116,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -3173,7 +3173,7 @@
    "leaves_when": "each of the 45 has a record read from its own page and loaded, or a recorded reason",
    "pillar": "Build",
    "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
-   "recheck_note": "S880, 2026-12-29: Allan Hancock 42208 and 42210 were filed from other programs' entries (28876/30924, Viticulture Level 1, and 28876/31644, Winemaking). A record of each one's own entry (28876/30923 and 28876/30922) takes its place in batch hand_filed_20261229_missing_15, ready to load. S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
+   "recheck_note": "S880, 2026-12-30: the second wrong-page round (reread_20261230_wrong_page_2) answers eight of the 45. The 2026-27 catalogs of Coastline, Mission and Saddleback do not print 11459, 30680, 04054, 22895, 22897, 22899 and 36224, so each file holds no course now. Long Beach City 11314 has a record of its own page, ready to load with only=11314. Fullerton 18750, Monterey Peninsula 39294 and North Orange Continuing Education 46253 wait on a closed catalog (hunt-programs-wrong-page-closed-catalogs-s880). S880, 2026-12-29: Allan Hancock 42208 and 42210 were filed from other programs' entries (28876/30924, Viticulture Level 1, and 28876/31644, Winemaking). A record of each one's own entry (28876/30923 and 28876/30922) takes its place in batch hand_filed_20261229_missing_15, ready to load. S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
   },
   {
    "area": "programs",
@@ -7451,6 +7451,65 @@
    "from": "S880, round s880p (kb/reference/programs/catalog_check_round_s880p_2026-12-29.json)",
    "found_on": "2026-12-29",
    "recheck_on": "2027-01-05"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-wrong-page-closed-catalogs-s880",
+   "key": "hunt-programs-wrong-page-closed-catalogs-s880",
+   "kind": "programs_record_from_another_page",
+   "college": null,
+   "pillar": "Build",
+   "source": "kb/program_requirements_college/reread_20261230_wrong_page_2.json, the eight records its verdict calls closed",
+   "reason": "Eight program records at seven colleges hold another program's catalog page, and each college's catalog is closed to our page reader. kb/reference/blocked_hosts.json names the hosts of Clovis, Monterey Peninsula, Santa Monica and Southwestern. Cypress, Fullerton and North Orange Continuing Education share one catalog site, catalog.nocccd.edu, which stopped our reader with a bot check (kb/reference/college_collection_paths.json). No read could say whether the college still prints the program, so each record stays as it is.",
+   "examples": [
+    "Clovis 33462 Business Administration: Management, A.S. holds the page of Management, A.S. (33487). Cypress 03768 Computer Programming, A.S. names the page of Computer Science (39923), and Cypress 35421 UAV/UAS Drone Photography and Video names the page of Photography (21111); neither holds a course.",
+    "Fullerton 18750 Technical Theatre names the page of Advanced Technical Theatre (42491), North Orange Continuing Education 46253 ESL for Personal Care Aides names the page of ESL for Office Assistants (46252), and Monterey Peninsula 39294 Glass names the page of Ceramics and Glass (22072); none holds a course or has a live record.",
+    "Santa Monica 32283 Communication Studies, A.A.-T holds the page of Communication Studies 2.0 (43460). Southwestern 31744 Travel and Tourism---Advanced holds the page of Travel and Tourism (20734)."
+   ],
+   "found_on": "2026-12-30",
+   "recheck_on": "2027-01-06",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 8,
+    "what": "programs whose record holds another program's page"
+   },
+   "leaves_when": "Each of the eight has a record read from its own page, or a person at the college says that the current catalog does not print the program.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "from": "S880, 2026-12-30 (the second round of records that hold another program's page)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-newer-version-or-sister-page-s880",
+   "key": "hunt-programs-newer-version-or-sister-page-s880",
+   "kind": "programs_record_from_another_page",
+   "college": null,
+   "pillar": "Build",
+   "source": "The page reads of the second wrong-page round (kb/reference/programs/wrong_page_round_s880b_2026-12-30.json) and the records of the same colleges on file, read again on 2026-12-30",
+   "reason": "Nineteen more programs at 13 colleges have a record that holds the page of the program's newer version or of a sister program. The check that names such a record (names_another, kb/_program_confidence_bar.py) asks for a heading that is the exact title of another program, and these headings print a word more or less: 'A.S. in Physics for Transfer 2.0' for Physics 2.0, 'Management (Applied)' for Management. They were seen while the pages of the round's own 81 programs were read, and none was read again in that round.",
+   "examples": [
+    "The newer version's page: Physics at Antelope Valley 33010, Diablo Valley 32015, East Los Angeles 38093, Foothill 32362 and College of the Redwoods 32809; Communication Studies at Cabrillo 32069, Cuesta 31857 and East Los Angeles 32154; Business Administration at Golden West 31436; Public Health Science at East Los Angeles 37924; Elementary Teacher Education at Antelope Valley 43964, Berkeley City 31835 and Diablo Valley 35567.",
+    "A sister program's page: Coastline 20356 Management holds Management (Applied); Long Beach City 11315 Medical Assisting: Clinical Option holds the Combined option; Santa Rosa Junior 44902 Hospitality: Event Management holds Hospitality Management, and 17638 CA: Restaurant Management holds CA: Restaurant Operations.",
+    "Another program's page and no course: Saddleback 22896 Early Childhood Master Teacher and 12298 Retail Management."
+   ],
+   "found_on": "2026-12-30",
+   "recheck_on": "2027-01-06",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 19,
+    "what": "programs whose record holds another program's page"
+   },
+   "leaves_when": "Each of the 19 has a record of its own page, or a round's verdict says that the current catalog does not print the program.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "from": "S880, 2026-12-30 (the second round of records that hold another program's page)"
   },
   {
    "area": "programs",

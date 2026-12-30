@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 30620 Mathematics A.S.-T was read from the section of Mathematics 2.0 (46304). The lists of programs and the mathematics section, from the copy filed by hand (kb/hand_filed_catalogs/sacramento_city.json). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Sacramento City College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program under its own title and award, beside the newer version its record was read from."
+ },
+ "keywords": [
+  "(?:AS|AST|AS-T|A\\.S\\.|A\\.S\\.-T\\.?) in Mathematics",
+  "in Mathematics 2\\.0"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pdf_page_cap": 20,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+   "why": "30620: the pages that name a degree in mathematics",
+   "hand_filed": true
+  }
+ ]
+}

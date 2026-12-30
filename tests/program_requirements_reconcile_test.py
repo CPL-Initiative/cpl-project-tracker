@@ -1086,10 +1086,12 @@ closed = [{"code": c["code"], "units": None} for b in rh["blocks"] for c in b["c
 check("Sociology AA-T reads equal: 19 + 34 with transferable electives to 60",
       S.score(got, closed, rh_text, rh_filed["award"])["arithmetic"]["pass"]
       and not S.score(rh, closed, rh_text, rh_filed["award"])["arithmetic"]["pass"])
-# Social Work 33785: the state file says A.A., its page is the AA-T's (shared with 39982).
-sw = _rh("33785")
+# Social Work 33785, an A.A., held the AA-T's page (39982's) until S880 emptied it: the catalog prints the AA-T alone. The
+# AA-T's own record stands in for that reading here, and its own award beside it takes the note the A.A. does not.
+sw = _rh("39982")
 check("a local A.A. read from a transfer page takes none",
-      R.reconcile(sw["record"], rh_text, RH, sw["award"], steps=R.load_steps())[1] == [])
+      R.reconcile(sw["record"], rh_text, RH, "A.A. Degree", steps=R.load_steps())[1] == []
+      and R.reconcile(sw["record"], rh_text, RH, sw["award"], steps=R.load_steps())[1] != [])
 check("a certificate takes none", R.reconcile(rh, rh_text, RH, "Certificate of Achievement", steps=R.load_steps())[1] == [])
 # Rio Hondo's own step reads only its line. The statewide Cal-GETC rule (Sheet 187 card 5, S648) asks the
 # college's other section headings, which these calls do not give, so it holds and no note is written.

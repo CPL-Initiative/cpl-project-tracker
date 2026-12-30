@@ -959,11 +959,12 @@ def verdict_words(moved: list[dict]) -> tuple[str, str]:
 
 # The first records for the hand-held pair list (HAND_HELD_PAIRS), from the second reader of #3508's round two: each
 # a mixed "and"/"or" choice the note-pair call read as one group. A person reads the catalog and files the answer.
+# The reader named six. College of the Desert's 36122, Public Health Science, held the page of Public Health (45437, below),
+# so its row was 45437's; the catalog prints no Public Health Science, and its record is empty since S880.
 HAND_HELD_START = (
     ("Southwestern College", "33132", "BIOL 211", ("PHYS 272", "PHYS 273", "CHEM 200")),
     ("Southwestern College", "43076", "STAT C1000", ("PSYC 270", "PSYC 271", "SOC 270", "SOC 271")),
     ("Foothill College", "46325", "ENGL C1002", ("ENGL C1002H", "ENGL 8", "HIST 3A", "HIST 3B")),
-    ("College of the Desert", "36122", "CH 003", ("CH 001A", "BI 013", "BI 014")),
     ("College of the Desert", "45437", "CH 003", ("CH 001A", "BI 013", "BI 014")),
     ("Monterey Peninsula College", "45483", "STAT C1000", ("PSYC 19", "SOCI 19")),
 )

@@ -1,0 +1,54 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 04238 English, 04244 Physics and 04245 Chemistry were read from other entries, and 46120 and 46121 share the entry of Introduction to Dance - Level I Series. The own entry of each. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Ana College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "curriqunet.com": "Santa Ana College (sac.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35924",
+   "why": "04238: its own entry",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/35857",
+   "why": "04244: its own entry",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36008",
+   "why": "04245: its own entry",
+   "cq_view": true,
+   "cq_catalog": 28
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36115/36384",
+   "why": "46120, 46121: the entry both records were read from",
+   "cq_view": true,
+   "cq_catalog": 28
+  }
+ ]
+}
