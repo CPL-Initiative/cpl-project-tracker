@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 665 (Dec 30, 01:53Z)
+
+- **Checkpoint 17 merged** (#5824, 01:49:54Z). Rule 9's count starts again.
+- **The refresh's helper reported** (#5821, nothing refused, nothing running; a good log: `$S/dispfix/goodlog2.log`). **A good small run** (Diablo Valley, under a minute): *242 rows hold none yet … plan: 2 to write, 240 already hold … confirmed: written 2 of 2 planned … errors 0 … not confirmed 0*. **A good whole run** (about 20 minutes): *fingerprints: 20169 rows … 459 requests; plan: about 109 to write, 70 missing; confirmed: written 109 of 109*; with the 48 new programs loaded first, about 157 writes and 22 missing (20 of them at College of the Desert). `strain n of 8` lines are the run slowing down as designed; after `STOPPED` or `NOT STARTED` dispatch it again once the database answers.
+- **So the order is:** #5821 merges; its `.apply` pull request; `step=display` with `display_college=Diablo Valley College`; **then the loads (rounds 13, 15, 14 and the 25 reread lines), one college at a time;** then one `step=display` with no college; then the recount.
+- **The stopped run's 40,890-line record goes to the private bucket** with `gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/workflows/receipt-slim.yml/dispatches -f ref=main -f 'inputs[mode]=apply'`, 30 minutes clear of 06:17Z, 09:17Z and 12:17Z. Not run yet.
+- **Two more jobs that open every large value, for later:** the Pages list of programs (`kb/_build_pathways_index.py`, hourly at most) could read again only rows whose fingerprint moved; the recount (`kb/_commons_data_live.py`, 8 to 44 runs a day) opens every `record` and `checks`, which two stored flags would replace.
+
 ## NEWEST STATE, 664 (Dec 30, 01:49Z)
 
 - **Sierra's quick test passed on the new service** (run 52652477508, smoke job green at 01:26:01Z). **Checkpoint 17 (#5824) is green** and merges at the next sweep.
