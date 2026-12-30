@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 799 (Dec 30, 13:04Z)
+
+- **Sierra's update #5860 merged 13:04:00Z (COBIx, no blockers) and is being put live** with Sam's exact command, sent once right after. A background job (`$S/deploy_wait.sh`) follows the run and its quick test; log `$S/smoke_1304.log`. **Then:** read 7c and 18 whole in the log, ask one live question (*I have CompTIA A+. Could it count toward a network security course at Sacramento City College?* or the electrical one), read the whole answer, one line to Sam.
+- **COBIx's one small idea on #5860:** a line beside `PROGRAM_ROW_LIMIT` that says it leans on the API's own cap of 1,000 rows.
+
 ## NEWEST STATE, 798 (Dec 30, 13:03Z)
 
 - **Round 21 (#5858) is ready, head `3e815200ec`:** 21 records (9 at 90, 4 at 85, 7 at 80, Las Positas 30354 at 60 with a new record flag `total_outside_award`), two older Las Positas records mended. Jobs: `biopbq3te` (Ready line), `b27ffn5sy` (`$S/door/after21.sh`: merge, six loads, the Las Positas reread, one display step). If #5861 merges first, #5858 goes `dirty`: join `main` in worktree `ladders`, rebuild the page file, push once.
