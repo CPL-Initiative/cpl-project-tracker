@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 867 (Dec 30, 18:28Z): SAM ASKS FOR THE CLOSE ONCE THE FRONT PAGE IS LIVE
+
+- **Sam, about 10:28 AM PT:** *"once those are live, go ahead with the closing handoff"*. So: nested bars and averages live and told, then the closing checkpoint 21 (it closes the session: subscriptions dropped, jobs stopped, *Ending now*, the opening line for Sky 881). Take nothing new before it.
+- The averages: `live_metrics.json` already holds them (`raw/AverageUnits` 4.880, `raw/TranscribedAverage` 2.374) and they equal units over students served.
+- The memory row for the averages is saved (`r-front-page-averages-per-student-sam-2026-12-30`).
+
 ## NEWEST STATE, 866 (Dec 30, 18:26Z): SAM'S GO FOR THE NESTED BARS, PLUS AVERAGES PER STUDENT
 
 - **Sam, about 10:26 AM PT:** *"Put the nested bars live and show the average per student applied and transcribed units under the headline number along with what's there now"*. The go for `claude/front-bars-nested-s880`; the averages (units over students served, one decimal, computed on the page: about 4.9 and 2.4) join the same branch. Helper 1 (`a908d5a8df23a6e1a`) told. **Still to do: a `cpl_memory` row for these words** (`r-front-page-averages-per-student-sam-2026-12-30`).
