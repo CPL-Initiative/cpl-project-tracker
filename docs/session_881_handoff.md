@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 744 (Dec 30, 08:22Z)
+
+- **Checkpoint 19 (#5849) merged 08:17Z;** its two memory rows are filed as proposed (`p-paged-read-pays-its-count-every-page-s880`, `p-new-answer-batch-named-before-it-counts-s880`).
+- **#5848 is cleared** (COBIx, 08:21Z, *No blockers on f5376df335*); the workflow merges it, then `$S/door/after18.sh` (job `bb9qogtxa`) loads. COBIx's ideas, not blocking: pin the two MiraCosta programs named by a gap file in `tests/catalog_check_round_s880_test.py` (the loader's small pull request makes both real records, so the pin becomes an empty set there); hold Sequoias 20064 for a person because it prints none of the state's five courses (kept: Sam's rule is to load with a low bar and a flag, and it stands at 60); the loader change in a pull request of its own (that is block 743's plan).
+- **On the merge:** reset the local branch in worktree `paths` to `origin/main`, run the two scripts, then the moves (block 743).
+
 ## NEWEST STATE, 743 (Dec 30, 08:17Z)
 
 - **The loader's two narrow rules are written and tested, not pushed.** Worktree `paths`, local branch `claude/loader-own-section-s880`, stands on #5848's head, so it may be pushed only after #5848 merges: then reset it to `origin/main` and run `$S/heldrule_edit.py` and `$S/heldrule_tests.py` again (copies in `docs/session_881_files/heldrule_*.py.txt`).
