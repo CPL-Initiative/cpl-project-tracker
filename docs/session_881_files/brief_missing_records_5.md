@@ -73,8 +73,8 @@ scripts/check_generated.sh` once (it takes some minutes; run it in the backgroun
 - American spelling, plain active words, no person's name beyond Sam's, no model name in any file, commit or pull request, a record's own `model` field
   included (write *none (deterministic parse of ...)*, as #5722 does).
 - Commit trailer:
-  `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
-  `Claude-Session: https://claude.ai/code/session_01Rvwe2UaMAdgvtiW7Xsxb43`
+  the trailer lines your own system reminder gives
+  `Claude-Session: (your session link)`
   Pull request footer: `🤖 Generated with [Claude Code](https://claude.com/claude-code)` and that session link.
 
 ## The report (at most 250 words)

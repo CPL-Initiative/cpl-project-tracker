@@ -61,7 +61,7 @@ list in the middle is split as decided, and the test fails when the rule is take
 - Four processors, two other helpers: look at `/proc/loadavg` before a long run and split slow commands.
 - Public repository: no email address, no person's name, no model name, nothing about security or privacy gaps, American spelling, plain active
   words. Commit messages end with
-  `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>` and `Claude-Session: https://claude.ai/code/session_01Rvwe2UaMAdgvtiW7Xsxb43`.
+  the trailer lines your own system reminder gives and `Claude-Session: (your session link)`.
 - Open one **draft** pull request (`gh api -X POST repos/cpl-initiative/cpl-project-tracker/pulls …`; `gh pr` does not work here) with what changes, the counts by
   college, two courses before and after, the tests and the undo. Its text ends with `🤖 Generated with [Claude Code](https://claude.com/claude-code)` and the
   session link. Add no `.apply` file: I open that one after the merge. Do not mark it ready, comment or merge.
