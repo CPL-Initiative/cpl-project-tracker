@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 760 (Dec 30, 10:48Z)
+
+- **#5854 is with COBIx:** its helper `aced2d20c7c3a3a65` reported (nothing refused, no fault named); Ready line posted (comment 8218342338). Load after the merge: `college="Hartnell College" only=31590`, `college="MiraCosta College" only=15183,22006`, then one display step. Then join `main` into #5855, build the page file, *ready*.
+- **MiraCosta 22006 will show at 9** beside 15183's 85 from the same page: the machine's rule *places none of the state's list* caps it at 10 (`PLACES_NONE_LIST`), times 0.9 for a cut text. Only **22 machine-read records with courses** share that cap (16 of them stand under the program's own heading): a small hand check for round 22's helper, which files each right one with its own confidence. No rule changes. Script: `$S/places_none.py`.
+- **Sierra's program search, two follow-ups in one small change once #5852 has merged** (`chatbox/supabase/functions/cpl-chat/index.ts`; new branch from `main`; COBIx, deploy, smoke run):
+  1. `searchCollegePrograms` asks for 150 rows (line 1398), so on wide subjects she sees part of the state. Colleges with an active program on the subject, 150 rows against 1,000: automotive 23 / 71, electrical 21 / 68, nursing 67 / 88, welding 49 / 62, paramedic 22 / 33, real estate 55 / 61. The database takes the same time (26 against 28 ms) and the answer grows from 67 to 440 kB; her text does not grow, since the block prints ten colleges at most. **Make both the call and `PROGRAM_ROW_LIMIT` (line 3324) 1000**, one constant for both; at 1,000 rows the count still says *at least* (the API returns 1,000 rows at most).
+  2. The word *california* joins the search: take it out in `searchCollegePrograms` alone, unless it is the only word. LVN 37 to 50 colleges on the subject (61 of the 150 rows were *California …* titles), real estate 38 to 55, dental hygiene 16 and 16, Cal-GETC 39 and 39, welding and paramedic unchanged. In 150 days 197 of 6,266 questions say California, 3 with a word such as *program*.
+  Tests that read the limit: `sierra_geo_ranking`, `sierra_offerings_retrieval`, `sierra_program_count`. Terms script: `$S/search/terms.js <worktree>`. Also missing: a smoke question that asks for a statewide number.
+
 ## NEWEST STATE, 759 (Dec 30, 10:45Z)
 
 - **After the 81st compact:** re-grounded (rules, shared page, rulings to December 29, blocks 755 to 758, COBIx's newest); the one line is posted on #3358.
