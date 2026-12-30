@@ -141,7 +141,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 771 (Dec 30, 11:30Z)
 
 - **#5855 (round 20) merged 11:30:07Z;** `after20.sh` (job `b5qr8hlnd`) loads its 16 records, mends Grossmont's four, then one display step. Round 21's helper knows both merges and closes the two tracked rows of #5854 in its own pull request.
-- **Sierra's smoke run after #5852 passed** (run 52738069820, both jobs a success; log `$S/smoke_1230.log`).
+- **Sierra's smoke run after #5852 passed** (run 52738069820, both jobs a success; log `$S/smoke_1230.log`). Three answers came as warnings, two of them in the run before too (52652477508), so they stand and want a look: 7c, *CNA toward LVN*, no longer cites Chaffey's NURVN 414 (and this time put no two-column list near the start); 18, a course the AI rated *Strong evidence*, no longer names CISS 310, 316 or 327. See first whether the data behind them changed.
 - The live rows for the follow-up's fixture are at `$S/sierra_rows/live_value.json` (11:24:00Z: LVN 117 rows, welding 279, paramedic 595, electrical 673, real estate 189: all under 1,000).
 
 ## NEWEST STATE, 770 (Dec 30, 11:17Z)
