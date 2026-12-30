@@ -149,6 +149,7 @@ async function open(opts) {
     if (/ccr_cpl\.json/.test(url)) return opts.shared ? say(opts.shared) : say(null, false);
     if (/credential_skills\.json/.test(url)) return opts.skills ? say({ skills: opts.skills }) : say(null, false);
     if (/adopt_data\.json/.test(url)) return paid.then(() => (opts.noCredentials ? say(null, false) : say(opts.credentials || CREDENTIALS)));
+    if (/classes_by_credential\.json/.test(url)) return opts.classes ? say(opts.classes) : say(null, false);
     if (/caep_core\.json/.test(url)) return teaches.then(() => (!opts.taught || opts.taught === "down" ? say(null, false) : say(opts.taught)));
     if (/\/course_outcomes\?/.test(url)) {
       const q = decodeURIComponent(url), rows = answer.outcomes, codes = (/course_code=in\.\(([^)]*)\)/.exec(q) || [])[1];

@@ -483,6 +483,17 @@ async function seedWay(page, theme, what) {
   await page.waitForTimeout(400);
 }
 
+/* The classes near a college that lead to a certification its pathway gives credit for (cpl_pathways_school.js), on the
+   pathway's Before college stop, from the site's own files. */
+const CPLPW_CLASSES = cplpwCollege("San Diego Miramar College", "record/05100/before/public");
+async function seedClasses(page, theme) {
+  await cplpwAt(page, CPLPW_CLASSES);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, "ul.cplpy-near li");
+  await closeGreeting(page);
+  await page.waitForTimeout(400);
+}
+
 /* A course beside its program's page, Get credit below it, and the list to take along (cpl_pathways_course.js,
    cpl_pathways_list.js), each at its own address on the Cerritos record. The sweep reads no table, so the course's outcomes
    and the colleges on its shared ID are answered here, in the live reads' shape. ticked: the word that opens the part from
@@ -5462,6 +5473,22 @@ module.exports = {
     routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/career/public"), name: "way-career-dark" }],
     widths: [390, 1440],
     seed: (page) => seedWay(page, "dark", "career"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-classes": {
+    file: "index.html",
+    title: "CPL Pathways: the classes near a college that lead to a certification",
+    routes: [{ hash: CPLPW_CLASSES, name: "way-classes" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedClasses(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-classes-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the classes near a college that lead to a certification, dark",
+    routes: [{ hash: CPLPW_CLASSES, name: "way-classes-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedClasses(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-program": {
