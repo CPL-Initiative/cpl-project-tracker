@@ -50,7 +50,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A C-ID claim in COCI is a college's word, not ASCCC's](../kb-notes/methodology-a-c-id-claim-is-a-colleges-word-not-asccc.md) | methodology | published | 2026-11-06 | 2026-11-06 |
 | [A cache breakpoint must LEAD the prompt, and what sits behind it must not move](../kb-notes/methodology-a-cache-breakpoint-must-lead-and-must-not-move.md) | methodology | published | 2026-08-23 | 2026-08-23 |
 | [A capped instruction list is a zero-sum budget, and the cap that binds is rarely the one on display](../kb-notes/methodology-a-capped-instruction-list-is-a-zero-sum-budget.md) | methodology | published | 2026-08-21 | 2026-10-26 |
-| [A capped list must never read as a census](../kb-notes/methodology-a-capped-list-must-never-read-as-a-census.md) | methodology | published | 2026-08-21 | 2026-08-21 |
+| [A capped list must never read as a census](../kb-notes/methodology-a-capped-list-must-never-read-as-a-census.md) | methodology | published | 2026-08-21 | 2026-12-30 |
 | [A capped retrieval must rank by relevance — popularity is only a tiebreaker](../kb-notes/methodology-capped-retrieval-ranks-by-relevance.md) | methodology | published | 2026-07-02 | 2026-07-02 |
 | [A change inherits every reference into it, and the same-cycle reference is the one you miss](../kb-notes/methodology-a-change-inherits-every-reference-into-it.md) | methodology | published | 2026-08-26 | 2026-08-26 |
 | [A check on the message says nothing about where it lands](../kb-notes/methodology-a-check-on-the-message-says-nothing-about-where-it-lands.md) | methodology | published | 2026-09-09 | 2026-09-09 |
@@ -352,7 +352,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Answer a reviewer's \"make a version that…\" with a switch on the same page, not a second page](../kb-notes/methodology-answer-a-reaction-with-a-switch-not-a-version.md) | methodology | published | 2026-09-07 | 2026-09-07 |
 | [Answering "which programs at <college> have CPL for apprentices?" — the three-artifact join](../kb-notes/methodology-college-apprenticeship-cpl-roster.md) | methodology | published | 2026-08-03 | 2026-08-03 |
 | [Ask a model to translate, not to answer, when the answer is not in its corpus](../kb-notes/methodology-ask-a-model-to-translate-not-to-answer.md) | methodology | published | 2026-09-09 | 2026-09-09 |
-| [Ask whether the list can contain what you are counting](../kb-notes/methodology-ask-whether-the-list-can-contain-what-you-are-counting.md) | methodology | published | 2026-08-24 | 2026-08-24 |
+| [Ask whether the list can contain what you are counting](../kb-notes/methodology-ask-whether-the-list-can-contain-what-you-are-counting.md) | methodology | published | 2026-08-24 | 2026-12-30 |
 | [Ask which container the control is in before you debug the control](../kb-notes/methodology-ask-which-container-before-you-debug-the-control.md) | methodology | published | 2026-09-05 | 2026-09-05 |
 | [Assert that an argument arrives, not that it is last](../kb-notes/methodology-assert-that-an-argument-arrives-not-that-it-is-last.md) | methodology | published | 2026-08-22 | 2026-08-22 |
 | [Assert what retrieval RETURNS, not that the answer reads better](../kb-notes/methodology-assert-what-retrieval-returns.md) | methodology | published | 2026-08-06 | 2026-08-06 |

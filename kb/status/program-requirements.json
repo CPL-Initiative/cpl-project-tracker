@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-30T07:58:19Z",
+  "written_at": "2026-12-30T11:52:49Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
     "title": "The next catalog records, one college at a time",
-    "text": "Three rounds are being read at sixteen colleges, from Chaffey to San Diego Miramar. Then come the outcomes that program pages print and our records do not hold yet."
+    "text": "A round is being read at six colleges, from Las Positas to Porterville. Beside it, program pages are read for the outcomes our records do not hold yet, and a plan follows for the courses that programs name and our course list lacks."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,22 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-30T11:41:00Z",
+      "text": "16 programs at Bakersfield, Chaffey, Coastline, Lake Tahoe and Lassen gained a catalog record, and four at Grossmont were mended (PR 5855)."
+    },
+    {
+      "at": "2026-12-30T11:01:00Z",
+      "text": "Three programs the loader had kept out are in: Hartnell's Respiratory Care degree and two of MiraCosta's in child development (PR 5854)."
+    },
+    {
+      "at": "2026-12-30T09:53:00Z",
+      "text": "27 programs at Cosumnes River, Long Beach City, Mission, Norco and San Diego Miramar gained a catalog record (PR 5853)."
+    },
+    {
+      "at": "2026-12-30T08:49:00Z",
+      "text": "15 programs at Feather River, MiraCosta and the College of the Sequoias gained a catalog record (PR 5848)."
+    },
     {
       "at": "2026-12-30T07:50:00Z",
       "text": "37 programs at Copper Mountain, Grossmont, Mendocino, Solano and Yuba gained a catalog record (PR 5843)."
@@ -2112,7 +2128,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-30T08:12:00Z"
+    "at": "2026-12-30T12:12:00Z"
   },
   "harvest": {
     "day": "2026-12-30",
@@ -2137,7 +2153,7 @@
         20282
       ],
       "coci": [
-        19000,
+        19061,
         20282
       ],
       "outcomes": {
@@ -2146,12 +2162,12 @@
           88735
         ],
         "plo": [
-          19000,
+          19061,
           20282
         ]
       },
       "careers": [
-        18035,
+        18096,
         20282
       ]
     }

@@ -661,3 +661,12 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **Emptying a record can move a count somewhere else.** Two course codes stood at Saddleback only through an emptied record, and a pinned count fell from 1,306 to 1,304. After emptying records, run every test that reads them.
 - **A college's own table can name programs the state's list does not hold.** Ten numbers in Los Angeles Trade-Technical's table are on no state row, so they are no missing records.
 - **Three joins in one night is the price of one built file.** Every record round rebuilds `cpl_pathways_roep_data.js`, so each merge puts the next in conflict. Send a cleared round through before the next one that builds the file, and tell each helper when `main` moved.
+
+## S880, December 30 (2026), midnight to 3:52 AM PT: a course list older than the programs that name it
+
+- **A program with no credit to adopt can be a gap in our course list.** MiraCosta's nine child development programs showed none on 16 to 19 courses each, while 443 of 517 such programs statewide showed some. Its 14 courses stand on no list of ours. Counted statewide, active programs name 1,540 courses our list lacks. It is a MAP export of May 21 and the programs' lists are of July 16, but 931 of the 1,540 stood in the state's Fall 2025 file, so the export itself leaves courses out.
+- **A first count of the same gap said 3,557.** It compared with our cards, where 1,604 courses of our own list never stood, and it kept leading zeros, so AMT 066 was not AMT 66. The second look came from opening five of the rows.
+- **One catalog page can print several programs, and a program's own heading says which is its.** Three programs waited outside because the loader read their page as another award's; it reads the heading and the tab now (#5854).
+- **A right record can show a confidence of 9.** The machine caps a record that places none of the state's list, and the state's list is sometimes the older one. 22 such records hold courses. They want a reader, not a new rule.
+- **The page file is one build behind after each nightly site build.** Its mark carries the night's exhibits, so the display step refuses until the file is built again (#5850). Before a records pull request is marked ready, see that it holds the newest nightly build.
+- **A name can stand for two awards.** Two tabs of one catalog carried one title, one for the degree and one for the certificate.
