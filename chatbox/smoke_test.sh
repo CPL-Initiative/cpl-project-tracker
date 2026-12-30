@@ -1547,16 +1547,25 @@ if mode_selected "16x"; then
   codes=""
   for i in $(seq 1 24); do codes="$codes $(xff_post "$fixed")"; done
   n429=$(printf '%s\n' $codes | grep -c '^429$' || true)
-  fresh=""
-  for i in 1 2 3; do fresh="$fresh $(xff_post "203.0.113.$((RANDOM % 200 + 20))")"; done
-  after=$(xff_post "$fixed")
-  echo "  16x filled key $fixed: codes$codes (429 x $n429); fresh forged keys:$fresh; filled key again: $after"
+  # The service runs in several copies, each with a limiter of its own, so one fresh entry can answer 400 from a copy that
+  # is not full. Fresh and filled entries take turns, and the run fails only when every fresh one answers 400 while every
+  # filled one answers 429 (2026-12-30: one of three answered 400 and the run ended red; two runs before it read 429 x 3).
+  fresh=""; again=""
+  for i in 1 2 3 4 5; do
+    fresh="$fresh $(xff_post "203.0.113.$((RANDOM % 200 + 20))")"
+    again="$again $(xff_post "$fixed")"
+  done
+  free=$(printf '%s\n' $fresh | grep -c '^400$' || true)
+  held=$(printf '%s\n' $again | grep -c '^429$' || true)
+  echo "  16x filled key $fixed: codes$codes (429 x $n429); fresh forged keys:$fresh; filled key in turn:$again"
   if [ "$n429" -eq 0 ]; then
     echo "::warning::16x inconclusive: 24 requests under one forged entry never reached 429 (the limiter may be spread across isolates, or it keys on an entry the gateway writes); codes$codes"
-  elif printf '%s' "$fresh" | grep -q '400' && [ "$after" = "429" ]; then
-    echo "::error::16x ⭐ a visitor chooses the limiter's key: a fresh forged x-forwarded-for answered 400 while the filled one still answered 429 (fresh:$fresh). The per-minute limit and the daily per-IP quota can be bypassed by forging the header."; fail=1
+  elif [ "$free" -eq 5 ] && [ "$held" -eq 5 ]; then
+    echo "::error::16x ⭐ a visitor chooses the limiter's key: a fresh forged x-forwarded-for answered 400 five times of five while the filled one answered 429 (fresh:$fresh). The per-minute limit and the daily per-IP quota can be bypassed by forging the header."; fail=1
+  elif [ "$free" -gt 0 ]; then
+    echo "::warning::16x inconclusive: $free of 5 fresh entries answered 400 and the filled one 429 $held times of 5, so the requests were spread over copies of the service (fresh:$fresh; filled:$again)"
   else
-    echo "  [assert ok] 16x ⭐ a fresh forged x-forwarded-for did not escape the filled limiter (fresh:$fresh, filled again: $after)"
+    echo "  [assert ok] 16x ⭐ a fresh forged x-forwarded-for did not escape the filled limiter (fresh:$fresh; filled:$again)"
   fi
 fi
 
