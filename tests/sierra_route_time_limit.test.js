@@ -80,7 +80,10 @@ block("3. the cut", () => {
   // The asynchronous facts are collected below, after the timers run.
   block3Promise = p.then(() => {
     const ms = Date.now() - t0;
-    check("(3) ⭐ a read that never answers is cut at the limit, not at the database's 8 s", seen && seen.name === "TimeoutError" && ms < 1000, "took " + ms + " ms, seen=" + (seen && seen.name));
+    check("(3) ⭐ a read that never answers is cut at the limit, not at the database's 8 s", seen && seen instanceof Error && ms < 1000, "took " + ms + " ms, seen=" + (seen && seen.name));
+    // supabase-js tries a read that throws a TimeoutError again, three times, unless the request's own signal was aborted; an
+    // AbortError it never does. On 2026-12-29 one table read held a question for 27 seconds that way.
+    check("(3) ⭐ the cut is an AbortError, which supabase-js never tries again", seen && seen.name === "AbortError" && /cut after 40 ms/.test(seen.message), seen && seen.name + ": " + seen.message);
     check("(3) ⭐ the cut is logged with the limit, the method, the path and the elapsed time",
       captured.some((l) => /^route time limit: 40 ms cut POST \/rest\/v1\/rpc\/search_college_programs after \d+ ms$/.test(l)), captured.join(" | "));
   });
@@ -115,6 +118,10 @@ block("5. the wiring", () => {
   check("(5) the limited fetch binds the constant and the real fetch", /const routeLimitedFetch = \(input: any, init\?: any\) => fetchWithRouteLimit\(input, init, ROUTE_TIMEOUT_MS, fetch\);/.test(SRC));
   check("(5) no bare createClient is left on either key", (SRC.match(/createClient\(SUPABASE_URL, (SUPABASE_SERVICE_KEY|anonKey)\)/g) || []).length === 0);
 });
+
+// A failure that is not our cut keeps its own error, so a dropped connection is still tried again.
+block3Promise = block3Promise.then(() => R.fetchWithRouteLimit(SELECT, { method: "GET" }, 4000, () => Promise.reject(new TypeError("Failed to fetch"))))
+  .then(() => check("(3) a dropped connection keeps its own error", false), (e) => check("(3) a dropped connection keeps its own error", e.name === "TypeError", e.name));
 
 block3Promise.then(() => {
   clearTimeout(keepAlive);
