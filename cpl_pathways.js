@@ -5579,7 +5579,7 @@
     wantPath = plan.words.none ? { none: true } : plan.pathway ? { id: plan.pathway } : plan.record ? { control: plan.record } : null;
     // The step it returns to keeps the search it was opened from; an address on its own has none.
     try { through = pickedCollege && window.history && history.state && history.state.through || null; } catch (e) { through = null; }
-    if (!plan.words.guide) openList(pickedCollege, { cred: plan.credential, words: plan.search, f: plan.f, lens: plan.words.credentials ? "creds" : plan.words.colleges ? "colleges" : "", list: !!plan.words.programs }, true);
+    if (!plan.words.guide) openList(pickedCollege, { words: plan.search, f: plan.f, lens: plan.words.credentials ? "creds" : plan.words.colleges ? "colleges" : "", cred: plan.credential, list: !!plan.words.programs }, true);
     roepView.lay = plan.words.term ? "term" : "req";
     roepView.who = plan.words.public ? "public" : "college";
     if (came && plan.record) sideNamed = plan.words.public ? "student" : "college";

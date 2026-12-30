@@ -93,7 +93,7 @@
     if (m.here) stop("Credit", m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit", (m.here.codes.length ? w.said(few(m.here.codes)) + " at " : "At ") + w.short(ctx.college), function () { reveal(V.credit); });
     else if (ctx.college) stop("Credit", "No credit yet", m.could.length ? w.said(few(m.could)) + (m.could.length === 1 ? " fits it" : " fit it") : "", function () { reveal(V.credit); });
     else stop("Credit", n ? w.many(n, "college") : "No college yet", n ? w.short(m.credit[0].college) + (n > 1 ? " " + some(m.credit, "college") : "") : "", n ? function () { reveal(V.credit); } : null);
-    if (!ctx.college) { if (n || m.fits.length) stop("Program", "Pick a college", "Its programs and degrees follow.", ctx.pick); return out; }
+    if (!ctx.college) { if (n || m.fits.length) stop("Program", "Pick a college", "", ctx.pick); return out; }
     if (!p) return out;
     if (top || !/^(associate|bachelor)$/.test(to.level)) stop("Program", p.title, w.upper(awardOf(to.level)) + (then.length ? ", then the " + w.said(then.filter(function (x, i) { return then.indexOf(x) === i; })) : ""), open(p.control));
     if (top) stop("Degree", shown(top.title), w.upper(awardOf(top.level)), open(top.control));
@@ -111,7 +111,7 @@
   }
   function lead(m) {
     var n = m.credit.length, f = m.fits.length, w = W();
-    var says = m.ask && m.ask.review ? "A college\u2019s record of it is being reviewed." : n ? w.many(n, "college") + (n === 1 ? " gives" : " give") + " credit for it" + (f ? ", and " + R().num(f) + " more" + " could adopt it" : "") + "." : "No California community college gives credit for it yet.";
+    var says = m.ask && m.ask.review ? "A college\u2019s record of it is being reviewed." : n ? w.many(n, "college") + (n === 1 ? " gives" : " give") + " credit for it" + (f ? ", and " + R().num(f) + " more could adopt it" : "") + "." : "No California community college gives credit for it yet.";
     return (m.issuer ? m.issuer + ". " : "") + says;
   }
   // The first few rows, and the rest one press away in the same place.
@@ -170,7 +170,11 @@
         : [el("p", null, (m.here ? "Counts in " : "Could count in ") + w.many(list.length, "program") + " at " + ctx.college + ".")].concat(table("Programs at " + ctx.college, ["Program", "Award", "Courses"], list, FEW, function (p) {
           return [th([F().word(p.title, function () { ctx.go({ college: ctx.college, control: p.control }); })]), td(w.award(p.award) || p.award, "Award"), td(w.said(p.codes), "Courses")];
         }))));
-    }, function () { if (now === ctx) V.key = null; if (now === ctx) R().fill(V.programs, [R().heading("Programs"), el("p", null, "The programs did not load. Reload to try again.")]); });
+    }, function () {
+      if (now !== ctx) return;
+      V.key = null;   // opened again, the page asks again
+      R().fill(V.programs, [R().heading("Programs"), el("p", null, "The programs did not load. Reload to try again.")]);
+    });
   }
   function paintClasses(m) {
     var w = W(), nc = m.classes.length - m.adult;
