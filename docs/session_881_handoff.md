@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 849 (Dec 30, 15:59Z): THE 15 LINKS ARE DONE
+
+- **#5877 merged 15:56:14Z; the click-through on `main` reads 64 of 64** (run 52785955955, at 802dbbe710); issue #5859 closed by the merge, the result posted there (comment 8226559511). Told to Sam in this turn.
+- **Live counts, 15:57:55Z:** 20,696 records; 19,105 of 20,282 active programs hold one, 1,177 do not. The 37 subjects: still 0 rows of the cohort.
+- **The closing checkpoint is rehearsed** in worktree `ladders` (script `cp21.py`, its text `cp21_handoff.py`, its blanks `cp21_args.json`; copies in `docs/session_881_files/tools/`): every lane under 20,000 bytes, Sam's SLO and PLO words in the handoff (*Next*, item 0), the rulings page and the Commons lane. The blanks to fill at the close: `order`, `sierra`, `display`, `asks`, `flight`, `smoke`, `letgo`.
+
 ## NEWEST STATE, 848 (Dec 30, 15:56Z): AFTER THE 90TH COMPACT
 
 - **#5878 (page file) merged 15:53:00Z; its display run is 52785355595** (started 15:53:12Z, job `b5bdurav5`). When it ends: *written N of N*, errors 0; live looks at El Camino 19860 (bar 100), one of the 23 new records, one of the 964; one line to Sam.

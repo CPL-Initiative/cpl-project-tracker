@@ -1,0 +1,19 @@
+{
+ "hh": "16:30",
+ "pt": "8:30 AM",
+ "live_at": "7:57 AM",
+ "open": [5872],
+ "records": 20696,
+ "held": 19105,
+ "without": 1177,
+ "passing": 16137,
+ "gaps": 3041,
+ "order": "@@order",
+ "sierra": "@@sierra",
+ "display": "@@display",
+ "asks": "@@asks",
+ "flight": "@@flight",
+ "smoke": "@@smoke",
+ "letgo": "@@letgo",
+ "next_text": "Rounds 23 and 24 of the missing catalog records, then the outcomes that catalogs print and our records lack."
+}
