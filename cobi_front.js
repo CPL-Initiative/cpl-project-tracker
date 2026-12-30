@@ -181,8 +181,14 @@
     F + ".cfr-scroll{overflow-x:auto;margin-top:12px}html.cfr-on .cfr-table{width:100%;table-layout:fixed;border-collapse:collapse}html.cfr-on .cfr-table :is(th,td){padding:10px 12px 10px 0;border-bottom:1px solid var(--front-line);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}html.cfr-on .cfr-table thead th{color:var(--text-strong);font-weight:600}html.cfr-on .cfr-table :is(th,td):first-child{width:36%;text-align:left}html.cfr-on .cfr-table td:nth-child(2){color:var(--text-strong);font-weight:600}html.cfr-on .cfr-table .cfr-w{font-weight:600}",
     F + ".cfr-fold .cfr-note{padding:12px 0 6px}",
     F + ".cfr-week{display:grid;grid-template-columns:minmax(220px,1fr) 2.6fr;gap:16px 48px;margin:26px calc(var(--cfr-edge)*-1) 0;padding:38px var(--cfr-edge) 40px;background:var(--front-mist)}html.cfr-on .cfr-week[hidden]{display:none}html.cfr-on .cfr-week p{font-size:1.25rem;line-height:1.5}html.cfr-on .cfr-week p+p{margin-top:8px}html.cfr-on .cfr-week .cfr-w{font-weight:600}",
-    F + ".cfr-wall{padding:52px 0 60px}html.cfr-on .cfr-hang{display:grid;grid-template-columns:repeat(12,1fr);gap:34px clamp(22px,3vw,44px);margin-top:14px}html.cfr-on .cfr-hang figure{grid-column:span 5}html.cfr-on .cfr-hang figure:nth-child(1){grid-column:span 7;grid-row:span 2}html.cfr-on .cfr-hang figure:nth-child(5){grid-column:span 7}",
-    F + ".cfr-pic{display:block;height:226px;overflow:hidden;box-shadow:0 2px 3px " + mix("--front-halo", 18) + ",0 16px 32px " + mix("--front-halo", 16) + "}html.cfr-on .cfr-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform .5s}html.cfr-on .cfr-pic:hover img{transform:scale(1.015)}html.cfr-on .cfr-hang figure:nth-child(1) .cfr-pic{height:566px}html.cfr-on .cfr-hang figure:nth-child(n+4) .cfr-pic{height:250px}",
+    /* on view: the first picture is large with two beside it, and the rest hang in rows of two or three (hangs, below) */
+    F + ".cfr-wall{padding:52px 0 60px}" + F + ".cfr-hang{display:grid;grid-template-columns:repeat(12,1fr);gap:34px clamp(22px,3vw,44px);margin-top:14px}",
+    F + ".cfr-hang figure{grid-column:span 4}" + F + ".cfr-hang .cfr-half{grid-column:span 6}" + F + ".cfr-hang .cfr-side{grid-column:span 5}" + F + ".cfr-hang .cfr-large{grid-column:span 7;display:flex;flex-direction:column}" + F + ".cfr-hang .cfr-large:nth-last-child(n+3){grid-row:span 2}" + F + ".cfr-hang .cfr-wide{grid-column:1/-1}",
+    F + ".cfr-pic{display:block;position:relative;aspect-ratio:16/9.4;overflow:hidden;box-shadow:0 2px 3px " + mix("--front-halo", 18) + ",0 16px 32px " + mix("--front-halo", 16) + "}" + F + ".cfr-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .5s}" + F + ".cfr-pic:hover img{transform:scale(1.015)}",
+    /* the large picture is as tall as the two beside it, whatever their captions run to; these shapes cut no line of words in two */
+    F + ".cfr-half .cfr-pic{aspect-ratio:2.16}" + F + ":is(.cfr-side,.cfr-wide) .cfr-pic{aspect-ratio:2.3}" + F + ".cfr-side:nth-child(2):last-child .cfr-pic{aspect-ratio:1.6}" + F + ".cfr-large .cfr-pic{flex:1 1 0;aspect-ratio:auto}",
+    /* a view with no picture hangs as a plate: the sky, deep enough for white words, with the view's name on it */
+    F + ".cfr-plate{container-type:inline-size;z-index:0}" + F + ".cfr-plate .cfr-veil{background:" + sky([["0", 0], ["100%", 1]]) + "}" + F + ".cfr-plate :is(.cfr-beam,.cfr-warm){opacity:.7}" + F + ".cfr-plate .cfr-sky>img{inset:auto;left:-24cqw;top:-26cqw;width:84cqw;height:84cqw}" + F + ".cfr-plate b{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4.5cqw;color:var(--on-seal-blue);font:600 clamp(1.5rem,7cqw,3.25rem)/1.15 var(--cfr-show)}",
     F + ".cfr-hang figcaption{padding:12px 0 0;max-width:60ch;color:var(--text-muted);font-size:1rem}html.cfr-on .cfr-hang figcaption .cfr-w{display:block;font:600 1.375rem/1.2 var(--cfr-show)}",
     /* CPL Analytics keeps its own look, on the same edges as the parts above it */
     F + "#cplAnalyticsWrapper :is(.kpi-section-header,.cpl-analytics-body){padding-left:var(--cfr-edge);padding-right:var(--cfr-edge)}",
@@ -203,7 +209,7 @@
       F + ".cfr-fig{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}" + F + ".cfr-big{font-size:2.625rem}" + F + ".cfr-say{margin:0;font-size:1.03125rem}" + F + ":is(.cfr-way,.cfr-to){grid-column:1/-1}" + F + ".cfr-way{margin:9px 0 7px!important}" + F + ".cfr-to{font-size:.9375rem}" + F + ".cfr-yr{margin-top:0!important}",
       F + ".cfr-panel{position:fixed;top:0;bottom:0;z-index:20;max-height:none;padding:22px var(--cfr-edge) 90px}" + F + ".cfr-close{display:block;float:right;margin-left:20px;font-weight:600}" + F + ".cfr-panel .cfr-site{display:block;margin:0 0 18px;font-weight:600}",
       F + ".cfr-figs{grid-template-columns:1fr 1fr}" + F + ".cfr-week{grid-template-columns:1fr}" + F + ".cfr-also{flex-direction:column}",
-      F + ".cfr-hang figure:nth-child(n){grid-column:1/-1;grid-row:auto}" + F + ".cfr-hang figure:nth-child(n) .cfr-pic{height:auto;aspect-ratio:16/9.4}",
+      F + ".cfr-hang .cfr-side{grid-column:span 6}" + F + ".cfr-hang :is(.cfr-large,.cfr-side:nth-child(2):last-child){grid-column:1/-1;grid-row:auto}" + F + ".cfr-hang figure:nth-child(n) .cfr-pic{flex:none;aspect-ratio:16/9.4}",
       F + ".cfr-dock{position:fixed;left:0;right:0;bottom:0;z-index:151;display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--front-line);background:var(--surface-opaque)}" + F + ".cfr-dock .cfr-w{padding:11px 14px;font:600 1.0625rem/1.5 var(--cfr-text)}",
       F + ".cfr-foot{padding-bottom:92px}html.cfr-on.cfr-up .cfr-dock{z-index:9501}",
       /* what the views themselves keep at the foot of the window stands on the four words, never under them */
@@ -211,6 +217,7 @@
       F + ":is(.cdd-panel,.cmf-cview,.ccl-move,.cplpw-gbar-host,.lib-bbar,.lib-fbar,#tab-csm-workspace .drawer){bottom:var(--cfr-dock)!important}",
       F + ":is(.sbar-chip,.cst-pop,.cplpw-assist-toast){bottom:calc(var(--cfr-dock) + 14px)!important}"
     ].join("") + "}",
+    "@media(max-width:700px){" + F + ".cfr-hang figure:nth-child(n){grid-column:1/-1}}",
     "@media(max-width:560px){" + F + ".cfr-table :is(th,td){padding-right:6px;font-size:.9375rem;overflow-wrap:anywhere}" + F + ".cfr-table :is(th,td):first-child{width:32%}}",
     "@media(max-width:400px){" + F + ".cfr-figs{column-gap:18px}" + F + ".cfr-dock .cfr-w{padding:11px 6px}}",
     "@media(prefers-reduced-motion:reduce){" + F + ":is(.cfr-ridge,.cfr-rise,.cfr-tag,.cfr-pic img){transition:none!important}}",
@@ -234,14 +241,14 @@
   /* ---------- the menu, read from the old one ---------- */
   var LINES = {
     "activities-projects": "The year’s activities and the projects under them",
-    "workplan-goals": "Each goal, its measure and where it stands",
-    "raci": "Who leads, who helps and who signs off",
+    "workplan-goals": "Each goal, its measure and its progress",
+    "raci": "Leads, helpers and sign-offs",
     "annual-report": "The year told in figures and stories",
     "public-funding": "The public page: awards, measures and questions",
     "implementation-funding": "Each college’s award and the measures behind it",
     "csm-workspace": "Colleges to write to next, with the letter ready",
     "contracts": "Agreements, dates and deliverables",
-    "budget": "Planned, spent and left",
+    "budget": "The funding plan, expenditure and personnel",
     "vision-2030": "CPL beside the system’s goals",
     "military-partnerships": "Veterans, bases and the Veteran Sprint",
     "nc-learning-partners": "Training that leads to college credit",
@@ -249,15 +256,15 @@
     "cpl-news": "Coverage from the colleges and the state",
     "commons": "Programs, courses, exhibits and credentials from every college",
     "skyview": "Every course in the state, drawn as one sky",
-    "cpl-pathways": "From work and training to a degree",
+    "cpl-pathways": "The path from work and training to a degree",
     "program-requirements": "Each program’s courses, read from its catalog",
-    "coci-lookup": "Look up any course or program on file with the state",
+    "coci-lookup": "Every course and program on file with the state",
     "exhibits": "Rules, requests and recommendations",
-    "exhibit-adoption": "Which colleges use which exhibit",
+    "exhibit-adoption": "Exhibits and the colleges that use them",
     "tmc-builder": "Transfer model curricula, course by course",
     "cip-crosswalk": "Program codes side by side",
     "map-data-quality": "Records worth a second look",
-    "map-export": "Take the data with you",
+    "map-export": "Credentials to download, in MAP’s format",
     "pipeline": "A course’s way to a shared ID",
     "our-process": "The steps behind the reference data",
     "college-briefing": "One college’s page, ready for a meeting",
@@ -267,10 +274,10 @@
     "library": "Decks, films and briefs, drafts included",
     "cpl-stories": "Students in their own words",
     "letters": "Drafts for a person to send",
-    "sierra-training": "What Sierra knows and how Sierra answers",
+    "sierra-training": "Sierra’s knowledge and answers",
     "first-light": "The paintings, and the next ones",
     "memory": "Decisions and facts on file",
-    "governance": "Who decides, and on what",
+    "governance": "Decisions and the people who make them",
     "team-phrases": "Shared sign-in for the team",
     "admin": "Settings for the site",
     "fact-sheet": "One page for a board or a legislator",
@@ -840,20 +847,32 @@
     $("div", box).innerHTML = lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
   }
 
-  /* ---------- on view: five places worth a visit ---------- */
-  var WALL = [
-    ["skyview", "Every course in the state, by subject"],
-    ["commons", "The colleges’ own catalogs, program by program"],
-    ["cpl-pathways", "From work and training to a degree"],
-    ["public-library", "Guides, films and briefs"],
-    ["sierra", "Answers about credit for prior learning"]
-  ];
+  /* ---------- on view: the places worth a visit ---------- */
+  /* What hangs, in order. The first is the large one. */
+  var WALL = ["cpl-pathways", "commons", "credential-catalog", "fact-sheet", "public-library", "sierra"], MOST = 8;
+  /* The views with a picture, cobi_front/wall_<view>.webp (prototype/cobi_front/wall_pictures.js takes them), and the part that
+     stays where the window is narrower than the picture: from its left edge, or its middle. Any other view hangs as a plate. */
+  var PICTURES = { "cpl-pathways": "0", "commons": "0", "credential-catalog": "0", "fact-sheet": "0", "public-library": "0", "sierra": "50%", "skyview": "50%" };
+  /* A caption is the view's own line (LINES). These were written for the wall. */
+  var CAPTIONS = {
+    "skyview": "Every course in the state, by subject",
+    "commons": "The colleges’ own catalogs, program by program",
+    "public-library": "Guides, films and briefs",
+    "sierra": "Answers about credit for prior learning"
+  };
+  /* Where each one hangs, for any number of them. Four hang as one across the page over a row of three. */
+  function hangs(i, n) {
+    if (!i) return n === 1 || n === 4 ? "cfr-wide" : "cfr-large";
+    if (n !== 4 && i < 3) return "cfr-side";
+    return n !== 4 && i - 3 < [0, 4, 2][(n - 3) % 3] ? "cfr-half" : "cfr-third";
+  }
   function drawWall() {
-    var hang = $(".cfr-hang", pane), shown = WALL.map(function (w) { var v = viewOf(w[0]); return v ? { v: v.view, line: w[1] } : null; }).filter(Boolean);
+    /* a view this reader's menu does not hold never hangs, and the next one takes its place */
+    var hang = $(".cfr-hang", pane), shown = WALL.map(viewOf).filter(Boolean).slice(0, MOST).map(function (x) { return x.view; });
     hang.parentNode.hidden = !shown.length;
-    hang.innerHTML = shown.map(function (x) {
-      var pic = '<img src="cobi_front/wall_' + x.v.key + '.webp" alt="" loading="lazy">';
-      return "<figure>" + link(x.v, "cfr-pic", pic).replace("<a ", '<a tabindex="-1" aria-hidden="true" ') + "<figcaption>" + link(x.v) + "<span>" + esc(x.line) + "</span></figcaption></figure>";
+    hang.innerHTML = shown.map(function (v, i) {
+      var at = PICTURES[v.key], pic = at ? '<img src="cobi_front/wall_' + v.key + '.webp" alt="" loading="lazy"' + (at === "0" ? "" : ' style="object-position:' + at + ' 0"') + ">" : SKY + "<b>" + esc(v.name) + "</b>";
+      return '<figure class="' + hangs(i, shown.length) + '">' + link(v, "cfr-pic" + (at ? "" : " cfr-plate"), pic).replace("<a ", '<a tabindex="-1" aria-hidden="true" ') + "<figcaption>" + link(v) + "<span>" + esc(CAPTIONS[v.key] || v.line) + "</span></figcaption></figure>";
     }).join("");
   }
 
@@ -958,7 +977,7 @@
     if (to) to.scrollIntoView();
   }
   FRONT.menu = function () { return menu; };
-  FRONT._growthStart = growthStart; FRONT._monthName = monthName; FRONT._daysBack = daysBack; FRONT._weekLines = weekLines; FRONT._colleges = function () { return colleges; };
+  FRONT._growthStart = growthStart; FRONT._monthName = monthName; FRONT._daysBack = daysBack; FRONT._weekLines = weekLines; FRONT._hangs = hangs; FRONT._colleges = function () { return colleges; };
   /* Every other script sets itself up on DOMContentLoaded. This one waits for all of them, then draws. */
   function ready() { giveAddresses(); setTimeout(start, 0); }
   if (document.readyState === "loading") {
