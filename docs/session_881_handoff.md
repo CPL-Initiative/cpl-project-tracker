@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 817 (Dec 30, 13:57Z)
+
+- **Step 2 of the missing courses stands on today's main as one commit:** branch `claude/missing-courses-507-s880`, head `329948c6f4` (worktree `paths`), with the plan's new section (the four kinds, what is left out and why, COBIx's 18). No pull request yet. The maker's `--check` passes; 46 lines of every kind read by hand again: all right. **To do:** `$S/engl/gain2.py` again on #5861's mended rule (worktree `plan`; expect no program that loses a chip), `check_generated.sh` in `paths` (`$S/check/builder_readers.txt` too), then the pull request with `cobix-review`, ready after #5861 is in.
+- **#5861:** the new figures: 1,729 programs at 100 colleges gain 3,319 *Adopt* chips, 55 their first, none loses one, no figure moves (20,686 programs, build `2a4760c12b51`); new text ready at `$S/posts/pr_5861_new.md`; the local commit `a036a16615` waits for `check_generated.sh` (job `b3kwf7sbz`, last step) before its one push.
+- Ready jobs run for #5864 (`b9l4w3t3h`), #5865 (`b0es0qp98`), #5866 (`bcbcyb1lz`).
+
 ## NEWEST STATE, 816 (Dec 30, 13:55Z)
 
 - **Round 21 is live** (read 13:50:46Z): 21 records and the 2 mended Las Positas lists, all with their display; 20,673 records in all; **19,082 of 20,282 active programs hold one, 1,200 do not.** Not told to Sam yet (one line).
