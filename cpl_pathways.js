@@ -5099,11 +5099,16 @@
         var C = r.courses || {}, codes = Object.keys(C).filter(function (code) {
           return ((C[code].here || {}).exhibits || []).some(function (e) { return String(e.credential || "").toLowerCase() === own || String(e.title || "").toLowerCase() === own; });
         });
-        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), codes: codes };
+        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), of: Object.keys(C).length, codes: codes };
       }).filter(function (p) { return p.codes.length; }).sort(function (a, b) { return b.codes.length - a.codes.length || a.title.localeCompare(b.title); });
     });
     countsRead[k].catch(function () { delete countsRead[k]; });
     return countsRead[k];
+  }
+  /* A course code as any catalog may print it. The Credential Catalog writes FIT 1 where Moreno Valley's own records write
+     FIT-1, and asked for by the first spelling alone the six programs there that hold it were never found (2026-12-30). */
+  function anySpelling(code) {
+    return String(code).split(/[^A-Za-z0-9]+/).filter(Boolean).map(function (w) { return w.replace(/([A-Za-z])(?=\d)/g, "$1[ ./-]*"); }).join("[ ./-]*");
   }
   /* The college's programs that hold any of these courses, most courses first: where a credential the college could adopt
      would count (Sam, 2026-12-29, a POST certificate at Fresno City College). */
@@ -5111,16 +5116,18 @@
     var k = college + "||" + codes.join("|");
     if (countsRead[k]) return countsRead[k];
     countsRead[k] = roepGet("/program_requirement_records?select=control_number,program_title,award,courses:display->courses&college=eq." + encodeURIComponent(college) +
-      "&display->>courses=match." + encodeURIComponent('"(' + codes.map(function (c) { return c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ')":')).then(function (rows) {
+      "&display->>courses=match." + encodeURIComponent('"(' + codes.map(anySpelling).join("|") + ')":')).then(function (rows) {
       return rows.map(function (r) {
-        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), codes: codes.filter(function (c) { return (r.courses || {})[c]; }) };
+        var printed = Object.keys(r.courses || {}).map(statKey);
+        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), of: printed.length, codes: codes.filter(function (c) { return printed.indexOf(statKey(c)) >= 0; }) };
       }).filter(function (p) { return p.codes.length; }).sort(function (a, b) { return b.codes.length - a.codes.length || a.title.localeCompare(b.title); });
     });
     countsRead[k].catch(function () { delete countsRead[k]; });
     return countsRead[k];
   }
-  /* A question typed at a step goes to her with the page it was asked on, and the page stays. When it names a college, or a
-     credential or program that is not what is on screen, her line offers the page that fits, one press away. */
+  /* A sentence typed at a step goes to her with the page it was asked on. What the reader says of themselves (a certificate
+     they hold, a college, where they are headed) moves the page too (follow); a question leaves it, and her line offers
+     the page that fits, one press away. */
   function askHere(text, from) {
     askSierra(text + (/[.?!]$/.test(text) ? " " : ". ") + hereWords(), from);
     readHere(text);
@@ -5132,9 +5139,65 @@
       var r = readSaid(text), named = r.college || r.have || r.want;
       if (heard && !named) return;
       saidLast = named ? { said: r.said, college: r.college || pickedCollege, have: r.have, want: r.want, key: key, heard: heard } : null;
-      sierraBeside();
+      if (named && !r.asks && !/\?\s*$/.test(r.said) && !answeredHere(r)) follow(saidLast); else sierraBeside();
     }
     loadAdopt().then(read, read);   // the credentials' list says which of the words name one
+  }
+  // The page on screen is the answer already: the program or the search the sentence names, or a credential's line on a program.
+  function answeredHere(r) {
+    var it = shownIdent !== "none" ? shownItem : null, p = it && (it.prog || it), words = r.have || r.want;
+    if (r.college && r.college !== pickedCollege) return false;
+    if (p) return !!(r.have ? earnsHere(r.have) : words && carries(words)({ t: p.title || p.name || "" }));
+    return !words;
+  }
+  /* A follow-up moves the page (Sam, 2026-12-30, on "I also have firefighter 1A and want to stay at moreno valley": "was also
+     expecting to see the main view go to the mvc page and select fire tech cert or as pathway...or even the complete
+     pathway"). It opens the college's pathway that fits: among the programs that hold the credential's courses, or that
+     carry the words, the one with the most of those courses, then the one whose pathway goes on to a bachelor's degree,
+     then the one with the fewest other courses. Where no program fits, it opens the search at that college. The browser's
+     Back returns to the page it was said on, and a reader who has moved on by the time the lists are read stays put. */
+  function follow(a) {
+    var college = a.college, words = a.have || a.want, key = a.key, c = college && a.have ? credAt(college, a.have) : null;
+    function land(to) {
+      if (saidLast !== a || hereKey() !== key) return;
+      goTo(to);
+      a.lands = to.control || ""; a.key = hereKey();
+      sierraBeside();
+    }
+    var named = (college && rowsKnown && rowsKnown.programs(college) || []).filter(carries(a.want || words, true)).map(function (r) { return { control: String(r.ctl || ""), title: r.t, codes: [], of: r.n || 0 }; });
+    var programs = !college || !words ? Promise.resolve([]) : !c ? Promise.resolve(named) : c.st === "Earns credit here" ? programsCounting(college, c.t) : programsListing(college, courseCodes(c));
+    Promise.all([programs, college ? waysAt(college) : null]).then(function (got) {
+      var fit = fittest(got[0], (got[1] || {}).pathways, a.have && a.want ? carries(a.want) : null);
+      land(fit ? { college: college, control: fit } : { college: college, words: words });
+    }).catch(function () { land({ college: college, words: words }); });
+  }
+  // Which of these programs a reader is shown first, as the control number its pathway opens on; "" for none.
+  function fittest(programs, pathways, headed) {
+    var way = {};
+    (pathways || []).forEach(function (w) {
+      var far = (w.stops || []).some(function (s) { return s.level === "bachelor"; });
+      (w.stops || []).forEach(function (s) { if (s.level !== "bachelor" && s.control_number && !way[s.control_number]) way[s.control_number] = { id: String(w.id), far: far }; });
+    });
+    var held = {};
+    (programs || []).forEach(function (p) { held[p.control] = p.codes.length; });
+    var rows = (programs || []).filter(function (p) { return p.control; }).map(function (p) {
+      var w = way[p.control] || {};   // the pathway opens on its degree, unless the degree holds fewer of the courses than this stop
+      return { open: held[w.id] >= p.codes.length ? w.id : p.control, n: p.codes.length, far: w.far ? 1 : 0, of: p.of || 0, named: headed && headed({ t: p.title }) ? 1 : 0, t: p.title };
+    }).sort(function (x, y) { return y.named - x.named || y.n - x.n || y.far - x.far || x.of - y.of || x.t.localeCompare(y.t); });
+    return rows.length ? rows[0].open : "";
+  }
+  // The credential these words name at a college: one it awards credit for first, then one it could adopt.
+  function credAt(college, words) {
+    var C = credSet(college), own = String(words).toLowerCase();
+    function best(rows) {
+      var fits = rows.filter(carries(words, true));
+      if (!fits.length || fits.length > 8) return null;   // "AP" names a family of exams
+      return fits.sort(function (x, y) { return (y.t.toLowerCase() === own) - (x.t.toLowerCase() === own) || y.n - x.n || x.t.length - y.t.length; })[0];
+    }
+    return C ? best(C.here) || best(C.could.filter(function (c) { return c.course; })) : null;
+  }
+  function courseCodes(c) {
+    return String(c.course || "").split(/\s*[,;]\s*/).map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); });
   }
   /* A question typed in Sierra's own panel is answered on the page beside it too (Sam, 2026-12-29). Her page hands each one
      over as it goes out (sierra/sierra.js, tellHost). The page's own question comes back the same way and is read already. */
@@ -5152,6 +5215,7 @@
   function earnsHere(words) {
     var rec = shownIdent !== "none" && shownItem && shownItem.kind === "roep" ? page.rec : null, D = rec && rec.display, C = D && D.courses && words && credSet(rec.college);
     var fits = C ? C.here.filter(carries(words, true)) : [], fit = (fits.length ? fits : C ? C.here.filter(carries(words)) : []).sort(function (x, y) { return y.n - x.n || x.t.length - y.t.length; })[0];
+    if (!fit && C) return couldEarnHere(rec, credAt(rec.college, words));
     if (!fit || fits.length > 8) return "";   // "AP" or "CLEP" names a family of exams, 10 to 41 at nearly every college that awards one, and none of them is the answer
     var own = fit.t.toLowerCase(), said = String(fit.course), more = /; and (\d+) more$/.exec(said), ids = (fit.ex || []).map(function (e) { return e.exhibit; }),
       codes = said.split("; ").map(function (x) { return x.split(":")[0].trim(); }).filter(function (x) { return x && !/^and \d+ more$/.test(x); }).sort(), keys = codes.map(statKey);
@@ -5166,11 +5230,15 @@
     return !codes.length ? "" : more ? fit.t + " can earn " + (codes.length + Number(more[1])) + " courses at " + rec.college + "."
       : fit.t + " can earn " + andList(codes) + " at " + rec.college + ". " + (codes.length === 1 ? "It is not" : "None is") + " in this program.";
   }
+  function couldEarnHere(rec, c) {
+    var printed = c && !c.st.indexOf("Could") ? Object.keys(rec.display.courses).map(statKey) : [], mine = printed.length ? courseCodes(c).filter(function (x) { return printed.indexOf(statKey(x)) >= 0; }) : [];
+    return !mine.length ? "" : c.t + " could earn " + (mine.length > 5 ? mine.length + " courses" : andList(mine)) + " in this program, once " + rec.college + " adopts it.";
+  }
   function andList(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
   function askedOffer() {
-    var a = saidLast, words = a && (a.have || a.want);
+    var a = saidLast, words = a && (a.have || a.want), up = shownIdent !== "none" && shownItem ? shownItem.prog || shownItem : null;
+    if (a && a.lands && up && String(up.control_number || "") === a.lands) { a.lands = ""; a.key = hereKey(); }   // the pathway it opened has landed
     if (!a || a.key !== hereKey()) return null;
-    var up = shownIdent !== "none" && shownItem ? shownItem.prog || shownItem : null;
     if (up && words && !a.have && a.college === pickedCollege && carries(words)({ t: up.title || up.name || "" })) return null;   // it names the program on screen
     var here = a.have && (a.college === pickedCollege || !a.college) ? earnsHere(a.have) : "";
     if (here) return { said: a.said, answer: here, label: "See where it counts", go: function () { goTo({ college: page.rec.college, words: a.have }); a.key = hereKey(); sierraBeside(); } };
