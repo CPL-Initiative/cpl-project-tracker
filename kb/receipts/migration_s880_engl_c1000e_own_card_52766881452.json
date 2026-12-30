@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-30_s880_engl_c1000e_own_card.sql",
+ "name": "s880_engl_c1000e_own_card",
+ "version": "20261230141150",
+ "sha256": "c38faa14ef615565d62ed35497fa036459db23990a29d01923e306c5f1fa5646",
+ "run": "52766881452",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261230141150"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"deleted\":[{\"field\":\"merge_into\",\"value\":\"ENGL C1000\",\"course_id\":\"ENGL C1000E\",\"reviewed_at\":\"2026-06-12T22:47:01.69179+00:00\",\"validated_at\":null,\"validated_by\":null,\"reviewer_email\":\"automerge-v1@bot\",\"reviewer_label\":\"automerge-v1@bot\"}]}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
