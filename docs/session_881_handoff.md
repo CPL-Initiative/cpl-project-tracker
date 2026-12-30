@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 810 (Dec 30, 13:35Z)
+
+- **Step 2 of the missing courses is built and tested on its branch** (`claude/course-list-additions-2-s880`, head `bb3d3a9529`, worktree `paths`): the comparison ran again on the mended build (507 of 507 on the card named, nothing moved, the duplicate-number queue as on main), `assign_from_panel_build_test` all checks, `course_list_test` 0 failures (the committed lines against the export: no number or code twice, each `beside` at the same college, no chain), the new `tests/course_list_additions_test.py` (each rule by its case), `every_test_runs` 31 of 31. **Running:** `$S/engl/gain2.py` (log `gain2.log`): what the 507 give the programs' pages on top of #5861.
+- **Left:** its figures; the plan's answers with COBIx's 18; the other tests that read these files (`$S/check/builder_readers.txt`, the College Courses builder's: `coci_desc_clean_test`, `description_text_test`); `check_generated.sh`; then, when #5861 and #5862 are in, a branch from `main` with only step 2's files, `cobix-review`, the text.
+- **Ready lines stand on #5858 (13:24Z), #5862 (13:23Z), #5861 (13:32Z);** #5863's follows its tests. COBIx has not answered yet.
+
 ## NEWEST STATE, 809 (Dec 30, 13:31Z)
 
 - **Re-grounded after the 85th compact** (meter, the memories, the shared page, `sam_rulings.md` to Dec 29, COBIx's comments); the #3358 line is posted (8222490504). Sam was told at 13:25Z: 507 of the missing courses are listed (312 by common number, 195 later codes), two kinds of mistake found by reading 30 by hand (Taft's nursing *Pharmacology* on the dental course; apprenticeship beside regular), nothing live yet.
