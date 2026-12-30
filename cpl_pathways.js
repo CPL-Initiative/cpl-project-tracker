@@ -6476,6 +6476,7 @@
     _memCourseRow: memCourseRow,
     _memQualCard: memQualCard,
     _renderRoepProgram: renderRoepProgram,
+    _roepFromRow: roepFromRow,
     _roepPrograms: roepPrograms,
     _openRoepProgram: openRoepProgram,
     _readRoepIndex: readRoepIndex,

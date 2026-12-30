@@ -200,6 +200,27 @@ let opened = null;
     && measures()[0][1] === "None of the 235 the state lists" && measures()[2][1] === "No printed total", measures());
   check("(e) what a measure says is not said again among the notes", rows[1].join("|") === "The page's text ran past the reader's limit.|The source page is Option I.", rows[1]);
   check("(e) the page read is a link", root.querySelector(".cplpw-rmeasures a").href === "https://catalog.example.edu/ge");
+
+  /* The same record once the build hands over the state's own list (display.state_blocks; Sam, 2026-12-30: "shouldn't we
+     list the course cards from coci but note that they aren't matched with the catalog yet?"). */
+  const row = { college: c.college, control_number: c.control_number, program_title: c.title, award: c.award, measure: "units",
+    record: Object.assign({}, c.record, { blocks: [{ name: "Cal-GETC", rule: "all", courses: [] }] }),
+    display: Object.assign({}, c.display, { courses: Object.fromEntries(many.map((code) => [code, { title: "Course " + code }])),
+      state_blocks: [{ name: "Courses on the state's list", kind: "state_list", rule: null, courses: many.map((code) => ({ code, units: null })) }] }) };
+  row.display.courses["TST 300"].here = { credentials: ["Emergency Medical Technician"], exhibits: [], recs_n: 1 };
+  row.display.courses["TST 299"].adopt = { credentials_n: 1, colleges_n: 1, credentials: [{ credential: "Emergency Medical Technician", colleges: ["Norco College"] }] };
+  const cardsOn = () => [...root.querySelectorAll("li.cplpw-rtile")].map((li) => (/TST \d+/.exec(li.textContent) || [""])[0]).filter(Boolean);   // Cal-GETC's own area cards stand below them
+  ["student", "college"].forEach((who) => {
+    T._roepView.who = who;
+    T._renderRoepProgram(root, T._roepFromRow(row));
+    const said = root.textContent.replace(/\s+/g, " ");
+    check("⭐ (e) " + who + ": the state's courses stand as cards, said to be not matched yet", cardsOn().length === 24 && /Courses on the state's list ?Not matched with the catalog yet\./.test(said), cardsOn().length);
+    check("(e) " + who + ": the courses with credit come first, then the ones that could have it", cardsOn().slice(0, 3).join("|") === "TST 300|TST 299|TST 100", cardsOn().slice(0, 3));
+    check("(e) " + who + ": no rule is claimed for them", !/All of these|Choose 1 course|Required courses/.test(said));
+  });
+  const all = [...root.querySelectorAll("button")].filter((b) => b.textContent === "All 235 courses")[0];
+  check("(e) one press shows the rest", !!all && (all.click(), cardsOn().length === 235) && ![...root.querySelectorAll("button")].some((b) => b.textContent === "All 235 courses"), cardsOn().length);
+  check("(e) the record itself stays as it was filed", row.record.blocks.length === 1 && !row.record.blocks[0].courses.length);
 }
 
 // ── (b) a record with no CPL, and (g) outcomes ──
