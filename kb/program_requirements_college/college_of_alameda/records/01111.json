@@ -1,0 +1,420 @@
+{
+ "college": "College of Alameda",
+ "control_number": "01111",
+ "shape": "degree",
+ "title": "CIS: Computer Information Systems",
+ "award": "A.A. Degree",
+ "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47468",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 28,
+   "codes": [
+    "BUS238A",
+    "BUS238B",
+    "CIS1",
+    "CIS201",
+    "CIS209",
+    "CIS226A",
+    "CIS226B",
+    "CIS23",
+    "CIS233",
+    "CIS234A",
+    "CIS234B",
+    "CIS234D",
+    "CIS234E",
+    "CIS238A",
+    "CIS238B",
+    "CIS239",
+    "CIS25",
+    "CIS26",
+    "CIS36A",
+    "CIS36B",
+    "CIS39A",
+    "CIS40",
+    "CIS42",
+    "CIS47",
+    "CIS5",
+    "CIS69",
+    "CIS73",
+    "CIS97A"
+   ],
+   "flagged": [
+    "BUS238A",
+    "BUS238B",
+    "CIS1",
+    "CIS201",
+    "CIS209",
+    "CIS226A",
+    "CIS226B",
+    "CIS23",
+    "CIS233",
+    "CIS234A",
+    "CIS234B",
+    "CIS234D",
+    "CIS234E",
+    "CIS238A",
+    "CIS238B",
+    "CIS239",
+    "CIS25",
+    "CIS26",
+    "CIS36A",
+    "CIS36B",
+    "CIS39A",
+    "CIS40",
+    "CIS42",
+    "CIS47",
+    "CIS5",
+    "CIS69",
+    "CIS73",
+    "CIS97A"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    24.0,
+    26.0
+   ],
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Computer Information Systems - A.A. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": [
+    "entry level business positions requiring the use of computer applications"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Degree Major/Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "CIS 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CIS 005",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 040",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 042",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 238A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CIS 238A",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select a minimum of 9-10 units from the following",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "BUS 238B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CIS 238B",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 023",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 025",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 026",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 036A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 036B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 039A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 047",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 069",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 073",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 097A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 209",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 233",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234A",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 239",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234B",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234D",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 234E",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 201",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 226A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 226B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The state's title is 'CIS: Computer Information Systems'. The entry prints the program as 'Computer Information Systems - A.A. Degree'.",
+   "The state lists no course for this program.",
+   "The entry prints no learning outcome and no total.",
+   "CIS 233 is printed twice in the second list, once marked Historical and once Active; it stands here once.",
+   "CIS 234B, CIS 234D and CIS 234E are printed with no link and no status."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_16",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47468",
+  "retrieved": "2026-12-29 16:28-16:33 PT",
+  "match_confidence": 75,
+  "match_why": "a close title, 'Computer Information Systems - A.A. Degree', and the same award (A.A.); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "no_state_course_list",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-16-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52639257898, 52642965300, 52646024547, 52646854765",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "33abbc3ac82e802a2885b16c3d969f6940febbe32262cd739a217b68ebb22e5c",
+  "parser_notes": [
+   "2 lists, 25 course rows, entry 47468"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

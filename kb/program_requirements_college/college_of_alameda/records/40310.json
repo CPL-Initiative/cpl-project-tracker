@@ -1,0 +1,208 @@
+{
+ "college": "College of Alameda",
+ "control_number": "40310",
+ "shape": "noncredit",
+ "title": "ESOL High Intermediate",
+ "award": "Noncredit program",
+ "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 4,
+   "share": 0.0,
+   "missing": [
+    "ESOL513",
+    "ESOL563",
+    "ESOL573",
+    "ESOL574"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 4,
+   "codes": [
+    "ESOL253",
+    "ESOL253A",
+    "ESOL263A",
+    "ESOL273A"
+   ],
+   "flagged": [
+    "ESOL253",
+    "ESOL253A",
+    "ESOL263A",
+    "ESOL273A"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    20.0,
+    20.0
+   ],
+   "stated": [
+    14.0,
+    14.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 20.0-20.0; the catalog states 14.0-14.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "ESOL High Intermediate - Certificate of Competency",
+   "measure": "units",
+   "total_units": {
+    "min": 14,
+    "max": 14
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate high intermediate skills in English listening, speaking, reading, and/or writing which will allow them to achieve their personal, vocational, and academic goals."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Certificate of Proficiency Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 14,
+     "max": 14
+    },
+    "courses": [
+     {
+      "code": "ESOL 253A",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESOL 273A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESOL 263A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESOL 253",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ESOL 513",
+    "why": "not printed in the entry, which prints the credit certificate's courses"
+   },
+   {
+    "code": "ESOL 563",
+    "why": "not printed in the entry, which prints the credit certificate's courses"
+   },
+   {
+    "code": "ESOL 573",
+    "why": "not printed in the entry, which prints the credit certificate's courses"
+   },
+   {
+    "code": "ESOL 574",
+    "why": "not printed in the entry, which prints the credit certificate's courses"
+   }
+  ],
+  "notes": [
+   "The entry of this noncredit certificate prints the list of a credit certificate: it is headed 'Certificate of Proficiency Requirements', states 14.00 units and names credit courses. The records of the department's three other noncredit certificates (40126, 40311 and 40312) hold noncredit courses, in hours. The state lists ESOL 513, ESOL 563 and ESOL 573 under the same three titles, and ESOL 574, Grammar 4.",
+   "Reading and Writing 3 is printed twice, as ESOL 253A and as ESOL 253, so the courses come to 20 units, the figure printed in the list, and the heading states 14.00.",
+   "The entry names no career."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_16",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
+  "retrieved": "2026-12-29 16:28-16:33 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (noncredit program); none of the 4 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "places_none_of_list",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-16-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52639257898, 52642965300, 52646024547, 52646854765",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "e6e16dd8af8525cfd54fbf045006bcf975e448eb133f9dc57d40f52f9ce712fd",
+  "parser_notes": [
+   "1 list, 4 course rows, entry 47444"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (4 listed)"
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): College of Alameda's 14 active programs with no catalog record, the second read of its 2026-2027 curriQunet catalog (catalog 10507). The first read (run 52639257898) found that a department's number answers with one unnamed list and the count of its tabs; this read asks each of those lists for its programs' names and numbers, then the sections that print a general education pattern, the awards the college offers, a supplement or the catalog as a file. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of Alameda",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47359",
+   "why": "the 53 departments and subjects, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47558",
+   "why": "the 2 tabs of the department numbered 47229, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47512",
+   "why": "the 5 tabs of the department numbered 47233, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47518",
+   "why": "the 6 tabs of the department numbered 47245, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47344",
+   "why": "the 13 tabs of the department numbered 47257, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47507",
+   "why": "the 5 tabs of the department numbered 47265, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47406",
+   "why": "the 2 tabs of the department numbered 47269, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47410",
+   "why": "the 8 tabs of the department numbered 47273, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47419",
+   "why": "the 2 tabs of the department numbered 47277, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47467",
+   "why": "the 5 tabs of the department numbered 47285, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47422",
+   "why": "the 3 tabs of the department numbered 47289, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47475",
+   "why": "the 3 tabs of the department numbered 47301, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47427",
+   "why": "the 3 tabs of the department numbered 47305, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47554",
+   "why": "the 3 tabs of the department numbered 47309, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47431",
+   "why": "the 2 tabs of the department numbered 47313, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47434",
+   "why": "the 2 tabs of the department numbered 47317, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47441",
+   "why": "the 9 tabs of the department numbered 47321, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47486",
+   "why": "the 3 tabs of the department numbered 47329, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47476",
+   "why": "the 3 tabs of the department numbered 47333, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47449",
+   "why": "the 3 tabs of the department numbered 47341, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47453",
+   "why": "the 2 tabs of the department numbered 47353, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47456",
+   "why": "the 2 tabs of the department numbered 47357, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47386",
+   "why": "the 2 tabs of the department numbered 47361, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47535",
+   "why": "the 2 tabs of the department numbered 47365, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47498",
+   "why": "the 7 tabs of the department numbered 47369, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47459",
+   "why": "the 3 tabs of the department numbered 47373, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47525",
+   "why": "the 3 tabs of the department numbered 47377, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47463",
+   "why": "the 2 tabs of the department numbered 47389, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47471",
+   "why": "the 3 tabs of the department numbered 47393, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47490",
+   "why": "the 3 tabs of the department numbered 47397, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47540",
+   "why": "the 4 tabs of the department numbered 47539, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47546",
+   "why": "the 4 tabs of the department numbered 47544, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47564",
+   "why": "the 3 tabs of the department numbered 47225, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47494",
+   "why": "the 3 tabs of the department numbered 47237, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47496",
+   "why": "the 1 tabs of the department numbered 47253, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47488",
+   "why": "the 1 tabs of the department numbered 47385, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47262",
+   "why": "Transfer Information, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47348",
+   "why": "Curriculum, Associate Degrees and Certificates, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
+   "why": "Transfer Information: the Cal-GETC pattern (40873)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47348/47348/47348",
+   "why": "Curriculum, Associate Degrees and Certificates: the awards the college offers",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47280/47280/47280",
+   "why": "Catalog Supplement: programs added, changed or removed after the catalog",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47689/47689/47689",
+   "why": "Catalog Download: whether the college also offers this catalog as one file",
+   "cq_view": true,
+   "cq_catalog": 10507
+  }
+ ]
+}
