@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-29_s880_program_search_indexes.sql
-name=s880_program_search_indexes
+file=kb/migrations/2026-12-30_s880_engl_c1000e_own_card.sql
+name=s880_engl_c1000e_own_card
