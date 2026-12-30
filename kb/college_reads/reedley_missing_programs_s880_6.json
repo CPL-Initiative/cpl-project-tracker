@@ -1,0 +1,52 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Reedley College's 4 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The menu of the college's 'Spring-2027-Catalog Addendum' (catalog 140, run 52774905934) names a cover, a section 'Degree and Certificate Programs', the courses and a download. This read opens the section's menu, its own record and the cover, and then the section as a visitor sees it. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&parentId=3716",
+   "why": "the programs the addendum names, or the list that holds them",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getPage?catalogId=140&id=3716",
+   "why": "the section 'Degree and Certificate Programs' of the addendum",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getPage?catalogId=140&id=3731",
+   "why": "the addendum's cover, which should print its date",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/iq/3716",
+   "why": "the section 'Degree and Certificate Programs' of the addendum, as a visitor sees it",
+   "capture_view": true,
+   "expand": true
+  }
+ ]
+}
