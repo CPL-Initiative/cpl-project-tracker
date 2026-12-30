@@ -82,8 +82,9 @@ check(not hasattr(b, "MEMBERSHIPS") and b.LIVE_MEMBERS.endswith("unified_courses
       "identity reads the live members file, not the multi-member memberships file")
 fx_members = {"generated_at": "fixture", "colleges": ["Cerritos College", "American River College"], "members": {
     "WELD M10CA": [{"c": 0, "n": "IWAP 41.09", "cn": "CCC1"}],
-    "STAT C1000": [{"c": 0, "n": "STAT C1000", "cn": "CCC2"}],
-    "MATH 110": [{"c": 0, "n": "STAT C1000", "cn": "CCC2"}, {"c": 1, "n": "STAT 300", "cn": "CCC5"}],
+    "STAT C1000": [{"c": 0, "n": "STAT C1000", "cn": "CCC2"}, {"c": 1, "n": "STAT C1000", "cn": "CCC9"}],
+    "MATH 110": [{"c": 0, "n": "STAT C1000", "cn": "CCC2"}, {"c": 1, "n": "STAT 300", "cn": "CCC5"},
+                 {"c": 1, "n": "STAT C1000", "cn": "CCC9"}],
     "INDT M1149": [{"c": 0, "n": "IWAP 40.63", "cn": "CCC3"}, {"c": 1, "n": "IW 104", "cn": "CCC4"}]}}
 fx_index = [["WELD M10CA", "OSHA 30/Extension Review", "IWAP", "Stand-Alone", 1.5],
             ["STAT C1000", "Introduction to Statistics", "STAT", "CCN-ID", None],
@@ -94,6 +95,39 @@ check(fx.mid("Cerritos College", "IWAP 41.09", "CCC1") == "WELD M10CA", "identit
 check(fx.mid("Cerritos College", "IWAP 40.63") == "INDT M1149", "identity: by college and code where no control number is given")
 check(fx.ids("Cerritos College", "STAT C1000", "CCC2") == ["STAT C1000", "MATH 110"],
       "identity: a course under a CCN id and a C-ID holds both, CCN first")
+# A common course number names one course at every college, so the number itself finds its card where the course list
+# holds no row for the college (San Diego Mesa's STAT C1000 had no card and no Adopt chip, S880).
+check(fx.ids("San Diego Mesa College", "STAT C1000") == ["STAT C1000", "MATH 110"],
+      "identity: a printed common course number finds its card at a college whose list lacks it")
+check(fx.ids("San Diego Mesa College", "STAT-C1000", "CCC999") == ["STAT C1000", "MATH 110"],
+      "identity: with a hyphen, and with a control number no card holds, it is the same number")
+check(fx.ids("San Diego Mesa College", "MATH 110") == [],
+      "identity: a college's own MATH 110 is never read as the C-ID of that name")
+check(fx.ids("San Diego Mesa College", "STAT C1000H") == [], "identity: an honors number counts only where it has a card")
+# Which C-ID a common number carries is read from the members that hold one. A college that takes up the common number often
+# leaves its C-ID blank, and the more of them the list gains, the fewer of all members hold it: ARTH C1100 had 12 of 23, and
+# 12 of 79 once the courses the list lacked were added, when AP Art History would have left 175 programs (S880).
+row = lambda n, k: {"c": 0, "n": n, "cn": k}   # noqa: E731
+half = b.Identity({"colleges": ["A College", "B College"], "members": {
+    "COMM C1000": [row("COMM C1000", "CCC6"), row("SPCH 1", "CCC7")],
+    "COMM 110": [row("SPCH 1", "CCC7")],
+    "ARTH C1100": [row("ARTH C1100", "CCC2%d" % i) for i in range(6)],
+    "ARTH 110": [row("ARTH C1100", "CCC20"), row("ARTH C1100", "CCC21")],
+    "ENGL C1003": [row("ENGL C1003", "CCC3%d" % i) for i in range(5)],
+    "ENGL 110": [row("ENGL C1003", "CCC30"), row("ENGL C1003", "CCC31")],
+    "ENGL 120": [row("ENGL C1003", "CCC32"), row("ENGL C1003", "CCC33")],
+    "SPCH M1001": [row("STAT C1000", "CCC8")]}},
+    [["COMM C1000", "Introduction to Public Speaking", "COMM", "CCN-ID", None],
+     ["ARTH C1100", "Survey of Art", "ARTH", "CCN-ID", None], ["ENGL C1003", "Literature", "ENGL", "CCN-ID", None],
+     ["COMM 110", "Public Speaking", "COMM", "C-ID", 3], ["ARTH 110", "Survey of Art", "ARTH", "C-ID", 3],
+     ["ENGL 110", "Argument", "ENGL", "C-ID", 3], ["ENGL 120", "Literature", "ENGL", "C-ID", 3],
+     ["SPCH M1001", "Voice", "SPCH", "Course", 3],
+     ["STAT C1000", "Introduction to Statistics", "STAT", "CCN-ID", None]], minted={})
+check(half.ids("C College", "COMM C1000") == ["COMM C1000"], "identity: one member's C-ID alone is not read as the number's own")
+check(half.ids("C College", "ARTH C1100") == ["ARTH C1100", "ARTH 110"],
+      "identity: two members of six hold a C-ID and agree, so the number carries it")
+check(half.ids("C College", "ENGL C1003") == ["ENGL C1003"], "identity: where the members that hold a C-ID are split evenly, none is")
+check(half.ids("A College", "STAT C1000") == ["SPCH M1001"], "identity: the college's own row still comes first")
 r = fx.ref("STAT C1000", fx.ids("Cerritos College", "STAT C1000", "CCC2"))
 check(r and r["kind"] == "CCN" and r["cid"] == "MATH 110", "identity: a CCN id carries the C-ID beside it (got %s)" % r)
 r = fx.ref("MATH 110")

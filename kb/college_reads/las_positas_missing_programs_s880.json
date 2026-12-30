@@ -1,0 +1,635 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Las Positas College's 7 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a curriQunet site (catalog 164). This read prints the catalogs the site lists, the catalog's sections, its departments and each department's own list of degrees and certificates, then the entries whose numbers stand beside the ones earlier reads filed and nearest to these programs. Two entries whose records hold no outcomes answer whether the catalog prints any. The next plan reads the pages the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Las Positas College",
+ "outside_hosts": {
+  "curriqunet.com": "Las Positas College (laspositas.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=105",
+   "why": "the departments, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=738",
+   "why": "a department's degrees and certificates: Administration of Justice",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1230",
+   "why": "a department's degrees and certificates: Anthropology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1240",
+   "why": "a department's degrees and certificates: Norcal Laborers Traffic Control",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1259",
+   "why": "a department's degrees and certificates: Marine Technology Boating 101",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1270",
+   "why": "a department's degrees and certificates: Art: Emphasis in Painting",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1285",
+   "why": "a department's degrees and certificates: Art History",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1372",
+   "why": "a department's degrees and certificates: Automotive Electronics Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1443",
+   "why": "a department's degrees and certificates: Biology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1479",
+   "why": "a department's degrees and certificates: Accounting Technician",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1524",
+   "why": "a department's degrees and certificates: Chemistry",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1537",
+   "why": "a department's degrees and certificates: Communication Studies 2.0",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1549",
+   "why": "a department's degrees and certificates: Administrative Assistant",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1596",
+   "why": "a department's degrees and certificates: Cybersecurity and Network Administration",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1620",
+   "why": "a department's degrees and certificates: Computer Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1637",
+   "why": "a department's degrees and certificates: Early Childhood Development",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1651",
+   "why": "a department's degrees and certificates: Economics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1659",
+   "why": "a department's degrees and certificates: Paramedic Sciences",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1672",
+   "why": "a department's degrees and certificates: English",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1686",
+   "why": "a department's degrees and certificates: Engineering Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1713",
+   "why": "a department's degrees and certificates: Environmental Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1720",
+   "why": "a department's degrees and certificates: Environmental Studies",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1729",
+   "why": "a department's degrees and certificates: Film Studies",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1737",
+   "why": "a department's degrees and certificates: Fire Service Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1759",
+   "why": "a department's degrees and certificates: Geography",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1765",
+   "why": "a department's degrees and certificates: Geology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1775",
+   "why": "a department's degrees and certificates: Global Studies",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1783",
+   "why": "a department's degrees and certificates: Web & Interaction Design",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1795",
+   "why": "a department's degrees and certificates: Public Health",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1801",
+   "why": "a department's degrees and certificates: History",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1808",
+   "why": "a department's degrees and certificates: Ornamental Horticulture",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1820",
+   "why": "a department's degrees and certificates: Humanities",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1833",
+   "why": "a department's degrees and certificates: Interior Design",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1845",
+   "why": "a department's degrees and certificates: Journalism",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1853",
+   "why": "a department's degrees and certificates: Kinesiology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1865",
+   "why": "a department's degrees and certificates: Social Justice Studies: LGBTQ Studies",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1872",
+   "why": "a department's degrees and certificates: Liberal Arts & Sciences: Mathematics and Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1888",
+   "why": "a department's degrees and certificates: Marketing",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1899",
+   "why": "a department's degrees and certificates: Mathematics 2.0",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1905",
+   "why": "a department's degrees and certificates: Music",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1922",
+   "why": "a department's degrees and certificates: Automotive Concepts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1935",
+   "why": "a department's degrees and certificates: Drone Photography, Mapping, and Piloting",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1941",
+   "why": "a department's degrees and certificates: Biotechnology Skills",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1948",
+   "why": "a department's degrees and certificates: Customer Service",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1956",
+   "why": "a department's degrees and certificates: Communication and Writing in English",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1969",
+   "why": "a department's degrees and certificates: ESL College Reading and Writing Pathway",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1982",
+   "why": "a department's degrees and certificates: Basic Research Skills",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1987",
+   "why": "a department's degrees and certificates: College Mathematics Pathway",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2008",
+   "why": "a department's degrees and certificates: Nutrition and Dietetics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2016",
+   "why": "a department's degrees and certificates: Occupational Safety and Health",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2026",
+   "why": "a department's degrees and certificates: Philosophy",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2034",
+   "why": "a department's degrees and certificates: Photography",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2042",
+   "why": "a department's degrees and certificates: Physics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2050",
+   "why": "a department's degrees and certificates: Political Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2057",
+   "why": "a department's degrees and certificates: Psychology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2065",
+   "why": "a department's degrees and certificates: Social Work and Human Services",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2071",
+   "why": "a department's degrees and certificates: Sociology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2091",
+   "why": "a department's degrees and certificates: Spanish",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2099",
+   "why": "a department's degrees and certificates: Theater Arts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2119",
+   "why": "a department's degrees and certificates: Viticulture",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2132",
+   "why": "a department's degrees and certificates: Welding Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2143",
+   "why": "a department's degrees and certificates: Social Justice Studies: Gender Studies",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2158",
+   "why": "a department's degrees and certificates: Honors Scholar",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2169",
+   "why": "a department's degrees and certificates: AAG Automotive Chassis Technician",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=122",
+   "why": "the department after Kinesiology in the list that no record names",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=167",
+   "why": "a department that no record names",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=179",
+   "why": "a department that no record names",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/1372/1394",
+   "why": "the entry between the Automotive entries of the records: Automotive Chassis (09219)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/1443/1448",
+   "why": "the entry between the Biology entries of the records: Biology: Allied Health (30408)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2016/2022",
+   "why": "Occupational Safety and Health, Certificate of Achievement (30354)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2016/2023",
+   "why": "Occupational Safety, Certificate of Achievement (30354 and its neighbor 39074)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/1969/1972",
+   "why": "ESL College Grammar Pathway, the page nearest to Achievement in Community College for ESL Students (45080)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/1637/1641",
+   "why": "Associate Teacher certificate (12882), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/1596/1600",
+   "why": "Cybersecurity Professional certificate (37520), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 164
+  }
+ ]
+}

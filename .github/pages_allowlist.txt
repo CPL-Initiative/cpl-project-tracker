@@ -165,6 +165,7 @@ withhold kb/receipts
 withhold kb/reports
 # The CareerOneStop registry (tracker-internal under its terms), the MOC crosswalk registry, workbooks.
 withhold kb/reference/*.xlsx
+withhold kb/reference/course_list_additions.csv
 withhold kb/reference/area_hunt_seeds.json
 withhold kb/reference/programs
 withhold kb/reference/item1_hunt_rows_2026-12-02.json

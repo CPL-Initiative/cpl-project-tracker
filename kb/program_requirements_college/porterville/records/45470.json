@@ -1,0 +1,266 @@
+{
+ "college": "Porterville College",
+ "control_number": "45470",
+ "shape": "adt",
+ "title": "Computer Science & Software Engineering (AS-T)",
+ "award": "A.S. T Degree",
+ "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=21",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF and its addendum of 2026-09-10, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 10,
+   "listed": 10,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     67.0,
+     67.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "overlap": true
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 7,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Computer Science & Software Engineering",
+   "measure": "units",
+   "total_units": {
+    "min": 30,
+    "max": 30
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": 3,
+    "max": 3
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Effectively use object-oriented design standards consistent with computer science and software engineering fields",
+    "apply an architecture and design process to projects",
+    "apply appropriate analysis techniques for computer science and software engineering applications",
+    "effectively communicate computer science/software engineering solutions to others."
+   ],
+   "careers": [
+    "artificial intelligence",
+    "computer architecture",
+    "operating systems",
+    "computer graphics",
+    "software engineering",
+    "gaming design",
+    "programming languages"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses: CSC P122 AND CSC P133",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Programming courses",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CSC P122",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CSC P133",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required Core Courses: ENGR P120 AND ENGR P132",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Programming courses",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ENGR P120",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGR P132",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Complete the following required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CSC P142",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CSC P152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH C2211",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MATH C2221",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS P104A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS P104B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog (PDF p.86) prints the program too, 'Effective Summer 2025'. The addendum of September 10, 2026 prints it again under 'Revisions', 'Effective Summer 2026', and this record is the addendum's. The revision adds CSC P122 and CSC P133 as a second way to meet the two programming courses.",
+   "Its sum: 'Total Major Units 30', 'Total Units That May Be Double-Counted 7', 'General Education (Cal-GETC) Units 34', 'Elective (CSU transferable) Units 3' and 'Total Degree Units 60'.",
+   "The outcomes print as one sentence with semicolons; each part stands here as one outcome."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_21",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=21",
+  "retrieved": "2026-12-30 00:24-00:40 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.S.-T); all 10 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-21-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52711273803, 52715673163, 52718546560, 52724827362, 52725793926",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "910e5171b04240e43e5fbff78f47059337d4cd93f88dfd75a168b95975756289",
+  "parser_notes": [
+   "3 lists, 10 course rows, 4 outcomes, addendum PDF page 21"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (10 listed)"
+ }
+}

@@ -1533,8 +1533,7 @@ answer_must_match -i "faculty" "18 the determination stays with faculty"
 # answering 400 while the filled one answers 429 means the visitor chooses the key.
 # Measured 2026-12-10 (run 48551191799): 20 x 400, then 429; three fresh forged entries
 # also 429. The gateway, not the visitor, sets the key, so the limits hold. An escape now
-# fails the run. The limiter lives in one isolate's memory, so a filled key that never
-# reaches 429 is reported as inconclusive (a warning), not as a pass.
+# fails the run, and so does a limit that could not be measured.
 if mode_selected "16x"; then
   asked=$((asked + 1))
   echo "MODE: 16x the per-IP limiter's key against a forged x-forwarded-for (no model call)"
@@ -1543,20 +1542,34 @@ if mode_selected "16x"; then
       -H 'Content-Type: application/json' -H "apikey: $ANON" -H "Authorization: Bearer $ANON" \
       -H "X-Forwarded-For: $1" -d '{}'
   }
-  fixed="198.51.100.$((RANDOM % 200 + 20))"
-  codes=""
-  for i in $(seq 1 24); do codes="$codes $(xff_post "$fixed")"; done
-  n429=$(printf '%s\n' $codes | grep -c '^429$' || true)
-  fresh=""
-  for i in 1 2 3; do fresh="$fresh $(xff_post "203.0.113.$((RANDOM % 200 + 20))")"; done
-  after=$(xff_post "$fixed")
-  echo "  16x filled key $fixed: codes$codes (429 x $n429); fresh forged keys:$fresh; filled key again: $after"
-  if [ "$n429" -eq 0 ]; then
-    echo "::warning::16x inconclusive: 24 requests under one forged entry never reached 429 (the limiter may be spread across isolates, or it keys on an entry the gateway writes); codes$codes"
-  elif printf '%s' "$fresh" | grep -q '400' && [ "$after" = "429" ]; then
-    echo "::error::16x ⭐ a visitor chooses the limiter's key: a fresh forged x-forwarded-for answered 400 while the filled one still answered 429 (fresh:$fresh). The per-minute limit and the daily per-IP quota can be bypassed by forging the header."; fail=1
+  # What settles it (COBIx on #5864): were the entry the key, a fresh one would have a count of its own and never be refused.
+  # So one refused fresh entry clears the round. The service runs in several copies, each with its own count, and a request can
+  # land on one that is not full: on 2026-12-30 one of three did, and the run ended red. Every fresh entry let through while the
+  # filled one is mostly refused is a fault, said once two rounds agree. A round with neither measures nothing and is asked
+  # again; three of them fail the run, so nothing here passes unmeasured.
+  chosen=0; found="unmeasured"
+  for round in 1 2 3; do
+    fixed="198.51.100.$((RANDOM % 200 + 20))"; codes=""; fresh=""; again=""
+    for i in $(seq 1 24); do codes="$codes $(xff_post "$fixed")"; done
+    for i in 1 2 3 4 5; do
+      fresh="$fresh $(xff_post "203.0.113.$((RANDOM % 200 + 20))")"
+      again="$again $(xff_post "$fixed")"
+    done
+    n429=$(printf '%s\n' $codes | grep -c '^429$' || true)
+    refused=$(printf '%s\n' $fresh | grep -c '^429$' || true)
+    free=$(printf '%s\n' $fresh | grep -c '^400$' || true)
+    held=$(printf '%s\n' $again | grep -c '^429$' || true)
+    echo "  16x round $round, filled key $fixed: 429 x $n429 of 24; fresh forged keys:$fresh; the filled key in turn:$again"
+    [ "$n429" -gt 0 ] || continue
+    if [ "$refused" -gt 0 ]; then found="holds"; break; fi
+    if [ "$free" -eq 5 ] && [ "$held" -ge 3 ]; then chosen=$((chosen + 1)); [ "$chosen" -lt 2 ] || { found="chosen"; break; }; fi
+  done
+  if [ "$found" = "holds" ]; then
+    echo "  [assert ok] 16x ⭐ a fresh forged x-forwarded-for did not escape the filled limiter ($refused of 5 refused:$fresh)"
+  elif [ "$found" = "chosen" ]; then
+    echo "::error::16x ⭐ a visitor chooses the limiter's key: in two rounds every fresh forged x-forwarded-for answered 400 while the filled one was refused (fresh:$fresh; filled:$again). The per-minute limit and the daily per-IP quota can be bypassed by forging the header."; fail=1
   else
-    echo "  [assert ok] 16x ⭐ a fresh forged x-forwarded-for did not escape the filled limiter (fresh:$fresh, filled again: $after)"
+    echo "::error::16x the per-minute limit could not be measured in three rounds (last: 429 x $n429 of 24; fresh:$fresh; filled:$again)."; fail=1
   fi
 fi
 

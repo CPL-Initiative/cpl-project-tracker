@@ -141,6 +141,11 @@ The third is MiraCosta's certificate of that title (22006). An earlier read file
 of such a file, so it stays as it was filed and loads on a line of its own. The verdicts stand in the two rounds' files, and each round's
 own test reads its record again, word for word.
 
+THE BATCH MISSING_21 (S880, the same ask at six more colleges, seven programs each). It holds the programs of Las Positas, Lemoore,
+Los Angeles Valley, Los Medanos, Merced and Porterville that had no record and that their 2026-27 catalogs print. All 42 carry their
+verdict in kb/reference/programs/catalog_check_round_s880w_2026-12-30.json, and tests/missing_records_s880w_test.py reads the
+records again, word for word.
+
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest
 yet, so its staged folder says both, in DIR/batch.json: {"extracted_run": "20261229", "handoff": {...}}. Where that
@@ -245,6 +250,9 @@ MISSING_20 = "hand_filed_20261230_missing_20"
 # Hartnell's 31590 and MiraCosta's 15183: printed and read by two of these rounds, and left out by the loader's rules until those told a
 # program's own section or tab from another's (S880).
 HELD_3 = "hand_filed_20261230_held_3"
+# The ones of Las Positas's, Lemoore's, Los Angeles Valley's, Los Medanos's, Merced's and Porterville's 7 missing programs each whose
+# current catalog prints them (S880).
+MISSING_21 = "hand_filed_20261230_missing_21"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}
 # A manifest of the same shape that another script files and checks (kb/_program_requirements_staged_rounds.py).

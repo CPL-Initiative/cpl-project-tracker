@@ -10466,12 +10466,9 @@ def export_unified_courses():
         if _r.get("public") and (_r.get("description") or "").strip() and (_r.get("confidence") or 0) > 0:
             _local_desc.setdefault(_nrm(_r.get("control_number")), _r["description"])
     if _have_raw:
-        from openpyxl import load_workbook as _load_wb
-        wb = _load_wb(raw_xlsx, read_only=True)
-        ws = wb[wb.sheetnames[0]]
-        rit = ws.iter_rows(values_only=True)
-        next(rit)  # header
-        for row in rit:
+        # The export's rows, then the courses programs name that the export lacks (kb/reference/course_list_additions.csv).
+        import course_list as _course_list
+        for row, _added in _course_list.rows(raw_xlsx):
             college, subj, num, title = row[0], row[2], row[3], row[4]
             units, cid, ccn, desc, topc = row[5], row[9], row[11], row[10], row[8]
             ctrl = _nrm(row[1])  # CourseControlNumber — exact member-join key (re-mint)
@@ -10522,7 +10519,6 @@ def export_unified_courses():
                 cid_rows.setdefault(cidn, []).append(ent)
             if ccnn:
                 ccn_rows.setdefault(ccnn, []).append(ent)
-        wb.close()
         _fc = drop_false_college_rows(cn_rows, cid_rows, ccn_rows, mcolleges,
                                       load_false_college_list(SCRIPT_DIR))
         write_false_college_queue(SCRIPT_DIR, _fc)

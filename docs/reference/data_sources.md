@@ -114,8 +114,10 @@ Sam, 2026-11-04.
 
 ### WestEd
 The full, current COCI, its work on the Common Course Reference, and reviewers who would propose on COBI's screens
-while a curator confirms (Open Asks Sheet 102). Gap: our COCI copy is from July, and 21,761 of its 141,738 courses
-have no common course yet. Lane: [`ctdl-partner-exchange`](lanes/ctdl-partner-exchange.md). Named by Sam, 2026-11-04.
+while a curator confirms (Open Asks Sheet 102). Gap: our course list is a MAP export of May 21, 2026 (141,738
+courses, 21,761 with no common course yet) and the programs' course lists are of July 16, 2026, and 1,540 courses
+that active programs name are not in our list (counted December 30, 2026; 931 of them stood in the state's Fall 2025
+course file already). Lane: [`ctdl-partner-exchange`](lanes/ctdl-partner-exchange.md). Named by Sam, 2026-11-04.
 
 ### PPM, the Program Pathways Mapper
 Program maps colleges publish: each program's courses, term by term. Gap: 3,349 active programs have no record and
