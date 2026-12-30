@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 725 (Dec 30, 06:27Z)
+
+- **The 15 noncredit programs show hours, live and checked** (06:27Z: 15 of 15 written, errors 0; rows with `extracted_run` 20261230). Nine noncredit programs still state a total in units: the eight known ones and Alameda 40310, loaded tonight at confidence 60 (14 units; a noncredit entry with credit courses, flagged for a person). Told to Sam.
+- **Round 19 has started** (helper `aa15f452f83d38be2`, worktree `front` on a new branch `claude/missing-records-19-s880`, brief `$S/briefs/missing_records_19.md`, round mark `s880u`, batch ending `_missing_19`): 45 programs at Cosumnes River, Long Beach City, Mission, Norco and San Diego Miramar, and the catalog pages of seven of the eight noncredit programs. Three helpers run (17, 18, 19).
+- **The ten numbers at Los Angeles Trade-Technical** (24218, 24029, 31014, 36300, 37241, 38753, 39403, 39453, 46737, 46738) stand in the college's own table and **not in the state's list we hold** (read live 06:26Z): they are no missing records; dropped from the rounds.
+
 ## NEWEST STATE, 724 (Dec 30, 06:26Z)
 
 - **#5835 (wrong-page round 2) is ready** since 06:25Z, head `9a30eb0b789234e7f0cb4ce628c3b48b9730eacc`; its helper `ae9e259318110a6d5` has reported and is done (81: 58 not in the catalog, 11 mended, 4 right, 8 closed to the reader). One background job posts the Ready line when its newest `test` is green (`$S/ready2.sh`); a second (`$S/door/wp2_after.sh`) waits for the merge, then runs the 32 rereads (`$S/door/wp2_reread.txt`), the one load (Long Beach City 11314) and one display step, nothing in minutes 08 to 20 of an hour. **Push nothing to that branch, and merge nothing of mine that builds the page file before it.**
