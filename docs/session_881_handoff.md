@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 673 (Dec 30, 02:29Z)
+
+- **Round 16's helper reported** (`a8170a6100ff0ef2d`, #5827, draft, head `45ffcc8966`, green, nothing refused, nothing loaded): 51 programs: 20 records (San Diego City 1, Alameda 12, Palomar 7; seven at 85, four at 80, six at 75, three at 60: 40310, 08927, 22525), 3 printed under another number, 28 not in the catalog (all 12 at Los Angeles Trade-Technical). **Mine next:** read the three at 60 and three more against their pages, then ready.
+- **Its merge order:** after #5808 (and #5819): merge `main` in, `python3 $S/missing16/work/join.py HEAD origin/main --write` joins the seven hand-written files, take `main`'s leads and built files, run the builders. The helper can be messaged for it.
+- **Outcomes printed for records that hold none:** Los Angeles Trade-Technical at least 16 of 22 (21832 p. 125, 02902 p. 78), San Diego City 09469 and 43523 of 27. **Ten programs with no record on Trade-Technical's own table:** 24218, 24029, 31014, 36300, 37241, 38753, 39403, 39453, 46737, 46738.
+- The rereads were at College of Marin (18th of 25) at 02:28Z.
+
 ## NEWEST STATE, 672 (Dec 30, 02:21Z)
 
 - **The small display run is right** (52661594501): *242 rows hold none yet … plan: 1 to write, 241 already hold … confirmed: written 1 of 1 … errors 0*; its record went to the private bucket. Read live at 02:21:27Z: 242 rows, 242 fingerprints, one new build mark, the database at rest. **So the whole run is open** once the loads are in (rereads, round 15, round 14, round 16 if ready): `step=display`, `extract=0`, no college; about 20 minutes, at most 25 rows a second.
