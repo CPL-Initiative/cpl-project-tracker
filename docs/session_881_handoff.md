@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 828 (Dec 30, 14:34Z)
+
+- **#5869 is step 2 of the missing courses** (507 courses; branch `claude/missing-courses-507-s880`, head `329948c6f4`, a draft). Its gain on the completed rule: 687 course places in 199 programs at 22 colleges, 115 programs gain 201 chips, 6 their first, none loses one, no figure moves. **It waits for the completed rule's pull request to be open;** then label `cobix-review`, ready, `ready2.sh`.
+- **#5868 is the low-records helper's draft** (17 of the 22 take a fair score; `claude/low-records-s880`, head `3a3a8b0844`): its report comes; then a hand check, ready, COBIx, a reread of those rows, a display step, one line to Sam.
+- The completed rule: browser tests pass; Python all but `tests/course_id_route_test.py` (cut at 260 s under load, run it alone); `check_generated.sh` runs (job `bdwo2fbth`).
+- #5861's display run 52769595192 is still under way at 14:33Z; #5867 waits for `test`.
+
 ## NEWEST STATE, 827 (Dec 30, 14:28Z)
 
 - **#5867 (Sierra's follow-up) is cleared by COBIx on `71ec610049`** (14:28Z; its Ready job is stopped on purpose); the workflow merges it when `test` is green. Then: the exact deploy command from `/home/user`, the Orange County question once live, read whole, one line to Sam. Two small ideas of COBIx for later: cap the length of an exhibit title in the note; a narrower guard for POST.
