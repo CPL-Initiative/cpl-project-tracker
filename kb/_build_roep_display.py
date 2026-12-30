@@ -1229,6 +1229,23 @@ def map_status(college: str, reg: dict) -> dict:
                      % (college, reg.get("census_run_id")))
 
 
+def state_blocks(blocks, closed_list) -> list:
+    """The state's own course list for a program whose record holds no course, as one block for display only (Sam,
+    2026-12-30, on Citrus College's Cal-GETC, where the reader opened the wrong catalog page and placed none of 235
+    courses: "shouldn't we list the course cards from coci but note that they aren't matched with the catalog yet?").
+    The filed record never takes it, and no figure is worked out from it: the state's file gives a program's courses,
+    never which of them are required or how many to choose. [] where the record holds a course, or the state lists none."""
+    if any(courses_of(b) for b in blocks or []):
+        return []
+    codes = OrderedDict()
+    for c in closed_list or []:
+        if c.get("code"):
+            codes.setdefault(ck(c["code"]), c["code"])
+    natural = lambda code: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", code.upper())]
+    return [OrderedDict([("name", "Courses on the state's list"), ("kind", "state_list"), ("rule", None),
+                         ("courses", [{"code": c, "units": None} for c in sorted(codes.values(), key=natural)])])] if codes else []
+
+
 def no_state_list(score) -> bool:
     """A record filed for a program the state lists no courses for. Two marks say so: its score's coverage basis is
     "no_state_list" (S668's #3414, behind NCL_EXTRACT), or its coverage carries no_list (S750: the scorer's mark on a
@@ -1350,9 +1367,10 @@ def build() -> dict:
         crs = {ck(k): v for k, v in crs.items()}
         program, blocks = filed["record"]["program"], filed["record"]["blocks"]
         measure = program.get("measure") or "units"
+        drawn = state_blocks(blocks, src.get("closed_list"))
 
         courses = OrderedDict()
-        for b in blocks:
+        for b in blocks + drawn:
             for c in courses_of(b):
                 for x in [c] + list(c.get("alternatives") or []):
                     k = ck(x["code"])
@@ -1536,6 +1554,8 @@ def build() -> dict:
                              "adopt": sum(1 for e in courses.values() if e.get("adopt")),
                              "consider": sum(1 for e in courses.values() if e.get("consider"))}
         display["courses"] = courses
+        if drawn:
+            display["state_blocks"] = drawn
         seconds = [s for code in courses for s in second.get((norm_college(college), ck(code)), [])]
         display["gaps"] = gaps_for(college, reg.get("catalog_platform") or src.get("platform"), row.get("award") or "",
                                    measure, filed, verdict, total, seconds,

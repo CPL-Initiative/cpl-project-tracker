@@ -1,7 +1,7 @@
 window.CPL_PATHWAYS_ROEP = {
  "_generated_by": "kb/_build_roep_display.py",
  "_note": "Each harvested program's catalog record and its display facts: CPL in three kinds per course, the up-to figure, the gaps and the map's status. The same facts sit in program_requirement_records.display, where Sierra reads them; both carry this build stamp. Do not edit; rerun the builder.",
- "build": "d6b32d8dcccc",
+ "build": "1a26636d1b5e",
  "built": "2026-11-13",
  "inputs": {
   "records": 20709,
@@ -287,7 +287,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -877,7 +877,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -2395,7 +2395,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -3311,7 +3311,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -4406,7 +4406,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -5367,7 +5367,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -6328,7 +6328,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -7944,7 +7944,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -8661,7 +8661,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -10106,7 +10106,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -11381,7 +11381,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -12119,7 +12119,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -12489,7 +12489,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -12829,7 +12829,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -14837,7 +14837,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -15205,7 +15205,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -16000,7 +16000,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -17820,7 +17820,7 @@ window.CPL_PATHWAYS_ROEP = {
       }
      ]
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -18671,7 +18671,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -19745,7 +19745,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -20612,7 +20612,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   },
@@ -20797,7 +20797,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "d6b32d8dcccc",
+    "build": "1a26636d1b5e",
     "built": "2026-11-13"
    }
   }
