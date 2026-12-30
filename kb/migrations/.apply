@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-29_s880_outcome_letters.sql
-name=s880_outcome_letters
+file=kb/migrations/2026-12-30_s880_exhibit_search_indexes.sql
+name=s880_exhibit_search_indexes
