@@ -35,6 +35,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       Yuba (10 each); the words of its records: tests/missing_records_s880s_test.py
   kb/reference/programs/catalog_check_round_s880t_2026-12-30.json   MiraCosta, Feather River, East Los Angeles, Crafton Hills and
       College of the Sequoias (10 each); the words of its records: tests/missing_records_s880t_test.py
+  kb/reference/programs/catalog_check_round_s880u_2026-12-30.json   Cosumnes River, Long Beach City, Mission, Norco and San Diego
+      Miramar (9 each); the words of its records: tests/missing_records_s880u_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -148,6 +150,11 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "east_los_angeles": re.compile(r"table of its state-approved programs \(PDF pp\.18-27, \d+ rows\)"),
     "crafton_hills": re.compile(r"site map names \d+ credit programs"),
     "college_of_the_sequoias": re.compile(r"list of \d+ degrees and certificates"),
+    "cosumnes_river": re.compile(r"list of \d+ degrees and certificates \(PDF pp\.\d"),
+    "long_beach_city": re.compile(r"alphabetical list of \d+ awards"),
+    "mission": re.compile(r"list of \d+ awards"),
+    "norco": re.compile(r"list of \d+ programs"),
+    "san_diego_miramar": re.compile(r"list of \d+ programs"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -276,6 +283,7 @@ def problems(d):
 # ge_patterns, where a round has them: the archived IGETC and CSU-GE certificates the census already counts as patterns.
 # since, where a round has one: a program whose earlier read the round kept, because it held something, and which a later
 # batch gave a record with its courses; its tracked row, and the outcomes and careers that earlier read held.
+# filed_before, where a round has one: a printed program whose record another batch had filed when the round was read, and that batch.
 PINS = {
     "catalog_check_round_s880_2026-12-28.json": {
         "colleges": {"City College of San Francisco": 92, "Skyline College": 50}, "answers": {"a": 10, "b": 3, "c": 129},
@@ -357,6 +365,11 @@ PINS = {
                      "College of the Sequoias": 10},
         "answers": {"a": 17, "c": 33}, "freed": [], "own_gap": [("miracosta", "15183"), ("miracosta", "22006")], "renames": ["17363"],
         "batch": HF.MISSING_18, "records": 15, "public": 11, "replaced": [("miracosta", "36144"), ("miracosta", "36171")]},
+    "catalog_check_round_s880u_2026-12-30.json": {
+        "colleges": {"Cosumnes River College": 9, "Long Beach City College": 9, "Mission College": 9, "Norco College": 9,
+                     "San Diego Miramar College": 9},
+        "answers": {"a": 28, "c": 17}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_19, "records": 27, "public": 24,
+        "filed_before": {("long_beach_city", "11314"): "reread_20261230_wrong_page_2"}, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -441,7 +454,12 @@ def one_round(name, pin):
                 lambda rows: pick(rows, kept=True)["kept"].update(hunt_row="hunt-of-no-one"))
     # A record filed since the round over an earlier read it had kept: the row names the record and its batch, whose manifest
     # says what it replaced. The row as it was answers for the earlier read alone, and is red against the file on disk now.
-    since = {k: r["record"] for k, r in P.items() if r.get("record") and r["record"]["batch"] != pin["batch"]}
+    elsewhere = {k: r["record"] for k, r in P.items() if r.get("record") and r["record"]["batch"] != pin["batch"]}
+    before_it = pin.get("filed_before", {})
+    check(all(k in elsewhere and elsewhere[k]["batch"] == batch and elsewhere[k]["confidence"] == record_on_file(*k)["hand_filed"]["confidence"]
+              for k, batch in before_it.items()),
+          "%d of the records were on file from another batch when the round was read: %r" % (len(before_it), sorted(before_it)))
+    since = {k: rec for k, rec in elsewhere.items() if k not in before_it}
     check(set(since) == set(pin.get("since", {})) and all(
               rec["batch"] == READ_AGAIN.BATCH and rec["confidence"] == record_on_file(*k)["hand_filed"]["confidence"] for k, rec in since.items()),
           "%d of the records were filed after the round, over an earlier read it had kept: %r" % (len(since), sorted(since)))
@@ -537,7 +555,7 @@ def one_round(name, pin):
     with open(path, encoding="utf-8") as fh:
         M = json.load(fh)
     batch = {(s, r["control_number"]): r for s, c in M["colleges"].items() for r in c["records"]}
-    check(not HF.check(path) and set(batch) == {k for k, r in P.items() if r.get("record")} - set(since)
+    check(not HF.check(path) and set(batch) == {k for k, r in P.items() if r.get("record")} - set(elsewhere)
           and len(batch) == M["records"] == pin["records"],
           "the batch is the %d printed programs, and every record matches its manifest" % pin["records"])
     check(all(P[k]["record"]["confidence"] == r["confidence"] for k, r in batch.items())

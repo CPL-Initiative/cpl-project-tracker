@@ -1,0 +1,155 @@
+{
+ "college": "Long Beach City College",
+ "control_number": "35950",
+ "shape": "noncredit",
+ "title": "Reading Skills for ESL Students-Level 3",
+ "award": "Noncredit program",
+ "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/english-second-language/reading-skills-esl-students-level-3-certificate-competency/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    54.0,
+    54.0
+   ],
+   "stated": [
+    54.0,
+    54.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Reading Skills for ESL Students – Level 3 - Certificate of Competency",
+   "measure": "hours",
+   "total_units": {
+    "min": 54,
+    "max": 54
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Respond accurately to questions based on events in reading passages."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESL 602E",
+      "units": 27,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL 602F",
+      "units": 27,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page counts hours: 27 beside each course and 'Total Hours' 54.",
+   "The page adds under the total: 'Students must master 70% or higher of the course concepts in order to be promoted into the next course in the sequence.'"
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_19",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/english-second-language/reading-skills-esl-students-level-3-certificate-competency/",
+  "retrieved": "2026-12-29 22:43-22:56 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is 'Reading Skills for ESL Students – Level 3 - Certificate of Competency', the state's title and award; the state's list places 2 of its 2 courses",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-19-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52696876345, 52699690566, 52701116896, 52701527566, 52702033382, 52702331237",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "063816f74968955711bd5c5a89b36004e6afc64f55ea786e61afe437788d887f",
+  "parser_notes": [
+   "1 list, 2 course rows, page degrees-certificates/english-second-language/reading-skills-esl-students-level-3-certificate-competency/"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}
