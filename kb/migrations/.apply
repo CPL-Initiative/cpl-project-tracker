@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-30_s881_outcome_statements.sql
-name=s881_outcome_statements
+file=kb/migrations/2026-12-30_s881_outcome_form_words.sql
+name=s881_outcome_form_words
