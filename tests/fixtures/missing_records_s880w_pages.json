@@ -1,5 +1,5 @@
 {
- "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261230_missing_%s.json (run names the reader's runs of 2026-12-30 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else.",
+ "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261230_missing_21.json (run names the reader's runs of 2026-12-30 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else; a line that is only a telephone number is left out. mended holds the entries of the two older records that kb/_program_records_read_again.py put in place (batch reread_20261230_own_entry). Read by tests/missing_records_s880w_test.py.",
  "programs": {
   "30354": {
    "slug": "las_positas",
@@ -2304,6 +2304,105 @@
     "Students are not required to complete additional campus course",
     "graduation requirements.",
     "Effective Summer 2026"
+   ]
+  }
+ },
+ "mended": {
+  "39074": {
+   "slug": "las_positas",
+   "run": "52711273803",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023",
+     "sha256": "05b94a8db1d0580f"
+    }
+   ],
+   "lines": [
+    "Occupational Safety, Certificate of Achievement (CA)",
+    "Overview",
+    "The Certificate of Achievement in Occupational Safety is designed to provide students with a foundation of understanding hazardous materials management, construction safety, OSH safety training and accident investigation, for workplace safety and health standards. The Occupational Safety and Health specialist implements mandated health and safety regulations in an effort to control occupational accidents and diseases, property losses and injuries due to unsafe working conditions. The scope of this position includes the identification of physical hazards and the design and implementation of remediation, the evaluation of potential toxic agent risk to the employer, the development of safety management and employee training/management programs.",
+    "The demand for occupational safety and health specialists has grown over the past 10 years. According to the U.S. Bureau of Labor Statistics, federal, state and local government job growth will continue through 2022.",
+    "Career Opportunities",
+    "The safety and health practitioner may specialize in fire and property, chemical and radiological safety, emergency response, general workplace safety, transportation, construction, systems or product design. The Certificate of Achievement in Occupational Safety and Health is designed for direct job entry and/or career enhancement.",
+    "Career opportunities include, Safety Technician, Safety Specialist, Safety Officer, Industrial Hygienist, Safety Professional – Construction, Safety Professional – Manufacturing, Safety Professional – Metals, and Field Safety and OSHA Specialist.",
+    "Program Learning Outcome(s)",
+    "Upon completion of this program, students will be able to: Perform basic duties of a safety specialist.",
+    "Occupational Safety (CA): Program Requirements",
+    "SUBJECT #",
+    "TITLE",
+    "UNITS",
+    "Required Core: (9 Units)",
+    "OSH 50",
+    "Introduction to Occupational Safety and Health",
+    "3.0",
+    "OSH 62",
+    "Physical Hazards",
+    "3.0",
+    "OSH 67",
+    "Comprehensive Regulatory Requirements",
+    "3.0",
+    "Total : 9.0"
+   ]
+  },
+  "45735": {
+   "slug": "las_positas",
+   "run": "52715673163",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2176",
+     "sha256": "b6367da5b62b9d9e"
+    }
+   ],
+   "lines": [
+    "AAG Automotive Technician, Certificate of Achievement (CA)",
+    "Overview",
+    "The AAG Automotive Technician Certificate of Achievement can provide the skills necessary for a student apprentice to qualify as a trained entry-level automotive worker. Successful completion of the program results in students becoming journeymen. The Automotive Group program is a 4-year apprenticeship program that trains employees using classroom instruction. Hands-on instruction is given through a paid apprenticeship. This program includes a work experience component.",
+    "Career Opportunities",
+    "Automotive Technician",
+    "Program Learning Outcome(s)",
+    "Upon completion of this program, students will be able to: Diagnose and repair a vehicle using the correct service information.",
+    "AAG Automotive Technician (CA): Program Requirements",
+    "SUBJECT #",
+    "TITLE",
+    "UNITS",
+    "Required Core: (38 Units)",
+    "APAG 1",
+    "AAG Service",
+    "4.0",
+    "2nd",
+    "APAG 1L",
+    "AAG Service Laboratory",
+    "2.0",
+    "2nd",
+    "APAG 2",
+    "AAG Chassis",
+    "4.0",
+    "3rd",
+    "APAG 2L",
+    "AAG Chassis Laboratory",
+    "2.0",
+    "3rd",
+    "APAG 3",
+    "AAG Emissions",
+    "4.0",
+    "1st",
+    "APAG 3L",
+    "AAG Emissions Laboratory",
+    "2.0",
+    "1st",
+    "APAG 4",
+    "AAG Electrical",
+    "4.0",
+    "4th",
+    "APAG 4L",
+    "AAG Electrical Laboratory",
+    "2.0",
+    "4th",
+    "APWX 94",
+    "Apprenticeship Work Experience",
+    "14.0",
+    "4th",
+    "Total : 38.0"
    ]
   }
  }

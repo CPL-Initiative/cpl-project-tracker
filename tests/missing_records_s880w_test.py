@@ -9,17 +9,28 @@ and the batch). tests/fixtures/missing_records_s880w_pages.json holds the lines 
 
 This file holds one reader a college (READERS). WHAT GOES RED HERE:
   1. tests/missing_records_common.py, whose run() reads each record's lines again with them
+  2. Las Positas's 39074 and 45735, older records read again (kb/_program_records_read_again.py, batch
+     reread_20261230_own_entry): where a record and its own entry disagree, an outcome it left is not the other program's,
+     or its re-read line posts anything else
 
 Offline, no network. tests/catalog_check_round_test.py runs this file (tests/every_test_runs_test.py UNRUN).
 """
+import contextlib
+import hashlib
+import io
+import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb"))
+import _program_records_read_again as RA  # noqa: E402
+import _program_requirements_college as C  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
-from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: E402
+from missing_records_common import COUNT, LIVE, NO_DEGREE, R, S, a_list, differs, ends, read, run  # noqa: E402
+from missing_records_s880t_test import spoiled, verdict  # noqa: E402
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880w_2026-12-30.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880w_pages.json")
@@ -260,5 +271,37 @@ READERS = {"las_positas": las_positas, "lemoore": lemoore, "los_angeles_valley":
            "merced": merced, "porterville": porterville}
 
 
+def mended():
+    """Las Positas's 39074, Occupational Safety, and 45735, AAG Automotive Technician. Each cited the entry of a program with nearly
+    the same title, the same courses and other outcomes. Each now holds its own entry, and an outcome it left is the other's."""
+    path = os.path.join(RA.COLLEGE_DIR, "%s.json" % RA.OWN_ENTRY)
+    pages, man, bad = read(PAGES)["mended"], read(path), 0
+    col, theirs = man["colleges"]["las_positas"], {"39074": "30354", "45735": "45734"}
+    filed = {e["control_number"]: read(RA.record_path("las_positas", e["control_number"])) for e in col["records"]}
+    bad = max(bad, verdict(set(filed) == set(pages) == set(theirs) and man["filed"] == man["programs"] == 2 and RA.check(path) == [], "the two records are the ones their manifest names: %r" % sorted(filed)))
+    for entry in col["records"]:
+        cn, was = entry["control_number"], entry["before"]
+        rec, page, other = filed[cn], pages[cn], read(RA.record_path("las_positas", theirs[cn]))
+        wrong, missed, left = differs(rec, page, las_positas), spoiled(rec, page, las_positas), entry["another_programs"]
+        again = S.score(rec["record"], LIVE.closed_list(col["college"], cn), "\n".join(page["lines"]), rec["award"], R.prefix_aliases(col["college"], year="2026-2027"))
+        bad = max(bad, verdict(not wrong and page["pages"][0]["url"] == rec["source_url"] and rec["title"] == page["lines"][0].split(", ")[0], "%s reads as its own entry does, whose name is its title: %r" % (cn, wrong[:3])))
+        bad = max(bad, verdict(not missed and json.loads(json.dumps(again)) == rec["score"] and rec["score"]["pass"], "%s: red on each of the changes to it, and the score it was filed with: %r" % (cn, missed)))
+        bad = max(bad, verdict(was["source_url"] == other["source_url"] != rec["source_url"] and was["courses"] == entry["courses"] and RA.lost(was, rec, left) == []
+                               and left and set(left) <= set(other["record"]["program"]["outcomes"]) - set(rec["record"]["program"]["outcomes"]),
+                               "%s cited the entry of %s, and each outcome it left stands in that program's record: %d" % (cn, theirs[cn], len(left))))
+        got = subprocess.run(["git", "cat-file", "blob", was["blob"]], capture_output=True)              # a shallow clone may not hold it
+        bad = max(bad, verdict(got.returncode != 0 or hashlib.sha256(got.stdout).hexdigest() == was["sha256"], "%s: the undo line's blob is the earlier file, byte for byte" % cn))
+    rows, receipt = [], C.reread_receipt_path(col["college"], "999996")
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            C.reread(col["college"], "999996", post=lambda body: rows.extend(body["p_rows"]) or {}, extracted_run=col["extracted_run"])
+    finally:
+        if os.path.exists(receipt):
+            os.remove(receipt)
+    newest = max(p["run"] for p in pages.values())
+    posted = sorted((r["control_number"], (r["checks"].get("hand_filed") or {}).get("confidence")) for r in rows)
+    return max(bad, verdict(col["reread"] == RA.REREAD % (col["college"], newest) and posted == [(cn, 90) for cn in sorted(theirs)], "their re-read line posts the two and nothing else, at 90: %r" % posted))
+
+
 if __name__ == "__main__":
-    sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))
+    sys.exit(max(run(ROUND, BATCH, PAGES, READERS, SIZE), mended()))

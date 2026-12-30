@@ -37,6 +37,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       College of the Sequoias (10 each); the words of its records: tests/missing_records_s880t_test.py
   kb/reference/programs/catalog_check_round_s880u_2026-12-30.json   Cosumnes River, Long Beach City, Mission, Norco and San Diego
       Miramar (9 each); the words of its records: tests/missing_records_s880u_test.py
+  kb/reference/programs/catalog_check_round_s880w_2026-12-30.json   Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced
+      and Porterville (7 each); the words of its records: tests/missing_records_s880w_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -155,6 +157,12 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "mission": re.compile(r"list of \d+ awards"),
     "norco": re.compile(r"list of \d+ programs"),
     "san_diego_miramar": re.compile(r"list of \d+ programs"),
+    "las_positas": re.compile(r"chart of degrees and certificates"),
+    "lemoore": re.compile(r"list of its \d+ programs"),
+    "los_angeles_valley": re.compile(r"list of programs names '[^']+' \(PDF p\.\d"),
+    "los_medanos": re.compile(r"table of degrees, certificates and programs"),
+    "merced": re.compile(r"two lists, its \d+ programs and its \d+ degrees and certificates"),
+    "porterville": re.compile(r"list of programs names '[^']+' \(PDF p\.\d+\), and so do the lists of its two addenda"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -370,6 +378,11 @@ PINS = {
                      "San Diego Miramar College": 9},
         "answers": {"a": 28, "c": 17}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_19, "records": 27, "public": 24,
         "filed_before": {("long_beach_city", "11314"): "reread_20261230_wrong_page_2"}, "replaced": []},
+    "catalog_check_round_s880w_2026-12-30.json": {
+        "colleges": {"Las Positas College": 7, "Lemoore College": 7, "Los Angeles Valley College": 7, "Los Medanos College": 7,
+                     "Merced College": 7, "Porterville College": 7},
+        "answers": {"a": 21, "b": 4, "c": 17}, "freed": [], "own_gap": [("merced", "40858")], "renames": [], "batch": HF.MISSING_21,
+        "records": 21, "public": 21, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))

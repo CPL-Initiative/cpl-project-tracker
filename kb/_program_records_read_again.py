@@ -31,6 +31,11 @@ General Studies: Science (06103) held its six area lists, 130 courses, as requir
 one category and for so many units from each of the four areas of the other, which is the 39.5 units it prints as its total.
 The new record says so list by list. Its guard is tests/missing_records_s880t_test.py.
 
+THE OWN ENTRY BATCH, reread_20261230_own_entry (apply DIR --batch reread_20261230_own_entry). Two records at Las Positas,
+Occupational Safety (39074) and AAG Automotive Technician (45735), cited the catalog entry of a program with nearly the same
+title, which asks for the same courses and units, and held that program's outcomes. No rule named them, since each placed
+every course the state lists. Each now holds its own entry. Its guard is tests/missing_records_s880w_test.py.
+
 THE SECOND BATCH, reread_20261229_wrong_page_1 (apply DIR --batch reread_20261229_wrong_page_1). 59 records at 30 colleges
 looked wrong on the live pages the same day: another program's page or courses, or letters a PDF's font had broken. Each has one
 verdict in its manifest:
@@ -106,6 +111,7 @@ WAS = {"no_course": "the live record holds no course", "another_program": "the l
        "no_live_record": "the program has no live record, and the read on file for it holds no course"}
 WHAT = "New catalog reads in place of program records that held no course, or another program's courses"
 AREA_CHOICE = "reread_20261230_area_choice"
+OWN_ENTRY = "reread_20261230_own_entry"
 WRONG_PAGE = "reread_20261229_wrong_page_1"
 WRONG_PAGE_2 = "reread_20261230_wrong_page_2"
 # Each batch's own words. The first keeps its names, which its test and the scripts that read its manifest use.
@@ -116,6 +122,12 @@ BATCHES = {
         "handoff": {"branch": "claude/missing-records-18-s880", "by": "S880, the page reader's run of 2026-12-29", "filed_by": "S880, 2026-12-30"},
         "verdicts": {"filed": "the current catalog prints the program, and the new record stands in the old one's place"},
         "was": {"choices_as_required": "the record holds each area's list as required in full, where the page asks for units from it"},
+    },
+    OWN_ENTRY: {
+        "what": "A new catalog read in place of two program records that held the entry of a program with nearly the same title",
+        "handoff": {"branch": "claude/missing-records-21-s880", "by": "S880, the page reader's runs of 2026-12-30", "filed_by": "S880, 2026-12-30"},
+        "verdicts": {"filed": "the current catalog prints the program, and the new record stands in the old one's place"},
+        "was": {"another_page": "the record cites another program's entry, with the same courses, and holds that program's outcomes"},
     },
     WRONG_PAGE: {
         "what": "One verdict for each of 59 program records that looked wrong, and a new record where one was",
