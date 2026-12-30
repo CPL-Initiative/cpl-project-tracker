@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 853 (Dec 30, 16:22Z): COBIx CLEARED THE OUTCOMES, ROUND 6
+
+- **The 37 and the program pages are TOLD to Sam** (16:13Z). **#5879** (the receipt file): `test` green, its Ready line posted, waits for COBIx.
+- **#5872 (outcomes 6): No blockers on `6320662f90`, 16:21Z;** its second test run 52788239950 is on its way (the first was replaced, not failed); it merges on green. **Then the `.apply` pull request** (`kb/migrations/.apply`: `file=kb/migrations/2026-12-27_s880_plo_round_6.sql`, `name=s880_plo_round_6`; copy #5875's form), COBIx, the write, a live read (151 programs, 741 outcomes, batch keys in `checks->'plo_handover'`), the page file and display if the pages show program outcomes from it, one line to Sam.
+- **The deploy of the count call** (run 52788436036, job `b3loj8cvw`) was still running at 16:22Z.
+
 ## NEWEST STATE, 852 (Dec 30, 16:13Z): THE 37 ARE WRITTEN, THE PAGES ARE UPDATED, THE COUNT CALL IS DEPLOYING
 
 - **The 37 subjects: WRITTEN 16:11:11Z** (run 52788354674), read live 16:11:40Z: 37 rows, batch 1 = 21 (20 kept, KINE M1864 to Sociology), batch 2 = 16 (15 kept, ENVR M1027 to Ecology), WELD M1137 in Welding. **Receipt posted on #5837** (comment 8226917079). The receipt file is **#5879** (under `kb/migrations/`, so high risk: Ready line by job `bi3jyjg3l`). **To tell Sam (one line, with the counts).**
