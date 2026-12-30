@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 27,
- "public": 24,
+ "records": 29,
+ "public": 26,
  "not_public": 3,
  "refused": [],
- "with_outcomes": 24,
+ "with_outcomes": 26,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_23';",
  "colleges": {
   "american_river": {
@@ -397,8 +397,39 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Moreno Valley College\" -f only=30139,37431,38874"
+  },
+  "reedley": {
+   "college": "Reedley College",
+   "records": [
+    {
+     "control_number": "45205",
+     "title": "California General Education Transfer Curriculum (CalGETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3515",
+     "outcomes": 1,
+     "sha256": "104fa23291f2d8f2f724d47e81de182d5124383e717ec51d05446982726dc96c"
+    },
+    {
+     "control_number": "45755",
+     "title": "Computer Science",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3514/3696",
+     "outcomes": 5,
+     "sha256": "d78098a22eae1f85eb06bbf33bd08afa52a81080fad950c33cc7ffa75d1bc7b4"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Reedley College\" -f only=45205,45755"
   }
  },
- "at_or_over_public_line": 24,
+ "at_or_over_public_line": 26,
  "held_from_public_by_flag": 0
 }
