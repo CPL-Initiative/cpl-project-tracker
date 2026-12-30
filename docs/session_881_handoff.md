@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 815 (Dec 30, 13:49Z)
+
+- **Sierra's statewide credit is built** (`claude/sierra-credit-statewide-s880` at `ced4be82ab`, worktree `synth`): 95 of 95 in `tests/sierra_credential_check.test.js`, each guard's mutation red (`$S/mut/sierra2/mut.py`), the block read on live rows (names Chaffey's NURVN 414, for people who hold the further credential). **Running:** every test that reads the function (list `$S/engl/sierra_all.txt`, logs `sierra_js.log`, `sierra_py.log`). Then the pull request: text ready at `$S/posts/pr_statewide.md` (fill @@N@@), draft false, high risk, `ready2.sh`; after the merge the exact deploy command, the quick test, question 7c live read whole, one line to Sam.
+- Round 21: all six loads and the reread done, its display run 52762696836 started 13:45:27Z. Sam is told: three merges, and the mistake found in the gain (175 programs).
+
 ## NEWEST STATE, 814 (Dec 30, 13:47Z)
 
 - **Merged:** #5858 (13:36Z), **#5862 and #5863 (13:45Z)** on COBIx's *No blockers*. **#5865 is the apply for ENGL C1000E** (branch `claude/apply-engl-c1000e-s880`, head `b8041aa72d`, live read 13:45:58Z: the row as in June, no person's row, nothing folds into it); job `b0es0qp98` posts its Ready line. After the apply: the live read on `kb/migrations/2026-12-30_s880_engl_c1000e_own_card_receipt.json`.
