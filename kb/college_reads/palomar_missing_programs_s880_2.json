@@ -1,0 +1,128 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Palomar College's 11 active programs with no catalog record, the second read of its 2026-2027 curriQunet catalog (catalog 27). The first read (run 52639257898) printed the names of the credit and noncredit programs, and the numbers of the ones nearest to these. This read prints the credit list whole, those entries, the catalog's addenda, and the transfer section's parts. Two entries whose records hold no outcomes answer whether the catalog prints any. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Palomar College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33354",
+   "why": "the credit programs with their numbers and addresses",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32948",
+   "why": "Nursing A.A. (05187)",
+   "cq_view": true,
+   "cq_catalog": 27
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32951",
+   "why": "Nursing A.S. (20796)",
+   "cq_view": true,
+   "cq_catalog": 27
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+   "why": "Automotive Chassis and Drive Lines, the entry nearest to Auto Chassis and Drive Lines (22524, 08927)",
+   "cq_view": true,
+   "cq_catalog": 27
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33520",
+   "why": "Automotive Electricity and Electronics, the entry nearest to Auto Computer Controls and Electronic Tune-Up (22525, 08928)",
+   "cq_view": true,
+   "cq_catalog": 27
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33049",
+   "why": "Water Technology Education, one entry for the degree and the certificate (22549)",
+   "cq_view": true,
+   "cq_catalog": 27
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33444",
+   "why": "California General Education Transfer Curriculum (Cal-GETC), Certificate of Achievement (45034)",
+   "cq_view": true,
+   "cq_catalog": 27
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33389/33389/33389",
+   "why": "Catalog Addenda: programs added, changed or removed after the catalog",
+   "cq_view": true,
+   "cq_catalog": 27
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=33389",
+   "why": "the parts of the addenda",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=32565",
+   "why": "Transfer Information, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&parentId=32537",
+   "why": "Graduation Information, its parts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/WeldingTechnology-AS-CA",
+   "why": "Welding Technology A.S. (05169), whose record holds no outcomes",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical/BasicDanceCertificate-CA",
+   "why": "Basic Dance certificate (40572), whose record holds no outcomes",
+   "capture_view": true
+  }
+ ]
+}

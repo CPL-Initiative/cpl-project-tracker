@@ -1,0 +1,320 @@
+{
+ "batch": "hand_filed_20261229_missing_16",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-16-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52639257898, 52642965300, 52646024547, 52646854765",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 20,
+ "public": 11,
+ "not_public": 9,
+ "refused": [],
+ "with_outcomes": 17,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_16';",
+ "colleges": {
+  "college_of_alameda": {
+   "college": "College of Alameda",
+   "records": [
+    {
+     "control_number": "01106",
+     "title": "Business: Accounting",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47273/47411",
+     "outcomes": 0,
+     "sha256": "74b72317083820ce22c20c2f0d7dbd6f57c0e29db8878b27c50dea078e248faa"
+    },
+    {
+     "control_number": "01109",
+     "title": "Apparel Design & Merchandising",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "places_none_of_list"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47566",
+     "outcomes": 4,
+     "sha256": "9c89a722c7a7e9e792133d5d231b32aedeb9de31f1270ac6bf32a994e752ba99"
+    },
+    {
+     "control_number": "01111",
+     "title": "CIS: Computer Information Systems",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47468",
+     "outcomes": 0,
+     "sha256": "a10260c1ac78eb7c04f1b4cf0630adf34711fa35b227ccb14fd58e6900982976"
+    },
+    {
+     "control_number": "09013",
+     "title": "Automotive Electronics Specialist",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47376",
+     "outcomes": 4,
+     "sha256": "5dda71714bb5d9a362030a684401e9ca029d78ddc1080f89f552d6c946a7fccf"
+    },
+    {
+     "control_number": "19826",
+     "title": "CIS: Computer Information Systems",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47469",
+     "outcomes": 4,
+     "sha256": "71cb0fbf593b51e85e62f1c91769b01eec9a19ecb8eba946408567e04d3c5847"
+    },
+    {
+     "control_number": "19838",
+     "title": "Apparel Design & Merchandising",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47565",
+     "outcomes": 4,
+     "sha256": "6f07701c3a5777905de553ea2b56db552ccbb909be87b522f417c18d94d8ea28"
+    },
+    {
+     "control_number": "19841",
+     "title": "Business: Accounting",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47273/47412",
+     "outcomes": 0,
+     "sha256": "ce636337506bc8ec90420dc45292c865efecc5bfeb7fdfeca632aef0c932143d"
+    },
+    {
+     "control_number": "40310",
+     "title": "ESOL High Intermediate",
+     "award": "Noncredit program",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "course_added",
+      "places_none_of_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
+     "outcomes": 1,
+     "sha256": "2e651bce52809f1efef7a05c39871c60d25a6dd789a4f04eb506ad53be9105b7"
+    },
+    {
+     "control_number": "40873",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47359/47228",
+     "outcomes": 3,
+     "sha256": "1335a900e21cbd819254630554ee973b6e911ba5690daad8a45adfcce292ca24"
+    },
+    {
+     "control_number": "41485",
+     "title": "Anthropology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47237/51428",
+     "outcomes": 3,
+     "sha256": "daff04b62b0b5a9f84db10bdbd204ebb826a0798589c44588a7a244f49112005"
+    },
+    {
+     "control_number": "43962",
+     "title": "Making with the Laser Cutter",
+     "award": "Noncredit program",
+     "confidence": 85,
+     "public": true,
+     "flags": [],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47369/47503",
+     "outcomes": 1,
+     "sha256": "18c77e643bc79c1a84e0c855a76cde8840d182fd2cdf7297a0f9953a93c921c2"
+    },
+    {
+     "control_number": "46531",
+     "title": "Liberal Arts Emphasis in Science, Technology, Engineering and Mathematics (STEM)",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "units_dont_add_up"
+     ],
+     "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47539/47699",
+     "outcomes": 3,
+     "sha256": "c505f849d464749a6eb73e6f5b087299205e5d5ea58804fb29128c00ef669a1a"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of Alameda\" -f only=01106,01109,01111,09013,19826,19838,19841,40310,40873,41485,43962,46531"
+  },
+  "palomar": {
+   "college": "Palomar College",
+   "records": [
+    {
+     "control_number": "05187",
+     "title": "Associate in Arts in Nursing",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32948",
+     "outcomes": 9,
+     "sha256": "9e267b7f8f17f9e3c86aac6c6612ca16e83133bf601a1ff00bdf7e16b382ab4e"
+    },
+    {
+     "control_number": "08927",
+     "title": "Auto Chassis and Drive Lines",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+     "outcomes": 3,
+     "sha256": "e105cf35d52dc600c9bee1bd90c12af4bc076a74557ab554f9fbc171013ce328"
+    },
+    {
+     "control_number": "20796",
+     "title": "Associate in Science in Nursing",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/32951",
+     "outcomes": 9,
+     "sha256": "714c2349adfc802aa53ef1dd713cfaaa1691bb81b35dd194291bd44ddee898ef"
+    },
+    {
+     "control_number": "22524",
+     "title": "Auto Chassis and Drive Lines",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+     "outcomes": 3,
+     "sha256": "cb827fb44161a17716f69bbdd0ba421ce54241cba7c4a9b59ea25b905e3e3c5f"
+    },
+    {
+     "control_number": "22525",
+     "title": "Auto Computer Controls and Electronic Tune-Up",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33520",
+     "outcomes": 3,
+     "sha256": "e54ed587d488f50da1be1a6cef61ea0bab1577783ff230bfb8fa4021d55ae32d"
+    },
+    {
+     "control_number": "22549",
+     "title": "Water Technology Education",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33049",
+     "outcomes": 7,
+     "sha256": "056d8b326065a1ecc1012ee99a68703855dad0167f89ba7a0f9f769790d1b612"
+    },
+    {
+     "control_number": "45034",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33444",
+     "outcomes": 3,
+     "sha256": "7cbb8967163e6130ca14e4ee697be631f1978d1f2cb994200746d9afd7d96acf"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Palomar College\" -f only=05187,08927,20796,22524,22525,22549,45034"
+  },
+  "san_diego_city": {
+   "college": "San Diego City College",
+   "records": [
+    {
+     "control_number": "44738",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15605/15979",
+     "outcomes": 7,
+     "sha256": "590e55af339c6517f11ddafb5974aa831f73a689de579ffd7cba96326cb290e6"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"San Diego City College\" -f only=44738"
+  }
+ },
+ "at_or_over_public_line": 11,
+ "held_from_public_by_flag": 0
+}

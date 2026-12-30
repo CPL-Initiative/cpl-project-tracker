@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-30T01:17:18Z",
+  "written_at": "2026-12-30T04:41:30Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
-    "title": "The catalog records already read, loaded one college at a time",
-    "text": "A refresh that writes only what changed comes first. Then the records read at the next colleges load, and the records that showed another program are read again."
+    "title": "The next catalog records, one college at a time",
+    "text": "The records read at Alameda, Palomar and San Diego City load next. Then come five more colleges and a second look at records whose page belongs to another program."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,18 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-30T04:39:00Z",
+      "text": "22 programs at Cerro Coso, Santa Ana, Hartnell and Laney gained a catalog record and show their CPL figures (PR 5819)."
+    },
+    {
+      "at": "2026-12-30T03:26:00Z",
+      "text": "Every program record shows its CPL figures. The refresh now writes only the programs that changed (PR 5821)."
+    },
+    {
+      "at": "2026-12-30T02:44:00Z",
+      "text": "80 programs at nine colleges gained a catalog record, and 47 records that had shown another program were read again (PRs 5796, 5808 and 5817)."
+    },
     {
       "at": "2026-12-30T00:50:00Z",
       "text": "CPL Pathways answers a credential named with a college: what it earns there, or what it could earn and which colleges award it (PR 5815)."
