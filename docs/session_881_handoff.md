@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 768 (Dec 30, 11:09Z)
+
+- **The ninth record test of #5855 passes** (`catalog_check_round_test.py`: 76 checks, 0 failed), so its text is true.
+- **Our course list is a MAP export:** the sheet inside `kb/reference/coci_course_list.xlsx` is named *20260521 Course List from MAP C…*, 12 columns (College, CourseControlNumber, Subject, Course_Number, CourseTitle, UnitValue, CreditType, Non_Credit_Category, TopCode, CIDNumber, CatalogDescription, CommonCourseNumber), 141,738 rows. About 40 scripts read that one file, so a fresh export of the same shape reaches all of them, and an additions file would not. **Asked Sam in this block's minute:** a fresh course list from MAP in the same columns (a person exports it). **The default if none comes:** the plan of block 767 with the July file, written into a new copy of the list so every reader sees the rows.
+
 ## NEWEST STATE, 767 (Dec 30, 11:08Z)
 
 - **The missing courses can come from the July file we hold** (`$S/nocard/july.py`): it prints a title, a TOP code, a status and a credit class for every one of the 5,067 control numbers. Of the 3,557 with no course of ours under the same code, **3,100 are active**: 220 carry a common course number in their code, 762 have a title that stands on exactly one of our cards, 292 on several, 2,046 on none. (The first two groups can overlap.)
