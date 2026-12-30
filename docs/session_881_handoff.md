@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 678 (Dec 30, 02:44Z)
+
+- **Round 15 is live: 36 of 36** (batch `hand_filed_20261229_missing_15`; runs 52664505422, 52664712454, 52664872616, 52665030396) **and Golden West 18419** (52664348571). **20,511 program records at 02:44:10Z,** 87 of them with no figures yet (they show after the display step), the database at rest.
+- **Next: the whole display step now, not after rounds 14 and 16:** its first fill is a one-time cost, the evening is quiet, and a later run writes only the new ones. **First let *Commons data on main* end** (52658835389, rebuilding since 02:14Z; one waits behind it). The command: `gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/workflows/program-requirements-college.yml/dispatches -f ref=main -f "inputs[step]=display" -f "inputs[extract]=0"`. A good log is in block 665 (about 157 to write, 22 missing).
+- #5827 is in conflict since #5808 merged, as expected: its helper joins `main` after #5819.
+
 ## NEWEST STATE, 677 (Dec 30, 02:38Z)
 
 - **Alert #5828, *Commons data on main* failed once, and the cause is mine:** its rebuild ended well, but its push lost five times (02:13:54Z, run 52655711782) because each reread commits a receipt to `main` a minute apart. Nothing is lost: the next run (52658835389, rebuilding since 02:14Z) does the same work, and one more waits behind it. The alert closes by itself on the next green run. **For the next batches: no reread or load while that job is about to push; a wave of many small runs goes in one stretch, then a pause.**
