@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 864 (Dec 30, 18:11Z): THE NAMES AND BARS MERGED; THE WALL AND THE ADMIN CARD ARE #5883
+
+- **#5882 merged 18:10Z.** The site build of 2db74d8e9 carries it; a background job (`$S/front_check/live_names.sh`) waits for it and walks the live page. Then one line to Sam.
+- **#5883** (the wall and the Admin card; branch `claude/front-highlights-admin-s880`, head b4229e3b67, `main` merged in, 158 + 218 + 71 + 30 checks pass): ready, low risk, merges on green. Then the live look, one line.
+- **Helper 1** was told at 18:10Z to move `claude/front-bars-nested-s880` onto `main` and push; no pull request until I have looked at its new picture (blue sky kept, lit mountain colors). It joins `main` once more after #5883.
+- Then `python3 cp21_fill_front.py 5883 …` and the close.
+
 ## NEWEST STATE, 863 (Dec 30, 18:08Z): THE NESTED BARS DRAW; PICTURES OF THE WALL AND THE CARD SENT
 
 - **Sent to Sam:** the wall and the Admin card (two pictures), and the plan for the nested bars and the names' size. Told: order of going live is names (#5882), then the wall and the card, then nested bars with a picture first.
