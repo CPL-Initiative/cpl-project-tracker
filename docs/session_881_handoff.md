@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 650 (Dec 30, 01:15Z)
+
+- **Sierra's service is live** (deploy job green, about 01:14Z; run 52652477508, its smoke job still running). One question asked of the live service: *i have a post cert and I want to go to fresno city college* (run 52652819693, job 162941977591): read its log after `=== SIERRA ===`; it should agree with the page (no credit at Fresno City yet, 37 colleges award it, nine courses it could earn).
+- **#5816 merged** (Sierra's *Try again*); a live look at it and at #5818 is owed, then one line to Sam.
+- **[#5823](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5823)** (low-risk, ready, worktree `synth`): the page names a silent database, *I can't reach COBI's records right now. Give it a few minutes.* Its 42 page tests run here (`$S/check/wait_503.log`).
+- **`$S/cp17.py` is written** (copy in `docs/session_881_files/cp17.py`): run it from a fresh branch off `origin/main` with `HH:MM "h:mm PM" "<open pull requests>"` once #5808, #5817 and #5822 have merged or at the latest at 01:45Z; then the headline (`$S/cp13_h.sql`, `$S/cp13_v.sql`), `--stamp`, the docs lint, the index.
+
 ## NEWEST STATE, 649 (Dec 30, 01:13Z)
 
 - **Sierra's service is being deployed** (run 52652477508, started 01:12:42Z). Then: one live question with `sierra-ask.yml`, the smoke run's result (up to 35 answers), one line to Sam.
