@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 854 (Dec 30, 16:22Z): SAM'S FOUR ASKS ARE ALL DONE
+
+- **The count call is LIVE:** deployed from 6bcb22cc19, run 52788436036 ended 16:22:16Z, the quick test passed. Told to Sam. The deploy command was used an eighth time.
+- **All four asks of 7:04 and 7:06 AM PT are done and told:** the 15 links, the six titles, the count call, the 37 subjects. Left before the close: Sam's front page (two helpers), #5872's merge and write, #5879.
+
 ## NEWEST STATE, 853 (Dec 30, 16:22Z): COBIx CLEARED THE OUTCOMES, ROUND 6
 
 - **The 37 and the program pages are TOLD to Sam** (16:13Z). **#5879** (the receipt file): `test` green, its Ready line posted, waits for COBIx.
