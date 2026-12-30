@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 826 (Dec 30, 14:26Z)
+
+- **#5861 is merged (14:25Z) as COBIx cleared it, on `a036a16615`:** COBIx read that head (14:22:55Z, *No blockers*) before it saw the draft, so it went through as it stood; it is sound alone. Its display run is 52769595192 (job `br45jlyhc`). Then the live look at San Diego Mesa 05304 and one line to Sam; **round 22's helper may join `main` now, but builds the page file only after the next pull request below is in.**
+- **The completed rule goes into its own pull request:** the three changed files stand uncommitted in worktree `plan`, on top of `a036a16615`; branch to make: `claude/common-number-carries-its-cid-s880` from `main`. Job `bdwo2fbth` still runs its tests (`tests/course_id_route_test.py` was cut at 260 s under load: run it alone).
+- **#5867 is Sierra's follow-up** (head `71ec610049`, high risk, ready; job for its Ready line runs). After the merge: the exact deploy command, the question once live, read whole, one line to Sam.
+- The quick test after the 14:10Z deploy: all modes right, one warning (7c, Chaffey).
+- Step 2's `check_generated.sh` is done (`$S/engl/step2_gen.log`): look at its last lines.
+
 ## NEWEST STATE, 825 (Dec 30, 14:21Z)
 
 - **Sierra's follow-up is checked:** eight guards taken out of a copy each turn a check red (`$S/mut/sierra3/mut.py`), 101 of 101 unchanged, esbuild parses `index.ts` (`$S/ts`). The 65 files that read the function run now (job `bl7z95vmd`, logs `$S/engl/sierra2_js.log`, `sierra2_py.log`). **Then open its pull request:** text `$S/posts/pr_oneprec.md`, title *Sierra: one place for the credit already on record, and its sentence beside the question*, head `claude/sierra-one-precedent-s880` (`da47170380`), draft false, then `ready2.sh`.
