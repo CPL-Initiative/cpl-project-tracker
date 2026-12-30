@@ -1,0 +1,44 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-30_s881_outcome_statements.sql: each unique outcome statement once, with the courses or programs that use it.",
+ "migration": "kb/migrations/2026-12-30_s881_outcome_statements.sql",
+ "schedule": "kb/migrations/2026-12-30_s881_outcome_statements_schedule.sql",
+ "rollback": [
+  "kb/migrations/2026-12-30_s881_outcome_statements_rollback.sql"
+ ],
+ "table": "public.outcome_statements (new; no existing table is written)",
+ "ruling": "r-slo-plo-lists-no-curated-status-one-row-each-sam-2026-12-30: \"we will list the unique slo only once, even when it's repeated at other colleges\"",
+ "how_each_applies": {
+  "migration": "supabase-migrate.yml from kb/migrations/.apply",
+  "schedule": "the connector's apply_migration, after the migration: cron.job belongs to supabase_admin, so the runner refuses a write to it, as for 2026-12-09_sierra_chat_retention.sql"
+ },
+ "read_live": {
+  "on": "2026-12-30",
+  "slo": {
+   "unique_statements": 244193,
+   "in_two_or_more_courses": 30573,
+   "at_two_or_more_colleges": 9679
+  },
+  "plo": {
+   "unique_statements": 48619,
+   "in_two_or_more_programs": 14409
+  },
+  "database_mb": 1582,
+  "note": "They move with each load. The file counts a course once however many outlines it has, so its count of statements in two or more courses may read lower."
+ },
+ "tried_on": {
+  "what": "A private PostgreSQL 16 with made-up rows of about the live size: 91,000 courses and 19,500 programs, 229,790 unique statements, on a machine others were using",
+  "first_fill_seconds": 44,
+  "refresh_with_nothing_new_seconds": 19,
+  "rows_written_by_that_refresh": 0,
+  "size_mb": 207,
+  "size_mb_expected_live": "about 260, at 293,000 statements",
+  "read_ms": {
+   "first_page": 0.2,
+   "count_of_the_list": 29,
+   "find_with_count": 36,
+   "find_one_letter_with_count": 109
+  }
+ },
+ "check_after": "select json_object_agg(kind, j) from (select kind, json_build_object('statements', count(*), 'in_two_or_more', count(*) filter (where used_in > 1), 'at_two_or_more_colleges', count(*) filter (where colleges > 1), 'ids_short', count(*) filter (where jsonb_array_length(used_ids) <> used_in)) j from public.outcome_statements group by kind) x",
+ "applied": null
+}

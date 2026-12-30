@@ -2617,6 +2617,7 @@
     document.body.appendChild(tip);
     if (!state.tip.lines) return;
     /* A list of names is long and its column stands at the right, so it is kept inside the window: above its number where it would not fit below. */
+    tip.style.left = "12px";   /* measured at the width it can have, not the width its number leaves it */
     tip.style.left = Math.max(12, Math.min(state.tip.x, window.innerWidth - tip.offsetWidth - 12)) + "px";
     if (state.tip.y + tip.offsetHeight > window.innerHeight) tip.style.top = Math.max(12, state.tip.top - tip.offsetHeight - 6) + "px";
   }
