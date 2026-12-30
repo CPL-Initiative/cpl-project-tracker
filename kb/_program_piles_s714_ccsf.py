@@ -465,6 +465,13 @@ OPTION_PARTS_HELD = {
     # alone: its file names no course for the program (no_state_course_list). tests/missing_records_s880p_test.py holds the
     # lists and the totals to the page.
     ("Santa Ana College", "04264"): "none",
+    # S880: Solano's degree in Water and Wastewater Technology. The page prints 'REQUIRED CORE COURSES' (18 units), 'Two
+    # courses from Specialty Courses' (4-5), 'Select Option 1, 2 or 3' (3-9) and 'Required Major Total Units' (25-32). OPTION 1
+    # is one course of 4 units, OPTION 2 one of 4 with 'One course from List A' (4 or 5), OPTION 3 one of 3. OPTION 2 read as
+    # one is 8 to 9, so the options are the printed 3-9 and the sum is the printed 25-32; read apart, the sum is 25 to 28. The
+    # verdict is none for the state's list alone: its file names no course for the program (no_state_course_list).
+    # tests/missing_records_s880s_test.py holds the lists and the totals to the page.
+    ("Solano Community College", "06530"): "none",
 }
 
 

@@ -1,0 +1,646 @@
+{
+ "college": "Grossmont College",
+ "control_number": "08786",
+ "shape": "degree",
+ "title": "Creative Writing",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 46,
+   "codes": [
+    "ENGL126",
+    "ENGL130",
+    "ENGL131",
+    "ENGL132",
+    "ENGL133",
+    "ENGL134",
+    "ENGL135",
+    "ENGL136",
+    "ENGL137",
+    "ENGL140",
+    "ENGL141",
+    "ENGL142",
+    "ENGL143",
+    "ENGL145",
+    "ENGL146",
+    "ENGL147",
+    "ENGL148",
+    "ENGL160",
+    "ENGL161",
+    "ENGL162",
+    "ENGL163",
+    "ENGL175",
+    "ENGL176",
+    "ENGL177",
+    "ENGL178",
+    "ENGL215",
+    "ENGL221",
+    "ENGL222",
+    "ENGL231",
+    "ENGL232",
+    "ENGL236",
+    "ENGL237",
+    "ENGL238",
+    "ENGLC1000",
+    "ENGLC1001",
+    "ENGLC1002",
+    "ESL122",
+    "ETHN236",
+    "ETHN237",
+    "ETHN238",
+    "HIST100",
+    "HIST101",
+    "HIST105",
+    "HIST106",
+    "HUM120",
+    "HUM170"
+   ],
+   "flagged": [
+    "ENGL126",
+    "ENGL130",
+    "ENGL131",
+    "ENGL132",
+    "ENGL133",
+    "ENGL134",
+    "ENGL135",
+    "ENGL136",
+    "ENGL137",
+    "ENGL140",
+    "ENGL141",
+    "ENGL142",
+    "ENGL143",
+    "ENGL145",
+    "ENGL146",
+    "ENGL147",
+    "ENGL148",
+    "ENGL160",
+    "ENGL161",
+    "ENGL162",
+    "ENGL163",
+    "ENGL175",
+    "ENGL176",
+    "ENGL177",
+    "ENGL178",
+    "ENGL215",
+    "ENGL221",
+    "ENGL222",
+    "ENGL231",
+    "ENGL232",
+    "ENGL236",
+    "ENGL237",
+    "ENGL238",
+    "ENGLC1000",
+    "ENGLC1001",
+    "ENGLC1002",
+    "ESL122",
+    "ETHN236",
+    "ETHN237",
+    "ETHN238",
+    "HIST100",
+    "HIST101",
+    "HIST105",
+    "HIST106",
+    "HUM120",
+    "HUM170"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    31.0,
+    33.0
+   ],
+   "stated": [
+    31.0,
+    33.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 24,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Creative Writing Area of Emphasis",
+   "measure": "units",
+   "total_units": {
+    "min": 31,
+    "max": 33
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Read a variety of genres and texts critically.",
+    "Write persuasively in a variety of genres and contexts.",
+    "Investigate ideas effectively through sound research and writing techniques.",
+    "Demonstrate an understanding of diverse cultural perspectives."
+   ],
+   "careers": [
+    "teaching",
+    "writing",
+    "editing",
+    "journalism",
+    "advertising",
+    "public relations",
+    "law",
+    "insurance",
+    "communications",
+    "film and video work",
+    "politics",
+    "business",
+    "medicine",
+    "Advertising Manager",
+    "Announcer (Radio and TV)",
+    "Clergy Member",
+    "College English Professor",
+    "Fiction/Nonfiction Writer",
+    "Foreign Service Officer",
+    "Freelance Writer",
+    "Fund Raiser",
+    "Media Planner",
+    "Reporter",
+    "Researcher"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Core Curriculum",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ENGL-C1000",
+      "units": 4,
+      "units_max": 6,
+      "alternatives": [
+       {
+        "code": "ESL-122",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-C1002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select two of the following:",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ENGL-221",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-222",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-231",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-232",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGL-215",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-236",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHN-236",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-237",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHN-237",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-238",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHN-238",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "HIST-100",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST-101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST-105",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST-106",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM-120",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM-170",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select six (6) additional units from the following:",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ENGL-130",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-131",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-132",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-133",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-134",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-135",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-136",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-137",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-140",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-141",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-142",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-143",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-145",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-146",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-147",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-148",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-160",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-161",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-162",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-163",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-175",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-176",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-177",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL-178",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page is 'English Associate in Arts and Certificate of Achievement', and 'Creative Writing Area of Emphasis' stands under the major's lists. The state lists it as a program of its own, 'Creative Writing'.",
+   "The page prints no one total: 'Total Units' 25-27 for the major and 'Total Units' 6 for the emphasis, which the total here adds.",
+   "4-6 units stand beside ENGL-C1000 on the row it shares with ESL-122, which has no figure of its own.",
+   "The outcomes and the careers are printed once for the page, and this program shares them.",
+   "The state gives this degree 6 units, the emphasis alone. 'Plus General Education and Elective Requirements' ends the list and names no general education pattern and no total for the degree."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 85,
+  "match_why": "a close title, 'Creative Writing Area of Emphasis' of the English A.A.; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "5c5d3074c4ff8c027fb50c776e9b39d6e1be474308b83009869849dd1ba0e8db",
+  "parser_notes": [
+   "five lists of courses"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

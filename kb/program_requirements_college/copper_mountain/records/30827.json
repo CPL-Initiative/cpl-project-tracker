@@ -1,0 +1,558 @@
+{
+ "college": "Copper Mountain College",
+ "control_number": "30827",
+ "shape": "adt",
+ "title": "Sociology",
+ "award": "A.A- T Degree",
+ "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=118",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 11,
+   "listed": 22,
+   "share": 0.5,
+   "missing": [
+    "ANTH1",
+    "CJ1",
+    "ECON1",
+    "ECON2",
+    "GEOG1",
+    "PS2",
+    "PS4",
+    "SOC1",
+    "SOC10",
+    "SOC14",
+    "SOC3"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 25,
+   "codes": [
+    "ANTH3",
+    "CDEVC1000",
+    "CJ32",
+    "COMM15",
+    "ECONC2001",
+    "ECONC2002",
+    "EGSJ20",
+    "EGSJ30",
+    "ENV1",
+    "GEOG7",
+    "HIST19",
+    "PHIL10",
+    "PHIL12",
+    "PHIL14",
+    "POLS2",
+    "POLS4",
+    "PSYC10",
+    "PSYC12",
+    "PSYC5",
+    "SOCI10",
+    "SOCI14",
+    "SOCI3",
+    "SOCIC1000",
+    "STATC1000",
+    "SW15"
+   ],
+   "flagged": [
+    "ANTH3",
+    "CDEVC1000",
+    "CJ32",
+    "COMM15",
+    "ECONC2001",
+    "ECONC2002",
+    "EGSJ20",
+    "EGSJ30",
+    "ENV1",
+    "GEOG7",
+    "HIST19",
+    "PHIL10",
+    "PHIL12",
+    "PHIL14",
+    "POLS2",
+    "POLS4",
+    "PSYC10",
+    "PSYC12",
+    "PSYC5",
+    "SOCI10",
+    "SOCI14",
+    "SOCI3",
+    "SOCIC1000",
+    "STATC1000",
+    "SW15"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    20.0
+   ],
+   "stated": [
+    19.0,
+    21.0
+   ],
+   "against": "program",
+   "why": [],
+   "short_high": true,
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     53.0,
+     54.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "fill": [
+     6.0,
+     7.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Associate in Arts in SOCIOLOGY for transfer",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 21
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Evaluate the key theoretical, methodological, and public-policy debates within sociology and politics of the United States. (Institutional Learning Outcomes: Critical Thinking and Personal Development.)",
+    "Apply sociological theory to explain social outcomes. (Institutional Learning Outcomes: Communication and Critical Thinking.)",
+    "Articulate how social forces shape the lives of students, their family, and friends. (Institutional Learning Outcomes: Communication, Critical Thinking, Ethics, and Personal Development.)",
+    "Locate, critique, and present evidence to compose written and oral scholarly material. (Institutional Learning Outcomes: Critical Thinking, Communication, and Information Competency.)",
+    "Utilize critical thinking to synthesize and evaluate sociological concepts. (Institutional Learning Outcomes: Critical Thinking.)"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 10,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "SOCI C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCI 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOCI 003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "STAT C1000",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List A - Select 2 courses",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 7
+    },
+    "courses": [
+     {
+      "code": "PSYC 005",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SOCI 010",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCI 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOCI 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List B - Select 1 course",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ANTH 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ANTH 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CDEV C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CJ 032",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMM 015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON C2001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON C2002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EGSJ 020",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EGSJ 030",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENV 001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GEOG 007",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST 019",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST C1001",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HIST C1002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHIL 010",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 014",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS 002",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 004",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC C1000",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 003",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 012",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SW 015",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "SOC001",
+    "why": "the page prints it as SOCI C1000, whose own description says 'Formerly known as SOC 001'"
+   },
+   {
+    "code": "SOC010",
+    "why": "the page prints it as SOCI 010, whose own description says 'Formerly known as SOC 010'"
+   },
+   {
+    "code": "PS002",
+    "why": "the page prints it as POLS 002, whose own description says 'Formerly known as PS 002'"
+   },
+   {
+    "code": "SOC003",
+    "why": "the page prints it as SOCI 003, whose own description says 'Formerly known as SOC 003'"
+   },
+   {
+    "code": "SOC014",
+    "why": "the page prints it as SOCI 014, whose own description says 'Formerly known as SOC 014'"
+   },
+   {
+    "code": "ECON001",
+    "why": "the page prints it as ECON C2002, whose own description says 'Formerly known as ECON 001'"
+   },
+   {
+    "code": "CJ001",
+    "why": "not on the page"
+   },
+   {
+    "code": "ECON002",
+    "why": "the page prints it as ECON C2001, whose own description says 'Formerly known as ECON 002'"
+   },
+   {
+    "code": "GEOG001",
+    "why": "not on the page"
+   },
+   {
+    "code": "PS004",
+    "why": "the page prints it as POLS 004, whose own description says 'Formerly known as PS 004'"
+   },
+   {
+    "code": "ANTH001",
+    "why": "not on the page"
+   }
+  ],
+  "notes": [
+   "The page prints the program's name at its foot, under the course lists: 'Associate in Arts in SOCIOLOGY for transfer'.",
+   "The page prints no one figure for the major: 'Required Courses' 10 and 'Restricted Electives' 9-11, which the total here adds. The two lists of electives print 6-7 and 3 units, so 11 is more than they come to.",
+   "The two lists of electives print no units beside a course. Of PSYC 010 and SOCI 010 the page says '(not both)'.",
+   "'MINIMUM TRANSFERABLE UNITS' 60 is the degree's total, and 'Transferable elective units as needed.' fills it."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=118",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.-T); 11 of the 22 courses the state lists, and 8 more under the codes they have now",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "dc564d827cc5d9ad82fd3ceeb64bfce7bd7d46bf56d63e68a3b04598ecad38d6",
+  "parser_notes": [
+   "3 lists, 36 courses, PDF p.118"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (22 listed)"
+ }
+}
