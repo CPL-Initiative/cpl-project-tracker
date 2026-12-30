@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 639 (Dec 30, 01:00Z)
+
+- **#5820 (Sierra's service) and #5808 (round 15) are marked ready.** Two jobs of mine wait for each head's `test` and then post *Ready for COBIx review* (`$S/ready_when_green.sh`). Her 55 service tests pass (55 of 55). I read four of round 15's lower records against their pages and notes (Allan Hancock 07181 and 10151, Irvine Valley 10280 and 20845) and Riverside City 44001 and Cerritos 02229: each names the page it stands on and says what it leaves out.
+- **Next:** the 11 list tests' result, then #5818 ready; Sierra's exhibit search v2 (why it takes 5 seconds); the other helpers' reports (#5817, #5819, round 16, the display step).
+
 ## NEWEST STATE, 638 (Dec 30, 00:59Z)
 
 - **Sierra's service is [#5820](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5820), draft, head `d85b06767e269fab320951f06a60cccbeb7ad3b6`** (high-risk). Seven guards each turn a test red (`$S/check/mut_svc.py`); 54 of her 55 service tests had passed at 00:59Z, none failed (log `$S/check/svc_tests.log`). **Then:** put the result in its text (`$S/posts/pr_svc.md`, the line *see below before this leaves draft*), mark it ready, `bash $S/ready_when_green.sh 5820 <sha>` in the background, COBIx, the deploy with the allowed command, one live question.
