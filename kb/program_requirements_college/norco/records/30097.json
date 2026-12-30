@@ -1,0 +1,321 @@
+{
+ "college": "Norco College",
+ "control_number": "30097",
+ "shape": "degree",
+ "title": "Construction Technology",
+ "award": "A.S. Degree",
+ "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 17,
+   "codes": [
+    "CON200",
+    "CON60",
+    "CON61",
+    "CON62",
+    "CON63A",
+    "CON63B",
+    "CON63C",
+    "CON63D",
+    "CON64",
+    "CON65",
+    "CON66",
+    "CON67",
+    "CON68",
+    "CON70",
+    "CON71",
+    "CON72",
+    "CON73"
+   ],
+   "flagged": [
+    "CON200",
+    "CON60",
+    "CON61",
+    "CON62",
+    "CON63A",
+    "CON63B",
+    "CON63C",
+    "CON63D",
+    "CON64",
+    "CON65",
+    "CON66",
+    "CON67",
+    "CON68",
+    "CON70",
+    "CON71",
+    "CON72",
+    "CON73"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Construction Technology - Associate of Science Degree and Certificate of Achievement - NAS532/C/NCE532",
+   "measure": "units",
+   "total_units": {
+    "min": 30,
+    "max": 30
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Graduates will be able to identify and describe the materials and methods currently being employed in today’s construction industry.",
+    "Graduates will be able to interpret the major construction codes currently adopted by the state, county, and city which regulate construction installations.",
+    "Graduates will be able to evaluate the basic concepts of engineering and soil design as they relate to structures.",
+    "In addition to achieving the program learning outcomes for the construction technology certificate program, students who complete the Associate of Science Degree in Construction Technology will demonstrate proficiency in general education student learning outcomes and proficiency in subject matter student learning outcomes."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "CON-63A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-64",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-65",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-66",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-67",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-68",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-70",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-71",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-72",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Electives. Take 6 units",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "CON-60",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-61",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-62",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-63B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-63C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-63D",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-73",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CON-200",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The entry prints the associate degree and the certificate together, with one list of courses and one list of outcomes.",
+   "The last outcome speaks of students who complete the degree."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_19",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+  "retrieved": "2026-12-29 22:43-22:56 PT",
+  "match_confidence": 95,
+  "match_why": "the entry's heading names both awards, 'Construction Technology - Associate of Science Degree and Certificate of Achievement - NAS532/C/NCE532'; the title and the 30 units are the state's; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-19-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52696876345, 52699690566, 52701116896, 52701527566, 52702033382, 52702331237",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "97c64072d43ffaec60e820ed7120cf586d76f0a1b7e4a39851250720c6246224",
+  "parser_notes": [
+   "2 lists, 17 course rows, entry 5162"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

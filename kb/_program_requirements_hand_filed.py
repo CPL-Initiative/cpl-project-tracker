@@ -122,6 +122,10 @@ River and College of the Sequoias that had no record and that their 2026-27 cata
 Crafton Hills print none of their ten. Two programs that MiraCosta's catalog prints stand beside the batch, since the loader left
 them out then (HELD_3 below). All 50 carry their verdict in kb/reference/programs/catalog_check_round_s880t_2026-12-30.json, and
 tests/missing_records_s880t_test.py reads the records again, word for word.
+THE BATCH MISSING_19 (S880, the same ask at five more colleges). It holds the programs of Cosumnes River, Long Beach City, Mission,
+Norco and San Diego Miramar (9 each) that had no record and that their 2026-27 catalogs print; Long Beach City's 11314 holds the
+record another batch filed. All 45 carry their verdict in kb/reference/programs/catalog_check_round_s880u_2026-12-30.json, and
+tests/missing_records_s880u_test.py reads the records again, word for word.
 
 THE BATCH HELD_3 (S880, 2026-12-30). Three programs of these rounds were printed and read, and the loader's own rules left them out. Two
 records waited in held_for_person/ and are filed here: Hartnell's Respiratory Care Practitioner (31590, round s880p), whose tab has the
@@ -226,6 +230,9 @@ MISSING_17 = "hand_filed_20261230_missing_17"
 # The ones of MiraCosta's, Feather River's and College of the Sequoias's 10 missing programs each whose current catalog prints them; the
 # catalogs of East Los Angeles and Crafton Hills print none of their 10 (S880).
 MISSING_18 = "hand_filed_20261230_missing_18"
+# The ones of Cosumnes River's, Long Beach City's, Mission's, Norco's and San Diego Miramar's 9 missing programs each whose current
+# catalog prints them (S880).
+MISSING_19 = "hand_filed_20261230_missing_19"
 # Hartnell's 31590 and MiraCosta's 15183: printed and read by two of these rounds, and left out by the loader's rules until those told a
 # program's own section or tab from another's (S880).
 HELD_3 = "hand_filed_20261230_held_3"

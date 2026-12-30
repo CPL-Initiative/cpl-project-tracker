@@ -35,6 +35,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       Yuba (10 each); the words of its records: tests/missing_records_s880s_test.py
   kb/reference/programs/catalog_check_round_s880t_2026-12-30.json   MiraCosta, Feather River, East Los Angeles, Crafton Hills and
       College of the Sequoias (10 each); the words of its records: tests/missing_records_s880t_test.py
+  kb/reference/programs/catalog_check_round_s880u_2026-12-30.json   Cosumnes River, Long Beach City, Mission, Norco and San Diego
+      Miramar (9 each); the words of its records: tests/missing_records_s880u_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -149,6 +151,11 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "east_los_angeles": re.compile(r"table of its state-approved programs \(PDF pp\.18-27, \d+ rows\)"),
     "crafton_hills": re.compile(r"site map names \d+ credit programs"),
     "college_of_the_sequoias": re.compile(r"list of \d+ degrees and certificates"),
+    "cosumnes_river": re.compile(r"list of \d+ degrees and certificates \(PDF pp\.\d"),
+    "long_beach_city": re.compile(r"alphabetical list of \d+ awards"),
+    "mission": re.compile(r"list of \d+ awards"),
+    "norco": re.compile(r"list of \d+ programs"),
+    "san_diego_miramar": re.compile(r"list of \d+ programs"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -277,6 +284,7 @@ def problems(d):
 # ge_patterns, where a round has them: the archived IGETC and CSU-GE certificates the census already counts as patterns.
 # since, where a round has one: a program whose earlier read the round kept, because it held something, and which a later
 # batch gave a record with its courses; its tracked row, and the outcomes and careers that earlier read held.
+# filed_before, where a round has one: a printed program whose record another batch had filed when the round was read, and that batch.
 # placed, where a round has one: a program the loader's own rule left out when the round read it. Its record was filed by the batch HELD_3, once the
 # rule told a program's own section or tab from another's.
 PINS = {
@@ -360,6 +368,11 @@ PINS = {
                      "College of the Sequoias": 10},
         "answers": {"a": 17, "c": 33}, "freed": [], "own_gap": [], "renames": ["17363"], "batch": HF.MISSING_18, "records": 15, "public": 11,
         "placed": [("miracosta", "15183")], "replaced": [("miracosta", "36144"), ("miracosta", "36171")]},
+    "catalog_check_round_s880u_2026-12-30.json": {
+        "colleges": {"Cosumnes River College": 9, "Long Beach City College": 9, "Mission College": 9, "Norco College": 9,
+                     "San Diego Miramar College": 9},
+        "answers": {"a": 28, "c": 17}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_19, "records": 27, "public": 24,
+        "filed_before": {("long_beach_city", "11314"): "reread_20261230_wrong_page_2"}, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -442,14 +455,15 @@ def one_round(name, pin):
                     lambda rows, c=change: pick(rows, kept=True)["kept"]["holds"].update(c))
         spoiled("a kept earlier read with no tracked row", "not on file as the row says",
                 lambda rows: pick(rows, kept=True)["kept"].update(hunt_row="hunt-of-no-one"))
-    # A record filed after the round names its batch: HELD_3 for one the loader's own rule had left out (placed), or the batch that took the
-    # place of an earlier read the round had kept (since). That batch's manifest says what it replaced; the row as it was answers for the
-    # earlier read alone, and is red against the file on disk now.
-    later = {k: r["record"] for k, r in P.items() if r.get("record") and r["record"]["batch"] != pin["batch"]}
-    batches = {**{k: READ_AGAIN.BATCH for k in pin.get("since", {})}, **{k: HF.HELD_3 for k in pin.get("placed", [])}}
-    check({k: rec["batch"] for k, rec in later.items()} == batches
-          and all(rec["confidence"] == record_on_file(*k)["hand_filed"]["confidence"] for k, rec in later.items()),
-          "%d of the records were filed after the round, over an earlier read it had kept or once the loader's own rule let them in: %r" % (len(later), sorted(later)))
+    # A record of another batch than the round's own is one the pins name, with its batch: it was on file when the round was read (filed_before), it
+    # took the place of an earlier read the round had kept (since), or the loader's own rule had left it out (placed, HELD_3). For the second kind
+    # that batch's manifest says what it replaced; the row as it was answers for the earlier read alone, and is red against the file on disk now.
+    elsewhere = {k: r["record"] for k, r in P.items() if r.get("record") and r["record"]["batch"] != pin["batch"]}
+    batches = {**pin.get("filed_before", {}), **{k: READ_AGAIN.BATCH for k in pin.get("since", {})}, **{k: HF.HELD_3 for k in pin.get("placed", [])}}
+    check({k: rec["batch"] for k, rec in elsewhere.items()} == batches
+          and all(rec["confidence"] == record_on_file(*k)["hand_filed"]["confidence"] for k, rec in elsewhere.items()),
+          "%d of the records are of another batch: on file when the round was read, filed over an earlier read it had kept, or let in later by the "
+          "loader's own rule: %r" % (len(elsewhere), sorted(elsewhere)))
     for (slug, cn), (hunt, outcomes, careers) in pin.get("since", {}).items():
         was = READ_AGAIN.replaced(slug, cn)
         holds = {"course_lists": 0, "outcomes": outcomes, "careers": careers}
@@ -540,7 +554,7 @@ def one_round(name, pin):
           % D["totals"]["found_page_empty"])
 
     # ── 5. the batch posts ──
-    posted = batch_posts({k: r for k, r in P.items() if r.get("record") and k not in later}, pin)
+    posted = batch_posts({k: r for k, r in P.items() if r.get("record") and k not in elsewhere}, pin)
     c1, after = census({k[1]: {"checks": v} for k, v in posted.items()})
     check(c1["gap"] == c0["gap"] - len(posted) and not [k for k in posted if [w for w, _ in after.get(k) or [] if w != "collected"]],
           "once loaded, the %d leave the gap and nothing else moves" % len(posted))

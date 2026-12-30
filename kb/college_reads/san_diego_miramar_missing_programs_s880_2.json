@@ -1,0 +1,62 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Diego Miramar College's 9 active programs with no catalog record, the second read of its 2026-2027 curriQunet catalog (catalog 71). The first read (run 52696876345) printed the entries of four of the nine and the catalog's sections. The Cal-GETC certificate (44740) names the pattern in the college catalog, so this read opens the transfer guide that holds it, the academic requirements, the addendum and the page that offers the catalog as a file. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego Miramar College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego Miramar College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/22178/22178/22178",
+   "why": "the catalog's addendum: programs added, changed or removed after the catalog",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/20805/20805",
+   "why": "the transfer guide: the Cal-GETC pattern (44740) and what it says of the CSU General Education pattern (18022)",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=71&parentId=20805",
+   "why": "the parts of the transfer guide",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=71&parentId=20806",
+   "why": "the parts of the academic requirements",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20813/20813/20813",
+   "why": "General Catalog Downloads: whether the college also offers this catalog as one file",
+   "cq_view": true,
+   "cq_catalog": 71
+  }
+ ]
+}

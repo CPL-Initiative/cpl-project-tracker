@@ -121,6 +121,8 @@ UNRUN = {
         "run by tests/catalog_check_round_test.py",
     "missing_records_s880t_test.py":
         "run by tests/catalog_check_round_test.py",
+    "missing_records_s880u_test.py":
+        "run by tests/catalog_check_round_test.py",
     "missing_records_common.py":
         "a helper, not a test: the guards the words test of each missing-records round calls (tests/missing_records_s880f_test.py runs it)",
     "cert_fields_build_test.py":
