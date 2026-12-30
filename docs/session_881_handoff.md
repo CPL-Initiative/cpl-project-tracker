@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 788 (Dec 30, 12:23Z)
+
+- **In hand (mine, worktree `plan`): a printed common course number finds its card by its own number.** Proof live: San Diego Mesa 05304's `STAT C1000` holds `identity: null`, so no *Adopt* chip, while 109 colleges' STAT C1000 sit on that card. Told to Sam in a line (about 1,840 programs, first count).
+  **The design:** `Identity.ids` in `kb/_build_roep_display.py` keeps its order (control number, then college and code) and gains a last step: a code that reads as a live `CCN-ID` id (`STAT C1000`, `STAT C1000H`; never `DANC 1403`) returns that id and the C-ID that most of the card's own members also hold (derived from the members, no new table). An H, E or L form counts only where its own card exists. Then: tests, the count of programs with a new chip before and after, the page file, its own pull request with the `cobix-review` label, one display step after the merge, a live look at Mesa 05304.
+
 ## NEWEST STATE, 787 (Dec 30, 12:22Z)
 
 - **#5857 (checkpoint 20) merged 12:19Z.** Rule 9's count starts again.
