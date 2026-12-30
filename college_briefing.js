@@ -1983,7 +1983,7 @@
         if (!rows) return null;
         if (!rows.length) return [];
         return jgetAll(REST + "/program_record_college_items?college=eq." + encodeURIComponent(rows[0].college)
-          + "&select=program_title,control_number,award,catalog_year,checked,n,kind,text&order=control_number,n");
+          + "&select=program_title,control_number,award,catalog_year,n,kind,text&order=control_number,n");
       })
     ]).then(function (r) {
       state.detail = { rollup: r[0] || [], adopted: r[1] || [], potential: r[2] || [],
@@ -2016,7 +2016,7 @@
       var d = at[key];
       if (!d) {
         d = at[key] = { program: r.program_title || "", award: r.award || "", control_number: key,
-                        catalog_year: r.catalog_year || "", checked: !!r.checked, items: [] };
+                        catalog_year: r.catalog_year || "", items: [] };
         out.push(d);
       }
       d.items.push({ kind: r.kind || "", text: r.text });
@@ -2035,11 +2035,10 @@
       + "different courses. Your curriculum office and articulation officer keep these records, and the MAP "
       + "team will follow up with you on each one.</p>";
     drafts.forEach(function (d) {
-      // Every record is public since Sam's Open Asks Sheet 67 (2026-10-12). Provenance shows only when a person
-      // checked it; an unchecked record carries no not-yet mark (Sam, 2026-11-30, call 3, replacing Sheet 65; S758).
+      // The heading identifies the program and says nothing of who read its record (Sam, 2026-12-30: "we moved away
+      // from defining confirmed programs as human curated and somehow confirmed"). The items' read holds no confidence.
       var meta = [d.award, d.control_number ? "control number " + d.control_number : "",
-                  d.catalog_year ? d.catalog_year + " catalog" : "",
-                  d.checked ? "checked record" : ""].filter(Boolean).join(", ");
+                  d.catalog_year ? d.catalog_year + " catalog" : ""].filter(Boolean).join(", ");
       body += '<h4 class="cb-dr-h">' + esc(d.program) + (meta ? ' <span class="cb-dr-m">(' + esc(meta) + ")</span>" : "") + "</h4>"
         + '<ul class="cb-dr">' + d.items.map(function (i) {
           return "<li>" + (i.kind ? esc(i.kind) + ": " : "") + esc(i.text) + "</li>";

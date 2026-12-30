@@ -519,6 +519,7 @@
     "nc_learning_partners.test.js": 104,
     "nc_learning_partners_ui_pass.test.js": 9,
     "nc_learning_partners_view_address.test.js": 13,
+    "no_confirmed_by_a_person.test.js": 32,
     "noncredit_cip_categories.test.js": 32,
     "our_process.test.js": 23,
     "outcome_read_order.test.js": 26,
