@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them. Moreno Valley College prints Fire Service Leadership and the modular peace officer academy each as a degree and a certificate in one entry; one of each pair had a record and the other gets it here. Its two older general education certificates, CSU General Education and IGETC, are retired for Cal-GETC. American River College's catalog prints Music, Social Science and the Cal-GETC certificate, each with a section of its own. The modular police academy's three courses print as courses of the Regional Public Safety Training Center, and no certificate holds them. Compton College's catalog prints Automotive Technology, Cosmetology and Physical Science as associate degrees, each under its own heading with its outcomes. Of mathematics it prints the newer transfer degree alone, Mathematics 2.0. Reedley College's catalog prints the computer science transfer degree and the Cal-GETC certificate, and neither of the two noncredit programs, Leadership Development and Student Success. The catalog's data holds only the title of the computer science entry; its public page prints the entry whole.",
+ "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them. Moreno Valley College prints Fire Service Leadership and the modular peace officer academy each as a degree and a certificate in one entry; one of each pair had a record and the other gets it here. Its two older general education certificates, CSU General Education and IGETC, are retired for Cal-GETC. American River College's catalog prints Music, Social Science and the Cal-GETC certificate, each with a section of its own. The modular police academy's three courses print as courses of the Regional Public Safety Training Center, and no certificate holds them. Compton College's catalog prints Automotive Technology, Cosmetology and Physical Science as associate degrees, each under its own heading with its outcomes. Of mathematics it prints the newer transfer degree alone, Mathematics 2.0. Reedley College's catalog prints the computer science transfer degree and the Cal-GETC certificate, and neither of the two noncredit programs, Leadership Development and Student Success. The catalog's data holds only the title of the computer science entry; its public page prints the entry whole. The college's Spring 2027 addendum adds neither noncredit program, and prints Cal-GETC again with eight more courses.",
  "colleges": {
   "Coalinga College": {
    "slug": "coalinga",
@@ -67,7 +67,7 @@
    "slug": "reedley",
    "programs": 4,
    "catalog": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3515",
-   "index_read": "the college's 2026-2027 catalog (catalog 23): the menus of its 42 departments with 212 program entries by name, the pages of the three departments whose menus were not read, the pages of the two programs printed, its areas of study, and its certificate, degree and transfer requirements. The college's list of catalogs also names a Spring 2027 addendum (catalog 140), which this round did not read"
+   "index_read": "the college's 2026-2027 catalog (catalog 23): the menus of its 42 departments with 212 program entries by name, the pages of the three departments whose menus were not read, the pages of the two programs printed, its areas of study, and its certificate, degree and transfer requirements. The college's list of catalogs also names a Spring 2027 addendum (catalog 140): its four program entries were read by name, and the one that is on this list, Cal-GETC, whole"
   }
  },
  "reads": [
@@ -565,6 +565,42 @@
    "sha256": "7127687a4ea0f104",
    "pages": 5,
    "how": "5 pages: the public pages of the computer science department and of Counseling, and the areas of study."
+  },
+  {
+   "run": "52774905934",
+   "plan": "kb/college_reads/reedley_missing_programs_s880_5.json",
+   "college": "Reedley College",
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&navigationtypeId=1",
+   "sha256": "135c1811e3a8f555",
+   "pages": 1,
+   "how": "1 page: the parts of the college's Spring 2027 catalog addendum."
+  },
+  {
+   "run": "52775349198",
+   "plan": "kb/college_reads/reedley_missing_programs_s880_6.json",
+   "college": "Reedley College",
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&parentId=3716",
+   "sha256": "db33d45be430e1ae",
+   "pages": 4,
+   "how": "4 pages: the addendum's section of degrees and certificates, and its cover."
+  },
+  {
+   "run": "52775814397",
+   "plan": "kb/college_reads/reedley_missing_programs_s880_7.json",
+   "college": "Reedley College",
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&parentId=3717",
+   "sha256": "8cac6e2d1dea9eeb",
+   "pages": 2,
+   "how": "2 pages: the four departments that section names."
+  },
+  {
+   "run": "52776291909",
+   "plan": "kb/college_reads/reedley_missing_programs_s880_8.json",
+   "college": "Reedley College",
+   "url": "https://reedley.curriqunet.com/catalog/alias/spring-2027-catalog-addendum/iq/3716/4586",
+   "sha256": "477aab0f84cedfb2",
+   "pages": 9,
+   "how": "9 pages: the addendum's part on each of the four, by its data and by its menu, and Counseling's as a visitor sees it."
   }
  ],
  "totals": {
@@ -1966,6 +2002,11 @@
      "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
      "status": 200,
      "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=162",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
     }
    ],
    "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
@@ -2013,6 +2054,16 @@
     },
     {
      "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=108",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=147",
+     "status": 200,
+     "sha256": "11c642311d6ec1ff"
+    },
+    {
+     "url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=236",
      "status": 200,
      "sha256": "11c642311d6ec1ff"
     }
@@ -2115,17 +2166,37 @@
      "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3102/3528",
      "status": 200,
      "sha256": "229f4cff32da475c"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4586",
+     "status": 200,
+     "sha256": "748e705b008ee415"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4583",
+     "status": 200,
+     "sha256": "757de24886e19c64"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/3735",
+     "status": 200,
+     "sha256": "1e2ca9cfd2ec86d5"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4328",
+     "status": 200,
+     "sha256": "9715c5e02cc634cd"
     }
    ],
    "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3102",
-   "evidence": "The menus of the catalog's 42 departments name 212 program entries, and none is 'Leadership Development'. Three departments were opened on their own pages: Counseling prints one program, Cal-GETC, and Developmental Services and Honors print none. The two words stand together on no page read.",
+   "evidence": "The menus of the catalog's 42 departments name 212 program entries, and none is 'Leadership Development'. Three departments were opened on their own pages: Counseling prints one program, Cal-GETC, and Developmental Services and Honors print none. The college's Spring 2027 addendum names four, Cal-GETC, Modern Policing, Physics 2.0 and Law, Public Policy, and Society. The two words stand together on no page read.",
    "state_courses": {
     "listed": 5,
     "active": 5
    },
    "read_on": "2026-12-30",
    "reader": "missing-records worker (S880)",
-   "run": "52757309657, 52759854104, 52762960283, 52764330264"
+   "run": "52757309657, 52759854104, 52762960283, 52764330264, 52776291909"
   },
   {
    "college": "Reedley College",
@@ -2160,17 +2231,37 @@
      "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3102/3528",
      "status": 200,
      "sha256": "229f4cff32da475c"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4586",
+     "status": 200,
+     "sha256": "748e705b008ee415"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4583",
+     "status": 200,
+     "sha256": "757de24886e19c64"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/3735",
+     "status": 200,
+     "sha256": "1e2ca9cfd2ec86d5"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4328",
+     "status": 200,
+     "sha256": "9715c5e02cc634cd"
     }
    ],
    "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3102",
-   "evidence": "The menus of the catalog's 42 departments name 212 program entries, and none is 'Student Success'. Three departments were opened on their own pages: Counseling prints one program, Cal-GETC, and Developmental Services and Honors print none. The two words stand together on no page read.",
+   "evidence": "The menus of the catalog's 42 departments name 212 program entries, and none is 'Student Success'. Three departments were opened on their own pages: Counseling prints one program, Cal-GETC, and Developmental Services and Honors print none. The college's Spring 2027 addendum names four, Cal-GETC, Modern Policing, Physics 2.0 and Law, Public Policy, and Society. The two words stand together on no page read.",
    "state_courses": {
     "listed": 2,
     "active": 2
    },
    "read_on": "2026-12-30",
    "reader": "missing-records worker (S880)",
-   "run": "52757309657, 52759854104, 52762960283, 52764330264"
+   "run": "52757309657, 52759854104, 52762960283, 52764330264, 52776291909"
   },
   {
    "college": "Reedley College",
@@ -2194,14 +2285,19 @@
      "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3515",
      "status": 200,
      "sha256": "6d705f0b8ca2258e"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/alias/spring-2027-catalog-addendum/iq/3716/4586",
+     "status": 200,
+     "sha256": "477aab0f84cedfb2"
     }
    ],
    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3515",
-   "evidence": "The menus of the catalog's 42 departments name Counseling, whose page prints one program: 'California General Education Transfer Curriculum (CalGETC)', 'Certificate of Achievement', 'R.3300.CA'. It prints 11 areas with 169 course entries, 34-46 units and one outcome. The state lists no course to compare.",
+   "evidence": "The menus of the catalog's 42 departments name Counseling, whose page prints one program: 'California General Education Transfer Curriculum (CalGETC)', 'Certificate of Achievement', 'R.3300.CA'. It prints 11 areas with 169 course entries, 34-46 units and one outcome. The state lists no course to compare. The college's Spring 2027 addendum prints it again with eight more courses and the same total.",
    "state_courses": null,
    "read_on": "2026-12-30",
    "reader": "missing-records worker (S880)",
-   "run": "52759854104, 52764330264",
+   "run": "52759854104, 52764330264, 52776291909",
    "record": {
     "batch": "hand_filed_20261230_missing_23",
     "file": "kb/program_requirements_college/reedley/records/45205.json",

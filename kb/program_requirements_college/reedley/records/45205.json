@@ -1737,7 +1737,8 @@
   "notes": [
    "This award is the Cal-GETC pattern itself, so each area is a list and ge_pattern is null.",
    "The page prints of the laboratory: 'Area 5C: Laboratory Activity (One course required from Area 5A or 5B with a lab, or one of the following)', with 0.0-3.0 units. A course of Area 5A or 5B that has a laboratory meets it.",
-   "A course that prints in two areas stands here in both."
+   "A course that prints in two areas stands here in both.",
+   "The college's Spring 2027 catalog addendum prints this certificate again, with the same areas, units and outcome and eight more courses: MATH 4B, ESL 14, ESL 15, ECON C2002H, HIST 23, BIOL C1000, CLS 24 and WGSS 24. This record holds the 2026-2027 catalog's own list, as of December 30, 2026."
   ]
  },
  "catalog_year": "2026-2027",
@@ -1759,11 +1760,11 @@
   "handoff": {
    "branch": "claude/missing-records-23-s880",
    "folder": "kb/college_reads",
-   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264, 52774905934, 52775349198, 52775814397, 52776291909",
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "a9540b652fd28bdcfd3a08a747b81fb8ac5559e4b7abc850e313bd2934b0be08",
+  "staged_sha256": "bbbc7a86616e70736eb87ceae0e440f4a43e00ddb7b5596d2edf57e9415f48db",
   "parser_notes": [
    "the department's own page: 11 lists, 169 course rows, 1 outcome"
   ],

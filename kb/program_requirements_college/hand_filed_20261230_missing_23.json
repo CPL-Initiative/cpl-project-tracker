@@ -5,7 +5,7 @@
  "handoff": {
   "branch": "claude/missing-records-23-s880",
   "folder": "kb/college_reads",
-  "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+  "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264, 52774905934, 52775349198, 52775814397, 52776291909",
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
@@ -30,7 +30,7 @@
      ],
      "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=773",
      "outcomes": 5,
-     "sha256": "250223e8a948b40fbf904f012a0870c72668883b5ad771aae5644ed89a6f34eb"
+     "sha256": "76261c050a10a52771ac0223c5377ef4a8ddc2a553e963f108022f4ac1f84243"
     },
     {
      "control_number": "16714",
@@ -43,7 +43,7 @@
      ],
      "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=923",
      "outcomes": 6,
-     "sha256": "290ad39d0e9d14098a9e8c3af4247c579dec28fd2b4515e67bf92f546ed4ad9a"
+     "sha256": "fa94b91145fab6bebb72cf26d1bc38cc64f5f86d460b0b9a726cee6d429d0b7f"
     },
     {
      "control_number": "44845",
@@ -58,7 +58,7 @@
      ],
      "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=701",
      "outcomes": 5,
-     "sha256": "7607ed03e274355d3d55998038595d7fc5119a42faee813c43115ee96ae75ced"
+     "sha256": "49bf399a5bcdacbac2b8d53eee21ee59e3ef4c5c5341ed51876c4e08892a692c"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"American River College\" -f only=04543,16714,44845"
@@ -77,7 +77,7 @@
      ],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/liberal-arts-area-of-emphasis-for-arts-and-humanities.php",
      "outcomes": 3,
-     "sha256": "95a2aed255c81261c68a75882b3e3aa125b5034bbe0e4d713be5d86d19701384"
+     "sha256": "149d6c4f3460964501936c5f23e85239464e620b3c285de2a742c4d8e56a0c36"
     },
     {
      "control_number": "20332",
@@ -88,7 +88,7 @@
      "flags": [],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-bookkeeping-cert.php",
      "outcomes": 4,
-     "sha256": "f1f6661d176dc4642bcf015c07dc85e06a7b0f90557b32807bba8905dd999e01"
+     "sha256": "74ec374935a196dec070612f7a4b160b22d131175e501caa8c3d8c86214b8e53"
     },
     {
      "control_number": "20333",
@@ -99,7 +99,7 @@
      "flags": [],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-management-cert.php",
      "outcomes": 5,
-     "sha256": "f7165c04fe11f971f4912ff7ae9fcdb9cfdacedd89ffcd3c58ae61674b71ecd5"
+     "sha256": "f58ae50b8625906ad6e41cca33ed6b6a8f2ea7f580d77de94152a4fac0a1f9c3"
     },
     {
      "control_number": "20334",
@@ -110,7 +110,7 @@
      "flags": [],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/business-retail-business-management-cert.php",
      "outcomes": 4,
-     "sha256": "c5d48f12443b67e718da2198db8578e76f87c758e95aca691123122907be15d6"
+     "sha256": "4b1e2ea0f723c1406991985539cc6c5e76fba550b73153413eef45f301e63dd7"
     },
     {
      "control_number": "45288",
@@ -123,7 +123,7 @@
      ],
      "source_url": "https://coalingacollege.edu/catalog/2026-2027/programs-of-study/transfer-studies-cal-getc.php",
      "outcomes": 6,
-     "sha256": "394360ab774217f4d5a0295423a9ad3fb096c9a9fc91a793c19b9755d0a92647"
+     "sha256": "4c9434d132454e98942b4df3c21c7434033bb43928356563172f4799bf4a9b73"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Coalinga College\" -f only=19021,20332,20333,20334,45288"
@@ -140,7 +140,7 @@
      "flags": [],
      "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=76",
      "outcomes": 3,
-     "sha256": "a5c780fb7ea8947a2e707035a6f537e04e825e7cd28634586fe5e197d5592c72"
+     "sha256": "cb6b73753342bd311f022e89aa11ab768d4088dd4ad4b69993ee63569514d6ed"
     },
     {
      "control_number": "38172",
@@ -153,7 +153,7 @@
      ],
      "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=85",
      "outcomes": 3,
-     "sha256": "6306433042a2bb712ed705f06b3927afa8a5d7423adf5bbc5bec044fbb46c399"
+     "sha256": "f4fe91b47ceff70b0ce65769fe3b674792f6a9d944ce4e17a27ea0b89d174741"
     },
     {
      "control_number": "38175",
@@ -164,7 +164,7 @@
      "flags": [],
      "source_url": "https://www.compton.edu/academics/docs/2026-2027_Compton-College-Catalog.pdf#page=107",
      "outcomes": 3,
-     "sha256": "6840bab2962ce62b15261677b42f55226da5b0306de5f2381dbf16631edb724c"
+     "sha256": "ba276ad39f548cdbd89eacf278457a2f2d32f22a5dee075ec05a209466bf0690"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Compton College\" -f only=37970,38172,38175"
@@ -183,7 +183,7 @@
      ],
      "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/insurance-and-coding-fall-2022",
      "outcomes": 2,
-     "sha256": "6ec7133e89b9ac42f41dea6d514fd2375d4ad538c13db845d0bbbf4a4ea8962b"
+     "sha256": "8eeb14835dbd5207183ab32487a4a4fdc062dca4ce688bc6ef3887cb684199cc"
     },
     {
      "control_number": "23075",
@@ -196,7 +196,7 @@
      ],
      "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/automotive-chassis-technology-fall-2025",
      "outcomes": 4,
-     "sha256": "ccd996fa38b61789c543494e228a3dfe7559b51a29ae486592c972f904c6ab4d"
+     "sha256": "6330b7ffc4a617dbcb3671f076d85650b873a004861365591c053acd7342a195"
     },
     {
      "control_number": "30957",
@@ -209,7 +209,7 @@
      ],
      "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/advanced-engine-performance-technology-fall-2022",
      "outcomes": 1,
-     "sha256": "973c48c73fab7bd66aae0107c0cac7129a7a44e8e2880025d0c3c20f6cb32db2"
+     "sha256": "d6a95a0d58e1bc3ccd898437f7bc6f8f06ca8433da8ad9840bab6e37846350d9"
     },
     {
      "control_number": "39306",
@@ -220,7 +220,7 @@
      "flags": [],
      "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/mandarin-translation-and-interpretation-fall-2025",
      "outcomes": 8,
-     "sha256": "a12198264d246a006d8a20b7e1f6114fb7e4d3af7ed843372ec6903f88ba269d"
+     "sha256": "52c54e138c88c2bb3562fb99366a44618b73a6cd6dcf077596e6c6346fa71337"
     },
     {
      "control_number": "45279",
@@ -234,7 +234,7 @@
      ],
      "source_url": "https://deanza.elumenapp.com/catalog/2026-2027/program/cal-getc-fall-2026",
      "outcomes": 5,
-     "sha256": "5109c23d6e653236b30c9f1aa7b0c47d88769b66d34b389101bd50b0b332f974"
+     "sha256": "5df3d982dbd4e3c8ffbaf01eda98f85db667da6deb03f3322cef3385d8ab6fc8"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"De Anza College\" -f only=10131,23075,30957,39306,45279"
@@ -254,7 +254,7 @@
      ],
      "source_url": "https://catalog.foothill.edu/degrees-certificates/humanities/",
      "outcomes": 3,
-     "sha256": "fd366865d99a1914c97da94383c3a7809cf59fdec30a4da9788f2f20455ef97d"
+     "sha256": "f9a0627a1a7534950eed7d3c6e9419acaa6e6d341a29f26738cce3eca7138ae5"
     },
     {
      "control_number": "11042",
@@ -267,7 +267,7 @@
      ],
      "source_url": "https://catalog.foothill.edu/degrees-certificates/diagnostic-medical-sonography/",
      "outcomes": 2,
-     "sha256": "f777a839ff337cf6756977c980a61acecb592986f6b0b8e2071ce2fb233cca73"
+     "sha256": "d8171a4fa41c5eb4d084786328b8ca3390a103795ff5615e736088c83efe351b"
     },
     {
      "control_number": "31970",
@@ -281,7 +281,7 @@
      ],
      "source_url": "https://catalog.foothill.edu/degrees-certificates/apprenticeship-sheet-metal/",
      "outcomes": 1,
-     "sha256": "e7143e3235397dfcfba386572d316ae570139b93e81223f0f682ca437966096d"
+     "sha256": "7067c03dbfecd461f94360255f430b0c93215351c50f9afe5cbfc3532d29eb47"
     },
     {
      "control_number": "34003",
@@ -294,7 +294,7 @@
      ],
      "source_url": "https://catalog.foothill.edu/degrees-certificates/dental-hygiene/",
      "outcomes": 2,
-     "sha256": "7beab23a8d9bed9526ae8572fe863429c1f1a5dc6e2f6384917d50541e86d24c"
+     "sha256": "28a073676f258bfb5e99256de55c7ca75de17a15f142bc03b3d85016b7a8b62b"
     },
     {
      "control_number": "45361",
@@ -308,7 +308,7 @@
      ],
      "source_url": "https://catalog.foothill.edu/degrees-certificates/transfer-studies-cal-getc/",
      "outcomes": 0,
-     "sha256": "d7d2fb7b6515ffd3f9ab81c52fb51c0c10821bd1d0085aceea82d65a223aa87d"
+     "sha256": "fc622d46fbf30c3aa32e890078c29ef9dd586e90768b943f1b0f384f0177a8f6"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Foothill College\" -f only=06104,11042,31970,34003,45361"
@@ -325,7 +325,7 @@
      "flags": [],
      "source_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1112/1315",
      "outcomes": 0,
-     "sha256": "80a047f9656bb4a9ea650dd60e58a04889a3464ede7c2eba7651d32cb52c5bc8"
+     "sha256": "502f868444232f7c885fa88802ae952a67cdcd3ca6f8046a73da2cb78560af9d"
     },
     {
      "control_number": "45353",
@@ -339,7 +339,7 @@
      ],
      "source_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Transfer-Information-and-Requirements/1059",
      "outcomes": 0,
-     "sha256": "ddf3d43b4bdbdaf87bc62870033cb528168ca7b6b4467f94341ee41e8f67d79e"
+     "sha256": "04d38b5ec9b2e96576f129dd2d28e42b501737eda86069067de1d644f1af0150"
     },
     {
      "control_number": "45445",
@@ -350,7 +350,7 @@
      "flags": [],
      "source_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1314",
      "outcomes": 5,
-     "sha256": "c3e935b5f4d76ac269a73e63edd3f0ab31dbd879b933c79b6afdb2c4ec96d64d"
+     "sha256": "1325c2da90b9d9be5652fb729a3dd35b9fdfb2472c60ddcb6f33fcbbf51da1db"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Madera College\" -f only=39787,45353,45445"
@@ -369,7 +369,7 @@
      ],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4494",
      "outcomes": 5,
-     "sha256": "085c2ae9ea14aa6c154773c745d823df968589ba6747bf99b487a64ebc9cf12f"
+     "sha256": "f9bf6d925844ec64d86e376eef67b6ee76e0fad15971f38c437fa20a4c0bcee7"
     },
     {
      "control_number": "37431",
@@ -382,7 +382,7 @@
      ],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
      "outcomes": 4,
-     "sha256": "522a8b558cedf2b6508e6e3901cd2d24eca3dfcb408bd2611885032d45234a97"
+     "sha256": "ef0d4ec05576181216ef8d5028ac84321bca78bf4085da894a18d06fcee2254b"
     },
     {
      "control_number": "38874",
@@ -393,7 +393,7 @@
      "flags": [],
      "source_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
      "outcomes": 5,
-     "sha256": "53ceab6635cfda27717f42345e556d608dd83a02408a9ad5875010a3b13f11ff"
+     "sha256": "b07755a036bde2027387ff252f8397d80e15d83d30b2aca2ef1953f3e2b35829"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Moreno Valley College\" -f only=30139,37431,38874"
@@ -413,7 +413,7 @@
      ],
      "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3515",
      "outcomes": 1,
-     "sha256": "104fa23291f2d8f2f724d47e81de182d5124383e717ec51d05446982726dc96c"
+     "sha256": "65df49ef70603a8c6231c1a70e0a881be16ffc05bd6d4622b938e20649dfbc93"
     },
     {
      "control_number": "45755",
@@ -424,7 +424,7 @@
      "flags": [],
      "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3514/3696",
      "outcomes": 5,
-     "sha256": "d78098a22eae1f85eb06bbf33bd08afa52a81080fad950c33cc7ffa75d1bc7b4"
+     "sha256": "8aa6332abc72acdd2466a792d9a8bc472d3062e8d25899d2d5da3b452c8bb620"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Reedley College\" -f only=45205,45755"
