@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 620 (Dec 30, 00:02Z)
+
+- **Task 60: head `b0f73ef8b8`** (style added; `cpl_pathways_search` 73/73 and `cpl_pathways_guide` 53/53 still pass). First look good: `$S/stud/20261229_fresno_b.png`, made by `ROOT=$S/paths PORT=8944 QUIET=1 … node shot.js x "cpl-pathways/college/Fresno%20City%20College/search/POST/public" 1440 1500 'wait:3500' save:fresno_b` (**the address has no `#` in this script**). The program list under the leading row needs stand-in records (`EXTRA`) for the picture. Then the tests and the rest of block 619's list. Sam was told in one line that a picture follows.
+- **#5796:** the merge workflow ran again at 00:00:28Z after its red `test`; see whether it freshened the branch. Its Ready job ended without a line (red `test`): none needed, COBIx cleared that head, unless the new head changes more than a merge of `main`.
+- Database: no answer at 23:57Z, 00:00Z, 00:01Z. Sam's word on the restart is still open.
+
 ## NEWEST STATE, 619 (Dec 29, 23:57Z) — task 60 is written, not tested
 
 - **Branch `claude/pathways-credential-at-college-s880`, head `4e105ce4c6`** (pushed; worktree `paths`; no pull request yet). In `cpl_pathways_search.js`: credentials that earn credit here come first (`here(c)`); a credential the college could award credit for leads where no program there carries the words or the reader said *I have*; the lead reads *POST Basic Academy earns no credit at Fresno City College yet. 37 colleges award it.*; no *No program at … is named* line when a credential leads; `couldEarn()` draws the leading row (*Could earn 9 courses: …*, the filled *Request Adopt*, *See the colleges*, then the programs that list the courses); `programsList()` and `grantors()` are shared. In `cpl_pathways.js`: `programsListing(college, codes)`, passed as `ctx.listing`.
