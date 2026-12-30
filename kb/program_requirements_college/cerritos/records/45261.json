@@ -4,80 +4,37 @@
  "shape": "degree",
  "title": "Welding Technology: Aerospace Welding",
  "award": "A.S. Degree",
- "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/gas-tungsten-arc-welding-as/",
- "record_shape": 3,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6078,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6078,
-    "output_tokens": 1486,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1486,
-  "output_tokens_details": {
-   "thinking_tokens": 433
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.05403,
- "ms": 12558,
- "seconds": 12.9,
+ "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/aerospace-welding/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 3,
+   "placed": 8,
    "listed": 8,
-   "share": 0.375,
-   "missing": [
-    "WELD155",
-    "WELD222",
-    "WELD240L",
-    "WELD250L",
-    "WELD260L"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "WELD120"
-   ],
-   "flagged": [
-    "WELD120"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    18.0,
-    18.0
+    22.0,
+    22.0
    ],
    "stated": [
-    18.0,
-    18.0
+    22.0,
+    22.0
    ],
    "against": "program",
    "why": [],
@@ -85,23 +42,20 @@
     "pass": true,
     "status": "equal",
     "computed": [
-     42.0,
-     46.0
+     22.0,
+     22.0
     ],
     "stated": [
      60.0,
      60.0
     ],
     "against": "degree",
-    "ge": [
-     24.0,
-     28.0
-    ],
+    "ge": null,
     "why": [],
     "minimum": true,
     "fill": [
-     14.0,
-     18.0
+     38.0,
+     38.0
     ]
    }
   },
@@ -110,9 +64,9 @@
    "pass": true
   },
   "outcomes": {
-   "program": 4,
+   "program": 3,
    "courses": 0,
-   "count": 4,
+   "count": 3,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -120,7 +74,7 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 1,
    "not_verbatim": [],
    "pass": true
   },
@@ -131,40 +85,46 @@
  },
  "record": {
   "program": {
-   "section_heading": "Welding Technology: Gas Tungsten Arc Welding (A.S.)",
+   "section_heading": "Welding Technology: Aerospace Welding (A.S.)",
    "measure": "units",
    "total_units": {
-    "min": 18,
-    "max": 18
+    "min": 22,
+    "max": 22
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
-   "outcomes": [
-    "Students will fabricate and weld various projects by converting decimal measurements into the fractional measurement system.",
-    "Students will interpret groove weld symbols used on blueprints to assemble and weld various structural joint designs.",
-    "Students will interpret fillet weld symbols used on blueprints to assemble and weld various structural joint designs.",
-    "Students will fillet weld aluminum lap and tee joint projects using various sizes of ER5356 and ER4043 aluminum filler wires with an acceptable appearance."
-   ],
    "degree_total": {
     "min": 60,
     "max": 60
    },
-   "degree_total_minimum": true,
    "ge_units": {
-    "min": 24,
-    "max": 28
+    "min": null,
+    "max": null
    },
-   "electives_fill_degree": true
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Students will systematically set up Gas Tungsten Arc Welding machines for aluminum welding operations to include: Required amperage, polarity, frequency, balance, gas type, gas flow, tungsten type, size, and preparation.",
+    "Students will systematically set up Gas Tungsten Arc Welding machines for stainless steel welding operations to include: Required amperage, polarity, frequency, balance, gas type, gas flow, tungsten type, size, and preparation.",
+    "Students will systematically set up Gas Tungsten Arc Welding machines for chromoly welding operations to include: Required amperage, polarity, frequency, balance, gas type, gas flow, tungsten type, size, and preparation."
+   ],
+   "careers": [
+    "Aerospace Welder"
+   ],
+   "degree_total_minimum": true
   },
   "blocks": [
    {
-    "name": "Required Courses",
+    "name": "Core Requirements",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": 18,
-     "max": 18
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -180,17 +140,57 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "WELD 120",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
+     }
+    ]
+   },
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
      {
       "code": "WELD 130",
       "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WELD 155",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WELD 222",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WELD 240L",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WELD 250L",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WELD 260L",
+      "units": 2,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -199,69 +199,30 @@
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "WELD 155",
-    "why": "listed only as a recommended elective"
-   },
-   {
-    "code": "WELD 240L",
-    "why": "listed only as a recommended elective"
-   },
-   {
-    "code": "WELD 250L",
-    "why": "listed only as a recommended elective"
-   },
-   {
-    "code": "WELD 260L",
-    "why": "listed only as a recommended elective"
-   },
-   {
-    "code": "WELD222",
-    "why": "listed only as a recommended elective (printed as WELD 222)"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The catalog page is titled 'Welding Technology: Gas Tungsten Arc Welding (A.S.)', not 'Aerospace Welding'; its description targets aerospace welders, so it was read as the same award under a different name. Reviewer should confirm.",
-   "The 'Recommended Electives' list (MTT 100, WELD 100, 155, 160, 172L, 212L, 214L, 220, 222, 240L, 250L, 254L, 256L, 258L, 260L, 270, 281L, 282L, 283L) is not part of the 18-unit major total and was not recorded as a block.",
-   "WELD 120 Beginning Arc Welding (5.0) is required in the catalog but missing from the closed list.",
-   "Title mismatches: the catalog titles WELD 149 'Welding Industry Project Planning and Estimation' (closed list: 'Welding Shop Math') and WELD 155 'Industrial Pipe Fitting Fundamentals' (closed list: 'Welding Industry Project Planning and Estimation').",
-   "The degree requires a minimum of 60 units including 'the General Education requirements'; no specific GE pattern is named, so ge_pattern is null.",
-   "The Program Student Learning Outcomes are printed on this A.S. degree page."
+   "Complete a minimum of 60 units to include (1) the above major requirements, (2) the General Education requirements, and (3) electives as needed. The page prints no unit total for general education."
   ]
  },
- "extracted_run": 38656800189,
- "reconciled": [
-  {
-   "field": "degree_total",
-   "was": null,
-   "now": {
-    "min": 60,
-    "max": 60
-   },
-   "words": "Complete a minimum of 60 units to include (1) the above major requirements"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/aerospace-welding/",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": 98,
+  "match_why": "the page's heading is the program's title and award, and it prints all eight courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
   },
-  {
-   "field": "degree_total_minimum",
-   "was": null,
-   "now": true,
-   "words": "Complete a minimum of 60 units to include (1) the above major requirements"
-  },
-  {
-   "field": "ge_units",
-   "was": null,
-   "now": {
-    "min": 24,
-    "max": 28
-   },
-   "words": "(2) the General Education requirements (https://cerritos-public.courseleaf.com/policies-and-resources/graduation-and-transfer-requirements/cgec/: CGEC, which is 24-28 units, is intended to meet the GE requirements.)"
-  },
-  {
-   "field": "electives_fill_degree",
-   "was": null,
-   "now": true,
-   "words": "(3) electives as needed"
-  }
- ],
- "read_run": "37966828676"
+  "staged_sha256": "a41c31a6ae97823946afe7e216d05941a236963ae8fbe754d050d8948771c3ba",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
 }

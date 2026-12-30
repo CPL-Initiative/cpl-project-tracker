@@ -4,42 +4,9 @@
  "shape": "noncredit",
  "title": "GED Test Preparation in English",
  "award": "Noncredit program",
- "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/",
- "record_shape": 3,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6339,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6339,
-    "output_tokens": 3021,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 3021,
-  "output_tokens_details": {
-   "thinking_tokens": 534
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.08578,
- "ms": 22680,
- "seconds": 23.2,
+ "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/ged-test-preparation-english-certificate-competency/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "hours",
@@ -49,103 +16,27 @@
    "share": 1.0,
    "missing": [],
    "unexplained": [],
+   "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 38,
-   "codes": [
-    "AEDCR10A",
-    "AEDCR10B",
-    "AEDCR11A",
-    "AEDCR11B",
-    "AEDCR12A",
-    "AEDCR12B",
-    "AEDCR13A",
-    "AEDCR13B",
-    "AEDCR14A",
-    "AEDCR14B",
-    "AEDCR15A",
-    "AEDCR15B",
-    "AEDCR16A",
-    "AEDCR16B",
-    "AEDCR17A",
-    "AEDCR17B",
-    "AEDCR18A",
-    "AEDCR18B",
-    "AEDCR19A",
-    "AEDCR19B",
-    "AEDCR1A",
-    "AEDCR1B",
-    "AEDCR2A",
-    "AEDCR2B",
-    "AEDCR3A",
-    "AEDCR3B",
-    "AEDCR4A",
-    "AEDCR4B",
-    "AEDCR5A",
-    "AEDCR5B",
-    "AEDCR6A",
-    "AEDCR6B",
-    "AEDCR7A",
-    "AEDCR7B",
-    "AEDCR8A",
-    "AEDCR8B",
-    "AEDCR9A",
-    "AEDCR9B"
-   ],
-   "flagged": [
-    "AEDCR10A",
-    "AEDCR10B",
-    "AEDCR11A",
-    "AEDCR11B",
-    "AEDCR12A",
-    "AEDCR12B",
-    "AEDCR13A",
-    "AEDCR13B",
-    "AEDCR14A",
-    "AEDCR14B",
-    "AEDCR15A",
-    "AEDCR15B",
-    "AEDCR16A",
-    "AEDCR16B",
-    "AEDCR17A",
-    "AEDCR17B",
-    "AEDCR18A",
-    "AEDCR18B",
-    "AEDCR19A",
-    "AEDCR19B",
-    "AEDCR1A",
-    "AEDCR1B",
-    "AEDCR2A",
-    "AEDCR2B",
-    "AEDCR3A",
-    "AEDCR3B",
-    "AEDCR4A",
-    "AEDCR4B",
-    "AEDCR5A",
-    "AEDCR5B",
-    "AEDCR6A",
-    "AEDCR6B",
-    "AEDCR7A",
-    "AEDCR7B",
-    "AEDCR8A",
-    "AEDCR8B",
-    "AEDCR9A",
-    "AEDCR9B"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    216.0,
-    216.0
+    432.0,
+    432.0
    ],
    "stated": [
-    216.0,
-    216.0
+    432.0,
+    432.0
    ],
+   "against": "program",
    "why": []
   },
   "repeated": {
@@ -162,325 +53,55 @@
    "heading_without_outcomes": false,
    "pass": true
   },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
   "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Courses in High School Equivalency (Non Credit)",
+   "section_heading": "GED Test Preparation in English (Non Credit)",
    "measure": "hours",
    "total_units": {
-    "min": 216,
-    "max": 216
+    "min": 432,
+    "max": 432
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [
-    "HSE (High School Equivalency) students will demonstrate the ability to communicate effectively in writing by constructing a persuasive essay.",
-    "HSE (High School Equivalency) students will analyze and interpret U.S. history and functions of government through non-fiction reading.",
-    "HSE (High School Equivalency) students will apply number sense and operations to solve math word problems."
-   ]
+    "GED students will demonstrate the ability to communicate effectively in writing by constructing a persuasive essay.",
+    "GED students will analyze and interpret U.S. history and functions of government through non-fiction reading.",
+    "GED students will apply number sense and operations to solve math word problems."
+   ],
+   "careers": []
   },
   "blocks": [
    {
-    "name": "Option 1",
-    "rule": "choose_units",
-    "minimum": 216,
-    "option_group": "Option",
-    "stated": {
-     "min": 216,
-     "max": 216
-    },
-    "courses": [
-     {
-      "code": "AED 48.05",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AED 49.01",
-      "units": 108,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "AED CR1A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR1B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR2A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR2B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR3A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR3B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR4A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR4B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR5A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR5B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR6A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR6B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR7A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR7B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR8A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR8B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR9A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR9B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR10A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR10B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR11A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR11B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR12A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR12B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR13A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR13B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR14A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR14B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR15A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR15B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR16A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR16B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR17A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR17B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR18A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR18B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR19A",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "AED CR19B",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Option 2",
+    "name": "Division/Department Requirements",
     "rule": "all",
     "minimum": null,
-    "option_group": "Option",
+    "option_group": null,
     "stated": {
-     "min": 216,
-     "max": 216
+     "min": null,
+     "max": null
     },
     "courses": [
      {
@@ -498,19 +119,60 @@
       "catalog_addition": false
      }
     ]
+   },
+   {
+    "name": "Electives",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AED 48.05",
+      "units": 108,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AED 49.01",
+      "units": 108,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The program has been renamed: the catalog section is 'Courses in High School Equivalency (Non Credit)', a Certificate of Competency, 'Formerly known as Courses in GED Test Preparation in English - Certificate of Completion'.",
-   "Measure is hours: the units column prints 0.0 for every course; hours are taken from parenthetical notes. In Option 1 only AED 49.01 prints hours (108); all other Option 1 courses, including AED 48.05, print no hours, so their units are null.",
-   "Option 1 reads 'Students can select from any offered courses to complete the required 216 hours'; recorded as choose_units 216 over the listed courses, but the wording may allow any offered course beyond the list.",
-   "A 'Recommended Electives' list (AED 48.05 108 hours, AED 49.01 108 hours) follows Option 2; it is not recorded as a block since it is recommended, not required. Both courses are already placed in Option 1. The narrative mentions additional elective hours beyond the 216 required.",
-   "The total of 216 hours is stated for each option and as 'The total number of hours for division requirements'.",
-   "The Program Student Learning Outcomes are printed for the program as a whole (the single award on the page).",
-   "The catalog text is cut off at the end (Career Pathways section); requirements appear complete."
+   "The page prints no rule for its two electives. Its total of 432 hours counts both of them with the two required courses, 108 hours each.",
+   "The page prints 0.0 units for every course. The hours stand beside each course title."
   ]
  },
- "extracted_run": "37961137169"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/ged-test-preparation-english-certificate-competency/",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": 98,
+  "match_why": "the page's heading is the program's title, and it prints all four courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "08874b1c9b1eedd6f7de4163b2f6df74208115e7f0a84e8f83035ff8ebb6babe",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (4 listed)"
+ }
 }

@@ -56,13 +56,17 @@ heading = bare["record"]["program"]["section_heading"]
 check(heading == "Commercial Music: Performance (Academic Plan E038168D)" and M.plan_code(bare, e),
       "38168: its heading carries its own Academic Plan code, E0 and its control number")
 # plan_code's self-recall (the second reader's MAJOR): the code is evidence where it matches, no universal rule.
+# 33681, Mathematics, was the second heading that carried another program's number, E046343H: it held the section of
+# Mathematics 2.0 (46343). The catalog prints that one in its place, so S880 emptied the record, and it has no heading.
 rc = M.plan_code_recall()
-check(rc["read"] == 92 and rc["matches"] == 90 and rc["colleges"] == [M.COLLEGE]
-      and rc["differs"] == [[M.COLLEGE, "33681", "Academic Plan E046343H"], [M.COLLEGE, "45986", "Academic Plan E045717D"]],
-      "plan_code's self-recall: of the 92 committed headings that print an Academic Plan code, all East Los "
-      "Angeles's, 90 carry the record's own control number; 33681 and 45986 carry another (%r)" % (rc["differs"],))
-check(not any(M.plan_code(W.load(cn), e) for cn in ("33681", "45986")) and "38168" not in [d[1] for d in rc["differs"]],
-      "the two headings that carry another number are never shown their own by the code, and 38168 is not one of them")
+check(rc["read"] == 91 and rc["matches"] == 90 and rc["colleges"] == [M.COLLEGE]
+      and rc["differs"] == [[M.COLLEGE, "45986", "Academic Plan E045717D"]],
+      "plan_code's self-recall: of the 91 committed headings that print an Academic Plan code, all East Los "
+      "Angeles's, 90 carry the record's own control number; 45986 carries another (%r)" % (rc["differs"],))
+check(not any(M.plan_code(W.load(cn), e) for cn in ("33681", "45986")) and "38168" not in [d[1] for d in rc["differs"]]
+      and W.load("33681")["record"]["program"]["section_heading"] is None,
+      "neither the heading that carries another number nor the emptied record is shown its own by the code, and 38168 "
+      "is not one of them")
 mates = W.shared_with("38168")
 check(mates == ["38169", "38206"]
       and all(W.load(m)["record"]["program"]["section_heading"] == W.load(m)["title"] != heading for m in mates)

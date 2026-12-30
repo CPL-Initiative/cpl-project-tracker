@@ -4,55 +4,56 @@
  "shape": "adt",
  "title": "Public Health Science",
  "award": "A.S. T Degree",
- "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/requirements-ipyf8",
+ "source_url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6913,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6913,
-    "output_tokens": 2027,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2027,
-  "output_tokens_details": {
-   "thinking_tokens": 698
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.06819,
- "ms": 16666,
- "seconds": 17.2,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 17,
+   "placed": 0,
    "listed": 17,
-   "share": 1.0,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "share": 0.0,
+   "missing": [
+    "BIO10",
+    "BIO11",
+    "BIO27",
+    "BIO5",
+    "BIO6",
+    "BIO6L",
+    "CHM1A",
+    "CHM22",
+    "HED2",
+    "HED6",
+    "HED7",
+    "HES1",
+    "HES2",
+    "HES3",
+    "PSY15",
+    "SOC1",
+    "STATC1000"
+   ],
+   "unexplained": [
+    "BIO10",
+    "BIO11",
+    "BIO27",
+    "BIO5",
+    "BIO6",
+    "BIO6L",
+    "CHM1A",
+    "CHM22",
+    "HED2",
+    "HED6",
+    "HED7",
+    "HES1",
+    "HES2",
+    "HES3",
+    "PSY15",
+    "SOC1",
+    "STATC1000"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
    "count": 0,
@@ -61,25 +62,16 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    56.0,
-    59.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    60.0,
-    60.0
-   ],
-   "against": "degree",
-   "ge": [
-    34.0,
-    34.0
-   ],
-   "why": [],
-   "fill": [
-    1.0,
-    4.0
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
    ]
   },
   "repeated": {
@@ -102,13 +94,16 @@
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Public Health for Transfer Degree (AS-T) - AST.PH2",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -119,340 +114,46 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 60,
-    "max": 60
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
-   "electives_fill_degree": true,
-   "outcomes": [
-    "Design and assess health promotion and disease prevention strategies, creating evidence-based treatment plans for conditions like substance abuse and chronic diseases, with a focus on biological and behavioral interventions.",
-    "Apply basic epidemiological principles to study disease patterns, assess health data, and formulate evidence-based solutions for diverse populations.",
-    "Demonstrate effective communication, critical thinking, and problem-solving skills essential for addressing contemporary public health challenges and improving health outcomes.",
-    "Integrate insights of cellular and physiological processes, chemical reactions, and anatomical structures to interpret health data and inform clinical decisions.",
-    "Explain and apply how social, political, behavioral, cultural, environmental, and economic factors impact public health, the health status of individuals and populations, and the healthcare delivery systems in the United States."
-   ],
+   "electives_fill_degree": false,
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Major Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "HED2",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HES1",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "STATC1000",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO10",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "BIO11",
-        "units": 4,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Electives List A",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CHM22",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "CHM1A",
-        "units": 5,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO5",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO6",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO6L",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO27",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Electives List B",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "HES2",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HED6",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC1",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Electives List C",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "HES3",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HED7",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSY15",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Codes are written as the catalog prints them, without a space (e.g. HED2 = HED 2, STATC1000 = STAT C1000); all match the closed list.",
-   "The catalog prints no units beside any course and no total for the major; units are null and total_units is null.",
-   "In Electives List A, 'BIO6: Introductory Physiology AND BIO6L: Physiology Laboratory' is printed as a single option: BIO6 and BIO6L taken together count as the one selection. They are recorded as two entries because the schema has no field for paired courses.",
-   "'Total Required Credits 60' is recorded as degree_total. The general education pattern is Cal-GETC, with no GE units printed.",
-   "Electives (courses numbered 1-99) are required when degree units plus GE units total fewer than 60. No elective units are printed, so electives_fill_degree is true.",
-   "Each electives list says 'Select one of the following' but also 'Complete ANY of the following Courses'. Each is read as choose 1 course.",
-   "The page prints no program learning outcomes and names no careers."
+   "The 2026-27 catalog prints Public Health in its place.",
+   "The catalog's list of 108 programs prints one such degree, 'Public Health for Transfer Degree (AS-T) - AST.PH2', which is 44729 and holds its own record. It prints all 17 courses the state lists for this one. No other name on the list has the words Public Health."
   ]
  },
- "extracted_run": 39949570443,
- "reconciled": [
-  {
-   "field": "course_units",
-   "was": null,
-   "now": {
-    "HED2": [
-     3,
-     3
-    ],
-    "HES1": [
-     3,
-     3
-    ],
-    "STATC1000": [
-     4,
-     4
-    ],
-    "BIO10": [
-     4,
-     4
-    ],
-    "BIO11": [
-     4,
-     4
-    ],
-    "CHM22": [
-     4,
-     4
-    ],
-    "CHM1A": [
-     5,
-     5
-    ],
-    "BIO5": [
-     4,
-     4
-    ],
-    "BIO6": [
-     3,
-     3
-    ],
-    "BIO6L": [
-     2,
-     2
-    ],
-    "BIO27": [
-     4,
-     4
-    ],
-    "HES2": [
-     3,
-     3
-    ],
-    "HED6": [
-     3,
-     3
-    ],
-    "SOC1": [
-     3,
-     3
-    ],
-    "HES3": [
-     3,
-     3
-    ],
-    "HED7": [
-     3,
-     3
-    ],
-    "PSY15": [
-     3,
-     3
-    ]
-   },
-   "words": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/courses/search/%24filters (each course's credits.creditHours in the Requirements tab's own courses/search answer (college-page-read 39930495321: ADJ1 3))"
-  }
- ],
- "read_run": 39931703521,
- "plo_handover": {
-  "session": "S880",
-  "batch": "plo_hartnell_20261227",
-  "flag": "outcomes_of_the_programs_newer_version",
-  "confidence": 65,
-  "application": "own_page",
-  "action": "add_outcomes_to_existing_record",
-  "rule": "own_page_of_two_versions",
-  "why": "the page is the newer version's (Public Health, 44729), which the state lists as active",
-  "source": {
-   "address": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/general-aoYks",
-   "heading": "Program Outcomes",
-   "printed_title": "Public Health for Transfer",
-   "printed_award": "A.S. - T Degree",
-   "printed_control_number": null,
-   "filed_in": "kb/program_outcomes_printed/hartnell.json",
-   "key": "AST.PH2"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52629349792",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://hartnell.catalog.prod.coursedog.com/programs?page=5",
+  "retrieved": "2026-12-29 14:40-15:01 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
   },
-  "before": {
-   "outcomes": []
-  },
-  "added": [
-   {
-    "seq": 1,
-    "text": "Design and assess health promotion and disease prevention strategies, creating evidence-based treatment plans for conditions like substance abuse and chronic diseases, with a focus on biological and behavioral interventions.",
-    "lines": [
-     4
-    ]
-   },
-   {
-    "seq": 2,
-    "text": "Apply basic epidemiological principles to study disease patterns, assess health data, and formulate evidence-based solutions for diverse populations.",
-    "lines": [
-     6
-    ]
-   },
-   {
-    "seq": 3,
-    "text": "Demonstrate effective communication, critical thinking, and problem-solving skills essential for addressing contemporary public health challenges and improving health outcomes.",
-    "lines": [
-     8
-    ]
-   },
-   {
-    "seq": 4,
-    "text": "Integrate insights of cellular and physiological processes, chemical reactions, and anatomical structures to interpret health data and inform clinical decisions.",
-    "lines": [
-     10
-    ]
-   },
-   {
-    "seq": 5,
-    "text": "Explain and apply how social, political, behavioral, cultural, environmental, and economic factors impact public health, the health status of individuals and populations, and the healthcare delivery systems in the United States.",
-    "lines": [
-     12
-    ]
-   }
-  ]
+  "staged_sha256": "0ae7425c53fc6d648debf0e6e2113bc69f7050ae8d86e5807d0f4dc90211b63f",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (17 listed)"
  }
 }
