@@ -1,0 +1,37 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Copper Mountain College's 11 active programs with no catalog record (live list 2026-12-30 03:32 UTC). Its 2026-2027 catalog is one PDF of 184 pages. This read prints it line for line, so each program is judged against the whole text and against a program printed under a new title. A page that holds an address or a list of staff is left out. Then the college's own page of catalogs, for a later edition of this year's catalog or an addendum to it. The college has replaced this file before (September 3, then November 18). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Copper Mountain College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  500
+ ],
+ "pdf_page_cap": 500,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
+   "why": "the catalog, whole"
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://www.cmccd.edu/academic-catalogs/",
+   "why": "the college's own page of catalogs",
+   "links": "catalog|addend|errat|supplement|degree|certificat|\\.pdf",
+   "links_cap": 120,
+   "follow": "(?=.*(?:catalog|addend|errat|supplement))(?=.*26.{0,3}27)"
+  }
+ ]
+}
