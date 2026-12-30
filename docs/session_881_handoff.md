@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 623 (Dec 30, 00:11Z; after the 72nd compact)
+
+- **Database: no answer at 00:10:39Z (44 minutes).** Sam's word on the restart is open (asked 3:55 PM PT). No load, display, recount or other heavy job before it answers steadily.
+- **#5796 (round 13):** the merge workflow brought `main` in (head `d5c130aa1799468372822bb21115a30ee8d159df`), COBIx's *No blockers* carries over to it (comment 8204128292), its tests run; it merges by itself on green. Its load waits for the database.
+- **Task 60:** the 155 page tests run on `a940a98766` (job `bzyc0k60i`); then the two last mutations, the 41 accessibility targets, the pull request.
+- **Next, mine, while tests run (task 61):** Sierra's page and panel get a time limit, one plain sentence and *Try again*; College Collections' lists that cannot load say so with *Try again*, never zeros or an endless *Loading…*. New branch `claude/slow-database-words-s880` from `origin/main`, worktree `synth`.
+
 ## NEWEST STATE, 622 (Dec 30, 00:10Z)
 
 - **Task 60: head `a940a98766`** (59/59 in `tests/cpl_pathways_student.test.js`; number order for the courses; *Could count in 4 programs* above Fresno City's Administration of Justice 8, Correctional Science 7, Law Enforcement 6, Social Work 1). **The picture is sent to Sam** (`$S/walk_mock/20261229_POST_at_Fresno_City.png`; its programs come from our own Fresno City records). The 155 page tests run (job `bzyc0k60i`, log `$S/check/hear_cred.log`). **Left:** the last two mutations again on the still worktree (`$S/stud/mut_cred.py`: *whole course code*, *number order*), the 41 accessibility targets, the pull request (low-risk), the live look.
