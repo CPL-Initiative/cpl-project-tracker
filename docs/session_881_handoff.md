@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 659 (Dec 30, 01:30Z)
+
+- **COBIx: No blockers on #5821** (the refresh, `b265f5094ee3dd8b787b7acf3f4ed71620f8f9fb`, comment 8206162657): the gap is mended. Still a draft. Next: its helper's report (`a121a83432dac7522`), then my own close read of `kb/_program_requirements_display_apply.py` and the migration (a new column `display_facts_md5` with a trigger; the first fill of 20,433 rows and its pace), then ready, merge, and in order: the migration's `.apply`, the fill, the first display step, each with the database watched.
+- **#5823 merged at 01:27:49Z** (Sierra names a silent database); a live look is owed (`$S/stud/live_again.js` answers with that very code). #5822 and #5824 are in their tests.
+
 ## NEWEST STATE, 658 (Dec 30, 01:27Z)
 
 - **#5817 merged at 01:26:52Z** (the 59 records; nothing loaded: its 25 reread lines are in block 647 and wait for the refresh). **#5808 and #5819 conflict with it now.** Round 14's helper (`a7bdb336fcd75b399`) takes `main` into #5808 first (worktree `elumen2`), pushes once and reports the head; COBIx's verdict carries over. When #5808 is on `main`, tell the helper to do the same for #5819 (worktree `links`), then mark #5819 ready.
