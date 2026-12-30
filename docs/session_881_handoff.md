@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 770 (Dec 30, 11:17Z)
+
+- **#5855 (round 20) cleared by COBIx at 11:15:41Z** (*No blockers on dd3efe9c8b*); it merges once its `test` is green; `after20.sh` (job `b5qr8hlnd`) then loads 16 records, mends Grossmont's four and runs one display step. The Ready job is stopped.
+- COBIx's optional ideas: release Lassen from `kb/collection_lane.py` (its S681 split is over; Allan Hancock, Chabot and Santiago Canyon may be as stale), which drops the special case for 18331; name the state's title beside the catalog's in the flag of the two close matches (Coastline 20391, Lake Tahoe 41705).
+
 ## NEWEST STATE, 769 (Dec 30, 11:17Z)
 
 - **#5852 merged 11:12:33Z, #5851 merged 11:12:40Z** (COBIx 11:11Z, both *No blockers*). **Sierra's count is live:** deploy run 52738069820 (Sam's exact command, 11:12:55Z, its fourth use), the deploy step a success; its smoke job (35 answers, about 15 minutes) still runs: read its end.
