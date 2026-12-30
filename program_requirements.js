@@ -1284,7 +1284,9 @@
       ".prh-rtitle strong { color:var(--text-strong); }",
       ".prh-toggle { font:inherit; font-size:.875rem; font-weight:600; color:var(--cobalt); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; margin-top:4px; }",
       ".prh-toggle:hover { text-decoration-thickness:2px; }",
-      ".prh-checks { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px 12px; min-width:0; margin:0; }",
+      /* Four columns at most, fewer where one would be narrower than its longest label, CONFIDENCE: side by side's
+         record pane is under 200px wide on a 1024px screen. */
+      ".prh-checks { display:grid; grid-template-columns:repeat(auto-fit, minmax(max(87px, calc((100% - 36px) / 4)), 1fr)); gap:6px 12px; min-width:0; margin:0; }",
       ".prh-check { min-width:0; font-size:.875rem; }",
       ".prh-check dt { font-size:.75rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--text-muted); }",
       ".prh-check dd { margin:0; }",

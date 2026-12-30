@@ -1863,6 +1863,10 @@ block("(19)", function () {
     /"\.prh-split-rec \{ container:prh-rec \/ inline-size; \}"/.test(SRC) &&
     /"@container prh-rec \(max-width: 560px\) \{" \+ STACK_CSS/.test(SRC) &&
     /"@media \(max-width: 560px\) \{[^"]*" \+ STACK_CSS/.test(SRC));
+  // A 1024px screen leaves side by side's record pane under 200px, where four forced columns ran CONFIDENCE into COURSES.
+  check("(19) the record's checks fit their pane: four columns at most, none narrower than the label Confidence",
+    /"\.prh-checks \{ display:grid; grid-template-columns:repeat\(auto-fit, minmax\(max\(87px, calc\(\(100% - 36px\) \/ 4\)\), 1fr\)\);/.test(SRC) &&
+    !/\.prh-checks \{[^}]*repeat\([3-9], ?minmax/.test(SRC));
   check("(19) a stacked cell's chips sit in the value's column", /tbody td > \* \{ grid-column:2; \}/.test(SRC));
   const plain = JSON.parse(JSON.stringify(IRONWORKER));
   plain.record.blocks[0].courses.push({ code: "ZZ 1", units: 3, alternatives: [], catalog_addition: true });
