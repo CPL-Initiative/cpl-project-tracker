@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 782 (Dec 30, 12:05Z)
+
+- **Task 68, the second warning (quick test 18) is a real fault, cause found:** asked about CompTIA Security+ at Sacramento City, Sierra gave CPL-AI's ratings for CompTIA A+. `askedTitlePick` in her service drops words under three letters, so *CompTIA A+* scores 1 of 1 on any CompTIA question and ties with *CompTIA Security+* (2 of 2); a tie kept the routes' order, and the exhibit search's new order (Dec 29) can put A+ first. It feeds Route ALIGN's worklist too. **The fix went to the rows helper `a6b72e3fd9ff0b526` for the same branch** (more matched words win a tie, four pinned cases), with a look at 7c (Chaffey's NURVN 414). One deploy carries both.
+- Pull requests open: #5837 (draft, waits for Sam), #5856 (the plan, COBIx), #5857 (checkpoint 20, merges by itself).
+
 ## NEWEST STATE, 781 (Dec 30, 12:04Z)
 
 - **Checkpoint 20 is open as #5857** (head `1a4e9f62be`, low risk: it merges by itself once `test` is green). 57 of its 58 tests passed in one go; `tests/program_requirements.test.js` failed under load and passed alone (375 of 375). Rule 9's count starts again at its merge.
