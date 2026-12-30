@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 827 (Dec 30, 14:28Z)
+
+- **#5867 (Sierra's follow-up) is cleared by COBIx on `71ec610049`** (14:28Z; its Ready job is stopped on purpose); the workflow merges it when `test` is green. Then: the exact deploy command from `/home/user`, the Orange County question once live, read whole, one line to Sam. Two small ideas of COBIx for later: cap the length of an exhibit title in the note; a narrower guard for POST.
+- **The completed rule's figures (build `36a1bbf4aec6`):** 2,439 programs at 107 colleges gain 4,963 chips against no rule at all, 57 their first, none loses one, no figure moves; #5861 alone gives 1,729 and 3,319. Most: San Bernardino Valley 70, Palomar and San Diego Mesa 67, American River 64, Long Beach City 62, Crafton Hills 54.
+- Sam is told: #5861 merged, the completed rule and #5867 follow.
+- Step 2's generated files are all current (exit 0).
+
 ## NEWEST STATE, 826 (Dec 30, 14:26Z)
 
 - **#5861 is merged (14:25Z) as COBIx cleared it, on `a036a16615`:** COBIx read that head (14:22:55Z, *No blockers*) before it saw the draft, so it went through as it stood; it is sound alone. Its display run is 52769595192 (job `br45jlyhc`). Then the live look at San Diego Mesa 05304 and one line to Sam; **round 22's helper may join `main` now, but builds the page file only after the next pull request below is in.**
