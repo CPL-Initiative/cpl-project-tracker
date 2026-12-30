@@ -1,0 +1,38 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page heading is another program's title, round 2: 31005 Mathematics A.S.-T was read from the page of Mathematics 2.0 (46245). The list of programs and the mathematics department. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of the Redwoods",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program under its own title and award, beside the newer version its record was read from."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "College of the Redwoods's own 2026-2027 catalog (redwoods.elumenapp.com), served by its catalog vendor's API (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,department,mathematics?tenant=redwoods.elumenapp.com",
+   "why": "31005: the programs of the department",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,programs?tenant=redwoods.elumenapp.com",
+   "why": "31005: every program the catalog lists",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 400
+  }
+ ]
+}

@@ -4,345 +4,168 @@
  "shape": "degree",
  "title": "Digital Design Studies",
  "award": "A.A. Degree",
- "source_url": "https://collegeofthedesert.edu/_web-items/documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=172",
+ "source_url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 11947,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 11947,
-    "output_tokens": 2260,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2260,
-  "output_tokens_details": {
-   "thinking_tokens": 803
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.09299,
- "ms": 17509,
- "seconds": 17.9,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 10,
+   "placed": 0,
    "listed": 23,
-   "share": 0.435,
+   "share": 0.0,
    "missing": [
     "ARTH2C",
+    "ARTHC1100",
+    "ARTHC1200",
     "BUAC20A",
     "BUMA10",
+    "CIS87",
+    "DDP100",
     "DDP101",
     "DDP102",
     "DDP103",
+    "DDP110",
+    "DDP111",
+    "DDP112",
     "DDP116",
+    "DDP120",
+    "DDP121",
     "DDP131",
     "DDP132",
     "DDP140",
+    "DDP144",
     "DDP195",
     "DDP95A",
     "ECON1"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "pass": true
+   "unexplained": [
+    "ARTH2C",
+    "ARTHC1100",
+    "ARTHC1200",
+    "BUAC20A",
+    "BUMA10",
+    "CIS87",
+    "DDP100",
+    "DDP101",
+    "DDP102",
+    "DDP103",
+    "DDP110",
+    "DDP111",
+    "DDP112",
+    "DDP116",
+    "DDP120",
+    "DDP121",
+    "DDP131",
+    "DDP132",
+    "DDP140",
+    "DDP144",
+    "DDP195",
+    "DDP95A",
+    "ECON1"
+   ],
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "DDP151"
-   ],
-   "flagged": [
-    "DDP151"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    27.0,
-    27.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    27.0,
-    27.0
-   ],
-   "against": "program",
-   "why": [],
-   "degree": {
-    "pass": true,
-    "status": "equal",
-    "computed": [
-     61.0,
-     61.0
-    ],
-    "stated": [
-     61.0,
-     61.0
-    ],
-    "against": "degree",
-    "ge": [
-     34.0,
-     34.0
-    ],
-    "why": [],
-    "fill": [
-     0.0,
-     0.0
-    ]
-   }
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 4,
+   "program": 0,
    "courses": 0,
-   "count": 4,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 8,
+   "count": 0,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
-   "status": "read"
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Design Studies AA Degree",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 27,
-    "max": 27
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
-    "min": 61,
-    "max": 61
+    "min": null,
+    "max": null
    },
    "ge_units": {
-    "min": 34,
-    "max": 34
+    "min": null,
+    "max": null
    },
-   "electives_fill_degree": true,
-   "outcomes": [
-    "Employ research, ideation, development, analysis, and prototyping to create evocative and engaging work.",
-    "Create appropriate typographic solutions for a variety of design situations.",
-    "Work collaboratively within a creative team.",
-    "Students will have the skills necessary to get entry level jobs or better in areas related to graphic design, marketing and advertising."
-   ],
-   "careers": [
-    "graphic design",
-    "advertising",
-    "marketing",
-    "digital content creation",
-    "web design",
-    "multimedia production",
-    "photography",
-    "related creative professions"
-   ]
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
   },
-  "blocks": [
-   {
-    "name": "REQUIRED CORE COURSES",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "DDP 100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DDP 110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DDP 151",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "DDP 111",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DDP 112",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ARTH C1100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ARTH C1200",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CIS 087",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Choose one from the following:",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "DDP 120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DDP 121",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DDP 144",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ARTH 002C",
-    "why": "not in the text"
-   },
-   {
-    "code": "BUAC 020A",
-    "why": "named only in the Graphic Design and Marketing AA section"
-   },
-   {
-    "code": "BUMA010",
-    "why": "not in the text"
-   },
-   {
-    "code": "DDP 101",
-    "why": "named only in other certificate sections"
-   },
-   {
-    "code": "DDP 102",
-    "why": "named only in other program sections"
-   },
-   {
-    "code": "DDP 103",
-    "why": "named only in other program sections"
-   },
-   {
-    "code": "DDP 116",
-    "why": "not in the text"
-   },
-   {
-    "code": "DDP 131",
-    "why": "named only in the Digital Design & Production certificate section"
-   },
-   {
-    "code": "DDP 132",
-    "why": "named only in other certificate sections"
-   },
-   {
-    "code": "DDP 140",
-    "why": "named only in other program sections"
-   },
-   {
-    "code": "DDP 195",
-    "why": "named only in the preceding certificate section"
-   },
-   {
-    "code": "DDP095A",
-    "why": "named only in other program sections"
-   },
-   {
-    "code": "ECON 1",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The catalog heading is 'Design Studies AA Degree' while the program title is 'Digital Design Studies'; read that section as this award.",
-   "The 'Choose one from the following:' list starts at the bottom of page 172 and continues on page 173 under a running header 'Digital Design & Production Certificate of Achievement'; DDP 120, DDP 121, DDP 144 read as belonging to this choice, consistent with Required Subtotal 27 (8 core courses x 3 + 3).",
-   "CIS 087 printed in catalog matches closed-list CIS 87 (same title); recorded as not a catalog addition.",
-   "DDP 151 User Experience Design is not in the closed list.",
-   "Degree total printed as 61 with Cal-GETC 34 and transferable electives 'as needed to reach 60 transferable units'; no elective units printed."
+   "The 2026-27 catalog prints Design Studies in its place.",
+   "The catalog's table of 267 programs has no 'Digital Design Studies'. It prints 'Design Studies AA', which is 44725, holds its own record and prints 10 of the 23 courses the state lists for this one."
   ]
  },
- "extracted_run": "39056007346"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52478355153",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://collegeofthedesert.edu/_documents/pdf-files/catalogs/2026-2027-catalog.pdf#page=85",
+  "retrieved": "2026-12-29 00:06-00:08 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "f6d8ed710f2b9069513c88cd9809ff16b9d171e9753b218db11848050818a005",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (23 listed)"
+ }
 }

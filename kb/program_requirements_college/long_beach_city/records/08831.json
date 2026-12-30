@@ -4,43 +4,9 @@
  "shape": "degree",
  "title": "Film",
  "award": "A.A. Degree",
- "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/film-television-electronic-media/",
- "record_shape": 4,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10404,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10404,
-    "output_tokens": 878,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 878,
-  "output_tokens_details": {
-   "thinking_tokens": 182
-  },
-  "service_tier": "standard",
-  "inference_geo": "global"
- },
- "cost_usd": 0.05918,
- "ms": 7513,
- "seconds": 7.8,
- "parts": null,
+ "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+ "record_shape": 6,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -61,7 +27,19 @@
     "TV12",
     "TV16"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "FILM1",
+    "FILM10",
+    "FILM11",
+    "FILM20",
+    "FILM21",
+    "FILM25",
+    "FILM2A",
+    "FILM2B",
+    "FILM40",
+    "TV12",
+    "TV16"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -79,6 +57,7 @@
     0.0
    ],
    "stated": null,
+   "against": null,
    "why": [
     "the record names no total"
    ]
@@ -102,74 +81,67 @@
    "not_verbatim": [],
    "pass": true
   },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
   "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Film, Television & Electronic Media",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
     "max": null
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [],
    "careers": []
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "FILM 1",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "FILM 10",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "FILM 11",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "FILM 20",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "FILM 21",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "FILM 25",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "FILM 2A",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "FILM 2B",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "FILM 40",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "TV 12",
-    "why": "not in the text as a requirement; only its course description is printed"
-   },
-   {
-    "code": "TV 16",
-    "why": "not in the text as a requirement; only its course description is printed"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The supplied text contains no section for the Film A.A. Degree. The page 'Film, Television & Electronic Media' lists only 'Film, Television, and Electronic Media - Associate in Science Transfer Degree' under Programs, plus a Courses tab with course descriptions (text cut off at TV 30).",
-   "No requirements, total units, outcomes, or careers for the Film A.A. could be recorded; the A.A. may be on a separate catalog page or no longer offered in 2026-2027. Reviewer should locate the correct page.",
-   "Course descriptions show TV 16 titled 'Video and Film Editing' (closed list: 'Video & Film Editing')."
+   "The 2026-27 catalog prints Film, Television, and Electronic Media, a degree for transfer, and no Film degree of its own.",
+   "The catalog's list of 395 awards has no 'Film' as an A.A. Degree. It prints 'Film, Television, and Electronic Media - Associate in Science Transfer Degree', which is 35539, holds its own record and prints 10 of the 11 courses the state lists for this one, and 'Film Production - Certificate of Achievement', which is 35386. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "38185403454"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52664947015",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/alphabetical-list-awards/",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "72df6012d67ab88676e7be36295b298946670b9c6c6e6cb0a7ea9784e4fa8d3d",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
 }

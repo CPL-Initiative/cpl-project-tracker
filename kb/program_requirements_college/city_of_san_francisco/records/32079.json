@@ -4,101 +4,75 @@
  "shape": "adt",
  "title": "Mathematics",
  "award": "A.S. T Degree",
- "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=341",
+ "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=444",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7240,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7240,
-    "output_tokens": 2395,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2395,
-  "output_tokens_details": {
-   "thinking_tokens": 895
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.07686,
- "ms": 19490,
- "seconds": 19.6,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 0,
    "listed": 11,
-   "share": 0.727,
+   "share": 0.0,
    "missing": [
     "CS110A",
+    "MATH110A",
+    "MATH110B",
+    "MATH110C",
     "MATH115",
+    "MATH120",
+    "MATH125",
+    "MATH130",
+    "PHYC4A",
+    "PHYC4AL",
     "STATC1000"
    ],
    "unexplained": [
-    "MATH115"
+    "CS110A",
+    "MATH110A",
+    "MATH110B",
+    "MATH110C",
+    "MATH115",
+    "MATH120",
+    "MATH125",
+    "MATH130",
+    "PHYC4A",
+    "PHYC4AL",
+    "STATC1000"
    ],
-   "none_placed": false,
+   "none_placed": true,
    "pass": false
   },
   "invented": {
-   "count": 3,
-   "codes": [
-    "CS110B",
-    "CS111B",
-    "CS131B"
-   ],
-   "flagged": [
-    "CS110B",
-    "CS111B",
-    "CS131B"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": true,
-   "status": "equal",
+   "pass": false,
+   "status": "incomplete",
    "computed": [
-    24.0,
-    25.0
+    0.0,
+    0.0
    ],
-   "stated": [
-    24.0,
-    25.0
-   ],
-   "against": "program",
-   "why": []
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 4,
+   "program": 0,
    "courses": 0,
-   "count": 4,
+   "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
+   "heading_printed": false,
    "heading_without_outcomes": false,
    "pass": true
   },
@@ -117,18 +91,18 @@
  },
  "record": {
   "program": {
-   "section_heading": "Mathematics 2.0 – AS-T Degree",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 24,
-    "max": 25
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": null,
    "degree_total": {
     "min": null,
     "max": null
@@ -138,184 +112,36 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Demonstrate computational and conceptual proficiency in differential and integral calculus, both single and multi-variable.",
-    "Assess and construct valid mathematical arguments.",
-    "Use appropriate concepts and techniques from calculus and post-calculus mathematics to solve applied problems.",
-    "Describe and utilize rules of formal systems."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Units",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 20,
-     "max": 21
-    },
-    "courses": [
-     {
-      "code": "MATH 110A",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 110B",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 110C",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Linear Algebra and Differential Equations Options: MATH 130",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "Linear Algebra and Differential Equations Options",
-    "stated": {
-     "min": 5,
-     "max": 5
-    },
-    "courses": [
-     {
-      "code": "MATH 130",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Separate coursework",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "Linear Algebra and Differential Equations Options",
-    "stated": {
-     "min": 6,
-     "max": 6
-    },
-    "courses": [
-     {
-      "code": "MATH 120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH 125",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Choose one of the following options: programming course",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": "Choose one of the following options",
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "CS 110B",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS 111B",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CS 131B",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Choose one of the following options: PHYC 4A and PHYC 4AL",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "Choose one of the following options",
-    "stated": {
-     "min": 4,
-     "max": 4
-    },
-    "courses": [
-     {
-      "code": "PHYC 4A",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYC 4AL",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CS 110A",
-    "why": "not in the text; catalog lists CS 110B, CS 111B, CS 131B instead"
-   },
-   {
-    "code": "STAT C1000",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The 'Required Units 20.0-21.0' figure covers MATH 110A/B/C plus the Linear Algebra and Differential Equations option (5.0-6.0); recorded as stated on the first block though that block holds only the 15 units of calculus.",
-   "The page says students must complete 60 semester units including Cal-GETC; read as the standard ADT requirement sentence, not a printed degree total, so degree_total is null. Cal-GETC units are not printed.",
-   "Closed-list code 'PHYC4A' matches catalog 'PHYC 4A'; treated as the same course.",
-   "PHYC 4AL has no units printed beside it in the extracted text (stray '1.0 1.0' appear at the bottom of page 342, possibly its units); option total printed as 4.0 with PHYC 4A at 3.0.",
-   "The last option ('Choose one of the following options Units 4.0') read as either one CS programming course or the PHYC 4A + PHYC 4AL pair.",
-   "Program title in the catalog is 'Mathematics 2.0'; the following Microsoft Windows Networking certificate section was ignored."
+   "The 2026-27 catalog prints Mathematics 2.0 in its place.",
+   "The catalog's index of programs prints two awards under Mathematics, 'Mathematics 2.0 Associate in Science for Transfer' and 'Data Science Associate in Science' (PDF p.444). The Mathematics section prints 'Mathematics 2.0 – AS-T Degree' (PDF p.341), which is 46300 and holds its own record. It prints 8 of the 11 courses the state lists for this one."
   ]
  },
- "extracted_run": "44474797786",
  "catalog_year": "2026-2027",
- "source_sha": "84df7a6804d857d8",
- "source_codes": [
-  "MATH110A",
-  "MATH110B",
-  "MATH110C",
-  "MATH120",
-  "MATH125",
-  "MATH130",
-  "PHYC4AL"
- ],
- "source_coverage": 0.636
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=444",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "d90ca6554a0462ce347cbb7e1d8231f567ffd8cfd8682b2df9da4c6d4926da5b",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
 }

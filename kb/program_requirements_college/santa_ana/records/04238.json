@@ -4,44 +4,9 @@
  "shape": "degree",
  "title": "English",
  "award": "A.A. Degree",
- "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925",
+ "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35924",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 7148,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 7148,
-    "output_tokens": 2850,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2850,
-  "output_tokens_details": {
-   "thinking_tokens": 764
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.08559,
- "ms": 22376,
- "seconds": 22.7,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29 and 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -55,80 +20,41 @@
    "pass": true
   },
   "invented": {
-   "count": 19,
-   "codes": [
-    "CHNS101",
-    "CHNS102",
-    "ENGL213",
-    "ENGL220",
-    "ENGL233A",
-    "ENGL233B",
-    "ENGL233C",
-    "ENGL243",
-    "ENGL245",
-    "ENGL246",
-    "ENGL270",
-    "ENGL278",
-    "ENGLC1001",
-    "ENGLC1001H",
-    "FREN101",
-    "FREN102",
-    "FREN201",
-    "FREN201H",
-    "FREN202"
-   ],
-   "flagged": [
-    "CHNS101",
-    "CHNS102",
-    "ENGL213",
-    "ENGL220",
-    "ENGL233A",
-    "ENGL233B",
-    "ENGL233C",
-    "ENGL243",
-    "ENGL245",
-    "ENGL246",
-    "ENGL270",
-    "ENGL278",
-    "ENGLC1001",
-    "ENGLC1001H",
-    "FREN101",
-    "FREN102",
-    "FREN201",
-    "FREN201H",
-    "FREN202"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
     19.0,
-    25.0
+    19.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 6,
    "courses": 0,
-   "count": 0,
+   "count": 6,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": false,
+   "heading_printed": true,
    "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "pass": true
   },
@@ -138,17 +64,17 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "English : A.A.-T Degree for Transfer",
+   "section_heading": "English : A.A. Degree",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 19,
+    "max": 19
    },
-   "open_elective_units": null,
+   "open_elective_units": 9,
    "degree_elective_units": {
     "min": null,
     "max": null
@@ -164,56 +90,26 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "demonstrate the ability to read and analyze a text, not limited to written fiction.",
-    "produce a college-level essay addressing the concerns of a given assignment.",
-    "use appropriately chosen research material that is documented and cited correctly in MLA format."
+    "employ active reading and critical thinking skills to analyze, respond to, and evaluate various texts.",
+    "use the writing process to develop polished compositions that align with the intended purpose and audience.",
+    "use language, sentence structure, and punctuation effectively to convey the intended meaning and tone.",
+    "locate both primary and secondary sources of information (using the web, the library, and the library databases) and evaluate them for credibility and accuracy.",
+    "correctly integrate and document sources in MLA format to avoid plagiarism.",
+    "demonstrate familiarity with major authors, works, genres, literary styles, and literary critical paradigms."
    ],
-   "careers": []
+   "careers": [
+    "law",
+    "politics",
+    "education",
+    "communications"
+   ]
   },
   "blocks": [
    {
-    "name": "CORE COURSES Option 1: Select two (8 units)",
+    "name": "Major requirements for the Associate in Arts degree",
     "rule": "all",
     "minimum": null,
-    "option_group": "Core Courses",
-    "stated": {
-     "min": 8,
-     "max": 8
-    },
-    "courses": [
-     {
-      "code": "ENGL C1001",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGL C1001H",
-        "units": 4,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL C1003",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGL C1003H",
-        "units": 4,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "CORE COURSES Option 2: Select one (4 units)",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "Core Courses",
+    "option_group": null,
     "stated": {
      "min": 4,
      "max": 4
@@ -227,6 +123,7 @@
        {
         "code": "ENGL C1003H",
         "units": 4,
+        "units_max": null,
         "catalog_addition": false
        }
       ],
@@ -235,9 +132,9 @@
     ]
    },
    {
-    "name": "List A: Select two (6 units)",
-    "rule": "choose_courses",
-    "minimum": 2,
+    "name": "Choose six units from these survey courses",
+    "rule": "choose_units",
+    "minimum": 6,
     "option_group": null,
     "stated": {
      "min": 6,
@@ -287,206 +184,33 @@
       "catalog_addition": false
      }
     ]
-   },
-   {
-    "name": "LIST B",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": 6,
-     "max": 6
-    },
-    "courses": [
-     {
-      "code": "ENGL 213",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 220",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 233A",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 233B",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 233C",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 243",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 245",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 246",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 270",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 278",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "LIST C: Select one (3-5 units)",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 5
-    },
-    "courses": [
-     {
-      "code": "CHNS 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CHNS 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "FREN 101",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "FREN 102",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "FREN 201",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "FREN 201H",
-        "units": 5,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "FREN 202",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The requested award is 'A.A. Degree', but the only section in the text is 'English : A.A.-T Degree for Transfer' (Program Code SAC.ENGL.AAT); the closed list matches this section. Reviewer should confirm the award type.",
-   "CORE COURSES heading prints 4.0-8.0 overall (Option One 8 units, Option Two 4 units); recorded as two blocks in option group 'Core Courses' with their own stated totals.",
-   "LIST B unit requirement depends on the core option chosen: Option 1 requires 3 units, Option 2 requires 6 units; minimum recorded as 3 and the printed block total 6.0 as stated. LIST B also allows any LIST A course not already used and any English course articulated as lower division preparation for the English major at a CSU; those List A courses are not repeated in the block.",
-   "LIST C also allows any course from LIST A or B not already used, any CSU transferable English course, and any language course other than English articulated to CSU-GE Area C or IGETC Area 3B; the printed list is a partial set of examples.",
-   "Catalog text is cut off in LIST C at 'FREN 202 Intermediate Frenc'; units for FREN 202 are not printed and further courses are likely missing.",
-   "FREN 201H recorded as the honors alternative of FREN 201.",
-   "No total for the major, no degree total, no GE pattern, no outcomes and no careers appear in the provided text (possibly due to truncation)."
+   "The page asks for 9 units of electives from any 200 or above English language or literature class, including those above not taken as part of the 6-unit requirement. It names no other course."
   ]
  },
- "extracted_run": "38843461766",
- "plo_handover": {
-  "session": "S880",
-  "batch": "plo_santa_ana_20261227",
-  "flag": "outcomes_printed_under_another_award",
-  "confidence": 60,
-  "application": "own_page",
-  "action": "add_outcomes_to_existing_record",
-  "rule": "own_page_other_award",
-  "why": "the page is the transfer degree's, which the state lists apart (32436)",
-  "source": {
-   "address": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925",
-   "heading": "Learning Outcome(s)",
-   "printed_title": "English",
-   "printed_award": "A.A.-T Degree for Transfer",
-   "printed_control_number": "32436",
-   "filed_in": "kb/program_outcomes_printed/santa_ana.json",
-   "key": "35925"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52661959053",
+ "hand_filed": {
+  "batch": "reread_20261230_wrong_page_2",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35924",
+  "retrieved": "2026-12-29 18:20-18:30 PT",
+  "match_confidence": 98,
+  "match_why": "the page prints the program's title, its award and its control number, 04238, and all eight courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-2-s880",
+   "by": "S880, the page reader's runs of 2026-12-28 to 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
   },
-  "before": {
-   "outcomes": []
-  },
-  "added": [
-   {
-    "seq": 1,
-    "text": "demonstrate the ability to read and analyze a text, not limited to written fiction.",
-    "lines": [
-     2
-    ]
-   },
-   {
-    "seq": 2,
-    "text": "produce a college-level essay addressing the concerns of a given assignment.",
-    "lines": [
-     3
-    ]
-   },
-   {
-    "seq": 3,
-    "text": "use appropriately chosen research material that is documented and cited correctly in MLA format.",
-    "lines": [
-     4
-    ]
-   }
-  ]
+  "staged_sha256": "ce373373f78ee013ae39afa4b71cd5b508c3f8e6b3154c4bf28011d73e63e9e4",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
  }
 }
