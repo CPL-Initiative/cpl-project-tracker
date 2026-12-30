@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 852 (Dec 30, 16:13Z): THE 37 ARE WRITTEN, THE PAGES ARE UPDATED, THE COUNT CALL IS DEPLOYING
+
+- **The 37 subjects: WRITTEN 16:11:11Z** (run 52788354674), read live 16:11:40Z: 37 rows, batch 1 = 21 (20 kept, KINE M1864 to Sociology), batch 2 = 16 (15 kept, ENVR M1027 to Ecology), WELD M1137 in Welding. **Receipt posted on #5837** (comment 8226917079). The receipt file is **#5879** (under `kb/migrations/`, so high risk: Ready line by job `bi3jyjg3l`). **To tell Sam (one line, with the counts).**
+- **Program pages: the display run 52785355595 ended: 2,858 of 2,858 written,** errors 0, not confirmed 0 (17,822 already right; 29 keys of the page file hold no record in the database, which the step allows: later, look at what they are). Live: El Camino 19860 carries *The state's list is older than the catalog: these courses carry new codes* and 2 to adopt; San Diego Mesa 45826 shows its flag of 60; Chabot 40798 and Los Angeles City 37221 have their pages. **To tell Sam:** 964 programs at 55 colleges gained 1,644 *Adopt* chips, the 23 new programs show.
+- **The count call: deployed from `main` at 16:10Z** with Sam's exact command (only #5873 changed in `chatbox/` since 14:39Z). Job `b3loj8cvw` follows it; log `$S/deploy_1610.log`; then one line to Sam.
+- **#5872:** waits for `test`, then its Ready line (job `bf614vot7`). **The two front page helpers** are at work (ids in block 850).
+
 ## NEWEST STATE, 851 (Dec 30, 16:09Z): COBIx CLEARED THE 37 SUBJECTS AND THE COUNT CALL
 
 - **#5875 (the 37) and #5873 (the count call): No blockers, 16:08Z;** both merge at the next sweep. **Reread live right before the write, 16:09:18Z: 0 rows on the 37, cohort 0.** Job `bmqnbbc54` waits for both merges and the write's run.
