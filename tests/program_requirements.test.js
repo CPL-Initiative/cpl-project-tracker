@@ -671,8 +671,8 @@ block("(8)", function () {
   check("(8) addenda count live ones only, and a status-file note replaces the foot",
     /2 found at 2 colleges; 1 read\./.test(byTitle["Catalog addenda"].textContent) &&
     /The reading agent starts after the Oct 11 census apply\./.test(byTitle["Catalog addenda"].textContent), byTitle["Catalog addenda"].textContent);
-  check("(8) the CPL figures read the live build: every record carries one, the newest named",
-    /Every record carries a display build; the newest is 8292780f6cd5\./.test(byTitle["CPL figures"].textContent) &&
+  check("(8) the CPL figures read live: every record has them, whatever build each names, and the build of the record loaded last",
+    /Every record has its CPL figures\. The record loaded last took them from build 8292780f6cd5\./.test(byTitle["CPL figures"].textContent) &&
     /Built Oct 6/.test(byTitle["CPL figures"].textContent), byTitle["CPL figures"].textContent);
   check("(8) Sierra's card says she quotes the complete records (Sheet 95 card 2), never only the confirmed",
     /Sierra quotes the \d[\d,]* complete records \(a program active in COCI whose record passes the machine checks\); CPL Pathways draws every record, each marked\./.test(byTitle["Sierra and CPL Pathways"].textContent)
@@ -703,8 +703,9 @@ block("(8)", function () {
   nb.M._state.progress.build = { build: "8292780f6cd5", built: "2026-10-06", unbuilt: 2 };
   nb.M._render();
   const fig = Array.prototype.filter.call(nb.root.querySelectorAll(".prh-pg-grid > li"), function (li) { return li.querySelector("h4").textContent === "CPL figures"; })[0];
-  check("(8) records with no display build wait for the next one, by count",
-    /20 records carry a display build, the newest 8292780f6cd5; 2 wait for the next build\./.test(fig.textContent) && fig.classList.contains("prh-pg-going"), fig.textContent);
+  check("(8) records with no figures wait for the next build, by count",
+    /20 records have their CPL figures; 2 wait for the next build\. The record loaded last took them from build 8292780f6cd5\./.test(fig.textContent) &&
+    fig.classList.contains("prh-pg-going"), fig.textContent);
 
   // How many a person checked moves no milestone (S758): with 12 checked, You are here stays on Read program maps.
   const early = progressReady(12);

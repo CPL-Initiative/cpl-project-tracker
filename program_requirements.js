@@ -926,9 +926,12 @@
           (got || []).forEach(function (r) { keys[r.college + "|" + r.control_number] = 1; at[r.control_number] = r.college; });
           G.activeKeys = keys; G.activeCollege = at; G.active = (got || []).length;
         }).catch(miss("active")),
-      /* The display build: the newest record's, and how many records carry none yet. Both
-         read stored columns or one row's display, never a path over every row (S405), and go out
-         under the reader's own sign-in, as every record read does. */
+      /* The display build: the one the record loaded last carries, and how many records have no
+         figures yet. A display run writes only the records whose facts changed (S880), so a
+         record's build is the one that last changed it, and a record with an older one is not
+         waiting: only a record with no display is. Both read stored columns or one row's display,
+         never a path over every row (S405), and go out under the reader's own sign-in, as every
+         record read does. */
       Promise.all([
         fetch(REST + "/program_requirement_records?select=build:display->>build,built:display->>built" +
           "&display=not.is.null&order=loaded_at.desc&limit=1", { headers: sessionHeaders() })
@@ -2685,15 +2688,15 @@
         return x.addendaColleges ? ["Open the " + x.addendaColleges + (x.addendaColleges === 1 ? " college" : " colleges") + " listing one", TO.addenda] : null;
       } },
     /* The display build (kb/_build_roep_display.py) writes each record's CPL figures. Read live:
-       the newest record's build, and how many records carry none yet (S415; it counted the
-       checked records only, so 15,914 records sat outside the card). */
+       how many records have none yet (S415; it counted the checked records only, so 15,914 records
+       sat outside the card), and the build the record loaded last took its figures from. */
     { id: "figures", title: "CPL figures", needs: ["B"],
       status: function (x) { return !x.build ? "not" : x.unbuilt ? "going" : "done"; },
       what: function (x) {
-        if (!x.build) return "No record carries a display build yet.";
-        return x.unbuilt ? fmt(x.read - x.unbuilt) + " records carry a display build, the newest " + x.build + "; " +
-          fmt(x.unbuilt) + (x.unbuilt === 1 ? " waits" : " wait") + " for the next build."
-          : "Every record carries a display build; the newest is " + x.build + ".";
+        if (!x.build) return "No record has its CPL figures yet.";
+        return (x.unbuilt ? fmt(x.read - x.unbuilt) + " records have their CPL figures; " +
+          fmt(x.unbuilt) + (x.unbuilt === 1 ? " waits" : " wait") + " for the next build." : "Every record has its CPL figures.") +
+          " The record loaded last took them from build " + x.build + ".";
       },
       foot: function (x) { return x.builtDay ? "Built " + x.builtDay : ""; },
       open: function (x) { return x.read ? ["Open the " + fmt(x.read) + " records", TO.records] : null; } },

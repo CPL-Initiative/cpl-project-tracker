@@ -24,6 +24,7 @@ wrong, each pinned here with no network:
 
 Run from the repo root: python3 tests/display_receipt_store_test.py
 """
+import contextlib
 import gzip
 import io
 import json
@@ -34,6 +35,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -342,17 +344,22 @@ try:
         code = A.main(["--apply", "--run", "1"], request=lambda m, p, b=None: calls.append(m) or [],
                       sleep=lambda s: None, fetch=bad.get)
         check(code == 1 and not calls, "main() refuses an apply with no matching copy before any table read")
-        rows = []
+        rows, held = [], {}         # the writes sent, and each row's fingerprint (S880): none until it holds a display
 
         def table(method, path_qs, body=None):
             calls.append(method)
+            q = urllib.parse.unquote(path_qs)
             if method == "GET":
                 # The second page read starts after the last key (keyset, S687), so it is empty here.
-                return [] if "&or=" in path_qs or "control_number=gt." in path_qs else [
-                    {"college": "Cerritos College", "control_number": "02201", "build": BUILD if rows else None},
-                    {"college": "Mt. San Antonio College", "control_number": "03086",
-                     "build": BUILD if rows else None}]
+                if "&or=" in q or "control_number=gt." in q:
+                    return []
+                return [{"college": c, "control_number": n, A.FACTS: held.get(n), "facts": held.get(n), "build": "dddddddddddd"}
+                        for c, n in (("Cerritos College", "02201"), ("Mt. San Antonio College", "03086"))
+                        if "limit=" in q or '"%s"' % n in q]
+            if A.FACTS in body:
+                return []               # no row here holds a display without its fingerprint
             rows.append(path_qs)
+            held[q.split("control_number=eq.")[1]] = A.facts_md5(body["display"])
             return [{"control_number": "x"}]
         code = A.main(["--apply", "--run", "2", "--attempt", "1"], request=table, sleep=lambda s: None,
                       fetch=bucket.get)
@@ -368,12 +375,27 @@ try:
         json.dump({"rollback": {"to_null": [], "reapply": {BUILD: ["Cerritos College|02201"]}}}, open(record, "w"))
         rows.clear()
         calls.clear()
+        held["02201"] = "the facts a later build wrote"
         code = A.main(["--apply", "--run", "3", "--attempt", "1", "--receipt", NAME, "--only-keys-from", record],
                       request=table, sleep=lambda s: None, fetch=bucket.get)
         rec3 = json.load(open(A.applied_path(path, "3")))
         check(code == 0 and len(rows) == 1 and "control_number=eq.02201" in rows[0] and rec3["statements"] == 1
-              and rec3["receipt_sha256"] == S.sha256_bytes(data),
+              and rec3["receipt_sha256"] == S.sha256_bytes(data) and rec3["before"] == {"Cerritos College|02201": "dddddddddddd"},
               "--receipt with --only-keys-from writes that stored receipt to the record's keys alone")
+        # S880: a row whose display was edited outside any build held other facts than its build's receipt, so that
+        # receipt is not its undo. It is left alone and named, and the rest go back.
+        two = ["Cerritos College|02201", "Mt. San Antonio College|03086"]
+        was = {"%s|%s" % (r["college"], r["control_number"]): A.facts_md5(r["display"]) for r in A.parse(gzip.decompress(data).decode())}
+        json.dump({"rollback": {"to_null": [], "reapply": {BUILD: two}}, "before_facts": dict(was, **{two[0]: "edited since"})}, open(record, "w"))
+        held.update({"02201": "later facts", "03086": "later facts"})
+        rows.clear()
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = A.main(["--apply", "--run", "8", "--attempt", "1", "--receipt", NAME, "--only-keys-from", record],
+                          request=table, sleep=lambda s: None, fetch=bucket.get)
+        check(code == 1 and len(rows) == 1 and "control_number=eq.03086" in rows[0]
+              and "LEFT ALONE: 1 rows" in said.getvalue() and two[0] in said.getvalue(),
+              "a rollback leaves alone a row its receipt cannot restore, names it, restores the rest and exits 1")
         # S695: a record moved to display/applied/ (only its pointer left) is read through the pointer, and a
         # pointer whose stored bytes cannot be read refuses the rollback before any table read.
         moved = os.path.join(folder, "program_requirement_records_display_2026-11-13_%s.applied_7.json" % BUILD)
@@ -384,6 +406,7 @@ try:
               "the applied record left the tree for its pointer")
         rows.clear()
         calls.clear()
+        held["02201"] = "the facts a later build wrote"
         code = A.main(["--apply", "--run", "5", "--attempt", "1", "--receipt", NAME, "--only-keys-from", moved],
                       request=table, sleep=lambda s: None, fetch=bucket.get)
         check(code == 0 and len(rows) == 1 and "control_number=eq.02201" in rows[0] and not os.path.exists(moved),

@@ -61,10 +61,13 @@ name: Program requirements, one college
 #
 # display (a dispatch with step=display, never a push): applies the receipt of
 #   the display build cpl_pathways_roep_data.js carries
-#   (kb/_program_requirements_display_apply.py), one PATCH of display a program,
-#   with the service key. A checked program's display changes only on Sam's go,
-#   so a dispatch is that go carried out. It reads each row's build first and
-#   commits the applied record beside the receipt, which is the rollback. Until
+#   (kb/_program_requirements_display_apply.py), one PATCH of display a program
+#   whose facts changed (S880), with the service key. A checked program's display
+#   changes only on Sam's go, so a dispatch is that go carried out. It reads each
+#   row's fingerprint first (display_facts_md5; without the column it stops and
+#   names the migration), slows when the database does, and stops when it keeps
+#   failing: dispatch it again and it writes only what is left. It commits the
+#   applied record beside the receipt, which is the rollback. Until
 #   S356 a session pushed each receipt through apply_migration; a college's is
 #   megabytes. From S680 (#3476) no display receipt is committed: the job builds
 #   it from the branch's committed records (refused when its build is not the
@@ -391,11 +394,10 @@ jobs:
       github.actor != 'github-actions[bot]' &&
       github.event_name == 'workflow_dispatch' && github.event.inputs.step == 'display'
     runs-on: ubuntu-latest
-    # One GET and one PATCH a program, in turn. At 30 minutes, build 66b50c86891e's first
-    # apply (run 38857449086, 2026-10-16 05:45Z) was cancelled after 6,875 of 7,125 programs
-    # and filed no applied record, which is the rollback; its re-run (38909267523) took 26
-    # minutes, 0.22 s a program (6,320 took 14 minutes the day before). 120 holds about
-    # 30,000 programs at that pace (S398).
+    # The apply sends one request at a time and stops itself at 100 minutes with its record filed
+    # (S880), so this limit never cuts it off. At 30 minutes it once did: build 66b50c86891e's first
+    # apply (run 38857449086, 2026-10-16 05:45Z) was cancelled after 6,875 of 7,125 programs and
+    # filed no applied record, which is the rollback.
     timeout-minutes: 120
     permissions:
       contents: write

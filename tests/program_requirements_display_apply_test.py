@@ -17,33 +17,37 @@ college's receipt is megabytes. The ways that goes wrong are known in advance:
   * The rollback is the before-build of every row written: null goes back to
     null, an older build goes back by its own receipt.
 
-S644 made the apply fast (69 minutes for 17,598 statements in series, run
-43310473532): before-values in pages, the writes in a bounded pool. Its
-failure modes, each pinned below against a fake table:
+From S880 a run writes only the programs whose facts changed (Sam, 2026-12-29: "no need
+to overwrite all with same data"; run 52635073220 set out to write 20,411 rows again for 14
+new programs, eight at a time, and the database stopped answering). Its failure modes,
+each pinned below against a fake table that keeps the fingerprint as the trigger does, and
+a fake clock:
 
+  * A row written because its build mark is older, though its facts are the same.
+  * A plan that opens every display to find the few that changed.
+  * A run that keeps asking a database that has slowed or stopped answering.
+  * A run after a stopped one that writes everything again.
   * A before-read that stops at the first page (PostgREST caps a page at
     1,000) reports every later row missing and writes none of them.
-  * A pool that writes a row twice, or never, or a 5xx that ends the row
-    instead of retrying it.
   * A rollback built from a write's response: a write that committed and lost
     its response would leave the record without it. The record is finished
     from a fresh read.
   * A plan filed after the writes: a run canceled mid-write leaves no rollback.
-  * A row that already carries the build is written again (a re-run costs the
-    whole build), and a few missing keys fail a run that wrote everything
-    else, while a wrong build's thousands of missing keys must still fail it.
+  * A few missing keys fail a run that wrote everything else, while a wrong
+    build's thousands of missing keys must still fail it.
 
 Each is pinned against the module's own functions, with no network.
 Run from repo root: python3 tests/program_requirements_display_apply_test.py
 """
+import contextlib
 import gzip
+import hashlib
+import io
 import json
 import os
 import shutil
 import sys
 import tempfile
-import threading
-import time
 import urllib.error
 import urllib.parse
 
@@ -107,14 +111,13 @@ except SystemExit:
     check(True, "a page mixing builds is refused")
 
 
-def keyset(expr):
-    """(college, control_number) from or=(college.gt."C",and(college.eq."C",control_number.gt."N")), reading
-    PostgREST's double-quoted values with their backslash escapes."""
+def quoted(expr):
+    """The double-quoted values of a PostgREST expression, their backslash escapes read."""
     vals, i = [], 0
     while True:
         i = expr.find('"', i)
         if i < 0:
-            break
+            return vals
         j, v = i + 1, ""
         while expr[j] != '"':
             if expr[j] == "\\":
@@ -123,77 +126,121 @@ def keyset(expr):
             j += 1
         vals.append(v)
         i = j + 1
+
+
+def keyset(expr):
+    """(college, control_number) from or=(college.gt."C",and(college.eq."C",control_number.gt."N"))."""
+    vals = quoted(expr)
     assert len(vals) == 3 and vals[0] == vals[1], expr
     assert expr.startswith("(college.gt.") and ",and(college.eq." in expr and ",control_number.gt." in expr, expr
     return vals[0], vals[2]
 
 
-class Table:
-    """program_requirement_records as PostgREST serves it: pages of at most
-    `cap` rows by limit and offset, a one-key GET, a one-key PATCH of display.
-    `on_patch(key, attempt)` may raise before the write ("before") or after it
-    commits ("after"), which is a lost response."""
+class Clock:
+    """The run's time: a rest or an answer moves it, and nothing waits."""
 
-    def __init__(self, held, cap=1000):
-        self.rows = {k: ({"build": b} if b else None) for k, b in held.items()}
-        self.cap, self.calls, self.patches = cap, [], {}
-        self.lock, self.live, self.peak = threading.Lock(), 0, 0
+    def __init__(self):
+        self.now, self.naps = 0.0, []
+
+    def __call__(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.naps.append(seconds)
+        self.now += seconds
+
+
+class Table:
+    """program_requirement_records as PostgREST serves it: pages of keys and fingerprints of at most `cap` rows,
+    reads by key, and a PATCH, with the trigger that keeps display_facts_md5. `opened` counts the displays its
+    answers opened. A row is a display, or the build that wrote one with other facts than any receipt's here."""
+
+    def __init__(self, held, cap=1000, bare=False):
+        self.rows = {k: ({"build": d} if isinstance(d, str) else d) for k, d in held.items()}
+        self.facts = {k: None if bare or d is None else A.facts_md5(d) for k, d in self.rows.items()}
+        self.cap, self.calls, self.patches, self.opened = cap, [], {}, 0
+        self.clock, self.took = Clock(), 0.1       # seconds an answer takes: a number, or a function of the call
         self.hide = set()          # keys a page read leaves out (a page that shifted)
-        self.get_fail = set()      # keys whose one-key GET fails
-        self.fail = {}             # key -> list of ("before"|"after", exception), one per attempt
+        self.key_fail = set()      # keys whose read by key fails
+        self.fail = {}             # key -> list of ("before"|"after", exception), one per write of it
         self.page_fail = []        # exceptions the next page reads raise, in turn
+        self.down = None           # a function of the call: True while the database answers nothing
         self.on_first_patch = None
-        self.delay = 0.0
+
+    def put(self, k, display):
+        self.rows[k], self.facts[k] = display, A.facts_md5(display) if display else None
 
     def __call__(self, method, path_qs, body=None):
+        self.calls.append((method, path_qs, body))
+        self.clock.now += self.took(self) if callable(self.took) else self.took
+        if self.down and self.down(self):
+            raise e503()
         path, _, qs = path_qs.partition("?")
         q = {k: v[0] for k, v in urllib.parse.parse_qs(qs, keep_blank_values=True).items()}
-        with self.lock:
-            self.calls.append((method, path_qs, body))
+        assert "offset" not in q, "an offset page read: %s" % path_qs
         if method == "GET" and "limit" in q:
             if self.page_fail:
                 raise self.page_fail.pop(0)
             keys = sorted((k for k in self.rows if k not in self.hide), key=lambda k: tuple(k.split("|")))
-            if "college" in q:
-                keys = [k for k in keys if k.split("|")[0] == q["college"][3:]]
-            if "offset" in q:
-                raise AssertionError("an offset page read: %s" % path_qs)
-            if "control_number" in q:                     # keyset within one college
-                keys = [k for k in keys if k.split("|")[1] > q["control_number"][3:]]
             if "or" in q:                                 # keyset across colleges
                 c, n = keyset(q["or"])
+                assert q["college"] == "gte." + c, path_qs
                 keys = [k for k in keys if tuple(k.split("|")) > (c, n)]
-            lim = min(int(q["limit"]), self.cap)
-            return [{"college": k.split("|")[0], "control_number": k.split("|")[1],
-                     "build": (self.rows[k] or {}).get("build")} for k in keys[:lim]]
-        k = "%s|%s" % (q["college"][3:], q["control_number"][3:])
+            elif "college" in q:
+                keys = [k for k in keys if k.split("|")[0] == q["college"][3:]]
+                if "control_number" in q:                 # keyset within one college
+                    keys = [k for k in keys if k.split("|")[1] > q["control_number"][3:]]
+            return self.answer(keys[:min(int(q["limit"]), self.cap)], q["select"])
+        many = q["control_number"].startswith("in.")
+        keys = ["%s|%s" % (q["college"][3:], n) for n in (quoted(q["control_number"]) if many else [q["control_number"][3:]])]
         if method == "GET":
-            if k in self.get_fail:
+            if self.key_fail & set(keys):
                 raise e400()
-            return [{"build": (self.rows[k] or {}).get("build")}] if k in self.rows else []
-        with self.lock:
-            first = not self.patches
-            n = self.patches[k] = self.patches.get(k, 0) + 1
-            self.live += 1
-            self.peak = max(self.peak, self.live)
-        try:
-            if first and self.on_first_patch:
-                self.on_first_patch()
-            if self.delay:
-                time.sleep(self.delay)
-            plan = self.fail.get(k, [])
-            when, exc = plan[n - 1] if n <= len(plan) else (None, None)
-            if when == "before":
-                raise exc
-            if k not in self.rows:
-                return []
-            self.rows[k] = body["display"]
-            if when == "after":
-                raise exc
-            return [{"control_number": k.split("|")[1]}]
-        finally:
-            with self.lock:
-                self.live -= 1
+            return self.answer([k for k in keys if k in self.rows], q["select"])
+        if A.FACTS in body:                               # the trigger fills it from the display the row holds
+            assert body == {A.FACTS: None} and q["display"] == "not.is.null" and q[A.FACTS] == "is.null", path_qs
+            keys = [k for k in keys if self.rows.get(k) and self.facts[k] is None]
+            self.opened += len(keys)
+            for k in keys:
+                self.facts[k] = A.facts_md5(self.rows[k])
+            return self.answer(keys, q["select"])
+        k, = keys
+        if not self.patches and self.on_first_patch:
+            self.on_first_patch()
+        n = self.patches[k] = self.patches.get(k, 0) + 1
+        plan = self.fail.get(k, [])
+        when, exc = plan[n - 1] if n <= len(plan) else (None, None)
+        if when == "before":
+            raise exc
+        if k not in self.rows:
+            return []
+        self.put(k, body["display"])
+        if when == "after":
+            raise exc
+        return [{"control_number": k.split("|")[1]}]
+
+    def answer(self, keys, select):
+        out = []
+        for k in keys:
+            r = {}
+            for col in select.split(","):
+                name, _, what = col.partition(":")
+                what = what or name
+                if what == "display->>build":
+                    self.opened += self.rows[k] is not None
+                r[name] = {"college": k.split("|")[0], "control_number": k.split("|")[1], A.FACTS: self.facts[k],
+                           "display->>build": (self.rows[k] or {}).get("build")}[what]
+            out.append(r)
+        return out
+
+    def run(self, rows, run="1", **kw):
+        """One apply of `rows` against this table, on its clock."""
+        kw.setdefault("log", lambda *a: None)
+        self.calls, self.patches, self.opened, self.clock.naps = [], {}, 0, []
+        return A.apply(rows, BUILD, full, run, request=self, sleep=self.clock.sleep, clock=self.clock, **kw)
+
+    def sent(self, method, has):
+        return [(p, b) for m, p, b in self.calls if m == method and has in p + json.dumps(b)]
 
 
 def e503():
@@ -203,9 +250,6 @@ def e503():
 def e400():
     return urllib.error.HTTPError("https://x/rest/v1/t", 400, "Bad Request", None, None)
 
-
-naps = []
-nap = naps.append
 
 tmp = tempfile.mkdtemp()
 try:
@@ -217,8 +261,8 @@ try:
 
     # The two-row receipt: what a PATCH carries, and the rollback's two shapes.
     t = Table({"Cerritos College|02201": None, "Mt. San Antonio College|03086": OLD})
-    rec = A.apply(rows, BUILD, full, "123", request=t, sleep=nap, log=lambda *a: None)
-    patches = [c for c in t.calls if c[0] == "PATCH"]
+    rec = t.run(rows, "123")
+    patches = [c for c in t.calls if c[0] == "PATCH" and "display" in c[2]]
     check(rec["state"] == "confirmed" and rec["written"] == 2 and not rec["errors"] and not rec["missing"],
           "both rows written and confirmed")
     check(all(set(b) == {"display"} for _, _, b in patches)
@@ -264,67 +308,170 @@ try:
 
     # A build of 2,350 statements over a table of 2,350 rows, three colleges.
     many = [{"college": "College %s" % "ABC"[i % 3], "control_number": "%05d" % i,
-             "display": {"build": BUILD, "i": i}} for i in range(2350)]
+             "display": {"build": BUILD, "built": "2026-11-13", "i": i}} for i in range(2350)]
     keys = ["%s|%s" % (r["college"], r["control_number"]) for r in many]
 
     def table(**kw):
         return Table({k: (None if i % 5 == 0 else OLD) for i, k in enumerate(keys)}, **kw)
 
+    def same(**kw):
+        """The table as an older build left it: every row's facts are the receipt's, under the older marks."""
+        return Table({k: dict(r["display"], build=OLD, built="2026-11-12") for k, r in zip(keys, many)}, **kw)
+
     out = os.path.join(tmp, "applied.json")
     t = table()
-    t.delay = 0.002
     seen = {}
-
-    def peek():
-        seen.update(json.load(open(out)))
-    t.on_first_patch = peek
-    rec = A.apply(many, BUILD, full, "200", request=t, out=out, workers=8, sleep=nap, log=lambda *a: None)
-    pages = [p for m, p, _ in t.calls if m == "GET" and "limit=" in p]
-    first_patch = next(i for i, c in enumerate(t.calls) if c[0] == "PATCH")
-    check(len([p for m, p, _ in t.calls[:first_patch] if m == "GET"]) == 4
-          and all("order=college.asc,control_number.asc" in p for p in pages),
-          "the before-read is pages of 1,000 in a stable order, read to an empty page: 3 full and partial, 1 empty "
-          "(got %d GETs before the first write)" % len([c for c in t.calls[:first_patch] if c[0] == "GET"]))
-    check(not any(m == "GET" and "limit=" not in p for m, p, _ in t.calls),
-          "no row is read one at a time when the pages hold every key")
+    t.on_first_patch = lambda: seen.update(json.load(open(out)))
+    rec = t.run(many, "200", out=out)
+    first_patch = next(i for i, c in enumerate(t.calls) if c[0] == "PATCH" and "display" in c[2])
+    pages = [p for m, p, _ in t.calls[:first_patch] if "limit=" in p]
+    check(len(pages) == 4 and all("order=college.asc,control_number.asc" in p for p in pages),
+          "the before-read is pages of 1,000 in a stable order, read to an empty page: 3 full and partial, 1 empty")
     check(seen.get("state") == "planned" and len(seen.get("before", {})) == 2350
           and seen["before"][keys[0]] is None and seen["before"][keys[1]] == OLD,
           "the plan, every key and its before-build, is filed before the first write")
-    check(sorted(t.patches) == sorted(keys) and set(t.patches.values()) == {1},
-          "parallel writes land once each, on every planned row")
-    check(2 <= t.peak <= 8, "the writes run in a pool bounded by --workers (peak %d at once)" % t.peak)
+    check(sorted(t.patches) == sorted(keys) and set(t.patches.values()) == {1}, "each planned row is written once")
     check(rec["state"] == "confirmed" and rec["written"] == 2350 and rec["already"] == 0
-          and A.exit_code(rec) == 0, "every row confirmed by the second paged read; exit 0")
+          and A.exit_code(rec) == 0, "every row confirmed by a read after the writes; exit 0")
     check(len(rec["rollback"]["to_null"]) == 470 and len(rec["rollback"]["reapply"][OLD]) == 1880,
           "the rollback files every written row's before-build")
     check(json.load(open(out)) == rec, "the applied record on disk is the finished one")
+    writes = [i for i, c in enumerate(t.calls) if c[0] == "PATCH" and "display" in c[2]]
+    check(t.clock.naps[writes[1]] == A.WRITE_REST > 0 and min(t.clock.naps) == A.WRITE_REST,
+          "every request rests before it goes out, a write by WRITE_REST at least")
 
-    # A second run after a full one writes nothing.
-    t.calls.clear()
-    t.patches.clear()
-    rec = A.apply(many, BUILD, full, "201", request=t, sleep=nap, log=lambda *a: None)
-    check(not t.patches and rec["already"] == 2350 and rec["planned"] == 0 and A.exit_code(rec) == 0
+    # ---- facts, not the mark (S880). A new build with no changed program writes nothing and opens no display.
+    t = same()
+    rec = t.run(many, "201")
+    check(not t.patches and rec["planned"] == 0 and rec["already"] == 2350 and rec["written"] == 0 and A.exit_code(rec) == 0
           and rec["rollback"]["to_null"] == [] and rec["rollback"]["reapply"] == {},
-          "a row already carrying the build is skipped and counted already, and is in no rollback")
+          "a build whose facts the table holds writes no row, though every row's mark is older")
+    check(t.opened == 0 and len(t.calls) == 4, "finding that takes the 4 pages of keys and fingerprints and opens no display "
+          "(%d opened, %d requests)" % (t.opened, len(t.calls)))
+    check({d["build"] for d in t.rows.values()} == {OLD}, "an unchanged row keeps the mark of the build that last changed it")
 
-    # A 5xx is retried with backoff; a timeout too; a 4xx is not.
-    t = table()
-    naps.clear()
+    # One changed program writes one row, reads one display, and confirms that row alone.
+    t = same()
+    t.put(keys[42], {"build": "aaaaaaaaaaaa", "built": "2026-11-01", "i": "another figure"})
+    before = dict(t.facts)
+    rec = t.run(many, "202")
+    check(t.patches == {keys[42]: 1} and rec["planned"] == rec["written"] == 1 and rec["already"] == 2349 and A.exit_code(rec) == 0,
+          "one changed program writes one row")
+    check(rec["before"] == {keys[42]: "aaaaaaaaaaaa"} and rec["rollback"]["reapply"] == {"aaaaaaaaaaaa": [keys[42]]}
+          and rec["before_facts"] == {keys[42]: before[keys[42]]},
+          "its record names the build the row held, not the last whole build, and the facts it held")
+    after = t.calls[[i for i, c in enumerate(t.calls) if c[0] == "PATCH"][-1] + 1:]
+    check(t.opened == 1 and len(after) == 1 and quoted(urllib.parse.unquote(after[0][1])) == [keys[42].split("|")[1]],
+          "one display is opened, and the confirming read asks for the written row alone")
+
+    # A run stopped part way: some rows carry the new build, others the older one, 14 programs none (run 52635073220).
+    t = same()
+    for k, r in list(zip(keys, many))[:900]:
+        t.put(k, r["display"])
+    for k in keys[-14:]:
+        t.put(k, None)
+    rec = t.run(many, "203")
+    check(sorted(t.patches) == sorted(keys[-14:]) and rec["written"] == 14 and rec["already"] == 2336
+          and rec["rollback"]["to_null"] == keys[-14:], "after a run stopped part way, only the programs with no figures yet are written")
+
+    # The first run after the column is added: each fingerprint is filled once, gently, and nothing else is written.
+    t = same(bare=True)
+    t.put(keys[3], None)
+    shown = {k: d for k, d in t.rows.items()}
+    rec = t.run(many, "204")
+    fills = t.sent("PATCH", A.FACTS)
+    fills = [f for f in fills if A.FACTS in f[1]]
+    check(t.patches == {keys[3]: 1} and rec["filled"] == 2349 and rec["already"] == 2349 and t.opened == 2349
+          and all(t.rows[k] is shown[k] for k in keys if k != keys[3]),
+          "a row with no fingerprint has it filled, its display opened once and never written; the row with no display is written")
+    check(all(len(quoted(urllib.parse.unquote(p).split("control_number=in.")[1])) <= A.FILL_ROWS for p, _ in fills)
+          and t.clock.naps.count(A.FILL_REST) == len(fills) == 48,
+          "it goes %d rows a request with a rest of %d seconds after each (%d requests)" % (A.FILL_ROWS, A.FILL_REST, len(fills)))
+    rec = t.run(many, "205")
+    check(not t.sent("PATCH", "") and rec["filled"] == 0 and t.opened == 0 and rec["already"] == 2350, "the next run fills none and writes none")
+
+    # ---- the pace. A failed answer is tried again after 5 seconds, then 10; a timeout too; a 4xx is not.
+    t = same()
+    changed = keys[:20]
+    for k in changed:
+        t.put(k, {"build": OLD, "i": "old"})
     t.fail = {keys[7]: [("before", e503()), ("before", e503())], keys[8]: [("before", TimeoutError("timed out"))],
               keys[9]: [("before", e400())]}
-    rec = A.apply(many, BUILD, full, "202", request=t, sleep=nap, log=lambda *a: None)
+    lines = []
+    rec = t.run(many, "206", log=lines.append)
     check(t.patches[keys[7]] == 3 and t.rows[keys[7]]["build"] == BUILD and t.patches[keys[8]] == 2,
           "a write that met a 5xx or a timeout is tried again and lands")
-    check(sorted(naps) == [1, 1, 2], "the backoff sleeps 1 s, then 2 s (got %s)" % naps)
+    grown = [x for x in t.clock.naps if x > A.READ_REST]
+    check(grown == [5, 10, 5, 10, 5, 5, 2.5, 1.25],
+          "the rest doubles with each strain, halves with each quick answer and stands at a refusal (got %s)" % grown)
+    check(sum("strain" in x for x in lines) == 3 and "HTTP Error 503" in "".join(lines), "each strain is one line of the log, with what the server said")
     check(t.patches[keys[9]] == 1 and rec["unconfirmed"] == [keys[9]]
           and rec["errors"] == [{"key": keys[9], "error": "HTTP Error 400: Bad Request", "confirmed": False}],
           "a 4xx is not retried; the row is an error the confirming read does not resolve")
-    check(A.exit_code(rec) == 1 and keys[9] not in rec["rollback"]["to_null"] + rec["rollback"]["reapply"][OLD],
+    check(A.exit_code(rec) == 1 and keys[9] not in rec["rollback"]["to_null"] + rec["rollback"]["reapply"][OLD]
+          and len(rec["rollback"]["reapply"][OLD]) == 19,
           "an unresolved error exits 1, and the row it left as it was is not in the rollback")
 
+    # The database slows down while the run writes: the run slows, then stops, and asks nothing more.
+    for what, slow in (("answers, each in 4 seconds", lambda t: 4.0 if len(t.patches) >= 100 else 0.1), ("answers nothing", 0.1)):
+        t = table()
+        t.took = slow
+        if slow == 0.1:
+            t.down = lambda t: len(t.patches) >= 100
+        rec = t.run(many, "207", out=out)
+        grown = [x for x in t.clock.naps if x >= A.REST_FIRST]
+        check(grown == [5, 10, 20, 40, 60, 60, 60], "a database that %s is given longer and longer to rest (got %s)" % (what, grown))
+        lost = [c for c in t.calls if c[0] == "PATCH" and "display" in c[2]]
+        check(rec["state"] == "stopped" and len(lost) in (107, 108) and t.calls[-1] == lost[-1],
+              "after %d strains in a row it is asked nothing more, the confirming read included (%d writes)" % (A.STRAIN_STOP, len(lost)))
+        reached = set(rec["rollback"]["to_null"] + rec["rollback"]["reapply"][OLD])
+        check(set(t.patches) <= reached and len(reached) == rec["sent"] < 110 and A.exit_code(rec) == 1
+              and "answers in a row" in rec["errors"][-1]["error"] and json.load(open(out)) == rec,
+              "the record says why it stopped, its rollback names every row sent a write, and the run exits 1")
+        # The database answers again: the next run writes only what is left, and the two records name every row once or more.
+        wrote = {k for k in keys if (t.rows[k] or {}).get("build") == BUILD}
+        t.took, t.down = 0.1, None
+        rec2 = t.run(many, "208")
+        check(sorted(t.patches) == sorted(set(keys) - wrote) and rec2["already"] == len(wrote) >= 100 and A.exit_code(rec2) == 0
+              and {A.facts_md5(d) for d in t.rows.values()} == {A.facts_md5(r["display"]) for r in many}
+              and reached | set(rec2["before"]) == set(keys),
+              "the next run writes only what the stopped one left, and the table then holds the build's facts")
+
+    # A database that fails from the first read is asked four times, and nothing is written.
+    t = table()
+    t.down = lambda t: True
+    rec = t.run(many, "209", out=out)
+    check(rec["state"] == "not started" and len(t.calls) == A.TRIES and A.exit_code(rec) == 1
+          and json.load(open(out))["state"] == "not started", "a database that fails from the start is asked %d times and written nothing" % A.TRIES)
+    # A short trouble does not stop a run: three failures, then quick answers.
+    t = table()
+    t.down = lambda t: 200 < len(t.calls) <= 203
+    rec = t.run(many, "210")
+    check(rec["state"] == "confirmed" and rec["written"] == 2350 and t.clock.naps[-1] == A.READ_REST,
+          "three failures in a row slow the run and it goes on, back at its own pace by the end")
+    # The run ends itself before the job is cut off with no record.
+    t = table()
+    saved, A.RUN_SECONDS = A.RUN_SECONDS, 60
+    try:
+        rec = t.run(many, "211")
+    finally:
+        A.RUN_SECONDS = saved
+    check(rec["state"] == "stopped" and "minutes are over" in rec["errors"][-1]["error"] and 0 < rec["sent"] < 2350
+          and t.clock.now <= 60 + A.REST_MOST and len(rec["rollback"]["to_null"] + rec["rollback"]["reapply"][OLD]) == rec["sent"],
+          "a run past its time stops with its record filed (%d rows sent)" % rec["sent"])
+
+    # The column not there yet (the migration not applied): nothing is written and the message says what to apply.
+    t = table()
+    t.page_fail = [urllib.error.HTTPError("x", 400, 'Bad Request {"code":"42703","message":"column '
+                                          'program_requirement_records.display_facts_md5 does not exist"}', None, None)]
+    rec = t.run(many, "212")
+    check(rec["state"] == "not started" and not t.sent("PATCH", "") and "apply %s first" % A.MIGRATION in rec["errors"][0]["error"]
+          and os.path.exists(os.path.join(ROOT, A.MIGRATION)), "without the column nothing is written, and the error names the migration to apply")
+
+    # ---- what a failed write leaves behind.
     t = table()
     t.fail = {keys[3]: [("before", e503())] * 4}
-    rec = A.apply(many, BUILD, full, "203", request=t, sleep=nap, log=lambda *a: None)
+    rec = t.run(many, "213")
     check(t.patches[keys[3]] == 4 and rec["errors"][0]["key"] == keys[3] and A.exit_code(rec) == 1,
           "four failed tries make the row an error, never a fifth")
     check(keys[3] in rec["rollback"]["reapply"][OLD] and rec["unconfirmed"] == [keys[3]],
@@ -333,8 +480,8 @@ try:
     # A timed-out write that commits after the confirming read is in the rollback.
     t = table()
     t.fail = {keys[13]: [("before", TimeoutError("timed out"))] * 4}
-    rec = A.apply(many, BUILD, full, "203b", request=t, sleep=nap, log=lambda *a: None)
-    t.rows[keys[13]] = many[13]["display"]          # the server finishes the statement late
+    rec = t.run(many, "213b")
+    t.put(keys[13], many[13]["display"])            # the server finishes the statement late
     check(rec["unconfirmed"] == [keys[13]] and keys[13] in rec["rollback"]["reapply"][OLD]
           and A.exit_code(rec) == 1,
           "a write that timed out four times and lands after the confirming read is still in the rollback")
@@ -343,35 +490,24 @@ try:
     t = table()
     t.fail = {keys[14]: [("before", TimeoutError("timed out")), ("before", e400())],
               keys[16]: [("before", urllib.error.HTTPError("https://x", 429, "Too Many Requests", None, None))]}
-    rec = A.apply(many, BUILD, full, "203e", request=t, sleep=nap, log=lambda *a: None)
-    t.rows[keys[14]] = many[14]["display"]          # the timed-out first try commits late
+    rec = t.run(many, "213e")
+    t.put(keys[14], many[14]["display"])            # the timed-out first try commits late
     check(rec["unconfirmed"] == [keys[14]] and keys[14] in rec["rollback"]["reapply"][OLD]
           and t.patches[keys[16]] == 2 and t.rows[keys[16]]["build"] == BUILD,
           "a row whose tries were a timeout and then a 400 stays in the rollback; a 429 is retried")
 
-    # A page shifted under the confirming read (a concurrent delete on an earlier page).
+    # The confirming read cannot see one of the planned rows.
     t = table()
-    t.on_first_patch = lambda: t.hide.add(keys[101])
-    rec = A.apply(many, BUILD, full, "203c", request=t, sleep=nap, log=lambda *a: None)
-    check(rec["written"] == 2350 and not rec["unconfirmed"] and keys[101] in rec["rollback"]["reapply"][OLD]
-          and A.exit_code(rec) == 0,
-          "a planned key the confirming pages miss is re-read on its own and confirmed")
-    t = table()
-
-    def shift():
-        t.hide.add(keys[101])
-        t.get_fail.add(keys[101])
-    t.on_first_patch = shift
-    rec = A.apply(many, BUILD, full, "203d", request=t, sleep=nap, log=lambda *a: None)
-    check(rec["unconfirmed"] == [keys[101]] and keys[101] in rec["rollback"]["reapply"][OLD]
-          and len(rec["rollback"]["reapply"][OLD]) + len(rec["rollback"]["to_null"]) == 2350
-          and A.exit_code(rec) == 1,
-          "a written key the confirming read cannot see exits 1 and stays in the rollback")
+    t.on_first_patch = lambda: t.key_fail.add(keys[101])
+    rec = t.run(many, "213d")
+    check(rec["state"] == "unconfirmed" and keys[101] in rec["rollback"]["reapply"][OLD]
+          and len(rec["rollback"]["reapply"][OLD]) + len(rec["rollback"]["to_null"]) == 2350 and A.exit_code(rec) == 1,
+          "a written row the confirming read cannot see exits 1 and stays in the rollback")
 
     # A lost response: the write commits, every response is lost.
     t = table()
     t.fail = {keys[11]: [("after", TimeoutError("timed out"))] * 4, keys[12]: [("after", e503())]}
-    rec = A.apply(many, BUILD, full, "204", request=t, sleep=nap, log=lambda *a: None)
+    rec = t.run(many, "214")
     check(rec["errors"] == [{"key": keys[11], "error": "timed out", "confirmed": True}]
           and keys[11] in rec["rollback"]["reapply"][OLD] and keys[12] in rec["rollback"]["reapply"][OLD]
           and rec["written"] == 2350 and not rec["unconfirmed"],
@@ -380,33 +516,27 @@ try:
 
     # A confirming read that fails leaves the plan as the rollback: every planned row.
     t = table()
-    real = t.__call__
-    reads = [0]
-
-    def flaky(method, path_qs, body=None):
-        if method == "GET" and "limit=" in path_qs and any(c[0] == "PATCH" for c in t.calls):
-            reads[0] += 1
-            raise e503()
-        return real(method, path_qs, body)
-    rec = A.apply(many, BUILD, full, "205", request=flaky, sleep=nap, log=lambda *a: None)
-    check(rec["state"] == "unconfirmed" and len(rec["unconfirmed"]) == 2350 and reads[0] == 4
+    t.down = lambda t: len(t.patches) == 2350 and t.calls[-1][0] == "GET"
+    rec = t.run(many, "215")
+    check(rec["state"] == "unconfirmed" and len(rec["unconfirmed"]) == 2350 and len(t.sent("GET", "facts%3A") + t.sent("GET", "facts:")) == 4
           and len(rec["rollback"]["to_null"]) + len(rec["rollback"]["reapply"][OLD]) == 2350
           and A.exit_code(rec) == 1,
           "a confirming read that fails four times leaves every planned row in the rollback and exits 1")
 
-    # A before-read that fails writes nothing.
+    # A before-read that is refused writes nothing.
     t = table()
     t.page_fail = [e400()]
-    rec = A.apply(many, BUILD, full, "206", request=t, out=out, sleep=nap, log=lambda *a: None)
-    check(rec["state"] == "not started" and not t.patches and A.exit_code(rec) == 1
-          and json.load(open(out))["state"] == "not started", "a failed before-read writes nothing, files why, exits 1")
+    rec = t.run(many, "216", out=out)
+    check(rec["state"] == "not started" and not t.patches and len(t.calls) == 1 and A.exit_code(rec) == 1
+          and json.load(open(out))["state"] == "not started", "a refused before-read writes nothing, files why, exits 1")
 
-    # A dead host or key: the pool stops trying after ERROR_STOP failures.
+    # A dead key: the run stops trying after ERROR_STOP refusals.
     t = table()
     t.fail = {k: [("before", e400())] for k in keys}
-    rec = A.apply(many, BUILD, full, "207", request=t, sleep=nap, log=lambda *a: None)
-    check(sum(t.patches.values()) < A.ERROR_STOP + 16 and len(rec["unconfirmed"]) == 2350 and A.exit_code(rec) == 1,
-          "after %d failed writes the rest are not tried (%d tried)" % (A.ERROR_STOP, sum(t.patches.values())))
+    rec = t.run(many, "217")
+    check(sum(t.patches.values()) == A.ERROR_STOP and len(rec["unconfirmed"]) == 2350 and A.exit_code(rec) == 1
+          and rec["rollback"]["to_null"] == [] and rec["rollback"]["reapply"] == {},
+          "after %d refused writes the rest are not tried, and a rollback names none of them" % A.ERROR_STOP)
 
     # Missing: a key no row holds is named, never inserted; the 1% line.
     def gone(n):
@@ -416,10 +546,10 @@ try:
         return t
     # The line is max(1% of the statements, 30 keys): 30 for 2,350 statements.
     t = gone(30)
-    rec = A.apply(many, BUILD, full, "208", request=t, sleep=nap, log=lambda *a: None)
+    rec = t.run(many, "218")
     check(rec["missing"] == keys[-30:] and rec["written"] == 2320 and not any(k in t.rows for k in keys[-30:])
           and A.exit_code(rec) == 0, "30 missing of 2,350 (at the line) are listed, never inserted, and exit 0")
-    rec = A.apply(many, BUILD, full, "209", request=gone(31), sleep=nap, log=lambda *a: None)
+    rec = gone(31).run(many, "219")
     check(len(rec["missing"]) == 31 and rec["written"] == 2319 and A.exit_code(rec) == 1,
           "31 missing of 2,350 (over the line: the wrong build) exit 1, though the rest are written")
     small = [r for r in many if r["college"] == "College A"][:40]
@@ -427,19 +557,19 @@ try:
     t = table()
     for k in skeys[:3]:
         del t.rows[k]
-    rec = A.apply(small, BUILD, full, "209b", request=t, college="College A", sleep=nap, log=lambda *a: None)
+    rec = t.run(small, "219b", college="College A")
     check(rec["missing"] == skeys[:3] and rec["written"] == 37 and A.exit_code(rec) == 0,
           "a --college run of 40 statements with 3 keys the table no longer holds exits 0 (7.5%, under 30 keys)")
     t = table()
     for k in skeys[:31]:
         del t.rows[k]
-    rec = A.apply(small, BUILD, full, "209c", request=t, college="College A", sleep=nap, log=lambda *a: None)
+    rec = t.run(small, "219c", college="College A")
     check(len(rec["missing"]) == 31 and A.exit_code(rec) == 1, "31 of a small college's 40 missing exits 1")
 
-    # A key a shifted page left out is re-read on its own before it is called missing.
+    # A key a shifted page left out is read again by key before it is called missing.
     t = table()
     t.hide = {keys[100]}
-    rec = A.apply(many, BUILD, full, "210", request=t, sleep=nap, log=lambda *a: None)
+    rec = t.run(many, "220")
     check(not rec["missing"] and t.patches.get(keys[100]) == 1, "a key the pages missed but the table holds is written")
 
     # A load inserts missing keys mid-run: present now, not written, not fatal, even past the 1% line.
@@ -447,9 +577,9 @@ try:
 
     def load():
         for k in keys[-30:]:
-            t.rows[k] = None
+            t.put(k, None)
     t.on_first_patch = load
-    rec = A.apply(many, BUILD, full, "211", request=t, sleep=nap, log=lambda *a: None)
+    rec = t.run(many, "221")
     check(rec["missing"] == keys[-30:] and rec["present_now"] == keys[-30:] and A.still_missing(rec) == []
           and not any(k in t.patches for k in keys[-30:]) and A.exit_code(rec) == 0,
           "a key a load inserted mid-run is listed present_now, left unwritten, and does not fail the run")
@@ -474,31 +604,39 @@ try:
     A.PAGE, A.RECEIPTS, S.INDEX = page, tmp, index
     try:
         t = table()
-        code = A.main(["--apply", "--run", "300", "--attempt", "1", "--college", "College B", "--workers", "4"],
-                      request=t, sleep=nap)
+        code = A.main(["--apply", "--run", "300", "--attempt", "1", "--college", "College B"],
+                      request=t, sleep=t.clock.sleep, clock=t.clock)
         mine = [k for k in keys if k.startswith("College B|")]
         rec = json.load(open(A.applied_path(big, "300", "College B")))
         check(code == 0 and sorted(t.patches) == sorted(mine) and rec["scope"] == "College B"
-              and rec["statements"] == len(mine) and rec["workers"] == 4,
+              and rec["statements"] == len(mine),
               "--college writes only that college's statements and its applied record names the scope")
         check(all("college=eq.College%20B" in p for m, p, _ in t.calls if m == "GET"),
               "a --college run reads only that college's rows")
+        # A stop, as the job's log shows it.
+        t = table()
+        t.down = lambda t: len(t.patches) >= 5
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = A.main(["--apply", "--run", "303", "--attempt", "1"], request=t, sleep=t.clock.sleep, clock=t.clock)
+        check(code == 1 and "STOPPED: " in said.getvalue() and "it writes only what is left" in said.getvalue(),
+              "main says the run stopped, how many rows it sent, and to run the step again; exit 1")
         check(A.main(["--dry-run", "--college", "College Z"]) == 1, "a college no statement names is refused")
         t = gone(31)
-        check(A.main(["--apply", "--run", "301", "--attempt", "1"], request=t, sleep=nap) == 1
+        check(A.main(["--apply", "--run", "301", "--attempt", "1"], request=t, sleep=t.clock.sleep, clock=t.clock) == 1
               and len(json.load(open(A.applied_path(big, "301")))["missing"]) == 31,
               "main exits 1 when more are missing than the line, and the record lists every one")
         first = open(A.applied_path(big, "301")).read()
-        check(A.main(["--apply", "--run", "301", "--attempt", "2"], request=t, sleep=nap) == 1
+        check(A.main(["--apply", "--run", "301", "--attempt", "2"], request=t, sleep=t.clock.sleep, clock=t.clock) == 1
               and os.path.exists(A.applied_path(big, "301", None, "2"))
               and open(A.applied_path(big, "301")).read() == first,
               "a re-run's record is filed under its attempt and never writes over the first attempt's")
         open(big, "w").write("-- Generated by kb/_build_roep_display.py (build %s).\n" % BUILD)
         t = table()
-        check(A.main(["--apply", "--run", "302", "--attempt", "1"], request=t, sleep=nap) == 1 and not t.calls,
+        check(A.main(["--apply", "--run", "302", "--attempt", "1"], request=t, sleep=t.clock.sleep, clock=t.clock) == 1 and not t.calls,
               "a repo copy whose sha256 is not the index's is refused before any read")
         index_big()
-        check(A.main(["--apply", "--run", "302", "--attempt", "1"], request=t, sleep=nap) == 1 and not t.calls,
+        check(A.main(["--apply", "--run", "302", "--attempt", "1"], request=t, sleep=t.clock.sleep, clock=t.clock) == 1 and not t.calls,
               "a receipt with no statement is refused before any read")
     finally:
         A.PAGE, A.RECEIPTS, S.INDEX = saved[:3]
@@ -512,30 +650,45 @@ finally:
 # parenthesis, a double quote and a backslash, and a page edge inside one college, must each read exactly once.
 odd = ["College of the Canyons", 'Coll, "Odd" (Two).', "Back\\slash College", "Zeta"]
 held = {"%s|%05d" % (c, n): BUILD for c in odd for n in range(3)}
+want = {k: A.facts_md5({}) for k in held}
 t = Table(held, cap=2)
-got = A.read_builds(t, sleep=lambda s: None)
-check(got == held, "keyset pages read every row of the whole table once, odd names included")
-pages = [c for c in t.calls if c[0] == "GET"]
-check(len(pages) == len(held) // 2 + 1, "keyset pages: one read a page and one empty page (%d)" % len(pages))
-check(not any("offset=" in c[1] for c in pages), "no page read carries an offset")
+
+
+def ask(request):
+    return A.Pace(request, lambda s: None, lambda: 0.0, print).ask
+
+
+got = A.read_facts(ask(t))
+check(got == want, "keyset pages read every row of the whole table once, odd names included")
+check(len(t.calls) == len(held) // 2 + 1, "keyset pages: one read a page and one empty page (%d)" % len(t.calls))
+check(not any("offset=" in c[1] for c in t.calls), "no page read carries an offset")
 t = Table(held, cap=2)
-got = A.read_builds(t, odd[1], sleep=lambda s: None)
-check(got == {k: v for k, v in held.items() if k.startswith(odd[1] + "|")}, "one college's keyset pages read it whole")
+got = A.read_facts(ask(t), odd[1])
+check(got == {k: v for k, v in want.items() if k.startswith(odd[1] + "|")}, "one college's keyset pages read it whole")
 check(all("or=" not in c[1] for c in t.calls), "one college's pages key on the control number alone")
+got = A.read_keys(ask(t), [{"college": k.split("|")[0], "control_number": k.split("|")[1]} for k in held], "build", "display->>build")
+check(got == held, "a read by key names each college's rows, odd names included")
 
 _stuck = None
 try:
-    A.read_builds(lambda m, q, b=None: [{"college": "A", "control_number": "00001", "build": BUILD}], sleep=lambda s: None)
+    A.read_facts(ask(lambda m, q, b=None: [{"college": "A", "control_number": "00001", A.FACTS: "x"}]))
 except RuntimeError as e:
     _stuck = str(e)
 check(_stuck is not None and "did not advance" in _stuck, "a server that ignores the keyset filter stops the read, never loops")
 
 # COBIx on #3564: the server's collation orders the pages, so a later page may hold a key Python sorts lower
 # (a space or an accent). The read takes it; only a page with no new key stops it.
-_pages = iter([[{"college": "Zeta College", "control_number": "00001", "build": BUILD}],
-               [{"college": "Ñandu College", "control_number": "00001", "build": BUILD},
-                {"college": "Alpha College", "control_number": "00002", "build": BUILD}], []])
-_got = A.read_builds(lambda m, q, b=None: next(_pages), sleep=lambda s: None)
+_pages = iter([[{"college": "Zeta College", "control_number": "00001", A.FACTS: "x"}],
+               [{"college": "Ñandu College", "control_number": "00001", A.FACTS: "x"},
+                {"college": "Alpha College", "control_number": "00002", A.FACTS: "x"}], []])
+_got = A.read_facts(ask(lambda m, q, b=None: next(_pages)))
 check(len(_got) == 3, "a page the server orders by its own collation reads whole, whatever Python's order says")
+
+# The fingerprint: the marks are left out, and the text is Postgres's (keys shortest first, then bytewise). The proof
+# against Postgres itself is tests/program_display_facts_sql_proof.py.
+_d = {"built": "2026-11-13", "bb": [1, 2.5, None, True], "a": "é", "build": BUILD, "c": {"zz": 1, "y": 2}}
+check(A.facts_md5(_d) == hashlib.md5('{"a": "é", "c": {"y": 2, "zz": 1}, "bb": [1, 2.5, null, true]}'.encode()).hexdigest()
+      == A.facts_md5(dict(_d, build=OLD, built="2026-10-01")) != A.facts_md5(dict(_d, a="e")),
+      "a fingerprint is the md5 of the facts as Postgres prints them, the same under any build's marks")
 
 print("ok: program requirements display apply pass (%d checks)" % passed)

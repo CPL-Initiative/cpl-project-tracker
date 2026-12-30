@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply a display build's receipt to program_requirement_records from a runner.
+"""Apply a display build's receipt to program_requirement_records from a runner: only the programs whose facts changed.
 
 WHY. kb/_build_roep_display.py writes each harvested program's display facts
 twice: into cpl_pathways_roep_data.js for the page, and into a receipt
@@ -31,33 +31,39 @@ both unless their bytes carry the sha256 the index names: no apply without a
 stored, checked receipt. --dry-run also reads a receipt the index does not name
 yet (a session's own build), and says so. Each statement's
 display JSON is applied exactly as the receipt prints it (the receipt is the
-reviewed artifact; nothing here rebuilds it), with one PATCH a program on its
+reviewed artifact; nothing here rebuilds it), with one PATCH a changed program on its
 key, writing display and nothing else. The verdict trigger
 (program_requirement_records_follow_verdict) re-applies the latest verdict
 from record and checks, which a display write leaves alone, so a person's
 Confirm survives. --college "<name>" applies only that college's statements.
 
-HOW (S644). Until S644 it read and wrote one row at a time, in series: build
-8fbbcfb7a9c0's 17,598 statements took 69 minutes (run 43310473532). Now:
-  1. One paged read (1,000 rows a page, ordered by college and control number)
-     takes every row's key and display->>build. A statement whose key is not
-     in it is missing (up to 300 such keys are re-read one at a time: offset
-     paging has no snapshot, so a concurrent delete on an earlier page moves
-     a later row out of the read); a row already carrying this build is
-     skipped and counted `already`, so a run after a partial failure costs
-     only what is left.
-  2. The plan (every key to write and its before-build) is filed in the
-     applied record BEFORE the first write; a run canceled mid-write still
-     leaves its rollback behind.
-  3. The PATCHes run in a bounded pool (--workers, 8 by default), each retried
-     on a 5xx, a timeout or a dropped connection, with backoff, at most 4
-     tries; after that the row is an error.
-  4. A second paged read (with the same one-key re-read of up to 300 planned
-     keys it lacks) confirms which planned rows now carry the build, and the
-     applied record is finished from that read, never from a write's
-     response: a write whose response was lost still ends confirmed.
+HOW (S880; Sam, 2026-12-29: "no need to overwrite all with same data"). A program's
+*facts* are its display without its two marks, build and built. Until S880 a run wrote
+every row whose mark was not the new build's, which after a new build is every row:
+run 52635073220 set out to write 20,411 rows again, eight at a time, for 14 new programs,
+and the database stopped answering. The nine builds of December 28 and 29 changed 6,584
+rows and planned 182,149 writes. Now:
+  1. One paged read takes every row's key and display_facts_md5, the md5 of its facts
+     that a trigger keeps beside them (kb/migrations/2026-12-29_s880_program_display_facts_md5.sql).
+     It opens no display. A row with a display and no fingerprint yet has it filled first,
+     FILL_ROWS a request: about 20 minutes on the first run, nothing after it.
+  2. The plan is the rows whose facts are not the receipt's. A row that holds the same facts
+     is counted `already` and keeps its older mark: a mark names the build that last changed
+     the row. So a run after a stopped one writes only what is left.
+  3. The planned rows' own builds are read by key, and the plan is filed in the applied
+     record BEFORE the first write; a run canceled mid-write still leaves its rollback behind.
+  4. The writes go one at a time, at the pace the database keeps (Pace, below). After TRIES
+     tries a row is an error.
+  5. A second read, of the planned rows alone and by key, confirms which hold the receipt's
+     facts. The applied record is finished from it, never from a write's response: a write
+     whose response was lost still ends confirmed.
+PACE. Every request waits its turn, with a short rest after each. An answer that fails or
+takes over SLOW seconds is a strain: the rest grows from 5 seconds to 60 while strains last
+and halves with each quick answer. STRAIN_STOP strains in a row, or RUN_SECONDS, stop the
+run: it asks nothing more, files what it sent (state "stopped") and exits 1. The next run
+picks up where it stood.
 Missing keys are listed and reported, and are not fatal by themselves: the
-run exits 1 when a planned row does not carry the build afterward, or when
+run exits 1 when a planned row does not hold the receipt's facts afterward, or when
 more statements are still missing than both 1% of them and 30 keys (the
 wrong build), and 0 otherwise. A key missing at the first read that the confirming read finds
 (a load inserted it mid-run) is listed as `present_now`: not written, run
@@ -71,15 +77,17 @@ cpl-receipts at display/applied/ and commits its index entry; --only-keys-from
 fetches a stored one through that entry): a row that held no display goes back
 to null, and a row that held an older build goes back by re-applying that
 build's receipt. The rollback names every row the run may have written:
-while the record is still a plan (state "planned" or "unconfirmed"), every
-planned row; once confirmed, every planned row it sent a write, errored and
-unconfirmed rows included (a PATCH that timed out can still commit after
-the confirming read), leaving out only a row never tried and a row the
-server refused outright on every try (a 4xx other than 408 or 429) that the
-confirming read shows still holding its before-build. Naming an unwritten row is safe: putting it back to its
-before-build leaves it as it was. A
-row skipped as `already` was not written by this run and is not in its
-rollback; the earlier run that wrote it holds it in its own record. A
+while the record is still a plan (state "planned" or "unconfirmed"), every planned row;
+of a "stopped" run, every row it sent a write; once confirmed, every planned row it sent
+a write, errored and unconfirmed rows included (a PATCH that timed out can still commit
+after the confirming read), leaving out only a row never tried and a row the server
+refused outright on every try (a 4xx other than 408 or 429) that the confirming read
+shows still holding the facts it held before. Naming an unwritten row is safe: putting it
+back to its before-build leaves it as it was. A row counted `already` was not written by
+this run and is not in its rollback; the earlier run that wrote it holds it in its own
+record. The record also files the fingerprint each planned row held (before_facts). A row
+whose display was edited outside any build held other facts than its build's receipt, so
+--only-keys-from leaves it alone, names it and exits 1: that row goes back by hand. A
 display write on a checked program waits on Sam's go (his sheet 42 card 2
 practice); the dispatch is that go carried out, so the workflow never runs
 this on a push.
@@ -88,10 +96,11 @@ Usage, from the repo root:
   python3 kb/_program_requirements_display_apply.py --dry-run [--college NAME]
       name the build and receipt, parse every statement, write nothing (a
       receipt the index does not name yet is read from kb/receipts)
-  python3 kb/_program_requirements_display_apply.py --apply [--run N] [--workers 8] [--college NAME]
+  python3 kb/_program_requirements_display_apply.py --apply [--run N] [--college NAME]
       apply it with SUPABASE_SERVICE_KEY and file the applied record
 
-Guards: tests/program_requirements_display_apply_test.py, tests/display_receipt_store_test.py.
+Guards: tests/program_requirements_display_apply_test.py, tests/display_receipt_store_test.py,
+tests/program_display_facts_sql_proof.py (the trigger, in a throwaway Postgres).
 """
 from __future__ import annotations
 
@@ -105,23 +114,26 @@ import os
 import re
 import socket
 import sys
-import threading
 import time
 import urllib.error
 import urllib.parse
 import tempfile
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RECEIPTS = os.path.join(HERE, "receipts")
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import _receipt_store as S  # noqa: E402  (the one index and bucket)
+from pg_jsonb_md5 import jsonb_md5  # noqa: E402  (a JSON value's md5 as Postgres prints it)
 
 PAGE = os.path.join(ROOT, "cpl_pathways_roep_data.js")
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 TABLE = "program_requirement_records"
+FACTS = "display_facts_md5"      # the md5 of display without its marks, kept by a trigger
+MIGRATION = "kb/migrations/2026-12-29_s880_program_display_facts_md5.sql"
+MARKS = ("build", "built")       # what a build stamps on every display; the rest of it is the facts
 BUILD = re.compile(r'"build":\s*"([0-9a-f]{12})"')
 HEAD = "insert into public.program_requirement_records "
 JSON_AT = "r.checks, '"
@@ -247,6 +259,11 @@ def parse(text: str) -> list[dict]:
     return rows
 
 
+def facts_md5(display: dict) -> str:
+    """The fingerprint of a display's facts: equal to the display_facts_md5 its row holds."""
+    return jsonb_md5({k: v for k, v in display.items() if k not in MARKS})
+
+
 def _request(method: str, path_qs: str, key: str, body: dict | None = None) -> list:
     req = urllib.request.Request(
         SUPABASE_URL + "/rest/v1/" + path_qs,
@@ -254,8 +271,13 @@ def _request(method: str, path_qs: str, key: str, body: dict | None = None) -> l
         headers={"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json",
                  "Prefer": "return=representation"},
         method=method)
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return json.loads(resp.read().decode() or "[]")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.loads(resp.read().decode() or "[]")
+    except urllib.error.HTTPError as exc:
+        # What the database said (a missing column, a statement timeout) is in the body.
+        said = exc.read().decode("utf-8", "replace")[:300]
+        raise urllib.error.HTTPError(path_qs, exc.code, "%s %s" % (exc.reason, said), exc.headers, None) from None
 
 
 def _where(college: str, control_number: str) -> str:
@@ -264,12 +286,18 @@ def _where(college: str, control_number: str) -> str:
 
 
 PAGE_ROWS = 1000      # PostgREST's max-rows; a page is ordered by the key, so pages never shear
-WORKERS = 8           # PATCHes at once
-TRIES = 4             # a PATCH or a page read, at most
+KEY_ROWS = 100        # rows one request asks for by key
+FILL_ROWS = 50        # rows whose fingerprint one request fills; each one's display is opened once
+TRIES = 4             # one request, at most
 ERROR_STOP = 50       # past this many failed writes the rest are not tried (a dead key or host)
+READ_REST, WRITE_REST, FILL_REST = 0.5, 0.1, 2.0   # seconds of rest after each request
+SLOW = 3.0            # an answer slower than this is a strain: the pages' own reads give up at 3 seconds
+REST_FIRST, REST_MOST = 5.0, 60.0                  # the rest after a strain, doubling between them
+STRAIN_STOP = 8       # strains in a row that stop the run
+RUN_SECONDS = 100 * 60   # the job ends at 120 minutes; the run stops itself first, with its record filed
 MISSING_LINE = 0.01   # more than 1% of the statements missing means the wrong build,
 MISSING_FLOOR = 30    # and more than 30 keys, so a small college's few gone rows do not fail it
-RECHECK_MAX = 300     # missing keys re-read one at a time; past this the build is wrong anyway
+RECHECK_MAX = 300     # missing keys read again by key; past this the build is wrong anyway
 SHOW = 30             # missing keys printed
 
 
@@ -290,15 +318,54 @@ def _transient(exc: BaseException) -> bool:
                             http.client.HTTPException))
 
 
-def _retry(call, sleep, tries: int = TRIES):
-    """call() until it returns, sleeping 1, 2, 4 s between tries of a transient failure."""
-    for i in range(tries):
-        try:
-            return call()
-        except Exception as exc:
-            if i == tries - 1 or not _transient(exc):
-                raise
-            sleep(2 ** i)
+class Stopped(RuntimeError):
+    """The database kept failing, or the run's time is over: ask it nothing more."""
+
+
+class Pace:
+    """Every request of a run, one at a time and never faster than the database answers. ask() rests after each;
+    a strain (a failed answer, or one slower than SLOW) doubles the rest up to REST_MOST, a quick answer halves it,
+    and STRAIN_STOP strains in a row, or RUN_SECONDS, raise Stopped before the next request goes out."""
+
+    def __init__(self, request, sleep, clock, log):
+        self.request, self.sleep, self.clock, self.log = request, sleep, clock, log
+        self.began, self.sent, self.strains, self.slowed, self.rest, self.last = clock(), 0, 0, 0.0, 0.0, ""
+
+    def _turn(self) -> None:
+        if self.strains >= STRAIN_STOP:
+            raise Stopped("%d answers in a row failed or took over %d seconds; the last: %s"
+                          % (self.strains, SLOW, self.last))
+        if self.clock() - self.began + self.rest > RUN_SECONDS:
+            raise Stopped("the run's %d minutes are over" % (RUN_SECONDS / 60))
+        if self.rest:
+            self.sleep(self.rest)
+        self.sent += 1
+
+    def ask(self, method: str, path_qs: str, body: dict | None = None, rest: float = READ_REST) -> list:
+        """The answer, in at most TRIES tries. A refusal (a 4xx) is no strain and is raised at once, its
+        `first_try` saying whether an earlier try might still land."""
+        for i in range(TRIES):
+            self._turn()
+            at, failed = self.clock(), None
+            try:
+                got = self.request(method, path_qs, body)
+            except Exception as exc:
+                if not _transient(exc):
+                    self.rest, exc.first_try = max(rest, self.slowed), i == 0
+                    raise
+                failed = exc
+            took = self.clock() - at
+            if failed is None and took <= SLOW:
+                self.strains, self.slowed = 0, self.slowed / 2 if self.slowed > 2 else 0.0
+            else:
+                self.strains, self.slowed = self.strains + 1, min(REST_MOST, max(REST_FIRST, self.slowed * 2))
+                self.last = _first(failed) if failed else "a %s that took %.1f seconds" % (method, took)
+                self.log("  strain %d of %d: %s; the next request waits %.0f s"
+                         % (self.strains, STRAIN_STOP, self.last, self.slowed))
+            self.rest = max(rest, self.slowed)
+            if failed is None:
+                return got
+        raise failed
 
 
 def _pg_quoted(v: str) -> str:
@@ -307,15 +374,16 @@ def _pg_quoted(v: str) -> str:
     return '"%s"' % v.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def read_builds(request, college: str | None = None, sleep=time.sleep) -> dict:
-    """{key: display->>build} for every row (one college's with `college`), in
+def read_facts(ask, college: str | None = None) -> dict:
+    """{key: display_facts_md5} for every row (one college's with `college`), in
     pages of PAGE_ROWS ordered by college and control number, read until an
     empty page, so a server capping a page lower than PAGE_ROWS still reads whole.
+    No display is opened: about 2 MB for 20,433 rows.
 
     Each page starts after the last key of the one before (keyset), never at an offset: an offset page makes
-    Postgres read and discard every row before it, display included, so the last pages of the 18,323-row table
-    cost the most, and the whole build's confirming read answered HTTP 500 where one college's 85 rows read
-    fine (run 44535255196; COBIx on #3556, f-display-confirm-read-unpaged-s685)."""
+    Postgres read and discard every row before it (run 44535255196; COBIx on #3556,
+    f-display-confirm-read-unpaged-s685). college=gte repeats what the or= already says in the form the primary
+    key's index can start from, so a page does not walk the colleges before it."""
     scope = "&college=eq.%s" % urllib.parse.quote(college, safe="") if college else ""
     out, last = {}, None
     while True:
@@ -323,11 +391,11 @@ def read_builds(request, college: str | None = None, sleep=time.sleep) -> dict:
         if last and college:
             after = "&control_number=gt.%s" % urllib.parse.quote(last[1], safe="")
         elif last:
-            after = "&or=%s" % urllib.parse.quote("(college.gt.%s,and(college.eq.%s,control_number.gt.%s))" % (
-                _pg_quoted(last[0]), _pg_quoted(last[0]), _pg_quoted(last[1])), safe="")
-        qs = ("%s?select=college,control_number,build:display->>build%s%s"
-              "&order=college.asc,control_number.asc&limit=%d" % (TABLE, scope, after, PAGE_ROWS))
-        page = _retry(lambda: request("GET", qs), sleep)
+            after = "&college=gte.%s&or=%s" % (urllib.parse.quote(last[0], safe=""), urllib.parse.quote(
+                "(college.gt.%s,and(college.eq.%s,control_number.gt.%s))" % (
+                    _pg_quoted(last[0]), _pg_quoted(last[0]), _pg_quoted(last[1])), safe=""))
+        page = ask("GET", "%s?select=college,control_number,%s%s%s&order=college.asc,control_number.asc&limit=%d"
+                   % (TABLE, FACTS, scope, after, PAGE_ROWS))
         if not page:
             return out
         keys = [_key(r["college"], r["control_number"]) for r in page]
@@ -337,8 +405,37 @@ def read_builds(request, college: str | None = None, sleep=time.sleep) -> dict:
             # "after", and Python's codepoint order need not agree (COBIx on #3564).
             raise RuntimeError("the page read did not advance past %s|%s" % last)
         for k, r in zip(keys, page):
-            out[k] = r.get("build")
+            out[k] = r.get(FACTS)
         last = (page[-1]["college"], page[-1]["control_number"])
+
+
+def _batches(rows: list, n: int) -> list:
+    """The rows' keys as PostgREST filters, up to `n` of one college's each."""
+    at = {}
+    for r in rows:
+        at.setdefault(r["college"], []).append(r["control_number"])
+    return ["college=eq.%s&control_number=in.%s" % (
+        urllib.parse.quote(c, safe=""), urllib.parse.quote("(%s)" % ",".join(_pg_quoted(x) for x in v[i:i + n]), safe=""))
+        for c, v in at.items() for i in range(0, len(v), n)]
+
+
+def read_keys(ask, rows: list, name: str, what: str) -> dict:
+    """{key: what} for the rows of the table these name, `what` a PostgREST column read under `name`."""
+    return {_key(r["college"], r["control_number"]): r.get(name) for where in _batches(rows, KEY_ROWS)
+            for r in ask("GET", "%s?select=college,control_number,%s:%s&%s" % (TABLE, name, what, where))}
+
+
+def fill_facts(ask, rows: list, log=print) -> dict:
+    """{key: fingerprint} of the rows that hold a display and had none. The body names the column alone: its
+    trigger works the value out from the display the row holds, and the display is not written."""
+    batches, out = _batches(rows, FILL_ROWS), {}
+    for i, where in enumerate(batches, 1):
+        for r in ask("PATCH", "%s?select=college,control_number,%s&%s&display=not.is.null&%s=is.null"
+                     % (TABLE, FACTS, where, FACTS), {FACTS: None}, FILL_REST):
+            out[_key(r["college"], r["control_number"])] = r.get(FACTS)
+        if i % 100 == 0:
+            log("  fingerprints: %d of %d requests" % (i, len(batches)))
+    return out
 
 
 def _rollback(before: dict, keys: list) -> dict:
@@ -363,12 +460,12 @@ def _file(rec: dict, out: str | None) -> None:
 
 
 def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=None, *,
-          out: str | None = None, workers: int = WORKERS, college: str | None = None,
-          sleep=time.sleep, log=print, stored: dict | None = None) -> dict:
-    """Read every row's build in pages, file the plan to `out`, write the
-    planned rows in a pool, then confirm them with a second paged read and
-    finish the record from it. Returns the applied record;
-    `request(method, path_qs, body)` and `sleep` are injectable for the test.
+          out: str | None = None, college: str | None = None, sleep=time.sleep, clock=time.monotonic,
+          log=print, stored: dict | None = None) -> dict:
+    """Read every row's fingerprint, file the plan (the rows whose facts are not the
+    receipt's) to `out`, write them one at a time, then confirm them by key and
+    finish the record from that read. Returns the applied record;
+    `request(method, path_qs, body)`, `sleep` and `clock` are injectable for the test.
     `stored` (stored_receipt's answer) names the receipt by its kb/receipts name,
     its object and its sha256, where `receipt` may be a fetched copy."""
     request = request or (lambda m, p, b=None: _request(m, p, os.environ["SUPABASE_SERVICE_KEY"], b))
@@ -376,10 +473,10 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
         md5 = hashlib.md5(fh.read()).hexdigest()
     rec = {
         "build": build, "receipt": os.path.relpath(receipt, ROOT), "receipt_md5": md5, "run": run,
-        "scope": college or "the whole build", "workers": workers,
+        "scope": college or "the whole build", "compared_by": FACTS,
         "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "state": "planned", "statements": len(rows), "already": 0, "planned": 0, "written": None,
-        "missing": [], "present_now": [], "errors": [], "unconfirmed": [], "before": {},
+        "state": "planned", "statements": len(rows), "already": 0, "filled": 0, "planned": 0, "written": None,
+        "missing": [], "present_now": [], "errors": [], "unconfirmed": [], "before": {}, "before_facts": {},
         "rollback": _rollback({}, []),
     }
     if stored and stored.get("entry"):
@@ -390,112 +487,113 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
     by_key = {}
     for r in rows:
         by_key.setdefault(_key(r["college"], r["control_number"]), r)
+    want = {k: facts_md5(r["display"]) for k, r in by_key.items()}
+    pace = Pace(request, sleep, clock, log)
 
-    # 1. Before-values, in pages; a key the pages lack is re-read on its own.
+    def named(keys):
+        return [by_key[k] for k in keys]
+
+    # 1. The fingerprints, in pages; a key the pages lack is read again by key, and a missing fingerprint is filled.
     try:
-        held = read_builds(request, college, sleep)
+        held = read_facts(pace.ask, college)
         missing = [k for k in by_key if k not in held]
-        if 0 < len(missing) <= RECHECK_MAX:
-            for k in missing:
-                where = _where(by_key[k]["college"], by_key[k]["control_number"])
-                got = _retry(lambda: request("GET", "%s?select=build:display->>build&%s" % (TABLE, where)), sleep)
-                if len(got) == 1:
-                    held[k] = got[0].get("build")
+        if len(missing) <= RECHECK_MAX:
+            held.update(read_keys(pace.ask, named(missing), "facts", FACTS))
+        bare = [k for k in by_key if k in held and held[k] is None]
+        if bare:
+            log("fingerprints: %d rows hold none yet; filled %d a request, a rest after each" % (len(bare), FILL_ROWS))
+            filled = fill_facts(pace.ask, named(bare), log)
+            rec["filled"] = len(filled)
+            held.update(filled)
+        # 2. The plan, by facts; only its rows' builds are read, for the rollback.
+        plan = [k for k in by_key if k in held and held[k] != want[k]]
+        builds = read_keys(pace.ask, named([k for k in plan if held[k]]), "build", "display->>build")
     except Exception as exc:
+        why = _first(exc)
+        if FACTS in why:
+            why = "%s has no %s column yet: apply %s first (%s)" % (TABLE, FACTS, MIGRATION, why)
         rec["state"] = "not started"
-        rec["errors"].append({"key": None, "error": "the before-read: " + _first(exc)})
+        rec["errors"].append({"key": None, "error": "the before-read: " + why})
         _file(rec, out)
         return rec
+    before = {k: builds.get(k) for k in plan}
     rec["missing"] = [k for k in by_key if k not in held]
-    rec["already"] = sum(1 for k in by_key if k in held and held[k] == build)
-    plan = {k: held[k] for k in by_key if k in held and held[k] != build}
-    rec["planned"], rec["before"], rec["rollback"] = len(plan), plan, _rollback(plan, list(plan))
+    rec["already"] = len(by_key) - len(rec["missing"]) - len(plan)
+    rec["planned"], rec["before"], rec["rollback"] = len(plan), before, _rollback(before, plan)
+    rec["before_facts"] = {k: held[k] for k in plan}
 
-    # 2. The plan is the rollback until the confirming read; it is filed before the first write.
+    # 3. The plan is the rollback until the confirming read; it is filed before the first write.
     _file(rec, out)
-    log("plan: %d to write, %d already carry %s, %d missing" % (len(plan), rec["already"], build,
-                                                                len(rec["missing"])))
+    log("plan: %d to write, %d already hold build %s's facts, %d missing"
+        % (len(plan), rec["already"], build, len(rec["missing"])))
 
-    # 3. The writes, a bounded pool, each retried on a transient failure.
-    failed, lock, stop, done = {}, threading.Lock(), threading.Event(), [0]
-    sent, refused = set(), set()     # sent a write; every try refused by a 4xx, so none can land late
-
-    def write(k: str) -> None:
-        tried, no = False, False
-        if stop.is_set():
-            err = "not tried: %d writes had failed" % ERROR_STOP
-        else:
-            tried = True
-            where = _where(by_key[k]["college"], by_key[k]["control_number"])
-            body = {"display": by_key[k]["display"]}
-            outcomes = []            # per try: True when the server refused it outright
-
-            def once():
-                try:
-                    return request("PATCH", "%s?select=control_number&%s" % (TABLE, where), body)
-                except Exception as exc:
-                    outcomes.append(isinstance(exc, urllib.error.HTTPError) and not _transient(exc))
-                    raise
-            try:
-                back = _retry(once, sleep)
-                err = None if len(back) == 1 else "the write matched %d rows" % len(back)
-            except Exception as exc:
-                err = _first(exc)
-                no = bool(outcomes) and all(outcomes)
-        with lock:
-            done[0] += 1
-            if tried:
-                sent.add(k)
-            if no:
+    # 4. The writes, one at a time.
+    failed, stopped = {}, None
+    sent, refused = set(), set()     # sent a write; refused by a 4xx on its only try, so none can land late
+    for n, k in enumerate(plan, 1):
+        if len(failed) >= ERROR_STOP:
+            failed[k] = "not tried: %d writes had failed" % ERROR_STOP
+            continue
+        asked, err = pace.sent, None
+        try:
+            back = pace.ask("PATCH", "%s?select=control_number&%s" % (
+                TABLE, _where(by_key[k]["college"], by_key[k]["control_number"])), {"display": by_key[k]["display"]}, WRITE_REST)
+            err = None if len(back) == 1 else "the write matched %d rows" % len(back)
+        except Stopped as exc:
+            stopped = _first(exc)
+        except Exception as exc:
+            err = _first(exc)
+            if isinstance(exc, urllib.error.HTTPError) and getattr(exc, "first_try", False):
                 refused.add(k)
-            if err:
-                failed[k] = err
-                if len(failed) >= ERROR_STOP:
-                    stop.set()
-            if done[0] % 2000 == 0:
-                log("  %d of %d written or tried, %d failed" % (done[0], len(plan), len(failed)))
+        if pace.sent > asked:
+            sent.add(k)
+        if stopped:
+            break
+        if err:
+            failed[k] = err
+        if n % 500 == 0:
+            log("  %d of %d written or tried, %d failed" % (n, len(plan), len(failed)))
+    if stopped:
+        # A database that keeps failing is asked nothing more, the confirming read included.
+        rec["state"] = "stopped"
+        rec["errors"] = [{"key": k, "error": failed[k]} for k in plan if k in failed]
+        rec["errors"].append({"key": None, "error": stopped})
+        rec["unconfirmed"] = plan
+        rec["rollback"] = _rollback(before, [k for k in plan if k in sent])
+        rec["sent"] = len(sent)
+        _file(rec, out)
+        return rec
 
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        list(pool.map(write, plan))
-
-    # 4. Confirm from a fresh read, never from the writes' responses.
+    # 5. Confirm from a fresh read of the planned rows, never from the writes' responses. The few missing keys go
+    #    with them: a load may have inserted one mid-run.
     try:
-        post = read_builds(request, college, sleep)
+        post = read_keys(pace.ask, named(plan + (rec["missing"] if len(rec["missing"]) <= RECHECK_MAX else [])),
+                         "facts", FACTS)
     except Exception as exc:
         rec["state"] = "unconfirmed"
         rec["errors"] = [{"key": k, "error": failed[k]} for k in plan if k in failed]
         rec["errors"].append({"key": None, "error": "the confirming read: " + _first(exc)})
-        rec["unconfirmed"] = list(plan)
+        rec["unconfirmed"] = plan
         _file(rec, out)
         return rec
-    # A planned key the pages lack is re-read on its own (a concurrent delete shifts a page).
-    for k in [k for k in plan if k not in post][:RECHECK_MAX]:
-        where = _where(by_key[k]["college"], by_key[k]["control_number"])
-        try:
-            got = _retry(lambda: request("GET", "%s?select=build:display->>build&%s" % (TABLE, where)), sleep)
-        except Exception:
-            continue                      # left absent: unconfirmed, and in the rollback if it was sent
-        if len(got) == 1:
-            post[k] = got[0].get("build")
-    confirmed = [k for k in plan if post.get(k) == build]
-    ok = set(confirmed)
+    ok = {k for k in plan if post.get(k) == want[k]}
     rec["state"] = "confirmed"
-    rec["written"] = len(confirmed)
+    rec["written"] = len(ok)
     rec["errors"] = [{"key": k, "error": failed[k], "confirmed": k in ok} for k in plan if k in failed]
     rec["unconfirmed"] = [k for k in plan if k not in ok]
     rec["present_now"] = [k for k in rec["missing"] if k in post]
     # Every row the run may have written: each one sent a write, but a row the server
-    # refused outright that still holds its before-build. A timed-out write can land late.
-    rec["rollback"] = _rollback(plan, [k for k in plan if k in sent
-                                       and not (k in refused and k in post and post[k] == plan[k])])
+    # refused outright that still holds its earlier facts. A timed-out write can land late.
+    rec["rollback"] = _rollback(before, [k for k in plan if k in sent
+                                         and not (k in refused and k in post and post[k] == held[k])])
     rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     _file(rec, out)
     return rec
 
 
 def exit_code(rec: dict) -> int:
-    """1 when the run did not confirm, when a planned row does not carry the
-    build after it (an error the confirming read resolved is not one), or when
+    """1 when the run stopped or did not confirm, when a planned row does not hold the
+    receipt's facts after it (an error the confirming read resolved is not one), or when
     more are still missing than both 1% of the statements and 30 keys; 0 otherwise. A key a load
     inserted mid-run (present_now) is not missing; the next run writes it."""
     return 1 if rec["state"] != "confirmed" or rec["unconfirmed"] or over_line(rec) else 0
@@ -538,7 +636,7 @@ class _Reader:
         self.get = get
 
 
-def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=None) -> int:
+def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=None, clock=time.monotonic) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="parse the receipt; write nothing")
@@ -546,7 +644,6 @@ def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=No
     ap.add_argument("--run", default=os.environ.get("GITHUB_RUN_ID"))
     ap.add_argument("--attempt", default=os.environ.get("GITHUB_RUN_ATTEMPT"),
                     help="the run's attempt; above 1 it joins the applied record's name")
-    ap.add_argument("--workers", type=int, default=WORKERS, help="PATCHes at once (default %d)" % WORKERS)
     ap.add_argument("--college", help="apply only this college's statements, as the receipt names it")
     ap.add_argument("--receipt", help="re-apply this stored receipt (its file name in kb/receipts/index/) "
                                       "instead of the page's build: the display rollback")
@@ -556,7 +653,7 @@ def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=No
     if args.only_keys_from and not args.receipt:
         print("REFUSING: --only-keys-from names the keys to put back to a stored receipt; name it with --receipt")
         return 1
-    build = None
+    build, edited = None, []
     if args.receipt:
         named = S.read_entry(args.receipt)
         if named is None or named.get("kind") != S.DISPLAY_KIND:
@@ -590,7 +687,7 @@ def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=No
         return 1
     keys = [_key(r["college"], r["control_number"]) for r in rows]
     if len(set(keys)) != len(keys):
-        print("REFUSING: %d keys appear in more than one statement; parallel writes would land in no set order"
+        print("REFUSING: %d keys appear in more than one statement, so a row would have two sets of facts"
               % (len(keys) - len(set(keys))))
         return 1
     if args.only_keys_from:
@@ -602,7 +699,8 @@ def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=No
             print(exc)
             return 1
         with open(keys_from, encoding="utf-8") as fh:
-            back = ((json.load(fh).get("rollback") or {}).get("reapply") or {}).get(build) or []
+            doc = json.load(fh)
+        back = ((doc.get("rollback") or {}).get("reapply") or {}).get(build) or []
         if not back:
             print("REFUSING: %s sends no key back to build %s" % (args.only_keys_from, build))
             return 1
@@ -610,6 +708,13 @@ def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=No
         rows = [r for r in rows if _key(r["college"], r["control_number"]) in want]
         print("only the %d keys %s sends back to build %s (%d of them in the receipt)"
               % (len(want), os.path.relpath(os.path.abspath(args.only_keys_from), ROOT), build, len(rows)))
+        was = doc.get("before_facts") or {}
+        edited = [k for k, r in ((_key(r["college"], r["control_number"]), r) for r in rows)
+                  if was.get(k) and was[k] != facts_md5(r["display"])]
+        if edited:
+            print("LEFT ALONE: %d rows held other facts than this receipt's (their display was edited outside a "
+                  "build), so it is not their undo; put them back by hand: %s" % (len(edited), ", ".join(edited[:SHOW])))
+            rows = [r for r in rows if _key(r["college"], r["control_number"]) not in set(edited)]
         if not rows:
             print("REFUSING: the receipt holds none of those keys")
             return 1
@@ -623,8 +728,8 @@ def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=No
     if args.dry_run:
         return 0
     out = applied_path(stored["repo"], args.run, args.college, args.attempt)
-    rec = apply(rows, build, receipt, args.run, request, out=out, workers=args.workers,
-                college=args.college, sleep=sleep, stored=stored)
+    rec = apply(rows, build, receipt, args.run, request, out=out, college=args.college,
+                sleep=sleep, clock=clock, stored=stored)
     gone, now = still_missing(rec), rec.get("present_now", [])
     if gone:
         print("missing %d (no row holds the key): %s%s" % (len(gone), ", ".join(gone[:SHOW]),
@@ -638,11 +743,14 @@ def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=No
                                 sum(1 for e in rec["errors"] if e.get("confirmed")), len(rec["unconfirmed"])))
     for e in rec["errors"][:SHOW]:
         print("  error %s: %s" % (e["key"], e["error"]))
+    if rec["state"] == "stopped":
+        print("STOPPED: %d of the %d planned rows were sent a write. Run the step again when the database answers: "
+              "it writes only what is left." % (rec["sent"], rec["planned"]))
     if over_line(rec):
         print("FAIL: more than 1%% of the statements, and more than 30, are missing (%d of %d); "
               "is this the build the table holds?"
               % (len(gone), rec["statements"]))
-    return exit_code(rec)
+    return 1 if edited else exit_code(rec)
 
 
 if __name__ == "__main__":
