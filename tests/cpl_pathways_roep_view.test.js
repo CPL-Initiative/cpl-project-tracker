@@ -194,7 +194,7 @@ let opened = null;
   check("⭐ (e) 235 courses the page does not print are one line, with the courses in a fold", rows[0].length === 4 && /^Only in the state’s list: 235 courses\. Cal-GETC section not on the catalog page\./.test(rows[0][0])
     && root.querySelectorAll(".cplpw-rgap details").length === 1 && root.querySelector(".cplpw-rgap details").textContent.includes("TST 100, TST 101") && root.querySelector(".cplpw-rgap details").textContent.includes("TST 334"), rows[0].map((r) => r.slice(0, 120)));
   check("(e) a course the catalog prints under another number says which", rows[0][1] === "Only in the state’s list: ECON 101. Not on the catalog page; catalog lists ECON C2002 Principles of Macroeconomics instead.", rows[0][1]);
-  check("(e) an old course record names the current one", rows[0][2] === "On the state’s list under a course record that is inactive in COCI: EAR-41 (CCC000123456, now CCC000654321).", rows[0][2]);
+  check("(e) an old course record names the current one", rows[0][2] === "Inactive course record in COCI: EAR-41 (CCC000123456, now CCC000654321).", rows[0][2]);
   check("(e) and the catalog's own additions stand by code", rows[0][3] === "Only in the catalog: ART 1, ART 2.", rows[0][3]);
   check("⭐ (e) the measures come first, the lowest first, each with its score", measures().map((m) => m[0] + " " + m[2]).join("|") === "Courses 10|Page heading 20|Units 30|Catalog page 100|Catalog year 100"
     && measures()[0][1] === "None of the 235 the state lists" && measures()[2][1] === "No printed total", measures());

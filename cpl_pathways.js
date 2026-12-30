@@ -974,8 +974,8 @@
     ".cplpw-rmeasures thead th { border-top:0; color: var(--text-muted); font-weight:600; }",
     ".cplpw-rmeasures tbody th { color: var(--text-strong); font-weight:700; }",
     ".cplpw-rmeasures tr > :first-child { width:26%; } .cplpw-rmeasures tr > :last-child { width:64px; padding-right:0; text-align:right; font-variant-numeric:tabular-nums; }",
-    ".cplpw-rmeasures a { font-weight:600; color: var(--cobalt); text-decoration:none; } .cplpw-rmeasures a:hover, .cplpw-rmeasures a:focus-visible { text-decoration:underline; }",
-    ".cplpw-rgaps ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }",
+    ".cplpw-rmeasures a { display:inline-block; min-height:24px; font-weight:600; color: var(--cobalt); text-decoration:none; } .cplpw-rmeasures a:hover, .cplpw-rmeasures a:focus-visible { text-decoration:underline; }",
+    ".cplpw-rgaps ul { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:10px; }",
     ".cplpw-rgap { border-top:1px solid var(--border); padding-top:10px; display:grid; gap:2px; }",
     ".cplpw-rgap p { margin:0; color: var(--text-body); overflow-wrap:anywhere; }",
     ".cplpw-rgap summary { min-height:24px; font-weight:600; color: var(--cobalt); cursor:pointer; }",
@@ -3592,7 +3592,7 @@
         var why = m[2].replace(/\s*The program points at [\s\S]*$/, "").replace(/\.\s*$/, "").replace(/^not in the text\b/i, "not on the catalog page").replace(/\bnot in the text\b/gi, "not on the catalog page");
         put("Only in the state’s list", why ? why.charAt(0).toUpperCase() + why.slice(1) + "." : "", [m[1]]);
       } else if ((m = /^The catalog prints (.+?) for this program, and the state's Program Course File carries it there: /.exec(t))) {
-        put("On the state’s list under a course record that is " + (String(c.status || "").toLowerCase() || "without a status") + " in COCI", "", [m[1] + (c.program_ccn ? " (" + c.program_ccn + (c.current_ccn ? ", now " + c.current_ccn : "") + ")" : "")]);
+        put((String(c.status || "").toLowerCase() === "active" ? "Another course record in COCI" : (c.status || "No status") + " course record in COCI"), "", [m[1] + (c.program_ccn ? " (" + c.program_ccn + (c.current_ccn ? ", now " + c.current_ccn : "") + ")" : "")]);
       } else if ((m = /^The catalog prints (.+?) for this program; the state's Program Course File does not list (?:it|them)\.$/.exec(t))) put("Only in the catalog", "", m[1].split(", "));
       else if (g.kind !== "Check not met" && g.kind !== "No printed total") notes.push(g);
     });
