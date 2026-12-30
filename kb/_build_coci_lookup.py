@@ -35,14 +35,10 @@ import sys
 from datetime import date, timezone
 
 sys.path.insert(0, "kb")
+import course_list  # noqa: E402  (the export's rows, then the courses programs name that it lacks)
 from coci_campus_letter import fold as fold_campus_letter  # noqa: E402
 from coci_subject_folds import fold as fold_subject  # noqa: E402
 from description_text import clean_desc  # noqa: E402  (Excel's escapes, cp1252 misreads and web tags undone)
-
-try:
-    import openpyxl
-except ImportError:
-    sys.exit("openpyxl required: pip install openpyxl")
 
 XLSX = "kb/reference/coci_course_list.xlsx"
 MEMBERSHIPS = "kb/coci_minted_memberships.json"
@@ -109,20 +105,14 @@ def main():
     del mm
     print(f"control_number -> M-ID map: {len(ctrl_to_mid):,}")
 
-    wb = openpyxl.load_workbook(XLSX, read_only=True)
-    ws = wb.active
-    hdr = None
+    idx = {h: i for i, h in enumerate(course_list.COLUMNS)}
     colleges = {}
     rows = []
     shards = {}  # key -> {ctrl: desc}
     mid_hits = 0
     folded = twins = 0
     seen = {}  # (college, ctrl, subj, num) -> whether a folded row made it
-    for row in ws.iter_rows(values_only=True):
-        if hdr is None:
-            hdr = list(row)
-            idx = {h: i for i, h in enumerate(hdr)}
-            continue
+    for row, added in course_list.rows(XLSX):
         college = str(row[idx["College"]] or "").strip()
         ci = colleges.setdefault(college, len(colleges))
         ctrl = str(row[idx["CourseControlNumber"]] or "").strip()
@@ -158,7 +148,8 @@ def main():
         ccn = str(row[idx["CommonCourseNumber"]] or "").strip()
         if ccn.upper() in CID_SENTINELS:
             ccn = ""
-        mid = ctrl_to_mid.get(ctrl, "")
+        # a later code of a course the export holds carries that course's M-ID (course_list.py, `beside`)
+        mid = ctrl_to_mid.get(ctrl) or (ctrl_to_mid.get(added["beside"], "") if added else "")
         if mid:
             mid_hits += 1
         rows.append([ci, ctrl, subj, num, title, units, cc, top, cid, ccn, mid])
@@ -168,7 +159,6 @@ def main():
             if len(desc) > DESC_MAX:
                 desc = desc[:DESC_MAX - 1] + "…"
             shards.setdefault(shard_key(subj), {})[ctrl] = desc
-    wb.close()
 
     rows.sort(key=lambda r: (r[0], r[2], r[3]))
     college_list = [c for c, _ in sorted(colleges.items(), key=lambda kv: kv[1])]
