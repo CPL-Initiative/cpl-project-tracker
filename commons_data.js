@@ -1288,6 +1288,8 @@
       apis: ["The API checklist", "The checklist section of the data dictionary: each API, whether a connection is needed, its status and evidence."] }[k];
     return { word: W[0], about: W[1], path: rp.path };
   }
+  /* Nothing left to pass on the live count: such a college has no list file, and the count itself answers for any program (S880: Allan Hancock, the first to get there). */
+  function allPass(c) { return (c.census_basis || {}).basis === "live" && c.census_gap === 0; }
   function PANE_OK(M, c, p) {
     if (!p || !own(PANES, p.k)) return false;
     if (p.k === "source") return !!sourceOf(M, c, p.a);
@@ -1301,7 +1303,7 @@
     if (p.k === "scout") return !!(c.scout && isHttp(c.scout.catalog_url));
     if (p.k === "capture") return !!c.harvested;
     if (p.k === "run") return !!actionsHref(c.run);
-    if (p.k === "program") return !!(c.programs_file && p.a);
+    if (p.k === "program") return !!(p.a && (c.programs_file || allPass(c)));
     return true;   // pathways, slos, plos, handover
   }
   /* The hand-over pane (d-college-opens-cdc-panel-2026-11-20: this panel, never a second one). commons_handover.js
@@ -1378,11 +1380,12 @@
     }
     if (p.k === "program") {
       var P = c.programs_file ? PROGS[c.programs_file] : null, r = P && P.state === "ok" ? P.rows.filter(function (x) { return x.cn === p.a; })[0] : null;
+      var live = (c.census_basis || {}).basis === "live", unlisted = "The gap census's database count does not list program " + p.a + " as still to pass at " + c.name + ".";
       if (!r) return { title: "Program " + p.a, kids: [el("p", { cls: P && P.state === "ok" ? "cdd-state" : P && P.state === "error" ? "cdd-state" : "cdd-of", role: "status", "data-program-state": P ? P.state : "none",
-        text: !c.programs_file ? "No program list on file."
+        text: !c.programs_file ? (allPass(c) ? unlisted : "No program list on file.")
           : !P || P.state === "loading" ? "Reading the program."
           : P.state === "error" ? "The program list could not be read. Reload to try again."
-          : (c.census_basis || {}).basis === "live" ? "The gap census's database count does not list program " + p.a + " as still to pass at " + c.name + "."
+          : live ? unlisted
           : "The program list holds no program " + p.a + "." })] };
       var lw = LW[r.lever] || {};
       /* The capture matched this page to the program; a match can be wrong (review of #3261: one program opened
