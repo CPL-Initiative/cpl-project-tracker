@@ -3864,7 +3864,7 @@
       facts: function (c) { return wayFacts(college, c); }, field: fieldPage, trained: rec ? certGroups(rec, certCache.colleges[college]).trained : [],
       student: roepView.who === "public", reviewer: !!roepSession(), note: more.note || "", failed: more.failed || "",
       again: function () { openRoepProgram(page.host, page.prog); }, bare: !home, open: openStop, P: PARTS, said: sierraBeside,
-      ask: function () { return askAbout(rec); }, toCollege: function () { goTo({ college: college }); },
+      ask: function () { return askAbout(rec); }, toCollege: function () { goTo({ college: college }); }, toCredential: function (names) { return credentialDoor(college, names); },
       others: roepPrograms().some(function (p) { var c = p.display && p.display.counts; return c && c.here > 0 && p.college === college; }) ? function () { goTo({ college: college, f: "here" }); } : null
     };
   }
@@ -4948,11 +4948,13 @@
     // The Catalog's own full name: the list can still hold a short one while its programs are read.
     function college(k) { return (D.colleges[k] || [])[0] || ""; }
     function bar(o) { return openGetCreditBar(Object.assign({ college: pickedCollege, exhibits: [] }, o)); }
-    if (!D && !adoptState.error || !taughtState.read) Promise.all([loadAdopt(), loadTaught()]).then(ctx.again, ctx.again);
+    if (!D && !adoptState.error || !taughtState.read) Promise.all([loadAdopt(), loadTaught()]).then(land, ctx.again);
+    else if (groupPage(name)) setTimeout(land, 0);
+    function land() { if (!landGroup()) ctx.again(); }
     return Object.assign(ctx, { name: name, school: school || "", collegeName: college, same: function (a, b) { return choiceKey(a) === choiceKey(b); }, region: function (c) { return T ? T.region(c) : ""; },
       credential: function (t) {
         function named(list) { return (list || []).filter(function (c) { return c.t === t; })[0]; }
-        return D && named(D.credentials) || T && named(T.asks) || (D && taughtState.read || adoptState.error ? null : undefined);
+        return D && named(D.credentials) || T && named(T.asks) || ((D && taughtState.read || adoptState.error) && !groupPage(t) ? null : undefined);
       },
       classes: function (t) { return T && T.rows[t] || null; }, skills: issuerSkills,
       seat: function (host) { getBar.closed = null; getBar.opener = null; getBar.host = host; },
@@ -4967,6 +4969,31 @@
         bar({ what: c.t, opener: by, heading: "Evidence", via: course + " at " + pickedCollege, frameTitle: "Evidence for " + c.t,
           url: "library/adopt/evidence/?" + [["credential", c.t], ["issuer", c.i], ["college", pickedCollege], ["course", course]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&") });
       } });
+  }
+  /* An address can name a group of the Adult Ed page (EMT certification), as that page's own links do: the credential it
+     stands for takes the address's place, or the list of the several it stands for (cpl_pathways_taught.js, page). */
+  function groupPage(name) {
+    var D = adoptState.data, T = taught();
+    function has(list) { return (list || []).some(function (c) { return c.t === name; }); }
+    return D && T && name && !has(D.credentials) && !has(T.asks) ? T.page(name) : null;
+  }
+  // True where another page was drawn in its place.
+  function landGroup() {
+    var L = listMem.L || {}, R = lastRender, to = R && groupPage(L.cred);
+    if (!to) return false;
+    if (to.cred) L.cred = to.cred;
+    else openList(pickedCollege, { words: to.words, lens: "creds" }, true);
+    writeAddress(true);
+    render(R.root, R.data, R.live, R.dir, R.liveNote);
+    return true;
+  }
+  /* The way from a certification named on a pathway to its own page, by any of the names it was read under; null where the
+     Catalog holds none of them. */
+  function credentialDoor(college, names) {
+    return loadAdopt().then(function () {
+      var c = ((adoptState.data || {}).credentials || []).filter(function (x) { return names.indexOf(x.t) >= 0; })[0];
+      return c ? function () { goTo({ college: college, cred: c.t }); } : null;
+    });
   }
   /* The skills published for a credential, keyed on its issuer and name as the Credential Catalog keys them (adopt.js). One
      filed under another issuer's name answers where it alone has the credential's: the NREMT exam's skills for the EMT
@@ -5249,16 +5276,19 @@
     var it = shownIdent !== "none" ? shownItem : null, p = it && (it.prog || it), words = r.have || r.want;
     if (r.college && r.college !== pickedCollege) return false;
     if (p) return !!(r.have ? earnsHere(r.have) : words && carries(words)({ t: p.title || p.name || "" }));
-    return !words;
+    return !words || credShown(words);
   }
+  // The credential's own page is on screen, and these words name it.
+  function credShown(words) { var L = listMem.L || {}; return !!L.cred && viewUp() === "credential" && carries(words)({ t: L.cred }); }
   /* A follow-up moves the page (Sam, 2026-12-30, on "I also have firefighter 1A and want to stay at moreno valley": "was also
      expecting to see the main view go to the mvc page and select fire tech cert or as pathway...or even the complete
      pathway"). It opens the college's pathway that fits: among the programs that hold the credential's courses, or that
      carry the words, the one with the most of those courses, then the one whose pathway goes on to a bachelor's degree,
-     then the one with the fewest other courses. Where no program fits, it opens the search at that college. The browser's
-     Back returns to the page it was said on, and a reader who has moved on by the time the lists are read stays put. */
+     then the one with the fewest other courses. Where no program fits, or no college is named, it opens the credential's own
+     page, and the search where the words name no one credential. The browser's Back returns to the page it was said on, and
+     a reader who has moved on by the time the lists are read stays put. */
   function follow(a) {
-    var college = a.college, words = a.have || a.want, key = a.key, c = college && a.have ? credAt(college, a.have) : null;
+    var college = a.college, words = a.have || a.want, key = a.key, c = a.have ? credAt(college, a.have) : null, own = c ? { college: college, cred: c.t } : { college: college, words: words };
     function land(to) {
       if (saidLast !== a || hereKey() !== key) return;
       goTo(to);
@@ -5269,8 +5299,8 @@
     var programs = !college || !words ? Promise.resolve([]) : !c ? Promise.resolve(named) : c.st === "Earns credit here" ? programsCounting(college, c.t) : programsListing(college, courseCodes(c));
     Promise.all([programs, college ? waysAt(college) : null]).then(function (got) {
       var fit = fittest(got[0], (got[1] || {}).pathways, a.have && a.want ? carries(a.want) : null);
-      land(fit ? { college: college, control: fit } : { college: college, words: words });
-    }).catch(function () { land({ college: college, words: words }); });
+      land(fit ? { college: college, control: fit } : own);
+    }).catch(function () { land(own); });
   }
   // Which of these programs a reader is shown first, as the control number its pathway opens on; "" for none.
   function fittest(programs, pathways, headed) {
@@ -5343,7 +5373,7 @@
     if (up && words && !a.have && a.college === pickedCollege && carries(words)({ t: up.title || up.name || "" })) return null;   // it names the program on screen
     var here = a.have && (a.college === pickedCollege || !a.college) ? earnsHere(a.have) : "";
     if (here) return { said: a.said, answer: here, label: "See where it counts", go: function () { goTo({ college: page.rec.college, words: a.have }); a.key = hereKey(); sierraBeside(); } };
-    if (a.college === pickedCollege && (!words || viewUp() === "search" && listMem.L.q === words)) {
+    if (a.college === pickedCollege && (!words || credShown(words) || viewUp() === "search" && listMem.L.q === words)) {
       return askBeside() || a.heard ? null : { said: a.said, label: "Read Sierra\u2019s answer", go: function () { askSierra(a.said, null); } };
     }
     var at = a.college && a.college !== pickedCollege ? " at " + a.college : "";   // the college on screen goes without saying

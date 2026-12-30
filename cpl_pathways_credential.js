@@ -44,7 +44,7 @@
   /* What the page says, from the records alone. here: the picked college's own credit; could: the courses it teaches that
      the credential fits; credit: every college that gives credit, the picked one first, then its region, then by units. */
   function model(ctx, c) {
-    var t = ctx.classes(c.t), all = (t && t.programs) || [], own = ctx.school ? all.filter(function (p) { return p.school === ctx.school; }) : [], rows;
+    var t = ctx.classes(c.t), all = (t && t.programs) || [], own = ctx.school ? all.filter(function (p) { return p.school === ctx.school || ctx.same(p.school, ctx.school); }) : [], rows;
     var region = ctx.college ? ctx.region(ctx.college) : own.length ? own[0].region : "";
     rows = (c.a || []).map(function (a) { var n = ctx.collegeName(a[0]); return { college: n, units: Number(a[1]) || 0, codes: codes(a[2]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
     rows.sort(function (x, y) { return y.here - x.here || y.near - x.near || y.units - x.units || x.college.localeCompare(y.college); });

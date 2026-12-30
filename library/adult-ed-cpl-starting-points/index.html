@@ -559,6 +559,12 @@ var ANCH=null;
 function anchor(el){if(!el)return;var t=el.closest('tr')||el;ANCH={el:t,top:t.getBoundingClientRect().top}}
 function settle(){if(ANCH&&ANCH.el.isConnected){var d=ANCH.el.getBoundingClientRect().top-ANCH.top;if(Math.abs(d)>1)window.scrollBy(0,d)}ANCH=null}
 
+// the credential's own page on CPL Pathways, from this school: the class, the credit and the degree on one route, to print or
+// send. A group that names no one certification has none (cpl_pathways_taught.js, page).
+function routeBlock(f,school){
+ if(/\b(?:not named|no single)\b/i.test(f.name)) return '';
+ return sec('Degree route','<p class="note"><a href="../../index.html#cpl-pathways/credential/'+encodeURIComponent(f.name)+'/class/'+encodeURIComponent(school)+'">CPL Pathways<span class="sr">: '+esc(f.name)+' from '+esc(school)+'</span></a></p>');
+}
 // who gives credit for this credential and who could adopt it, the program's or school's region first
 function nearestBi(f,reg,t){var bi=-1;f.builders.forEach(function(b,i){if(bi<0&&b[1]===reg)bi=i});if(bi<0&&t){f.builders.forEach(function(b,i){if(bi<0&&b[3]===t)bi=i})}return bi<0?0:bi}
 function adoptBlock(f,reg){
@@ -650,12 +656,12 @@ function showSide(){
   if(sc.seg==='nc')h+=ownBlock(f,sc.name);
   h+=sec(esc(f.name)+' programs ('+sc.idx.length+')','<ol class="list nlist">'+sc.idx.map(function(i){return '<li><button class="rowbtn" data-side="prog" data-key="'+i+'">'+esc(f.progs[i][1])+'</button></li>'}).join('')+'</ol>');
   if(sc.seg==='nc')h+=allNcBlock(sc.name);
-  h+=adoptBlock(f,sc.region);
+  h+=routeBlock(f,sc.name)+adoptBlock(f,sc.region);
   var other=(SCHOOL_FAMS[sc.name]||[]).filter(function(id){return id!==f.id});
   if(other.length) h+=sec('Also teaches toward','<ul class="list">'+other.map(function(id){var g=famBy(id);return '<li><button class="rowbtn" data-gofam="'+id+'">'+esc(g.name)+'</button><span class="sub">'+(g.status==='adopt'?'Adopt now':g.status==='thin'?'Adopt from one college':'Build first')+'</span></li>'}).join('')+'</ul>');
  } else if(s.k==='prog'){var p=f.progs[s.key];title=p[1];
   h+=back+kv([[p[15]==='nc'?'College':'School','<button class="rowbtn" data-side="school" data-key="'+esc(p[0])+'">'+esc(p[0])+'</button>'],['County',esc(p[2])],['Hours',esc(p[5])],['Weeks',esc(p[6])],['Credential',esc(p[7])],['Credential kind',esc(({Certification:'Industry certification',License:'License',CertificateOfCompletion:'Certificate of completion',ProfessionalCertificate:'Professional certificate',Certificate:'Certificate'})[p[14]]||p[14]||'')],['Tier',esc(TIER[p[8]]||p[8])],['CIP',esc(p[9]+' '+p[10])],['Delivery',esc(p[12])]]);
-  var ds=(DET.desc[f.id]||[])[s.key];if(p[15]==='nc')h+=ownBlock(f,p[0])+examBlock(p[0],p[1]);h+=adoptBlock(f,p[3]);if(ds) h+=sec('Description','<p>'+esc(ds)+(ds.length>=320?'…':'')+'</p>');
+  var ds=(DET.desc[f.id]||[])[s.key];if(p[15]==='nc')h+=ownBlock(f,p[0])+examBlock(p[0],p[1]);h+=routeBlock(f,p[0])+adoptBlock(f,p[3]);if(ds) h+=sec('Description','<p>'+esc(ds)+(ds.length>=320?'…':'')+'</p>');
  } else if(s.k==='college'){var b=f.builders[s.key];title=b[0];
   h+=back+sash(b);
  }
