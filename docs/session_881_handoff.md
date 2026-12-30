@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 757 (Dec 30, 10:20Z)
+
+- **Round 20 is #5855** (draft, head `729b0215f8f67d15091a25d00090a7f13cbe63eb`, branch `claude/missing-records-20-s880`, worktree `plan`, 56 files): 16 records (Chaffey 3, Coastline 2, Lake Tahoe 5, Lassen 1, Bakersfield 5; 2 at 90, 3 at 85, 5 at 80, 4 at 75, 1 at 70, 1 at 60), two printed under a number that holds a record, 29 not in the 2026-27 catalog, and four older Grossmont records mended. Its helper `ac3919fdb889b7170` has not handed back yet.
+- **Order for COBIx:** #5852, #5851, then **#5854 first and #5855 after its merge**: both build the page file, so #5855 joins `main` once after #5854 merged and only then gets *ready* (one verdict instead of two). Round 21 after that.
+
 ## NEWEST STATE, 756 (Dec 30, 10:18Z)
 
 - **The loader's small fix is #5854** (draft, head `f8f3c30c98b79846045dbff48cd15bc67e50c5ab`, branch `claude/loader-own-section-s880`, worktree `paths`, 24 files): Hartnell 31590 at 75, MiraCosta 15183 at 85, 22006 as it stands. Its helper `aced2d20c7c3a3a65` has not handed back yet. Then: read it, ready, COBIx, load the three (`only=`), one display step.
