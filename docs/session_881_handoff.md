@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 637 (Dec 30, 00:57Z)
+
+- **Sam was told at 00:57Z:** the Fresno City answer is live; Sierra's and the lists' *Try again* and her service are on their way; one of her exhibit searches runs out of time in 23 of 40 tries and I work on that next.
+- **The helpers' drafts:** [#5817](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5817) (the 59 wrong records: 22 mended, 26 emptied of another program's courses; head `c2322b2a22`), [#5819](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5819) (round 14; head `c5eaf40a2f`), #5808 (round 15, `main` taken in, head `fc37edf4b6`). All three are drafts with their tests running; their helpers have not reported yet. Read three records of each, then ready, then COBIx.
+- #5818's accessibility: two of four views done, both pass.
+
 ## NEWEST STATE, 636 (Dec 30, 00:56Z)
 
 - **#5815 (a credential at a college) is live** since 00:50Z, seen on the site at 00:56Z: *POST Basic Academy earns no credit at Fresno City College yet. 37 colleges award it.*, *Could earn 9 courses*, *Request Adopt*. Its read of the college's programs takes 37 ms on the live database and finds them (the line *The programs did not load* in my own picture is only this computer, which cannot reach the database). **Task 60 is done once Sam is told.** Still to check: Sierra's own answer to the same sentence.
