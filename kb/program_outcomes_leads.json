@@ -1174,10 +1174,9 @@
   "college_prints_none": 181,
   "catalog_prints_none": 76,
   "program_not_in_the_catalog": 24,
-  "only_another_programs_set_is_printed": 12,
+  "only_another_programs_set_is_printed": 15,
   "department_not_known": 4,
-  "only_an_assessment_plan_prints_them": 1,
-  "outcomes_page_not_read": 1
+  "only_an_assessment_plan_prints_them": 1
  },
  "rechecks": [
   {
@@ -3031,6 +3030,17 @@
   {
    "college": "Los Angeles Trade Technical College",
    "slug": "los_angeles_trade_technical",
+   "control_number": "10405",
+   "title": "Specializing in Children with Special Needs",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "only_another_programs_set_is_printed",
+   "why": "the only list the catalog prints under this title is another program's (a second certificate of the same name, 31059)",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Los Angeles Trade Technical College",
+   "slug": "los_angeles_trade_technical",
    "control_number": "24048",
    "title": "Recreation and Community Services Assistant",
    "award": null,
@@ -3293,17 +3303,6 @@
    "look_again": "2027-28"
   },
   {
-   "college": "Los Angeles Pierce College",
-   "slug": "los_angeles_pierce",
-   "control_number": "46477",
-   "title": "Forensics, Evidence and Investigation",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "reason": "outcomes_page_not_read",
-   "why": "its list starts on the page before the one that was read, and that page was not read",
-   "looked": "2026-12-30",
-   "look_again": "2027-28"
-  },
-  {
    "college": "Cosumnes River College",
    "slug": "cosumnes_river",
    "control_number": "04611",
@@ -3438,6 +3437,17 @@
   {
    "college": "Cosumnes River College",
    "slug": "cosumnes_river",
+   "control_number": "30720",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "reason": "only_another_programs_set_is_printed",
+   "why": "the only list the catalog prints for this transfer degree is another program's (its newer version, Communication Studies 2.0, 42792)",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Cosumnes River College",
+   "slug": "cosumnes_river",
    "control_number": "35350",
    "title": "Business Information Worker",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -3487,6 +3497,17 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "reason": "college_prints_none",
    "why": "its catalog page has the outcomes heading and no outcome under it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "control_number": "32298",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "reason": "only_another_programs_set_is_printed",
+   "why": "the only list the catalog prints for this transfer degree is another program's (Elementary Teacher Education: Integrated Programs, 46305)",
    "looked": "2026-12-30",
    "look_again": "2027-28"
   },

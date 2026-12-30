@@ -27,7 +27,7 @@
   "kept_as_they_are": 46,
   "left_with_none": 2,
   "left_with_none_by_reason": {
-   "its catalog page prints no outcomes": 1,
+   "the only list its catalog page prints is another program's (the Adult High School Diploma, 43192)": 1,
    "the only list the catalog prints for History is another program's (the transfer degree, 44066)": 1
   }
  },
@@ -114,7 +114,7 @@
    "title": "GED Certificate of Completion",
    "award": null,
    "holds": 0,
-   "why": "its catalog page prints no outcomes"
+   "why": "the only list its catalog page prints is another program's (the Adult High School Diploma, 43192)"
   },
   {
    "control_number": "30387",

@@ -11,10 +11,10 @@
  "places": "kb/program_outcomes_places/santa_rosa_junior.json",
  "text_sha256": "7005c5bd7a422a1314d7864984d2c8eeb0b6f3422597e42173babc3ab89c14a0",
  "counts": {
-  "programs": 8,
-  "with_outcomes": 8,
+  "programs": 7,
+  "with_outcomes": 7,
   "with_control_number": 0,
-  "outcomes": 55
+  "outcomes": 52
  },
  "programs": [
   {
@@ -80,34 +80,6 @@
    ],
    "named": [
     "CS Web Full-Stack Developer (AS)"
-   ]
-  },
-  {
-   "key": "p.145 Elementary Teacher Education: Integrated Programs – AA-T",
-   "title": "Elementary Teacher Education: Integrated Programs",
-   "award": "AA-T",
-   "control_number": null,
-   "department": null,
-   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=145",
-   "heading": "Program Student Learning Outcomes",
-   "lines": [
-    "Program Student Learning Outcomes",
-    "1. Demonstrate college-level skills in written English, oral",
-    "communications, math, and critical thinking;",
-    "2. Demonstrate a basic grasp of the disciplines most commonly taught",
-    "in elementary schools in California, including physical science,",
-    "biology, art, literature in a cultural or geographic context, world",
-    "geography, United States history, and United States government; and",
-    "3. Demonstrate a basic grasp of child growth and development."
-   ],
-   "outcomes": [
-    "Demonstrate college-level skills in written English, oral communications, math, and critical thinking;",
-    "Demonstrate a basic grasp of the disciplines most commonly taught in elementary schools in California, including physical science, biology, art, literature in a cultural or geographic context, world geography, United States history, and United States government; and",
-    "Demonstrate a basic grasp of child growth and development."
-   ],
-   "named": [
-    "Elementary Teacher Education:",
-    "Integrated Programs (AA-T)"
    ]
   },
   {

@@ -469,8 +469,8 @@ Pierce, Cosumnes River, Santa Rosa, Ohlone, Sacramento City, Copper Mountain and
 City, College of San Mateo, MiraCosta, Allan Hancock, Imperial Valley, San Diego Miramar and Norco print it on a web page.
 What they hold: a list for most programs, in a layout that differs by college. The college reader took the courses and left
 the list. A session read each list by eye, and `kb/program_outcomes_places/<slug>.json` names the lines it stands on, the
-record it is for, and the reason for each record that takes none. Plug-in: 748 outcomes for 153 records that held none, and
-63 records left empty (as of 2026-12-30, from the receipts). Connection: one read of each page through
+record it is for, and the reason for each record that takes none. Plug-in: 741 outcomes for 151 records that held none, and
+65 records left empty (as of 2026-12-30, from the receipts). Connection: one read of each page through
 `kb/_college_page_read.py`, filed by `kb/_program_outcomes_printed.py`, which stops when a page no longer holds what the
 places file says. `kb/reference/college_collection_paths.json` names each college's page. Lane:
 [`program-requirements-harvest`](lanes/program-requirements-harvest.md).

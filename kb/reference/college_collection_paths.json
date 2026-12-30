@@ -6932,7 +6932,7 @@
     "kb/receipts/program_requirement_records_cosumnes_river_plo_s880.json",
     "kb/program_outcomes_leads.json"
    ],
-   "notes": "15 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
+   "notes": "16 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Cosumnes River College",
@@ -13863,7 +13863,7 @@
     "found": 187,
     "extracted": 188
    },
-   "last_run_date": "2026-12-29",
+   "last_run_date": "2026-12-30",
    "blockers": [
     "hunt programs_item1_page_not_found: 6 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 363-page PDF c",
     "9 Active programs with no page found at last capture"
@@ -13895,10 +13895,9 @@
     "kb/reference/programs/item1_sort_20261202.md; docs/reference/blocked_sources.md",
     "kb/program_outcomes_places/los_angeles_pierce.json",
     "kb/program_outcomes_printed/los_angeles_pierce.json",
-    "kb/receipts/program_requirement_records_los_angeles_pierce_plo_s880.json",
-    "kb/program_outcomes_leads.json"
+    "kb/receipts/program_requirement_records_los_angeles_pierce_plo_s880.json"
    ],
-   "notes": "1 record stays empty, with its reason in rechecks of kb/program_outcomes_leads.json."
+   "notes": "No record is left without outcomes."
   },
   {
    "college": "Los Angeles Pierce College",
@@ -14344,7 +14343,7 @@
     "kb/receipts/program_requirement_records_los_angeles_trade_technical_plo_s880.json",
     "kb/program_outcomes_leads.json"
    ],
-   "notes": "5 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
+   "notes": "6 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Los Angeles Trade Technical College",
@@ -23291,7 +23290,7 @@
     "kb/receipts/program_requirement_records_santa_rosa_junior_plo_s880.json",
     "kb/program_outcomes_leads.json"
    ],
-   "notes": "3 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
+   "notes": "4 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Santa Rosa Junior College",

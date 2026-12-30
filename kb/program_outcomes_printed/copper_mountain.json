@@ -6,10 +6,11 @@
  "source": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
  "read_date": "2026-12-30",
  "read_runs": [
-  "52672750487"
+  "52672750487",
+  "52675069291"
  ],
  "places": "kb/program_outcomes_places/copper_mountain.json",
- "text_sha256": "91c696e9f73bbb9b6757995d99835456ba1afc4509205b695befaed8e069f191",
+ "text_sha256": "dd47054952cfb36e5ec286cad6bd6b6c30c28a2aface78015e78b8a5d065348f",
  "counts": {
   "programs": 3,
   "with_outcomes": 3,

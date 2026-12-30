@@ -118,15 +118,6 @@
      "award": "Certificate of Achievement",
      "control_number": "31062",
      "named": "108:20-21; 110:6-7"
-    },
-    {
-     "record": "10405",
-     "title": "SPECIALIZING IN CHILDREN WITH SPECIAL NEEDS",
-     "award": "Certificate of Achievement",
-     "control_number": "31059",
-     "named": "108:22-25; 110:27-29",
-     "rule": "own_page_other_number",
-     "why": "the page prints 31059, which the state gives to a second certificate of the same title; that record holds these outcomes already"
     }
    ]
   },
@@ -267,6 +258,7 @@
   }
  ],
  "without": {
+  "10405": "the only list the catalog prints under this title is another program's (a second certificate of the same name, 31059)",
   "24048": "its catalog page prints no outcomes",
   "24132": "its catalog page prints no outcomes",
   "36231": "the catalog does not print this program",

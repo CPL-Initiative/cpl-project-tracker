@@ -4,17 +4,18 @@
  "slug": "los_angeles_pierce",
  "road": "catalog_pdf",
  "source": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
- "read_date": "2026-12-29",
+ "read_date": "2026-12-30",
  "read_runs": [
-  "52608072813"
+  "52608072813",
+  "52739070514"
  ],
  "places": "kb/program_outcomes_places/los_angeles_pierce.json",
- "text_sha256": "088f1b05b138913598012b4714bfb96641e971e70a5de2b8712bfd27bed245e5",
+ "text_sha256": "e0e43d491a8973c1f2919d7a1300ff987c7bacb85387de9f4d982c8f7edf689f",
  "counts": {
-  "programs": 18,
-  "with_outcomes": 18,
-  "with_control_number": 18,
-  "outcomes": 84
+  "programs": 19,
+  "with_outcomes": 19,
+  "with_control_number": 19,
+  "outcomes": 88
  },
  "programs": [
   {
@@ -377,6 +378,43 @@
     "TECHNOLOGY",
     "Associate of Science Degree",
     "(STATE CODE 32318)"
+   ]
+  },
+  {
+   "key": "p.153 FORENSICS, EVIDENCE AND INVESTIGATION – Certificate of Achievement",
+   "title": "FORENSICS, EVIDENCE AND INVESTIGATION",
+   "award": "Certificate of Achievement",
+   "control_number": "46477",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=153",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Develop core competencies in forensic science – equip students",
+    "with knowledge of forensics principles, including crime scene",
+    "analysis, evidence collection, and forensic technology.",
+    "• Enhance investigative and analytical skills – train students in",
+    "investigative techniques, critical thinking, and the application of",
+    "forensic methodologies.",
+    "• Promote ethical and legal awareness – ensure students understand",
+    "legal frameworks, ethical considerations, and procedural require-",
+    "ments related to evidence handling and investigation.",
+    "• Prepare for professional roles in forensics – provide practical skills",
+    "applicable to careers in forensic science, legal support, and private",
+    "investigation."
+   ],
+   "outcomes": [
+    "Develop core competencies in forensic science – equip students with knowledge of forensics principles, including crime scene analysis, evidence collection, and forensic technology.",
+    "Enhance investigative and analytical skills – train students in investigative techniques, critical thinking, and the application of forensic methodologies.",
+    "Promote ethical and legal awareness – ensure students understand legal frameworks, ethical considerations, and procedural requirements related to evidence handling and investigation.",
+    "Prepare for professional roles in forensics – provide practical skills applicable to careers in forensic science, legal support, and private investigation."
+   ],
+   "named": [
+    "FORENSICS, EVIDENCE AND",
+    "INVESTIGATION",
+    "Certificate of Achievement",
+    "(STATE CODE 46477)"
    ]
   },
   {

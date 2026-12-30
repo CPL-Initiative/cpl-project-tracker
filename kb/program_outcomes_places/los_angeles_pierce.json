@@ -3,13 +3,15 @@
  "college": "Los Angeles Pierce College",
  "slug": "los_angeles_pierce",
  "source": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
- "read_date": "2026-12-29",
+ "read_date": "2026-12-30",
  "read_runs": [
-  "52608072813"
+  "52608072813",
+  "52739070514"
  ],
  "whole_words": [
   "moorhouse"
  ],
+ "section_page": 153,
  "lists": [
   {
    "heading": "44:93",
@@ -282,9 +284,23 @@
      "named": "40:4-8"
     }
    ]
+  },
+  {
+   "heading": "153:21",
+   "lead": "153:22",
+   "outcomes": "153:23-25; 26-28; 32-34; 35-37",
+   "aside": "153:29-31",
+   "then": null,
+   "programs": [
+    {
+     "record": "46477",
+     "title": "FORENSICS, EVIDENCE AND INVESTIGATION",
+     "award": "Certificate of Achievement",
+     "control_number": "46477",
+     "named": "153:1-4"
+    }
+   ]
   }
  ],
- "without": {
-  "46477": "its list starts on the page before the one that was read, and that page was not read"
- }
+ "without": {}
 }

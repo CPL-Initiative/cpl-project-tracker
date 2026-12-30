@@ -13,8 +13,8 @@
  ],
  "counts": {
   "records": 262,
-  "programs_filled": 8,
-  "outcomes_added": 55,
+  "programs_filled": 7,
+  "outcomes_added": 52,
   "by_rule": {
    "own_page": {
     "programs": 7,
@@ -22,20 +22,14 @@
     "flag": "outcomes_from_the_catalog_page",
     "confidence": 90,
     "rule": "the record's own catalog page prints the set; the page prints no control number"
-   },
-   "own_page_title_spelled": {
-    "programs": 1,
-    "outcomes": 3,
-    "flag": "outcomes_title_printed_differently",
-    "confidence": 80,
-    "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
    }
   },
   "kept_as_they_are": 251,
-  "left_with_none": 3,
+  "left_with_none": 4,
   "left_with_none_by_reason": {
    "the catalog does not print this program": 2,
-   "its catalog page has the outcomes heading and no outcome under it": 1
+   "its catalog page has the outcomes heading and no outcome under it": 1,
+   "the only list the catalog prints for this transfer degree is another program's (Elementary Teacher Education: Integrated Programs, 46305)": 1
   }
  },
  "skipped": [
@@ -948,6 +942,13 @@
    "award": "A.A- T Degree",
    "holds": 5,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "32298",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "the only list the catalog prints for this transfer degree is another program's (Elementary Teacher Education: Integrated Programs, 46305)"
   },
   {
    "control_number": "32299",
@@ -2066,45 +2067,6 @@
    ]
   },
   {
-   "control_number": "32298",
-   "title": "Elementary Teacher Education",
-   "award": "A.A- T Degree",
-   "rule": "own_page_title_spelled",
-   "flag": "outcomes_title_printed_differently",
-   "confidence": 80,
-   "why": "the page says Elementary Teacher Education: Integrated Programs",
-   "printed": "p.145 Elementary Teacher Education: Integrated Programs – AA-T",
-   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=145",
-   "outcomes_before": [],
-   "added": [
-    {
-     "seq": 1,
-     "text": "Demonstrate college-level skills in written English, oral communications, math, and critical thinking;",
-     "lines": [
-      2,
-      3
-     ]
-    },
-    {
-     "seq": 2,
-     "text": "Demonstrate a basic grasp of the disciplines most commonly taught in elementary schools in California, including physical science, biology, art, literature in a cultural or geographic context, world geography, United States history, and United States government; and",
-     "lines": [
-      4,
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "seq": 3,
-     "text": "Demonstrate a basic grasp of child growth and development.",
-     "lines": [
-      8
-     ]
-    }
-   ]
-  },
-  {
    "control_number": "39472",
    "title": "CS Web Full-Stack Developer",
    "award": "A.S. Degree",
@@ -2377,7 +2339,7 @@
    ]
   }
  ],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Santa Rosa Junior College statement empties the 8 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_santa_rosa_junior_20261227'.",
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Santa Rosa Junior College statement empties the 7 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_santa_rosa_junior_20261227'.",
  "live_check_before": {
   "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 11,
@@ -2385,9 +2347,9 @@
  },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_santa_rosa_junior_20261227') group by college order by college;",
  "live_select_expected": {
-  "rows": 8,
-  "with_outcomes": 8,
-  "outcomes": 55
+  "rows": 7,
+  "with_outcomes": 7,
+  "outcomes": 52
  },
  "live_select_result": null
 }

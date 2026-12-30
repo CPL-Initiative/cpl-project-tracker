@@ -5,8 +5,10 @@
  "source": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
  "read_date": "2026-12-30",
  "read_runs": [
-  "52672750487"
+  "52672750487",
+  "52675069291"
  ],
+ "section_page": 68,
  "lists": [
   {
    "heading": "99:9",
@@ -53,7 +55,7 @@
   }
  ],
  "without": {
-  "24229": "its catalog page prints no outcomes",
+  "24229": "the only list its catalog page prints is another program's (the Adult High School Diploma, 43192)",
   "43854": "the only list the catalog prints for History is another program's (the transfer degree, 44066)"
  }
 }

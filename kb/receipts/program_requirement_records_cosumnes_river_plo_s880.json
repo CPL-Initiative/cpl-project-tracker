@@ -13,8 +13,8 @@
  ],
  "counts": {
   "records": 225,
-  "programs_filled": 10,
-  "outcomes_added": 70,
+  "programs_filled": 9,
+  "outcomes_added": 65,
   "by_rule": {
    "own_page": {
     "programs": 9,
@@ -22,21 +22,15 @@
     "flag": "outcomes_from_the_catalog_page",
     "confidence": 90,
     "rule": "the record's own catalog page prints the set; the page prints no control number"
-   },
-   "own_page_of_two_versions": {
-    "programs": 1,
-    "outcomes": 5,
-    "flag": "outcomes_of_the_programs_newer_version",
-    "confidence": 65,
-    "rule": "the catalog prints one page for the program, and the state lists a newer version of it apart"
    }
   },
   "kept_as_they_are": 200,
-  "left_with_none": 15,
+  "left_with_none": 16,
   "left_with_none_by_reason": {
    "the catalog does not print this program": 7,
    "its catalog page prints no outcomes": 6,
-   "the catalog names this program in its list of degrees and certificates only, and prints no section for it": 2
+   "the catalog names this program in its list of degrees and certificates only, and prints no section for it": 2,
+   "the only list the catalog prints for this transfer degree is another program's (its newer version, Communication Studies 2.0, 42792)": 1
   }
  },
  "skipped": [
@@ -802,6 +796,13 @@
    "award": "A.S. Degree",
    "holds": 3,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "30720",
+   "title": "Communication Studies",
+   "award": "A.A- T Degree",
+   "holds": 0,
+   "why": "the only list the catalog prints for this transfer degree is another program's (its newer version, Communication Studies 2.0, 42792)"
   },
   {
    "control_number": "30722",
@@ -1739,62 +1740,6 @@
    ]
   },
   {
-   "control_number": "30720",
-   "title": "Communication Studies",
-   "award": "A.A- T Degree",
-   "rule": "own_page_of_two_versions",
-   "flag": "outcomes_of_the_programs_newer_version",
-   "confidence": 65,
-   "why": "the page is the newer version's (Communication Studies 2.0, 42792); the state lists this one for students finishing it only",
-   "printed": "p.238 Communication Studies 2.0 – A.A.-T.",
-   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=238",
-   "outcomes_before": [],
-   "added": [
-    {
-     "seq": 1,
-     "text": "Design and relate messages clearly for effective and appropriate oral communication.",
-     "lines": [
-      3,
-      4
-     ]
-    },
-    {
-     "seq": 2,
-     "text": "Apply effective listening skills to comprehend spoken messages, analyze information critically and consider multiple perspectives.",
-     "lines": [
-      5,
-      6,
-      7
-     ]
-    },
-    {
-     "seq": 3,
-     "text": "Compose ideas clearly in effective, appropriate and well-organized written messages.",
-     "lines": [
-      8,
-      9
-     ]
-    },
-    {
-     "seq": 4,
-     "text": "Assess individual responsibility within one's ability to influence ethical, effective and appropriate communication among diverse settings and people.",
-     "lines": [
-      10,
-      11,
-      12
-     ]
-    },
-    {
-     "seq": 5,
-     "text": "Define and identify various theoretical perspectives across the discipline of communication studies.",
-     "lines": [
-      13,
-      14
-     ]
-    }
-   ]
-  },
-  {
    "control_number": "35412",
    "title": "Automotive Mechanics Technology (Ford ASSET)",
    "award": "A.S. Degree",
@@ -2282,7 +2227,7 @@
    ]
   }
  ],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Cosumnes River College statement empties the 10 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_cosumnes_river_20261227'.",
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Cosumnes River College statement empties the 9 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_cosumnes_river_20261227'.",
  "live_check_before": {
   "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 25,
@@ -2290,9 +2235,9 @@
  },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_cosumnes_river_20261227') group by college order by college;",
  "live_select_expected": {
-  "rows": 10,
-  "with_outcomes": 10,
-  "outcomes": 70
+  "rows": 9,
+  "with_outcomes": 9,
+  "outcomes": 65
  },
  "live_select_result": null
 }

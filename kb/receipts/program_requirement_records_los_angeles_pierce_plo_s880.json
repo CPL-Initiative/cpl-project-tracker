@@ -13,22 +13,20 @@
  ],
  "counts": {
   "records": 206,
-  "programs_filled": 18,
-  "outcomes_added": 84,
+  "programs_filled": 19,
+  "outcomes_added": 88,
   "by_rule": {
    "own_page_own_number": {
-    "programs": 18,
-    "outcomes": 84,
+    "programs": 19,
+    "outcomes": 88,
     "flag": "outcomes_from_the_catalog_page",
     "confidence": 95,
     "rule": "the record's own catalog page prints the set, with the record's control number"
    }
   },
   "kept_as_they_are": 187,
-  "left_with_none": 1,
-  "left_with_none_by_reason": {
-   "its list starts on the page before the one that was read, and that page was not read": 1
-  }
+  "left_with_none": 0,
+  "left_with_none_by_reason": {}
  },
  "skipped": [
   {
@@ -1334,13 +1332,6 @@
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
-   "control_number": "46477",
-   "title": "Forensics, Evidence and Investigation",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "holds": 0,
-   "why": "its list starts on the page before the one that was read, and that page was not read"
-  },
-  {
    "control_number": "46549",
    "title": "Chicana/o Studies, Latina/o Studies",
    "award": "A.A- T Degree",
@@ -2306,9 +2297,58 @@
      ]
     }
    ]
+  },
+  {
+   "control_number": "46477",
+   "title": "Forensics, Evidence and Investigation",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "rule": "own_page_own_number",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 95,
+   "printed": "p.153 FORENSICS, EVIDENCE AND INVESTIGATION – Certificate of Achievement",
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=153",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Develop core competencies in forensic science – equip students with knowledge of forensics principles, including crime scene analysis, evidence collection, and forensic technology.",
+     "lines": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Enhance investigative and analytical skills – train students in investigative techniques, critical thinking, and the application of forensic methodologies.",
+     "lines": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Promote ethical and legal awareness – ensure students understand legal frameworks, ethical considerations, and procedural requirements related to evidence handling and investigation.",
+     "lines": [
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Prepare for professional roles in forensics – provide practical skills applicable to careers in forensic science, legal support, and private investigation.",
+     "lines": [
+      12,
+      13,
+      14
+     ]
+    }
+   ]
   }
  ],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Los Angeles Pierce College statement empties the 18 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_los_angeles_pierce_20261227'.",
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Los Angeles Pierce College statement empties the 19 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_los_angeles_pierce_20261227'.",
  "live_check_before": {
   "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 19,
@@ -2316,9 +2356,9 @@
  },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_los_angeles_pierce_20261227') group by college order by college;",
  "live_select_expected": {
-  "rows": 18,
-  "with_outcomes": 18,
-  "outcomes": 84
+  "rows": 19,
+  "with_outcomes": 19,
+  "outcomes": 88
  },
  "live_select_result": null
 }

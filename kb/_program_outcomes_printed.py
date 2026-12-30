@@ -929,7 +929,10 @@ def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
 #   without      the records that take nothing, each with its reason
 # A place is a line of the read, counted from 1 as the read printed it, blank lines too: "25-26" on a web page, "36:25-26"
 # on page 36 of a PDF, where the page stands once until another is named; "; " parts two items and " + " joins the two
-# places of an item that a page's end breaks.
+# places of an item that a page's end breaks. A read that prints one section of a PDF alone (pdf_section in its plan, for a page
+# that also names staff) gives no page number: section_page in the file is the page the section starts on, and its lines are
+# counted from the section's first.
+READ_SECTION = "--- the PDF's section the plan names ("
 LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"})
 PLACE_MARK = re.compile(r"^(?:\d{1,2}[.)]|[•●])\s+")
 NUMBER_LAST = re.compile(r"^(.*\S)\s+(\d{1,2}\.)$")
@@ -985,8 +988,8 @@ def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
         page = None
         for line in part.split("\n"):
             m = re.match(r"\[pdf page (\d+)\]", line)
-            if m:
-                page = int(m.group(1))
+            if m or line.startswith(READ_SECTION):
+                page = int(m.group(1)) if m else doc["section_page"]
                 out[(facts["url"], page)] = []
             elif page:
                 out[(facts["url"], page)].append(clean(C.cq_line("" if line == "(blank)" else line)))

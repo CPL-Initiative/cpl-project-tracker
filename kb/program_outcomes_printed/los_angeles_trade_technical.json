@@ -11,50 +11,12 @@
  "places": "kb/program_outcomes_places/los_angeles_trade_technical.json",
  "text_sha256": "e49e769c34eb58a0fa53509aff382aacd48217c82627dec63e3b5e55349e2328",
  "counts": {
-  "programs": 19,
-  "with_outcomes": 19,
-  "with_control_number": 19,
-  "outcomes": 56
+  "programs": 18,
+  "with_outcomes": 18,
+  "with_control_number": 18,
+  "outcomes": 53
  },
  "programs": [
-  {
-   "key": "p.108 SPECIALIZING IN CHILDREN WITH SPECIAL NEEDS – Certificate of Achievement",
-   "title": "SPECIALIZING IN CHILDREN WITH SPECIAL NEEDS",
-   "award": "Certificate of Achievement",
-   "control_number": "31059",
-   "department": null,
-   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=108",
-   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
-   "lines": [
-    "PROGRAM LEARNING OUTCOMES (PLOs)",
-    "Upon completion of the Certificate programs, students are able to:",
-    "• Students will be able to employ appropriate responsive care techniques",
-    "when providing care for children from infancy to school age in diverse",
-    "populations, including special needs children, in adherence with Title 22",
-    "Regulations for licensed childhood programs.",
-    "• Students will be able to administrer appropriate supervision practices",
-    "for children from infancy to school age in diverse populations, including",
-    "special needs children, in adherence with Title 5 and Title 22 Regulations",
-    "for licensed childhood programs.",
-    "• Students will be able to demonstrate the use of systematic child",
-    "assessment strategies to plan learning activities and guide decisions",
-    "about curriculum and teaching strategies."
-   ],
-   "outcomes": [
-    "Students will be able to employ appropriate responsive care techniques when providing care for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 22 Regulations for licensed childhood programs.",
-    "Students will be able to administrer appropriate supervision practices for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 5 and Title 22 Regulations for licensed childhood programs.",
-    "Students will be able to demonstrate the use of systematic child assessment strategies to plan learning activities and guide decisions about curriculum and teaching strategies."
-   ],
-   "named": [
-    "Specializing in",
-    "Children with Special",
-    "Needs",
-    "T031059D C 36 36",
-    "SPECIALIZING IN CHILDREN WITH SPECIAL",
-    "NEEDS",
-    "▌ Certificate of Achievement"
-   ]
-  },
   {
    "key": "p.108 SPECIALIZING IN PROGRAM ADMINISTRATION – Certificate of Achievement",
    "title": "SPECIALIZING IN PROGRAM ADMINISTRATION",

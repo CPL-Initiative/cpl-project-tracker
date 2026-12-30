@@ -13,8 +13,8 @@
  ],
  "counts": {
   "records": 199,
-  "programs_filled": 19,
-  "outcomes_added": 56,
+  "programs_filled": 18,
+  "outcomes_added": 53,
   "by_rule": {
    "own_page_own_number": {
     "programs": 18,
@@ -22,19 +22,13 @@
     "flag": "outcomes_from_the_catalog_page",
     "confidence": 95,
     "rule": "the record's own catalog page prints the set, with the record's control number"
-   },
-   "own_page_other_number": {
-    "programs": 1,
-    "outcomes": 3,
-    "flag": "page_prints_another_control_number",
-    "confidence": 85,
-    "rule": "the page prints the record's own title and award, with a control number the state gives to another program"
    }
   },
   "kept_as_they_are": 175,
-  "left_with_none": 5,
+  "left_with_none": 6,
   "left_with_none_by_reason": {
    "its catalog page prints no outcomes": 4,
+   "the only list the catalog prints under this title is another program's (a second certificate of the same name, 31059)": 1,
    "the catalog does not print this program": 1
   }
  },
@@ -360,6 +354,13 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "holds": 3,
    "why": "the record already holds outcomes; it keeps them and takes nothing"
+  },
+  {
+   "control_number": "10405",
+   "title": "Specializing in Children with Special Needs",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "holds": 0,
+   "why": "the only list the catalog prints under this title is another program's (a second certificate of the same name, 31059)"
   },
   {
    "control_number": "10750",
@@ -1465,49 +1466,6 @@
    ]
   },
   {
-   "control_number": "10405",
-   "title": "Specializing in Children with Special Needs",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "rule": "own_page_other_number",
-   "flag": "page_prints_another_control_number",
-   "confidence": 85,
-   "why": "the page prints 31059, which the state gives to a second certificate of the same title; that record holds these outcomes already",
-   "printed": "p.108 SPECIALIZING IN CHILDREN WITH SPECIAL NEEDS – Certificate of Achievement",
-   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=108",
-   "outcomes_before": [],
-   "added": [
-    {
-     "seq": 1,
-     "text": "Students will be able to employ appropriate responsive care techniques when providing care for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 22 Regulations for licensed childhood programs.",
-     "lines": [
-      3,
-      4,
-      5,
-      6
-     ]
-    },
-    {
-     "seq": 2,
-     "text": "Students will be able to administrer appropriate supervision practices for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 5 and Title 22 Regulations for licensed childhood programs.",
-     "lines": [
-      7,
-      8,
-      9,
-      10
-     ]
-    },
-    {
-     "seq": 3,
-     "text": "Students will be able to demonstrate the use of systematic child assessment strategies to plan learning activities and guide decisions about curriculum and teaching strategies.",
-     "lines": [
-      11,
-      12,
-      13
-     ]
-    }
-   ]
-  },
-  {
    "control_number": "18856",
    "title": "Interdisciplinary Studies: Arts and Sciences",
    "award": "A.A. Degree",
@@ -2013,7 +1971,7 @@
    ]
   }
  ],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Los Angeles Trade Technical College statement empties the 19 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_los_angeles_trade_technical_20261227'.",
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Los Angeles Trade Technical College statement empties the 18 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_los_angeles_trade_technical_20261227'.",
  "live_check_before": {
   "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 24,
@@ -2025,9 +1983,9 @@
  },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_los_angeles_trade_technical_20261227') group by college order by college;",
  "live_select_expected": {
-  "rows": 19,
-  "with_outcomes": 19,
-  "outcomes": 56
+  "rows": 18,
+  "with_outcomes": 18,
+  "outcomes": 53
  },
  "live_select_result": null
 }

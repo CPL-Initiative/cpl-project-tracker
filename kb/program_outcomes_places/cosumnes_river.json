@@ -35,15 +35,6 @@
      "award": "A.A.-T.",
      "control_number": null,
      "named": "237:31"
-    },
-    {
-     "record": "30720",
-     "title": "Communication Studies 2.0",
-     "award": "A.A.-T.",
-     "control_number": null,
-     "named": "237:31",
-     "rule": "own_page_of_two_versions",
-     "why": "the page is the newer version's (Communication Studies 2.0, 42792); the state lists this one for students finishing it only"
     }
    ]
   },
@@ -167,6 +158,7 @@
   "12790": "its catalog page prints no outcomes",
   "20204": "the catalog does not print this program",
   "20220": "its catalog page prints no outcomes",
+  "30720": "the only list the catalog prints for this transfer degree is another program's (its newer version, Communication Studies 2.0, 42792)",
   "35350": "the catalog does not print this program",
   "35408": "the catalog does not print this program",
   "35742": "the catalog names this program in its list of degrees and certificates only, and prints no section for it"

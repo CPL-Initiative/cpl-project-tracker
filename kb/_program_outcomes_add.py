@@ -876,24 +876,28 @@ def match_by_department(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
 # on. A session read each list beside its record (kb/program_outcomes_places/<slug>.json). What the page prints still decides:
 # the record's control number, or its own title and award where the college has no second record of both. Only where neither
 # says it does the file give a rule and its reason, or where one list stands above several of a program's options or awards.
+# A list the page prints for another record, by its number or by its title and award, is that record's alone: a record read from
+# the page of its newer version (Communication Studies, and 2.0) takes nothing from it, and the build stops where a file says so.
 ABSENT = "the catalog does not print this program"
 
 
 def match_place(slug: str, recs: dict[str, dict]) -> tuple[dict, dict]:
-    def names(title, award):
-        return page_title(title), award_kind(award)
+    def names(rec):
+        return page_title(rec.get("title")), award_kind(rec.get("award"))
     doc, rows = P.places(slug), {r["key"]: r for r in printed(slug)["programs"]}
-    twins, got = collections.Counter(names(r.get("title"), r.get("award")) for r in recs.values()), {}
+    twins, got = collections.Counter(names(r) for r in recs.values()), {}
     for place in doc["lists"]:
         for p in place["programs"]:
             cn, r = p["record"], rows[P.place_key(place, p)]
-            title, kind = names(recs[cn].get("title"), recs[cn].get("award"))
-            sure = None if p.get("rule") == "own_page_set_of_the_program" else "own_page_own_number" if r["control_number"] == cn else "own_page" if (
-                not r["control_number"] and page_title(r["title"]) == title and kind in page_kinds(r["award"], r["title"])
-                and twins[title, kind] == 1) else None
+            number, own, page = r["control_number"], names(recs[cn]), {(page_title(r["title"]), k) for k in page_kinds(r["award"], r["title"])}
+            sure = None if p.get("rule") == "own_page_set_of_the_program" else "own_page_own_number" if number == cn else "own_page" if (
+                not number and own in page and twins[own] == 1) else None
             if bool(sure) == bool(p.get("rule")) or cn in got or cn in doc["without"]:
                 raise SystemExit("%s %s: the page says %s, the college's file %s" % (slug, cn, sure or "neither its number nor its title and award",
                                                                                    p.get("rule") or "no rule"))
+            whose = [n for n, x in recs.items() if n != cn and names(x) in page and (n == number or not number and own not in page)]
+            if whose and p.get("rule") != "own_page_set_of_the_program":
+                raise SystemExit("%s %s: the page prints this list for %s, which has a record of its own" % (slug, cn, whose[0]))
             got[cn] = (sure or p["rule"], slug, r, p.get("why"))
     return got, {cn: doc["without"].get(cn, PAGE_UNREAD) for cn in recs if cn not in got}
 
