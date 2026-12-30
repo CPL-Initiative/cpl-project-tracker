@@ -29,7 +29,7 @@ function ctxOf(p, o) {
     countsIn: () => done([{ control: "1", title: "Emergency Medical Services", award: "Certificate of Achievement", codes: ["EMS 50", "EMS 51"] }]), listing: () => done([]),
     credit: (c, b) => went.push(["credit", c.t]), adopt: (c, b) => went.push(["adopt", c.t]), evidence: (c, course) => went.push(["evidence", course]), go: (to) => went.push(["go", to]), again() {} }, o);
 }
-const part = (page, i) => page.querySelectorAll(".cplpf-box")[i], body = (page, i, t) => [...part(page, i).querySelectorAll("table")[t || 0].querySelectorAll("tbody tr")], stops = (page) => [...page.querySelectorAll(".cplpc-route li")].map(txt);
+const part = (page, i) => page.querySelectorAll(".cplpf-box")[i], body = (page, i, t) => [...part(page, i).querySelectorAll("table")[t || 0].querySelectorAll("tbody tr")], stops = (page) => [...page.querySelectorAll(".cplpcr-route li")].map(txt);
 const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(b) === t).click(), tick = () => new Promise((r) => setTimeout(r, 0));
 
 (async () => {
@@ -71,7 +71,7 @@ const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(
   check("(f) a program the file does not hold leads nowhere it cannot show", C.reach(FILE, MVC, [of("1", "A New One", "A.S. Degree", two)], EMT.t).top === null && C.reach(null, MVC, LIST, EMT.t).top === null && C.reach(FILE, MVC, [], EMT.t) === null);
   c = ctxOf(p, { college: MVC, file: () => Promise.resolve(FILE), countsIn: () => Promise.resolve(LIST) }); page = C.draw(c); await tick(); await tick();
   check("⭐ (f) the route reads Class, Certification, Credit, Program, Degree, each with what stands there", stops(page).map((t) => (/^(Class|Certification|Credit|Program|Degree)/.exec(t) || [])[1]).join() === "Class,Certification,Credit,Program,Degree" && /Chino Valley Adult School/.test(stops(page)[0]) && /^CreditUp to 9 units/.test(stops(page)[2]) && /Certificate, then the associate degree$/.test(stops(page)[3]) && /^DegreeEmergency ManagementBachelor/.test(stops(page)[4]), stops(page));
-  page.querySelectorAll(".cplpc-route button")[3].click(); check("(f) and a stop opens what it names", c.went.pop()[1].control === "46215", c.went);
+  page.querySelectorAll(".cplpcr-route button")[3].click(); check("(f) and a stop opens what it names", c.went.pop()[1].control === "46215", c.went);
   c = ctxOf(p); page = C.draw(c); await tick();
   check("(f) with no college picked, the route asks for one and names no degree", stops(page).length === 4 && /^Credit37 colleges/.test(stops(page)[2]) && /^ProgramPick a college/.test(stops(page)[3]), stops(page));
 

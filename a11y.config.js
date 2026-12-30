@@ -569,8 +569,8 @@ async function seedCredential(page, theme, at) {
   await page.waitForTimeout(600);
   await cplpwAt(page, at);
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await cplpwDrawn(page, ".cplpc-skills li");
-  await cplpwDrawn(page, at === CPLPW_CRED ? ".cplpc-t tbody tr" : ".cplpc-route li:nth-child(5)");
+  await cplpwDrawn(page, ".cplpcr-skills li");
+  await cplpwDrawn(page, at === CPLPW_CRED ? ".cplpcr-t tbody tr" : ".cplpcr-route li:nth-child(5)");
   await closeGreeting(page);
   await page.waitForTimeout(400);
 }

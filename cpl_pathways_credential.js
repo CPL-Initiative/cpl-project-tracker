@@ -116,7 +116,7 @@
   }
   // The first few rows, and the rest one press away in the same place.
   function table(cap, heads, rows, few, cells) {
-    var t = el("table", "cplpc-t"), body = el("tbody"), box = el("div", "cplpc-wrap", [t]), more, kids = [box];
+    var t = el("table", "cplpcr-t"), body = el("tbody"), box = el("div", "cplpcr-wrap", [t]), more, kids = [box];
     t.appendChild(el("caption", null, cap));
     t.appendChild(el("thead", null, [el("tr", null, heads.map(function (h) { var x = el("th", null, h); x.setAttribute("scope", "col"); return x; }))]));
     t.appendChild(body);
@@ -177,7 +177,7 @@
     if (!m.classes.length) { R().fill(V.classes, []); return; }
     R().fill(V.classes, [R().heading("Classes"), el("p", null, w.said([m.adult ? w.many(m.adult, "adult ed program") : "", nc ? w.many(nc, "noncredit program") : ""].filter(Boolean)) + (m.classes.length === 1 ? " teaches" : " teach") + " toward it" + (m.region ? ", " + m.region + " first." : "."))]
       .concat(table("Classes toward " + m.title, ["School or college", "Program", "Region"], m.classes, FEW, function (p) {
-        return [th(p.school), td([p.name, p.course ? el("span", "cplpc-c", "Its course: " + p.course) : null].filter(Boolean), "Program"), td(p.region, "Region")];
+        return [th(p.school), td([p.name, p.course ? el("span", "cplpcr-c", "Its course: " + p.course) : null].filter(Boolean), "Program"), td(p.region, "Region")];
       })));
   }
   // Who teaches toward it, who gives credit and who could, by region: a workforce board's or an employer's own view of it.
@@ -191,8 +191,8 @@
     R().fill(V.skills, []);
     ctx.skills(c).then(function (s) {
       if (now !== ctx || !s || !(s.s || []).length) return;
-      var ul = el("ul", "cplpc-skills"), all = s.s, more, a, kids;
-      function add(from, to) { all.slice(from, to).forEach(function (x) { ul.appendChild(el("li", null, [x[0], x[2] ? el("span", "cplpc-c", String(x[2])) : null].filter(Boolean))); }); }
+      var ul = el("ul", "cplpcr-skills"), all = s.s, more, a, kids;
+      function add(from, to) { all.slice(from, to).forEach(function (x) { ul.appendChild(el("li", null, [x[0], x[2] ? el("span", "cplpcr-c", String(x[2])) : null].filter(Boolean))); }); }
       add(0, FEW_SKILLS);
       kids = [R().heading("Skills"), ul];
       if (all.length > FEW_SKILLS) { more = F().word("See all " + R().num(all.length), function () { add(FEW_SKILLS); more.parentNode.removeChild(more); }); more.setAttribute("aria-label", "See all " + R().num(all.length) + " skills"); kids.push(more); }
@@ -202,8 +202,8 @@
   }
   function make() {
     R().ensureCss(); ensureCss();
-    V = { route: el("section", "cplpy cplpc-route"), bar: el("div", "cplpw-gbar-host"), regions: el("section", "cplpf-box"), credit: el("section", "cplpf-box"), programs: el("section", "cplpf-box"), classes: el("section", "cplpf-box"), skills: el("section", "cplpf-box") };
-    V.page = el("div", "cplpf cplps cplpc", [V.route, V.credit, V.programs, V.classes, V.regions, V.skills, V.bar]);
+    V = { route: el("section", "cplpy cplpcr-route"), bar: el("div", "cplpw-gbar-host"), regions: el("section", "cplpf-box"), credit: el("section", "cplpf-box"), programs: el("section", "cplpf-box"), classes: el("section", "cplpf-box"), skills: el("section", "cplpf-box") };
+    V.page = el("div", "cplpf cplps cplpcr", [V.route, V.credit, V.programs, V.classes, V.regions, V.skills, V.bar]);
   }
   function draw(ctx) {
     var c = ctx.credential(ctx.name), m, key;
@@ -218,19 +218,19 @@
     return V.page;
   }
   function ensureCss() {
-    if (document.getElementById("cplpc-css")) return;
-    var IN = "#tab-cpl-pathways .cplpc ", s = document.createElement("style");
-    s.id = "cplpc-css";
+    if (document.getElementById("cplpcr-css")) return;
+    var IN = "#tab-cpl-pathways .cplpcr ", s = document.createElement("style");
+    s.id = "cplpcr-css";
     s.textContent = [
-      IN + ".cplpc-t { width:100%; border-collapse:collapse; table-layout:fixed; } " + IN + ".cplpc-t :is(th, td) { padding:8px 10px 8px 0; text-align:left; vertical-align:top; border-bottom:1px solid var(--border-subtle); overflow-wrap:break-word; }",
-      IN + ".cplpc-t thead th { color:var(--text-muted); font-weight:600; } " + IN + ".cplpc-t tbody th { font-weight:600; }",
-      IN + ".cplpc-c { display:block; color:var(--text-muted); }",
+      IN + ".cplpcr-t { width:100%; border-collapse:collapse; table-layout:fixed; } " + IN + ".cplpcr-t :is(th, td) { padding:8px 10px 8px 0; text-align:left; vertical-align:top; border-bottom:1px solid var(--border-subtle); overflow-wrap:break-word; }",
+      IN + ".cplpcr-t thead th { color:var(--text-muted); font-weight:600; } " + IN + ".cplpcr-t tbody th { font-weight:600; }",
+      IN + ".cplpcr-c { display:block; color:var(--text-muted); }",
       // The heading over a table names it on the page; its caption names it to a screen reader.
-      IN + ".cplpc-t caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
-      IN + ".cplpc-route { margin:14px 0; border:1px solid var(--border); border-radius:14px; background:var(--surface-opaque); overflow:hidden; } " + IN + ".cplpc-route .cplpy-path { border-bottom:0; }",
-      IN + ".cplpc-skills { margin:0 0 10px; padding-left:1.2em; line-height:1.5; } " + IN + ".cplpc-skills .cplpc-c { display:inline; margin-left:8px; }",
+      IN + ".cplpcr-t caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
+      IN + ".cplpcr-route { margin:14px 0; border:1px solid var(--border); border-radius:14px; background:var(--surface-opaque); overflow:hidden; } " + IN + ".cplpcr-route .cplpy-path { border-bottom:0; }",
+      IN + ".cplpcr-skills { margin:0 0 10px; padding-left:1.2em; line-height:1.5; } " + IN + ".cplpcr-skills .cplpcr-c { display:inline; margin-left:8px; }",
       IN + "a { color:var(--cobalt); font-weight:600; text-decoration:none; } " + IN + "a:is(:hover, :focus-visible) { text-decoration:underline; }",
-      "@media (max-width:560px) { " + IN + ".cplpc-t :is(tbody, tr, th, td) { display:block; width:auto; } " + IN + ".cplpc-t thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } " + IN + ".cplpc-t :is(tbody th, td) { border:0; padding:2px 0; } " + IN + ".cplpc-t tbody tr { padding:10px 0; border-bottom:1px solid var(--border-subtle); } " + IN + ".cplpc-t td:empty { display:none; } }"
+      "@media (max-width:560px) { " + IN + ".cplpcr-t :is(tbody, tr, th, td) { display:block; width:auto; } " + IN + ".cplpcr-t thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } " + IN + ".cplpcr-t :is(tbody th, td) { border:0; padding:2px 0; } " + IN + ".cplpcr-t tbody tr { padding:10px 0; border-bottom:1px solid var(--border-subtle); } " + IN + ".cplpcr-t td:empty { display:none; } }"
     ].join("\n");
     document.head.appendChild(s);
   }

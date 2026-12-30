@@ -95,7 +95,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   // Its name opens its own page (cpl_pathways_credential.js), whose next step is the same form.
   for (const [name, word, head, src] of [["Notary public", "Request", "Request", "library/adopt/?credential=Notary%20public"], ["Tax preparer", "See its review", "In the Credential Catalog", "library/adopt/?credential=H%26R%20Block%20Income%20Tax%20Preparation%20Certificate"]]) {
     p = await start("credentials"); row(p, name).querySelector(".cplpwc-open").click(); await p.settle(); await p.settle();
-    const at = p.w.location.hash, go = [...p.root.querySelectorAll(".cplpc button")].find((x) => txt(x) === word);
+    const at = p.w.location.hash, go = [...p.root.querySelectorAll(".cplpcr button")].find((x) => txt(x) === word);
     if (go) go.click();
     await p.settle();
     same("(2) ⭐ " + name + ": its name opens its page, and " + word + " there opens the same form", go && [at, txt(bar(p).querySelector("h3")), bar(p).querySelector("iframe").getAttribute("src")], ["#cpl-pathways/credential/" + encodeURIComponent(name), head, src]);
