@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 743 (Dec 30, 08:17Z)
+
+- **The loader's two narrow rules are written and tested, not pushed.** Worktree `paths`, local branch `claude/loader-own-section-s880`, stands on #5848's head, so it may be pushed only after #5848 merges: then reset it to `origin/main` and run `$S/heldrule_edit.py` and `$S/heldrule_tests.py` again (copies in `docs/session_881_files/heldrule_*.py.txt`).
+  - `own_section()` in `kb/_program_confidence_bar.py`: a record on a page several programs share is let in when its own heading is the program's title (an award may stand ahead of it) and it holds courses. Measured over 277 records that place none of the state's list: 29 were held by the rule, 27 hold no course and stay held, 15183 and 22006 (MiraCosta) come in.
+  - `namesakes_have_their_own()` in `kb/_program_requirements_college.py`: a tab is not its namesake's when each namesake has another kind of award and a record from a tab of its own. Over every college with tabs the title rule leaves out one record, Hartnell 31590; it comes in once it stands in `records/` beside 44537.
+  - Tests added to `tests/no_hard_gates_guard_test.py` (15 checks pass) and `tests/program_requirements_college_test.py` (passes).
+- **Left for its pull request:** move `miracosta/held_for_person/15183.json` and `hartnell/held_for_person/31590.json` into `records/`, a small batch manifest with 22006, 15183 and 31590, the named-gaps lists, the two tests that pin today's refusal (`tests/missing_records_s880p_test.py:314`, `tests/missing_records_s880t_test.py:250`), close the two tracked rows. High-risk path: COBIx. Round 18's helper `aced2d20c7c3a3a65` knows these files and can do the moves when asked.
+- #5848 still waits for COBIx's verdict (green, *clean*).
+
 ## NEWEST STATE, 742 (Dec 30, 08:13Z)
 
 - **After the 80th compact:** re-grounded; the line on #3358 is posted; the 08:12Z check-in fired and holds nothing new (rounds 17 and the wrong pages are done, blocks 736 to 739).

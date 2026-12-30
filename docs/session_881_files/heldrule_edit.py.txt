@@ -1,0 +1,67 @@
+def sub(p, a, b):
+    s = open(p, encoding='utf-8').read(); assert s.count(a) == 1, (p, s.count(a), a[:70]); open(p, 'w', encoding='utf-8').write(s.replace(a, b))
+p = 'kb/_program_confidence_bar.py'
+sub(p, 'def refusal(filed: dict | None, src: dict | None = None, holders: dict | None = None) -> str | None:\n', '''# A heading can print the award ahead of the title: "Certificate of Achievement Child Development Teacher".
+_AWARD_AHEAD = re.compile(r"^\\s*(?:certificate of (?:achievement|accomplishment|completion|competency|proficiency)"
+                          r"|associate (?:in|of) (?:arts|science)(?: degree)?(?: for transfer)?)\\s+(?=\\S)", re.I)
+
+
+def own_section(filed: dict | None) -> bool:
+    """Whether a record read from a page several programs share comes from this program's own section (S880): the
+    section's heading is the program's title, and the record holds courses. MiraCosta prints its nine Child Development
+    programs on one page, and Child Development Teacher (15183, 22006) no longer asks for the one course the state
+    lists for it, so the record places none of the list and is still the program's."""
+    rec = (filed or {}).get("record") or {}
+    head = (rec.get("program") or {}).get("section_heading")
+    if not head or not any((b or {}).get("courses") for b in rec.get("blocks") or []):
+        return False
+    title, award = filed.get("title"), filed.get("award")
+    return exact_label(title, head, award) or exact_label(title, _AWARD_AHEAD.sub("", head), award)
+
+
+def refusal(filed: dict | None, src: dict | None = None, holders: dict | None = None) -> str | None:
+''')
+sub(p, "    award is a renamed program as often as a wrong page, so it is a low bar and a flag, never a 0). A record a later\n    read emptied is not held to the page it was emptied of (read_elsewhere).\"\"\"",
+    "    award is a renamed program as often as a wrong page, so it is a low bar and a flag, never a 0). A record a later\n    read emptied is not held to the page it was emptied of (read_elsewhere), nor is one whose own heading is the\n    program's title (own_section).\"\"\"")
+sub(p, 'if S.places_none(f.get("score")) and not read_elsewhere(f, src):', 'if S.places_none(f.get("score")) and not read_elsewhere(f, src) and not own_section(f):')
+p = 'kb/_program_requirements_college.py'
+sub(p, 'def wrong_tabs(dest: str, report: dict,', '''def namesakes_have_their_own(award: str | None, code: str | None, namesakes: list[dict], tab_of) -> bool:
+    """Whether every program a tab's title names has another kind of award and a record read from a tab of its own, so
+    this tab is not theirs (S880). Hartnell prints two tabs named Respiratory Care: BS.RC, the bachelor's degree's
+    (44537), and AS.RCP, the A.S. the state calls Respiratory Care Practitioner (31590). tab_of(control number) gives
+    the tab a program's record was read from, or None."""
+    from _program_requirements_score import award_type
+    kind = award_type(award)
+    return bool(kind and code and namesakes) and all(
+        award_type(o.get("award")) not in (None, kind) and tab_of(o["control_number"]) not in (None, code) for o in namesakes)
+
+
+def wrong_tabs(dest: str, report: dict,''')
+sub(p, '''    against the titles of the programs sources.json lists (tab_names_another). records_dir reads another filing's
+    records against the same account''', '''    against the titles of the programs sources.json lists (tab_names_another), unless each program it names has
+    another award and a tab of its own (namesakes_have_their_own). records_dir reads another filing's
+    records against the same account''')
+sub(p, '''    plain = {s["control_number"]: _plain(s.get("title")) for s in srcs}
+    out = []
+    for s in srcs:
+        cn = s["control_number"]
+        path = os.path.join(records_dir or os.path.join(dest, "records"), cn + ".json")
+        rec = _filed(path)
+        url = (rec or {}).get("source_url") or ""
+        code = cd_href_code(url.rsplit("/", 1)[0], cd.get("root") or "") if rec else None
+''', '''    plain = {s["control_number"]: _plain(s.get("title")) for s in srcs}
+
+    def filed_from(k: str) -> tuple[dict | None, str | None]:
+        got = _filed(os.path.join(records_dir or os.path.join(dest, "records"), k + ".json"))
+        url = (got or {}).get("source_url") or ""
+        return got, (cd_href_code(url.rsplit("/", 1)[0], cd.get("root") or "") if got else None)
+    out = []
+    for s in srcs:
+        cn = s["control_number"]
+        rec, code = filed_from(cn)
+''')
+sub(p, '''        if plain[cn] not in heading_forms(name) and tab_names_another(s.get("title"), tab, others):
+            out.append({''', '''        if plain[cn] not in heading_forms(name) and tab_names_another(s.get("title"), tab, others):
+            if namesakes_have_their_own(s.get("award"), code, [o for o in srcs if plain[o["control_number"]] == tab], lambda k: filed_from(k)[1]):
+                continue
+            out.append({''')
