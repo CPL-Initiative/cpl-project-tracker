@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 848 (Dec 30, 15:56Z): AFTER THE 90TH COMPACT
+
+- **#5878 (page file) merged 15:53:00Z; its display run is 52785355595** (started 15:53:12Z, job `b5bdurav5`). When it ends: *written N of N*, errors 0; live looks at El Camino 19860 (bar 100), one of the 23 new records, one of the 964; one line to Sam.
+- **#5877 (the 15 links): `test` green, clean, merges at the next sweep;** a background job waits for the merge and runs the click-through on `main` (log `$S/main_run.log`). Then: the run's link on #5859, close it, one line to Sam.
+- **#5873 (count call) and #5875 (37 subjects): green, ready, wait for COBIx** (newest COBIx comment anywhere 15:25Z). **#5872:** helper `a3c477de71f5cb158` joins main.
+- **Sam's SLO and PLO words are below, with the live counts and the design; `cpl_memory` row `r-slo-plo-lists-no-curated-status-one-row-each-sam-2026-12-30`.** They go into the closing handoff as Sky 881's first page work, into `docs/reference/sam_rulings.md`, and into the lane `lanes/commons.md`.
+
 ## SAM, typed Dec 30, about 7:49 AM PT (15:49Z), with a picture of College Collections, Unique SLOs (113 rows, each *Not curated*, the same statement three times: *Also: Riverside City College*, *Moreno Valley College*, *Norco College*). FOR THE HANDOFF, SKY 881 BUILDS IT
 
 > I know you're wrapping up this marathon session but if you can include this in the handoff, good.
