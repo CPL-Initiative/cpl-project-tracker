@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 832 (Dec 30, 14:54Z): THE CLOSING, WHERE IT STANDS
+
+- **Vault:** branch `claude/keen-pascal-owk8cq-close` (worktree `vaultnote`) is pushed: the session note closed, two rulings added to the shared page (15.8 KB). No pull request yet: open it, read its comments once, merge it by the vault's rule.
+- **Tracker checkpoint 21:** `$S/cp21.py` is ready but for the five blanks of `$S/cp21_args.json`; the smoke blank reads *The quick test after the deploy passed every mode at 6:51 AM PT.* The lane text on question 18 is right (it names CISS 310, 316 and 327 again).
+- **No helper has reported yet** (asked at 14:46Z, due 15:20Z to 15:30Z). #5870 and #5869: tests still running at 14:54Z, no verdict yet.
+- **`cpl_memory` rows still to write:** a fact in Sierra's instructions has one place; count what a change takes; a common number brings its C-ID however its card is found; ENGL C1000E apart from ENGL C1000; a pull request can have no test run and read clean; a rehearsal writes into the tree; a page that prints none of the state's list often means renumbered courses; one fresh try is no proof of a fault in a limit check.
+- `docs/session_881_files/outcomes_four.md` line 32 still names a model: mend it in the next commit.
+
 ## NEWEST STATE, 831 (Dec 30, 14:52Z): THE CLOSING CHECKPOINT IS WRITTEN, ITS BLANKS WAIT FOR FOUR REPORTS
 
 - **Sam is told** that the session closes and why, and that a word keeps it going. The check-in of 14:54Z is dropped.
