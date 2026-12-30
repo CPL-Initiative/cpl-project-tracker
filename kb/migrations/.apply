@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-27_s880_plo_round_6.sql
-name=s880_plo_round_6
+file=kb/migrations/2026-12-30_s881_outcome_statements.sql
+name=s881_outcome_statements
