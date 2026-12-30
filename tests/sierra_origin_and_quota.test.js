@@ -151,7 +151,7 @@ function lift(env) {
   await block("(7) widgets and probe", async () => {
     for (const [name, src] of Object.entries(WIDGETS)) {
       check("(7) " + name + " shows the server's words for a daily 429",
-        /\/\^daily_\/\.test\(eb\.code \|\| ''\) && eb\.error\) msg = eb\.error/.test(src));
+        /\/\^daily_\/\.test\(eb\.code \|\| ''\) && eb\.error\) says = eb\.error/.test(src));
     }
     check("(7) the health probe reads a daily cap as up, capped",
       /daily_\(global\|ip\)[\s\S]{0,200}emit up "Sierra is up and capped/.test(PROBE));
