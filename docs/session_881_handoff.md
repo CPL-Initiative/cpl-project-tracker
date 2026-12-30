@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 701 (Dec 30, 05:00Z)
+
+- **Sierra's program search is #5838** (draft, head `ed87c7c4afe6c366f8a30a224dce1c028c8db78a`, nine files): four indexes and a function that reads them; 1,116 calls compared, 0 different; 153 ms to 27 ms on average on a private copy. **I read its function: sound.** Its helper `a7f4968d301deac6e` has not reported yet. Then: ready, `bash $S/ready_when_green.sh 5838 <sha>`, COBIx, merge, the `.apply` pull request (`file=kb/migrations/2026-12-29_s880_program_search_indexes.sql`), a live timing against 2,260 ms, the receipt.
+- The cap's branch is at `ec6c63d426` (page file built again, its build mark alone moved); its text is `$S/posts/pr_cap.md`; the pull request opens when `bk7bcfz0o` ends well.
+- Told Sam at 05:00Z: the 23 noncredit programs, #5835 sound, the 37 subjects question a third time. **Do not repeat the question again unless there is other news.**
+
 ## NEWEST STATE, 700 (Dec 30, 04:59Z)
 
 - **The cap:** branch pushed at `32ee942903` (code and test); the page file did not move (none of its 22 programs is above its total). The tests still run (`bk7bcfz0o`; logs `$S/check/cap_py.log`, `cap_js.log`). Then its pull request (title *A program never shows more credit than it holds*; high-risk by COBIx's reading of the builder), a display step after the merge, and a live count of rows with `figure.up_to` above `figure.total.max` (11 at 04:40Z, 0 expected).
