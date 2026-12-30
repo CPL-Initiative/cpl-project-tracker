@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 669 (Dec 30, 02:08Z)
+
+- **COBIx: No blockers on #5826** (`8479acfd4f`, comment 8206810823); it merges on a green `test`, then the column is applied by itself. **Then the first small display run:** `gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/workflows/program-requirements-college.yml/dispatches -f ref=main -f "inputs[step]=display" -f "inputs[extract]=0" -f "inputs[display_college]=Diablo Valley College"`. A good log: *242 rows hold none yet … confirmed: written 2 of 2 … errors 0*.
+- **#5827 is round 16's draft** (San Diego City, Alameda, Los Angeles Trade-Technical, Palomar; head `45ffcc8966`), by its helper, whose report is still to come.
+- The proof for the exhibit search's receipt is ready in `$S/check/receipt_try.json` (worktree `verify`, branch `claude/receipts-live-proof-s880`, nothing committed): it goes up together with the column's apply receipt.
+
 ## NEWEST STATE, 668 (Dec 30, 02:07Z)
 
 - **Round 13 is live: 43 of 43 records** (runs 52659378549, 52659549398, 52659712356, 52659880831; batch `hand_filed_20261229_missing_13`; 20,474 records in all at 02:07:18Z, the database at rest). Undo: `delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_13'`. Their figures show after the display step.
