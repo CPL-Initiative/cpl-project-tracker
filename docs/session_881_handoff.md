@@ -141,6 +141,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 ## NEWEST STATE, 854 (Dec 30, 16:22Z): SAM'S FOUR ASKS ARE ALL DONE
 
 - **The count call is LIVE:** deployed from 6bcb22cc19, run 52788436036 ended 16:22:16Z, the quick test passed. Told to Sam. The deploy command was used an eighth time.
+- **Two answer checks of that quick test were reported, not failed (119 passed):** 7q (El Camino's Welding: the answer gave a total of units) and 7t (Cerritos's Field Ironworkers: the answer did not say 38 units, the figure the page shows). Lines 2612 to 2714 of `$S/deploy_1610.log`. **Look at both answers against the live pages:** either the check is out of date or the answer is wrong.
 - **All four asks of 7:04 and 7:06 AM PT are done and told:** the 15 links, the six titles, the count call, the 37 subjects. Left before the close: Sam's front page (two helpers), #5872's merge and write, #5879.
 
 ## NEWEST STATE, 853 (Dec 30, 16:22Z): COBIx CLEARED THE OUTCOMES, ROUND 6
