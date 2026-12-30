@@ -1,8 +1,0 @@
-{"schema":1,"college":"Coastline Community College","slug":"coastline_community","basis":"live","census_at":"2026-12-30 10:58Z","correction_rules":true,"programs":[
-{"cn":"18050","title":"Business Administration","award":"A.A. Degree","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"38557","title":"Management Skills for Retail","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"37793","title":"Preparation for College Writing","award":"Noncredit program","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"20391","title":"Taxation","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"capture_title_lookup","url":null},
-{"cn":"40394","title":"ESL Preparation for Freshman Composition","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"18218","title":"Health and Fitness","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
-]}
