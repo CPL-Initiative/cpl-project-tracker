@@ -16,7 +16,8 @@
 //      band stays whole and the panel starts under it; on a phone, what a view keeps at the foot of the window stands on
 //      the four words there.
 //   D. The figures: read from the page, a missing one left out and never zero, a count under ten never written out, the
-//      three at one size, goals from the workplan, changes and growth like with like, and no funding figure.
+//      three at one size, goals from the workplan, the average for each student from the figures above it, changes and
+//      growth like with like, and no funding figure.
 //   E. This week in the colleges: both dates, no list of colleges with nothing, no section when there is no week.
 //   F. The keyboard and the addresses: the ridges walk by arrow key, Escape gives focus back, each part of Today opens
 //      from a link, and the search box finds every view and every college.
@@ -29,10 +30,12 @@
 //      search box and not here; full rows for any number of places; the picture of every view that has one on file; a line
 //      for every view, a noun phrase; and nothing a site or a person cannot open. A choice saved on the Admin tab takes
 //      the default's place, the wall waits for it unseen, and what that tab's card shows is what is sent and what hangs.
-//   I. How the range is shown: every college's name once, on its rock and clear of its neighbor; bars by district and
-//      college, on even scales from zero, at least a pixel for anything above it; the outline, the details, the arrow
-//      keys and Escape the same in both; back again is today's view, mark for mark; a narrow window swipes inside the
-//      range; the mountains themselves turn into the bars, at once for a reader who asked for less motion; nothing kept.
+//   I. How the range is shown: every college's name once, on its rock and clear of its neighbor, ten pixels and eleven on a
+//      phone; bars by district and college in one row, the three of a college nested on one zero line, both kinds of units
+//      on one scale, at least a pixel for anything above zero, every edge on a whole dot, each 3 to 1 on the sky; the
+//      outline, the details, the arrow keys and Escape the same in both; back again is today's view, mark for mark, the
+//      marks beside the figures included; a narrow window swipes inside the range; the mountains themselves turn into the
+//      bars, at once for a reader who asked for less motion; nothing kept.
 //
 // Run: node tests/cobi_front.test.js
 const fs = require("fs");
@@ -174,9 +177,11 @@ async function looks() {
   const hung = (q) => q.$$(".cfr-name").map((n) => { const at = nums(n.style.transform); return { says: n.textContent, x: at[0], y: at[2], stands: at[3] === 100 }; }).sort((a, b) => a.x - b.x);
   const shapes = (q, k) => q.$$(".cfr-ridge-" + k + '>path[fill^="url(#cfr-m"]').map((n) => { const v = nums(n.getAttribute("d")), x = v.filter((_, i) => i % 2 === 0), y = v.filter((_, i) => i % 2); return { n, v, x: (Math.min(...x) + Math.max(...x)) / 2, q: x.map((a, i) => [a, y[i]]) }; });
   /* a bar is written M x foot V top H x V foot: its middle, its foot and its height */
-  const barsOf = (q, k) => q.$$(".cfr-ridge-" + k + '>path[fill^="url(#cfr-m"]').map((n) => { const m = /^M([\d.-]+) ([\d.]+)V([\d.]+)H([\d.]+)V([\d.]+)Z$/.exec(n.getAttribute("d")) || []; return { x: (+m[1] + +m[4]) / 2, foot: +m[2], h: m[2] - m[3], shut: m[2] === m[5] }; }).sort((a, b) => a.x - b.x);
+  const barsOf = (q, k) => q.$$(".cfr-ridge-" + k + '>path[fill^="url(#cfr-m"]').map((n) => { const m = /^M([\d.-]+) ([\d.]+)V([\d.]+)H([\d.]+)V([\d.]+)Z$/.exec(n.getAttribute("d")) || []; return { x: (+m[1] + +m[4]) / 2, w: m[4] - m[1], foot: +m[2], h: m[2] - m[3], shut: m[2] === m[5] }; }).sort((a, b) => a.x - b.x);
+  /* a path as its corners: M and L carry both places, H and V one of them */
+  const corners = (d) => { const p = []; (d.match(/[MLHV][^MLHVZ]*/g) || []).forEach((c) => { const v = nums(c), last = p[p.length - 1]; p.push(c[0] === "H" ? [v[0], last[1]] : c[0] === "V" ? [last[0], v[0]] : v); }); return p; };
   const rockAt = (list, x) => Math.min(...list.map((s) => Math.min(...s.q.map((b, i) => { const a = s.q[i - 1]; return a && x >= a[0] && x <= b[0] && b[0] > a[0] ? a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) : Infinity; }))));
-  const point = (q, type, x, kind) => { const e = new q.w.MouseEvent(type, { bubbles: true, clientX: x, clientY: 500 }); Object.defineProperty(e, "pointerType", { value: kind || "mouse" }); q.$(".cfr-range").dispatchEvent(e); };
+  const point = (q, type, x, kind, y) => { const e = new q.w.MouseEvent(type, { bubbles: true, clientX: x, clientY: y || 500 }); Object.defineProperty(e, "pointerType", { value: kind || "mouse" }); q.$(".cfr-range").dispatchEvent(e); };
   const resize = (q, wide) => { q.w.wide = wide; q.w.dispatchEvent(new q.w.Event("resize")); };
   const LIST = JSON.parse(read("kb/reference/funding_college_map.json")), district = Object.fromEntries(LIST.rows.map((r) => [r.map_college, r.district]));
   const BY_DISTRICT = COLLEGES.slice().sort((a, b) => district[a].localeCompare(district[b], "en") || a.localeCompare(b, "en")), VALUE = Object.fromEntries(ROWS.map((r) => [r.college, r]));
@@ -186,16 +191,21 @@ async function looks() {
 
   how(s, "names").click();
   let up = hung(s), rocks = ["s", "a", "t"].flatMap((k) => shapes(s, k));
-  const letters = () => parseFloat(R.style.getPropertyValue("--cfr-name")) * 1.05, crowded = () => up.filter((n, i) => i && n.x - up[i - 1].x < letters() - 0.06).map((n) => n.says);
+  /* the names' rule, and the one that takes over in a narrower window: how large the letters are, and how much room a name takes across */
+  const styles = s.$("#cobi-front-css").textContent, narrow = [], usual = styles.replace(/@media\(max-width:(\d+)px\)\{((?:[^{}]*\{[^{}]*\})*)\}/g, (_, w, css) => { narrow.push([+w, css]); return ""; });
+  const lettersAt = (wide) => [usual].concat(narrow.filter((m) => wide <= m[0]).map((m) => m[1])).reduce((got, css) => { const m = /\.cfr-name\{[^}]*?font-size:([\d.]+)px;line-height:([\d.]+)/.exec(css); return m ? { size: +m[1], across: m[1] * m[2] } : got; }, null);
+  const crowded = () => up.filter((n, i) => i && n.x - up[i - 1].x < lettersAt(s.w.wide || 1440).across - 0.06).map((n) => n.says);
   check("I ⭐ College names shows every college once, in place of the ten larger names", up.length === 115 && same(up.map((n) => short[n.says]), COLLEGES) && !s.$$(".cfr-tag").length && pressedNow(s) === "true true false" && lookOf(s) === "names", up.length + " " + s.$$(".cfr-tag").length);
-  check("I ⭐ no name runs into its neighbor's column", !crowded().length && letters() >= 10.5 && letters() <= 11.6, crowded().slice(0, 4).join(", ") + " " + letters());
+  const sizes = [1920, 1440, 390].map((w) => lettersAt(w).size);
+  check("I ⭐ the names are as small as the platforms allow: ten pixels, and eleven on a phone", same(sizes, [10, 10, 11]) && s.w.getComputedStyle(s.$(".cfr-name")).fontSize === "10px" && !/font-size|--cfr-name/.test(markup(s)) && !/data-cfr-look[^{},]*\.cfr-name\{[^}]*font/.test(styles), sizes.join(" "));
+  check("I ⭐ no name runs into its neighbor's column", !crowded().length, crowded().slice(0, 4).join(", "));
   const buried = up.filter((n) => !n.stands || [-5, 0, 5].some((d) => n.y > rockAt(rocks, n.x + d) - 1)).map((n) => n.says), adrift = up.filter((n) => Math.min(...[-6, -4, -2, 0, 2, 4, 6].map((d) => rockAt(rocks, n.x + d))) - n.y > 6).map((n) => n.says);
   check("I ⭐ a name stands just above the rock under it, never on it", !buried.length && !adrift.length, "on the rock: " + buried.slice(0, 4) + "; adrift: " + adrift.slice(0, 4));
 
   /* the outline and the details, in both looks */
-  const tellsOf = (n) => { const x = up.find((u) => short[u.says] === n).x; point(s, "pointermove", x + 2); const at = nums(s.$(".cfr-pick").getAttribute("d") || ""), xs = at.filter((_, i) => i % 2 === 0); return { name: words(s.$(".cfr-tip b")), last: words(s.$(".cfr-tip small")), all: words(s.$(".cfr-tip")), off: s.$(".cfr-tip").hidden, x, middle: s.$(".cfr-pick").getAttribute("d").split("M").slice(1).map((d) => { const v = /V/.test(d) ? [nums(d)[0], nums(d)[3]] : nums(d).filter((_, i) => i % 2 === 0); return (Math.min(...v) + Math.max(...v)) / 2; }), slider: R.getAttribute("aria-valuetext"), xs }; };
-  const follows = (n, last) => { const t = tellsOf(n); return t.name === n && !t.off && last.test(t.last) && t.slider.startsWith(n) && t.middle.length === 3 && t.middle.every((m) => Math.abs(m - t.x) < 1.5) ? "" : n + " " + JSON.stringify([t.name, t.last, t.x, t.middle]); };
-  let lost = [BIG, BARE, COLLEGES[60], COLLEGES[114]].map((n) => follows(n, /^Skyline of .+ feet, seen from the /)).filter(Boolean);
+  const tellsOf = (n) => { const x = up.find((u) => short[u.says] === n).x; point(s, "pointermove", x + 2); return { name: words(s.$(".cfr-tip b")), last: words(s.$(".cfr-tip small")), all: words(s.$(".cfr-tip")), off: s.$(".cfr-tip").hidden, x, middle: s.$(".cfr-pick").getAttribute("d").split("M").slice(1).map((d) => { const v = corners("M" + d).map((c) => c[0]); return (Math.min(...v) + Math.max(...v)) / 2; }), slider: R.getAttribute("aria-valuetext") }; };
+  const follows = (n, last, parts) => { const t = tellsOf(n); return t.name === n && !t.off && last.test(t.last) && t.slider.startsWith(n) && t.middle.length === parts && t.middle.every((m) => Math.abs(m - t.x) < 1.5) ? "" : n + " " + JSON.stringify([t.name, t.last, t.x, t.middle]); };
+  let lost = [BIG, BARE, COLLEGES[60], COLLEGES[114]].map((n) => follows(n, /^Skyline of .+ feet, seen from the /, 3)).filter(Boolean);
   check("I ⭐ on the mountains the outline and the details follow the college under the pointer", !lost.length, lost.join(" | "));
 
   how(s, "bars").click();
@@ -203,39 +213,73 @@ async function looks() {
   check("I ⭐ Bars stand by district, then by college, each A to Z", same(up.map((n) => short[n.says]), BY_DISTRICT) && COLLEGES.every((n) => district[n]) && pressedNow(s) === "true false true" && lookOf(s) === "bars names", up.map((n, i) => (short[n.says] === BY_DISTRICT[i] ? "" : n.says)).filter(Boolean).slice(0, 5).join(", "));
   const beside = (a, b) => Math.abs(BY_DISTRICT.indexOf(a) - BY_DISTRICT.indexOf(b)) === 1 && Math.abs(up.findIndex((n) => short[n.says] === a) - up.findIndex((n) => short[n.says] === b)) === 1;
   check("I a district's colleges stand together, under the district's full name", beside("Irvine Valley College", "Saddleback College") && beside("Columbia College", "Modesto Junior College") && s.F._colleges().find((c) => c.name === "Irvine Valley College").district === "South Orange County Community College District");
-  const wrong = [], rows = ["s", "a", "t"].map((k) => barsOf(s, k)), zero = ["s", "a", "t"].map((k) => Number(s.$(".cfr-ridge-" + k + ">rect").getAttribute("y"))), FIELD = { s: "students", a: "eligible_units", t: "transcribed_units" };
-  ["s", "a", "t"].forEach((k, r) => {
-    const few = (n) => [NONE, TWO, SEVEN].includes(n), value = (n) => few(n) ? (k === "s" && n !== NONE ? 5 : 0) : VALUE[n][FIELD[k]], most = Math.max(...COLLEGES.map(value)), tall = Math.max(...rows[r].map((b) => b.h));
-    BY_DISTRICT.forEach((n, i) => { const b = rows[r][i], v = value(n), want = v ? Math.max(1, v / most * tall) : 0; if (!b || !b.shut || Math.abs(b.foot - zero[r]) > 0.06 || Math.abs(b.h - want) > 0.11 || Math.abs(b.x - up[i].x) > 0.11 || v > 0 && b.h < 0.95) wrong.push(k + " " + n + " " + JSON.stringify(b) + " want " + want.toFixed(1)); });
-  });
-  check("I ⭐ every bar rises from its row's zero line on an even scale, at least a pixel where there is anything", !wrong.length && Math.max(...rows[0].map((b) => b.h)) > 30, wrong.length + ": " + wrong.slice(0, 3).join(" | "));
-  check("I ⭐ three rows, students at the foot and transcribed on top, none on another", zero[0] > zero[1] && zero[1] > zero[2] && rows.every((row, r) => r === 2 || zero[r] - Math.max(...row.map((b) => b.h)) > zero[r + 1]) && same(s.$$(".cfr-measure").map(words).sort(), ["Students served", "Units applied", "Units transcribed"]), zero.join(" "));
-  const labels = Object.fromEntries(s.$$(".cfr-measure").map((n) => [words(n), parseFloat(n.style.top)]));
-  check("I each row's name stands between the row above and its own tallest bar", [["Students served", 0], ["Units applied", 1], ["Units transcribed", 2]].every(([n, r]) => labels[n] + 18 <= zero[r] - Math.max(...rows[r].map((b) => b.h)) && (r === 2 || labels[n] > zero[r + 1])), JSON.stringify(labels));
-  check("I with names on, each hangs under its column", up.every((n) => !n.stands && n.y > zero[0] && n.y < zero[0] + 12) && !crowded().length, JSON.stringify(up[0]));
-  const styles = s.$("#cobi-front-css").textContent;
-  check("I ⭐ the bars wear the three colors of the lead's own mountains", ["near", "mid", "far"].every((c, i) => styles.includes("#cfr-m" + (i + 1) + " stop{stop-color:var(--front-mark-" + c + ")") && SOURCE.includes('mark: "' + c + '"') && s.$$(".cfr-ridge-" + "sat"[i] + '>path[fill="url(#cfr-m' + (i + 1) + ')"]').length === 115) && /mark: "near"/.test(SOURCE.slice(SOURCE.indexOf('k: "s"'), SOURCE.indexOf('k: "a"'))));
-  lost = [BIG, BARE, COLLEGES[60], COLLEGES[114]].map((n) => follows(n, new RegExp("^" + district[n].replace(/[.()]/g, "\\$&") + "$"))).filter(Boolean);
+  /* the three bars of every college, front to back, and what each stands for */
+  const threes = () => { const r = ["s", "a", "t"].map((k) => barsOf(s, k)); return BY_DISTRICT.map((n, i) => r.map((row) => row[i])); };
+  const few = (n) => [NONE, TWO, SEVEN].includes(n), FIELD = ["students", "eligible_units", "transcribed_units"], valueOf = (n, r) => few(n) ? (!r && n !== NONE ? 5 : 0) : VALUE[n][FIELD[r]];
+  const cols = threes(), line = s.$$(".cfr-zero"), zero = line.length ? Number(line[0].getAttribute("y")) : NaN, ahead = s.$$(".cfr-rise>g").map((g) => g.getAttribute("class").slice(-1)).join("");
+  check("I ⭐ one row: every bar of every college stands on the one zero line", line.length === 1 && !s.$(".cfr-ridge>rect") && cols.length === 115 && cols.every((c) => c.length === 3 && c.every((b) => b && b.shut && b.foot === zero)), line.length + " " + JSON.stringify(cols[0]));
+  const loose = BY_DISTRICT.filter((n, i) => { const [f, m, back] = cols[i]; return !(Math.abs(f.x - back.x) < 0.002 && Math.abs(m.x - back.x) < 0.002 && Math.abs(back.x - up[i].x) < 0.11 && f.w > 0 && f.w < m.w && m.w < back.w); });
+  check("I ⭐ in each column the three share their middle, widest at the back and narrowest in front", !loose.length && ahead === "tas", ahead + " " + loose.slice(0, 3).join(", "));
+  const tops = cols.map((c) => c.map((b) => b.h)), tallest = [0, 1, 2].map((r) => Math.max(...tops.map((h) => h[r]))), most = [Math.max(...COLLEGES.map((n) => valueOf(n, 0))), Math.max(...COLLEGES.map((n) => Math.max(valueOf(n, 1), valueOf(n, 2))))], wrong = [];
+  BY_DISTRICT.forEach((n, i) => [0, 1, 2].forEach((r) => { const v = valueOf(n, r), want = v / most[r ? 1 : 0] * tallest[0], h = tops[i][r]; if (v ? h < 1 || Math.abs(h - Math.max(1, want)) > 0.51 : h) wrong.push(n + " " + FIELD[r] + " " + h + " want " + want.toFixed(1)); }));
+  check("I ⭐ every bar rises on an even scale, at least a pixel where there is anything", !wrong.length && tallest[0] > 100, wrong.length + ": " + wrong.slice(0, 3).join(" | "));
+  const uneven = BY_DISTRICT.filter((n, i) => { const A = valueOf(n, 1), T = valueOf(n, 2), [, a, t] = tops[i]; return A && T && t > 1 && Math.abs(t - a * T / A) > 0.51 * (1 + T / A); });
+  check("I ⭐ units applied and transcribed share one scale, so the two stand in the ratio of their figures, and students reach the same top on theirs", !uneven.length && tallest[0] === Math.max(tallest[1], tallest[2]), uneven.slice(0, 3).join(", ") + " " + tallest);
+  const box = nums(s.$(".cfr-range svg").getAttribute("viewBox")), out = BY_DISTRICT.filter((n, i) => cols[i].some((b) => b.x - b.w / 2 < 0 || b.x + b.w / 2 > box[2] || b.foot > box[3] || b.foot - b.h < 0) || i && cols[i - 1][2].x + cols[i - 1][2].w / 2 >= cols[i][2].x - cols[i][2].w / 2);
+  check("I ⭐ no bar leaves the range, and no column touches the next", !out.length && box[2] === 1440, out.slice(0, 3).join(", "));
+  check("I the rows' own names are gone", !s.$(".cfr-measure,.cfr-face") && !/cfr-measure|cfr-face/.test(styles + SOURCE));
+  check("I with names on, each hangs under its column", up.every((n) => !n.stands && n.y > zero && n.y < zero + 12) && !crowded().length, JSON.stringify(up[0]));
+  /* green and brown are about as light as each other, so a dark line one dot wide stands between them */
+  const hair = s.$(".cfr-ridge-s>.cfr-gap"), parted = (hair ? hair.getAttribute("d") : "").split("M").slice(1).map((d) => { const c = corners("M" + d), x = c.map((q) => q[0]), y = c.map((q) => q[1]); return { x: (Math.min(...x) + Math.max(...x)) / 2, w: Math.max(...x) - Math.min(...x), h: Math.max(...y) - Math.min(...y) }; }).sort((q, r) => q.x - r.x), both = cols.filter(([f, m, back]) => f.h && Math.max(m.h, back.h));
+  const amiss = both.filter(([f, m, back], i) => !parted[i] || Math.abs(parted[i].x - f.x) > 0.002 || Math.abs(parted[i].w - f.w - 2) > 0.002 || Math.abs(parted[i].h - Math.min(f.h + 1, Math.max(m.h, back.h))) > 0.002);
+  check("I a dark line parts the students' bar from the units behind it, and never rises above them", both.length > 50 && parted.length === both.length && !amiss.length && hair === hair.parentNode.firstElementChild && /\.cfr-gap\{fill:color-mix\(in srgb,var\(--front-mark-mid\) 50%,var\(--front-near-foot\)\)\}/.test(styles), [both.length, parted.length, amiss.length].join(" "));
+  /* on any screen: every edge on a whole dot, that line's too */
+  const blurred = [1, 1.25, 1.5, 2, 3].filter((d) => { s.w.devicePixelRatio = d; resize(s, 1440); const all = s.$$('.cfr-ridge>path,.cfr-zero').flatMap((n) => n.tagName === "rect" ? [Number(n.getAttribute("y")), Number(n.getAttribute("height"))] : nums(n.getAttribute("d"))); return all.length < 1000 || all.some((v) => Math.abs(v * d - Math.round(v * d)) > 0.002 * d); });
+  s.w.devicePixelRatio = 1; resize(s, 1440);
+  check("I ⭐ every edge is on a whole dot of the screen, so none is blurred", !blurred.length && /\.cfr-range:not\(\.cfr-moving\) \.cfr-rise\{shape-rendering:crispEdges\}/.test(styles) && s.$(".cfr-range svg").style.width === "1440px", blurred.join(" "));
+  /* the colors: light on the color of each measure's own mark, and nothing new */
+  const LIGHT = Object.fromEntries(["s", "a", "t"].map((k, i) => { const m = new RegExp("--cfr-" + k + ":color-mix\\(in srgb,var\\(--front-lit\\) (\\d+)%,var\\(--front-mark-" + ["near", "mid", "far"][i] + "\\)\\)").exec(styles); return [k, m && Number(m[1])]; }));
+  const wears = ["s", "a", "t"].every((k, i) => LIGHT[k] && styles.includes("[data-cfr-look~=bars] #cfr-m" + (i + 1) + " stop{stop-color:var(--cfr-" + k + ")!important}") && styles.includes("[data-cfr-look~=bars] [data-cfr-ridge=" + k + "]>svg>path{fill:var(--cfr-" + k + ")!important}") && s.$$(".cfr-ridge-" + k + '>path[fill="url(#cfr-m' + (i + 1) + ')"]').length === 115 && new RegExp('k: "' + k + '",[^}]*mark: "' + ["near", "mid", "far"][i] + '"').test(SOURCE));
+  check("I ⭐ each bar and its mark wear one color, the lit face of its own mountains", wears, JSON.stringify(LIGHT));
+  /* 3 to 1 on the lightest sky a bar has stood on, measured on a window 2,560 wide; tests/cobi_front_contrast.js measures the sky itself */
+  const page = read("index.html"), token = (n, dark) => { const all = [...page.matchAll(new RegExp("--" + n + ":\\s*(#[0-9A-Fa-f]{6})", "g"))].map((m) => m[1]); return dark ? all[all.length - 1] : all[0]; };
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), lum = (c) => c.map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const faint = [["#1E5293", false], ["#1B487D", true]].flatMap(([sky, dark]) => ["s", "a", "t"].map((k, i) => { const lit = rgb(token("front-lit", dark)), ink = rgb(token("front-mark-" + ["near", "mid", "far"][i], dark)); return [k + (dark ? " dark" : " light"), (lum(lit.map((v, q) => v * LIGHT[k] / 100 + ink[q] * (1 - LIGHT[k] / 100))) + 0.05) / (lum(rgb(sky)) + 0.05)]; }));
+  check("I ⭐ each of the three stands out from the sky at 3 to 1 or better, light and dark", faint.every((f) => f[1] >= 3), faint.map((f) => f[0] + " " + f[1].toFixed(2)).join(", "));
+  /* the marks beside the three large figures are the only legend */
+  const marksOf = (q) => q.$$(".cfr-lead [data-cfr-ridge]>svg>path").map((n) => n.getAttribute("d")), PEAKS = "M1 14L9 4L12.5 8L17 2L27 14Z", across = (d) => { const x = corners(d).map((c) => c[0]); return Math.max(...x) - Math.min(...x); };
+  const small = marksOf(s), square = small.every((d) => { const c = corners(d); return c.length === 5 && c[0][0] === c[1][0] && c[3][0] === c[4][0] && c[1][1] === c[3][1] && c[0][1] === c[4][1]; });
+  check("I ⭐ in Bars the marks beside the figures are bars, narrowest for students and widest for transcribed", small.length === 3 && square && across(small[0]) < across(small[1]) && across(small[1]) < across(small[2]), small.join(" "));
+  lost = [BIG, BARE, COLLEGES[60], COLLEGES[114]].map((n) => follows(n, new RegExp("^" + district[n].replace(/[.()]/g, "\\$&") + "$"), 1)).filter(Boolean);
   check("I ⭐ on the bars they follow it too, with the district's name and no skyline", !lost.length && !/Skyline/.test(tellsOf(BIG).all), lost.join(" | "));
+  /* the outline is the outer edge of the three together: at each bar's side it stands a pixel above the tallest that is as wide */
+  const ajar = BY_DISTRICT.filter((n, i) => {
+    tellsOf(n); const d = s.$(".cfr-pick").getAttribute("d"), p = corners(d), c = cols[i], level = (x) => Math.min(...p.slice(1).map((b, j) => b[1] === p[j][1] && x > Math.min(b[0], p[j][0]) && x < Math.max(b[0], p[j][0]) ? b[1] : Infinity));
+    return (d.match(/M/g) || []).length !== 1 || !/Z$/.test(d) || c.some((b, r) => { const h = Math.max(...c.slice(r).map((o) => o.h)); return b.h && [-1, 1].some((side) => Math.abs(level(b.x + side * (b.w / 2 + 0.9)) - (b.foot - h - 1)) > 0.01); });
+  });
+  check("I ⭐ one white outline goes around the college's three bars together", !ajar.length, ajar.slice(0, 4).join(", "));
+  point(s, "pointermove", up[3].x, "mouse", 10); const high = words(s.$(".cfr-tip b")); point(s, "pointermove", up[3].x, "mouse", 895);
+  check("I the whole height of a column answers, however low its bars", high === short[up[3].says] && words(s.$(".cfr-tip b")) === high, high);
   check("I ⭐ fewer than ten students reads the same on the bars, with no units", /^\S.*, Fewer than 10 students served\. /.test(tellsOf(SEVEN).slider) && !/\b7\b|\b60\b|units/.test(tellsOf(SEVEN).all) && /^\S.*, Fewer than 10 students served\. /.test(tellsOf(TWO).slider), tellsOf(SEVEN).all);
   press(s, "Escape", R);
   check("I Escape puts the college down on the bars", s.$(".cfr-tip").hidden && !s.$(".cfr-pick").hasAttribute("d"));
   const walk = (key, times) => { for (let i = 0; i < (times || 1); i++) press(s, key, R); return R.getAttribute("aria-valuetext").split(", ")[0].split(". ")[0] + " " + R.getAttribute("aria-valuenow"); };
   check("I ⭐ the arrow keys walk the bars by district, and the slider says so", R.getAttribute("aria-label") === "Colleges, by district" && walk("Home") === BY_DISTRICT[0] + " 1" && walk("ArrowRight", 2) === BY_DISTRICT[2] + " 3" && walk("ArrowLeft") === BY_DISTRICT[1] + " 2" && walk("PageUp") === BY_DISTRICT[11] + " 12" && walk("End") === BY_DISTRICT[114] + " 115" && R.getAttribute("aria-valuetext").endsWith(". " + district[BY_DISTRICT[114]]), R.getAttribute("aria-valuetext"));
   s.$('.cfr-say[data-cfr-ridge="a"]').click();
-  check("I a measure pressed above comes forward on the bars, and its row's name with it", s.d.documentElement.getAttribute("data-cfr-ridge") === "a" && s.$$(".cfr-name").length === 115 && /\[data-cfr-ridge=a\] \.cfr-measure-a\{color:var\(--front-sun\)/.test(styles.replace(/html\.cfr-on/g, "")) && /\[data-cfr-ridge=a\] \.cfr-ridge:not\(\.cfr-ridge-a\)/.test(styles));
+  check("I a measure pressed above comes forward on the bars", s.d.documentElement.getAttribute("data-cfr-ridge") === "a" && s.$$(".cfr-name").length === 115 && marksOf(s).join() === small.join() && /\[data-cfr-ridge=a\] \.cfr-ridge:not\(\.cfr-ridge-a\)/.test(styles));
   s.$('.cfr-say[data-cfr-ridge="a"]').click();
   check("I the line under the range says what a column is", words(s.$(".cfr-cap")) === "Each column is a college, by district.");
 
   s.w.location.hash = "#our-process"; await wait(5);
-  const away = [lookOf(s), s.$$(".cfr-name,.cfr-measure").length, /\[data-cfr-state=inside\] \.cfr-how\{display:none\}/.test(styles)];
+  const away = [lookOf(s), s.$$(".cfr-name").length, /\[data-cfr-state=inside\] \.cfr-how\{display:none\}/.test(styles)];
   s.w.location.hash = "#dashboard"; await wait(5);
-  check("I inside a view the range is the mountains of before, and Today comes back as it was left", same(away, [null, 0, true]) && lookOf(s) === "bars names" && s.$$(".cfr-name").length === 115 && s.$$(".cfr-measure").length === 3, JSON.stringify(away) + lookOf(s));
+  check("I inside a view the range is the mountains of before, and Today comes back as it was left", same(away, [null, 0, true]) && lookOf(s) === "bars names" && s.$$(".cfr-name").length === 115 && s.$$(".cfr-zero").length === 1, JSON.stringify(away) + lookOf(s));
   how(s, "names").click();
-  check("I bars alone have no names under them", lookOf(s) === "bars" && !s.$$(".cfr-name").length && s.$$(".cfr-measure").length === 3 && barsOf(s, "s")[0].foot > zero[0]);
+  check("I bars alone have no names under them", lookOf(s) === "bars" && !s.$$(".cfr-name").length && barsOf(s, "s")[0].foot > zero && Math.max(...barsOf(s, "s").map((b) => b.h)) > tallest[0]);
   const alone = R.querySelector("svg").innerHTML;
   how(s, "mountains").click();
   check("I ⭐ back to the mountains is today's view, mark for mark", markup(s) === asDrawn && !s.d.documentElement.hasAttribute("data-cfr-look") && pressedNow(s) === "false true false" && words(s.$(".cfr-cap")) === "Each mountain is a college, north to south." && s.$$(".cfr-tag").length > 0);
+  check("I ⭐ and the marks beside the figures are mountains again", same(marksOf(s), [PEAKS, PEAKS, PEAKS]), marksOf(s).join(" "));
   how(s, "names").click(); how(s, "names").click();
   check("I ⭐ and so is College names pressed twice", markup(s) === asDrawn && pressedNow(s) === "false true false");
   check("I ⭐ neither is remembered: nothing is written down, and the page opens on the mountains", kept() === keptAtFirst, keptAtFirst + " " + kept());
@@ -253,6 +297,8 @@ async function looks() {
   check("I an arrow key brings a college outside the window into it", R.scrollLeft > 1000, String(R.scrollLeft));
   resize(s, 1024);
   check("I and so does a window too narrow for every name", R.classList.contains("cfr-swipes") && (how(s, "names").click(), !R.classList.contains("cfr-swipes")) && (how(s, "bars").click(), !R.classList.contains("cfr-swipes")));
+  const slides = [1180, 1170].map((w) => { resize(s, w); how(s, "names").click(); const both = R.classList.contains("cfr-swipes"); how(s, "mountains").click(); up = hung(s); const free = !crowded().length, hills = R.classList.contains("cfr-swipes"); how(s, "names").click(); how(s, "bars").click(); return [both, hills, free].join(); });
+  check("I ⭐ the smaller letters let every name stand without a swipe from 1,180 pixels up, none touching", same(slides, ["false,false,true", "true,true,true"]), slides.join(" "));
   check("I nothing broke", !s.errors.length, s.errors.join(" | "));
   s.close();
 
@@ -267,14 +313,16 @@ async function looks() {
   check("I ⭐ the mountains themselves become the bars: the same shapes, from where they stood", first.every((a, i) => a.n === from[i].n && near(a.v, from[i].v, 0.11)) && M.classList.contains("cfr-moving"), first.length);
   tick(1350);
   const mid = shapes(m, "t"), wide = (a) => Math.max(...a.q.map((v) => v[0])) - Math.min(...a.q.map((v) => v[0]));
+  const turning = marksOf(m);
+  check("I ⭐ and the marks beside the figures turn with them", turning.every((d) => d !== PEAKS && !small.includes(d) && across(d) < 26 && across(d) > 5) && /@keyframes cfr-lands\{from\{color:/.test(styles) && !/@keyframes [\w-]+\{from\{fill:/.test(styles) && /\.cfr-ridge>rect\{fill:currentColor\}/.test(styles), turning.join(" "));
   check("I ⭐ halfway they are between the two, narrower and on their way", mid.every((a, i) => a.n === from[i].n && wide(a) < wide(from[i]) && wide(a) > 9) && tick(1690) && M.classList.contains("cfr-moving"));
   const more = tick(1705);
-  check("I ⭐ after seven tenths of a second they are the bars a calm reader has at once", !more && !M.classList.contains("cfr-moving") && M.querySelector("svg").innerHTML === alone && !m.$(".cfr-comes,.cfr-goes"));
+  check("I ⭐ after seven tenths of a second they are the bars a calm reader has at once", !more && !M.classList.contains("cfr-moving") && M.querySelector("svg").innerHTML === alone && !m.$(".cfr-comes,.cfr-goes") && same(marksOf(m), small));
   const back = table.style.visibility; top = 300;
   how(m, "mountains").click(); tick(2000); const seen = table.style.visibility; top = 2700;
   tick(2200); how(m, "names").click(); tick(2300); tick(2500); how(m, "names").click(); how(m, "bars").click(); tick(2600); tick(2700); how(m, "mountains").click(); tick(3000); tick(3300);
   const settled = tick(3701);
-  check("I ⭐ pressed again halfway it turns from where it is, and ends as today's view", !settled && markup(m) === start && !m.errors.length, m.errors.join(" | "));
+  check("I ⭐ pressed again halfway it turns from where it is, and ends as today's view", !settled && markup(m) === start && same(marksOf(m), [PEAKS, PEAKS, PEAKS]) && !m.errors.length, m.errors.join(" | "));
   how(m, "bars").click(); tick(4000); tick(4200); M.focus(); press(m, "Home", M);
   check("I the long table is out of the picture only while the range moves, and never where a reader can see it", waits === "hidden" && !back && !seen && !table.style.visibility, [waits, back, seen, table.style.visibility].join("|"));
   check("I an arrow key does not wait for it", !next && words(m.$(".cfr-tip b")) === BY_DISTRICT[0] && M.querySelector("svg").innerHTML.replace(/ d="[^"]*"(?=><\/path><\/g>$)/, "") === alone, words(m.$(".cfr-tip b")));
@@ -346,8 +394,8 @@ async function looks() {
   const slow = await open({ before: hold, body: cards }), quick = await open({ body: cards });
   check("H ⭐ while the page loads, the sky, the logo and the three figures stand in the band, the numbers read from the old cards",
     slow.$$(".cfr-still").length === 1 && slow.$(".header > .cfr-still > .cfr-sky") && /cobi_logo_on_blue/.test(slow.$(".cfr-still .cfr-mark img").src) && same(stood(slow), these(0, 1, 2)), JSON.stringify(stood(slow)));
-  check("H nothing in it acts, and a screen reader passes over it",
-    !slow.$(".cfr-still :is(a,button,input,select,summary,[href],[tabindex],[role],[onclick],[data-cfr-home])") && slow.$(".cfr-still").getAttribute("aria-hidden") === "true" && /\.cfr-still\{[^}]*pointer-events:none/.test(SOURCE));
+  check("H nothing in it acts, a screen reader passes over it, and no average stands before the figures are in",
+    !slow.$(".cfr-still :is(a,button,input,select,summary,[href],[tabindex],[role],[onclick],[data-cfr-home])") && slow.$(".cfr-still").getAttribute("aria-hidden") === "true" && slow.$$(".cfr-under").length === 3 && slow.$$(".cfr-under").every((n) => slow.w.getComputedStyle(n).visibility === "hidden" && !/[1-9]/.test(n.textContent)) && /\.cfr-still\{[^}]*pointer-events:none/.test(SOURCE));
   /* after every step that changes the band, a reader sees the still or the front's own figures: never both, never neither */
   const steps = [];
   new slow.w.MutationObserver(() => steps.push((slow.$(".cfr-still") ? "the still" : "no still") + ", " + slow.$$(".header > .cfr-lead .cfr-fig").length)).observe(slow.$(".header"), { childList: true });
@@ -453,7 +501,17 @@ async function looks() {
   const long = p.$$(".cfr button, .cfr-menu button, .cfr-panel button").filter((n) => !n.matches("[data-cfr-college]")).map((n) => words(n)).filter((t) => t.split(" ").length > 4 && !["Credit for Prior Learning Initiative", "Claude + KB Cheat Sheet"].includes(t));
   check("D ⭐ no button on the front page runs past four words, a name aside", long.length === 0, long.join(" | "));
   check("D ⭐ the page does not explain its own picture, controls or counts", !/In front, students served|keeps it for your next visit|Each change compares|An empty place means|the way to \d/.test(p.$$(".header, .cfr").map((n) => n.textContent).join(" ")));
-  check("D ⭐ the three figures are the page's own, with the workplan's goals", same(lead, ["65,000 students served, by college | Students served | 26% of 250,000 by 2030", "300,000 units of credit applied, by college | Units of credit applied | 40% of at least 750,000 by 2030", "150,000 units of credit transcribed, by college | Units of credit transcribed | 20% of 750,000 by 2030"]), JSON.stringify(lead));
+  check("D ⭐ the three figures are the page's own, with the workplan's goals", same(lead, ["65,000 students served, by college | Students served | 26% of 250,000 by 2030", "300,000 units of credit applied, by college | Units of credit applied | 40% of at least 750,000 by 2030 4.6 per student", "150,000 units of credit transcribed, by college | Units of credit transcribed | 20% of 750,000 by 2030 2.3 per student"]), JSON.stringify(lead));
+  /* Sam, 2026-12-30: "show the average per student applied and transcribed units under the headline number along with what's there now" */
+  const averages = (q) => q.$$(".cfr-fig").map((f) => words(q.$(".cfr-under > .cfr-per", f)) || ""), asIs = Object.assign({}, p.w.CPL_DATA.kpis);
+  const withFigures = (k) => { Object.assign(p.w.CPL_DATA.kpis, asIs, k); p.$("[data-cfr-ahead]").click(); const year = averages(p).join(""); p.$("[data-cfr-ahead]").click(); return averages(p).concat(year); };
+  const NOW = withFigures({ cumulative_students: "64,991", eligible_units: "317,161", transcripted_units: "154,260" }), other = withFigures({ cumulative_students: "10,000", eligible_units: "123,456", transcripted_units: "10,400" });
+  check("D ⭐ the averages follow the figures above them: units over students served, to one decimal, and none under the students themselves", same(NOW, ["", "4.9 per student", "2.4 per student", ""]) && same(other, ["", "12.3 per student", "1.0 per student", ""]) && !/\d per student/.test(SOURCE), JSON.stringify([NOW, other]));
+  const NO = ["", "", "", ""], bare = [withFigures({ cumulative_students: "0" }), withFigures({ eligible_units: "0", transcripted_units: "0" }), withFigures({ transcripted_units: "3" })];
+  const gone = [withFigures({ cumulative_students: undefined }), withFigures({ cumulative_students: "TBA" })];
+  check("D ⭐ a zero or a missing count shows no average, never a zero or a dash", same(bare, [NO, NO, ["", "4.6 per student", "", ""]]) && same(gone, [["", "", ""], ["", "", ""]]) && !/NaN|Infinity/.test(p.$(".cfr-lead").textContent), JSON.stringify([bare, gone]));
+  Object.assign(p.w.CPL_DATA.kpis, asIs); withFigures({});
+  check("D on a phone the average stands at the end of the goal's line, and shows", /\.cfr-under\{display:flex;flex-wrap:wrap;justify-content:space-between/.test(phone) && /\.cfr-per\{position:static\}/.test(phone) && !/\.cfr-(?:per|under)\b[^{}]*\{[^}]*(?:display:none|visibility:hidden)/.test(css.replace(/[^{}]*\.cfr-still[^{}]*\{[^}]*\}/g, "")));
   const sizes = css.match(/\.cfr-big\{[^}]*font[^}]*\}/g) || [];
   check("D the three stand at one size: one class, no size of their own", p.$$(".cfr-fig .cfr-big").length === 3 && p.$$(".cfr-big,.cfr-big *").every((n) => !n.hasAttribute("style")) && sizes.length === 2 && !/cfr-fig:(?:nth|first|last)/.test(css), sizes.join(" "));
   p.$("[data-cfr-ahead]").click();
@@ -615,7 +673,7 @@ async function looks() {
   const s = await open({ data: thin, files: { "kb/status/front_week.json": Object.assign({}, WEEK, { since: null, moved: 0 }), "kpi_history.json": HISTORY.map((r) => { const q = Object.assign({}, r); delete q.transcribed_units; return q; }) } });
   const two = s.$$(".cfr-fig").map(lines);
   check("D ⭐ a figure the page does not have is left out, never zero", two.length === 2 && !/transcribed/i.test(two.join(" ")) && !s.$$(".cfr-table tbody th").some((t) => /transcribed|Statewide|Veteran/.test(t.textContent)) && !/statewide exhibits|Veteran Star colleges/.test(s.$(".cfr-also").textContent) && s.$$(".cfr-figs > div").length === 3, JSON.stringify(two) + words(s.$(".cfr-also")));
-  check("D with a goal missing, that figure stands alone and nothing offers a year", two[1] === "300,000 units of credit applied, by college | Units of credit applied" && !s.$("[data-cfr-ahead]"), two[1]);
+  check("D with a goal missing, that figure stands alone and nothing offers a year", two[1] === "300,000 units of credit applied, by college | Units of credit applied | 4.6 per student" && !s.$("[data-cfr-ahead]"), two[1]);
   check("E with no day a week back the section stays out", s.$(".cfr-week").hidden === true);
   s.close();
   const none = await open({ files: { "kb/status/front_week.json": null, "kpi_history.json": null, "cobi_front/ridges.json": null } });
