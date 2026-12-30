@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 749 (Dec 30, 08:55Z)
+
+- **Sierra's count of colleges is #5852** (draft, head `43bba8365ca8d974453130dc2110d03079d7e30d`, branch `claude/sierra-program-count-s880`, worktree `synth`, 5 files): the count is worked out in code from the search's rows, each college once in its best group, and stands as the block's last line. **For LVN the right number is 38, not 37** (Golden West holds only bridges; Chaffey *Nursing: Vocational* and Imperial Valley *Nursing - Vocational (V.N.)* are found by their code); welding at least 50 (cut by the limit), paramedic 33, dental hygiene 15. Its helper `a6b72e3fd9ff0b526` has not handed back yet. **Then:** read it, ready, COBIx (high risk), merge, the deploy with Sam's exact command from `/home/user`, the smoke run, one live LVN question read whole, one line to Sam (38, where I had said 37).
+
 ## NEWEST STATE, 748 (Dec 30, 08:49Z)
 
 - **Round 18 is live with its figures.** #5850 merged 08:44:13Z; display run 52714392664 wrote 48 of 48, errors 0 (the 15, Foothill 06103, and 32 programs that last night's exhibits changed). Read 08:49:00Z: 20,606 records, none without a display; Foothill 06103 shows 34.5 of 39.5 units; Sequoias *Paramedicine* (44493) 6 units and Feather River *Ecosystem Restoration and Applied Fire Management* (46533) 2 units here now; 13 of the 15 have none here and 12 of those hold credit to adopt (Feather River 17753 has neither).
