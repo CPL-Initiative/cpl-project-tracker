@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 791 (Dec 30, 12:30Z)
+
+- **Sierra's rows are open as #5860 (draft, head `4faec821ba` at the first look):** 1,000 rows, *California* and a county's name out of the program words, own programs before bridges, a bridge on its own line, the closest title first when the words settle no program, and the credential a question names picked right (189 of 189 rated titles, 105 before). Electrical counts 52 colleges, welding 62, paramedic 33, real estate 61, LVN 38. **Asked of its helper before it goes out:** keep *A+* as a word (a question that holds *A+* and *network security* must pick A+), and print the marked precedent line first (question 7c: Chaffey's NURVN 414 reaches her prompt, last of four lines, so the omission is the model's own).
+- **After the helper's report:** read the change, ready with `ready2.sh`, COBIx, merge, then Sam's exact deploy command from `/home/user`, the quick-test run, one live question read whole, one line to Sam.
+
 ## NEWEST STATE, 790 (Dec 30, 12:28Z)
 
 - **The comparison is in: 1,684 programs at 100 colleges gain 3,105 *Adopt* chips, 55 of them their first; none loses one, no credit figure moves, nothing changes under the college's own credit** (20,665 records built with and without the change). Most: San Diego Mesa 67 programs, Rio Hondo 53, San Diego City and Miramar 45 each, American River 41. Behind them: AP Statistics at 7 colleges for STAT C1000, AP Microeconomics at 14, AP United States History at 11, AP Psychology at 9.
