@@ -1,0 +1,824 @@
+{
+ "college": "Cosumnes River College",
+ "control_number": "14419",
+ "shape": "degree",
+ "title": "Kinesiology",
+ "award": "A.A. Degree",
+ "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=443",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 14,
+   "listed": 119,
+   "share": 0.118,
+   "missing": [
+    "ADAPT300",
+    "ADAPT332",
+    "ADAPT333",
+    "ADAPT336",
+    "ADAPT339",
+    "ADAPT495",
+    "ADAPT499",
+    "DANCE312",
+    "DANCE313",
+    "DANCE314",
+    "DANCE321",
+    "DANCE322",
+    "DANCE323",
+    "DANCE332",
+    "DANCE333",
+    "DANCE334",
+    "DANCE351",
+    "DANCE352",
+    "DANCE353",
+    "DANCE354",
+    "DANCE411",
+    "DANCE412",
+    "DANCE413",
+    "FITNS306",
+    "FITNS314",
+    "FITNS320",
+    "FITNS323",
+    "FITNS324",
+    "FITNS326",
+    "FITNS327",
+    "FITNS328",
+    "FITNS331",
+    "FITNS348",
+    "FITNS352",
+    "FITNS355",
+    "FITNS375",
+    "FITNS380",
+    "FITNS381",
+    "FITNS384",
+    "FITNS386",
+    "FITNS390",
+    "FITNS393",
+    "FITNS394",
+    "FITNS401",
+    "FITNS406",
+    "FITNS407",
+    "FITNS440",
+    "FITNS441",
+    "FITNS442",
+    "FITNS443",
+    "FITNS444",
+    "HEED350",
+    "PACT310",
+    "PACT311",
+    "PACT381",
+    "PACT390",
+    "PACT391",
+    "PACT393",
+    "PACT430",
+    "PACT431",
+    "SPORT300",
+    "SPORT301",
+    "SPORT303",
+    "SPORT311",
+    "SPORT312",
+    "SPORT313",
+    "SPORT314",
+    "SPORT316",
+    "SPORT317",
+    "SPORT318",
+    "SPORT350",
+    "SPORT351",
+    "SPORT352",
+    "SPORT355",
+    "SPORT357",
+    "SPORT358",
+    "SPORT365",
+    "SPORT366",
+    "SPORT368",
+    "SPORT375",
+    "SPORT376",
+    "SPORT377",
+    "SPORT380",
+    "SPORT385",
+    "SPORT386",
+    "SPORT403",
+    "SPORT405",
+    "SPORT406",
+    "SPORT407",
+    "SPORT495",
+    "TMACT300",
+    "TMACT301",
+    "TMACT302",
+    "TMACT303",
+    "TMACT304",
+    "TMACT320",
+    "TMACT321",
+    "TMACT322",
+    "TMACT323",
+    "TMACT330",
+    "TMACT331",
+    "TMACT333",
+    "TMACT335",
+    "TMACT495",
+    "TMACT499"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "KINES304",
+    "RECR320"
+   ],
+   "flagged": [
+    "KINES304",
+    "RECR320"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    26.0,
+    26.0
+   ],
+   "stated": [
+    26.0,
+    26.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 4,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.A. in Kinesiology",
+   "measure": "units",
+   "total_units": {
+    "min": 26,
+    "max": 26
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Local General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "List various occupations in the field of Kinesiology.",
+    "Examine and evaluate physical activities and their relationship to wellness and fitness.",
+    "Construct a philosophy for physical activity and its importance in our society.",
+    "Evaluate current theories, philosophies and trends in kinesiology.",
+    "Summarize the educational requirements for employment for various occupations within the field of kinesiology.",
+    "Identify fitness concepts and apply them to fitness programs."
+   ],
+   "careers": [
+    "Personal training",
+    "health education",
+    "coaching",
+    "employment at fitness clubs"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Degree Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "KINES 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 305",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHEM 400",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "HEED 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "A minimum of 12 units from the following",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "STAT C1000E",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NUTRI 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHYS 350",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINES 301",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINES 308",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINES 416",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINES 304",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINES 460",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL C1001L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINES 455",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "RECR 320",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Electives: A minimum of 3 units from the following: Any activity class under these top codes: ADAPT, FITNS, PACT, TMACT, and SPORT.",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "PACT 310",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PACT 393",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PACT 431",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PACT 430",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 394",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 393",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 386",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 443",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 328",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 384",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 348",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 323",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 301",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 302",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 303",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 304",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 300",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 331",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 333",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 321",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 381",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 411",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 412",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 413",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 406",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 441",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 323",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 322",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 321",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 354",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 353",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 352",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 351",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 312",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 313",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 314",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 330",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 332",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 333",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "DANCE 334",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 386",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 406",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 301",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 351",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 313",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "HEED 350",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 444",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 442",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 320",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 324",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 380",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 390",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 352",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 331",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 355",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 326",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 407",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 401",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 440",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 306",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 327",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 375",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "FITNS 314",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADAPT333",
+    "why": "an activity class; the section names these by prefix alone: 'Any activity class under these top codes: ADAPT, FITNS, PACT, TMACT, and SPORT.'"
+   },
+   {
+    "code": "ADAPT 499",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADAPT 339",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADAPT 336",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADAPT 300",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADAPT 495",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADAPT 332",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 375",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 376",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 385",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 357",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 352",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 312",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 311",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 368",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 300",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 407",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 355",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 350",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 495",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 316",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 358",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 314",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 318",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 366",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 317",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 403",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 405",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 303",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 365",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 377",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "SPORT 380",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 322",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 335",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 323",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 320",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 499",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "TMACT 495",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PACT 311",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PACT 390",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PACT 381",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "PACT 391",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "The list of 12 units prints 'and' before BIOL C1001L Introduction to Biology Lab (1), under BIOL C1001 Introduction to Biology (3).",
+   "The section asks for 'sufficient electives for a total of at least 60 units' and prints no figure for general education."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_19",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=443",
+  "retrieved": "2026-12-29 22:43-22:56 PT",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'A.A. in Kinesiology'; the state lists 120 courses, most of them activity classes, which the section names by their prefixes alone",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-19-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52696876345, 52699690566, 52701116896, 52701527566, 52702033382, 52702331237",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "997122bfb601dbd8cafdf62dfd5bd3a0ceb98534c65de861f9d4907a8ceabf31",
+  "parser_notes": [
+   "the program's own section, PDF pp.443-444; 3 lists"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (120 listed)"
+ }
+}

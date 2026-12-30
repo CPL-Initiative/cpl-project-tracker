@@ -1,0 +1,787 @@
+{
+ "college": "Mission College",
+ "control_number": "18070",
+ "shape": "degree",
+ "title": "Liberal Arts: Science, Mathematics and Quantitative Reasoning",
+ "award": "A.A. Degree",
+ "source_url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-science-mathematics-and-quantitative-reasoning-aa-2025fa",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 70,
+   "codes": [
+    "ANT1",
+    "ANT1L",
+    "AST1",
+    "AST3",
+    "AST3H",
+    "AST4",
+    "BIO10",
+    "BIO10L",
+    "BIO11",
+    "BIO12",
+    "BIO12H",
+    "BIO14",
+    "BIO14H",
+    "BIO16",
+    "BIO17",
+    "BIO17H",
+    "BIO18",
+    "BIO18H",
+    "BIO19",
+    "BIO19H",
+    "BIO1A",
+    "BIO1AH",
+    "BIO1B",
+    "BIO1BH",
+    "BIO25",
+    "BIO25H",
+    "BIO30",
+    "BIO30L",
+    "BIO4",
+    "BIO47",
+    "BIO48",
+    "BIO48H",
+    "CHM12A",
+    "CHM12AH",
+    "CHM12B",
+    "CHM12BH",
+    "CHM1A",
+    "CHM1AH",
+    "CHM1B",
+    "CHM1BH",
+    "CHM2",
+    "CHM2L",
+    "CHM30A",
+    "CHM60",
+    "GEO1",
+    "GEO1L",
+    "MAT0G",
+    "MAT1",
+    "MAT11",
+    "MAT12",
+    "MAT1X",
+    "MAT2",
+    "MAT3",
+    "MAT3A",
+    "MAT3AH",
+    "MAT3B",
+    "MAT4A",
+    "MAT4B",
+    "MAT4C",
+    "PHY10",
+    "PHY2A",
+    "PHY2B",
+    "PHY3",
+    "PHY4A",
+    "PHY4B",
+    "PHY4C",
+    "SOC16",
+    "STATC1000",
+    "STATC1000E",
+    "STATC1000H"
+   ],
+   "flagged": [
+    "ANT1",
+    "ANT1L",
+    "AST1",
+    "AST3",
+    "AST3H",
+    "AST4",
+    "BIO10",
+    "BIO10L",
+    "BIO11",
+    "BIO12",
+    "BIO12H",
+    "BIO14",
+    "BIO14H",
+    "BIO16",
+    "BIO17",
+    "BIO17H",
+    "BIO18",
+    "BIO18H",
+    "BIO19",
+    "BIO19H",
+    "BIO1A",
+    "BIO1AH",
+    "BIO1B",
+    "BIO1BH",
+    "BIO25",
+    "BIO25H",
+    "BIO30",
+    "BIO30L",
+    "BIO4",
+    "BIO47",
+    "BIO48",
+    "BIO48H",
+    "CHM12A",
+    "CHM12AH",
+    "CHM12B",
+    "CHM12BH",
+    "CHM1A",
+    "CHM1AH",
+    "CHM1B",
+    "CHM1BH",
+    "CHM2",
+    "CHM2L",
+    "CHM30A",
+    "CHM60",
+    "GEO1",
+    "GEO1L",
+    "MAT0G",
+    "MAT1",
+    "MAT11",
+    "MAT12",
+    "MAT1X",
+    "MAT2",
+    "MAT3",
+    "MAT3A",
+    "MAT3AH",
+    "MAT3B",
+    "MAT4A",
+    "MAT4B",
+    "MAT4C",
+    "PHY10",
+    "PHY2A",
+    "PHY2B",
+    "PHY3",
+    "PHY4A",
+    "PHY4B",
+    "PHY4C",
+    "SOC16",
+    "STATC1000",
+    "STATC1000E",
+    "STATC1000H"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    20.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "meets": true
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts: Science, Mathematics and Quantitative Reasoning AA",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "AA/AS General Education or Cal-GETC Breadth",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate an ability to think logically and critically in solving problems.",
+    "Demonstrate an understanding of experimental methodology, testing of hypothesis, the power of systematic questioning, and influence of the scientific method in society."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Core Requirements: Select a minimum of 18 units from Cal-GETC Area 2 and Cal-GETC Area 5. Include courses from at least two different disciplines. See Catalog for approved Cal-GETC Area 2 and Area 5 courses",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 20
+    },
+    "courses": [
+     {
+      "code": "MAT 000G",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 001X",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 002",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 003",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 003A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MAT 003AH",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 003B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 004A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 004B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 004C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 011",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT 012",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "STAT C1000H",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000E",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 016",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AST 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AST 003",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AST 003H",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AST 004",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM 001A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHM 001AH",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM 001B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHM 001BH",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM 012A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHM 012AH",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM 012B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHM 012BH",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM 030A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM 060",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEO 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY 002A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY 002B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY 004A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY 004B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY 004C",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY 010",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANT 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 001A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 001AH",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 001B",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 001BH",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 004",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 011",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 012H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 014",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 014H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 016",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 017",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 017H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 018",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 018H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 019",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 019H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 025",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 025H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 030",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 047",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 048",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIO 048H",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANT 001L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 010L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 030L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM 002L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEO 001L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints no list of courses. It sends the student to the catalog for the courses of Cal-GETC Area 2 and Area 5, and the courses here are those the catalog's Cal-GETC page prints there.",
+   "The catalog's Cal-GETC page says of its courses: 'All courses are three (3) units unless otherwise noted.' A figure in brackets beside a course is its own.",
+   "It prints no figure beside the five laboratories of 5C. Each has 1 unit here, as its own entry in the same catalog prints (PDF pages 176, 197, 202, 218, 282).",
+   "The page asks for 'Completion of 60 semester units.' in all."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_19",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-science-mathematics-and-quantitative-reasoning-aa-2025fa",
+  "retrieved": "2026-12-29 22:43-22:56 PT",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is 'Liberal Arts: Science, Mathematics and Quantitative Reasoning AA', the state's title and award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-19-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52696876345, 52699690566, 52701116896, 52701527566, 52702033382, 52702331237",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "f5faf64a9c69d0a8cd5409bb163c1901dfeb5201714ee72575ac63d419539675",
+  "parser_notes": [
+   "the program's own page: 1 list, 70 course rows, 2 outcomes"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

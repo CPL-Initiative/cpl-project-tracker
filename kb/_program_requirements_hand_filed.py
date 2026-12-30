@@ -122,6 +122,10 @@ River and College of the Sequoias that had no record and that their 2026-27 cata
 Crafton Hills print none of their ten. Two programs that MiraCosta's catalog prints stand beside the batch, since the loader leaves
 them out. All 50 carry their verdict in kb/reference/programs/catalog_check_round_s880t_2026-12-30.json, and
 tests/missing_records_s880t_test.py reads the records again, word for word.
+THE BATCH MISSING_19 (S880, the same ask at five more colleges). It holds the programs of Cosumnes River, Long Beach City, Mission,
+Norco and San Diego Miramar (9 each) that had no record and that their 2026-27 catalogs print; Long Beach City's 11314 holds the
+record another batch filed. All 45 carry their verdict in kb/reference/programs/catalog_check_round_s880u_2026-12-30.json, and
+tests/missing_records_s880u_test.py reads the records again, word for word.
 
 THE BATCH MISSING_20 (S880, the same ask at six more colleges). It holds the programs of Chaffey (10), Coastline, Lake Tahoe and
 Lassen (8 each) and Bakersfield (7) that had no record and that their 2026-27 catalogs print. Berkeley City's catalog prints none of
@@ -224,6 +228,9 @@ MISSING_17 = "hand_filed_20261230_missing_17"
 # The ones of MiraCosta's, Feather River's and College of the Sequoias's 10 missing programs each whose current catalog prints them; the
 # catalogs of East Los Angeles and Crafton Hills print none of their 10 (S880).
 MISSING_18 = "hand_filed_20261230_missing_18"
+# The ones of Cosumnes River's, Long Beach City's, Mission's, Norco's and San Diego Miramar's 9 missing programs each whose current
+# catalog prints them (S880).
+MISSING_19 = "hand_filed_20261230_missing_19"
 # The ones of Chaffey's 10 missing programs, Coastline's, Lake Tahoe's and Lassen's 8 each, and Bakersfield's 7 whose current catalog
 # prints them; Berkeley City's prints none of its 7 (S880).
 MISSING_20 = "hand_filed_20261230_missing_20"

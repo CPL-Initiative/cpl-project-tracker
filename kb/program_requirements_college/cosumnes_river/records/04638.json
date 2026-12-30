@@ -1,0 +1,162 @@
+{
+ "college": "Cosumnes River College",
+ "control_number": "04638",
+ "shape": "degree",
+ "title": "Social Science",
+ "award": "A.A. Degree",
+ "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=579",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.A. in Social Science",
+   "measure": "units",
+   "total_units": {
+    "min": 21,
+    "max": 21
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "local CRC General Education Requirement",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Identify and comprehend an individual's relationship to structures in the larger society.",
+    "Apply effective critical thinking skills to interpret sociological phenomena.",
+    "Assess the significance of important social movements in American society.",
+    "Define and identify various theoretical perspectives across the discipline of Sociology.",
+    "Comprehend how social practices facilitate the functioning of social structures as they are responsible for maintaining the society as a whole.",
+    "Analyze, interpret, and critically think about sociological ascriptions to race, gender, ethnicity, class, sexual orientation, political affiliation, and other sociological concepts."
+   ],
+   "careers": [
+    "Instructor",
+    "Social Worker",
+    "Researcher",
+    "Criminal Justice",
+    "Social Services",
+    "Business and Corporate employment"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "A minimum of 21 units from the following: Twenty-one (21) units must be completed in at least three different subject areas from those listed: Anthropology, Economics, Geography 310, History, Political Science, Philosophy 360, Psychology, Social Science, Sociology.",
+    "rule": "choose_units",
+    "minimum": 21,
+    "option_group": null,
+    "stated": {
+     "min": 21,
+     "max": 21
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The section names subjects and no course by its code, so the name of the list holds the words of the page. In two of them it gives a number, 'Geography 310' and 'Philosophy 360'.",
+   "The section asks for 'sufficient electives to meet a 60-unit total' and prints no figure for general education."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_19",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=579",
+  "retrieved": "2026-12-29 22:43-22:56 PT",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'A.A. in Social Science'; it names subjects and no course by its code, and the state lists none",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "current_catalog_prints_totals_only"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-19-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52696876345, 52699690566, 52701116896, 52701527566, 52702033382, 52702331237",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "562d40b8c0a72d17dc5d4fd935fbcaebd2913642aac691be17d4522564090388",
+  "parser_notes": [
+   "the program's own section, PDF pp.579-580; one list"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

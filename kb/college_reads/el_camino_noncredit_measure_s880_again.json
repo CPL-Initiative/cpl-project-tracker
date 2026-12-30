@@ -1,0 +1,26 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): one noncredit record of El Camino College (45307) states its total in units. The first read (run 52696876345) did not reach its page: the page loaded itself again while the reader read it. No refusal was printed. This read asks for the same page once more. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "measure": "What the figure beside the program's total and its courses is: hours or units, in the page's own words."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "http_hosts": {
+  "catalog.elcamino.edu": "the registry's catalog address is http://catalog.elcamino.edu/, and the harvest's capture reads every program page at that address, so each filed source and record carries it; this read asks for the same page as filed"
+ },
+ "pages": [
+  {
+   "answers": [
+    "measure"
+   ],
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3750&print",
+   "why": "45307",
+   "capture_view": true
+  }
+ ]
+}
