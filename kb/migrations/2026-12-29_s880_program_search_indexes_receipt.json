@@ -1,0 +1,203 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-29_s880_program_search_indexes.sql: Sierra's program search reads four indexes and returns the rows it returned before.",
+ "migration": "kb/migrations/2026-12-29_s880_program_search_indexes.sql",
+ "rollback": "kb/migrations/2026-12-29_s880_program_search_indexes_rollback.sql",
+ "function": "public.search_college_programs(text[], text, integer, numeric, real, text, text)",
+ "table": "public.coci_college_programs",
+ "test": "tests/sierra_program_search_indexes.test.js",
+ "decided_at": "2026-12-29",
+ "read_at": "2026-12-30 03:33Z",
+ "table_rows_when_read": 22335,
+ "live_before": "35 calls at 2,260 ms on average from the restart of 2026-12-30 00:24Z to 03:31Z (pg_stat_statements)",
+ "function_md5": {
+  "before": "28516b079c2deec32f8e60fd962e91d5",
+  "after": "a28738ab0bc7787c9ee7f759ecbe8696"
+ },
+ "proven_on": "A private PostgreSQL 16 holding the live rows as read, on a machine that others were using. It sorts text by ICU en-US: under that rule the old function gives the order live gave on October 30 on all 13 recorded lists, under glibc's en_US on 8. No step of the proof reached the live database.",
+ "same_rows": {
+  "calls": 1116,
+  "words_from": "the smoke test's questions, 60 typical questions and every family of TOPIC_SYNONYMS, through Sierra's own word extraction; acronyms, phrases, words most programs share, words nothing holds, empty and null lists, a word given twice, 30 to 100 words, random words of the catalog",
+  "with_a_college": 388,
+  "with_a_county_or_region": 270,
+  "plans": "each call under custom, generic and automatic plans, the same result in all three",
+  "row_for_row": 922,
+  "tied": 194,
+  "different": 0,
+  "tied_means": "Rows equal on every sort key (anchor, rank, college, title), such as a degree and a certificate of one title, came in another order: 181 calls. In 13 of the tied calls the limit falls inside such a group and each function kept its own of them. They have no fixed order in the old function either.",
+  "old_against_itself": {
+   "what": "the old function on the database with the four indexes, against itself without them",
+   "row_for_row": 964,
+   "tied": 152,
+   "different": 0
+  },
+  "whole_match": "Without a limit, all 1116 calls match the same programs with the same rank to the last digit: 716,184 rows.",
+  "word_counts": "The two counts of each of the 963 words are the same (249 phrases, 126 as typed, 588 by stem).",
+  "under_other_sort_rules": {
+   "glibc en_US.UTF-8": {
+    "row_for_row": 919,
+    "tied": 197,
+    "different": 0
+   },
+   "by byte, C.UTF-8": {
+    "row_for_row": 920,
+    "tied": 196,
+    "different": 0
+   }
+  },
+  "against_october": "kb/receipts/search_college_programs_no_copy_2026-10-30_s521.sql holds the fingerprints of 13 lists read live. Old and new give the order of all 13. Their every-column fingerprint agrees on 3. The program rows are, row for row, what chatbox/build_coci_offerings.py makes of the committed export, neither changed for programs since October 2, which points to the columns joined from other tables (region, county, landing page)"
+ },
+ "broken_on_purpose": {
+  "the code surface left out of the match": "577 calls reported",
+  "the phrase arm dropped from the counts": "139 calls reported",
+  "the all-words-common rule dropped": "55 calls reported",
+  "the as-typed title vector left out of the match": "179 calls reported",
+  "the rank of the code vectors left out": "430 calls reported"
+ },
+ "times_ms": {
+  "what": "ten typical calls, nine runs each in three rounds: the median of each round, then the middle one",
+  "before_mean": 153.3,
+  "after_mean": 26.9,
+  "while_others_used_the_machine": {
+   "before_mean": 214.4,
+   "after_mean": 34.5
+  },
+  "calls": [
+   {
+    "question": "How do I become an LVN?",
+    "words": 3,
+    "rows": 117,
+    "before": 38.8,
+    "after": 3.1
+   },
+   {
+    "question": "which colleges teach welding",
+    "words": 6,
+    "rows": 150,
+    "before": 76.3,
+    "after": 4.4
+   },
+   {
+    "question": "I have an EMT certification. Can I get college credit for it?",
+    "words": 5,
+    "rows": 150,
+    "before": 105.2,
+    "after": 34.7
+   },
+   {
+    "question": "I have a CNA certificate and I want to go to a college in Orange County. What CNA courses ",
+    "words": 8,
+    "rows": 150,
+    "before": 91.8,
+    "after": 6.2
+   },
+   {
+    "question": "Does Saddleback College offer firefighter CPL?",
+    "words": 12,
+    "rows": 150,
+    "before": 150.0,
+    "after": 11.3
+   },
+   {
+    "question": "I have a real estate license, where can I get a degree in real estate?",
+    "words": 4,
+    "rows": 150,
+    "before": 61.2,
+    "after": 4.7
+   },
+   {
+    "question": "automotive technician programs near me",
+    "words": 8,
+    "rows": 150,
+    "before": 161.3,
+    "after": 42.1
+   },
+   {
+    "question": "I am a police officer and want an administration of justice degree",
+    "words": 10,
+    "rows": 150,
+    "before": 193.2,
+    "after": 57.6
+   },
+   {
+    "question": "A Boys & Girls Club near San Pedro offers NCCER carpentry, electrician, plumbing, welding ",
+    "words": 35,
+    "rows": 150,
+    "before": 588.7,
+    "after": 102.4
+   },
+   {
+    "question": "What courses are in the Welding program at El Camino College?",
+    "words": 7,
+    "college": "El Camino College",
+    "rows": 3,
+    "before": 66.8,
+    "after": 2.1
+   }
+  ]
+ },
+ "plans": {
+  "what": "1, 3, 10, 35, 60 and 100 words, with and without a college, generic and custom plans",
+  "full_reads_of_the_table_in_the_counts_or_the_match": 0,
+  "indexes_used": 4,
+  "temporary_files": false,
+  "also_held": "with SSD costs, no compilation, 1 and 4 MB of work_mem, a small cache, and no statistics on the table"
+ },
+ "index_size_kb": {
+  "coci_college_programs_title_english_fts": 408,
+  "coci_college_programs_title_simple_fts": 472,
+  "coci_college_programs_code_english_fts": 360,
+  "coci_college_programs_code_simple_fts": 400
+ },
+ "loader": {
+  "what": "coci_programs_replace in chunks of 1,000 rows, as chatbox/sync_coci_offerings.py sends them; four whole loads each",
+  "without_the_four": {
+   "chunk_ms": 30.5,
+   "slowest_chunk_ms": 47,
+   "whole_load_ms": 744,
+   "lvn_search_right_after_ms": 48.8,
+   "lvn_search_after_vacuum_ms": 45.5
+  },
+  "with_them": {
+   "chunk_ms": 34.2,
+   "slowest_chunk_ms": 74,
+   "whole_load_ms": 888,
+   "lvn_search_right_after_ms": 24.4,
+   "lvn_search_after_vacuum_ms": 5.1
+  },
+  "with_them_fastupdate_off": {
+   "chunk_ms": 105.7,
+   "slowest_chunk_ms": 158,
+   "whole_load_ms": 2454,
+   "lvn_search_right_after_ms": 6.9,
+   "lvn_search_after_vacuum_ms": 3.5
+  }
+ },
+ "twice_then_undone": "Through scripts/supabase_migrate.py's own transaction: the migration twice, then its undo twice. The undo gave back the function's text, its grants, the list of indexes and every row exactly.",
+ "applied": null,
+ "after_the_apply": {
+  "sql": "select jsonb_build_object( 'indexes', (select jsonb_object_agg(indexname, indexdef) from pg_indexes where schemaname = 'public' and tablename = 'coci_college_programs' and indexname ~ '^coci_college_programs_(title|code)_(english|simple)_fts$'), 'all_valid', (select bool_and(i.indisvalid) from pg_index i join pg_class c on c.oid = i.indexrelid where c.relname ~ '^coci_college_programs_(title|code)_(english|simple)_fts$'), 'function_md5', (select string_agg(md5(prosrc), ', ') from pg_proc where proname = 'search_college_programs'), 'may_run', (select jsonb_object_agg(r, has_function_privilege(r, 'public.search_college_programs(text[], text, integer, numeric, real, text, text)', 'execute')) from unnest(array['anon', 'authenticated', 'service_role']) r), 'lvn_rows', (select count(*) from public.search_college_programs(array['lvn', 'practical nursing', 'vocational nursing'])))",
+  "expect": {
+   "indexes": {
+    "coci_college_programs_code_simple_fts": "CREATE INDEX coci_college_programs_code_simple_fts ON public.coci_college_programs USING gin (tsv_code_simple)",
+    "coci_college_programs_code_english_fts": "CREATE INDEX coci_college_programs_code_english_fts ON public.coci_college_programs USING gin (tsv_code_en)",
+    "coci_college_programs_title_simple_fts": "CREATE INDEX coci_college_programs_title_simple_fts ON public.coci_college_programs USING gin (tsv_title_simple)",
+    "coci_college_programs_title_english_fts": "CREATE INDEX coci_college_programs_title_english_fts ON public.coci_college_programs USING gin (tsv_title_en)"
+   },
+   "may_run": {
+    "anon": true,
+    "service_role": true,
+    "authenticated": true
+   },
+   "lvn_rows": 117,
+   "all_valid": true,
+   "function_md5": "a28738ab0bc7787c9ee7f759ecbe8696"
+  },
+  "then": "Read the 13 fingerprints of kb/receipts/search_college_programs_no_copy_2026-10-30_s521.sql before the apply and after it: md5_keyseq stays the same on all 13. A same-named index with another definition would be skipped without an error, so the definitions are part of the read."
+ },
+ "not_checked": [
+  "any time on the live database",
+  "the live server's version and settings",
+  "a real run of the loader against the live table",
+  "how long autovacuum takes there to empty the pending lists after a load"
+ ]
+}
