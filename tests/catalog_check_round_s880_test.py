@@ -25,6 +25,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       each), and Cuesta (18); the words of its records: tests/missing_records_s880l_test.py
   kb/reference/programs/catalog_check_round_s880m_2026-12-29.json   Los Angeles Pierce (21), West Los Angeles (17), Los Angeles
       Harbor (14) and Imperial Valley (18); the words of its records: tests/missing_records_s880m_test.py
+  kb/reference/programs/catalog_check_round_s880q_2026-12-29.json   Cerritos and Allan Hancock (16 each), Riverside City and Irvine
+      Valley (15 each); the words of its records: tests/missing_records_s880q_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -116,6 +118,10 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "west_los_angeles": re.compile(r"\(PDF pp?\.\d"),
     "los_angeles_harbor": re.compile(r"\((?:addendum )?PDF pp?\.\d"),
     "imperial_valley": re.compile(r"list of \d+ (?:associate degrees|certificates)|five lists of programs"),
+    "cerritos": re.compile(r"lists? of (?:programs, )?\d+ (?:degrees and certificates|noncredit programs)"),
+    "allan_hancock": re.compile(r"list of \d+ programs"),
+    "riverside_city": re.compile(r"index of \d+ programs"),
+    "irvine_valley": re.compile(r"list of \d+ programs"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -302,6 +308,10 @@ PINS = {
         "colleges": {"Los Angeles Pierce College": 21, "West Los Angeles College": 17, "Los Angeles Harbor College": 14, "Imperial Valley College": 18},
         "answers": {"a": 43, "b": 2, "c": 25}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_13, "records": 43, "public": 38,
         "replaced": [("los_angeles_pierce", "45035")]},
+    "catalog_check_round_s880q_2026-12-29.json": {
+        "colleges": {"Cerritos College": 16, "Allan Hancock College": 16, "Riverside City College": 15, "Irvine Valley College": 15},
+        "answers": {"a": 36, "b": 4, "c": 22}, "freed": ["10151"], "own_gap": [], "renames": [], "batch": HF.MISSING_15,
+        "records": 36, "public": 28, "replaced": [("allan_hancock", "42208"), ("allan_hancock", "42210")]},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))

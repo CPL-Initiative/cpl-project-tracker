@@ -1,0 +1,257 @@
+{
+ "college": "Irvine Valley College",
+ "control_number": "20847",
+ "shape": "certificate",
+ "title": "Infant/Toddler",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 11,
+   "codes": [
+    "HD105",
+    "HD120",
+    "HD131",
+    "HD145",
+    "HD15",
+    "HD150",
+    "HD168C",
+    "HD4",
+    "HD7",
+    "PSYC7",
+    "SOCI15"
+   ],
+   "flagged": [
+    "HD105",
+    "HD120",
+    "HD131",
+    "HD145",
+    "HD15",
+    "HD150",
+    "HD168C",
+    "HD4",
+    "HD7",
+    "PSYC7",
+    "SOCI15"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 7,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Child Development - Infant/Toddler - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": [
+    "teachers",
+    "aides",
+    "preschool directors",
+    "elementary school teachers",
+    "resource specialists",
+    "consultants",
+    "related human service fields"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Complete the following courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 27,
+     "max": 27
+    },
+    "courses": [
+     {
+      "code": "HD 7",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 7",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 15",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SOCI 15",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 145",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HD 168C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog prints the program as a branch of Child Development: 'Child Development - Infant/Toddler - Certificate of Achievement'.",
+   "A course printed 'same as' another stands as one row, the other code beside it.",
+   "The entry prints no outcomes.",
+   "The catalog marks HD 120 and HD 150 'Archive' and prints them among the required courses."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467",
+  "retrieved": "2026-12-29 14:29-14:34 PT",
+  "match_confidence": 95,
+  "match_why": "the catalog prints the state's title as a branch of Child Development, 'Child Development - Infant/Toddler - Certificate of Achievement'; same award (Certificate of Achievement); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563, 52637631337",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "fc3f929e29e6495e2a81d062af290d5d27fcd825ac79a26ec91406da456a485f",
+  "parser_notes": [
+   "1 list, 9 course rows, page 51467"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

@@ -1,0 +1,2764 @@
+{
+ "round": "catalog-check-s880q-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Cerritos College (16), Allan Hancock College (16), Riverside City College (15) and Irvine Valley College (15) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Cerritos College prints one Liberal Arts and Sciences page with two areas of emphasis, a record each. The state lists 02229 and 09930 as A.A. degrees and the catalog prints them as A.S. degrees, so both are close matches. The Cal-GETC certificate and the two areas of emphasis print no learning outcomes. Allan Hancock College's two upper viticulture certificates held empty records, read from another program's page in November; each now holds its own entry. Barbering prints in the current catalog, so the letter an earlier round gave it comes off, and so does the letter of the early childhood program director degree, which loads as a close match. Riverside City College prints its eight baking certificates in the current catalog, four for credit and four in hours, so the letters an earlier round gave them come off; Mathematics Readiness too. Its catalog marks many of their courses as historical, its own word, and the records keep that in a note. Irvine Valley College prints its infant and toddler program and its school-age program as branches of Child Development, so their four numbers load as close matches. The state lists four of its transfer degrees twice, and the second listing of each is set aside as a duplicate, for the first holds the record of the one page the catalog prints.",
+ "colleges": {
+  "Cerritos College": {
+   "slug": "cerritos",
+   "programs": 16,
+   "catalog": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+   "index_read": "the catalog's list of 309 degrees and certificates and its list of 16 noncredit programs, the pages of the eight programs printed here, the graduation requirements, the Cal-GETC page and the addendum"
+  },
+  "Allan Hancock College": {
+   "slug": "allan_hancock",
+   "programs": 16,
+   "catalog": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "index_read": "the college's list of catalogs, which names one, 'Catalog 2026-27'; that catalog's list of 274 programs; the entries of the eight programs printed here; its pages on graduation and transfer, which print the general education patterns; and its addendum"
+  },
+  "Riverside City College": {
+   "slug": "riverside_city",
+   "programs": 15,
+   "catalog": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852",
+   "index_read": "the college's catalogs, of which 'Riverside City College 2026-2027' is the current one; that catalog's index of 230 programs; the entries of the thirteen programs printed here; and its section on graduation and transfer requirements"
+  },
+  "Irvine Valley College": {
+   "slug": "irvine_valley",
+   "programs": 15,
+   "catalog": "https://irvine.curriqunet.com/Catalog/iq/48959/48959/49229",
+   "index_read": "the college's list of catalogs, which names one, 'Irvine 2026 - 2027 (September Addendum)'; that catalog's index of 205 degrees and certificates; the entries of the six programs printed there; its graduation requirements with the page of the Cal-GETC pattern and the chart that page links; its list of 72 course subjects with their codes; and its page of additions, revisions and deletions"
+  }
+ },
+ "reads": [
+  {
+   "run": "52621629279",
+   "plan": "kb/college_reads/cerritos_missing_programs_s880.json",
+   "college": "Cerritos College",
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+   "sha256": "a82328ea0801419a",
+   "pages": 14,
+   "how": "14 pages of the college's 2026-2027 online catalog: its two lists of programs, eight program pages, the graduation and Cal-GETC pages, the addendum, and two pages opened for the outcomes question."
+  },
+  {
+   "run": "52621629279",
+   "plan": "kb/college_reads/allan_hancock_missing_programs_s880.json",
+   "college": "Allan Hancock College",
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "sha256": "55f0ed056fd9a90f",
+   "pages": 21,
+   "how": "21 pages: the list of catalogs, the 2026-2027 catalog's sections and its list of 274 programs, and thirteen program entries, seven of them of the programs here or of the certificate one of them asks for."
+  },
+  {
+   "run": "52625900573",
+   "plan": "kb/college_reads/allan_hancock_missing_programs_s880b.json",
+   "college": "Allan Hancock College",
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31593",
+   "sha256": "108360b4a3308a14",
+   "pages": 5,
+   "how": "5 pages: the entries of Barbering and of the early childhood program director degree, and the section on transfer."
+  },
+  {
+   "run": "52627643162",
+   "plan": "kb/college_reads/allan_hancock_missing_programs_s880c.json",
+   "college": "Allan Hancock College",
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28549/28549/28549",
+   "sha256": "83090d468002cbbf",
+   "pages": 4,
+   "how": "4 pages: graduation requirements with the pages it joins, the names of the pages under two sections, and the addendum."
+  },
+  {
+   "run": "52629199470",
+   "plan": "kb/college_reads/allan_hancock_missing_programs_s880d.json",
+   "college": "Allan Hancock College",
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28550/28847/31389",
+   "sha256": "686320c3eb2fb1b8",
+   "pages": 4,
+   "how": "4 pages: the three pages that print the Cal-GETC pattern with its courses, one of them twice."
+  },
+  {
+   "run": "52621629279",
+   "plan": "kb/college_reads/riverside_city_missing_programs_s880.json",
+   "college": "Riverside City College",
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+   "sha256": "fe885d727863ba73",
+   "pages": 14,
+   "how": "14 pages: the list of catalogs, the 2026-2027 catalog's sections and its index of 230 programs, and six program entries, one of them a program here (40337)."
+  },
+  {
+   "run": "52625900573",
+   "plan": "kb/college_reads/riverside_city_missing_programs_s880b.json",
+   "college": "Riverside City College",
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5844/5844/5844",
+   "sha256": "a8d21d3d540927c4",
+   "pages": 14,
+   "how": "14 pages: the entries of twelve programs the index names, and the section on graduation and transfer requirements with its four pages."
+  },
+  {
+   "run": "52621629279",
+   "plan": "kb/college_reads/irvine_valley_missing_programs_s880.json",
+   "college": "Irvine Valley College",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51417",
+   "sha256": "1d3ccc8c58ab2ec9",
+   "pages": 10,
+   "how": "10 pages: the list of catalogs, the 2026-2027 catalog's sections and the groups of its program section, and two program entries, one of them the English degree for transfer (32814)."
+  },
+  {
+   "run": "52625900573",
+   "plan": "kb/college_reads/irvine_valley_missing_programs_s880b.json",
+   "college": "Irvine Valley College",
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+   "sha256": "90fd986fdf62df26",
+   "pages": 8,
+   "how": "8 pages: the catalog's index of 205 degrees and certificates, the names of the pages in its other sections, and its section on transfer."
+  },
+  {
+   "run": "52627643162",
+   "plan": "kb/college_reads/irvine_valley_missing_programs_s880c.json",
+   "college": "Irvine Valley College",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+   "sha256": "6278e0ad782e9b86",
+   "pages": 9,
+   "how": "9 pages: the entries of the six programs the index names, graduation requirements with the four pages it joins, the names of the pages under it, and the additions, revisions and deletions."
+  },
+  {
+   "run": "52629199470",
+   "plan": "kb/college_reads/irvine_valley_missing_programs_s880d.json",
+   "college": "Irvine Valley College",
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48963/49077/49089",
+   "sha256": "43bdaf6047645990",
+   "pages": 2,
+   "how": "2 pages: the catalog's page of the Cal-GETC pattern, as text and as a reader sees it, for the address of its chart."
+  },
+  {
+   "run": "52630276712",
+   "plan": "kb/college_reads/irvine_valley_missing_programs_s880e.json",
+   "college": "Irvine Valley College",
+   "url": "https://www.ivc.edu/sites/default/files/pvt/curriqunet/26/cal-getc-2026-2027-main.pdf",
+   "sha256": "b8f26e3834a892a3",
+   "pages": 3,
+   "how": "3 pages: the page of the college's own general education, which sends the student to two charts, and the first page of the Cal-GETC chart."
+  },
+  {
+   "run": "52630694563",
+   "plan": "kb/college_reads/irvine_valley_missing_programs_s880f.json",
+   "college": "Irvine Valley College",
+   "url": "https://www.ivc.edu/sites/default/files/pvt/curriqunet/26/cal-getc-2026-2027-main.pdf",
+   "sha256": "b8f26e3834a892a3",
+   "pages": 1,
+   "how": "1 page: both pages of the 2026-2027 Cal-GETC chart, areas 1 to 6."
+  },
+  {
+   "run": "52637631337",
+   "plan": "kb/college_reads/irvine_valley_missing_programs_s880g.json",
+   "college": "Irvine Valley College",
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49041",
+   "sha256": "3f7e4bde10d73213",
+   "pages": 2,
+   "how": "2 pages: the catalog's Courses section and its list of 72 course subjects, each name with its code."
+  }
+ ],
+ "totals": {
+  "programs": 62,
+  "answers": {
+   "a": 36,
+   "b": 4,
+   "c": 22
+  },
+  "verdicts": {
+   "CLOSE": 8,
+   "EXACT": 28,
+   "NOT LISTED": 22,
+   "RETIRED": 4
+  },
+  "letters": {
+   "D": 18,
+   "E": 4,
+   "R": 8,
+   "none": 32
+  },
+  "records_filed": 36,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Cerritos College": {
+    "programs": 16,
+    "answers": {
+     "a": 8,
+     "c": 8
+    },
+    "verdicts": {
+     "CLOSE": 2,
+     "EXACT": 6,
+     "NOT LISTED": 8
+    },
+    "letters": {
+     "D": 8,
+     "R": 2,
+     "none": 6
+    },
+    "records_filed": 8,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Allan Hancock College": {
+    "programs": 16,
+    "answers": {
+     "a": 8,
+     "c": 8
+    },
+    "verdicts": {
+     "CLOSE": 2,
+     "EXACT": 6,
+     "NOT LISTED": 8
+    },
+    "letters": {
+     "D": 8,
+     "R": 2,
+     "none": 6
+    },
+    "records_filed": 8,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Riverside City College": {
+    "programs": 15,
+    "answers": {
+     "a": 13,
+     "c": 2
+    },
+    "verdicts": {
+     "EXACT": 13,
+     "RETIRED": 2
+    },
+    "letters": {
+     "none": 15
+    },
+    "records_filed": 13,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Irvine Valley College": {
+    "programs": 15,
+    "answers": {
+     "a": 7,
+     "b": 4,
+     "c": 4
+    },
+    "verdicts": {
+     "CLOSE": 4,
+     "EXACT": 3,
+     "NOT LISTED": 6,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 2,
+     "E": 4,
+     "R": 4,
+     "none": 5
+    },
+    "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "02229",
+   "title": "Welding Technology: Arc Welding",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/arc-welding-as/",
+     "status": 200,
+     "sha256": "fb7d9e17c297c22d"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/arc-welding-as/",
+   "evidence": "The catalog's list of 309 degrees and certificates names the degree under the same title and another award: 'Welding Technology: Arc Welding (A.S.)', an Associate of Science, where the state lists an A.A. degree. It names no A.A. of that title. The catalog prints no state number. It prints 24 of the 25 courses the state lists.",
+   "state_courses": {
+    "listed": 25,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "catalog_title": "Welding Technology: Arc Welding (A.S.)",
+   "catalog_heading": "Welding Technology: Arc Welding (A.S.)",
+   "our_title": "Welding Technology: Arc Welding",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/cerritos/records/02229.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "02241",
+   "title": "Medical Assistant",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/",
+     "status": 200,
+     "sha256": "8d5ae95cf098d390"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/policies-and-resources/graduation-and-transfer-requirements/calgetc/",
+     "status": 200,
+     "sha256": "b2498a77771dd5a2"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/",
+   "evidence": "The catalog's list of 309 degrees and certificates names it, 'Medical Assistant', and its page prints it. One page serves the certificate and the A.S. degree. It prints all 18 courses the state lists.",
+   "state_courses": {
+    "listed": 18,
+    "active": 18
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/cerritos/records/02241.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "02242",
+   "title": "Dental Assisting",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/dental-assisting-certificate-achievement/",
+     "status": 200,
+     "sha256": "dfa7aebcc07b97ca"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/dental-assisting-certificate-achievement/",
+   "evidence": "The catalog's list of 309 degrees and certificates names it with its award, 'Dental Assisting (CERT & A.A.)', and its page prints it. One page serves the certificate and the A.A. degree. It prints all 9 courses the state lists.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/cerritos/records/02242.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "09930",
+   "title": "Welding Technology : Gas Tungsten Arc Welding",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/gas-tungsten-arc-welding-as/",
+     "status": 200,
+     "sha256": "64c8064676f4f406"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/gas-tungsten-arc-welding-as/",
+   "evidence": "The catalog's list of 309 degrees and certificates names the degree under the same title and another award: 'Welding Technology: Gas Tungsten Arc Welding (A.S.)', an Associate of Science, where the state lists an A.A. degree. It names no A.A. of that title. The catalog prints no state number. It prints 23 of the 24 courses the state lists.",
+   "state_courses": {
+    "listed": 24,
+    "active": 24
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "catalog_title": "Welding Technology: Gas Tungsten Arc Welding (A.S.)",
+   "catalog_heading": "Welding Technology: Gas Tungsten Arc Welding (A.S.)",
+   "our_title": "Welding Technology : Gas Tungsten Arc Welding",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/cerritos/records/09930.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19162",
+   "title": "Liberal Arts and Sciences: Art and Culture",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's lists of programs, 309 degrees and certificates and 16 noncredit programs, name one liberal arts program, 'Liberal Arts and Sciences'. Its page asks for 'Completion of at least one area of emphasis among the following' and prints two, Self-Development and Social Behavior and Social and Behavioral Sciences, so 'Liberal Arts and Sciences: Art and Culture' is not one of them.",
+   "state_courses": {
+    "listed": 24,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19163",
+   "title": "Liberal Arts and Sciences: Communication",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's lists of programs, 309 degrees and certificates and 16 noncredit programs, name one liberal arts program, 'Liberal Arts and Sciences'. Its page asks for 'Completion of at least one area of emphasis among the following' and prints two, Self-Development and Social Behavior and Social and Behavioral Sciences, so 'Liberal Arts and Sciences: Communication' is not one of them. The word 'Communication' prints only as part of other names, such as 'Communication Studies'.",
+   "state_courses": {
+    "listed": 21,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19166",
+   "title": "Liberal Arts and Sciences: Culture and Society",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's lists of programs, 309 degrees and certificates and 16 noncredit programs, name one liberal arts program, 'Liberal Arts and Sciences'. Its page asks for 'Completion of at least one area of emphasis among the following' and prints two, Self-Development and Social Behavior and Social and Behavioral Sciences, so 'Liberal Arts and Sciences: Culture and Society' is not one of them. The words 'Culture and Society' print only as part of other names, such as 'CHIN 260 Chinese Culture and Society 3.0'. The nearest printed program is History (A.A.-T, 31749), which prints 44 of the 70 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 70,
+    "active": 69
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "nearest": {
+    "cn": "31749",
+    "title": "History",
+    "award": "A.A.-T",
+    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/history-aa-t/",
+    "shared_courses": 44,
+    "listed_courses": 70
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19168",
+   "title": "Liberal Arts and Sciences: Earth and Space Sciences",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's lists of programs, 309 degrees and certificates and 16 noncredit programs, name one liberal arts program, 'Liberal Arts and Sciences'. Its page asks for 'Completion of at least one area of emphasis among the following' and prints two, Self-Development and Social Behavior and Social and Behavioral Sciences, so 'Liberal Arts and Sciences: Earth and Space Sciences' is not one of them. The nearest printed program is Natural Sciences - General (A.S. Degree, 02202), which prints 19 of the 21 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 21,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "nearest": {
+    "cn": "02202",
+    "title": "Natural Sciences - General",
+    "award": "A.S. Degree",
+    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/natural-sciences-general-as/",
+    "shared_courses": 19,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19170",
+   "title": "Liberal Arts and Sciences: Historical Perspectives",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's lists of programs, 309 degrees and certificates and 16 noncredit programs, name one liberal arts program, 'Liberal Arts and Sciences'. Its page asks for 'Completion of at least one area of emphasis among the following' and prints two, Self-Development and Social Behavior and Social and Behavioral Sciences, so 'Liberal Arts and Sciences: Historical Perspectives' is not one of them. The nearest printed program is History (A.A.-T, 31749), which prints 22 of the 38 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 38,
+    "active": 36
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "nearest": {
+    "cn": "31749",
+    "title": "History",
+    "award": "A.A.-T",
+    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/history-aa-t/",
+    "shared_courses": 22,
+    "listed_courses": 38
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19172",
+   "title": "Liberal Arts and Sciences: Literature and Languages",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's lists of programs, 309 degrees and certificates and 16 noncredit programs, name one liberal arts program, 'Liberal Arts and Sciences'. Its page asks for 'Completion of at least one area of emphasis among the following' and prints two, Self-Development and Social Behavior and Social and Behavioral Sciences, so 'Liberal Arts and Sciences: Literature and Languages' is not one of them. The nearest printed program is English (A.A.-T, 31114), which prints 51 of the 74 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 74,
+    "active": 65
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "nearest": {
+    "cn": "31114",
+    "title": "English",
+    "award": "A.A.-T",
+    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/english-aa-t/",
+    "shared_courses": 51,
+    "listed_courses": 74
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19174",
+   "title": "Liberal Arts and Sciences: Media Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's lists of programs, 309 degrees and certificates and 16 noncredit programs, name one liberal arts program, 'Liberal Arts and Sciences'. Its page asks for 'Completion of at least one area of emphasis among the following' and prints two, Self-Development and Social Behavior and Social and Behavioral Sciences, so 'Liberal Arts and Sciences: Media Studies' is not one of them. The words 'Media Studies' print only as part of other names, such as 'ART 124 Introduction to Media Studies 3.0'.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19176",
+   "title": "Liberal Arts & Sciences: Self-Development and  Social Behavior",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/policies-and-resources/graduation-and-transfer-requirements/",
+     "status": 200,
+     "sha256": "499670a0a894648d"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's list of 309 degrees and certificates names one page, 'Liberal Arts and Sciences' (Associate of Arts), with two areas of emphasis of 18 units, and the program is one of them under its own title: 'Self-Development and Social Behavior'. It prints 56 of the 57 courses the state lists, one of them under the newer subject code POLS.",
+   "state_courses": {
+    "listed": 57,
+    "active": 55
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/cerritos/records/19176.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19178",
+   "title": "Liberal Arts and Sciences: Social & Behavioral Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/policies-and-resources/graduation-and-transfer-requirements/",
+     "status": 200,
+     "sha256": "499670a0a894648d"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's list of 309 degrees and certificates names one page, 'Liberal Arts and Sciences' (Associate of Arts), with two areas of emphasis of 18 units, and the program is one of them, under the state's title but for a plural: 'Social and Behavioral Sciences'. It prints 84 of the 92 courses the state lists, 9 of them under the newer subject code POLS.",
+   "state_courses": {
+    "listed": 92,
+    "active": 83
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/cerritos/records/19178.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "19180",
+   "title": "Liberal Arts and Sciences: Visual Communication",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+     "status": 200,
+     "sha256": "99059166440c9651"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "evidence": "The catalog's lists of programs, 309 degrees and certificates and 16 noncredit programs, name one liberal arts program, 'Liberal Arts and Sciences'. Its page asks for 'Completion of at least one area of emphasis among the following' and prints two, Self-Development and Social Behavior and Social and Behavioral Sciences, so 'Liberal Arts and Sciences: Visual Communication' is not one of them.",
+   "state_courses": {
+    "listed": 27,
+    "active": 27
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "24018",
+   "title": "Courses in High School Equivalency",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+     "status": 200,
+     "sha256": "a7bc2fece62b9942"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/",
+     "status": 200,
+     "sha256": "fded0bd5bcdf1956"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/",
+   "evidence": "The catalog's list of 16 noncredit programs names it with its award, 'Courses in High School Equivalency (Non Credit)', and its page prints it. It prints 42 of the 46 courses the state lists.",
+   "state_courses": {
+    "listed": 46,
+    "active": 43
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/cerritos/records/24018.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Cerritos College",
+   "slug": "cerritos",
+   "cn": "45455",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+     "status": 200,
+     "sha256": "a82328ea0801419a"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/cal-getc-cert/",
+     "status": 200,
+     "sha256": "7eb7af051afa9951"
+    },
+    {
+     "url": "https://cerritos-public.courseleaf.com/policies-and-resources/graduation-and-transfer-requirements/calgetc/",
+     "status": 200,
+     "sha256": "b2498a77771dd5a2"
+    }
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/cal-getc-cert/",
+   "evidence": "The catalog's list of 309 degrees and certificates names 'California General Education Transfer Curriculum (Cal-GETC) (CERT)', a Certificate of Achievement; its page asks for a minimum of 34 units and sends the student to the Cal-GETC pattern, whose page prints the courses area by area.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/cerritos/records/45455.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "05857",
+   "title": "Electrical Apprenticeship",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/31697/31697/31697",
+     "status": 200,
+     "sha256": "0625fcfddd68b5e4"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "evidence": "The catalog's list of 274 programs names no 'Electrical Apprenticeship' and no other apprenticeship, and no page read prints its title. The state lists no course for it. The addendum, which lists what changed since the catalog came out, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "05858",
+   "title": "Plumbing Apprenticeship",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/31697/31697/31697",
+     "status": 200,
+     "sha256": "0625fcfddd68b5e4"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "evidence": "The catalog's list of 274 programs names no 'Plumbing Apprenticeship' and no other apprenticeship, and no page read prints its title. The state lists no course for it. The addendum, which lists what changed since the catalog came out, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "05869",
+   "title": "",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/31697/31697/31697",
+     "status": 200,
+     "sha256": "0625fcfddd68b5e4"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "evidence": "The state's listing has a blank title ('') and no course, only an award (a Certificate of Achievement of 18 units or more), so there is no name to look for. The catalog's list of 274 programs holds no program without a title. The college can say which certificate the listing was.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "07177",
+   "title": "Apprenticeship: Operating",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/31697/31697/31697",
+     "status": 200,
+     "sha256": "0625fcfddd68b5e4"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "evidence": "The catalog's list of 274 programs names no 'Apprenticeship: Operating' and no other apprenticeship, and no page read prints its title. The state lists no course for it. The addendum, which lists what changed since the catalog came out, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "07181",
+   "title": "Graphic Communication",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
+     "status": 200,
+     "sha256": "30be8f59e9cca17a"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28549/28549/28549",
+     "status": 200,
+     "sha256": "83090d468002cbbf"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30983",
+   "evidence": "The catalog's list of 274 programs prints the program under another title, 'Media Arts: Graphic Design - Associate in Science'. It is the one graphic A.S. of the list with no record under another state number: the CSU option (42209) and the certificate (40002) hold records of their own. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "catalog_title": "Media Arts: Graphic Design - Associate in Science",
+   "catalog_heading": "Media Arts: Graphic Design - Associate in Science",
+   "our_title": "Graphic Communication",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/allan_hancock/records/07181.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "09515",
+   "title": "Applied Design/Media: Animation: Traditional Drawing",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/31697/31697/31697",
+     "status": 200,
+     "sha256": "0625fcfddd68b5e4"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "evidence": "The catalog's list of 274 programs names no 'Applied Design/Media: Animation: Traditional Drawing'. It names one animation degree, 'Media Arts: Animation & Game Art - Associate in Science', which holds a record of its own (09516), and two animation certificates; no page read prints the words 'Traditional Drawing'. The state lists no course to compare. The addendum, which lists what changed since the catalog came out, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "nearest": {
+    "cn": "09516",
+    "title": "Media Arts: Animation & Game Art",
+    "award": "A.S. Degree",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30985"
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "10151",
+   "title": "Early Childhood Studies: Preschool/Infant-Toddler Prog. Dir.",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31052",
+     "status": 200,
+     "sha256": "122a0f205eabe398"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28549/28549/28549",
+     "status": 200,
+     "sha256": "83090d468002cbbf"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31052",
+   "evidence": "The catalog's list of 274 programs prints the program under another title, 'Early Childhood Studies: Program Director/Administration Emphasis - Associate in Science'. It is the one early childhood A.S. of the list with no record under another state number, and it asks for a practicum with preschool children and one with infants and toddlers, the two the state's title names. The state lists no course to compare. An earlier round had set this one aside as not in the catalog.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "catalog_title": "Early Childhood Studies: Program Director/Administration Emphasis - Associate in Science",
+   "catalog_heading": "Early Childhood Studies: Program Director/Administration Emphasis - Associate in Science",
+   "our_title": "Early Childhood Studies: Preschool/Infant-Toddler Prog. Dir.",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/allan_hancock/records/10151.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "15599",
+   "title": "Welding Technology: Metal Fabrication",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/31697/31697/31697",
+     "status": 200,
+     "sha256": "0625fcfddd68b5e4"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "evidence": "The catalog's list of 274 programs names no 'Welding Technology: Metal Fabrication' with an A.S. degree. It names one welding degree, 'Welding Technology - Associate in Science', which holds a record of its own (05862), and prints the specialty as a certificate, 'Welding: Metal Fabrication - Certificate of Achievement', which holds one too (19914). The state lists no course to compare. The addendum, which lists what changed since the catalog came out, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "nearest": {
+    "cn": "19914",
+    "title": "Welding Technology: Metal Fabrication",
+    "award": "Certificate of Achievement",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30918"
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "15600",
+   "title": "Welding Technology: Pipe Welding",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/31697/31697/31697",
+     "status": 200,
+     "sha256": "0625fcfddd68b5e4"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "evidence": "The catalog's list of 274 programs names no 'Welding Technology: Pipe Welding' with an A.S. degree. It names one welding degree, 'Welding Technology - Associate in Science', which holds a record of its own (05862), and prints the specialty as a certificate, 'Welding: Pipe Welding Technology - Certificate of Achievement', which holds one too (19915). The state lists no course to compare. The addendum, which lists what changed since the catalog came out, does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "nearest": {
+    "cn": "19915",
+    "title": "Welding Technology: Pipe Welding",
+    "award": "Certificate of Achievement",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30917"
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "18575",
+   "title": "Liberal Arts- Mathematics & Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30993",
+     "status": 200,
+     "sha256": "daccfcd2f512e4b7"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28549/28549/28549",
+     "status": 200,
+     "sha256": "83090d468002cbbf"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30993",
+   "evidence": "The catalog's list of 274 programs names it with its award, 'Liberal Arts: Mathematics & Science - Associate in Arts', and its entry prints it. The state writes 'Liberal Arts-' where the catalog prints 'Liberal Arts:'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/allan_hancock/records/18575.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "18576",
+   "title": "Liberal Arts: Social & Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30992",
+     "status": 200,
+     "sha256": "7f83396548ee3370"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28549/28549/28549",
+     "status": 200,
+     "sha256": "83090d468002cbbf"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30992",
+   "evidence": "The catalog's list of 274 programs names it with its award, 'Liberal Arts: Social and Behavioral Sciences - Associate in Arts', and its entry prints it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/allan_hancock/records/18576.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "24138",
+   "title": "Interior/Exterior Maintenance Repair Technology Certificate",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/31697/31697/31697",
+     "status": 200,
+     "sha256": "0625fcfddd68b5e4"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+   "evidence": "The catalog's list of 274 programs names no 'Interior/Exterior Maintenance Repair Technology Certificate'. The state lists four courses for it (MT 713 to MT 716), and no page read prints them. The addendum, which lists what changed since the catalog came out, does not name it either.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279"
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "42208",
+   "title": "Viticulture Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30923",
+     "status": 200,
+     "sha256": "29bde8d51c814cf2"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30924",
+     "status": 200,
+     "sha256": "ad7735ac6200d15f"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30923",
+   "evidence": "The catalog's list of 274 programs names it with its award, 'Viticulture Level 2 - Certificate of Achievement', and its entry prints it. It asks for the 23 units of the Level 1 certificate, whose own entry prints them, and 11 units more. It prints 17 of the 18 courses the state lists.",
+   "state_courses": {
+    "listed": 18,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/allan_hancock/records/42208.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "42210",
+   "title": "Viticulture Level 3",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30922",
+     "status": 200,
+     "sha256": "3e1364f852536800"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30922",
+   "evidence": "The catalog's list of 274 programs names it with its award, 'Viticulture Level 3 - Certificate of Achievement', and its entry prints it. It asks for 11 units of its own, after the certificates of Levels 1 and 2. It prints 7 of the 21 courses the state lists.",
+   "state_courses": {
+    "listed": 21,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/allan_hancock/records/42210.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "45033",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31481",
+     "status": 200,
+     "sha256": "bfa6ead136fca9bd"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28550/28847/31389",
+     "status": 200,
+     "sha256": "686320c3eb2fb1b8"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31481",
+   "evidence": "The catalog's list of 274 programs names it with its award, 'Cal-GETC - Certificate of Achievement', and its entry prints it. It names the pattern area by area with its units, 34 in all, and the catalog's page on transfer to the University of California prints the courses of each area. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/allan_hancock/records/45033.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Allan Hancock College",
+   "slug": "allan_hancock",
+   "cn": "45970",
+   "title": "Barbering",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28545/28876",
+     "status": 200,
+     "sha256": "55f0ed056fd9a90f"
+    },
+    {
+     "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31593",
+     "status": 200,
+     "sha256": "108360b4a3308a14"
+    }
+   ],
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31593",
+   "evidence": "The catalog's list of 274 programs names it with its award, 'Barbering - Cert of Completion', and its entry prints it. It calls the award a Cert of Completion, the noncredit certificate the state lists as a noncredit program. It prints both courses the state lists. An earlier round had marked it not in the current catalog.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/allan_hancock/records/45970.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "18013",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5844/5844/5844",
+     "status": 200,
+     "sha256": "a8d21d3d540927c4"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5844/5844/5844",
+   "evidence": "The catalog's index of 230 programs names no 'CSU General Education' and no other general education certificate. Its Graduation and Transfer Requirements say: 'For a student who begins at a California Community College in Fall 2025 or beyond, Cal-GETC is the singular general education pattern for transfer to a CSU or UC.' and 'Students pursuing an associate degree must complete either the RCCD GE or Cal-GETC general education pattern.'",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573"
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "18014",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5844/5844/5844",
+     "status": 200,
+     "sha256": "a8d21d3d540927c4"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5844/5844/5844",
+   "evidence": "The catalog's index of 230 programs names no 'IGETC' and no other general education certificate. Its Graduation and Transfer Requirements say: 'For a student who begins at a California Community College in Fall 2025 or beyond, Cal-GETC is the singular general education pattern for transfer to a CSU or UC.' and 'Students pursuing an associate degree must complete either the RCCD GE or Cal-GETC general education pattern.'",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573"
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "37474",
+   "title": "Kinesiology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6009",
+     "status": 200,
+     "sha256": "149172f42cb9acd6"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6009",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Kinesiology - Associate in Arts for Transfer (ADT) - AA891 (CalGETC)', and its entry prints it. It prints all 53 courses the state lists.",
+   "state_courses": {
+    "listed": 53,
+    "active": 46
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/37474.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "40271",
+   "title": "Dance",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5945",
+     "status": 200,
+     "sha256": "ea3c53efebd0181d"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5945",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Dance - Associate of Arts Degree - AA976/976C', and its entry prints it. It prints all 30 courses the state lists.",
+   "state_courses": {
+    "listed": 30,
+    "active": 30
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/40271.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "40337",
+   "title": "Family Child Care Provider",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5977",
+     "status": 200,
+     "sha256": "0733b6c3329cb831"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5977",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Family Childcare Provider - Certificate of Completion - CC8033', and its entry prints it. The state writes 'Child Care' as two words. It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52621629279",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/40337.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "40446",
+   "title": "Pilates Dance/Conditioning Instructor",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6036",
+     "status": 200,
+     "sha256": "472820671a864a10"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6036",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Pilates Dance/Conditioning Instructor - Certificate of Achievement - CE981', and its entry prints it. It prints all 20 courses the state lists.",
+   "state_courses": {
+    "listed": 20,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/40446.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44001",
+   "title": "Advanced Professional Skills in Baking & Pastry Arts",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6086",
+     "status": 200,
+     "sha256": "7a78068844314fd4"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6086",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Advanced Professional Skills in Baking & Pastry Arts – Certificate of Achievement – CE1064', and its entry prints it. It prints all 5 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 5,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44001.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44002",
+   "title": "Intermediate Professional Skills Baking & Pastry Arts",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6087",
+     "status": 200,
+     "sha256": "d113c591c72498e1"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6087",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Intermediate Professional Skills in Baking & Pastry Arts – Certificate of Achievement – CE1065', and its entry prints it. The state's title leaves out the word 'in'. It prints all 6 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44002.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44003",
+   "title": "Introduction to Professional Skills in Baking & Pastry Arts",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6088",
+     "status": 200,
+     "sha256": "370a3fd6da760e6b"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6088",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Introduction to Professional Skills in Baking & Pastry Arts – Certificate of Achievement – CE1066', and its entry prints it. It prints all 6 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44003.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44032",
+   "title": "Mathematics Readiness",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6094",
+     "status": 200,
+     "sha256": "c1bb5563d141cbb8"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6094",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Mathematics Readiness – Certificate of Competency – CC8052', and its entry prints it. It prints all 4 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44032.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44145",
+   "title": "Professional Skills of Baking & Pastry Arts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6089",
+     "status": 200,
+     "sha256": "2ca0c1152f533d5c"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6089",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Professional Skills of Baking & Pastry Arts – Certificate of Achievement – CE1067', and its entry prints it. It prints all 16 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 16,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44145.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44156",
+   "title": "Advanced Professional Skills in Baking & Pastry Arts Non-Credit",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6090",
+     "status": 200,
+     "sha256": "94f2ade09d655d3a"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6090",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Advanced Professional Skills in Baking & Pastry Arts – Certificate of Completion – CC8048', and its entry prints it. The state's title ends in 'Non-Credit'; the entry says it by its award, a certificate of completion counted in hours. It prints all 5 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44156.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44157",
+   "title": "Intermediate Professional Skills in Baking & Pastry Arts Non-Credit",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6091",
+     "status": 200,
+     "sha256": "2ac091fa4a9e0ea9"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6091",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Intermediate Professional Skills in Baking & Pastry Arts (Non-Credit) – Certificate of Completion – CC8049', and its entry prints it. It prints all 6 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44157.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44158",
+   "title": "Introduction to Professional Skills in Baking & Pastry Arts Non-Credit",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6092",
+     "status": 200,
+     "sha256": "384b7accd78b92d2"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6092",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Introduction to Professional Skills in Baking & Pastry Arts (Non-Credit) – Certificate of Completion – CC8050', and its entry prints it. It prints all 6 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44158.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Riverside City College",
+   "slug": "riverside_city",
+   "cn": "44159",
+   "title": "Professional Skills of Baking & Pastry Arts Non-Credit",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6323",
+     "status": 200,
+     "sha256": "fe885d727863ba73"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6093",
+     "status": 200,
+     "sha256": "db4779d59279ea8a"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6093",
+   "evidence": "The catalog's index of 230 programs names the program with its award and the college's own code, 'Professional Skills of Baking & Pastry Arts – Certificate of Completion – CC8051', and its entry prints it. The state's title ends in 'Non-Credit'; the entry says it by its award, a certificate of completion counted in hours. It prints all 16 courses the state lists. An earlier round had marked it not in the current catalog, to verify.",
+   "state_courses": {
+    "listed": 16,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/riverside_city/records/44159.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "04149",
+   "title": "Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51395",
+     "status": 200,
+     "sha256": "a67bff2b896ae474"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+     "status": 200,
+     "sha256": "6278e0ad782e9b86"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51395",
+   "evidence": "The catalog's list of 205 programs names it with its award, 'Humanities - A.A. Degree', and its entry prints it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/irvine_valley/records/04149.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "04177",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347",
+     "status": 200,
+     "sha256": "3ae47367a7d6c89b"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+     "status": 200,
+     "sha256": "6278e0ad782e9b86"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347",
+   "evidence": "The catalog's list of 205 programs names it with its award, 'Sociology - A.A. Degree', and its entry prints it. It prints 9 of the 44 active courses the state lists. It writes the sociology ones SOC where the state writes SOCI.",
+   "state_courses": {
+    "listed": 44,
+    "active": 44
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/irvine_valley/records/04177.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "10280",
+   "title": "Infant/Toddler",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51468",
+     "status": 200,
+     "sha256": "dbeb6945acb96e1d"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+     "status": 200,
+     "sha256": "6278e0ad782e9b86"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51468",
+   "evidence": "The catalog's list of 205 programs prints the program under a longer title and the same award, 'Child Development - Infant/Toddler - A.S. Degree': the state's 'Infant/Toddler' with the name of its field in front. The list prints those words for two programs, this degree and its certificate, and the state lists both. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162",
+   "catalog_title": "Child Development - Infant/Toddler - A.S. Degree",
+   "catalog_heading": "Child Development - Infant/Toddler - A.S. Degree",
+   "our_title": "Infant/Toddler",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/irvine_valley/records/10280.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "10281",
+   "title": "School-Age Child",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466",
+     "status": 200,
+     "sha256": "53d67900a82d3394"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+     "status": 200,
+     "sha256": "6278e0ad782e9b86"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466",
+   "evidence": "The catalog's list of 205 programs prints the program under a longer title and the same award, 'Child Development - School-Age Child - A.S. Degree': the state's 'School-Age Child' with the name of its field in front. The list prints those words for two programs, this degree and its certificate, and the state lists both. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162",
+   "catalog_title": "Child Development - School-Age Child - A.S. Degree",
+   "catalog_heading": "Child Development - School-Age Child - A.S. Degree",
+   "our_title": "School-Age Child",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/irvine_valley/records/10281.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "10292",
+   "title": "Acting",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/51541/51541/51541",
+     "status": 200,
+     "sha256": "a8fc5b90b4f3e1a6"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+   "evidence": "The catalog's list of 205 programs names no 'Acting' and no other acting program. Its theatre programs are 'Theatre Arts - A.A. Degree', which holds a record of its own (04180), 'Theatre Arts for Transfer - AA-T' and 'Technical Theater - A.S. Degree'. The state lists no course to compare. The catalog's page of additions, revisions and deletions does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "nearest": {
+    "cn": "04180",
+    "title": "Theatre Arts",
+    "award": "A.A. Degree",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51336"
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "18029",
+   "title": "CSU General Education - Breadth",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+     "status": 200,
+     "sha256": "6278e0ad782e9b86"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/49077/49089",
+     "status": 200,
+     "sha256": "43bdaf6047645990"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+   "evidence": "The catalog's list of 205 programs names no 'CSU General Education - Breadth', and the one general education certificate the catalog prints is Cal-GETC's. Its pages say: 'Students who are new or who have lost catalog rights may complete either the AA or AS general education pattern (based on their major) or the Cal‑GETC.' and 'Students who began postsecondary enrollment before Fall 2025 who have remained continuously enrolled may exercise catalog rights permitting the use of IGETC or CSU GE certification.'",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "18030",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+     "status": 200,
+     "sha256": "6278e0ad782e9b86"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/49077/49089",
+     "status": 200,
+     "sha256": "43bdaf6047645990"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+   "evidence": "The catalog's list of 205 programs names no 'IGETC', and the one general education certificate the catalog prints is Cal-GETC's. Its pages say: 'Students who are new or who have lost catalog rights may complete either the AA or AS general education pattern (based on their major) or the Cal‑GETC.' and 'Students who began postsecondary enrollment before Fall 2025 who have remained continuously enrolled may exercise catalog rights permitting the use of IGETC or CSU GE certification.'",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162"
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "18480",
+   "title": "Teacher Education",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/51541/51541/51541",
+     "status": 200,
+     "sha256": "a8fc5b90b4f3e1a6"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+   "evidence": "The catalog's list of 205 programs names no 'Teacher Education' with an A.A. degree. The words print in one program, 'Elementary Teacher Education for Transfer - AA-T', another award, which holds a record of its own (33679). The state lists no course to compare. The catalog's page of additions, revisions and deletions does not name it either.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "nearest": {
+    "cn": "33679",
+    "title": "ELEMENTARY TEACHER EDUCATION",
+    "award": "A.A.-T",
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51431"
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "20845",
+   "title": "School-Age Child",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51465",
+     "status": 200,
+     "sha256": "3fc8c0928a7ac040"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51465",
+   "evidence": "The catalog's list of 205 programs prints the program under a longer title and the same award, 'Child Development - School-Age Child - Certificate of Achievement': the state's 'School-Age Child' with the name of its field in front. The list prints those words for two programs, this certificate and its degree, and the state lists both. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162",
+   "catalog_title": "Child Development - School-Age Child - Certificate of Achievement",
+   "catalog_heading": "Child Development - School-Age Child - Certificate of Achievement",
+   "our_title": "School-Age Child",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/irvine_valley/records/20845.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "20847",
+   "title": "Infant/Toddler",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467",
+     "status": 200,
+     "sha256": "a0ad69d218a2107c"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467",
+   "evidence": "The catalog's list of 205 programs prints the program under a longer title and the same award, 'Child Development - Infant/Toddler - Certificate of Achievement': the state's 'Infant/Toddler' with the name of its field in front. The list prints those words for two programs, this certificate and its degree, and the state lists both. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162",
+   "catalog_title": "Child Development - Infant/Toddler - Certificate of Achievement",
+   "catalog_heading": "Child Development - Infant/Toddler - Certificate of Achievement",
+   "our_title": "Infant/Toddler",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/irvine_valley/records/20847.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "32814",
+   "title": "ENGLISH",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+   "evidence": "The state lists 'ENGLISH' with this award twice. The catalog's list of 205 programs prints it once, 'English for Transfer - AA-T', and the other listing, 46227, holds a record of its page. That record holds 11 of the 26 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 26,
+    "active": 23
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "printed_under": [
+    {
+     "cn": "46227",
+     "title": "English",
+     "award": "A.A.-T",
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51417"
+    }
+   ]
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "44990",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+     "status": 200,
+     "sha256": "6278e0ad782e9b86"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48963/49077/49089",
+     "status": 200,
+     "sha256": "43bdaf6047645990"
+    },
+    {
+     "url": "https://www.ivc.edu/sites/default/files/pvt/curriqunet/26/cal-getc-2026-2027-main.pdf",
+     "status": 200,
+     "sha256": "b8f26e3834a892a3"
+    },
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49041",
+     "status": 200,
+     "sha256": "3f7e4bde10d73213"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963",
+   "evidence": "The catalog's list of 205 programs names programs of study and not this one; the catalog's page on earning a certificate prints it, 'Certificate of Achievement in California General Education Transfer Curriculum (Cal-GETC)', and says: 'Students may earn a certificate of achievement by completing a minimum of 34 units of the Cal-GETC pattern.' The chart that the catalog's Cal-GETC page links prints the courses of each area. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52627643162",
+   "record": {
+    "batch": "hand_filed_20261229_missing_15",
+    "file": "kb/program_requirements_college/irvine_valley/records/44990.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "45859",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+   "evidence": "The state lists 'Business Administration 2.0' with this award twice. The catalog's list of 205 programs prints it once, 'Business Administration 2.0 for Transfer - AS-T', and the other listing, 41551, holds a record of its page. That record holds 23 of the 24 courses the state lists for this one. A third listing, 31974, holds a record of the same page.",
+   "state_courses": {
+    "listed": 24,
+    "active": 24
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "printed_under": [
+    {
+     "cn": "41551",
+     "title": "Business Administration 2.0",
+     "award": "A.S.-T",
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51477"
+    }
+   ]
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "45868",
+   "title": "Anthropology",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+   "evidence": "The state lists 'Anthropology' with this award twice. The catalog's list of 205 programs prints it once, 'Anthropology for Transfer - AA-T', and the other listing, 32865, holds a record of its page. That record holds 17 of the 22 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 22,
+    "active": 22
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "printed_under": [
+    {
+     "cn": "32865",
+     "title": "ANTHROPOLOGY",
+     "award": "A.A.-T",
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51486"
+    }
+   ]
+  },
+  {
+   "college": "Irvine Valley College",
+   "slug": "irvine_valley",
+   "cn": "45871",
+   "title": "Psychology",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+     "status": 200,
+     "sha256": "90fd986fdf62df26"
+    }
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49235",
+   "evidence": "The state lists 'Psychology' with this award twice. The catalog's list of 205 programs prints it once, 'Psychology for Transfer - AA-T', and the other listing, 31288, holds a record of its page. That record holds 28 of the 32 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 32,
+    "active": 32
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52625900573",
+   "printed_under": [
+    {
+     "cn": "31288",
+     "title": "Psychology",
+     "award": "A.A.-T",
+     "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51358"
+    }
+   ]
+  }
+ ]
+}

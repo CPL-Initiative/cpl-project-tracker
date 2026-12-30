@@ -1,0 +1,177 @@
+{
+ "college": "Riverside City College",
+ "control_number": "44001",
+ "shape": "certificate",
+ "title": "Advanced Professional Skills in Baking & Pastry Arts",
+ "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+ "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6086",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 5,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    10.0,
+    10.0
+   ],
+   "stated": [
+    10.0,
+    10.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Advanced Professional Skills in Baking & Pastry Arts – Certificate of Achievement – CE1064",
+   "measure": "units",
+   "total_units": {
+    "min": 10,
+    "max": 10
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will demonstrate key considerations that are involved in planning a dessert menu. Study the basic concepts of figure, ground, line, contrast, pattern, proportion, color, symmetry, movement, unity, and balance. Students learn the principles of two- and three-dimensional design and develop language to analyze product design, plate presentations, decoration, and packaging on visual, tactile, and conceptual levels. Students will understand and use contemporary flavor pairing concepts.",
+    "Students course will focus on chocolate and confectionery technology, ingredient function, and the production of chocolates and confections in an artisan setting. Vital concepts in both theory and practice will include controlling the crystallization of fats and sugars, manipulating water and free water in centers, and understanding the mechanics of emulsions. Students will apply their knowledge of these concepts in daily production of a wide range of chocolates and confections. Types of centers to be discussed and produced include varieties of ganache, crystalline and non-crystalline sugar confections, nut-based centers, jellies, and aerated confections. Ingredient function will focus on fats, nutritive sweeteners, dairy products, binding agents, and chocolate. Techniques include chocolate tempering methods, sugar cooking technique, hand dipping centers, and shell molding.",
+    "Students will understand and demonstrate how to make and use pastillage, marzipan, nougatine, and prepare and use spun sugar, sugar centerpieces, and caramel decorations. Students will demonstrate critical safely measures when working with sugar, identify ingredients and equipment used for décor work, demonstrate proper techniques for pulling sugar for storage and future use, demonstrate the proper technique for handling kroquant and apply concepts on design to create a finished decorative centerpiece for display."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 10,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "BAK-80",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BAK-81",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BAK-82",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BAK-83",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BAK-84",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The entry marks 5 of its courses '( Historical )', as printed."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6086",
+  "retrieved": "2026-12-29 14:18-14:25 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement); all 5 active courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563, 52637631337",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "804b2bd76bac2d927c51c7b3df3fa2bd91de0a6cd5f1842beff9ee67b67abcbd",
+  "parser_notes": [
+   "1 list, 5 course rows, entry 6086"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}
