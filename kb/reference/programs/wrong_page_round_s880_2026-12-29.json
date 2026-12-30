@@ -1,0 +1,1484 @@
+{
+ "round": "wrong-page-s880-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "The active COCI programs whose catalog record showed another program's page or courses, and which their college's 2026-2027 catalog does not print. The state marks four of them for teach-out only. A new read emptied each record (kb/_program_records_read_again.py), and this file says why. Golden West 18419 is the twenty-sixth: the round s880c already answers for it.",
+ "answers": {
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog."
+ },
+ "letters": {
+  "C": "Not in the current catalog, to verify: a page that could name it was not read (not_in_current_catalog_verify). It stays in the count.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "none": "A program the college's own gap file already counts (counted_by names it), or a general education certificate retired for Cal-GETC (bar 0)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file after the catalog_check_round files, so theirs stands for a program both name. The emptied record takes its bar and its one flag from here (catalog_absent), and a program its college's gap file counts shows letter D's, 20. Every COCI status stays as it is. Undo: revert the commit that added this file, with the records.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name and no page prints its requirements, or a page that could name it was not read.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "colleges": {
+  "City College of San Francisco": {
+   "slug": "city_of_san_francisco",
+   "programs": 1,
+   "catalog": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf",
+   "index_read": "the catalog's program headings and department lists, in the college's catalog PDF"
+  },
+  "Coastline Community College": {
+   "slug": "coastline_community",
+   "programs": 3,
+   "catalog": "https://catalog.cccd.edu/coastline/",
+   "index_read": "the catalog's list of 176 programs"
+  },
+  "Contra Costa College": {
+   "slug": "contra_costa",
+   "programs": 1,
+   "catalog": "https://ccc.elumenapp.com/catalog/ccc-2026-27/",
+   "index_read": "the Business department's page, which lists its programs"
+  },
+  "El Camino College": {
+   "slug": "el_camino",
+   "programs": 1,
+   "catalog": "http://catalog.elcamino.edu/",
+   "index_read": "the catalog's list of 264 programs"
+  },
+  "Golden West College": {
+   "slug": "golden_west",
+   "programs": 3,
+   "catalog": "https://catalog.cccd.edu/golden-west/",
+   "index_read": "the catalog's list of 134 programs, grouped by department, and its General Education page"
+  },
+  "Lassen College": {
+   "slug": "lassen",
+   "programs": 1,
+   "catalog": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf",
+   "index_read": "the catalog's list of programs, degrees and certificates (PDF p.34) and its dental assisting course descriptions (PDF pp.126-128), in the college's catalog PDF"
+  },
+  "Los Angeles Harbor College": {
+   "slug": "los_angeles_harbor",
+   "programs": 1,
+   "catalog": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf",
+   "index_read": "the catalog's index of programs, which prints the state's number beside each (PDF pp.18 and 20), and its general education pages, in the college's catalog PDF"
+  },
+  "Los Angeles Southwest College": {
+   "slug": "los_angeles_southwest",
+   "programs": 2,
+   "catalog": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+   "index_read": "the catalog's table of programs, which prints the state's number beside each (PDF pp.19-21), its noncredit certificates (PDF pp.160-169) and its course descriptions, in the college's catalog PDF"
+  },
+  "Moorpark College": {
+   "slug": "moorpark",
+   "programs": 1,
+   "catalog": "https://catalog.vcccd.edu/moorpark/",
+   "index_read": "the catalog's list of 190 programs"
+  },
+  "Mt. San Jacinto College": {
+   "slug": "mt_san_jacinto",
+   "programs": 1,
+   "catalog": "https://catalog.msjc.edu/",
+   "index_read": "the catalog's list of 130 degrees and certificates, and the 35 pages behind it that the reader could open"
+  },
+  "Reedley College": {
+   "slug": "reedley",
+   "programs": 1,
+   "catalog": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/",
+   "index_read": "the Early Childhood Education section's list of ten programs and the entry of the Child Development certificate"
+  },
+  "Sacramento City College": {
+   "slug": "sacramento_city",
+   "programs": 2,
+   "catalog": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+   "index_read": "the catalog's list of degrees and certificates (PDF pp.100-106) and its general education pages, in the college's catalog PDF. The college's host answers the page reader with 404, so the read used the copy a person filed by hand"
+  },
+  "San Diego City College": {
+   "slug": "san_diego_city",
+   "programs": 1,
+   "catalog": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/",
+   "index_read": "the catalog's list of 229 programs"
+  },
+  "San Diego Mesa College": {
+   "slug": "san_diego_mesa",
+   "programs": 2,
+   "catalog": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/",
+   "index_read": "the catalog's list of 200 programs and the page of Mathematics 2.0"
+  },
+  "Santa Rosa Junior College": {
+   "slug": "santa_rosa_junior",
+   "programs": 1,
+   "catalog": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+   "index_read": "the catalog's list of 115 majors (PDF pp.101-102) and its sections, in the college's catalog PDF of 571 pages"
+  },
+  "Sierra College": {
+   "slug": "sierra",
+   "programs": 1,
+   "catalog": "https://catalog.sierracollege.edu/",
+   "index_read": "the catalog's list of 205 programs, the Business department's page, and the whole catalog as one PDF of 468 pages, searched for the title"
+  },
+  "Taft College": {
+   "slug": "taft",
+   "programs": 2,
+   "catalog": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog",
+   "index_read": "the catalog's front page and its list of 52 degrees and certificates"
+  }
+ },
+ "reads": [
+  {
+   "run": "52501038755",
+   "plan": [
+    "kb/college_reads/coastline_empty_records_s880.json"
+   ],
+   "college": "Coastline Community College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52634205359",
+   "plan": [
+    "kb/college_reads/golden_west_wrong_page_s880.json"
+   ],
+   "college": "Golden West College",
+   "how": "The list of programs and the General Education page."
+  },
+  {
+   "run": "52430618297",
+   "plan": [
+    "kb/college_reads/los_angeles_southwest_missing_programs_s880.json"
+   ],
+   "college": "Los Angeles Southwest College",
+   "how": "The whole catalog as one PDF."
+  },
+  {
+   "run": "52629540480",
+   "plan": [
+    "kb/college_reads/los_angeles_southwest_wrong_page_s880.json"
+   ],
+   "college": "Los Angeles Southwest College",
+   "how": "Pages 19-21, 160-169, 175 and 229 of the same PDF."
+  },
+  {
+   "run": "52501160566",
+   "plan": [
+    "kb/college_reads/los_angeles_harbor_empty_records_s880.json"
+   ],
+   "college": "Los Angeles Harbor College",
+   "how": "The catalog as one PDF."
+  },
+  {
+   "run": "52501038755",
+   "plan": [
+    "kb/college_reads/moorpark_empty_records_s880.json"
+   ],
+   "college": "Moorpark College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/sacramento_city_missing_programs_s880.json"
+   ],
+   "college": "Sacramento City College",
+   "how": "The college's catalog PDF, 701 pages."
+  },
+  {
+   "run": "52501038755",
+   "plan": [
+    "kb/college_reads/san_diego_city_empty_records_s880.json"
+   ],
+   "college": "San Diego City College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52503494938",
+   "plan": [
+    "kb/college_reads/san_diego_mesa_empty_records_2_s880.json"
+   ],
+   "college": "San Diego Mesa College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52506163109",
+   "plan": [
+    "kb/college_reads/san_diego_mesa_empty_records_5_s880.json"
+   ],
+   "college": "San Diego Mesa College",
+   "how": "The page of Mathematics 2.0."
+  },
+  {
+   "run": "52632011143",
+   "plan": [
+    "kb/college_reads/taft_wrong_page_s880_2.json"
+   ],
+   "college": "Taft College",
+   "how": "The list of degrees and certificates."
+  },
+  {
+   "run": "52632666572",
+   "plan": [
+    "kb/college_reads/taft_wrong_page_s880_3.json"
+   ],
+   "college": "Taft College",
+   "how": "The catalog's front page."
+  },
+  {
+   "run": "52501160566",
+   "plan": [
+    "kb/college_reads/el_camino_empty_records_s880.json"
+   ],
+   "college": "El Camino College",
+   "how": "The list of programs."
+  },
+  {
+   "run": "52553219799",
+   "plan": [
+    "kb/college_reads/mt_san_jacinto_missing_programs_s880.json"
+   ],
+   "college": "Mt. San Jacinto College",
+   "how": "The list of degrees and certificates and the pages behind it."
+  },
+  {
+   "run": "52553591264",
+   "plan": [
+    "kb/college_reads/sierra_missing_programs_s880.json"
+   ],
+   "college": "Sierra College",
+   "how": "The list of programs and the Business department's page. The same run read the whole catalog as one PDF (kb/college_reads/sierra_missing_programs_s880_pdf.json)."
+  },
+  {
+   "run": "52629540480",
+   "plan": [
+    "kb/college_reads/contra_costa_wrong_page_s880.json"
+   ],
+   "college": "Contra Costa College",
+   "how": "The Business department's page."
+  },
+  {
+   "run": "52501160566",
+   "plan": [
+    "kb/college_reads/lassen_empty_records_s880.json"
+   ],
+   "college": "Lassen College",
+   "how": "The catalog as one PDF."
+  },
+  {
+   "run": "52607990633",
+   "plan": [
+    "kb/college_reads/santa_rosa_junior_missing_programs_s880.json"
+   ],
+   "college": "Santa Rosa Junior College",
+   "how": "The whole catalog as one PDF, 571 pages."
+  },
+  {
+   "run": "52198657499",
+   "plan": [
+    "kb/college_reads/ccsf_missing_programs_s880.json"
+   ],
+   "college": "City College of San Francisco",
+   "how": "The catalog as one PDF."
+  },
+  {
+   "run": "52501038755",
+   "plan": [
+    "kb/college_reads/reedley_empty_records_s880.json"
+   ],
+   "college": "Reedley College",
+   "how": "The Early Childhood Education section's list."
+  },
+  {
+   "run": "52629540480",
+   "plan": [
+    "kb/college_reads/reedley_wrong_page_s880.json"
+   ],
+   "college": "Reedley College",
+   "how": "The entry of the Child Development certificate."
+  }
+ ],
+ "totals": {
+  "programs": 25,
+  "answers": {
+   "b": 3,
+   "c": 22
+  },
+  "verdicts": {
+   "NOT LISTED": 21,
+   "RETIRED": 4
+  },
+  "letters": {
+   "C": 1,
+   "D": 11,
+   "none": 13
+  },
+  "counted_by": 12,
+  "colleges": {
+   "City College of San Francisco": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Coastline Community College": {
+    "programs": 3,
+    "answers": {
+     "c": 3
+    },
+    "verdicts": {
+     "NOT LISTED": 3
+    },
+    "letters": {
+     "none": 3
+    },
+    "counted_by": 3
+   },
+   "Contra Costa College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "El Camino College": {
+    "programs": 1,
+    "answers": {
+     "b": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Golden West College": {
+    "programs": 3,
+    "answers": {
+     "c": 3
+    },
+    "verdicts": {
+     "NOT LISTED": 2,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 2,
+     "none": 1
+    },
+    "counted_by": 0
+   },
+   "Lassen College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "counted_by": 1
+   },
+   "Los Angeles Harbor College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "RETIRED": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "counted_by": 1
+   },
+   "Los Angeles Southwest College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "none": 2
+    },
+    "counted_by": 2
+   },
+   "Moorpark College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "counted_by": 1
+   },
+   "Mt. San Jacinto College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Reedley College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Sacramento City College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 1,
+     "RETIRED": 1
+    },
+    "letters": {
+     "none": 2
+    },
+    "counted_by": 2
+   },
+   "San Diego City College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "none": 1
+    },
+    "counted_by": 1
+   },
+   "San Diego Mesa College": {
+    "programs": 2,
+    "answers": {
+     "b": 1,
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2
+    },
+    "counted_by": 0
+   },
+   "Santa Rosa Junior College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Sierra College": {
+    "programs": 1,
+    "answers": {
+     "c": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1
+    },
+    "counted_by": 0
+   },
+   "Taft College": {
+    "programs": 2,
+    "answers": {
+     "c": 2
+    },
+    "verdicts": {
+     "NOT LISTED": 1,
+     "RETIRED": 1
+    },
+    "letters": {
+     "C": 1,
+     "none": 1
+    },
+    "counted_by": 1
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "City College of San Francisco",
+   "slug": "city_of_san_francisco",
+   "cn": "46360",
+   "title": "Economics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    138,
+    139,
+    446
+   ],
+   "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=446",
+   "evidence": "No program heading and no department list of the catalog names 'Economics' as a Certificate of Achievement. The catalog prints one economics award, 'Economics – AA-T Degree' (PDF p.138; its department's list, p.446), which is 32869, prints all 9 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-27",
+   "reader": "wrong-page worker (S880)",
+   "run": "52198657499",
+   "nearest": {
+    "cn": "32869",
+    "title": "Economics",
+    "award": "A.A- T Degree",
+    "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=138",
+    "shared_courses": 9,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "03724",
+   "title": "Supervision",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs has no 'Supervision' as an A.A. Degree, and no line of it prints the word. The nearest printed program is 'Management (Applied), Certificate of Achievement', which holds the record of 20356 and prints 10 of the 16 courses the state lists for this one. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 16,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501038755",
+   "nearest": {
+    "cn": "20356",
+    "title": "Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
+    "shared_courses": 10,
+    "listed_courses": 16
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/coastline_community/named_gaps_s739.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "18054",
+   "title": "Physical Education and Health",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs has no 'Physical Education and Health' as an A.A. Degree. It prints 'Kinesiology, Associate in Arts Degree for Transfer' and 'Health Science, Associate of Arts Degree'. The second holds the record of 41762 and prints 5 of the 20 courses the state lists for this one. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 20,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501038755",
+   "nearest": {
+    "cn": "41762",
+    "title": "Health Science",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/health-science-associate-arts-degree/",
+    "shared_courses": 5,
+    "listed_courses": 20
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/coastline_community/named_gaps_s739.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Coastline Community College",
+   "slug": "coastline_community",
+   "cn": "20353",
+   "title": "Supervision",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/coastline/programs/",
+     "status": 200,
+     "sha256": "29df9b15cefb6524"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/coastline/programs/",
+   "evidence": "The catalog's list of 176 programs has no 'Supervision' as a Certificate of Achievement, and no line of it prints the word. The nearest printed program is 'Management (Applied), Certificate of Achievement', which holds the record of 20356 and prints 10 of the 16 courses the state lists for this one. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 16,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501038755",
+   "nearest": {
+    "cn": "20356",
+    "title": "Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
+    "shared_courses": 10,
+    "listed_courses": 16
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/coastline_community/named_gaps_s739.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Contra Costa College",
+   "slug": "contra_costa",
+   "cn": "33756",
+   "title": "Business Administration",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business",
+     "status": 200,
+     "sha256": "d9d213c3c1445b9c"
+    }
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business",
+   "evidence": "The Business department prints one Business Administration degree for transfer, 'Business Administration 2.0 Associate in Science Degree for Transfer (Credit)', which is 41346, prints 8 of the 9 courses the state lists for this one and holds its own record. No program of the department is 'Business Administration' as an A.S.-T Degree under the earlier name. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 9,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52629540480",
+   "printed_under": [
+    {
+     "cn": "41346",
+     "title": "Business Administration 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-2-0-fall-2026"
+    }
+   ]
+  },
+  {
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "cn": "02483",
+   "title": "Business Administration",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "status": 200,
+     "sha256": "9942f6d9cc0138a7"
+    }
+   ],
+   "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+   "evidence": "The catalog's list of 264 programs has no 'Business Administration' as an A.S. Degree. It prints that name once, 'Business Administration 2.0, AS-T', which is 42541 and holds its own record. The state lists no course for this one to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501160566",
+   "printed_under": [
+    {
+     "cn": "42541",
+     "title": "Business Administration 2.0",
+     "award": "A.S. T Degree",
+     "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3555&print"
+    }
+   ]
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "03941",
+   "title": "Police Academy",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Police Academy' as an A.A. Degree. The words print there once, in a department's name, 'Criminal Justice (Police Academy)'. The nearest printed program is 'Law Enforcement, Certificate of Achievement', which holds the record of 19384 and prints both courses the state lists for this one.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52634205359",
+   "nearest": {
+    "cn": "19384",
+    "title": "Criminal Justice: Law Enforcement",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/law-enforcement-cert-achieve/",
+    "shared_courses": 2,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "17960",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    },
+    {
+     "url": "https://catalog.cccd.edu/golden-west/general-education/",
+     "status": 200,
+     "sha256": "b7ce9f3dfbae5996"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/general-education/",
+   "evidence": "The catalog's list of 134 programs has no 'CSU General Education Breadth'. Its General Education page offers Local General Education and Cal-GETC, and says that students who complete the second 'are also eligible to receive the Cal-GETC Certificate of Achievement', which is 45476 and has its own record here.",
+   "state_courses": {
+    "listed": 298,
+    "active": 269
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52634205359",
+   "catalog_title": "Cal-GETC, Certificate of Achievement"
+  },
+  {
+   "college": "Golden West College",
+   "slug": "golden_west",
+   "cn": "21355",
+   "title": "Graphic Design and Production Option",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cccd.edu/golden-west/programs/",
+     "status": 200,
+     "sha256": "342ec44cda043fad"
+    }
+   ],
+   "url": "https://catalog.cccd.edu/golden-west/programs/",
+   "evidence": "The catalog's list of 134 programs has no 'Graphic Design and Production Option' as a Certificate of Achievement. It prints 'Graphic Design Foundation, Certificate of Specialization' and 'Digital Art Production, Certificate of Achievement'. The nearest printed program is 'Digital Arts, Associate in Arts Degree', which holds the record of 03923 and prints 8 of the 10 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 10,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52634205359",
+   "nearest": {
+    "cn": "03923",
+    "title": "Digital Arts",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/digital-arts-aa/",
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Lassen College",
+   "slug": "lassen",
+   "cn": "43938",
+   "title": "Registered Dental Assisting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    34,
+    126,
+    127,
+    128
+   ],
+   "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+   "evidence": "The catalog's list of programs, degrees and certificates opens on PDF p.34 and names no 'Registered Dental Assisting': under Allied Health it names one degree, University Studies: 'Emphasis in Allied Health'. Dental assisting prints as course descriptions alone, under the subject heading 'DENTAL ASSISTING' (PDF pp.126-128). The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501160566",
+   "counted_by": {
+    "file": "kb/program_requirements_college/lassen/named_gaps_s739.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "33797",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    18,
+    20,
+    68,
+    178
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+   "evidence": "The catalog's index of programs prints each program with its state number (PDF pp.18 and 20), and has neither 'CSU General Education' nor the number 33797. It names one general education certificate, 'California General Education Transfer Curriculum (Cal-GETC)' (PDF p.68), which is 44947. The catalog says 'New students attending College for the first time in Fall 2025 must use the Cal-GETC pattern' (PDF p.178). The college's own gap file already counts it as a pattern certificate (counted_by).",
+   "state_courses": {
+    "listed": 171,
+    "active": 152
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501160566",
+   "counted_by": {
+    "file": "kb/program_requirements_college/los_angeles_harbor/named_gaps_s739.json",
+    "reason": "ge_pattern_certificate"
+   },
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)"
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "24277",
+   "title": "Job Training Preparation",
+   "award": null,
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    20,
+    21,
+    160,
+    169,
+    175
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=19",
+   "evidence": "The catalog's table of programs (PDF pp.19-21) prints each program with its state number, and has neither 'Job Training Preparation' nor the number 24277. None of the noncredit certificates on PDF pp.160-169 has the name. The one active course the state lists for it, 'BSICSKL 002CE Developing English Composition Skills', prints only among the course descriptions (PDF p.175). The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52629540480, 52430618297",
+   "counted_by": {
+    "file": "kb/program_requirements_college/los_angeles_southwest/named_gaps_s720.json",
+    "reason": "noncredit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Los Angeles Southwest College",
+   "slug": "los_angeles_southwest",
+   "cn": "33868",
+   "title": "Workforce Preparation",
+   "award": null,
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    19,
+    20,
+    21,
+    160,
+    169,
+    175,
+    229
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=19",
+   "evidence": "The catalog's table of programs (PDF pp.19-21) prints each program with its state number, and has neither 'Workforce Preparation' nor the number 33868. None of the noncredit certificates on PDF pp.160-169 has the name. The words print once, inside a course description (PDF p.229). The one active course the state lists for it, 'BSICSKL 002CE Developing English Composition Skills', prints only among the course descriptions (PDF p.175). The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 5,
+    "active": 1
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52629540480, 52430618297",
+   "counted_by": {
+    "file": "kb/program_requirements_college/los_angeles_southwest/named_gaps_s720.json",
+    "reason": "noncredit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Moorpark College",
+   "slug": "moorpark",
+   "cn": "12383",
+   "title": "Media Arts",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+     "status": 200,
+     "sha256": "6cbf8538c9f210e9"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+   "evidence": "The catalog's list of 190 programs has no 'Media Arts' as an A.S. Degree. It prints 'Media Arts, Certificate of Achievement', which is 22109 and holds its own record. The nearest printed degree is 'Design, Associate in Science', which holds the record of 46473 and prints 21 of the 22 courses the state lists for this one. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 22,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501038755",
+   "nearest": {
+    "cn": "46473",
+    "title": "Design",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/design/design-as/",
+    "shared_courses": 21,
+    "listed_courses": 22
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/moorpark/named_gaps_s727.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Mt. San Jacinto College",
+   "slug": "mt_san_jacinto",
+   "cn": "08688",
+   "title": "Alcohol & Drug Studies",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "status": 200,
+     "sha256": "0fd2cd78b1055f5e"
+    }
+   ],
+   "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+   "evidence": "The catalog's list of 130 degrees and certificates names no 'Alcohol & Drug Studies' as an A.S. Degree, and no line of the 35 pages read prints the word alcohol. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 15,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52553219799"
+  },
+  {
+   "college": "Reedley College",
+   "slug": "reedley",
+   "cn": "20762",
+   "title": "Early Childhood Education: Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519",
+     "status": 200,
+     "sha256": "df947ac0e6f82030"
+    },
+    {
+     "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3273",
+     "status": 200,
+     "sha256": "fbc4b9eb4fbe9302"
+    }
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519",
+   "evidence": "The Early Childhood Education section lists ten programs and names no 'Early Childhood Education: Teacher' as a Certificate of Achievement. The nearest printed program is 'Early Childhood Education, Associate in Science for Transfer Degree', which holds the record of 31663 and prints all 8 courses the state lists for this one. The entry 'Child Development, Certificate of Achievement' prints 'Child Development Administration', which no active number of the college carries, with 3 of the 8.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501038755, 52629540480",
+   "nearest": {
+    "cn": "31663",
+    "title": "Early Childhood Education",
+    "award": "A.S. T Degree",
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3274",
+    "shared_courses": 8,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "40117",
+   "title": "iOS App Developer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    102,
+    320
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=102",
+   "evidence": "The catalog's list of degrees and certificates (PDF pp.100-106) has no 'iOS App Developer', and no line of its 700 pages prints iOS. The nearest printed program is 'User Interface and Web Design', which holds the record of 35724 and prints 5 of the 15 courses the state lists for this one. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 15,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52553591264",
+   "nearest": {
+    "cn": "35724",
+    "title": "User Interface and Web Design",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=320",
+    "shared_courses": 5,
+    "listed_courses": 15
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/sacramento_city/named_gaps_s714.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "Sacramento City College",
+   "slug": "sacramento_city",
+   "cn": "42373",
+   "title": "Intersegmental GE Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    88,
+    90,
+    94,
+    96,
+    103
+   ],
+   "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=103",
+   "evidence": "The catalog's list of degrees and certificates (PDF pp.100-106) has no 'Intersegmental GE Transfer Curriculum (IGETC)': under General Education - Transfer it names one certificate, 'California General Education Transfer Curriculum (Cal-GETC)', which is 45204 and has its own record here. The catalog keeps IGETC for students with earlier catalog rights (PDF pp.88, 90 and 96), and says of the rest that 'Cal-GETC will be the only lower-division general education pathway for students with catalog rights of 2025-2026 and later' (PDF p.94). The college's own gap file already counts it as a pattern certificate (counted_by).",
+   "state_courses": {
+    "listed": 358,
+    "active": 342
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52553591264",
+   "counted_by": {
+    "file": "kb/program_requirements_college/sacramento_city/named_gaps_s714.json",
+    "reason": "ge_pattern_certificate"
+   },
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)"
+  },
+  {
+   "college": "San Diego City College",
+   "slug": "san_diego_city",
+   "cn": "22333",
+   "title": "Communications Technician Apprenticeship",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "bar": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945",
+     "status": 200,
+     "sha256": "ccc2d8ccd026e16f"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945",
+   "evidence": "The catalog's list of 229 programs has no 'Communications Technician Apprenticeship' as a Certificate of Achievement. It prints six apprenticeships, each as a degree and a certificate, and none is for communications. The nearest printed program is 'Electronic Communication Systems - Certificate of Achievement: City', which holds the record of 22329 and prints 12 of the 16 courses the state lists for this one. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 16,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52501038755",
+   "nearest": {
+    "cn": "22329",
+    "title": "Electronic Communication Systems",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15648",
+    "shared_courses": 12,
+    "listed_courses": 16
+   },
+   "counted_by": {
+    "file": "kb/program_requirements_college/san_diego_city/named_gaps_s739.json",
+    "reason": "credit_not_in_catalog"
+   }
+  },
+  {
+   "college": "San Diego Mesa College",
+   "slug": "san_diego_mesa",
+   "cn": "18270",
+   "title": "Liberal Arts & Sciences: Math & Pre-Engineering-Engineering",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+     "status": 200,
+     "sha256": "a27223e765d08de8"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+   "evidence": "The catalog's list of 200 programs has no 'Liberal Arts & Sciences: Math & Pre-Engineering-Engineering'. It prints 'Liberal Arts and Sciences: Mathematics, Pre-Engineering and Computer Science - Associate of Arts: Mesa', which is 45553, prints all 20 courses the state lists for this one and holds its own record. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 20,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52503494938",
+   "printed_under": [
+    {
+     "cn": "45553",
+     "title": "Liberal Arts and Sciences: Mathematics, Pre-Engineering and Computer Science",
+     "award": "A.A. Degree",
+     "url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/22317"
+    }
+   ]
+  },
+  {
+   "college": "San Diego Mesa College",
+   "slug": "san_diego_mesa",
+   "cn": "31695",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+     "status": 200,
+     "sha256": "a27223e765d08de8"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs/math2-adt/22339",
+     "status": 200,
+     "sha256": "a16f3f89eee79241"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+   "evidence": "The catalog's list of 200 programs prints one mathematics degree for transfer, 'Mathematics 2.0- Associate in Science for Transfer Degree: Mesa', and no 'Mathematics' as an A.S.-T Degree under the earlier name. That degree is 46664, a program of its own with no record here yet: its page prints the nine courses the state lists for 46664, which are nine of the 15 it lists for this one. The state's file marks this one for teach-out only.",
+   "state_courses": {
+    "listed": 15,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52503494938, 52506163109",
+   "nearest": {
+    "cn": "46664",
+    "title": "Mathematics 2.0- Associate in Science for Transfer Degree: Mesa",
+    "award": null,
+    "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs/math2-adt/22339",
+    "shared_courses": 9,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Santa Rosa Junior College",
+   "slug": "santa_rosa_junior",
+   "cn": "09626",
+   "title": "Diesel Equipment Technology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    101,
+    102,
+    174
+   ],
+   "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=101",
+   "evidence": "The catalog's list of 115 majors (PDF pp.101-102) has no 'Diesel Equipment Technology'. The words 'Diesel Equipment' print together on none of its 571 pages. The nearest printed program is 'Medium Heavy Truck Technology (AS)' (PDF p.174), which is 44277 and holds its own record; it prints 1 of the 21 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 21,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52607990633",
+   "nearest": {
+    "cn": "44277",
+    "title": "Medium Heavy Truck Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=175",
+    "shared_courses": 1,
+    "listed_courses": 21
+   }
+  },
+  {
+   "college": "Sierra College",
+   "slug": "sierra",
+   "cn": "37742",
+   "title": "Retail Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "status": 200,
+     "sha256": "2400af2609ace0e2"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/departments/business/",
+     "status": 200,
+     "sha256": "6494035f0717644d"
+    },
+    {
+     "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+     "status": 200,
+     "sha256": "3d7b9e819fdd5598"
+    }
+   ],
+   "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+   "evidence": "The catalog's list of 205 programs still names 'Retail Management: Certificate of Achievement', and no page prints its requirements. The Business page prints a section for each of six Certificates of Achievement, and 'Retail Management' is not among them. The same list is the only place in the catalog's 468 pages that prints the certificate (PDF pp.279 and 304). All eight courses the state lists for it are inactive.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52553591264"
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "cn": "38662",
+   "title": "Intersegmental GE Transfer Curriculum",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "status": 200,
+     "sha256": "d8f45a92ae310906"
+    }
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+   "evidence": "The catalog's list of 52 degrees and certificates has no 'Intersegmental GE Transfer Curriculum'. It names one general education certificate, 'California General Education Transfer Curriculum (Cal-GETC)', which is 45358 and has its own record here. The college's own gap file already names that successor and counts it (counted_by).",
+   "state_courses": {
+    "listed": 66,
+    "active": 65
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52632011143",
+   "counted_by": {
+    "file": "kb/program_requirements_college/taft/named_gaps_s739.json",
+    "reason": "successor_printed"
+   },
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)"
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "cn": "46515",
+   "title": "Associate of Science in Modern Policing",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "C",
+   "flag": "not_in_current_catalog_verify",
+   "bar": 15,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "status": 200,
+     "sha256": "d8f45a92ae310906"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog",
+     "status": 200,
+     "sha256": "9f4f53b7e7268cc5"
+    }
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+   "evidence": "The catalog's list of 52 degrees and certificates has no 'Associate of Science in Modern Policing'. The nearest printed degree is 'Criminal Justice Administration', which no active number of the college carries; it prints 9 of the 14 courses the state lists for this one, and nine more. The catalog's front page names a '2026-2027 Catalog Addendum' and gives no address for it, so the addendum was not read and a later read has to verify this.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "wrong-page worker (S880)",
+   "run": "52632011143, 52632666572"
+  }
+ ]
+}

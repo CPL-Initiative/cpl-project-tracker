@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records that hold another program's page: 43533 Information Technology Specialist. The first read (run 52629540480) found the program in the catalog's list and printed its page folded; this one reads that page's own content, line for line. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Lemoore College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "Lemoore College's own 2026-2027 catalog (westhillslemoore.elumenapp.com), served by its catalog vendor's API (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,information-technology-specialist-fall-2023?tenant=westhillslemoore.elumenapp.com",
+   "why": "43533: the program's own page, as the list links it",
+   "capture_view": true
+  }
+ ]
+}

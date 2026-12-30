@@ -31,7 +31,7 @@ function open(place, turns) {
     sent.push({ body: JSON.parse(init.body), cut: () => !!(init.signal && init.signal.aborted) });
     if (t.hang) return new Promise(() => {});
     if (t.down) return Promise.reject(new TypeError("Failed to fetch"));
-    if (t.status) return Promise.resolve({ ok: false, status: t.status, json: () => Promise.resolve({ error: "Her daily limit is reached.", code: t.code }), text: () => Promise.resolve("") });
+    if (t.status) return Promise.resolve({ ok: false, status: t.status, json: () => Promise.resolve({ error: t.error || "Her daily limit is reached.", code: t.code }), text: () => Promise.resolve("") });
     return Promise.resolve({ ok: true, status: 200, body: { getReader: () => ({ releaseLock() {}, read: () => {
       if (i < t.say.length) { const s = t.say[i++]; return new Promise((r) => real(() => r({ value: new TextEncoder().encode(s[1]), done: false }), s[0] * 1000 / FAST)); }
       return t.end === false ? new Promise(() => {}) : Promise.resolve({ value: undefined, done: true });
@@ -89,6 +89,12 @@ const WHOLE = { say: [[1, SAY("Yes, it counts.")], [1, DONE]] };
     p = open(place, [{ say: [[1, 'event: error\ndata: {"error":"empty_answer"}\n\n'], [1, DONE]] }]);
     await p.ask("Zebra?"); await p.seconds(4);
     check(is("an empty answer keeps its own words"), /Try rephrasing/.test(p.says()) && !p.again().length, p.says());
+    p = open(place, [{ status: 503, error: "database_unavailable" }]);
+    await p.ask("Does Norco give credit for EMT?"); await p.seconds(2);
+    check("⭐ " + is("a database that does not answer is named, with a time to wait and Try again"), /I can.t reach COBI.s records right now\. Give it a few minutes\./.test(p.says()) && !/database|503/i.test(p.says()) && p.again().length === 1, p.says());
+    p = open(place, [{ status: 503, error: "something else" }]);
+    await p.ask("Does Norco give credit for EMT?"); await p.seconds(2);
+    check(is("any other 503 keeps the plain words"), /I couldn.t answer just now\./.test(p.says()) && !/records/.test(p.says()) && p.again().length === 1, p.says());
     p = open(place, [{ status: 429, code: "daily_ip" }]);
     await p.ask("Does my EMT count?"); await p.seconds(2);
     check(is("a daily limit keeps its own words, and offers no second try"), /Her daily limit is reached\./.test(p.says()) && !p.again().length, p.says());

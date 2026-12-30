@@ -1,0 +1,28 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records whose page prints another title: 08259 Word Information Processor, 21183 Supervisor - 3 and 38090 Fitness Specialist Certification. The earlier batch says the catalog prints each one's state number under another title, and these pages settle it. One load of the catalog PDF. robots.txt first, no model call, nothing written. A refusal ends the read.",
+ "college": "East Los Angeles College",
+ "questions": {
+  "section": "The program's own section in the catalog PDF, line for line, with the state number it prints."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "section"
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf",
+   "why": "21183 (PDF p.156), 08259 (pp.174-175) and 38090 (p.235)"
+  }
+ ],
+ "pdf_span": [
+  155,
+  236
+ ],
+ "pdf_page_cap": 90,
+ "pdf_unfolded": true
+}

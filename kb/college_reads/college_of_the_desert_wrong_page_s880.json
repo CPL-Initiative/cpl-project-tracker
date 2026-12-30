@@ -1,0 +1,23 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records that hold another program's page: 36131 Agriculture Office Professional was read from the top of a PDF page that prints no heading. The certificate's own page. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of the Desert",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-office-professional-certificate/",
+   "why": "36131",
+   "capture_view": true
+  }
+ ]
+}

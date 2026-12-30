@@ -177,6 +177,8 @@ def at_round(slug: str, rec: dict) -> dict:
     out = copy.deepcopy(rec)
     out.pop("hand_filed", None)
     out["source_url"], out["record"]["program"]["outcomes"] = was["source_url"], list(was["outcomes"])
+    if was.get("plo_handover"):          # the outcomes a round added were another program's, and left with their cohort key
+        out["plo_handover"] = copy.deepcopy(was["plo_handover"])
     return out
 
 
@@ -1148,8 +1150,9 @@ NEXT_CATALOG = "2027-28"
 LOOKED = {slug: "2026-12-28" for slug in BY_DEPARTMENT}          # the day a college's pages were read, where it is not the first day
 # The batches filed by hand whose records without outcomes get a row (COBIx's notes on #5722 and #5730): every batch of the
 # missing-records rounds that the filer lists, so a new round needs no edit here. by_hand() reads the records read again
-# (READ_AGAIN.BATCH, a manifest of the same shape) with them. The catalog each record was read from prints none for it. Such
-# a record says nothing of the college's other pages, so its reason has a name of its own.
+# (READ_AGAIN.BATCHES, manifests of the same shape) with them. The catalog each record was read from prints none for it. Such
+# a record says nothing of the college's other pages, so its reason has a name of its own. A record emptied because the
+# catalog does not print its program has no row: there is no page of it to look at again.
 BY_HAND = tuple(b for b in HAND.BATCHES if "_missing" in b)
 CATALOG_NONE = ("catalog_prints_none", "the 2026-27 catalog its record was read from prints no outcomes for it")
 
@@ -1170,13 +1173,13 @@ def recheck_reason(slug: str, cn: str, why: str) -> str | None:
 
 
 def by_hand() -> list[dict]:
-    """The records of BY_HAND and of the batch read again that hold no outcome, in the manifests' order. A later round that
-    fills one takes its row out."""
+    """The records of BY_HAND and of the batches read again that hold no outcome, in the manifests' order. A later round
+    that fills one takes its row out."""
     out = []
-    for batch in (*BY_HAND, READ_AGAIN.BATCH):
+    for batch in (*BY_HAND, *READ_AGAIN.BATCHES):
         day = re.search(r"(\d{4})(\d\d)(\d\d)", batch)
         for slug, c in _json(os.path.join(COLLEGE_DIR, batch + ".json"))["colleges"].items():
-            for cn in (r["control_number"] for r in c["records"]):
+            for cn in (r["control_number"] for r in c["records"] if r.get("verdict") != "not_in_catalog"):
                 rec = _json(os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"))
                 if not held(rec):
                     out.append({"college": rec["college"], "slug": slug, "control_number": cn, "title": rec["title"], "award": rec["award"],

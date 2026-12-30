@@ -4,57 +4,17 @@
  "shape": "degree",
  "title": "Nursing, Registered",
  "award": "A.S. Degree",
- "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=563",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=562",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9872,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9872,
-    "output_tokens": 2781,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2781,
-  "output_tokens_details": {
-   "thinking_tokens": 918
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.09511,
- "ms": 22298,
- "seconds": 22.7,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 13,
+   "placed": 17,
    "listed": 17,
-   "share": 0.765,
-   "missing": [
-    "ANTH310",
-    "ANTH481",
-    "BIOL430",
-    "ETHNS300"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "course_id": [
@@ -67,31 +27,38 @@
    "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 6,
+   "codes": [
+    "ETHNS320",
+    "ETHNS330",
+    "ETHNS350",
+    "ETHNS360",
+    "SOC300",
+    "SOC321"
+   ],
+   "flagged": [
+    "ETHNS320",
+    "ETHNS330",
+    "ETHNS350",
+    "ETHNS360",
+    "SOC300",
+    "SOC321"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    66.0,
-    67.0
+    74.0,
+    75.0
    ],
    "stated": [
     74.0,
     75.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 66.0-67.0; the catalog states 74.0-75.0",
-    "electives would fill the rest, but the reader's note says the requirements run outside the text read"
-   ],
-   "fill_refused": {
-    "gap": "section_cut_off",
-    "words": "The text begins mid-table at page 563; the section heading, block heading and the first rows (likely BIOL 430 and an ANTH 310/ANTH 481/ETHNS 300 etc. choice) are on page 562, not supplied."
-   }
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -101,15 +68,11 @@
    "program": 10,
    "courses": 0,
    "count": 10,
-   "not_verbatim": [
-    "integrate the nursing process with critical reasoning skills, in direct and indirect nursing care to meet the patientâ€™s developmental and basic human needs."
-   ],
-   "why": [
-    "not in the catalog text as printed: integrate the nursing process with critical reasoning skills, in direct and indi"
-   ],
+   "not_verbatim": [],
+   "why": [],
    "heading_printed": true,
    "heading_without_outcomes": false,
-   "pass": false
+   "pass": true
   },
   "careers": {
    "count": 2,
@@ -122,21 +85,7 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": false,
-  "gaps": [
-   {
-    "gap": "section_cut_off",
-    "label": "The program's section runs onto a page the read did not hold, so part of its requirements is missing from the record and its units cannot be checked against the printed total.",
-    "words": "an electives fill was refused: the reader's note says the requirements run outside the text read: \"The text begins mid-table at page 563; the section heading, block heading and the first rows (likely BIOL 430 and an ANTH 310/ANTH 481/ETHNS 300 etc. choice) are on page 562, not supplied.\""
-   }
-  ],
-  "confidence": {
-   "unit_arithmetic": 20,
-   "course_list_match": 50,
-   "ge_pattern": null,
-   "catalog_year": 100,
-   "source": 80
-  }
+  "pass": true
  },
  "record": {
   "program": {
@@ -162,7 +111,7 @@
    },
    "electives_fill_degree": true,
    "outcomes": [
-    "integrate the nursing process with critical reasoning skills, in direct and indirect nursing care to meet the patientâ€™s developmental and basic human needs.",
+    "integrate the nursing process with critical reasoning skills, in direct and indirect nursing care to meet the patient’s developmental and basic human needs.",
     "revise individualized nursing interventions to safely provide care to assist adult and older adult patients in need of preventative, restorative, or rehabilitative patient centered care.",
     "incorporate evidence-based practice, patient care standards, informatics, and critical thinking skills to enhance safety, quality improvement, and effectiveness of nursing care.",
     "generate therapeutic, respectful, and caring communication with patients and families, while promoting collegiality with peers and colleagues.",
@@ -180,7 +129,7 @@
   },
   "blocks": [
    {
-    "name": "Degree Requirements (table continued from previous page; heading not in text)",
+    "name": "Degree Requirements",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -189,6 +138,69 @@
      "max": null
     },
     "courses": [
+     {
+      "code": "ANTH 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ANTH 481",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "ETHNS 300",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "ETHNS 320",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "ETHNS 330",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "ETHNS 350",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "ETHNS 360",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "SOC 300",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "SOC 321",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 430",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
      {
       "code": "BIOL 431",
       "units": 5,
@@ -229,7 +241,7 @@
        {
         "code": "ENGL 488",
         "units": 4,
-        "catalog_addition": true
+        "catalog_addition": false
        },
        {
         "code": "ESLW 340",
@@ -278,38 +290,36 @@
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "BIOL 430",
-    "why": "not in the visible requirements table (likely on page 562, cut off); named only in enrollment eligibility"
-   },
-   {
-    "code": "ANTH 310",
-    "why": "not in the visible requirements table (likely on page 562, cut off); named only in enrollment eligibility"
-   },
-   {
-    "code": "ANTH 481",
-    "why": "not in the visible requirements table (likely on page 562, cut off); named only in enrollment eligibility"
-   },
-   {
-    "code": "ETHNS 300",
-    "why": "not in the visible requirements table (likely on page 562, cut off); named only in enrollment eligibility"
-   },
-   {
-    "code": "ENGWR 488",
-    "why": "table prints the alternative as ENGL 488; ENGWR 488 named only in enrollment eligibility"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The text begins mid-table at page 563; the section heading, block heading and the first rows (likely BIOL 430 and an ANTH 310/ANTH 481/ETHNS 300 etc. choice) are on page 562, not supplied. Visible rows sum to 66-67 units against the printed Total Units 74-75, consistent with about 8 units missing.",
-   "Section heading inferred as 'A.S. in Nursing, Registered' from the parallel 'A.S. in Nursing, Vocational' heading; not printed in the supplied text.",
-   "Footnote '1CHEM 305 with C or better required as prereq' refers to a row not visible (footnote marker not shown in visible rows).",
    "The ENGL C1000 alternative is printed as 'ENGL 488' in the table, while eligibility text and closed list use ENGWR 488; recorded as printed with catalog_addition true.",
    "Degree requires the program plus Local GE or Cal-GETC and sufficient electives for at least 60 units; no degree total or GE units printed for this award.",
-   "Outcomes copied as printed, including the encoding artifact 'patientâ€™s' (patient's).",
-   "The A.S. in Nursing, Vocational section on page 564 was ignored."
+   "The A.S. in Nursing, Vocational section on page 564 was ignored.",
+   "The catalog file prints the apostrophe of patient's as three broken letters; the record writes it whole.",
+   "BIOL 430 is printed with 5 units and the mark of footnote 1: CHEM 305 with C or better required as prereq."
   ]
  },
- "extracted_run": 45353709365,
- "read_run": "39047070975"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52553591264",
+ "hand_filed": {
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=562",
+  "retrieved": "2026-12-29 07:33-07:41 PT",
+  "match_confidence": 95,
+  "match_why": "the section prints the same title and award, and the record as filed",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "fe2439ded75322a373f066c0904fb181c327e5ce40c70fd8fec5294d0d579593",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (17 listed)"
+ }
 }
