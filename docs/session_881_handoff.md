@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 797 (Dec 30, 12:59Z)
+
+- **Step 1 of the missing courses is open as #5862** (draft, head `afa309d41f`, label `cobix-review`): the one reader `kb/course_list.py`, the empty additions file, the morning build through it, `tests/course_list_test.py` (18 checks, in shard 6) with the 37 files that still read the spreadsheet alone named. All 141,738 rows of the real list come through equal and in order. Job `b1miq8fki` (`$S/list1_ready.sh`) runs `check_generated.sh`, then marks it ready and posts the Ready line.
+- **Next, the second pull request** (branch from `main` once #5861 and #5862 are in): the 223 and the 306 with ENGL C1000E as lines of the additions file. Rows and evidence: `$S/nocard/split3.json`, `place.json`, `july.py`; the card for a common number goes in the `CommonCourseNumber` column too.
+- #5860 (Sierra) has its Ready line; #5861 waits for its test; #5858 waits for its helper's push.
+
 ## NEWEST STATE, 796 (Dec 30, 12:55Z)
 
 - **Sierra's change #5860 is ready for COBIx** (head `c2bbf3d502`, I read the diff line by line; both additions are in: *A+* is a word of its own, the marked precedent line comes first). Job `biv7o1rju` posts the Ready line after `test`. The helper is done (`a6b72e3fd9ff0b526`, worktree `synth` stays for a finding). It found one thing left: the exhibit search joins *vocational nursing* into one word and finds nothing for it; a change to the database function, later.
