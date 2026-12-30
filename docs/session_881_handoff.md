@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 789 (Dec 30, 12:25Z)
+
+- **The common numbers' lookup is written and tested** (branch `claude/common-numbers-find-their-card-s880`, worktree `plan`, pushed, no pull request yet): `Identity._common_numbers`, 57 common number cards, 27 with a C-ID that most of their own members hold (all match the official pairs: PSYC C1000 and PSY 110, HIST C1001 and HIST 130 …); seven new checks in `tests/roep_display_test.py`, 0 failures. A comparison of every program's facts with and without it runs as job `bfied1fd7` (`$S/ccn_compare.py`, result `$S/ccn_compare.json`, keys `rows` = [college, number, counts before, counts after, figure before, figure after]).
+- **Left:** read the comparison (programs with a new *Adopt* chip, any chip lost, any figure that moved), open five programs by hand, build the page file after round 21 (#5858) or before it, whichever goes first, then the pull request.
+
 ## NEWEST STATE, 788 (Dec 30, 12:23Z)
 
 - **In hand (mine, worktree `plan`): a printed common course number finds its card by its own number.** Proof live: San Diego Mesa 05304's `STAT C1000` holds `identity: null`, so no *Adopt* chip, while 109 colleges' STAT C1000 sit on that card. Told to Sam in a line (about 1,840 programs, first count).
