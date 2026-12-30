@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 621 (Dec 30, 00:05Z)
+
+- **Task 60: head `148400e9d1`, tests in** (`tests/cpl_pathways_student.test.js` 58/58, 12 new; five guards each turn one red, `$S/stud/mut_cred.py`). The 155 page tests run in the background (log `$S/check/hear_cred.log`, one `ok` line a file). **Then:** the 41 accessibility targets (background), the picture with stand-in programs, the pull request (low-risk), one line and two pictures to Sam.
+- **#5796 was freshened by the merge workflow** (head `d5c130aa17`); its tests run.
+- Database: no answer at 00:05Z either (39 minutes). Sam's word on the restart is open.
+
 ## NEWEST STATE, 620 (Dec 30, 00:02Z)
 
 - **Task 60: head `b0f73ef8b8`** (style added; `cpl_pathways_search` 73/73 and `cpl_pathways_guide` 53/53 still pass). First look good: `$S/stud/20261229_fresno_b.png`, made by `ROOT=$S/paths PORT=8944 QUIET=1 … node shot.js x "cpl-pathways/college/Fresno%20City%20College/search/POST/public" 1440 1500 'wait:3500' save:fresno_b` (**the address has no `#` in this script**). The program list under the leading row needs stand-in records (`EXTRA`) for the picture. Then the tests and the rest of block 619's list. Sam was told in one line that a picture follows.
