@@ -20,6 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import _course_outcomes_headings as H  # noqa: E402
 import _program_outcomes_add as A  # noqa: E402
 import _program_outcomes_printed as P  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
@@ -132,15 +133,19 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
         cns += [(name, r["control_number"]) for r in rows]
         folder = os.path.join(A.COLLEGE_DIR, slug, "records")
         on_disk = {f[:-5]: json.loads(read(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json")}
-        live_only = set(A.PAIRS.LIVE_ONLY.get(slug, {}))
-        check(not live_only & set(on_disk) and {r["control_number"] for r in rows if "record_file" in r} == live_only & {r["control_number"] for r in rows},
-              "%s: a live row with no committed record (%d) is in the receipt and the SQL, and gets no record file" % (name, len(live_only)))
+        live_only, older = set(A.PAIRS.LIVE_ONLY.get(slug, {})), set(A.PAIRS.LIVE_OLDER.get(slug, ()))
+        check(not live_only & set(on_disk) and {r["control_number"] for r in rows if "record_file" in r} == (live_only | older) & {r["control_number"] for r in rows}
+              and all(r["record_file"] is None for r in rows if "record_file" in r)
+              and all(A.held(on_disk[r["control_number"]]) == [a["text"] for a in r["added"]] and "plo_handover" not in on_disk[r["control_number"]]
+                      for r in rows if r["control_number"] in older),
+              "%s: a live row with no committed record (%d), or older than a committed one that holds the page's outcomes already (%d), is in the receipt "
+              "and the SQL, and gets no record file" % (name, len(live_only), len(older)))
         files = {n: {r["key"]: r for r in P.rows_of(A.printed(n))} for n in
                  {os.path.basename(p)[:-5] for p in receipt["printed_sets"]}}
         bad = []
         for r in rows:
             texts = [a["text"] for a in r["added"]]
-            if r["control_number"] in live_only:
+            if r["control_number"] in live_only | older:
                 p = next(f[r["printed"]] for f in files.values() if r["printed"] in f)
                 h, held = {"before": {"outcomes": []}, "added": r["added"]}, texts
             else:
@@ -176,7 +181,7 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
         load, _ = C.load_rows(name)
         by = {r["control_number"]: r for r in load}
         want = {r["control_number"]: {"batch": A.batch_of(slug), "flag": r["flag"], "confidence": r["confidence"],
-                                      "application": A.RULES[r["rule"]][2]} for r in rows}
+                                      "application": A.RULES[r["rule"]][2]} for r in rows if r["control_number"] not in older}
         here, bare = [cn for cn in want if cn in by and not gave_back(slug, cn)], [cn for cn in want if cn in by and gave_back(slug, cn)]
         check(here and all(by[cn]["checks"].get("plo_handover") == want[cn] for cn in here)
               and all(not C.before_plo_handover(name, by[cn])["record"]["program"]["outcomes"] for cn in here)
@@ -476,6 +481,73 @@ finally:
     A.printed = kept
 check(stopped, "a department's outcome that is on no printed line stops the build")
 
+# Round 6: lists a session read line by line. kb/program_outcomes_places/<slug>.json says where each stands and which record it is for.
+r6 = {slug: json.loads(read(A.receipt_path(slug))) for slug in A.ROUNDS[6]}
+got6 = {slug: {r["control_number"]: r for r in rc["rows"]} for slug, rc in r6.items()}
+left6 = {slug: {s["control_number"]: s["why"] for s in rc["skipped"] if not s["holds"]} for slug, rc in r6.items()}
+text6 = {slug: {cn: [a["text"] for a in r["added"]] for cn, r in rows6.items()} for slug, rows6 in got6.items()}
+page6 = {slug: {cn: {p["key"]: p for p in A.printed(slug)["programs"]}[r["printed"]] for cn, r in rows6.items()} for slug, rows6 in got6.items()}
+for slug, rows6 in got6.items():
+    doc, recs6, odd = P.places(slug), A.records(slug), []
+    given = {p["record"]: p for place in doc["lists"] for p in place["programs"]}
+    names = {cn: (A.page_title(x["title"]), A.award_kind(x["award"])) for cn, x in recs6.items()}
+    alike = collections.Counter(names.values())
+    for cn, r in rows6.items():
+        p, told = page6[slug][cn], given[cn].get("rule")
+        title_and_award = not p["control_number"] and A.page_title(p["title"]) == names[cn][0] and names[cn][1] in A.page_kinds(p["award"], p["title"])
+        if r["rule"] != ("own_page_own_number" if p["control_number"] == cn else told or ("own_page" if title_and_award and alike[names[cn]] == 1 else None)) \
+                or r.get("why") != given[cn].get("why") or (told and not r["why"]) or not all(x in " ".join(p["named"]) for x in (p["title"], p["award"], p["control_number"] or "")):
+            odd.append(cn)
+    check(not odd and set(given) == set(rows6), "%s: a row at 95 has the control number its page prints, one at 90 the page's title and award with no second "
+          "record of them, and any other the rule and the reason a session gave it" % slug, odd)
+    marked = [(cn, t[:60]) for cn, ts in text6[slug].items() for t in ts if P.PLACE_LABEL.search(t) or P.PLACE_MARK.match(t) or H.OUTCOME_LABEL.match(t)
+              or H.heading_only(t) or P.PLACE_HEAD.match(t) or t.endswith(":")]
+    check(not marked and {cn: why for cn, why in left6[slug].items() if why != A.NOT_LIVE} == {
+        cn: why for cn, why in doc["without"].items() if cn not in A.PAIRS.LIVE_LACKS.get(slug, ())},
+          "%s: no outcome is a heading or keeps its number or its label, and each record left with none has a reason of its own" % slug, marked)
+no_row = {slug: sorted(cn for cn, why in left6[slug].items() if why == A.NOT_LIVE) for slug in left6}
+check(no_row.pop("miracosta") == ["05143", "07862", "15183", "46055"] and not any(no_row.values()),
+      "MiraCosta: four records with no live row take nothing", no_row)
+trade, trade_recs = got6["los_angeles_trade_technical"], A.records("los_angeles_trade_technical")
+check((trade["10405"]["confidence"], page6["los_angeles_trade_technical"]["10405"]["control_number"]) == (85, "31059")
+      and A.held(trade_recs["31059"]) == text6["los_angeles_trade_technical"]["10405"]
+      and {cn for cn, r in trade.items() if "record_file" in r} == {"08481", "21852"} == A.PAIRS.LIVE_OLDER["los_angeles_trade_technical"],
+      "Los Angeles Trade-Technical: of two certificates of one title, the page prints the second one's number, and the first says so; two live rows older than "
+      "their committed records take the outcomes those records hold")
+shasta = got6["shasta"]
+sets = {start: [cn for cn, r in shasta.items() if r["title"].startswith(start)] for start in ("University Studies", "General Studies -")}
+check([len(cns) for cns in sets.values()] == [9, 9] and len({tuple(text6["shasta"][cn]) for cn in sets["University Studies"]}) == 1
+      and {len({tuple(text6["shasta"][cn]) for cn in sets["General Studies -"] if cn != "18625"})} == {1}
+      and {shasta[cn]["confidence"] for cns in sets.values() for cn in cns} == {65, 75} and shasta["18625"]["confidence"] == 65,
+      "Shasta: the emphases of one degree share the list the catalog prints for the degree; the one with a page of its own, under another name, takes that page's", sets)
+check(text6["cosumnes_river"]["30720"] == text6["cosumnes_river"]["42792"] and [got6["cosumnes_river"][cn]["confidence"] for cn in ("42792", "30720")] == [90, 65]
+      and {"12790", "12725"} <= set(left6["cosumnes_river"]) and left6["cosumnes_river"]["12790"] == A.PAGE_EMPTY,
+      "Cosumnes River: the older of two versions takes the newer one's page at 65; Chemistry's own page prints none")
+bio = page6["los_angeles_pierce"]["46459"]
+check(len(text6["los_angeles_pierce"]["46459"]) == 6 and "Quality:" in bio["lines"] and not any("Quality:" in t for t in text6["los_angeles_pierce"]["46459"])
+      and max(len(a["lines"]) for a in got6["los_angeles_pierce"]["46459"]["added"]) == 13,
+      "Los Angeles Pierce: the name of a group inside a list stays with the printed lines and in no outcome; one outcome runs over thirteen lines")
+check(sum(len(ts) for ts in text6["sacramento_city"].values()) == 70 and sum("180°" in t for ts in text6["sacramento_city"].values() for t in ts) == 1
+      and not any("\ufffd" in t for by in text6.values() for ts in by.values() for t in ts),
+      "Sacramento City: the degree sign the PDF's text breaks is whole, and no broken letter stands in any outcome")
+check(page6["ohlone"]["36031"]["lines"][1].startswith("1. Analyze") and text6["ohlone"]["36031"][0].endswith("including poems, short stories, essays, novels, and plays."),
+      "Ohlone: a number the PDF's text sets at the end of an item's first line is no part of the outcome")
+check(page6["san_diego_city"]["09461"]["lines"][0].endswith("Program will be able to:") and text6["san_diego_city"]["09461"][0].startswith("Demonstrate preparedness"),
+      "San Diego City: the heading and its lead-in end where the first outcome begins, on one printed line")
+check([got6["copper_mountain"][cn]["rule"] for cn in ("14751", "18519", "18520")] == ["own_page_set_of_the_program"] * 3
+      and A.recheck_reason("copper_mountain", "43854", left6["copper_mountain"]["43854"]) == "only_another_programs_set_is_printed"
+      and A.recheck_reason("san_diego_city", "09462", left6["san_diego_city"]["09462"]) == "program_not_in_the_catalog"
+      and A.recheck_reason("los_angeles_pierce", "46477", left6["los_angeles_pierce"]["46477"]) == "outcomes_page_not_read",
+      "Copper Mountain: one list above two awards is the program's, though the title and the award are the record's; History takes nothing from the transfer degree; a "
+      "program the catalog does not print, and a page not read, each have a word of their own")
+known = [(slug, cn) for slug in A.ROUNDS[6] for cn, x in ((f[:-5], json.loads(read(os.path.join(A.COLLEGE_DIR, slug, "records", f))))
+         for f in sorted(os.listdir(os.path.join(A.COLLEGE_DIR, slug, "records")))) if (x.get("hand_filed") or {}).get("batch") in A.SEEN[slug]]
+check(len(known) > 20 and all(A.read_again(slug, cn) is None for slug, cn in known) and not set(A.SEEN) & {s for r in range(1, 6) for s in A.ROUNDS[r]},
+      "a later read that stood on file when round 6 was built is the record the round looked at, and no earlier round takes that rule", len(known))
+rows_of_leads = [(r["slug"], r["control_number"]) for r in json.loads(read(A.LEADS))["rechecks"]]
+check(len(set(rows_of_leads)) == len(rows_of_leads) and {(slug, cn) for slug, by in left6.items() for cn, why in by.items() if why != A.NOT_LIVE} <= set(rows_of_leads),
+      "each record left with none has one row in the rechecks, and no record has two")
+
 # ── the printed sets read back from their pages ──────────────────────────────
 SF_TEXT = """##### PAGE 1 · answers: outcomes
 url: https://www.ccsf.edu/x/ccsf-catalog-2026-27.pdf
@@ -770,6 +842,115 @@ check([sorted(A.list_kinds(t)) for t in ("A.S.-T", "AA/AS", "AS Degree", "CA", "
       == [["AS-T"], ["AA", "AS"], ["AS"], ["CERTIFICATE"], ["NONCREDIT"], ["BS"]]
       and A.program_key("http://x.edu/p.php?catoid=13&poid=35&print") == A.program_key("http://x.edu/p.php?catoid=13&poid=35")
       and A.program_key("https://x.edu//a/b/#c") == "https://x.edu/a/b", "the awards of a list's lines, and one program under two spellings of its address")
+
+# Round 6: a list by its places. A PDF whose list runs over a page's end, names a group and breaks a letter; and a web page that sets the
+# heading, its lead-in and the first outcome on one line. Each thing the college's file says is held to the page, or the build stops.
+PL = """##### PAGE 1 · answers: outcomes
+url: https://x.edu/catalog.pdf
+access: ok
+[pdf page 7]
+WELDING
+Associate in Science (12345)
+Program Learning Outcomes
+Upon completion of this program the student will be able to:
+Use of tools
+1. Weld a health-
+related joint (PSLO-1).
+2. Improve perfor-
+7
+[pdf page 8]
+X COLLEGE CATALOG
+mance at 180\ufffd.
+Careers
+Good performance is paid.
+##### PAGE 2 · answers: outcomes
+url: https://x.edu/baking
+access: ok
+h1: Baking
+%sBaking - Certificate of Achievement
+(blank)
+Outcomes: Students will be able to: Bake a loaf for a guest. 2.
+Serve a cake at a
+table.
+""" % P.READ_TEXT
+PLACES = {"slug": "x", "source": "https://x.edu/catalog.pdf", "read_date": "2026-12-30", "read_runs": ["1"], "mended": {"180\ufffd": "180°"},
+          "lists": [{"heading": "7:3", "lead": "7:4", "labels": "7:5", "outcomes": "7:6-7; 8 + 8:2", "aside": "7:9; 8:1", "then": "Careers",
+                     "programs": [{"record": "12345", "title": "WELDING", "award": "Associate in Science", "control_number": "12345", "named": "7:1-2"}]}]}
+WEB = {**PLACES, "mended": {}, "lead_in_ends": "able to: ", "number_last": True, "lists": [
+    {"address": "https://x.edu/baking", "heading": "3", "outcomes": "3; 4-5", "then": None,
+     "programs": [{"record": "2", "title": "Baking", "award": "Certificate of Achievement", "named": "1"}]}]}
+
+
+def by_place(doc, text=PL, **edit):
+    """The rows of a places file, or the words the build stops with. edit changes the first list, program_<field> its first program."""
+    doc = json.loads(json.dumps(doc))
+    for k, v in edit.items():
+        (doc["lists"][0]["programs"][0] if k.startswith("program_") else doc["lists"][0])[k.replace("program_", "")] = v
+    held_places, P.places = P.places, lambda slug: doc
+    try:
+        return P.place_rows("x", [text])[0]
+    except SystemExit as e:
+        return str(e)
+    finally:
+        P.places = held_places
+
+
+got = by_place(PLACES)
+check([(r["key"], r["control_number"], r["address"], r["outcomes"]) for r in got]
+      == [("p.7 WELDING – Associate in Science", "12345", "https://x.edu/catalog.pdf#page=7", ["Weld a health-related joint.", "Improve performance at 180°."])]
+      and got[0]["lines"] == ["Program Learning Outcomes", "Upon completion of this program the student will be able to:", "Use of tools", "1. Weld a health-",
+                              "related joint (PSLO-1).", "2. Improve perfor-", "mance at 180°."] and got[0]["named"] == ["WELDING", "Associate in Science (12345)"],
+      "a list by its places: an item over a page's end is one outcome, its number and its label are no part of it, a group's name stays with the lines, and "
+      "the page's foot and head do not", got)
+got = by_place(WEB)
+check([(r["key"], r["heading"], r["outcomes"]) for r in got]
+      == [("Baking – Certificate of Achievement", "Outcomes: Students will be able to:", ["Bake a loaf for a guest.", "Serve a cake at a table."])],
+      "a web page's list that starts on its heading's line, and a number the text sets last", got)
+STOPS = {
+    "a line in none of the fields": (by_place(PLACES, labels=None), "is in none of its fields: Use of tools"),
+    "a list that goes on": (by_place(PLACES, outcomes="7:6-7", then="Careers"), "the line after it is '2. Improve perfor-'"),
+    "a page that ends elsewhere": (by_place(PLACES, then=None), "the line after it is 'Careers'"),
+    "a heading as an outcome": (by_place(PLACES, heading="7:1", lead="7:2", outcomes="7:3 + 7:6-7; 8 + 8:2", labels="7:4-5"), "no outcome: Program Learning Outcomes 1. Weld"),
+    "a lead-in as an outcome": (by_place(PLACES, heading="7:3", lead=None, outcomes="7:4; 6-7; 8 + 8:2"), "no outcome: Upon completion of this program"),
+    "another title": (by_place(PLACES, program_title="CUTTING"), "do not hold its title"),
+    "another award": (by_place(PLACES, program_award="Associate in Arts"), "do not hold its award"),
+    "another number": (by_place(PLACES, program_control_number="54321"), "do not hold its control_number"),
+    "a letter that is not broken": (by_place({**PLACES, "mended": {"181\ufffd": "181°"}}), "has no ['181\ufffd'] to mend"),
+    "another lead-in": (by_place({**WEB, "lead_in_ends": "know how to: "}), "its first line has no 'know how to: '"),
+    "two lists for one program": (by_place({**PLACES, "lists": PLACES["lists"] + [{**PLACES["lists"][0], "outcomes": "7:6-7; 8 + 8:2-3", "then": "Good"}]}), "a second row under the key p.7 WELDING"),
+}
+missed = {k: str(said)[:160] for k, (said, want) in STOPS.items() if not isinstance(said, str) or want not in said}
+check(not missed, "each thing the college's file says is held to the page, or the build stops: %s" % ", ".join(STOPS), missed)
+
+
+def place_match(told=None, number=None, title="Welding", others=()):
+    """The rule a page's list gets for record 1, Welding, A.S. Degree; or the words the build stops with."""
+    program = {"record": "1", "title": title, "award": "Associate in Science", "control_number": number, **({"rule": told, "why": "read side by side"} if told else {})}
+    doc = {"lists": [{"heading": "7:3", "programs": [program]}], "without": {"9": "its catalog page prints no outcomes"}}
+    row = P.row(key=P.place_key(doc["lists"][0], program), title=title, award=program["award"], control_number=number, address="https://x.edu/catalog.pdf#page=7",
+                outcomes=["Weld."], lines=["Weld."])
+    recs = {cn: {"title": "Welding", "award": "A.S. Degree"} for cn in ("1", *others)}
+    held_places, P.places, A.printed = P.places, lambda slug: doc, lambda slug: {"programs": [row]}
+    try:
+        got, left = A.match_place("x", {**recs, "9": {"title": "Baking", "award": "A.S. Degree"}})
+        return got["1"][0], left
+    except SystemExit as e:
+        return str(e)
+    finally:
+        P.places, A.printed = held_places, kept
+
+
+none9 = {"9": "its catalog page prints no outcomes"}
+check([place_match(), place_match(number="1"), place_match(number="7", told="own_page_other_number"), place_match("own_page_title_spelled", title="Welding II"),
+       place_match("own_page_set_of_the_program"), place_match("own_page_of_two_versions", others=("2",))]
+      == [("own_page", none9), ("own_page_own_number", none9), ("own_page_other_number", none9), ("own_page_title_spelled", none9), ("own_page_set_of_the_program", none9),
+          ("own_page_of_two_versions", {**none9, "2": A.PAGE_UNREAD})]
+      and all("no rule" in place_match(**x) for x in ({"number": "7"}, {"title": "Welding II"}, {"others": ("2",)}))
+      and all("own_page" in place_match("own_page_title_spelled", **x) for x in ({}, {"number": "1"}))
+      and all(P.PLACE_HEAD.match(x) for x in ("PROGRAM LEARNING OUTCOMES (PLOs)", "Learning Outcome(s):", "Program Level Student Learning Outcomes:",
+                                                 "UNIVERSITY STUDIES DEGREE LEARNING OUTCOMES:", "Outcomes"))
+      and not any(P.PLACE_HEAD.match(x) for x in ("learning outcomes", "Outcomes of a trial are read.", "Program Learning Outcomes are written by faculty")),
+      "a match by place: the page's number, or its title and award where one record has them, needs no rule of its own and takes none; every other needs one")
 
 # ── a page a runner read: its own title and award decide whose set it prints ─
 PAGES = [P.row(**r) for r in (
