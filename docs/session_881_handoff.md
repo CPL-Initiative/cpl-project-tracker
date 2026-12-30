@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 750 (Dec 30, 08:59Z)
+
+- **Round 19 is #5853** (draft, head `f5469984d0430b8ddb78b6692d8d7bcc1356bdd5`, branch `claude/missing-records-19-s880`, worktree `front`, 64 files): 27 records at Cosumnes River 8, Long Beach City 3, Mission 6, Norco 6, San Diego Miramar 4 (9 at 90, 10 at 85, 5 at 80, 2 at 75, 1 at 60), 17 of the 45 not in the 2026-27 catalog, one already filed by #5835. Its helper `aa15f452f83d38be2` has not handed back yet. **Then:** a sample (the 60 and the two at 75 first), ready, COBIx, `after19.sh` copied from `$S/door/after18.sh`. **Build the page file on its branch from the newest `main` just before *ready*** (block 746).
+- **#5851** has its Ready line (`test` green 08:57Z) and waits for COBIx. **#5852** waits for its helper's report.
+- **Order for COBIx:** #5851, #5852, then #5853; round 20, round 21 and the loader's fix after it, because each builds the page file.
+
 ## NEWEST STATE, 749 (Dec 30, 08:55Z)
 
 - **Sierra's count of colleges is #5852** (draft, head `43bba8365ca8d974453130dc2110d03079d7e30d`, branch `claude/sierra-program-count-s880`, worktree `synth`, 5 files): the count is worked out in code from the search's rows, each college once in its best group, and stands as the block's last line. **For LVN the right number is 38, not 37** (Golden West holds only bridges; Chaffey *Nursing: Vocational* and Imperial Valley *Nursing - Vocational (V.N.)* are found by their code); welding at least 50 (cut by the limit), paramedic 33, dental hygiene 15. Its helper `a6b72e3fd9ff0b526` has not handed back yet. **Then:** read it, ready, COBIx (high risk), merge, the deploy with Sam's exact command from `/home/user`, the smoke run, one live LVN question read whole, one line to Sam (38, where I had said 37).
