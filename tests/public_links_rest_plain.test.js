@@ -28,6 +28,7 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
 const PAGES = {
   "library/index.html": "the CPL Library",
   "library/adopt/index.html": "the Credential Catalog",
+  "library/adopt/evidence/index.html": "a request's evidence, the page a college opens",
   "library/cpl-opportunity/index.html": "CPL Opportunity",
   "library/my-cpl-story/index.html": "My CPL Story",
   "library/cpl-innovation-showcase/index.html": "the Innovation Showcase",
@@ -100,7 +101,7 @@ const KEPT = [
 
 // A link inside a sentence, on each page that has one, and the words that stand for it below.
 const SENTENCE = {
-  "library/adopt/index.html": ".panel p > a", "library/cpl-opportunity/index.html": ".cpo-notes a", "library/my-cpl-story/index.html": "footer a",
+  "library/adopt/evidence/index.html": ".ev a", "library/adopt/index.html": ".panel p > a", "library/cpl-opportunity/index.html": ".cpo-notes a", "library/my-cpl-story/index.html": "footer a",
   "fact-sheet/index.html": "a", "funding-model/index.html": "p > a", "funding-model/memo/index.html": ".memo a", "kb-portal/index.html": ".markdown-body p a", "sierra/index.html": ".s-bubble a", "prototype/skyview.html": "p > a",
 };
 // A script a page loads for its words and never for its styles: the script draws into one place, and the page does not have it.

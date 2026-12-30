@@ -42,6 +42,7 @@ const PAGES = [
   { page: "funding-model/index.html", link: "../library/public_band.css", header: "funding-model/story_hero.js", adds: /classList\.add\("fh-hero"[^)]*\)/g },
   { page: "library/index.html", link: "./public_band.css", tag: /<section class="hero[^>]*>/g },
   { page: "library/adopt/index.html", link: "../public_band.css", tag: /<section class="hero[^>]*>/g },
+  { page: "library/adopt/evidence/index.html", link: "../../public_band.css", tag: /<[a-z]+ class="[^"]*\bev-band\b[^>]*>/g },
   { page: "library/my-cpl-story/index.html", link: "../public_band.css", tag: /<main class="hero[^>]*>|<div class="cta[ "][^>]*>/g },
   { page: "library/cpl-innovation-showcase/index.html", link: "../public_band.css", tag: /<section class="top[^>]*>/g },
   { page: "library/cpl-opportunity/index.html", link: "../public_band.css", also: "college_cpl_workbook.js", tag: /<div class="cpo-hero\b(?!-)[^>]*>/g },

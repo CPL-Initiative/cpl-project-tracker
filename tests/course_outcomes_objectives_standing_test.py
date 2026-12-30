@@ -688,6 +688,7 @@ READERS = {
     "commons_data.js": "the SLO panel's subject drill reads kind=in.(slo,objective), each kind under its own heading (#3412)",
     "commons_canonical_lists.js": "kind=eq.slo on Unique SLOs and Course SLOs; objectives are not read",
     "program_requirements.js": "kind=eq.slo",
+    "library/adopt/evidence.js": "a request's evidence reads kind=in.(slo,objective), the newest read of each kind apart, each quote and list under its own kind's name",
     "kb/_build_adopt_align.py": "kind=eq.slo",
     "kb/_build_exhibit_slo_neighbors.py": "kind=eq.slo",
     "kb/_mid_outcomes_compare.py": "keys on kind",

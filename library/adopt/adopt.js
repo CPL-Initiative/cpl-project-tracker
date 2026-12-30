@@ -844,6 +844,57 @@
       + "</div>";
   }
 
+  /* What the college will see (Sam, 2026-12-28: "the request would be strong if it came to the college showing the skill and
+     slo/objective alignment and confidence score"): the evidence page (evidence/, evidence.js) small, for one of the picked
+     college's courses, with the link the person puts in their own message. It stands in both requests, Ask us to
+     prioritize and Ask a college to add it. Nothing is sent from here. evidence.js is read once, the first time a request
+     names a college whose course CPL-AI compared. */
+  function seeBox(c) {
+    var picked = keys(f.colleges), at = picked.length === 1 ? Number(picked[0]) : -1;
+    return at >= 0 && c.ai && !awardsAt(c, at) ? '<div class="rt see" id="pn-see" data-at="' + at + '"></div>' : "";
+  }
+  function loadEvidence() {
+    if (window.CPL_EVIDENCE) return Promise.resolve(window.CPL_EVIDENCE);
+    if (!state.evLoad) state.evLoad = new Promise(function (done, no) {
+      var s = document.createElement("script");
+      s.src = "./evidence.js"; s.onload = function () { done(window.CPL_EVIDENCE); }; s.onerror = function () { state.evLoad = null; no(new Error("not read")); };
+      document.head.appendChild(s);
+    });
+    return state.evLoad;
+  }
+  // One course's code however it is written: AJ 162, AJ-162, and MA 010 where the college's page says MA 10.
+  function codeText(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9]+/g, "").replace(/([A-Z])0+(?=\d)/g, "$1"); }
+  function drawSee(c) {
+    var box = $("pn-see"), k = box && Number(box.getAttribute("data-at")), courses, at, link = state.link;
+    if (!box || box._for === c || (!AI && !state.aiFailed)) return;
+    courses = aiCourses(c, k, 3).filter(function (x, i, all) { return all.map(function (y) { return y[1][0]; }).indexOf(x[1][0]) === i; });  // a course rated twice stands once, at its strongest
+    if (!courses.length) { box.hidden = true; return; }
+    box._for = c;
+    at = link && link.on === c ? link.c : "";  // the course named in the address, else the strongest
+    at = Math.max(0, courses.map(function (x) { return x[1][0]; }).indexOf(at), courses.map(function (x) { return codeText(x[1][0]); }).indexOf(codeText(at)));
+    box.innerHTML = '<p><b>What the college will see.</b> One page sets the certification beside the course, skill area by skill area. Put its link in your message to ' + esc(D.colleges[k][0]) + '.</p>'
+      + (courses.length > 1 ? '<p class="see-pick"><label for="pn-see-course">Course</label> <select id="pn-see-course">' + courses.map(function (x, i) {
+        return '<option value="' + i + '"' + (i === at ? " selected" : "") + ">" + esc(x[1][0] + ", " + x[1][1]) + "</option>"; }).join("") + "</select></p>" : "")
+      + '<div id="pn-see-mini" aria-live="polite"><p class="lines">Reading the comparison…</p></div>'
+      + '<p class="see-acts"><button type="button" class="word" id="pn-see-open">Open the whole page</button><span><button type="button" class="word" id="pn-see-copy">Copy the link</button> <span id="pn-see-copied" role="status" aria-live="polite"></span></span></p>';
+    function ask() { return { credential: c.t, issuer: c.i || "", college: D.colleges[k][0], course: courses[at][1][0] }; }
+    function draw(E) {
+      var q = ask();
+      E.ensureCss();
+      return E.load(q).then(function (m) {
+        var p = $("ad-panel"), there = state.link && state.link.on === c && Math.abs(p.scrollTop - state.link.top) < 2;
+        if (q.course !== ask().course || !box.isConnected) return;
+        $("pn-see-mini").innerHTML = E.preview(m);
+        if (there) linkedRequest(p);  // the block grew under a reader who has not moved: the request's own heading comes to the top
+      });
+    }
+    function show() { loadEvidence().then(draw).catch(function () { $("pn-see-mini").innerHTML = '<p class="lines">The comparison could not be read just now.</p>'; }); }
+    if ($("pn-see-course")) $("pn-see-course").onchange = function () { at = Number(this.value); $("pn-see-copied").textContent = ""; show(); };
+    $("pn-see-open").onclick = function () { var b = this; loadEvidence().then(function (E) { openSourceBar(E.address(ask()), b, "What the college will see"); }); };
+    $("pn-see-copy").onclick = function () { loadEvidence().then(function (E) { E.copy(E.address(ask()), $("pn-see-copied")); }); };
+    show();
+  }
+
   // The one public write: the credential, an optional college and email; the reply is the count so far.
   function sendAsk(form) {
     var msg = $("pn-ask-msg"), btn = form.querySelector("button[type=submit]");
@@ -1083,6 +1134,7 @@
     if (!A && !state.alignFailed) loadAlign();
     if (!SK && !state.skillsFailed) loadSkills(ci, at);
     if (c.ai && !AI && !state.aiFailed) loadAI();
+    drawSee(c);
   }
   function quickAdoptFor(c, at) {
     var ms = (c.m || []).filter(function (m) { return m[1] !== at; });
@@ -1144,13 +1196,13 @@
     if (!p.contains(document.activeElement) && (!framed() || document.hasFocus())) name.focus({ preventScroll: true });
   }
   /* The open panel, drawn again because a file landed. A linked request stays in sight while the reader has not moved from
-     it, and the request itself is the same one: what they have typed, or sent, stands. */
+     it, and the request itself is the same one: what they have typed, or sent, stands, and so does what the college will see. */
   function panelAgain(keepScroll) {
-    var body = $("pn-body"), was = body.querySelector(".req"), at = document.activeElement, now;
+    var body = $("pn-body"), same = body.querySelector(".req") ? ".req" : "#pn-see", was = body.querySelector(same), at = document.activeElement, now;
     var there = !!(state.link && state.link.on === R[state.open[0]] && Math.abs($("ad-panel").scrollTop - state.link.top) < 2);
     openPanel(state.open[0], state.open[1], there, null, keepScroll && !there);
-    now = body.querySelector(".req");
-    if (was && now) { now.parentNode.replaceChild(was, now); if (was.contains(at)) at.focus({ preventScroll: true }); }
+    now = body.querySelector(same);
+    if (was && now) { now.parentNode.replaceChild(was, now); if (was.contains(at)) at.focus({ preventScroll: true }); drawSee(R[state.open[0]]); }
   }
 
   // The panel's width: drag its left edge or press the arrow keys on it; the browser keeps the width (layout, never a filter).
@@ -1251,6 +1303,7 @@
   function address() {
     var picked = keys(f.colleges), link = state.link, q = link ? [["credential", link.t], ["issuer", link.i]] : [];
     if (picked.length === 1) q.push(["college", D.colleges[Number(picked[0])][0]]);
+    if (link && picked.length === 1) q.push(["course", link.c]);
     q = q.filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
     try { history.replaceState(null, "", q ? "?" + q : location.pathname); } catch (e) { /* the page still works */ }
   }
@@ -1588,10 +1641,10 @@
     R.forEach(function (c, i) { c.std = "awarded"; c._i = i; });
     state.order = fieldOrder(D, R);
     buildPickers();
-    var asked = null, named = null, by = null;
-    try { var given = new URLSearchParams(location.search); asked = given.get("college"); named = given.get("credential"); by = given.get("issuer"); } catch (e) { asked = null; }
+    var asked = null, named = null, by = null, course = null;
+    try { var given = new URLSearchParams(location.search); asked = given.get("college"); named = given.get("credential"); by = given.get("issuer"); course = given.get("course"); } catch (e) { asked = null; }
     if (asked) D.colleges.forEach(function (c, i) { if (c[0] === asked) f.colleges[i] = true; });
-    if (named && named.trim()) state.link = { t: named.trim().slice(0, 200), i: (by || "").trim().slice(0, 160), on: null, top: 0 };
+    if (named && named.trim()) state.link = { t: named.trim().slice(0, 200), i: (by || "").trim().slice(0, 160), c: (course || "").trim().slice(0, 40), on: null, top: 0 };
     if (D.written_at) $("ad-asof").textContent = "updated " + new Date(D.written_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
     wire();
     redrawPickers();
