@@ -133,7 +133,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   await p.press(/^Adult ed \(/);
   same("(4) ⭐ Adult ed: its address, its title and its rows, the most programs first", [p.at(), p.title(), cells(p).map((c) => c[1])],
     ["#cpl-pathways/credentials/adult-ed", "Credentials adult schools teach toward", ["Medical assistant (CCMA)", "OSHA 30 Card", "Certified Nurse Assistant (CNA)", "Notary public", "Tax preparer", "Creating an Online Business"]]);
-  same("(4) its lead says how many already earn credit", p.lead(), "6 of 11 credentials. 3 of them already earn credit at a California community college.");
+  same("(4) its lead says how many already earn credit", p.lead(), "6 of 11 credentials. 3 of them earn credit at a California community college.");
   const foot = [...p.root.querySelectorAll(".cplpw-list > .cplpt-p, #cplpw-list > .cplpt-p")].map(txt).join(" ");
   check("(4) ⭐ the programs that match no single credential are counted under it", /^Another 2 adult ed programs match no single credential here: Welding and Gas metal arc license\. See them on Adult Education/.test(foot), foot);
   await p.press(/^Noncredit \(/);
@@ -153,11 +153,11 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   cell(p, "Medical assistant (CCMA)", 7).querySelector("button").click(); await p.settle();
   same("(5) ⭐ its own region's programs come first", [...panel(p).querySelectorAll("h3")].map(txt).concat(programs(panel(p))), ["In Los Angeles (2)", "In other regions (2)", "Downey Adult School | Medical Assistant", "El Camino College | Medical Assistant", "Amador Adult Education | Medical Assistant | Amador County", "Turlock Adult School | Clinical Medical Assistant | Central Valley/Mother Lode"]);
   p = await start("college/Cerritos%20College/credentials/adult-ed");
-  same("(5) a college's filter has its address too", [p.title(), p.lead(), cells(p).length], ["Credentials adult schools teach toward", "5 of 7 credentials. 1 of them already earns credit at Cerritos College.", 5]);
+  same("(5) a college's filter has its address too", [p.title(), p.lead(), cells(p).length], ["Credentials adult schools teach toward", "5 of 7 credentials. 1 of them earns credit at Cerritos College.", 5]);
 
   /* (6) a search */
   p = await start("search/medical/credentials");
-  same("(6) a search finds the ones to request, and says no college awards credit yet", [cells(p).map((c) => c[1]), /no college awards credit for it yet\.$/i.test(p.lead())], [["Medical assistant (CCMA)"], true]);
+  same("(6) a search finds the ones to request, and says no college awards credit yet", [cells(p).map((c) => c[1]), /No college credits it yet\.$/.test(p.lead())], [["Medical assistant (CCMA)"], true]);
   same("(6) its filters count what the search keeps", filters(p).map(count), [1, 1, 1]);
   p = await start("search/medical/credentials/noncredit");
   same("(6) and their addresses hold in it", [p.at(), cells(p).length], ["#cpl-pathways/search/medical/credentials/noncredit", 1]);
