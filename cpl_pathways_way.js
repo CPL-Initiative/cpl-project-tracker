@@ -926,6 +926,7 @@
     now.certs.hidden = now.certList.hidden = true;
     add(h2(stopTitle(p, head0(k))), now.beside, big(bigWords(rec, hand)), k.P.equivalent(rec), now.certs);
     blocks.forEach(function (x) {
+      if (x.block && x.block.kind === "state_list") { add(h3(blockWords(x.block, unit)), quiet("Not matched with the catalog yet."), cards(k, x.block)); return; }
       if (x.block) { if ((x.block.courses || []).length || blocks.length < 2) add(h3(blockWords(x.block, unit)), cards(k, x.block)); else add(h3(blockWords(x.block, unit))); return; }
       var names = laneWords(x.lanes), row = el("div", "cplpy-pick", [h3(groupWords(x.group, x.lanes.length))]), box = el("div"), id = rec.college + "|" + rec.control_number + "|" + x.group;
       row.setAttribute("role", "group"); row.setAttribute("aria-label", tidy(x.group));
@@ -966,9 +967,20 @@
     return b.rule === "choose_units" && b.minimum > 0 ? "Choose " + atLeast(b.minimum, st, unit) + "." : b.rule === "choose_courses" ? "Choose " + many(b.minimum || 1, "course") + (units ? ", " + units : "") + "."
       : b.rule === "recommended" ? "Recommended, not required." : units ? upper(units) + "." : "";
   }
+  // A state list can run to hundreds (Citrus's Cal-GETC, 235): its first 24 show, and one press shows the rest.
+  var STATE_FIRST = 24;
   function cards(k, b) {
-    var C = window.CPL_PATHWAYS_CERTS, t = C && kit();
-    return el("ul", "cplpy-cards", (b.courses || []).map(function (c) { var li = k.P.tile(k.rec, c, b); li._row = c; if (C) C.card(t, li, c.code); return li; }));
+    var C = window.CPL_PATHWAYS_CERTS, t = C && kit(), all = b.courses || [], rest = b.kind === "state_list" ? all.slice(STATE_FIRST) : [];
+    function card(c) { var li = k.P.tile(k.rec, c, b); li._row = c; if (C) C.card(t, li, c.code); return li; }
+    var ul = el("ul", "cplpy-cards", all.slice(0, all.length - rest.length).map(card));
+    if (!rest.length) return ul;
+    var more = F.word("All " + all.length + " courses", function () {
+      rest.forEach(function (c) { ul.appendChild(card(c)); });
+      var next = ul.children[STATE_FIRST].querySelector("button, a");
+      more.parentNode.removeChild(more);
+      if (next) next.focus({ preventScroll: true });
+    });
+    return el("div", null, [ul, more]);
   }
   // The other programs at this stop, as words; the one on screen is marked.
   function siblings(k, s) {
