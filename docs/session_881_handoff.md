@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 689 (Dec 30, 03:59Z)
+
+- **#5833 merged 03:57:49Z** (all 60 other readers of the page passed here too). `main`'s tests run again on it; every merge waits for that run.
+- **A correction to blocks 683 to 687, to #5833's text and to one comment in `commons_data.js` (line 1291): Allan Hancock is not the first college with nothing left to pass.** It is one of **50** (Antelope Valley, Bakersfield, Barstow, Butte and so on); it is only the first in the alphabet, which is why the check met it. And *nothing left to pass* means that each of its 223 active programs passes, or is collected with its gaps named (72), or is set aside with a reason (8). I told Sam *the first college*; the correction goes out in the next reply. The comment is mended with the next change to that file.
+- **#5819 took `main` in once** (`0c195689e8`, clean; its own 61 files are the same blobs as at the cleared head, so COBIx's verdict carries). A background job posts the Ready line when its `test` is green.
+
 ## NEWEST STATE, 688 (Dec 30, 03:34Z)
 
 - **Three helpers at work:** wrong-page round 2 (`ae9e259318110a6d5`, worktree `front`), round 17 (`ae6a83d1f80e82b65`, worktree `ladders`), and **Sierra's program search** (`a7f4968d301deac6e`, worktree `synth`, branch `claude/program-search-indexes-s880`, brief `$S/briefs/program_search.md`; real rows in `$S/progsearch/`): four indexes on the stored vectors and the function answered from them, the same rows proven on a private server, one draft pull request (SQL, so COBIx reviews), then an `.apply` pull request of mine. No fourth helper: four processors.
