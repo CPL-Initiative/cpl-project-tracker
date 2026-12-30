@@ -2,23 +2,21 @@
  "hh": "16:30",
  "pt": "8:30 AM",
  "live_at": "7:57 AM",
- "open": [
-  5872
- ],
+ "open": [],
  "records": 20696,
  "held": 19105,
  "without": 1177,
  "passing": 16137,
  "gaps": 3041,
  "order": "@@order",
- "sierra": "@@sierra",
- "display": "@@display",
- "asks": "@@asks",
- "flight": "@@flight",
- "smoke": "@@smoke",
+ "sierra": "runs from `main` with [#5873](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5873), deployed 8:22 AM PT, December 30; its quick test passed 119 checks.",
+ "display": "Both are live: the display step wrote 2,858 of 2,858 at 8:12 AM PT, no errors.",
+ "asks": "all done. (1) The daily count of public questions is never refused, so no question passes uncounted ([#5873](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5873), live 8:22 AM PT). (2) Every Commons link opens with its heading in sight, 64 of 64 ([#5877](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5877)). (3) The six exhibit titles accepted on December 26 drop *(Industry Certification)*, written 7:41 AM PT with an undo ([#5874](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5874)). (4) The 37 course subjects are written, 21 and 16 as ruled, WELD M1137 still in Welding, with the receipt on [#5837](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5837) ([#5875](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5875), [#5879](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5879)).",
+ "flight": "1. **After the site build of about 07:40Z, December 31** (the nightly job; nothing to start by hand):\n   - The 507 missing courses ([#5869](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5869)) and ENGL C1000E's own card join the Common Courses list. Then rebuild the program pages' file and start the display step: 115 programs gain about 201 *Adopt* chips.\n   - Compare the live card with its receipt, `kb/migrations/2026-12-30_s880_engl_c1000e_own_card_receipt.json` (`live_read`).\n   - The two courses whose subjects moved (KINE M1864, ENVR M1027) show under their new subjects, and the six exhibit titles leave *Another look*.\n2. **Round 23 of the missing catalog records:** 29 programs filed and read, on `claude/missing-records-23-s880` (head `df84f6dfc8`), no pull request yet. Bring it onto today's `main`, run its tests, open the pull request, load each college after the merge, then the page file and the display step.\n3. **Round 24:** 38 programs at 16 colleges, the brief and the list ready (`missing_24_list.tsv`).\n4. **Round 7 of program outcomes:** the 327 that stay, at 48 colleges (`program_outcomes_7_open.json`).",
+ "smoke": "**Two answer checks of Sierra's quick test are out of date** (7q and 7t in `chatbox/smoke_test.sh`): El Camino's Welding record passes every check now and states 26 to 28 units, and Cerritos's answer reads *34–38 units*. Both answers are right, so the checks change, not Sierra.",
  "letgo": "@@letgo",
  "next_text": "Rounds 23 and 24 of the missing catalog records, then the outcomes that catalogs print and our records lack.",
  "front": "@@front",
  "front_plan": "@@front_plan",
- "plo6": "@@plo6"
+ "plo6": "live 9:04 AM PT, read back row by row: 741 learning outcomes for 151 programs at 16 colleges, each copied from the college's own catalog page ([#5872](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5872), [#5880](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5880), receipts [#5881](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5881)). 327 of the 500 programs that lacked them stay, at 48 colleges."
 }

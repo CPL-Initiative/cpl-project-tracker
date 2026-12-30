@@ -145,7 +145,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 - **Helper 2** (`afa5d91748aab8027`, worktree `fold`, branch `claude/front-highlights-admin-s880`, head 1c8657ae2b): both parts built. The choice is one row of `cobi_nav` (kind `tab`, key `front-page`, the views in `orgs`), saved by the same reviewers as the menu, kept in the same log; read live, the table takes it as it is, so **no database change**. A signed-out page makes no new read; the default hangs after 1.5 s without an answer. Asked at 17:5xZ for one change: *More places* offers the signed-in views too, marked *Team* (College Collections is signed-in only live, so once hidden it could not have come back).
 - **Next for it:** after #5882 merges, merge `main` in once (one conflict, `tests/cobi_front.test.js`; the settled copy is `$S/fh/cobi_front_both.test.js`), run `tests/cobi_front.test.js`, `tests/admin_tab.test.js`, `tests/nav_overlay.test.js`, open its pull request (low risk), pictures to Sam, live look, one line.
 - **The menu-name question is dropped:** the live menu already reads *College Collections* (its saved label), so nothing is to be asked.
-- Then the closing checkpoint.
+- Then the closing checkpoint. **Rehearsed at 17:52Z on today's `main`: it runs through** (handoff 30,606 bytes, lanes under 20,000). `cp21_fill.py` is applied (asks, outcomes, display, Sierra, in flight); left to fill: `python3 cp21_fill_front.py <admin pr> "<names live PT>" "<wall live PT>" "<merge order>"`, then `letgo` in the args; then start `ladders` fresh from `main` and run the same steps.
 
 ## NEWEST STATE, 860 (Dec 30, 17:49Z): THE NAMES AND BARS ARE IN THEIR PULL REQUEST, PICTURES SENT TO SAM
 
