@@ -456,10 +456,16 @@ function audit(x, where, bad, seen) {
     const card = txt(b1.d.querySelector("#cdd-more-" + sk.id + ' [data-ds="pr"]'));
     check("bases 4 ⭐: the opened card's Still to pass names the live base and equals the causes' sum; the capture's own figures keep their label",
       new RegExp("Still to pass \\(gap census database count\\)\\s*" + Number(sk.census_gap).toLocaleString("en-US")).test(card) && /Listed by the capture/.test(card), card.slice(0, 300));
-    const pk = load("#collect/college/" + b1.D.slugOf(sk) + "/program/00000");
-    await pk.M.boot(); await settle();
-    check("bases 5: a program the live list does not hold says the database count does not list it as still to pass",
-      /database count does not list program 00000 as still to pass/.test(txt(pk.d.querySelector("#cdd-panel"))));
+    /* A college with a list, and one with nothing left to pass, which has no list file (Allan Hancock since December 30, 2026). */
+    const kinds = [["a program the live list does not hold", onLive.filter((c) => c.programs_file)[0]],
+      ["a program at a college with nothing left to pass", onLive.filter((c) => !c.programs_file && c.census_gap === 0)[0]]].filter((k) => k[1]);
+    for (const [what, col] of kinds) {
+      const pk = load("#collect/college/" + b1.D.slugOf(col) + "/program/00000");
+      await pk.M.boot(); await settle();
+      const said = txt(pk.d.querySelector("#cdd-panel"));
+      check("bases 5: " + what + " says the database count does not list it as still to pass",
+        /database count does not list program 00000 as still to pass/.test(said), col.name + ": " + said.slice(0, 160));
+    }
     /* COBIx on #3261: inherited names are no view, pane or filter, and the address is repaired. */
     const pc = load("#collect/constructor");
     await pc.M.boot(); await settle();
