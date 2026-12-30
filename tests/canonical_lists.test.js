@@ -225,6 +225,9 @@ async function settle() { for (let i = 0; i < 20; i++) await tick(); }
   check("(proposed) \u2b50 a title keeps the number it opens with, and only a list's own number leaves",
     shown.length === 5 && !/(^|[^-])\bD Computer-Aided|(^|[^-])\bHour National|300 Incident Command System.*300 Incident/.test(shown.join("|")) &&
     shown.some((t) => /1\. welding basics/.test(t) && /Welding basics/.test(t)), shown);
+  const ics = shown.find((t) => /1-300/.test(t)) || "";
+  check("(proposed) 1-300 Incident Command System proposes nothing, or exactly itself", ics !== "" &&
+    (ics.match(/(\S+ )?Incident Command System/g) || []).every((x) => x === "1-300 Incident Command System"), ics);
 
   /* P0.1 of the retirement plan: the view loads the course files itself, through COBI's
    * stamped loader, and never waits on a legacy tab to have loaded them first. */

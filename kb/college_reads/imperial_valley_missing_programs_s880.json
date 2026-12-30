@@ -1,0 +1,144 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Imperial Valley College's 18 active programs with no catalog record (live list 2026-12-29 20:23 UTC). Its 2026-2027 catalog is a curriQunet site (catalog 15). The harvest read its 133 program entries in November and kept none of their text. This read prints the catalogs the site lists, the lists of programs with their numbers, and the entries earlier rounds named for these programs. Each entry is read through the catalog's own JSON, as the capture reads it. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Imperial Valley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8518/8518",
+   "why": "Academic Programs, the lists it holds",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8580",
+   "why": "the associate degrees, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8606",
+   "why": "the certificates, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8581",
+   "why": "the noncredit programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8270",
+   "why": "the apprenticeships, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8512/8512/8512",
+   "why": "Degrees, Certificates, and Transfer Planning, for 45036 (Cal-GETC), 18538 (CSU GE-Breadth) and 18539 (IGETC)",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8512",
+   "why": "Degrees, Certificates, and Transfer Planning, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336",
+   "why": "Mathematics for Transfer 2.0, the entry the round of December 2 named for 31442",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+   "why": "University Studies, the entry the round of December 2 named for 19060, 19061 and 19062",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8312",
+   "why": "Child Development A.S., the page 08995, 15727 and 35191 claim",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8616",
+   "why": "Building Construction Technology certificate, a page 30263 claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8644",
+   "why": "Water Treatment Systems Technology certificate, a page 30445 claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8633",
+   "why": "Electrical Technology: General Electrician certificate, a page 38199 claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  }
+ ]
+}

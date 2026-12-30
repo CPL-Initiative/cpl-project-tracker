@@ -1,0 +1,36 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Los Angeles Harbor College's 14 active programs with no catalog record (live list 2026-12-29 20:23 UTC). Its 2026-27 catalog is one PDF. This read prints it line for line, so each program is judged against the whole text and against a program printed under a new title. A page that holds an address or a list of staff is left out. Then one page of the college's site, for the catalogs it links. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Harbor College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf",
+   "why": "the catalog, whole"
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://www.lahc.edu/",
+   "why": "the college's front page, for its link to the catalog: this edition is dated April 2026",
+   "links": "catalog|addend",
+   "links_cap": 60
+  }
+ ],
+ "pdf_span": [
+  1,
+  500
+ ],
+ "pdf_page_cap": 500,
+ "pdf_unfolded": true
+}

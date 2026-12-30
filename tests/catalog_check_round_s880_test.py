@@ -23,6 +23,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       words of its records: tests/missing_records_s880k_test.py
   kb/reference/programs/catalog_check_round_s880l_2026-12-29.json   Santa Rosa Junior College (25), Napa Valley and Diablo Valley (19
       each), and Cuesta (18); the words of its records: tests/missing_records_s880l_test.py
+  kb/reference/programs/catalog_check_round_s880m_2026-12-29.json   Los Angeles Pierce (21), West Los Angeles (17), Los Angeles
+      Harbor (14) and Imperial Valley (18); the words of its records: tests/missing_records_s880m_test.py
   kb/reference/programs/catalog_check_round_s880q_2026-12-29.json   Cerritos and Allan Hancock (16 each), Riverside City and Irvine
       Valley (15 each); the words of its records: tests/missing_records_s880q_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
@@ -112,6 +114,10 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "napa_valley": re.compile(r"list of \d+ degrees and certificates"),
     "diablo_valley": re.compile(r"department pages link \d+ programs"),
     "cuesta": re.compile(r"Programs Index lists \d+ entries"),
+    "los_angeles_pierce": re.compile(r"\(PDF pp?\.\d"),
+    "west_los_angeles": re.compile(r"\(PDF pp?\.\d"),
+    "los_angeles_harbor": re.compile(r"\((?:addendum )?PDF pp?\.\d"),
+    "imperial_valley": re.compile(r"list of \d+ (?:associate degrees|certificates)|five lists of programs"),
     "cerritos": re.compile(r"lists? of (?:programs, )?\d+ (?:degrees and certificates|noncredit programs)"),
     "allan_hancock": re.compile(r"list of \d+ programs"),
     "riverside_city": re.compile(r"index of \d+ programs"),
@@ -298,6 +304,10 @@ PINS = {
         "answers": {"a": 14, "b": 3, "c": 64}, "freed": ["13898", "35878", "36080"],
         "own_gap": [("napa_valley", cn) for cn in ("19126", "31158", "36528")], "retired_c": ["37015"], "renames": [], "batch": HF.MISSING_12,
         "records": 14, "public": 8, "replaced": [("santa_rosa_junior", "37016")]},
+    "catalog_check_round_s880m_2026-12-29.json": {
+        "colleges": {"Los Angeles Pierce College": 21, "West Los Angeles College": 17, "Los Angeles Harbor College": 14, "Imperial Valley College": 18},
+        "answers": {"a": 43, "b": 2, "c": 25}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_13, "records": 43, "public": 38,
+        "replaced": [("los_angeles_pierce", "45035")]},
     "catalog_check_round_s880q_2026-12-29.json": {
         "colleges": {"Cerritos College": 16, "Allan Hancock College": 16, "Riverside City College": 15, "Irvine Valley College": 15},
         "answers": {"a": 36, "b": 4, "c": 22}, "freed": ["10151"], "own_gap": [], "renames": [], "batch": HF.MISSING_15,

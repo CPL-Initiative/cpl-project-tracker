@@ -1,0 +1,244 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read: Imperial Valley College. The first read showed that the catalog's lists of programs hang one level lower. This read prints those five lists with each program's title and number, the section of degrees, certificates and transfer planning (the general education patterns), the 11 numbers in the lists that no record on file claims, and the related entries earlier rounds named. Three entries whose records hold no outcomes answer whether the catalog prints any. Each entry is read through the catalog's own JSON, as the capture reads it. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Imperial Valley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 60000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+   "why": "the 66 associate degrees, by title",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+   "why": "the 47 certificates, by title",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8582",
+   "why": "the 4 noncredit programs, by title",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8276",
+   "why": "the apprenticeship degrees, by title",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8279",
+   "why": "the apprenticeship certificates, by title",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8532",
+   "why": "Degrees, Certificates, and Transfer Planning, what it holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8532/8532/8532",
+   "why": "the general education patterns, for 45036 (Cal-GETC), 18538 (CSU GE-Breadth) and 18539 (IGETC)",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8528/8528/8528",
+   "why": "Catalog Download, whether the catalog is a file too",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8311",
+   "why": "an associate degree no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8322",
+   "why": "an associate degree no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8340",
+   "why": "an associate degree no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8623",
+   "why": "a certificate no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8624",
+   "why": "a certificate no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8625",
+   "why": "a certificate no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8631",
+   "why": "a certificate no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8634",
+   "why": "a certificate no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8639",
+   "why": "a certificate no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8645",
+   "why": "a certificate no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8647",
+   "why": "a certificate no record on file claims",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8305",
+   "why": "Building Construction Technology A.S., for 30263 (Carpentry Specialization)",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8351",
+   "why": "Water Treatment Systems Technology A.S., for 30445 (Wastewater Specialization)",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8321",
+   "why": "Electrical Technology A.S., for 38199 (Low Voltage Systems Technician)",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8622",
+   "why": "Child Development Associate Teacher, for 08995, 15727 and 35191",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8641",
+   "why": "Microsoft Office & Windows (38186), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8294",
+   "why": "Apprenticeship: Substation - Electrician (16815), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 15
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8286",
+   "why": "Apprenticeship: Power Lineman (21469), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 15
+  }
+ ]
+}

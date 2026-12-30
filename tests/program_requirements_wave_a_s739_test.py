@@ -9,7 +9,7 @@ its catalog (college-page-read runs 45781997815 and 45783372680):
 
   1. RELISTS. Eleven are already named in a college's own named-gap file, so no read was sent for them: North Orange
      Continuing Education's 4, Allan Hancock's 2, College of the Redwoods' 2, Los Angeles Harbor's 44947 and
-     Moorpark's 2.
+     Moorpark's 2. 44947 has a record since S880 and has left its file.
   2. PINS. Three were handed a sister award's page and have a page of their own that names every listed course:
      Grossmont's Photography certificate 32879 and Cuesta's CHILD DEVELOPMENT TEACHER 21050 and AVIATION MECHANIC -
      POWERPLANT 43053 (kb/program_requirements_reconcile.json, site_pages). Rule A binds each own heading and refuses
@@ -17,7 +17,8 @@ its catalog (college-page-read runs 45781997815 and 45783372680):
      pinned to p.106 of the catalog's reissue of 2026-11-18 (pdf_pages); the fixture
      tests/fixtures/program_requirements_copper_41085_s739.json holds that page, less its advisor line.
   3. NAMED GAPS (named_gaps_s739.json, no record, no paid read): three general-education pattern certificates
-     (Citrus 45031, Los Angeles Harbor 33797, Los Angeles Pierce 45035); two whose own page names fewer than half of
+     (Citrus 45031, Los Angeles Harbor 33797, Los Angeles Pierce 45035, which has a record since S880 and has left its
+     file); two whose own page names fewer than half of
      the state's listed courses, so a pin would be refused (Bakersfield 09237, 7 of 16; Citrus 11244, 4 of 9);
      Grossmont's English certificate 21402, which names its degree's major; Copper Mountain's Kinesiology A.A.-T
      43132, whose page prints renumbered codes (4 of 11 by code); and Los Angeles Pierce 19181, whose own
@@ -62,7 +63,6 @@ COA = "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units"
 # Allan Hancock's two, 42208 and 42210, left their file in S880: each has a record of its own entry (hand_filed_20261229_missing_15.json).
 RELISTS = (("north_orange_continuing_education", "s727", {"38320", "39325", "39625", "46253"}),
            ("college_of_the_redwoods", "s721", {"13559", "30811"}),
-           ("los_angeles_harbor", "s727", {"44947"}),
            ("moorpark", "s727", {"12383", "45352"}))
 for slug, tag, want in RELISTS:
     named = {g["control_number"] for g in gaps_file(slug, tag)["programs"]}
@@ -132,7 +132,7 @@ NAMED = (("bakersfield", {"09237": "catalog_list_differs"}),
          ("copper_mountain", {"43132": "catalog_renumbered"}),
          ("grossmont", {"21402": "certificate_names_the_major"}),
          ("los_angeles_harbor", {"33797": "ge_pattern_certificate"}),
-         ("los_angeles_pierce", {"45035": "ge_pattern_certificate", "19181": "list_printed_as_number_run"}))
+         ("los_angeles_pierce", {"19181": "list_printed_as_number_run"}))     # 45035 has a record since S880 (hand_filed_20261229_missing_13.json)
 CONF_KEYS = {"unit_arithmetic", "course_list_match", "ge_pattern", "catalog_year", "source"}
 for slug, want in NAMED:
     ng = gaps_file(slug, "s739")
