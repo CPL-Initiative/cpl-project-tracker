@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 752 (Dec 30, 09:32Z)
+
+- **Round 19 (#5853) is ready,** head `f5469984d0430b8ddb78b6692d8d7bcc1356bdd5`, it holds #5850, so its page file is current; its helper `aa15f452f83d38be2` has reported and is done. One job posts the Ready line; one (`$S/door/after19.sh`, load list `$S/door/load19.json`) waits for the merge, loads the five colleges and runs one display step.
+- **My sample, six of the 27 read** (Cosumnes River 04638 at 60, which names subjects and no course; 31318 and Norco 30101 at 75; Mission 18068; Miramar 22287; Long Beach City 02696): sound, each with its reasons; two headings seen on the printed page.
+- **From its report:** the seven noncredit programs' totals in units are what their pages print (Gavilan 36286, 36844, 36978, 39624; Allan Hancock 44646; Fresno City 41110), so no record needs mending; El Camino 45307 could not be read twice (tracked). Outcomes printed for records that hold none: Cosumnes River 25 (12790, 12725), Long Beach City 21 (46290), Norco 2 (45287, 44986), Miramar 3 (16731, 44515). For a person or a later round: Long Beach City 37213 cites the LBCC-GE page; Norco 32624 and 32625 were read from the 2.0 pages. Mission's catalog address says 24-25 and holds 2026-27.
+- **#5851 and #5852** wait for COBIx.
+
 ## NEWEST STATE, 751 (Dec 30, 09:07Z)
 
 - **Sierra's count (#5852) is ready,** head `43bba8365ca8d974453130dc2110d03079d7e30d`; its helper has reported and is done. I read the whole change to `index.ts`: it only counts rows the search already returned, changes no search, and says *NO STATEWIDE COUNT* where the question's words do not settle one program. A background job posts the Ready line when `test` is green again. **Then:** COBIx, the merge, the deploy with Sam's exact command from `/home/user`, about 2 minutes, the smoke run (about 15 minutes), one live question (*Which colleges offer an LVN program?*) read to its end: she must say 38.
