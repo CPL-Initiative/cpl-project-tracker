@@ -445,6 +445,7 @@ publish cpl_pathways_say.js
 publish cpl_pathways_schools.js
 publish cpl_pathways_search.js
 publish cpl_pathways_sent.js
+publish cpl_pathways_taught.js
 publish cpl_pathways_way.js
 publish cpl_session.js
 publish cpl_stories.js

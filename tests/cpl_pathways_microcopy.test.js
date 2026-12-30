@@ -102,7 +102,7 @@ const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.t
     "See every credential as a list", "Shall we look at the next one"
   ];
   const back = CUT.filter((s) => code.includes(s));
-  check("⭐ (c) no cut sentence is back", FILES.length === 13 && !back.length, [FILES.length, back]);
+  check("⭐ (c) no cut sentence is back", FILES.length === 14 && !back.length, [FILES.length, back]);
 
   // (d) a short name as the credentials write it
   const POLICE = { colleges: [["Cerritos College", "Cerritos"], ["Norco College", "Norco"]], sectors: { "43": "Protective Services", "46": "Construction Trades" }, credentials: [
