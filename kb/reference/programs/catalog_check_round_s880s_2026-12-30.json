@@ -1,0 +1,2705 @@
+{
+ "round": "catalog-check-s880s-2026-12-30",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Copper Mountain College (11), Grossmont College (11), Mendocino College (11), Solano Community College (10) and Yuba College (10) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Copper Mountain College prints three of its eleven programs: the transfer degree in Sociology, the adult high school diploma and the courses that prepare for the GED test. Its older local degrees in Business Administration, Computer Science, Criminal Justice, Economics, Political Science and Sociology gave way to transfer degrees. Grossmont College prints six of its eleven programs: three areas of emphasis of its Art degree, the Creative Writing emphasis of its English page as a degree and as a certificate, and the Cal-GETC certificate. University Studies stands under five newer titles, and Vascular Technology only as an area of the cardiovascular degree. Mendocino College prints ten of its eleven programs. Company Officer is the one its catalog does not name: its five courses are electives of Fire Science. Solano Community College prints eight of its ten programs: four degrees whose certificates already hold records of the same pages, two degrees in Interdisciplinary Studies, the Cal-GETC certificate and the noncredit certificate in Photography. Graphic Design & Illustration gave way to Graphic and Interactive Design, and the Certified Nursing Assistant certificate of May 2026 is not in the catalog yet. Yuba College prints all ten of its programs. Nine records hold their courses. The tenth, the Cal-GETC certificate, holds its areas, units and outcomes alone, because the catalog prints that pattern's courses as a picture.",
+ "colleges": {
+  "Copper Mountain College": {
+   "slug": "copper_mountain",
+   "programs": 11,
+   "catalog": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 184 pages whose first seven are its own addendum: its list of 65 programs (PDF pp.57-59), each program's page, the course descriptions, and the adult education page (PDF p.68); and the college's own copy of the list"
+  },
+  "Grossmont College": {
+   "slug": "grossmont",
+   "programs": 11,
+   "catalog": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+   "index_read": "the 2026-2027 online catalog: its list of 151 programs (Associate Degree Programs and Certificates, Programs A-Z), its addendum, its page on general education and transfer, and the pages of the programs in Art, English, Cardiovascular Technology and Cal-GETC"
+  },
+  "Mendocino College": {
+   "slug": "mendocino",
+   "programs": 11,
+   "catalog": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf",
+   "index_read": "the 2026-27 catalog, one PDF of 364 pages. It has no one list of programs: each department's page opens with its own list of degrees and certificates, so the pages of Art, Automotive Technology, Fire Science, History, Music, Social Justice and Theatre Arts were read whole, and every other page was searched for the titles"
+  },
+  "Solano Community College": {
+   "slug": "solano_community",
+   "programs": 10,
+   "catalog": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf",
+   "index_read": "the 2026-27 catalog in its edition of November 16, 2026, one PDF of 459 pages: its list of programs (PDF pp.100-104), each program's page and the Cal-GETC pattern (PDF pp.86-87); the edition of May 16 beside it; and the Spring 2027 addendum, 13 pages, which names none of these ten programs"
+  },
+  "Yuba College": {
+   "slug": "yuba",
+   "programs": 10,
+   "catalog": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf",
+   "index_read": "the 2026-27 catalog, one PDF of 198 pages: its list of degrees and certificates (PDF pp.45-46) and each program's page; the college's catalogs page names no addendum for the year"
+  }
+ },
+ "reads": [
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/copper_mountain_missing_programs_s880.json",
+   "college": "Copper Mountain College",
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
+   "sha256": "d940b8529f935051",
+   "pages": 1,
+   "how": "one PDF: 173 of its 184 pages print."
+  },
+  {
+   "run": "52675069291",
+   "plan": "kb/college_reads/copper_mountain_missing_programs_s880_2.json",
+   "college": "Copper Mountain College",
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
+   "sha256": "d940b8529f935051",
+   "pages": 1,
+   "how": "the adult education page of the same PDF (PDF p.68), which the first read left out."
+  },
+  {
+   "run": "52675069291",
+   "plan": "kb/college_reads/copper_mountain_missing_programs_s880_3.json",
+   "college": "Copper Mountain College",
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/06/List-of-Degrees-and-Certificates-2026-2027.pdf",
+   "sha256": "eb4b055f355bc586",
+   "pages": 1,
+   "how": "the college's own copy of the list of degrees and certificates, three pages."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/",
+   "sha256": "06feafd9f8f93c97",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+   "sha256": "2797f85441cd996e",
+   "pages": 1,
+   "how": "the list of programs."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/",
+   "sha256": "b5bc9b0c3ab68423",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/health-sciences/",
+   "sha256": "7f87ba98427daff7",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/",
+   "sha256": "8bcbf8e977a91794",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/language-communication/",
+   "sha256": "a4e5fdbd6da37a81",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/social-behavioral-sciences/",
+   "sha256": "a7de37a73e509c7f",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/stem/",
+   "sha256": "1227677249e4512f",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/business/",
+   "sha256": "c975d63ef4ec35ab",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/addendum/",
+   "sha256": "32be16dc5ef63f30",
+   "pages": 1,
+   "how": "the addendum: three changes, none of them a program of this list."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+   "sha256": "c8951d2b0ca8f108",
+   "pages": 1,
+   "how": "the Art A.A., with its four areas of emphasis."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
+   "sha256": "d343f410d3462ce4",
+   "pages": 1,
+   "how": "the Cardiovascular Technology A.S., with its three areas of emphasis."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+   "sha256": "6e7cc5bb24646eca",
+   "pages": 1,
+   "how": "the English A.A. and certificate, with the Creative Writing emphasis."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/general-education-transfer/",
+   "sha256": "0ce221ef45e90678",
+   "pages": 1,
+   "how": "general education and transfer: the courses of the Cal-GETC pattern."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/language-communication/university-studies-communication-language-arts-aa/",
+   "sha256": "c7b80573a5469127",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/social-behavioral-sciences/corrections-as-certificate-achievement/",
+   "sha256": "f2fc9a4b04220864",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880.json",
+   "college": "Grossmont College",
+   "url": "https://www.grossmont.edu/academics/catalog/index.php",
+   "sha256": "fd7bc1a953e513d4",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52675069291",
+   "plan": "kb/college_reads/grossmont_missing_programs_s880_2.json",
+   "college": "Grossmont College",
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/social-behavioral-sciences/cal-getc-cert-achievement/",
+   "sha256": "e5af0068ee735b50",
+   "pages": 1,
+   "how": "the Cal-GETC certificate's own page."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/mendocino_missing_programs_s880.json",
+   "college": "Mendocino College",
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf",
+   "sha256": "5b6e6fc7a815f282",
+   "pages": 1,
+   "how": "one PDF: 345 of its 364 pages print."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/mendocino_missing_programs_s880.json",
+   "college": "Mendocino College",
+   "url": "https://www.mendocino.edu/academics/resources/college-catalog",
+   "sha256": "3761f809aa8ad2c1",
+   "pages": 1,
+   "how": "the college's page of catalogs, which names no addendum for 2026-27."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/solano_community_missing_programs_s880.json",
+   "college": "Solano Community College",
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%205.16.26.pdf",
+   "sha256": "9d7d71a39357d54c",
+   "pages": 1,
+   "how": "the same catalog in its edition of May 16, 2026, read beside it."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/solano_community_missing_programs_s880.json",
+   "college": "Solano Community College",
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/course-catalog.php",
+   "sha256": "4e6d53f7e6de508b",
+   "pages": 1,
+   "how": "read for the catalog's address and its updates."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/solano_community_missing_programs_s880.json",
+   "college": "Solano Community College",
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf",
+   "sha256": "149cfc755ca9e4b5",
+   "pages": 1,
+   "how": "one PDF: 433 of its 459 pages print."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/solano_community_missing_programs_s880.json",
+   "college": "Solano Community College",
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/catalogs-addendums-combined/SolanoCatalog%20Spring%2027%20Addendum.pdf",
+   "sha256": "3135ee10ea9e0561",
+   "pages": 1,
+   "how": "the Spring 2027 addendum, one PDF of 13 pages."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/solano_community_missing_programs_s880.json",
+   "college": "Solano Community College",
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/SolanoCatalog%2026-27%20AP%20Updates.pdf",
+   "sha256": "04a3173bdc14b2fa",
+   "pages": 1,
+   "how": "read for the catalog's address and its updates."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/yuba_missing_programs_s880.json",
+   "college": "Yuba College",
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf",
+   "sha256": "501eb9fc793ca9ad",
+   "pages": 1,
+   "how": "one PDF: 182 of its 198 pages print. Appendix E, the Cal-GETC advising sheet (PDF pp.194-195), is a picture."
+  },
+  {
+   "run": "52672750487",
+   "plan": "kb/college_reads/yuba_missing_programs_s880.json",
+   "college": "Yuba College",
+   "url": "https://yc.yccd.edu/academics/catalog/",
+   "sha256": "e73103f8616481ed",
+   "pages": 1,
+   "how": "read for the catalog's address and any addendum: it names none for 2026-27."
+  }
+ ],
+ "totals": {
+  "programs": 53,
+  "answers": {
+   "a": 37,
+   "b": 7,
+   "c": 9
+  },
+  "verdicts": {
+   "CLOSE": 10,
+   "EXACT": 27,
+   "NOT LISTED": 16
+  },
+  "letters": {
+   "D": 15,
+   "E": 1,
+   "R": 10,
+   "none": 27
+  },
+  "records_filed": 37,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Copper Mountain College": {
+    "programs": 11,
+    "answers": {
+     "a": 3,
+     "b": 5,
+     "c": 3
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 2,
+     "NOT LISTED": 8
+    },
+    "letters": {
+     "D": 7,
+     "E": 1,
+     "R": 1,
+     "none": 2
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Grossmont College": {
+    "programs": 11,
+    "answers": {
+     "a": 6,
+     "b": 2,
+     "c": 3
+    },
+    "verdicts": {
+     "CLOSE": 5,
+     "EXACT": 1,
+     "NOT LISTED": 5
+    },
+    "letters": {
+     "D": 5,
+     "R": 5,
+     "none": 1
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Mendocino College": {
+    "programs": 11,
+    "answers": {
+     "a": 10,
+     "c": 1
+    },
+    "verdicts": {
+     "CLOSE": 3,
+     "EXACT": 7,
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1,
+     "R": 3,
+     "none": 7
+    },
+    "records_filed": 10,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Solano Community College": {
+    "programs": 10,
+    "answers": {
+     "a": 8,
+     "c": 2
+    },
+    "verdicts": {
+     "EXACT": 8,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "none": 8
+    },
+    "records_filed": 8,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Yuba College": {
+    "programs": 10,
+    "answers": {
+     "a": 10
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 9
+    },
+    "letters": {
+     "R": 1,
+     "none": 9
+    },
+    "records_filed": 10,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "14712",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=58",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=77",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=77",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) has no 'Business Administration' as an A.A. Degree. It has the title as the transfer degree alone, 'Associate in Science in Business Administration 2.0 for Transfer' (PDF p.77), which is 41580 and holds its own record. That page still says the program 'offers two transferable associate degrees in Business Administration', the other one for transfer to other institutions, and no page prints that one's requirements. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "41580",
+     "title": "Business Administration 2.0",
+     "award": "A.S.-T",
+     "page": 77
+    }
+   ]
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "14754",
+   "title": "Economics",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=58",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=92",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=92",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) has no 'Economics' as an A.A. Degree. It has the title as the transfer degree alone, 'Associate in Arts in Economics for Transfer' (PDF p.92), which is 33381 and holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "33381",
+     "title": "Economics",
+     "award": "A.A.-T",
+     "page": 92
+    }
+   ]
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "18517",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=58",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=116",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) has no 'Political Science' as an A.A. Degree. It has the title as the transfer degree alone, 'Associate in Arts in Political Science for Transfer' (PDF p.116), which is 33538; the state's list of June 17, 2026 shows that one under revision, and it holds no record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487"
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "19100",
+   "title": "Criminal Justice",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=58",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=67",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) has no 'Criminal Justice'. It names one program in the field, 'Associate in Science in Administration of Justice for Transfer' (PDF p.67), whose page says it is 'designed for students pursuing degrees in Criminal Justice or Administration of Justice'. That one is 32579 and holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "nearest": {
+    "cn": "32579",
+    "title": "Administration of Justice",
+    "award": "A.S.-T",
+    "page": 67
+   }
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "19325",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=58",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=118",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=118",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) has no 'Sociology' as an A.A. Degree. It has the title as the transfer degree alone, 'Associate in Arts in Sociology for Transfer' (PDF p.118), which is 30827, prints 10 of the 35 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 35,
+    "active": 12
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "30827",
+     "title": "Sociology",
+     "award": "A.A.-T",
+     "page": 118
+    }
+   ]
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "24229",
+   "title": "GED Certificate of Completion",
+   "award": "",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 65,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=2",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=68",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=125",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=68",
+   "evidence": "The catalog prints the program as 'GED Preparation' (PDF p.68), and its list of programs names it with the diploma, 'Adult High School Diploma & GED' (PDF p.57). The state's title is 'GED Certificate of Completion'. It prints the four courses the state lists, under the codes they have now: the state's DE 390 is AE 390 there. It names no certificate of the college: 'Successful candidates receive their official GED Certificate from the state of California.'",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487, 52675069291",
+   "catalog_title": "GED Preparation",
+   "our_title": "GED Certificate of Completion",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/copper_mountain/records/24229.json",
+    "confidence": 65
+   }
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "30827",
+   "title": "Sociology",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=118",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=118",
+   "evidence": "The catalog prints the program under its own title and award, 'Associate in Arts in SOCIOLOGY for transfer' (PDF p.118), and its list of programs names it on PDF p.59. It prints 11 of the 22 courses the state lists, and 8 more under the codes they have now: the state's SOC 001 is SOCI C1000 there.",
+   "state_courses": {
+    "listed": 22,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/copper_mountain/records/30827.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "33162",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=58",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=95",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=95",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) names one English degree, 'Associate in Arts in English for Transfer', and the catalog prints it once (PDF p.95). The state has two listings of that title and award: this one, approved in February 2015, and 46529, approved on June 2, 2026, which holds the record of that page.",
+   "state_courses": {
+    "listed": 9,
+    "active": 1
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "46529",
+     "title": "English",
+     "award": "A.A.-T",
+     "page": 95
+    }
+   ]
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "41829",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=58",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=115",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=115",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) names one physics degree, 'Associate in Science in Physics 2.0 for Transfer' (PDF p.115): 36 units, for the newer transfer model. The state approved this one in March 2022 with 25 units, and the catalog does not print it. The newer version is on no row of the state's list of June 17, 2026.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487"
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "42765",
+   "title": "Computer Science",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=58",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=59",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=85",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=85",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) has no 'Computer Science' as an A.S. Degree. It has the title as the transfer degree alone, 'Associate in Science in Computer Science for Transfer' (PDF p.85), which is 42946, prints 6 of the 11 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "42946",
+     "title": "Computer Science",
+     "award": "A.S.-T",
+     "page": 85
+    }
+   ]
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "cn": "43192",
+   "title": "Adult High School Diploma",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=57",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=68",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=123",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=124",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=125",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=126",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    },
+    {
+     "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=127",
+     "status": 200,
+     "sha256": "d940b8529f935051"
+    }
+   ],
+   "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=68",
+   "evidence": "The catalog prints 'ADULT HIGH SCHOOL DIPLOMA' with two outcomes, its courses and the 160 high school credits it asks for (PDF p.68), and its list of programs names it on PDF p.57. It prints 33 of the 37 courses the state lists, under the codes they have now: the state's DE 310A is AE 310A there.",
+   "state_courses": {
+    "listed": 37,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487, 52675069291",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/copper_mountain/records/43192.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "08772",
+   "title": "Drawing & Painting",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+     "status": 200,
+     "sha256": "c8951d2b0ca8f108"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+   "evidence": "The catalog's list of 151 programs names 'Art Associate in Arts'. That page prints 'Drawing and Painting Area of Emphasis' with its own courses and a total of 30 units, the units the state gives 'Drawing & Painting'. The state lists each area of emphasis of that degree as a program of its own; its fourth, Sculpture (08773), holds a record from the same page. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "Drawing and Painting Area of Emphasis",
+   "our_title": "Drawing & Painting",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/grossmont/records/08772.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "08774",
+   "title": "Ceramics",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+     "status": 200,
+     "sha256": "c8951d2b0ca8f108"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+   "evidence": "The catalog's list of 151 programs names 'Art Associate in Arts'. That page prints 'Ceramics Area of Emphasis' with its own courses and a total of 24 units, the units the state gives 'Ceramics'. The state lists each area of emphasis of that degree as a program of its own; its fourth, Sculpture (08773), holds a record from the same page. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "Ceramics Area of Emphasis",
+   "our_title": "Ceramics",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/grossmont/records/08774.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "08786",
+   "title": "Creative Writing",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+     "status": 200,
+     "sha256": "6e7cc5bb24646eca"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+   "evidence": "The catalog's list of 151 programs names 'English Associate in Arts and Certificate of Achievement'. That page prints 'Creative Writing Area of Emphasis' after the major's lists: 6 more units of writing courses, the 6 units the state gives 'Creative Writing'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "Creative Writing Area of Emphasis",
+   "our_title": "Creative Writing",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/grossmont/records/08786.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "12336",
+   "title": "University Studies",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/addendum/",
+     "status": 200,
+     "sha256": "32be16dc5ef63f30"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+   "evidence": "The catalog's list of 151 programs has no 'University Studies' alone. It names five degrees that open with the words, each for a field of its own, such as 'University Studies - Business and Economics (AA)'. They are 19820, 19821, 19822, 19823 and 19824, and each holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "19820",
+     "title": "University Studies: Business and Economics",
+     "award": "A.A. Degree",
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/business/university-studies-business-economics-aa/"
+    },
+    {
+     "cn": "19821",
+     "title": "University Studies: Communication and Language Arts",
+     "award": "A.A. Degree",
+     "url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/language-communication/university-studies-communication-language-arts-aa/"
+    },
+    {
+     "cn": "19822",
+     "title": "University Studies: Humanities and Fine Arts",
+     "award": "A.A. Degree",
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/university-studies-humanities-fine-arts-aa/"
+    },
+    {
+     "cn": "19823",
+     "title": "University Studies: Mathematics and Natural Sciences and Computer Sciences",
+     "award": "A.S. Degree",
+     "url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/stem/university-studies-mathematics-natural-science-computer-science-as/"
+    },
+    {
+     "cn": "19824",
+     "title": "University Studies: Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/social-behavioral-sciences/university-studies-social-behavioral-sciences-aa/"
+    }
+   ]
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "14287",
+   "title": "Russian",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/addendum/",
+     "status": 200,
+     "sha256": "32be16dc5ef63f30"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+   "evidence": "The catalog's list of 151 programs has no 'Russian' as an A.A. Degree. The languages with a program in the list are American Sign Language, Arabic, French, German, Japanese and Spanish. The word 'Russian' prints on none of the 18 pages read. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487"
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "14778",
+   "title": "Art: Digital Media",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 70,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+     "status": 200,
+     "sha256": "c8951d2b0ca8f108"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+   "evidence": "The catalog's list of 151 programs names 'Art Associate in Arts'. That page prints 'Digital Art Area of Emphasis' with its own courses and a total of 30 units, the units the state gives 'Art: Digital Media'. The state lists each area of emphasis of that degree as a program of its own; its fourth, Sculpture (08773), holds a record from the same page. The state's title says media where the page says art. No name in the list has the words 'Digital Media', and the state's 30 units are the total the page prints for this area. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "Digital Art Area of Emphasis",
+   "our_title": "Art: Digital Media",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/grossmont/records/14778.json",
+    "confidence": 70
+   }
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "21386",
+   "title": "Russian",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/addendum/",
+     "status": 200,
+     "sha256": "32be16dc5ef63f30"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+   "evidence": "The catalog's list of 151 programs has no 'Russian' as a Certificate of Achievement. The languages with a program in the list are American Sign Language, Arabic, French, German, Japanese and Spanish. The word 'Russian' prints on none of the 18 pages read. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487"
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "21391",
+   "title": "Vascular Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
+     "status": 200,
+     "sha256": "d343f410d3462ce4"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/addendum/",
+     "status": 200,
+     "sha256": "32be16dc5ef63f30"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
+   "evidence": "The catalog's list of 151 programs has no 'Vascular Technology'. It names one program in the field, 'Cardiovascular Technology Associate in Science', whose page prints 'Vascular Technology Area of Emphasis' and names no certificate. That degree is 08781, 'Cardiovascular Technology: Vascular Technology', and it holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "printed_under": [
+    {
+     "cn": "08781",
+     "title": "Cardiovascular Technology: Vascular Technology",
+     "award": "A.S. Degree",
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/"
+    }
+   ]
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "21403",
+   "title": "Creative Writing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+     "status": 200,
+     "sha256": "6e7cc5bb24646eca"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+   "evidence": "The catalog's list of 151 programs names 'English Associate in Arts and Certificate of Achievement'. That page prints 'Creative Writing Area of Emphasis' after the major's lists and names this certificate: 'a Certificate of Achievement in English – Creative Writing', for the 30 units the state gives it. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "English – Creative Writing",
+   "our_title": "Creative Writing",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/grossmont/records/21403.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "21405",
+   "title": "Disability Services Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/addendum/",
+     "status": 200,
+     "sha256": "32be16dc5ef63f30"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+   "evidence": "The catalog's list of 151 programs has no 'Disability Services Management', and no name in it has the word disability. The three words print together on none of the 18 pages read. The state approved this certificate in 1988; it lists the degree of that name as inactive, and no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487"
+  },
+  {
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "cn": "45052",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
+     "status": 200,
+     "sha256": "2797f85441cd996e"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/social-behavioral-sciences/cal-getc-cert-achievement/",
+     "status": 200,
+     "sha256": "e5af0068ee735b50"
+    },
+    {
+     "url": "https://catalog.gcccd.edu/grossmont/general-education-transfer/",
+     "status": 200,
+     "sha256": "0ce221ef45e90678"
+    }
+   ],
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/social-behavioral-sciences/cal-getc-cert-achievement/",
+   "evidence": "The catalog's list of 151 programs names 'California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement', and its page prints three outcomes, the six areas of the pattern and 34 units. The catalog's page on general education prints the courses of each area. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487, 52675069291",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/grossmont/records/45052.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "03438",
+   "title": "Automotive Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=105",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=105",
+   "evidence": "The catalog prints the program under its own title and award, 'AUTOMOTIVE TECHNOLOGY ASSOCIATE OF SCIENCE' (PDF p.105): eight courses, 36 units and four outcomes. The same page lists it as 'A.S. Automotive Technology'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/03438.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "03441",
+   "title": "Music - Vocal",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=185",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=187",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=188",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=187",
+   "evidence": "The Music department's page lists 'A.A. Music – Vocal' (PDF p.185), and the degree's page prints the 'Vocal Option' with its own courses (PDF p.187). It prints 35 units and six outcomes. The other option, Music - Instrumental (10593), holds a record from the same page. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/03441.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "03442",
+   "title": "Theatre Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=220",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=222",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=223",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=224",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=222",
+   "evidence": "The Theatre Arts department's page lists the degree as 'A.A. Theatre Arts – Theatre' (PDF p.220), one word more than the state's title, and the degree's page prints 'THEATRE EMPHASIS' with its own courses, 21-22 units and careers (PDF pp.222-224). The dance emphasis is a program of its own on the state's list (07783). It prints 38 of the 39 courses the state lists; MUS 200 is not there.",
+   "state_courses": {
+    "listed": 39,
+    "active": 39
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "Theatre Arts – Theatre",
+   "our_title": "Theatre Arts",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/03442.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "07782",
+   "title": "Ceramics - Master Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=98",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=104",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=104",
+   "evidence": "The catalog prints the program under its own title and award, 'CERAMICS – MASTER TECHNICIAN CERTIFICATE OF ACHIEVEMENT' (PDF p.104), and the department's page lists it under Certificate of Achievement (PDF p.98). It prints 31 units and four outcomes. It prints 10 of the 22 courses the state lists by the same code and 12 more under a newer code.",
+   "state_courses": {
+    "listed": 22,
+    "active": 22
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/07782.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "07783",
+   "title": "Theatre Arts: Dance",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=220",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=222",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=223",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=224",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=222",
+   "evidence": "The Theatre Arts department's page lists 'A.A. Theatre Arts – Dance' (PDF p.220), and the degree's page prints 'DANCE EMPHASIS' with its own courses, 28-29 units and careers (PDF pp.222-224). It prints 38 of the 40 courses the state lists; MUS 200 and THE 250A are not there.",
+   "state_courses": {
+    "listed": 40,
+    "active": 40
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/07783.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "10592",
+   "title": "Art - Ceramics",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=98",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=102",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=103",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=102",
+   "evidence": "The Art department's page lists 'A.A. Art – Ceramics, Painting, or Printmaking' (PDF p.98), and the degree's page prints 'CERAMICS OPTION' with its own courses: the two halves of the state's title (PDF p.102). It prints 24 units and four outcomes. The third option, Art - Painting (10591), holds a record from the same page. It prints 6 of the 18 courses the state lists by the same code and 12 more under a newer code.",
+   "state_courses": {
+    "listed": 18,
+    "active": 18
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/10592.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "32049",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=164",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=165",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=164",
+   "evidence": "The catalog prints the program under its own title and award, 'ASSOCIATE IN ARTS IN HISTORY FOR TRANSFER' (PDF pp.164-165), and the same page lists it as 'A.A.-T History'. It prints 18 units, four outcomes and careers. It prints 9 of the 22 courses the state lists by the same code and 13 more under a newer code.",
+   "state_courses": {
+    "listed": 22,
+    "active": 22
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/32049.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "35224",
+   "title": "Art - Printmaking",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=98",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=102",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=103",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=102",
+   "evidence": "The Art department's page lists 'A.A. Art – Ceramics, Painting, or Printmaking' (PDF p.98), and the degree's page prints 'PRINTMAKING OPTION' with its own courses: the two halves of the state's title (PDF p.102). It prints 24 units and four outcomes. The third option, Art - Painting (10591), holds a record from the same page. It prints 8 of the 11 courses the state lists by the same code and 2 more under a newer code; ART 210B is not there.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/35224.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "38656",
+   "title": "Social Justice: General Studies",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=209",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=211",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=211",
+   "evidence": "The catalog prints the program under a title with one word more, 'ASSOCIATE IN ARTS IN SOCIAL JUSTICE STUDIES FOR TRANSFER (GENERAL STUDIES)' (PDF p.211), and the department's page lists 'A.A.-T Social Justice Studies for Transfer (General Studies)' (PDF p.209). It prints 18-19 units, three outcomes and careers. It prints 6 of the 9 courses the state lists by the same code and 3 more under a newer code.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "Social Justice Studies (General Studies)",
+   "our_title": "Social Justice: General Studies",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/38656.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "38659",
+   "title": "Social Justice: Ethnic Studies",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=209",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=210",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=209",
+   "evidence": "The catalog prints the program under a title with one word more, 'ASSOCIATE IN ARTS IN SOCIAL JUSTICE STUDIES FOR TRANSFER (ETHNIC STUDIES)' (PDF pp.209-210), and the department's page lists 'A.A.-T Social Justice Studies for Transfer (Ethnic Studies)' (PDF p.209). It prints 18-19 units, three outcomes and careers. It prints 9 of the 13 courses the state lists by the same code and 4 more under a newer code.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "Social Justice Studies (Ethnic Studies)",
+   "our_title": "Social Justice: Ethnic Studies",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/mendocino/records/38659.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Mendocino College",
+   "slug": "mendocino",
+   "cn": "43277",
+   "title": "Company Officer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=157",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=159",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    },
+    {
+     "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=284",
+     "status": 200,
+     "sha256": "5b6e6fc7a815f282"
+    }
+   ],
+   "url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=157",
+   "evidence": "The Fire Science department's page (PDF p.157) lists one degree and one certificate, both named Fire Science, and no 'Company Officer'. The words 'Company Officer' print only in the titles and descriptions of five courses, FSC 70A to FSC 70E, which that degree and that certificate take as electives (PDF pp.157, 159, 284-285). The state approved this certificate on July 10, 2023.",
+   "state_courses": {
+    "listed": 7,
+    "active": 1
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487"
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "06512",
+   "title": "Management",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=100",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=176",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=176",
+   "evidence": "The catalog prints the program under its own title and award, 'Management Certificate of Achievement and Associate in Science' (PDF p.176): 7 courses to complete, 21 units and six outcomes. The catalog's list of programs (PDF pp.100-104) names it as a degree and a certificate. The certificate (20956) holds its own record of the same page. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/solano_community/records/06512.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "06514",
+   "title": "Marketing",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=100",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=181",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=181",
+   "evidence": "The catalog prints the program under its own title and award, 'Marketing Certificate of Achievement and Associate in Science' (PDF p.181): 10 courses to complete, 30 units and three outcomes. The catalog's list of programs (PDF pp.100-104) names it as a degree and a certificate. The certificate (20959) holds its own record of the same page. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/solano_community/records/06514.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "06530",
+   "title": "Water & Wastewater Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=102",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=443",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=443",
+   "evidence": "The catalog prints the program under its own title and award, 'Water and Wastewater Technology Certificate of Achievement and Associate in Science' (PDF p.443): 25-32 units and three outcomes. The catalog's list of programs (PDF pp.100-104) names it as a degree and a certificate. The certificate (20981) holds its own record of the same page. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/solano_community/records/06530.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "06536",
+   "title": "Graphic Design & Illustration",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=104",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=244",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/catalogs-addendums-combined/SolanoCatalog%20Spring%2027%20Addendum.pdf#page=7",
+     "status": 200,
+     "sha256": "3135ee10ea9e0561"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=244",
+   "evidence": "The catalog's list of programs (PDF pp.100-104) has no 'Graphic Design & Illustration' as an A.A. Degree. It has 'Graphic and Interactive Design', a degree and a certificate (PDF p.244), which is 44578 and holds its own record; it prints 4 of the 10 courses the state lists for this one. The older title's words print once, over that program's outcomes.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "nearest": {
+    "cn": "44578",
+    "title": "Graphic and Interactive Design",
+    "award": "A.A. Degree",
+    "page": 244,
+    "shared_courses": 4,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "12273",
+   "title": "Retail Management",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=100",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=177",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=177",
+   "evidence": "The catalog prints the program under its own title and award, 'Management: Retail Management Certificate of Achievement and Associate in Science' (PDF p.177): 8 courses to complete, 25 units and six outcomes. The catalog's list of programs (PDF pp.100-104) names it as a degree and a certificate. The certificate (20958) holds its own record of the same page. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/solano_community/records/12273.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "18535",
+   "title": "Interdisciplinary Studies: Science & Quantitative Reasoning",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=102",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=421",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=421",
+   "evidence": "The catalog prints the program under its own title and award, 'Interdisciplinary Studies: Science and Quantitative Reasoning Associate in Arts' (PDF p.421): 74 courses, 18 units and three outcomes. The catalog's list of programs (PDF pp.100-104) names it 'Science and Quantitative Reasoning' under Interdisciplinary Studies. It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/solano_community/records/18535.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "18616",
+   "title": "Interdisciplinary Studies: Wellness & Self Development",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=101",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=230",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=230",
+   "evidence": "The catalog prints the program under its own title and award, 'Interdisciplinary Studies - Wellness and Self Development Associate in Arts' (PDF p.230): 92 courses, 18 units and three outcomes. The catalog's list of programs (PDF pp.100-104) names it 'Wellness and Self Development' under Interdisciplinary Studies. It prints 86 of the 91 courses the state lists; for COMM C1004, HSW 001, HSW 082 and HSW 085 it prints the older number or letters, and for COMM 001 the newer number, COMM C1000.",
+   "state_courses": {
+    "listed": 91,
+    "active": 83
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/solano_community/records/18616.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "44989",
+   "title": "Trsfr Studies: Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=101",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=232",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=86",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=87",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=232",
+   "evidence": "The catalog prints the program under its own title and award, 'Transfer Studies - Cal-GETC Certificate of Achievement' (PDF p.232): eleven areas and 34-46.5 units. The catalog's list of programs (PDF pp.100-104) names it 'Transfer Studies - Cal-GETC'. The state's title shortens Transfer to Trsfr. The certificate's page names no course; the catalog's Cal-GETC pattern does (PDF pp.86-87). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/solano_community/records/44989.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "45560",
+   "title": "Photography",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=104",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=392",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=392",
+   "evidence": "The catalog prints the program under its own title and award, 'Photography Certificate of Completion' (PDF p.392): a noncredit certificate of 512-576 hours with four outcomes. The catalog's list of programs (PDF pp.100-104) names 'Photography' beside the credit program, 'Photography, Professional'. It prints all 8 courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/solano_community/records/45560.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "cn": "46370",
+   "title": "Certified Nursing Assistant",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=101",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=371",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=379",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    },
+    {
+     "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=380",
+     "status": 200,
+     "sha256": "149cfc755ca9e4b5"
+    }
+   ],
+   "url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=371",
+   "evidence": "The catalog's list of programs (PDF pp.100-104) has no 'Certified Nursing Assistant'. The Nursing department's page (PDF p.371) names two programs, Registered Nursing and Pre-Nursing, both degrees. The two courses the state lists for this one print as courses alone, NURS 103 and NURS 111 (PDF pp.379-380). The state approved this certificate on May 5, 2026, too late for the catalog's May edition; the edition of November 16 and the Spring 2027 addendum do not name it either.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487"
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "07030",
+   "title": "Theatre Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=46",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=168",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=168",
+   "evidence": "The catalog prints the program under its own title and award, 'THEATRE ARTS ASSOCIATE IN ARTS' (PDF p.168): 15 courses, 18 units and six outcomes. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'A.A.-Theatre Arts'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/07030.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "07046",
+   "title": "Communication Studies",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=46",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=165",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=166",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=165",
+   "evidence": "The catalog prints the program under its own title and award, 'COMMUNICATION STUDIES ASSOCIATE IN SCIENCE' (PDF pp.165-166): 11 courses, 21 units and two outcomes. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'A.S.-Communication Studies'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/07046.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "07058",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=46",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=163",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=163",
+   "evidence": "The catalog prints the program under its own title and award, 'SOCIAL SCIENCE ASSOCIATE IN ARTS' (PDF p.163): 8 courses, an open choice of a history course, 18 units and four outcomes. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'A.A.-Social Science'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/07058.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "07151",
+   "title": "Commercial Art",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=45",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=60",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=60",
+   "evidence": "The catalog prints the program under its own title and award, 'COMMERCIAL ART ASSOCIATE IN SCIENCE' (PDF p.60): 18 courses, 24 units and no outcome. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'A.S.-Commercial Art'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/07151.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "07155",
+   "title": "School Age Children",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=45",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93",
+   "evidence": "The catalog prints the program under its own title and award, 'SCHOOL AGE CHILDREN CERTIFICATE OF ACHIEVEMENT' (PDF p.93): 10 courses, 30 units and three outcomes. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'School Age Children' under Certificates of Achievement. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/07155.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "10998",
+   "title": "Arts and Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=46",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=116",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=116",
+   "evidence": "The catalog prints the program under its own title and award, 'ARTS & HUMANITIES ASSOCIATE IN ARTS DEGREE' (PDF p.116): 65 courses, 18 units and no outcome. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'A.A.-Arts and Humanities'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/10998.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "17946",
+   "title": "Social and Behavioral Sciences",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=46",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=117",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=117",
+   "evidence": "The catalog prints the program under its own title and award, 'SOCIAL AND BEHAVIORAL SCIENCES ASSOCIATE IN SCIENCE DEGREE' (PDF p.117): 31 courses, 18 units and three outcomes. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'A.S.-Social and Behavioral Sciences'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/17946.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "17947",
+   "title": "Natural Sciences",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=46",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=116",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=117",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=116",
+   "evidence": "The catalog prints the program under a title with one letter less, 'NATURAL SCIENCE ASSOCIATE IN SCIENCE DEGREE' (PDF pp.116-117): 44 courses, 18 units and four outcomes. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'A.S.-Natural Science'. The state's title is 'Natural Sciences'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "catalog_title": "Natural Science",
+   "our_title": "Natural Sciences",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/17947.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "33029",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=46",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=121",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=122",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=121",
+   "evidence": "The catalog prints the program under its own title and award, 'HISTORY ASSOCIATE IN ARTS FOR TRANSFER' (PDF pp.121-122), with the line '*PENDING COCI REVIEW AND APPROVAL' under it: 18 units and three outcomes. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'A.A.-T-History'. It prints 20 of the 23 courses the state lists by the same code and the other three, HIST 17A, POLSC 1 and HIST 17B, under their newer numbers.",
+   "state_courses": {
+    "listed": 23,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/33029.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "cn": "40743",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=46",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=117",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    },
+    {
+     "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=118",
+     "status": 200,
+     "sha256": "501eb9fc793ca9ad"
+    }
+   ],
+   "url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=117",
+   "evidence": "The catalog prints the program under its full name and award, 'CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (Cal-GETC) CERTIFICATE OF ACHIEVEMENT' (PDF pp.117-118): twelve areas, 34 units and five outcomes. The catalog's list of degrees and certificates (PDF pp.45-46) names it 'California General Education Transfer Curriculum (Cal-GETC)' under Certificate of Achievement. The page names no course: it sends the reader to the Cal-GETC pattern in Appendix E, which stands in the catalog as a picture (PDF pp.194-195). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52672750487",
+   "record": {
+    "batch": "hand_filed_20261230_missing_17",
+    "file": "kb/program_requirements_college/yuba/records/40743.json",
+    "confidence": 65
+   }
+  }
+ ]
+}

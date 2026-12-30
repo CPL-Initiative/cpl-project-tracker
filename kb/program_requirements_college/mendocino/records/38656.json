@@ -1,0 +1,289 @@
+{
+ "college": "Mendocino College",
+ "control_number": "38656",
+ "shape": "adt",
+ "title": "Social Justice: General Studies",
+ "award": "A.A- T Degree",
+ "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=211",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 9,
+   "share": 0.667,
+   "missing": [
+    "HST207",
+    "HST208",
+    "HST222"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "HIST207",
+    "HIST208",
+    "HIST222"
+   ],
+   "flagged": [
+    "HIST207",
+    "HIST208",
+    "HIST222"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    19.0
+   ],
+   "stated": [
+    18.0,
+    19.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     52.0,
+     53.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "transfer": true,
+    "fill": [
+     7.0,
+     8.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 17,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "ASSOCIATE IN ARTS IN SOCIAL JUSTICE STUDIES FOR TRANSFER (GENERAL STUDIES)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 19
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Evaluate and critically analyze social and environmental justice efforts/practices that address inequalities in communities and environments.",
+    "Establish conceptual linkages between empirical data and theoretical concepts.",
+    "Demonstrate reflexivity and praxis from varying frameworks of justice."
+   ],
+   "careers": [
+    "activists",
+    "community organizers",
+    "public policy analysts",
+    "conflict resolution specialists",
+    "human relations workers",
+    "NGO workers",
+    "human rights groups",
+    "political campaigners",
+    "workers in environmental organizations",
+    "alternative media",
+    "political campaigns",
+    "religious organizations",
+    "international agencies",
+    "mediators",
+    "rights advocates",
+    "journalists",
+    "lobbyists"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses – Major",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ETH 202",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 203",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Plus 9 additional units selected from at least two of the following areas",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "HIST 207",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 208",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 222",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMM 211",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 201",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "STAT C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "HST 222",
+    "why": "the page prints it as HIST 222 'Native American History', the state's own title for HST 222"
+   },
+   {
+    "code": "HST 208",
+    "why": "the page prints it as HIST 208 'Women in American History', the state's own title for HST 208"
+   },
+   {
+    "code": "HST 207",
+    "why": "the page prints it as HIST 207 'Mexican American History', the state's own title for HST 207"
+   }
+  ],
+  "notes": [
+   "The 6 courses of the last list stand in three printed areas, and the 9 units come from at least two of them: History or Government; Social Science; Quantitative Reasoning and Research Methods.",
+   "The page prints 9 units for the list and 'Total Major Units 18 – 19' for the major: STAT C1000 is 4 units, so the list can come to 10.",
+   "The program's page prints 'Total Degree Units 60' and 'Completion of Cal-GETC'. The 34 units of that pattern print with the catalog's Cal-GETC certificate (PDF p.150)."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=211",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 85,
+  "match_why": "a close title, 'Social Justice Studies for Transfer (General Studies)'; 6 of the 9 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "6941250f0147cbeb333c7cf6ac45732397d2a6a210fdfe7c523dcc9a9c4a856c",
+  "parser_notes": [
+   "two lists of courses"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
+}

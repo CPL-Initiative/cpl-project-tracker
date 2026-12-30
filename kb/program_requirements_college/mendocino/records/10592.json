@@ -1,0 +1,377 @@
+{
+ "college": "Mendocino College",
+ "control_number": "10592",
+ "shape": "degree",
+ "title": "Art - Ceramics",
+ "award": "A.A. Degree",
+ "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=102",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 6,
+   "listed": 18,
+   "share": 0.333,
+   "missing": [
+    "ART120C",
+    "ART120D",
+    "ART135A",
+    "ART135B",
+    "ART135C",
+    "ART135D",
+    "ART155A",
+    "ART155B",
+    "ART155C",
+    "ART155D",
+    "ART207",
+    "ART208"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 12,
+   "codes": [
+    "ART220C",
+    "ART220D",
+    "ART235A",
+    "ART235B",
+    "ART235C",
+    "ART235D",
+    "ART255A",
+    "ART255B",
+    "ART255C",
+    "ART255D",
+    "ARTHC1100",
+    "ARTHC1200"
+   ],
+   "flagged": [
+    "ART220C",
+    "ART220D",
+    "ART235A",
+    "ART235B",
+    "ART235C",
+    "ART235D",
+    "ART255A",
+    "ART255B",
+    "ART255C",
+    "ART255D",
+    "ARTHC1100",
+    "ARTHC1200"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "ART ASSOCIATE OF ARTS – Ceramics, Painting, or Printmaking",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Mendocino College General Education or Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Create objects of art employing a variety of materials and techniques.",
+    "Explore and express personal creativity through the creation of works of art.",
+    "Verbally articulate the elements and principles governing the visual arts.",
+    "Demonstrate an understanding of the relativity of the arts in individual lives and culture as a whole."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses – Major",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH C1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 210A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 213",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 214",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "CERAMICS OPTION",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "ART 220A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 220B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 220C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 220D",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 235A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 235B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 235C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 235D",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 255A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 255B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 255C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 255D",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 246",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ART 207",
+    "why": "the page prints a common course number in its place, ARTH C1100 'Survey of Art from Prehistory to the Medieval Era'; the state's title for ART 207 is 'Survey of Western Art from Prehistory through the Middle Ages'"
+   },
+   {
+    "code": "ART 208",
+    "why": "the page prints a common course number in its place, ARTH C1200 'Survey of Art from the Renaissance to Contemporary'; the state's title for ART 208 is 'Survey of Western Art from the Renaissance to the Contemporary Period'"
+   },
+   {
+    "code": "ART 120D",
+    "why": "the page prints it as ART 220D 'Ceramic Sculpture IV', the state's own title for ART 120D"
+   },
+   {
+    "code": "ART 120C",
+    "why": "the page prints it as ART 220C 'Ceramic Sculpture III', the state's own title for ART 120C"
+   },
+   {
+    "code": "ART 135D",
+    "why": "the page prints it as ART 235D 'Wheel-Formed Pottery IV', the state's own title for ART 135D"
+   },
+   {
+    "code": "ART 135C",
+    "why": "the page prints it as ART 235C 'Wheel-Formed Pottery III', the state's own title for ART 135C"
+   },
+   {
+    "code": "ART 135B",
+    "why": "the page prints it as ART 235B 'Wheel-Formed Pottery II'; the state's title for ART 135B is 'Wheel-Formed II'"
+   },
+   {
+    "code": "ART 135A",
+    "why": "the page prints it as ART 235A 'Wheel-Formed Pottery I'; the state's title for ART 135A is 'Wheel Formed Pottery I'"
+   },
+   {
+    "code": "ART 155D",
+    "why": "the page prints it as ART 255D 'Hand-Built Ceramics IV', the state's own title for ART 155D"
+   },
+   {
+    "code": "ART 155B",
+    "why": "the page prints it as ART 255B 'Hand-Built Ceramics II', the state's own title for ART 155B"
+   },
+   {
+    "code": "ART 155C",
+    "why": "the page prints it as ART 255C 'Hand-Built Ceramics III', the state's own title for ART 155C"
+   },
+   {
+    "code": "ART 155A",
+    "why": "the page prints it as ART 255A 'Hand-Built Ceramics I', the state's own title for ART 155A"
+   }
+  ],
+  "notes": [
+   "The catalog prints one A.A. in Art with three options, and the state lists each option as a program of its own. This record holds the 'CERAMICS OPTION' alone: 'Plus 9 additional units selected from the following area of emphasis:'",
+   "The outcomes are printed once for the degree (PDF p.103), and this option shares them. The page names no career.",
+   "The 60-unit sentence is the college's general rule for an associate degree, so no total for the degree is recorded."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=102",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.); 6 of the 18 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "2392ed69a30bdf86fe1fc81a69c05f707e003b9e1af00220510e55f02632ff62",
+  "parser_notes": [
+   "the degree's courses and one option"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (18 listed)"
+ }
+}

@@ -1,0 +1,399 @@
+{
+ "college": "Copper Mountain College",
+ "control_number": "43192",
+ "shape": "noncredit",
+ "title": "Adult High School Diploma",
+ "award": "Noncredit program",
+ "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=68",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 33,
+   "listed": 37,
+   "share": 0.892,
+   "missing": [
+    "DE381",
+    "DE383",
+    "DE385",
+    "DE389"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    160.0,
+    160.0
+   ],
+   "stated": [
+    160.0,
+    160.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "ADULT HIGH SCHOOL DIPLOMA",
+   "measure": "units",
+   "total_units": {
+    "min": 160,
+    "max": 160
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate proficiency in reading, writing, and math, leading to an earned high school diploma. (ILOs: Communication, Critical Thinking, Ethics, Personal Development and Information Competency)",
+    "Enroll in, and complete, college-level course work and/or successfully enter the workforce. (ILOs: Personal Development)"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "High School Credits",
+    "rule": "choose_units",
+    "minimum": 160,
+    "option_group": null,
+    "stated": {
+     "min": 160,
+     "max": 160
+    },
+    "courses": [
+     {
+      "code": "AE 310A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 310B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 312A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 312B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 320A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 320B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 321A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 321B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 330A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 330B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 432A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 432B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 434A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 434B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 450A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 450B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 451A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 451B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 452",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 453",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 460A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 460B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 465A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 465B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 366A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 366B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 368",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 470",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 340A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 340B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 384",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 387",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AE 388",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "DE383",
+    "why": "not in the 2026-27 catalog"
+   },
+   {
+    "code": "DE381",
+    "why": "not in the 2026-27 catalog"
+   },
+   {
+    "code": "DE385",
+    "why": "not in the 2026-27 catalog"
+   },
+   {
+    "code": "DE389",
+    "why": "not in the 2026-27 catalog"
+   }
+  ],
+  "notes": [
+   "The award is counted in high school credits: 'a total of 160 high school credits are required to earn an Adult High School Diploma.' The total, the list's least figure and its stated figure hold those credits, and each course's units hold the 0 that its description prints: 'all courses are noncredit, and thus have a unit rating of \"0\" in a collegiate curriculum'.",
+   "The page prints 10 high school credits beside each pair of courses (AE 310A & B) and 5 beside a single one, 170 in all. Beside AE 368 it prints 10, and the course's own description says five.",
+   "Of the 160 credits 'One hundred and fifteen (115) credits are discipline specific; the remaining forty-five (45) credits are electives'. The page does not say which courses are which, so this is one list. It also names a 20-credit residency requirement.",
+   "The state lists these courses under DE. Each description names that code: 'Formerly the first half of DE 310 and DE 310A.' (AE 310A)."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=68",
+  "retrieved": "2026-12-29 19:57-19:59 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (noncredit); 33 of the 37 courses the state lists, under the codes they have now",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "76a5e7ab1a1089dca6d9cae5e34fdcd75113cc641f71cd32bdf8d43bb8e93571",
+  "parser_notes": [
+   "1 list, 33 courses from 20 rows, PDF p.68; the units from the descriptions, PDF pp.122-127"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (37 listed)"
+ }
+}
