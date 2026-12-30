@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 754 (Dec 30, 09:42Z)
+
+- **Round 19 (#5853) merged 09:41:49Z** (COBIx, 09:41:00Z, *No blockers on f5469984d0*); job `b5flyuydb` loads its 27 records, then one display step.
+- The helpers of rounds 20, 21 and the loader's fix know that `main` moved and build the page file from it. The loader's helper also adds a tracked row: look for a newer Cosumnes River catalog (recheck 2027-01-15; COBIx's idea).
+- The slip about 50 programs (block 753) is put right with Sam.
+- **#5851 and #5852** still wait for COBIx.
+
 ## NEWEST STATE, 753 (Dec 30, 09:34Z)
 
 - **Program outcomes, round 6, has started:** helper `a3c477de71f5cb158`, worktree `official`, branch `claude/program-outcomes-6-s880`, brief `$S/briefs/program_outcomes_6.md`, lists `$S/plo6/open.json` and `live_none.json`. Read live 09:33Z: **922 active programs hold a record with a course list and no outcomes** (95% of the 19,015 hold them): 224 were looked at and their colleges print none, 249 stand at colleges closed to us, **500 were never looked at** (Mt. San Antonio 95, Palomar 24, San Diego City 24, Los Angeles Trade-Technical 23, Berkeley City 22, Compton 22, Shasta 22, Pierce 17, San Mateo 15, Cosumnes River 15, Mendocino 15, Cerritos 14, Skyline 14, and the rest). The round takes about 150 at the colleges whose pages are known to print them.
