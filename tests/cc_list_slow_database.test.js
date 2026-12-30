@@ -38,6 +38,7 @@ const ROWS = ["Welding Technology", "Culinary Arts"].map((t, i) => ({ college: "
   check("⭐ past the limit it says that the database did not answer", /The database did not answer in time\./.test(says()) && !/Reading this list/.test(says()), says().slice(0, 500));
   check("⭐ with Try again", txt(again()) === "Try again" && again().tagName === "BUTTON", txt(again()));
   check("still no count of nothing", !/\(0\)/.test(says()), words());
+  check("nor a line that counts rows, nor a button for more of them", !/Showing 0/.test(says()) && !/Load \d+ more/.test(says()), says().slice(0, 600));
   check("and the line to the database is closed", cut > 0, cut);
 
   const before = asks; mode = "slow"; again().click(); await M.settle(60);
@@ -54,7 +55,7 @@ const ROWS = ["Welding Technology", "Culinary Arts"].map((t, i) => ({ college: "
     x.setTimeout = (f, ms, ...a) => xs.call(x, f, ms >= 15000 ? ms / 8 : ms, ...a);
     x.fetch = (url, o) => (/\/rest\/v1\/program_requirement_records/.test(String(url)) ? w.fetch(url, o) : xf(url, o));
     M.go(X, hash); for (let t = 0; t < 7000 && !x.document.getElementById("ccol-again"); t += 40) await M.settle(40);
-    const b = x.document.getElementById("ccol-again"), line = x.document.querySelector("[data-ccol-root] .ccol-err");
+    const b = x.document.getElementById("ccol-again"), line = x.document.querySelector("[data-ccol-root] .ccol-err [role=status]");
     return { line: txt(line), again: txt(b), role: line && line.getAttribute("role") };
   };
   let r = await fresh("cut", "#commons/lists/program_plos");

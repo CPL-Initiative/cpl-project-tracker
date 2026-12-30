@@ -4457,8 +4457,8 @@
     if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(meta.caption)]));
     panel.appendChild(forNode(tab));
     if (bag.error || !bag.ready && !bag.loading) {
-      panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error || "This list has not loaded." }));
-      panel.appendChild(wordBtn("Try again", function () { loadTab(tab, false).then(function () { if (state.tab === tab) paint(); }); paint(); }, { id: "ccol-again" }));
+      panel.appendChild(el("div", { class: "ccol-err" }, [el("span", { role: "status", text: bag.error || "This list has not loaded." }), " ",
+        wordBtn("Try again", function () { loadTab(tab, false).then(function () { if (state.tab === tab) paint(); }); paint(); }, { id: "ccol-again" })]));
     }
     if (bag.ready && filterUnread(tab)) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: "This filter could not be read. Reload to try again." }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
@@ -4568,7 +4568,7 @@
 
     var note = el("div", { class: "ccol-note" });
     var shown = rowsAll.slice(0, state.visible);
-    note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : meta.read ? ", " + readFrom(tab, bag.total) : bag.total > rowsAll.length ? ", " + fmt(bag.total) + " in all" : "") + "." }));
+    if (held) note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : meta.read ? ", " + readFrom(tab, bag.total) : bag.total > rowsAll.length ? ", " + fmt(bag.total) + " in all" : "") + "." }));
     if (state.sortCol) {
       var clearSort = el("button", { type: "button", class: "ccol-word", text: "Clear sort" });
       clearSort.addEventListener("click", function () { state.sortCol = null; state.sortDir = 1; paint(); });
@@ -4723,7 +4723,7 @@
     table.appendChild(tb);
     scroller.appendChild(table);
     var remaining = rowsAll.length - shown.length;
-    if (remaining > 0 || (SERVER[tab] && !bag.done)) {
+    if (held && (remaining > 0 || SERVER[tab] && !bag.done)) {
       var moreWrap = el("div", { class: "ccol-more" });
       var moreBtn = el("button", { type: "button", class: "ccol-act ccol-quiet", text: bag.loading ? "Loading…" : "Load " + PAGE + " more" });
       moreBtn.addEventListener("click", function () { more(); });
