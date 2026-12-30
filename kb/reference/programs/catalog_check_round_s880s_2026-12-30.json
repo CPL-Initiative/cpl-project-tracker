@@ -14,7 +14,7 @@
   "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
   "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
   "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads). Or one of the two Sam's ruling of 2026-12-16 keeps as a probable rename, in the count until a person checks it.",
-  "none": "Printed under its own title, or named by the college's own gap file, which counts it (counted_by)."
+  "none": "Printed under its own title, or the second listing of a program the state lists twice, which the census already counts (counted_by)."
  },
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
