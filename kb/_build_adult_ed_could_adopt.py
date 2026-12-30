@@ -49,6 +49,16 @@ sys.path.insert(0, HERE)
 from _build_adult_ed_noncredit_exam import CORE, crosswalk, name_key  # noqa: E402
 
 ADOPTION = os.path.join(HERE, "exhibits_adoption.json")
+CATALOG = os.path.join(ROOT, "library", "adopt", "adopt_data.json")   # the college behind each exhibit (`m`)
+MAP_PAGE = "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses?Exhibit=%s&View=NonMilitary"
+# Two of the page's credentials had no exhibit, so nothing joined them to MAP and the page said no college gives credit
+# for either, where MAP lists colleges for both (S881). These are MAP's titles for the same credential. The page's other
+# 27 with no exhibit were looked for by name too: MAP holds none of them. A course exhibit (Medical Assisting, Forklift
+# Fundamentals) is not the certification, so it is not one.
+SAME_CREDENTIAL = {
+    "osha-10": ("OSHA 10 Card", "Apprenticeship OSHA 10 Hour"),
+    "community-health-worker": ("Community Health Worker Certificate",),
+}
 EXHIBIT = re.compile(r"[?&]Exhibit=([^&]+)")
 
 
@@ -82,6 +92,39 @@ def builder_exhibit(b: list) -> str | None:
     return (b[4] if len(b) > 4 and b[4] else None) or exhibit_id(b[2])
 
 
+def exhibits_to_adopt(core: dict, adoption: dict, catalog: dict) -> tuple[dict, list]:
+    """Every family's `builders`, one exhibit for each college: the page's own rows first, in their order (the credit rows
+    point at them by place), then the exhibits MAP files under the same credential, by college name."""
+    xw = crosswalk()
+    creds, names = adoption["credentials"], catalog["colleges"]
+    by_exhibit, page = filed_under(creds), page_colleges(core, xw)
+    home = {m[0]: names[m[1]][0] for c in catalog["credentials"] for m in c.get("m") or []}
+    # A credential with one exhibit and one college that gives credit for it: the exhibit is that college's.
+    for v in creds.values():
+        if len(v.get("x") or []) == 1 and len(v.get("a") or {}) == 1:
+            home.setdefault(v["x"][0][0], adoption["colleges"][int(next(iter(v["a"])))])
+    lists, homeless = {}, []
+    for f in core["fams"]:
+        rows = [list(b) for b in f["builders"]]
+        keys = {k for b in rows for k in by_exhibit.get(builder_exhibit(b)) or ()}
+        keys |= {k for k in SAME_CREDENTIAL.get(f["id"], ()) if k in creds}
+        held, ids, more = {b[0] for b in rows}, {builder_exhibit(b) for b in rows}, []
+        for key in sorted(keys):
+            # Of a college's several exhibits, the one titled as the credential is; then the first by id.
+            for x in sorted(creds[key].get("x") or [], key=lambda x: ((x[1] or "").casefold() != key.casefold(), x[0])):
+                if x[0] in ids:
+                    continue
+                e = xw.get(name_key(home[x[0]])) if x[0] in home else None
+                spot = page.get(e["mis_college_code"]) if e else None
+                if not spot:
+                    homeless.append((f["id"], x[0]))
+                elif spot[0] not in held:
+                    held.add(spot[0])
+                    more.append([spot[0], spot[1], MAP_PAGE % urllib.parse.quote(x[0], safe=""), x[1] or key, x[0]])
+        lists[f["id"]] = rows + sorted(more)
+    return lists, homeless
+
+
 def credit_lists(core: dict, adoption: dict) -> tuple[dict, dict]:
     """Every family's *Get credit at* rows, [page college, region, the builder whose exhibit its name opens]."""
     xw = crosswalk()
@@ -89,8 +132,10 @@ def credit_lists(core: dict, adoption: dict) -> tuple[dict, dict]:
     by_exhibit, page = filed_under(creds), page_colleges(core, xw)
     lists, left, unplaced = {}, [], set()
     for f in core["fams"]:
-        rows = [list(r) for r in f.get("credit") or []]
-        own = {b[0]: i for i, b in enumerate(f["builders"])}
+        own: dict[str, int] = {}
+        for i, b in enumerate(f["builders"]):
+            own.setdefault(b[0], i)
+        rows = [[r[0], r[1], own.get(r[0], r[2])] for r in f.get("credit") or []]   # a college's name opens its own exhibit
         others = [r[2] for r in rows if r[0] not in own]
         usual = max(sorted(set(others)), key=others.count) if others else None
         held, today = {r[0] for r in rows}, set()
@@ -122,13 +167,15 @@ def build(core: dict, adoption: dict) -> tuple[dict, dict]:
     for f in core["fams"]:
         gives = {c[0] for c in f.get("credit") or []}
         found: dict[str, dict] = {}
+        done: set = set()   # one title for each credential: its other exhibits name the same colleges again
         for b in f["builders"]:
             ex = builder_exhibit(b)
             keys = by_exhibit.get(ex)
             if not keys:
                 unmatched.append((f["id"], ex))
                 continue
-            for key in sorted(keys):
+            for key in sorted(keys - done):
+                done.add(key)
                 for ci, courses in sorted((creds[key].get("c") or {}).items(), key=lambda kv: int(kv[0])):
                     full = colleges[int(ci)]
                     e = xw.get(name_key(full))
@@ -170,6 +217,11 @@ def main() -> int:
         text = fh.read()
     core = json.loads(text)
     adoption = json.load(open(ADOPTION, encoding="utf-8"))
+    builders, homeless = exhibits_to_adopt(core, adoption, json.load(open(CATALOG, encoding="utf-8")))
+    print("exhibits to adopt: %d -> %d, one for each college" % (sum(len(f["builders"]) for f in core["fams"]), sum(map(len, builders.values()))))
+    print("not listed (no college of the page's on file for the exhibit): %d" % len(homeless))
+    for f in core["fams"]:
+        f["builders"] = builders[f["id"]]
     credit, said = credit_lists(core, adoption)
     pairs = sum(len(f.get("credit") or []) for f in core["fams"])
     for f in core["fams"]:
@@ -183,6 +235,8 @@ def main() -> int:
     for name in said["unplaced"]:
         print("gives credit, and the page's region list has no such college: " + name)
     if len(said["left"]) * 10 > pairs:
+        print("::warning title=Adult Ed gives-credit list refused::%d of %d pairings would leave in one run, so the page keeps "
+              "its lists. MAP's export may be short; the next run tries again." % (len(said["left"]), pairs))
         print("REFUSED: %d of %d gives-credit pairings would leave in one run; the page keeps its lists" % (len(said["left"]), pairs))
         return 3
     lists, rep = build(core, adoption)
