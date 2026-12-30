@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 636,
+   "count": 637,
    "docs": [
     {
      "created": "2026-08-14",
@@ -4059,6 +4059,24 @@
      "title": "A reference seeded from its consumers cannot see what they never reached",
      "type": "methodology",
      "updated": "2026-11-23"
+    },
+    {
+     "created": "2026-12-29",
+     "governs": [
+      "kb/_program_requirements_display_apply.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-refresh-writes-only-what-changed.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "supabase",
+      "postgres",
+      "performance",
+      "pipeline-safety"
+     ],
+     "title": "A refresh writes only what changed",
+     "type": "methodology",
+     "updated": "2026-12-29"
     },
     {
      "created": "2026-10-18",
@@ -31933,5 +31951,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1783
+ "total": 1784
 }
