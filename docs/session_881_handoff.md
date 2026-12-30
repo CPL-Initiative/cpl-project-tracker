@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 775 (Dec 30, 11:51Z)
+
+- **The recount after round 20 (run 52742604924, written 11:46Z): 16,129 programs pass every check at 118 colleges, gap 187, 3,045 with gaps named, 921 set aside.** Live at 11:49:25Z: 20,652 records, 19,061 of 20,282 active programs hold one.
+- **Checkpoint 20 is being written** in worktree `links`, branch `claude/checkpoint-20-s880` (from `4bec0ddf84`); the documents check ran there (its three files are changed, to commit). Script `$S/cp20.py` from `$S/cp19.py`. What its stamps need: headline `20282 16129 118`; next run `2026-12-30T12:12:00Z`; the harvest row {"colleges":118,"catalog_links":118,"cms_links":118,"ppm_links":105,"active_programs":20282,"roep_programs":19061,"coci_compared":19061,"plo_read":19061,"careers_read":18096,"program_courses":88735,"slo_courses":71908}.
+- Records by round: 18 = 15 (Sequoias 7, Feather River 6, MiraCosta 2), 19 = 27, the loader's fix = 3 programs, 20 = 16. Notes to add to (no new ones): `methodology-a-capped-list-must-never-read-as-a-census` (Sierra's 150 rows) and `methodology-ask-whether-the-list-can-contain-what-you-are-counting` (our course list of May 21 against the programs' lists of July 16).
+- Re-grounded after the 82nd compact at 11:49Z; the line on #3358 for it is still to post.
+
 ## NEWEST STATE, 774 (Dec 30, 11:41Z)
 
 - **CHECKPOINT 20 IS DUE: Rule 9's count is 7** (#5848, #5850, #5853, #5854, #5852, #5851, #5855 since #5849). It saves; it does not close. A recount was started by hand at 11:42Z (its figures: `bash $S/door/census_wait.sh`), because the day's headline is stamped only after one. Then: a fresh worktree off `origin/main`, `$S/cp19.py` with its `cp19_args.json` copied to `cp20*` and adapted (its asserts: `changes[0].at`, the INDEX history's length), the 58 tests, `$S/ship_cp19.sh` copied to `ship_cp20.sh`, the pull request's text after `$S/posts/pr_cp19.md`.
