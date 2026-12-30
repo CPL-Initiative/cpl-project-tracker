@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 865 (Dec 30, 18:16Z): NAMES AND BARS LIVE; THE NESTED PICTURE WENT TO SAM
+
+- **Names and bars live 18:12:20Z** (10:12 AM PT), walked at three sizes on the live page, told to Sam.
+- **Second picture of the nested bars looked at and sent to Sam:** blue sky with its light, lit mountain colors (3.21, 3.26, 5.47 to 1), good. Helper 1 finishes tests, the names at 10 and 11 px, two more pictures, then pushes `claude/front-bars-nested-s880`.
+- **#5883** (the wall, the Admin card) in its tests. After it merges: live look, one line; helper 1's branch joins `main` once, then its pull request.
+
 ## NEWEST STATE, 864 (Dec 30, 18:11Z): THE NAMES AND BARS MERGED; THE WALL AND THE ADMIN CARD ARE #5883
 
 - **#5882 merged 18:10Z.** The site build of 2db74d8e9 carries it; a background job (`$S/front_check/live_names.sh`) waits for it and walks the live page. Then one line to Sam.
