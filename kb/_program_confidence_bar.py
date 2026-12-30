@@ -56,9 +56,17 @@ few courses with it showed no doubt at all. names_another() reads the heading th
 title and award of every other program in the college's sources.json, and the flag then names that program. Over the
 20,479 records it names 73, 8 of the 38 a reader of the catalogs found wrong and none of the 11 found right.
 
+WHEN THE STATE AND THE CATALOG PRINT DIFFERENT CODES (S880, 2026-12-30). A record that places none of the courses the state
+lists scored 10 whatever its page was, and 0 where its courses carried no mark. For a neighbor's page that is right. It was
+wrong for the colleges that gave the same courses new codes, and for two pages that are plainly the program's own.
+kb/_program_renumbered_courses.py compares such a record's courses with the state's by title and number and files a verdict
+with its evidence (RENUMBERED_ROUND). assess() then takes that row's bar in place of the 10 and says why the lists differ.
+moved() honors a row only while its record still prints those codes and still places none of the list. A page's title alone
+earns nothing, and a row that says stays_low changes nothing.
+
 Guard: tests/program_confidence_bar_s752_test.py; the rounds: tests/catalog_check_round_test.py; the confirm:
 tests/program_confidence_confirm_s758_test.py; the reader's confidence:
-tests/program_requirements_hand_filed_s811_test.py.
+tests/program_requirements_hand_filed_s811_test.py; the renumbered courses: tests/program_renumbered_courses_test.py.
 """
 from __future__ import annotations
 
@@ -272,6 +280,11 @@ CLOSE_MATCH = "close_match_verify"
 ITEM1_UNCERTAIN = "item1_candidate_uncertain"
 ITEM1_ROUND_A = os.path.join(HERE, "reference", "programs", "item1_round_a_2026-12-02.json")
 RETIRED_CAL_GETC = "retired_replaced_by_cal_getc"
+# THE STATE AND THE CATALOG PRINT DIFFERENT CODES (S880; kb/_program_renumbered_courses.py): one row for each record that placed
+# none of its list on 2026-12-30, with the listed and the printed courses side by side and the verdict their comparison gives.
+RENUMBERED_ROUND = os.path.join(HERE, "reference", "programs", "renumbered_courses_s880_2026-12-30.json")
+STATE_LIST_OLDER, CATALOG_CODES_EARLIER = "state_list_older", "catalog_codes_earlier"
+STATE_CODES_CUT, OTHER_COURSES = "state_codes_cut", "other_courses"
 FLAG_WORDS.update({
     "likely_discontinued": "Likely discontinued: the college's 2026-27 catalog does not print this program, and the "
                            "college marks it deleted or no longer advertises it. The college can correct this.",
@@ -290,6 +303,10 @@ FLAG_WORDS.update({
                      "with a confidence under 85, so it may be a neighboring program's page.",
     RETIRED_CAL_GETC: "Retired and replaced by Cal-GETC: the college's 2026-27 catalog prints the Cal-GETC "
                       "certificate in place of this one, so this title scores 0. It is not renamed.",
+    STATE_LIST_OLDER: "The state's list is older than the catalog: these courses carry new codes.",
+    CATALOG_CODES_EARLIER: "The catalog prints these courses under their earlier codes; the state's list carries the later ones.",
+    STATE_CODES_CUT: "The state's list prints these courses without their numbers, so they are matched by title.",
+    OTHER_COURSES: "The page is this program's own, and it prints other courses than the state lists.",
 })
 
 
@@ -712,8 +729,38 @@ def catalog_absent(college: str | None, filed: dict | None) -> tuple | None:
     return found_absent().get((college, cn))
 
 
+_MOVED_CACHE: dict = {}
+
+
+def moved_rows(path: str = RENUMBERED_ROUND) -> dict:
+    """{(slug, control number): row} of the records whose courses the state lists under other codes (RENUMBERED_ROUND), the rows
+    that carry a bar and a flag; {} where the file is absent."""
+    if path not in _MOVED_CACHE:
+        _MOVED_CACHE[path] = {(r["slug"], str(r["cn"])): r for r in (_read_json(path) or {}).get("programs") or []
+                              if isinstance(r.get("bar"), int) and r.get("flag") in FLAG_WORDS}
+    return _MOVED_CACHE[path]
+
+
+def moved(college: str | None, filed: dict | None) -> dict | None:
+    """The record's row in RENUMBERED_ROUND, or None (S880). It counts only while the record places none of its list and still
+    names every printed code the row rests on: a later read that changes the courses takes the row with it."""
+    f = filed or {}
+    row = moved_rows().get((college, str(f.get("control_number") or "").strip())) if college else None
+    if not row or not S.places_none(f.get("score")) or not isinstance(f.get("record"), dict):
+        return None
+    held = {code for code, _, _ in S.placed_codes(f["record"])}
+    rests_on = [p["printed"] for p in row.get("pairs") or []] or [c["code"] for c in row.get("page_courses") or []]
+    return row if rests_on and all(S.norm_code(c) in held for c in rests_on) else None
+
+
 def _gap_names(score: dict) -> list[str]:
     return [g.get("gap") if isinstance(g, dict) else g for g in score.get("gaps") or [] if g]
+
+
+def list_incomplete(placed, listed) -> dict:
+    """The flag of a page that prints some of the listed courses, with both counts."""
+    return flag("list_incomplete", "The page prints %s of the %s courses the state lists for this program, so its course list may "
+                                   "be incomplete." % (placed, listed))
 
 
 def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = None, kept_failing: bool = False,
@@ -722,7 +769,9 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
     """The bar and the flags of one filed record. src: its sources.json entry (labels, text length, method); lookup:
     its capture's page-finder measures, {"self_test": ncl_self_test(), "found_read": ncl_found_recall()}, for a
     record read from a found page; kept_failing: the latest read reached no page and this earlier record stands
-    (conversion 9). Returns {BAR: ..., FLAGS: [...], "refused": why or None}; a refused record's value is 0."""
+    (conversion 9). college is the slug: with it, a record whose courses the state lists under other codes takes its row's bar
+    and flag in place of the 10 for a page that places none of the list (moved, S880).
+    Returns {BAR: ..., FLAGS: [...], "refused": why or None}; a refused record's value is 0."""
     filed = filed or {}
     sc = filed.get("score") or {}
     why = refusal(filed, src, holders)
@@ -744,25 +793,39 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
         flags.append(flag(UNITS_GAP))
     if cov.get("no_list") and S.NO_LIST_GAP not in gaps:
         flags.append(flag(S.NO_LIST_GAP, NG.GAPS.get(S.NO_LIST_GAP) or S.NO_LIST_WORDS))
-    if S.places_none(sc):
-        factors["course_list_match"] = PLACES_NONE_LIST
-        flags.append(flag("places_none_of_list"))
-    if S.places_none(sc) and not title_award_match(src):
-        factors["heading_match"] = LABEL_MISS
-        flags.append(flag("label_not_title_award"))
-    elif (S.places_none(sc) or (src or {}).get("low_coverage")) and src and not heading_exact(src):
-        factors["heading_match"] = HEADING_LOOSE
-        flags.append(flag("heading_not_title"))
-    elif cov.get("pass") is False and cov.get("listed"):
-        flags.append(flag("list_incomplete", "The page prints %s of the %s courses the state lists for this program, "
-                                             "so its course list may be incomplete."
-                          % (cov.get("placed"), cov.get("listed"))))
+    new = moved(college, filed)
+    if new:
+        # The state lists these courses under other codes (S880): the row's bar in place of the 10, and its reason. The row's own
+        # guard read the record's heading, so the capture's word score of the page's label is not asked again.
+        factors["course_list_match"] = new["bar"]
+        flags.append(flag(new["flag"]))
+        if new["flag"] != OTHER_COURSES and new["paired"] < new["listed"]:
+            flags.append(list_incomplete(new["paired"], new["listed"]))
+    else:
+        if S.places_none(sc):
+            factors["course_list_match"] = PLACES_NONE_LIST
+            flags.append(flag("places_none_of_list"))
+        if S.places_none(sc) and not title_award_match(src):
+            factors["heading_match"] = LABEL_MISS
+            flags.append(flag("label_not_title_award"))
+        elif (S.places_none(sc) or (src or {}).get("low_coverage")) and src and not heading_exact(src):
+            factors["heading_match"] = HEADING_LOOSE
+            flags.append(flag("heading_not_title"))
+        elif cov.get("pass") is False and cov.get("listed"):
+            flags.append(list_incomplete(cov.get("placed"), cov.get("listed")))
     other = names_another(filed, holders)
     if other:                                                    # the heading says whose page it is, so the flag names it
         factors["heading_match"] = LABEL_MISS
         at = next((i for i, f in enumerate(flags) if f["code"] in ("label_not_title_award", "heading_not_title")), len(flags))
         flags[at:at + 1] = [flag("label_not_title_award", NAMES_ANOTHER % other)]
-    if inv.get("pass") is False:
+    if new:
+        # A printed course that is one of the state's under another code is no added course; the others count as below.
+        same = {S.norm_code(p["printed"]) for p in new.get("pairs") or []}
+        more = [k for k in inv.get("codes") or [] if k not in same and k not in set(inv.get("flagged") or [])]
+        if inv.get("pass") is False and more and same:
+            factors["course_list_match"] = min(factors["course_list_match"], int(round(100 * len(same) / (len(same) + len(more)))))
+            flags.append(flag("course_added"))
+    elif inv.get("pass") is False:
         # Conversion 12: the list score falls by the share of courses no list or mark accounts for.
         unflagged = len([k for k in inv.get("invented") or [] if k not in set(inv.get("flagged") or [])]) or 1
         placed = int(cov.get("placed") or 0)
@@ -773,8 +836,8 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
     so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
     # A page a catalog-check round's pin bound is sent on the pin (X.round_pinned, S755): below half its listed share
     # it carries the flag as a near miss does, whatever its label reads.
-    if (src or {}).get("low_coverage") or (isinstance(src_cov, (int, float)) and src_cov < 0.5
-                                           and (so.get("round") or (0 < src_cov and title_award_match(src)))):
+    if not new and ((src or {}).get("low_coverage") or (isinstance(src_cov, (int, float)) and src_cov < 0.5
+                                                        and (so.get("round") or (0 < src_cov and title_award_match(src))))):
         flags.append(flag("low_page_coverage"))
     discounts = {}
     chars = (src or {}).get("text_chars")

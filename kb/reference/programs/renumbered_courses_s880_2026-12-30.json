@@ -1,0 +1,3105 @@
+{
+ "what": "The machine-read records that placed none of the courses the state lists for their program on 2026-12-30, each with the state's list and the page's courses side by side. The state's titles come from kb/reference/coci_program_course_file.csv.gz and its units from kb/reference/coci_course_list.xlsx. The page's codes and titles are copied from the text the reader printed in the run named beside them; the sha256 there is its first 16 characters, as the reader prints it. credit says whether a course carries units: from the state's course list where that holds the code, else from the page (hours alone is noncredit). state_title, state_units and control_number are that list's own for the printed code, and formerly is a course's former code, from the source former_codes_from names.",
+ "rule": "kb/_program_renumbered_courses.py judge() takes each verdict from the row's own evidence. kb/_program_confidence_bar.py moved() gives the bar and the flag to the record while it still prints these courses. Taking a row out of this file puts its record back to the score it had.",
+ "date": "2026-12-30",
+ "by_verdict": {
+  "renumbered": 12,
+  "codes_cut": 3,
+  "other_list": 2,
+  "stays_low": 5
+ },
+ "programs": [
+  {
+   "slug": "el_camino",
+   "cn": "15492",
+   "college": "El Camino College",
+   "title": "Retail Management (WAFC)",
+   "award": "Certificate of Achievement: 18 or greater semester(or 27 or greater quarter) u",
+   "page": {
+    "run": "52756339000",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
+    "sha256": "6e8a8f783cb4da47",
+    "heading": "Retail Management Certificate of Achievement",
+    "record_run": "46322570435"
+   },
+   "state_list": [
+    {
+     "code": "BUS11",
+     "title": "Accounting for Small Business",
+     "units": 3.0,
+     "control_number": "CCC000325076"
+    },
+    {
+     "code": "BUS20",
+     "title": "Business Management",
+     "units": 3.0,
+     "control_number": "CCC000298561"
+    },
+    {
+     "code": "BUS1A",
+     "title": "Financial Accounting",
+     "units": 4.0,
+     "control_number": "CCC000150579"
+    },
+    {
+     "code": "BUS14",
+     "title": "Marketing",
+     "units": 3.0,
+     "control_number": "CCC000224990"
+    },
+    {
+     "code": "CIS2",
+     "title": "Office Applications",
+     "units": null,
+     "control_number": "CCC000561935"
+    },
+    {
+     "code": "BUS21",
+     "title": "Human Resources Management",
+     "units": 3.0,
+     "control_number": "CCC000125707"
+    },
+    {
+     "code": "BUS22",
+     "title": "Human Relations in Organizations",
+     "units": 3.0,
+     "control_number": "CCC000275581"
+    },
+    {
+     "code": "BUS28",
+     "title": "Written Business Communications",
+     "units": 3.0,
+     "control_number": "CCC000287190"
+    },
+    {
+     "code": "BUS19",
+     "title": "Principles of Retailing Management",
+     "units": 3.0,
+     "control_number": "CCC000177557"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "BUS 150",
+     "title": "Financial Accounting",
+     "state_title": "Financial Accounting",
+     "state_units": 4.0,
+     "control_number": "CCC000627808",
+     "credit": true
+    },
+    {
+     "code": "BUS 126",
+     "title": "Accounting for Small Business",
+     "state_title": "Accounting for Small Business",
+     "state_units": 3.0,
+     "control_number": "CCC000630481",
+     "credit": true
+    },
+    {
+     "code": "BUS 110",
+     "title": "Marketing",
+     "state_title": "Marketing",
+     "state_units": 3.0,
+     "control_number": "CCC000627142",
+     "credit": true
+    },
+    {
+     "code": "BUS 119",
+     "title": "Principles of Retailing Management",
+     "state_title": "Principles of Retailing Management",
+     "state_units": 3.0,
+     "control_number": "CCC000627146",
+     "credit": true
+    },
+    {
+     "code": "BUS 120",
+     "title": "Business Management",
+     "state_title": "Business Mangagement",
+     "state_units": 3.0,
+     "control_number": "CCC000627390",
+     "credit": true
+    },
+    {
+     "code": "BUS 121",
+     "title": "Human Resources Management",
+     "state_title": "Human Resources Management",
+     "state_units": 3.0,
+     "control_number": "CCC000627391",
+     "credit": true
+    },
+    {
+     "code": "BUS 122",
+     "title": "Human Relations in Organizations",
+     "state_title": "Human Relations in Organizations",
+     "state_units": 3.0,
+     "control_number": "CCC000627392",
+     "credit": true
+    },
+    {
+     "code": "BUS 109",
+     "title": "Oral Business Communications",
+     "state_title": "Oral Business Communications",
+     "state_units": 3.0,
+     "control_number": "CCC000630480",
+     "formerly": "BUS 29",
+     "credit": true
+    },
+    {
+     "code": "BUS 107",
+     "title": "Effective English for Business",
+     "state_title": "Effective English for Business",
+     "state_units": 3.0,
+     "control_number": "CCC000630478",
+     "credit": true
+    },
+    {
+     "code": "CIS 13",
+     "title": "Computer Information Systems",
+     "state_title": "Computer Information Systems",
+     "state_units": 3.0,
+     "control_number": "CCC000213832",
+     "credit": true
+    }
+   ],
+   "former_codes_from": "kb/reference/coci_course_list.xlsx, the description of the course",
+   "why": "The page prints seven of the nine listed business courses under the college's three-digit numbers. It prints no course for BUS28 or CIS2.",
+   "verdict": "renumbered",
+   "listed": 9,
+   "paired": 7,
+   "pairs": [
+    {
+     "listed": "BUS11",
+     "listed_title": "Accounting for Small Business",
+     "control_number": "CCC000325076",
+     "printed": "BUS 126",
+     "printed_title": "Accounting for Small Business",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS20",
+     "listed_title": "Business Management",
+     "control_number": "CCC000298561",
+     "printed": "BUS 120",
+     "printed_title": "Business Management",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS1A",
+     "listed_title": "Financial Accounting",
+     "control_number": "CCC000150579",
+     "printed": "BUS 150",
+     "printed_title": "Financial Accounting",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS14",
+     "listed_title": "Marketing",
+     "control_number": "CCC000224990",
+     "printed": "BUS 110",
+     "printed_title": "Marketing",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS21",
+     "listed_title": "Human Resources Management",
+     "control_number": "CCC000125707",
+     "printed": "BUS 121",
+     "printed_title": "Human Resources Management",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS22",
+     "listed_title": "Human Relations in Organizations",
+     "control_number": "CCC000275581",
+     "printed": "BUS 122",
+     "printed_title": "Human Relations in Organizations",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS19",
+     "listed_title": "Principles of Retailing Management",
+     "control_number": "CCC000177557",
+     "printed": "BUS 119",
+     "printed_title": "Principles of Retailing Management",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    }
+   ],
+   "flag": "state_list_older",
+   "bar": 78
+  },
+  {
+   "slug": "el_camino",
+   "cn": "19860",
+   "college": "El Camino College",
+   "title": "Business Management",
+   "award": "Certificate of Achievement: 18 or greater semester(or 27 or greater quarter) u",
+   "page": {
+    "run": "52756339000",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3549&print",
+    "sha256": "7a05a976e3506efb",
+    "heading": "Business Management Certificate of Achievement",
+    "record_run": "46322570435"
+   },
+   "state_list": [
+    {
+     "code": "BUS20",
+     "title": "Business Management",
+     "units": 3.0,
+     "control_number": "CCC000298561"
+    },
+    {
+     "code": "BUS25",
+     "title": "Introduction to Business",
+     "units": 3.0,
+     "control_number": "CCC000160892"
+    },
+    {
+     "code": "BUS21",
+     "title": "Human Resources Management",
+     "units": 3.0,
+     "control_number": "CCC000125707"
+    },
+    {
+     "code": "BUS22",
+     "title": "Human Relations in Organizations",
+     "units": 3.0,
+     "control_number": "CCC000275581"
+    },
+    {
+     "code": "BUS28",
+     "title": "Written Business Communications",
+     "units": 3.0,
+     "control_number": "CCC000287190"
+    },
+    {
+     "code": "BUS29",
+     "title": "Oral Business Communications",
+     "units": 3.0,
+     "control_number": "CCC000209166"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "BUS 101",
+     "title": "Introduction to Business",
+     "state_title": "Introduction to Business",
+     "state_units": 3.0,
+     "control_number": "CCC000627389",
+     "credit": true
+    },
+    {
+     "code": "BUS 108",
+     "title": "Written Business Communications",
+     "state_title": "Written Business Communications",
+     "state_units": 3.0,
+     "control_number": "CCC000630479",
+     "credit": true
+    },
+    {
+     "code": "BUS 109",
+     "title": "Oral Business Communications",
+     "state_title": "Oral Business Communications",
+     "state_units": 3.0,
+     "control_number": "CCC000630480",
+     "formerly": "BUS 29",
+     "credit": true
+    },
+    {
+     "code": "BUS 120",
+     "title": "Business Management",
+     "state_title": "Business Mangagement",
+     "state_units": 3.0,
+     "control_number": "CCC000627390",
+     "credit": true
+    },
+    {
+     "code": "BUS 121",
+     "title": "Human Resources Management",
+     "state_title": "Human Resources Management",
+     "state_units": 3.0,
+     "control_number": "CCC000627391",
+     "credit": true
+    },
+    {
+     "code": "BUS 122",
+     "title": "Human Relations in Organizations",
+     "state_title": "Human Relations in Organizations",
+     "state_units": 3.0,
+     "control_number": "CCC000627392",
+     "credit": true
+    }
+   ],
+   "former_codes_from": "kb/reference/coci_course_list.xlsx, the description of the course",
+   "why": "The page prints the six listed business courses under the college's three-digit numbers.",
+   "verdict": "renumbered",
+   "listed": 6,
+   "paired": 6,
+   "pairs": [
+    {
+     "listed": "BUS20",
+     "listed_title": "Business Management",
+     "control_number": "CCC000298561",
+     "printed": "BUS 120",
+     "printed_title": "Business Management",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS25",
+     "listed_title": "Introduction to Business",
+     "control_number": "CCC000160892",
+     "printed": "BUS 101",
+     "printed_title": "Introduction to Business",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS21",
+     "listed_title": "Human Resources Management",
+     "control_number": "CCC000125707",
+     "printed": "BUS 121",
+     "printed_title": "Human Resources Management",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS22",
+     "listed_title": "Human Relations in Organizations",
+     "control_number": "CCC000275581",
+     "printed": "BUS 122",
+     "printed_title": "Human Relations in Organizations",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS28",
+     "listed_title": "Written Business Communications",
+     "control_number": "CCC000287190",
+     "printed": "BUS 108",
+     "printed_title": "Written Business Communications",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "BUS29",
+     "listed_title": "Oral Business Communications",
+     "control_number": "CCC000209166",
+     "printed": "BUS 109",
+     "printed_title": "Oral Business Communications",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    }
+   ],
+   "flag": "state_list_older",
+   "bar": 100
+  },
+  {
+   "slug": "el_camino",
+   "cn": "39004",
+   "college": "El Camino College",
+   "title": "ESL Listening and Speaking",
+   "award": "Noncredit program",
+   "page": {
+    "run": "52756339000",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703&print",
+    "sha256": "5db8b89adc278568",
+    "heading": "ESL Listening and Speaking Certificate of Competency",
+    "record_run": "46322570435"
+   },
+   "state_list": [
+    {
+     "code": "ESL41A",
+     "title": "Introduction to English in Conversation",
+     "units": 0.0,
+     "control_number": "CCC000594421"
+    },
+    {
+     "code": "ESL41B",
+     "title": "Intermediate Listening, Speaking, and Pronunciation",
+     "units": 0.0,
+     "control_number": "CCC000596305"
+    },
+    {
+     "code": "ESL41C",
+     "title": "Advanced Listening, Speaking, and Pronunciation",
+     "units": 0.0,
+     "control_number": "CCC000596306"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "NESL 51A",
+     "title": "Introduction to English in Conversation",
+     "state_title": "Introduction to English in Conversation",
+     "state_units": 0.0,
+     "control_number": "CCC000620585",
+     "credit": false
+    },
+    {
+     "code": "NESL 51B",
+     "title": "Intermediate Listening, Speaking and Pronunciation",
+     "state_title": "Intermediate Listening, Speaking, and Pronunciation",
+     "state_units": 0.0,
+     "control_number": "CCC000620586",
+     "credit": false
+    },
+    {
+     "code": "NESL 51C",
+     "title": "Noncredit Advanced Listening, Speaking and Pronunciation",
+     "state_title": "Advanced Listening, Speaking, and Pronunciation",
+     "state_units": 0.0,
+     "control_number": "CCC000620587",
+     "credit": false
+    }
+   ],
+   "why": "The page prints NESL 51A, 51B and 51C with the titles of ESL41A, 41B and 41C.",
+   "verdict": "renumbered",
+   "listed": 3,
+   "paired": 3,
+   "pairs": [
+    {
+     "listed": "ESL41A",
+     "listed_title": "Introduction to English in Conversation",
+     "control_number": "CCC000594421",
+     "printed": "NESL 51A",
+     "printed_title": "Introduction to English in Conversation",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ESL41B",
+     "listed_title": "Intermediate Listening, Speaking, and Pronunciation",
+     "control_number": "CCC000596305",
+     "printed": "NESL 51B",
+     "printed_title": "Intermediate Listening, Speaking and Pronunciation",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ESL41C",
+     "listed_title": "Advanced Listening, Speaking, and Pronunciation",
+     "control_number": "CCC000596306",
+     "printed": "NESL 51C",
+     "printed_title": "Noncredit Advanced Listening, Speaking and Pronunciation",
+     "printed_code": "later",
+     "by": "title with words added",
+     "weight": 1
+    }
+   ],
+   "flag": "state_list_older",
+   "bar": 100
+  },
+  {
+   "slug": "fresno_city",
+   "cn": "30874",
+   "college": "Fresno City College",
+   "title": "Maintenance Mechanic",
+   "award": "Noncredit program",
+   "page": {
+    "run": "52756339000",
+    "url": "https://fresno.curriqunet.com/catalog/iq/6920/6920/6920",
+    "sha256": "abdbcf1b5501f48a",
+    "heading": "Maintenance Mechanic, Certificate of Completion - Major #806V",
+    "record_run": "47076892984"
+   },
+   "state_list": [
+    {
+     "code": "MMCTC370",
+     "title": "Machine Shop and Equipment Repair for Maintenance Mechanics",
+     "units": 0.0,
+     "control_number": "CCC000623914"
+    },
+    {
+     "code": "MMCTC372",
+     "title": "Electrical Fundamentals for Maintenance Mechanics",
+     "units": 0.0,
+     "control_number": "CCC000632603"
+    },
+    {
+     "code": "MMCTC371",
+     "title": "Hydraulic, Pneumatic, and Mechanical Drive Fundamentals for Maintenance Mechanics",
+     "units": 0.0,
+     "control_number": "CCC000637617"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "MM 370",
+     "title": "Machine Shop and Equipment Repair for Maintenance Mechanics",
+     "formerly": "MMCTC 370",
+     "credit": false
+    },
+    {
+     "code": "MM 371",
+     "title": "Hydraulic, Pneumatic, and Mechanical Drive Fundamentals for Maintenance Mechanics",
+     "formerly": "MMCTC 371",
+     "credit": false
+    },
+    {
+     "code": "MM 372",
+     "title": "Electrical Fundamentals for Maintenance Mechanics",
+     "formerly": "MMCTC 372",
+     "credit": false
+    }
+   ],
+   "former_codes_from": "kb/course_outcomes/fresnocitycollege_simplesyllabus/read_48193440338_p1of1.json",
+   "why": "The page prints MM 370, 371 and 372 with the titles and numbers of MMCTC370, 371 and 372. The college's newest syllabi under the MMCTC codes are from fall 2025, and under the MM codes from fall 2026.",
+   "verdict": "renumbered",
+   "listed": 3,
+   "paired": 3,
+   "pairs": [
+    {
+     "listed": "MMCTC370",
+     "listed_title": "Machine Shop and Equipment Repair for Maintenance Mechanics",
+     "control_number": "CCC000623914",
+     "printed": "MM 370",
+     "printed_title": "Machine Shop and Equipment Repair for Maintenance Mechanics",
+     "printed_code": "later",
+     "by": "same title and number",
+     "weight": 1
+    },
+    {
+     "listed": "MMCTC372",
+     "listed_title": "Electrical Fundamentals for Maintenance Mechanics",
+     "control_number": "CCC000632603",
+     "printed": "MM 372",
+     "printed_title": "Electrical Fundamentals for Maintenance Mechanics",
+     "printed_code": "later",
+     "by": "same title and number",
+     "weight": 1
+    },
+    {
+     "listed": "MMCTC371",
+     "listed_title": "Hydraulic, Pneumatic, and Mechanical Drive Fundamentals for Maintenance Mechanics",
+     "control_number": "CCC000637617",
+     "printed": "MM 371",
+     "printed_title": "Hydraulic, Pneumatic, and Mechanical Drive Fundamentals for Maintenance Mechanics",
+     "printed_code": "later",
+     "by": "same title and number",
+     "weight": 1
+    }
+   ],
+   "flag": "state_list_older",
+   "bar": 100
+  },
+  {
+   "slug": "pasadena_city",
+   "cn": "42196",
+   "college": "Pasadena City College",
+   "title": "ESLN Advanced Condensed (Levels 4-5)",
+   "award": "Noncredit program",
+   "page": {
+    "run": "52756339000",
+    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-advanced-condensed-levels-4-5-cert-competency/",
+    "sha256": "ddd16cda83742bb4",
+    "heading": "ESLN Advanced Condensed (Levels 4–5) – Certificate of Competency",
+    "record_run": "46378934113"
+   },
+   "state_list": [
+    {
+     "code": "ESLN1030A",
+     "title": "English as a Second Language - Level 4-Condensed",
+     "units": 0.0,
+     "control_number": "CCC000629137"
+    },
+    {
+     "code": "ESLN1040A",
+     "title": "English as a Second Language - Level 5 - Condensed",
+     "units": 0.0,
+     "control_number": "CCC000629138"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "ESLN 1004",
+     "title": "ENGLISH AS A SECOND LANGUAGE LEVEL 4 CONDENSED",
+     "state_title": "English as a Second Language Level 4 Condensed",
+     "state_units": 0.0,
+     "control_number": "CCC000651157",
+     "credit": false
+    },
+    {
+     "code": "ESLN 1005",
+     "title": "ENGLISH AS A SECOND LANGUAGE LEVEL 5 CONDENSED",
+     "state_title": "English as a Second Language Level 5 Condensed",
+     "state_units": 0.0,
+     "control_number": "CCC000657388",
+     "credit": false
+    }
+   ],
+   "why": "The page prints ESLN 1004 and 1005 with the titles of ESLN1030A and ESLN1040A.",
+   "verdict": "renumbered",
+   "listed": 2,
+   "paired": 2,
+   "pairs": [
+    {
+     "listed": "ESLN1030A",
+     "listed_title": "English as a Second Language - Level 4-Condensed",
+     "control_number": "CCC000629137",
+     "printed": "ESLN 1004",
+     "printed_title": "ENGLISH AS A SECOND LANGUAGE LEVEL 4 CONDENSED",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ESLN1040A",
+     "listed_title": "English as a Second Language - Level 5 - Condensed",
+     "control_number": "CCC000629138",
+     "printed": "ESLN 1005",
+     "printed_title": "ENGLISH AS A SECOND LANGUAGE LEVEL 5 CONDENSED",
+     "printed_code": "later",
+     "by": "same title",
+     "weight": 1
+    }
+   ],
+   "flag": "state_list_older",
+   "bar": 100
+  },
+  {
+   "slug": "reedley",
+   "cn": "43050",
+   "college": "Reedley College",
+   "title": "Health Care Interpreter",
+   "award": "Noncredit program",
+   "page": {
+    "run": "52756339000",
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3527/3329",
+    "sha256": "56ffb8e395fceff4",
+    "heading": "Health Care Interpreter, Certificate of Completion",
+    "record_run": "46368778147"
+   },
+   "state_list": [
+    {
+     "code": "HLTH314",
+     "title": "Interpreting In Health Care I",
+     "units": 0.0,
+     "control_number": "CCC000630937"
+    },
+    {
+     "code": "HLTH315",
+     "title": "Interpreting In Health Care II",
+     "units": 0.0,
+     "control_number": "CCC000630938"
+    },
+    {
+     "code": "HLTH316",
+     "title": "Field Work in Health Care Interpreting",
+     "units": 0.0,
+     "control_number": "CCC000630939"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "HCI 314",
+     "title": "Interpreting in Health Care I",
+     "formerly": "HLTH 314",
+     "credit": false
+    },
+    {
+     "code": "HCI 315",
+     "title": "Interpreting in Health Care II",
+     "formerly": "HLTH 315",
+     "credit": false
+    },
+    {
+     "code": "HCI 316",
+     "title": "Field Work in Health Care Interpreting",
+     "formerly": "HLTH 316",
+     "credit": false
+    }
+   ],
+   "former_codes_from": "kb/course_outline_index/index_47301412578.json",
+   "why": "The page prints HCI 314, 315 and 316 with the titles and numbers of HLTH314, 315 and 316. On December 4, 2026, the college's curriculum system held the HCI codes as active and no HLTH 314, 315 or 316.",
+   "verdict": "renumbered",
+   "listed": 3,
+   "paired": 3,
+   "pairs": [
+    {
+     "listed": "HLTH314",
+     "listed_title": "Interpreting In Health Care I",
+     "control_number": "CCC000630937",
+     "printed": "HCI 314",
+     "printed_title": "Interpreting in Health Care I",
+     "printed_code": "later",
+     "by": "same title and number",
+     "weight": 1
+    },
+    {
+     "listed": "HLTH315",
+     "listed_title": "Interpreting In Health Care II",
+     "control_number": "CCC000630938",
+     "printed": "HCI 315",
+     "printed_title": "Interpreting in Health Care II",
+     "printed_code": "later",
+     "by": "same title and number",
+     "weight": 1
+    },
+    {
+     "listed": "HLTH316",
+     "listed_title": "Field Work in Health Care Interpreting",
+     "control_number": "CCC000630939",
+     "printed": "HCI 316",
+     "printed_title": "Field Work in Health Care Interpreting",
+     "printed_code": "later",
+     "by": "same title and number",
+     "weight": 1
+    }
+   ],
+   "flag": "state_list_older",
+   "bar": 100
+  },
+  {
+   "slug": "san_joaquin_delta",
+   "cn": "10257",
+   "college": "San Joaquin Delta College",
+   "title": "Psychiatric Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "page": {
+    "run": "45026053479",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3194&print",
+    "sha256": "fc40969edb152b60",
+    "heading": "Psychiatric Technician Certificate of Achievement",
+    "record_run": "46297780396"
+   },
+   "state_list": [
+    {
+     "code": "NURSPT50",
+     "title": "Foundations of Nursing",
+     "units": 5.0,
+     "control_number": "CCC000637156"
+    },
+    {
+     "code": "NURSPT51",
+     "title": "Medical Surgical Nursing",
+     "units": 11.0,
+     "control_number": "CCC000637157"
+    },
+    {
+     "code": "NURSPT53",
+     "title": "Developmental Disabilities Nursing",
+     "units": 12.0,
+     "control_number": "CCC000637158"
+    },
+    {
+     "code": "NURSPT54",
+     "title": "Psychiatric Nursing",
+     "units": 12.0,
+     "control_number": "CCC000637159"
+    },
+    {
+     "code": "NURSPT52A",
+     "title": "Pharmacology I",
+     "units": 1.5,
+     "control_number": "CCC000637700"
+    },
+    {
+     "code": "NURSPT52B",
+     "title": "Pharmacology II",
+     "units": 1.5,
+     "control_number": "CCC000637701"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "NURSPT 10",
+     "title": "Foundations of Nursing",
+     "state_title": "Foundations of Nursing",
+     "state_units": 3.0,
+     "control_number": "CCC000587105",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 10L",
+     "title": "Foundations of Nursing Lab",
+     "state_title": "Foundations of Nursing Lab",
+     "state_units": 2.0,
+     "control_number": "CCC000587106",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 11",
+     "title": "Medical Surgical Nursing I",
+     "state_title": "Medical Surgical Nursing I",
+     "state_units": 2.5,
+     "control_number": "CCC000588209",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 11L",
+     "title": "Medical Surgical Nursing I Lab",
+     "state_title": "Medical Surgical Nursing I Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000616810",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 12",
+     "title": "Medical Surgical Nursing II",
+     "state_title": "Medical Surgical Nursing II",
+     "state_units": 2.5,
+     "control_number": "CCC000588211",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 12L",
+     "title": "Medical Surgical Nursing II Lab",
+     "state_title": "Medical Surgical Nursing II Lab",
+     "state_units": 2.0,
+     "control_number": "CCC000532316",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 20",
+     "title": "Pharmacology I",
+     "state_title": "Pharmacology I",
+     "state_units": 1.5,
+     "control_number": "CCC000587150",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 21",
+     "title": "Pharmacology II",
+     "state_title": "Pharmacology II",
+     "state_units": 1.5,
+     "control_number": "CCC000588212",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 22",
+     "title": "Pharmacology III",
+     "state_title": "Pharmacology III",
+     "state_units": 1.0,
+     "control_number": "CCC000588213",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 30",
+     "title": "Developmental Disabilities Nursing",
+     "state_title": "Developmental Disabilities Nursing",
+     "state_units": 3.5,
+     "control_number": "CCC000567823",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 30L",
+     "title": "Developmental Disabilities Nursing Lab",
+     "state_title": "Developmental Disabilities Nursing Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000596109",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 31",
+     "title": "Advanced Developmental Disability Nursing",
+     "state_title": "Advanced Developmental Disability Nursing",
+     "state_units": 3.5,
+     "control_number": "CCC000571168",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 31L",
+     "title": "Advanced Developmental Disability Nursing Lab",
+     "state_title": "Advanced Developmental Disability Nursing Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000532330",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 40",
+     "title": "Psychiatric Nursing I",
+     "state_title": "Psychiatric Nursing I",
+     "state_units": 3.5,
+     "control_number": "CCC000567824",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 40L",
+     "title": "Psychiatric Nursing I Lab",
+     "state_title": "Psychiatric Nursing I Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000588214",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 41",
+     "title": "Psychiatric Nursing II",
+     "state_title": "Psychiatric Nursing II",
+     "state_units": 3.5,
+     "control_number": "CCC000567825",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 41L",
+     "title": "Psychiatric Nursing II Lab",
+     "state_title": "Psychiatric Nursing II Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000588215",
+     "credit": true
+    }
+   ],
+   "why": "The page prints the six listed courses under their earlier numbers, NURSPT 10 to 40, with a number of its own for each lab. The state's NURSPT50 to 54 carry later control numbers.",
+   "verdict": "renumbered",
+   "listed": 6,
+   "paired": 6,
+   "pairs": [
+    {
+     "listed": "NURSPT50",
+     "listed_title": "Foundations of Nursing",
+     "control_number": "CCC000637156",
+     "printed": "NURSPT 10",
+     "printed_title": "Foundations of Nursing",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT51",
+     "listed_title": "Medical Surgical Nursing",
+     "control_number": "CCC000637157",
+     "printed": "NURSPT 11",
+     "printed_title": "Medical Surgical Nursing I",
+     "printed_code": "earlier",
+     "by": "title with words added",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT53",
+     "listed_title": "Developmental Disabilities Nursing",
+     "control_number": "CCC000637158",
+     "printed": "NURSPT 30",
+     "printed_title": "Developmental Disabilities Nursing",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT54",
+     "listed_title": "Psychiatric Nursing",
+     "control_number": "CCC000637159",
+     "printed": "NURSPT 40",
+     "printed_title": "Psychiatric Nursing I",
+     "printed_code": "earlier",
+     "by": "title with words added",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT52A",
+     "listed_title": "Pharmacology I",
+     "control_number": "CCC000637700",
+     "printed": "NURSPT 20",
+     "printed_title": "Pharmacology I",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT52B",
+     "listed_title": "Pharmacology II",
+     "control_number": "CCC000637701",
+     "printed": "NURSPT 21",
+     "printed_title": "Pharmacology II",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    }
+   ],
+   "flag": "catalog_codes_earlier",
+   "bar": 80
+  },
+  {
+   "slug": "san_joaquin_delta",
+   "cn": "32820",
+   "college": "San Joaquin Delta College",
+   "title": "Psychiatric Technology",
+   "award": "A.S. Degree",
+   "page": {
+    "run": "45026053479",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3192&print",
+    "sha256": "ae0718a0233c3eb2",
+    "heading": "Psychiatric Technology, AS",
+    "record_run": "46310511808"
+   },
+   "state_list": [
+    {
+     "code": "NURSPT50",
+     "title": "Foundations of Nursing",
+     "units": 5.0,
+     "control_number": "CCC000637156"
+    },
+    {
+     "code": "NURSPT51",
+     "title": "Medical Surgical Nursing",
+     "units": 11.0,
+     "control_number": "CCC000637157"
+    },
+    {
+     "code": "NURSPT52A",
+     "title": "Pharmacology I",
+     "units": 1.5,
+     "control_number": "CCC000637700"
+    },
+    {
+     "code": "NURSPT52B",
+     "title": "Pharmacology II",
+     "units": 1.5,
+     "control_number": "CCC000637701"
+    },
+    {
+     "code": "NURSPT53",
+     "title": "Developmental Disabilities Nursing",
+     "units": 12.0,
+     "control_number": "CCC000637158"
+    },
+    {
+     "code": "NURSPT54",
+     "title": "Psychiatric Nursing",
+     "units": 12.0,
+     "control_number": "CCC000637159"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "NURSPT 10",
+     "title": "Foundations of Nursing",
+     "state_title": "Foundations of Nursing",
+     "state_units": 3.0,
+     "control_number": "CCC000587105",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 10L",
+     "title": "Foundations of Nursing Lab",
+     "state_title": "Foundations of Nursing Lab",
+     "state_units": 2.0,
+     "control_number": "CCC000587106",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 11",
+     "title": "Medical Surgical Nursing I",
+     "state_title": "Medical Surgical Nursing I",
+     "state_units": 2.5,
+     "control_number": "CCC000588209",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 11L",
+     "title": "Medical Surgical Nursing I Lab",
+     "state_title": "Medical Surgical Nursing I Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000616810",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 12",
+     "title": "Medical Surgical Nursing II",
+     "state_title": "Medical Surgical Nursing II",
+     "state_units": 2.5,
+     "control_number": "CCC000588211",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 12L",
+     "title": "Medical Surgical Nursing II Lab",
+     "state_title": "Medical Surgical Nursing II Lab",
+     "state_units": 2.0,
+     "control_number": "CCC000532316",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 20",
+     "title": "Pharmacology I",
+     "state_title": "Pharmacology I",
+     "state_units": 1.5,
+     "control_number": "CCC000587150",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 21",
+     "title": "Pharmacology II",
+     "state_title": "Pharmacology II",
+     "state_units": 1.5,
+     "control_number": "CCC000588212",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 22",
+     "title": "Pharmacology III",
+     "state_title": "Pharmacology III",
+     "state_units": 1.0,
+     "control_number": "CCC000588213",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 30",
+     "title": "Developmental Disabilities Nursing",
+     "state_title": "Developmental Disabilities Nursing",
+     "state_units": 3.5,
+     "control_number": "CCC000567823",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 30L",
+     "title": "Developmental Disabilities Nursing Lab",
+     "state_title": "Developmental Disabilities Nursing Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000596109",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 31",
+     "title": "Advanced Developmental Disability Nursing",
+     "state_title": "Advanced Developmental Disability Nursing",
+     "state_units": 3.5,
+     "control_number": "CCC000571168",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 31L",
+     "title": "Advanced Developmental Disability Nursing Lab",
+     "state_title": "Advanced Developmental Disability Nursing Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000532330",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 40",
+     "title": "Psychiatric Nursing I",
+     "state_title": "Psychiatric Nursing I",
+     "state_units": 3.5,
+     "control_number": "CCC000567824",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 40L",
+     "title": "Psychiatric Nursing I Lab",
+     "state_title": "Psychiatric Nursing I Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000588214",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 41",
+     "title": "Psychiatric Nursing II",
+     "state_title": "Psychiatric Nursing II",
+     "state_units": 3.5,
+     "control_number": "CCC000567825",
+     "credit": true
+    },
+    {
+     "code": "NURSPT 41L",
+     "title": "Psychiatric Nursing II Lab",
+     "state_title": "Psychiatric Nursing II Lab",
+     "state_units": 3.0,
+     "control_number": "CCC000588215",
+     "credit": true
+    }
+   ],
+   "why": "The page prints the six listed courses under their earlier numbers, NURSPT 10 to 40, with a number of its own for each lab. The state's NURSPT50 to 54 carry later control numbers.",
+   "verdict": "renumbered",
+   "listed": 6,
+   "paired": 6,
+   "pairs": [
+    {
+     "listed": "NURSPT50",
+     "listed_title": "Foundations of Nursing",
+     "control_number": "CCC000637156",
+     "printed": "NURSPT 10",
+     "printed_title": "Foundations of Nursing",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT51",
+     "listed_title": "Medical Surgical Nursing",
+     "control_number": "CCC000637157",
+     "printed": "NURSPT 11",
+     "printed_title": "Medical Surgical Nursing I",
+     "printed_code": "earlier",
+     "by": "title with words added",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT52A",
+     "listed_title": "Pharmacology I",
+     "control_number": "CCC000637700",
+     "printed": "NURSPT 20",
+     "printed_title": "Pharmacology I",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT52B",
+     "listed_title": "Pharmacology II",
+     "control_number": "CCC000637701",
+     "printed": "NURSPT 21",
+     "printed_title": "Pharmacology II",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT53",
+     "listed_title": "Developmental Disabilities Nursing",
+     "control_number": "CCC000637158",
+     "printed": "NURSPT 30",
+     "printed_title": "Developmental Disabilities Nursing",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "NURSPT54",
+     "listed_title": "Psychiatric Nursing",
+     "control_number": "CCC000637159",
+     "printed": "NURSPT 40",
+     "printed_title": "Psychiatric Nursing I",
+     "printed_code": "earlier",
+     "by": "title with words added",
+     "weight": 1
+    }
+   ],
+   "flag": "catalog_codes_earlier",
+   "bar": 80
+  },
+  {
+   "slug": "santa_barbara_city",
+   "cn": "35508",
+   "college": "Santa Barbara City College",
+   "title": "Strategic Marketing",
+   "award": "Noncredit program",
+   "page": {
+    "run": "45029864826",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/",
+    "sha256": "73b2fd84b71d10d1",
+    "heading": "Strategic Marketing, Certificate of Completion",
+    "record_run": "46378974635"
+   },
+   "state_list": [
+    {
+     "code": "MKTNC001",
+     "title": "Promoting Marketing Tools",
+     "units": null,
+     "control_number": "CCC000564824"
+    },
+    {
+     "code": "MKTNC002",
+     "title": "Business Branding",
+     "units": null,
+     "control_number": "CCC000564823"
+    },
+    {
+     "code": "MKTNC003",
+     "title": "Marketing Maps",
+     "units": null,
+     "control_number": "CCC000566665"
+    },
+    {
+     "code": "MKTNC004",
+     "title": "Mobile Marketing",
+     "units": null,
+     "control_number": "CCC000564821"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "MKTW NC001",
+     "title": "Marketing Fundamentals",
+     "state_title": "Marketing Fundamentals",
+     "state_units": 0.0,
+     "control_number": "CCC000618211",
+     "credit": false
+    },
+    {
+     "code": "MKTW NC002",
+     "title": "Business Branding",
+     "state_title": "Business Branding",
+     "state_units": 0.0,
+     "control_number": "CCC000575965",
+     "credit": false
+    },
+    {
+     "code": "MKTW NC003",
+     "title": "Market Positioning",
+     "state_title": "Market Positioning",
+     "state_units": 0.0,
+     "control_number": "CCC000618212",
+     "credit": false
+    },
+    {
+     "code": "MKTW NC004",
+     "title": "Digital and Mobile Marketing",
+     "state_title": "Digital and Mobile Marketing",
+     "state_units": 0.0,
+     "control_number": "CCC000618259",
+     "credit": false
+    }
+   ],
+   "why": "The page prints MKTW NC001 to NC004 where the state lists MKTNC001 to 004. Two of the four titles are new, so those two count half.",
+   "verdict": "renumbered",
+   "listed": 4,
+   "paired": 4,
+   "pairs": [
+    {
+     "listed": "MKTNC001",
+     "listed_title": "Promoting Marketing Tools",
+     "control_number": "CCC000564824",
+     "printed": "MKTW NC001",
+     "printed_title": "Marketing Fundamentals",
+     "printed_code": "later",
+     "by": "number",
+     "weight": 0.5
+    },
+    {
+     "listed": "MKTNC002",
+     "listed_title": "Business Branding",
+     "control_number": "CCC000564823",
+     "printed": "MKTW NC002",
+     "printed_title": "Business Branding",
+     "printed_code": "later",
+     "by": "same title and number",
+     "weight": 1
+    },
+    {
+     "listed": "MKTNC003",
+     "listed_title": "Marketing Maps",
+     "control_number": "CCC000566665",
+     "printed": "MKTW NC003",
+     "printed_title": "Market Positioning",
+     "printed_code": "later",
+     "by": "number",
+     "weight": 0.5
+    },
+    {
+     "listed": "MKTNC004",
+     "listed_title": "Mobile Marketing",
+     "control_number": "CCC000564821",
+     "printed": "MKTW NC004",
+     "printed_title": "Digital and Mobile Marketing",
+     "printed_code": "later",
+     "by": "title with words added and number",
+     "weight": 1
+    }
+   ],
+   "flag": "state_list_older",
+   "bar": 75
+  },
+  {
+   "slug": "santa_barbara_city",
+   "cn": "36839",
+   "college": "Santa Barbara City College",
+   "title": "Green Documents: Documents for the Environment",
+   "award": "Noncredit program",
+   "page": {
+    "run": "45029864826",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/",
+    "sha256": "51a8dd57ec0ba2b5",
+    "heading": "Green Documents: Documents for the Environment, Certificate of Completion",
+    "record_run": "46378974635"
+   },
+   "state_list": [
+    {
+     "code": "GDPNC051",
+     "title": "Save a Tree, Go Paperless!",
+     "units": null,
+     "control_number": "CCC000567402"
+    },
+    {
+     "code": "GDPNC052",
+     "title": "Size Matters! Preparing Digital Images",
+     "units": null,
+     "control_number": "CCC000566947"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "GDPW NC051",
+     "title": "Save a Tree, Go Paperless!",
+     "state_title": "Save a Tree, Go Paperless!",
+     "state_units": 0.0,
+     "control_number": "CCC000581694",
+     "credit": false
+    },
+    {
+     "code": "GDPW NC052",
+     "title": "Preparing Digital Images",
+     "state_title": "Preparing Digital Images",
+     "state_units": 0.0,
+     "control_number": "CCC000575434",
+     "credit": false
+    }
+   ],
+   "why": "The page prints GDPW NC051 and NC052 where the state lists GDPNC051 and 052.",
+   "verdict": "renumbered",
+   "listed": 2,
+   "paired": 2,
+   "pairs": [
+    {
+     "listed": "GDPNC051",
+     "listed_title": "Save a Tree, Go Paperless!",
+     "control_number": "CCC000567402",
+     "printed": "GDPW NC051",
+     "printed_title": "Save a Tree, Go Paperless!",
+     "printed_code": "later",
+     "by": "same title and number",
+     "weight": 1
+    },
+    {
+     "listed": "GDPNC052",
+     "listed_title": "Size Matters! Preparing Digital Images",
+     "control_number": "CCC000566947",
+     "printed": "GDPW NC052",
+     "printed_title": "Preparing Digital Images",
+     "printed_code": "later",
+     "by": "title with words added and number",
+     "weight": 1
+    }
+   ],
+   "flag": "state_list_older",
+   "bar": 100
+  },
+  {
+   "slug": "victor_valley",
+   "cn": "17586",
+   "college": "Victor Valley College",
+   "title": "Aviation Airframe Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "page": {
+    "run": "52756339000",
+    "url": "https://catalog.vvc.edu/degrees-certificates/aviation/aviation-airframe-technician-ca/",
+    "sha256": "8ef7318603bb4a89",
+    "heading": "Aviation Airframe Technician Certificate of Achievement",
+    "record_run": "47059686015"
+   },
+   "state_list": [
+    {
+     "code": "AVA0162",
+     "title": "Airframe Aviation Maintenance Technician 2 Hydraulics - Rigging",
+     "units": null,
+     "control_number": "CCC000615125"
+    },
+    {
+     "code": "AVA0161",
+     "title": "Airframe Aviation Maintenance Technician 1 Structures",
+     "units": null,
+     "control_number": "CCC000618871"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "AVA 61",
+     "title": "Airframe 1",
+     "state_title": "Airframe 1",
+     "state_units": 9.5,
+     "control_number": "CCC000530098",
+     "credit": true
+    },
+    {
+     "code": "AVA 62",
+     "title": "Airframe 2",
+     "state_title": "Airframe 2",
+     "state_units": 9.5,
+     "control_number": "CCC000530096",
+     "credit": true
+    },
+    {
+     "code": "AVA 63",
+     "title": "Airframe 3",
+     "state_title": "Airframe 3",
+     "state_units": 10.5,
+     "control_number": "CCC000618882",
+     "credit": true
+    }
+   ],
+   "why": "The page prints AVA 61 and 62, with AVA 63 beside them. The state lists AVA0161 and AVA0162, whose control numbers are later, so the catalog still prints the earlier codes.",
+   "verdict": "renumbered",
+   "listed": 2,
+   "paired": 2,
+   "pairs": [
+    {
+     "listed": "AVA0162",
+     "listed_title": "Airframe Aviation Maintenance Technician 2 Hydraulics - Rigging",
+     "control_number": "CCC000615125",
+     "printed": "AVA 62",
+     "printed_title": "Airframe 2",
+     "printed_code": "earlier",
+     "by": "title with words added",
+     "weight": 1
+    },
+    {
+     "listed": "AVA0161",
+     "listed_title": "Airframe Aviation Maintenance Technician 1 Structures",
+     "control_number": "CCC000618871",
+     "printed": "AVA 61",
+     "printed_title": "Airframe 1",
+     "printed_code": "earlier",
+     "by": "title with words added",
+     "weight": 1
+    }
+   ],
+   "flag": "catalog_codes_earlier",
+   "bar": 80
+  },
+  {
+   "slug": "victor_valley",
+   "cn": "35957",
+   "college": "Victor Valley College",
+   "title": "GENERAL AIRCRAFT MAINTENANCE TECHNICIAN",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "page": {
+    "run": "52756339000",
+    "url": "https://catalog.vvc.edu/degrees-certificates/aviation/general-aircraft-maintenance-technician-ca/",
+    "sha256": "b8ff72582a19b0c7",
+    "heading": "General Aircraft Maintenance Technician Certificate of Achievement",
+    "record_run": "47059686015"
+   },
+   "state_list": [
+    {
+     "code": "AVA0151",
+     "title": "General Aviation I",
+     "units": 9.5,
+     "control_number": "CCC000529742",
+     "formerly": "AVA-51"
+    },
+    {
+     "code": "AVA0152",
+     "title": "General Aviation Maintenance Technician 2",
+     "units": 9.5,
+     "control_number": "CCC000529741",
+     "formerly": "AVA 52"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "AVA 51",
+     "title": "General Aviation I",
+     "credit": true
+    },
+    {
+     "code": "AVA 52",
+     "title": "General Aviation 2",
+     "credit": true
+    }
+   ],
+   "former_codes_from": "kb/reference/coci_course_list.xlsx, the description of the course",
+   "why": "The page prints AVA 51 and 52. The state lists AVA0151 and AVA0152 and names AVA 51 and 52 as their former codes, so the catalog still prints the earlier ones.",
+   "verdict": "renumbered",
+   "listed": 2,
+   "paired": 2,
+   "pairs": [
+    {
+     "listed": "AVA0151",
+     "listed_title": "General Aviation I",
+     "control_number": "CCC000529742",
+     "printed": "AVA 51",
+     "printed_title": "General Aviation I",
+     "printed_code": "earlier",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "AVA0152",
+     "listed_title": "General Aviation Maintenance Technician 2",
+     "control_number": "CCC000529741",
+     "printed": "AVA 52",
+     "printed_title": "General Aviation 2",
+     "printed_code": "earlier",
+     "by": "title with words added",
+     "weight": 1
+    }
+   ],
+   "flag": "catalog_codes_earlier",
+   "bar": 80
+  },
+  {
+   "slug": "san_jose_city",
+   "cn": "40875",
+   "college": "San Jose City College",
+   "title": "Business and Data Analytics",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "page": {
+    "run": "52756339000",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/",
+    "sha256": "45e144bc33309331",
+    "heading": "Business and Data Analytics - Certificate of Achievement Level 1",
+    "record_run": "46372535883"
+   },
+   "state_list": [
+    {
+     "code": "ComputerInfo",
+     "title": "Fundamentals of Business and Data Analytics",
+     "units": 3.0,
+     "control_number": "CCC000531807"
+    },
+    {
+     "code": "ComputerInfo",
+     "title": "SQL for Data Analytics",
+     "units": 3.0,
+     "control_number": "CCC000457855"
+    },
+    {
+     "code": "ComputerInfo",
+     "title": "Data Visualization with Tableau",
+     "units": 3.0,
+     "control_number": "CCC000531807"
+    },
+    {
+     "code": "ComputerInfo",
+     "title": "Utilizing Statistics for Data Analytics",
+     "units": 3.0,
+     "control_number": "CCC000531807"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "CIS 120",
+     "title": "Fundamentals of Business & Data Analytics",
+     "state_title": "Fundamentals of Business and Data Analytics",
+     "state_units": 3.0,
+     "control_number": "CCC000531807",
+     "credit": true
+    },
+    {
+     "code": "CIS 122",
+     "title": "SQL for Data Analytics",
+     "state_title": "SQL for Data Analytics",
+     "state_units": 3.0,
+     "control_number": "CCC000457855",
+     "credit": true
+    },
+    {
+     "code": "CIS 123",
+     "title": "Data Visualization With Tableau",
+     "state_title": "Data Visualization with Tableau",
+     "state_units": 3.0,
+     "control_number": "CCC000531807",
+     "credit": true
+    },
+    {
+     "code": "CIS 124",
+     "title": "Utilizing Statistics for Data Analytics",
+     "state_title": "Utilizing Statistics for Data Analytics",
+     "state_units": 3.0,
+     "control_number": "CCC000531807",
+     "credit": true
+    }
+   ],
+   "why": "The state's file cuts the four codes to ComputerInfo. The page prints the same four titles as CIS 120, 122, 123 and 124.",
+   "verdict": "codes_cut",
+   "listed": 4,
+   "paired": 4,
+   "pairs": [
+    {
+     "listed": "ComputerInfo",
+     "listed_title": "Fundamentals of Business and Data Analytics",
+     "control_number": "CCC000531807",
+     "printed": "CIS 120",
+     "printed_title": "Fundamentals of Business & Data Analytics",
+     "printed_code": "same control number",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerInfo",
+     "listed_title": "SQL for Data Analytics",
+     "control_number": "CCC000457855",
+     "printed": "CIS 122",
+     "printed_title": "SQL for Data Analytics",
+     "printed_code": "same control number",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerInfo",
+     "listed_title": "Data Visualization with Tableau",
+     "control_number": "CCC000531807",
+     "printed": "CIS 123",
+     "printed_title": "Data Visualization With Tableau",
+     "printed_code": "same control number",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerInfo",
+     "listed_title": "Utilizing Statistics for Data Analytics",
+     "control_number": "CCC000531807",
+     "printed": "CIS 124",
+     "printed_title": "Utilizing Statistics for Data Analytics",
+     "printed_code": "same control number",
+     "by": "same title",
+     "weight": 1
+    }
+   ],
+   "flag": "state_codes_cut",
+   "bar": 100
+  },
+  {
+   "slug": "san_jose_city",
+   "cn": "42654",
+   "college": "San Jose City College",
+   "title": "User Experience and Interaction Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "page": {
+    "run": "52756339000",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/",
+    "sha256": "d8f02643830c7f61",
+    "heading": "User Experience and Interaction Design - Certificate of Achievement Level 2",
+    "record_run": "46372535883"
+   },
+   "state_list": [
+    {
+     "code": "ComputerGrap",
+     "title": "Introduction to Digital Media Arts",
+     "units": 3.0,
+     "control_number": "CCC000622619"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Introduction to Typography and Business Branding",
+     "units": null,
+     "control_number": "CCC000622621"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Fundamentals of Web Design",
+     "units": null,
+     "control_number": "CCC000622622"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Design Thinking and Digital Storytelling",
+     "units": null,
+     "control_number": "CCC000628361"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Principles of User Experience",
+     "units": null,
+     "control_number": "CCC000628362"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Interaction Design and Prototyping",
+     "units": null,
+     "control_number": "CCC000628363"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Introduction to Graphic Design",
+     "units": null,
+     "control_number": "CCC000622620"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Visual Development",
+     "units": null,
+     "control_number": "CCC000642836"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "CGID 001",
+     "title": "Introduction to Digital Media Arts",
+     "credit": true
+    },
+    {
+     "code": "CGID 002",
+     "title": "Introduction to Graphic Design",
+     "credit": true
+    },
+    {
+     "code": "CGID 003",
+     "title": "Typography",
+     "credit": true
+    },
+    {
+     "code": "CGID 004",
+     "title": "Web Design",
+     "credit": true
+    },
+    {
+     "code": "CGID 011",
+     "title": "Design Thinking",
+     "credit": true
+    },
+    {
+     "code": "CGID 012",
+     "title": "Principles of User Experience",
+     "credit": true
+    },
+    {
+     "code": "CGID 013",
+     "title": "Interaction Design and Prototyping",
+     "credit": true
+    },
+    {
+     "code": "CGID 021",
+     "title": "Concept Art",
+     "credit": true
+    }
+   ],
+   "why": "The state's file cuts the eight codes to ComputerGrap. The page prints seven of the eight titles under CGID numbers.",
+   "verdict": "codes_cut",
+   "listed": 8,
+   "paired": 7,
+   "pairs": [
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Introduction to Digital Media Arts",
+     "control_number": "CCC000622619",
+     "printed": "CGID 001",
+     "printed_title": "Introduction to Digital Media Arts",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Introduction to Typography and Business Branding",
+     "control_number": "CCC000622621",
+     "printed": "CGID 003",
+     "printed_title": "Typography",
+     "printed_code": "not on the state's course list",
+     "by": "title with words added",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Fundamentals of Web Design",
+     "control_number": "CCC000622622",
+     "printed": "CGID 004",
+     "printed_title": "Web Design",
+     "printed_code": "not on the state's course list",
+     "by": "title with words added",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Design Thinking and Digital Storytelling",
+     "control_number": "CCC000628361",
+     "printed": "CGID 011",
+     "printed_title": "Design Thinking",
+     "printed_code": "not on the state's course list",
+     "by": "title with words added",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Principles of User Experience",
+     "control_number": "CCC000628362",
+     "printed": "CGID 012",
+     "printed_title": "Principles of User Experience",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Interaction Design and Prototyping",
+     "control_number": "CCC000628363",
+     "printed": "CGID 013",
+     "printed_title": "Interaction Design and Prototyping",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Introduction to Graphic Design",
+     "control_number": "CCC000622620",
+     "printed": "CGID 002",
+     "printed_title": "Introduction to Graphic Design",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    }
+   ],
+   "flag": "state_codes_cut",
+   "bar": 88
+  },
+  {
+   "slug": "san_jose_city",
+   "cn": "44384",
+   "college": "San Jose City College",
+   "title": "Motion Graphic Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "page": {
+    "run": "52756339000",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
+    "sha256": "f95f2949c17f3071",
+    "heading": "Motion Graphic Design - Certificate of Achievement - Level 2",
+    "record_run": "46372535883"
+   },
+   "state_list": [
+    {
+     "code": "ComputerGrap",
+     "title": "Introduction to Digital Media Arts",
+     "units": 3.0,
+     "control_number": "CCC000622619"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Introduction to Graphic Design",
+     "units": null,
+     "control_number": "CCC000622620"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Introduction to Typography and Business Branding",
+     "units": null,
+     "control_number": "CCC000622621"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Motion Graphics I",
+     "units": null,
+     "control_number": "CCC000622623"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "2D Animation",
+     "units": null,
+     "control_number": "CCC000632387"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Visual Development",
+     "units": null,
+     "control_number": "CCC000642836"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "Motion Graphics II",
+     "units": null,
+     "control_number": "CCC000644356"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "3D Modeling",
+     "units": null,
+     "control_number": "CCC000644357"
+    },
+    {
+     "code": "ComputerGrap",
+     "title": "3D Animation",
+     "units": null,
+     "control_number": "CCC000644358"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "CGID 001",
+     "title": "Introduction to Digital Media Arts",
+     "credit": true
+    },
+    {
+     "code": "CGID 002",
+     "title": "Introduction to Graphic Design",
+     "credit": true
+    },
+    {
+     "code": "CGID 003",
+     "title": "Typography",
+     "credit": true
+    },
+    {
+     "code": "CGID 005",
+     "title": "Motion Graphics I",
+     "credit": true
+    },
+    {
+     "code": "CGID 006",
+     "title": "Motion Graphics II",
+     "credit": true
+    },
+    {
+     "code": "CGID 021",
+     "title": "Concept Art",
+     "credit": true
+    },
+    {
+     "code": "CGID 022",
+     "title": "2D Animation",
+     "credit": true
+    },
+    {
+     "code": "CGID 023",
+     "title": "3D Modeling",
+     "credit": true
+    },
+    {
+     "code": "CGID 025",
+     "title": "3D Animation",
+     "credit": true
+    }
+   ],
+   "why": "The state's file cuts the nine codes to ComputerGrap. The page prints eight of the nine titles under CGID numbers.",
+   "verdict": "codes_cut",
+   "listed": 9,
+   "paired": 8,
+   "pairs": [
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Introduction to Digital Media Arts",
+     "control_number": "CCC000622619",
+     "printed": "CGID 001",
+     "printed_title": "Introduction to Digital Media Arts",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Introduction to Graphic Design",
+     "control_number": "CCC000622620",
+     "printed": "CGID 002",
+     "printed_title": "Introduction to Graphic Design",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Introduction to Typography and Business Branding",
+     "control_number": "CCC000622621",
+     "printed": "CGID 003",
+     "printed_title": "Typography",
+     "printed_code": "not on the state's course list",
+     "by": "title with words added",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Motion Graphics I",
+     "control_number": "CCC000622623",
+     "printed": "CGID 005",
+     "printed_title": "Motion Graphics I",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "2D Animation",
+     "control_number": "CCC000632387",
+     "printed": "CGID 022",
+     "printed_title": "2D Animation",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "Motion Graphics II",
+     "control_number": "CCC000644356",
+     "printed": "CGID 006",
+     "printed_title": "Motion Graphics II",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "3D Modeling",
+     "control_number": "CCC000644357",
+     "printed": "CGID 023",
+     "printed_title": "3D Modeling",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    },
+    {
+     "listed": "ComputerGrap",
+     "listed_title": "3D Animation",
+     "control_number": "CCC000644358",
+     "printed": "CGID 025",
+     "printed_title": "3D Animation",
+     "printed_code": "not on the state's course list",
+     "by": "same title",
+     "weight": 1
+    }
+   ],
+   "flag": "state_codes_cut",
+   "bar": 89
+  },
+  {
+   "slug": "los_angeles_mission",
+   "cn": "41447",
+   "college": "Los Angeles Mission College",
+   "title": "Academic Readiness, Bilingual GED Preparation",
+   "award": "Noncredit program",
+   "page": {
+    "run": "52553219799",
+    "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf",
+    "sha256": "9833aeb08a345eae",
+    "heading": "CERTIFICATE OF COMPETENCY Academic Readiness, Bilingual GED Preparation (M041447F)",
+    "record_run": "39054675770"
+   },
+   "state_list": [
+    {
+     "code": "BSICSKL027CE",
+     "title": "Foundations: Study Skills",
+     "units": 0.0,
+     "control_number": "CCC000626658"
+    },
+    {
+     "code": "BSICSKL083CE",
+     "title": "GED/HiSET Preparation: Literature and the Arts",
+     "units": 0.0,
+     "control_number": "CCC000607983"
+    },
+    {
+     "code": "BSICSKL084CE",
+     "title": "GED/HiSET Preparation: Mathematics",
+     "units": 0.0,
+     "control_number": "CCC000607984"
+    },
+    {
+     "code": "BSICSKL085CE",
+     "title": "GED/HiSET Preparation: Science",
+     "units": 0.0,
+     "control_number": "CCC000607985"
+    },
+    {
+     "code": "BSICSKL086CE",
+     "title": "GED/HiSET Preparation: Social Studies",
+     "units": 0.0,
+     "control_number": "CCC000607986"
+    },
+    {
+     "code": "BSICSKL200CE",
+     "title": "College Readiness: Math Skills I",
+     "units": 0.0,
+     "control_number": "CCC000607988"
+    },
+    {
+     "code": "BSICSKL201CE",
+     "title": "College Readiness: Math Skills II",
+     "units": 0.0,
+     "control_number": "CCC000607989"
+    },
+    {
+     "code": "BSICSKL202CE",
+     "title": "College Readiness: Math Skills III",
+     "units": 0.0,
+     "control_number": "CCC000607990"
+    },
+    {
+     "code": "BSICSKL204CE",
+     "title": "College Readiness: Writing Skills I",
+     "units": 0.0,
+     "control_number": "CCC000607991"
+    },
+    {
+     "code": "BSICSKL205CE",
+     "title": "College Readiness: Writing Skills II",
+     "units": 0.0,
+     "control_number": "CCC000607992"
+    },
+    {
+     "code": "BSICSKL206CE",
+     "title": "College Readiness: Writing Skills III",
+     "units": 0.0,
+     "control_number": "CCC000607993"
+    },
+    {
+     "code": "BSICSKL208CE",
+     "title": "College Readiness: Reading Skills I",
+     "units": 0.0,
+     "control_number": "CCC000607994"
+    },
+    {
+     "code": "BSICSKL209CE",
+     "title": "College Readiness: Reading Skills II",
+     "units": 0.0,
+     "control_number": "CCC000607995"
+    },
+    {
+     "code": "BSICSKL210CE",
+     "title": "College Readiness: Reading Skills III",
+     "units": 0.0,
+     "control_number": "CCC000607996"
+    },
+    {
+     "code": "ESLNC161CE",
+     "title": "College ESL VI: Writing and Grammar",
+     "units": null,
+     "control_number": "CCC000621242"
+    },
+    {
+     "code": "ESLNC162CE",
+     "title": "College ESL VI: Reading and Vocabulary",
+     "units": null,
+     "control_number": "CCC000621243"
+    },
+    {
+     "code": "ESLNC163CE",
+     "title": "College ESL VI: Listening and Speaking",
+     "units": null,
+     "control_number": "CCC000621244"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "BSICSKL 129CE",
+     "title": "Bilingual GED Preparation: Literature and Language Arts",
+     "state_title": "Bilingual GED Preparation: Literature and Language Arts",
+     "state_units": 0.0,
+     "control_number": "CCC000627222",
+     "credit": false
+    },
+    {
+     "code": "BSICSKL 130CE",
+     "title": "Bilingual GED Preparation: Social Studies",
+     "state_title": "Bilingual GED Preparation: Social Studies",
+     "state_units": 0.0,
+     "control_number": "CCC000627223",
+     "credit": false
+    },
+    {
+     "code": "BSICSKL 131CE",
+     "title": "Bilingual GED Preparation: Math",
+     "state_title": "Bilingual GED Preparation: Mathematics",
+     "state_units": 0.0,
+     "control_number": "CCC000627224",
+     "credit": false
+    },
+    {
+     "code": "BSICSKL 132CE",
+     "title": "Bilingual GED Preparation: Science",
+     "state_title": "Bilingual GED Preparation: Science",
+     "state_units": 0.0,
+     "control_number": "CCC000627225",
+     "credit": false
+    }
+   ],
+   "why": "The heading prints the program's own state number, M041447F. The page asks for four bilingual GED courses of 54 hours each, and their 216 hours are its printed total. The four carry later control numbers than every listed course. Fourteen of the seventeen listed courses are the ones the page prints for the Academic Readiness certificate (41446).",
+   "verdict": "other_list",
+   "listed": 17,
+   "paired": 0,
+   "pairs": [],
+   "flag": "other_courses",
+   "bar": 85,
+   "proof": "the heading prints the program's own state number"
+  },
+  {
+   "slug": "miracosta",
+   "cn": "22006",
+   "college": "MiraCosta College",
+   "title": "Child Development Teacher",
+   "award": "Certificate of Achievement: 18 or greater semester(or 27 or greater quarter) u",
+   "page": {
+    "run": "52685684387",
+    "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+    "sha256": "83ceb076be2e5035",
+    "heading": "Certificate of Achievement Child Development Teacher",
+    "record_run": "39709840590"
+   },
+   "state_list": [
+    {
+     "code": "CDEV212",
+     "title": "Advanced Issues in Infant-Toddler Care",
+     "units": null,
+     "control_number": "CCC000535303"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "CDEV 105",
+     "title": "Principles and Practices of Teaching Young Children",
+     "credit": true
+    },
+    {
+     "code": "CDEV 106",
+     "title": "Introduction to Curriculum in Early Childhood",
+     "credit": true
+    },
+    {
+     "code": "CDEV 109",
+     "title": "Child Behavior and Guidance",
+     "credit": true
+    },
+    {
+     "code": "CDEV 112",
+     "title": "The Developing Child: Conception through Early Childhood",
+     "credit": true
+    },
+    {
+     "code": "CDEV C1000",
+     "title": "Child Growth and Development",
+     "credit": null
+    },
+    {
+     "code": "CDEV 200",
+     "title": "Observation & Assessment in Early Childhood",
+     "credit": true
+    },
+    {
+     "code": "CDEV 205",
+     "title": "Health, Safety, and Nutrition",
+     "credit": true
+    },
+    {
+     "code": "CDEV 210",
+     "title": "Child, Family, and Community",
+     "credit": true
+    },
+    {
+     "code": "CDEV 270",
+     "title": "Practicum - The Student Teaching Experience",
+     "credit": true
+    },
+    {
+     "code": "CDEV 111",
+     "title": "Programs for Infants and Toddlers",
+     "credit": null
+    },
+    {
+     "code": "CDEV 130",
+     "title": "Science and Math for Young Children",
+     "credit": null
+    },
+    {
+     "code": "CDEV 140",
+     "title": "Language and Literacy in Early Childhood",
+     "credit": null
+    },
+    {
+     "code": "CDEV 150",
+     "title": "Art for Young Children",
+     "credit": null
+    },
+    {
+     "code": "CDEV 160",
+     "title": "Music and Movement for Young Children",
+     "credit": null
+    },
+    {
+     "code": "CDEV 230",
+     "title": "Family Engagement in Early Childhood Programs",
+     "credit": null
+    },
+    {
+     "code": "CDEV 235",
+     "title": "Children in a Diverse Society",
+     "credit": null
+    },
+    {
+     "code": "CDEV 240",
+     "title": "Children with Special Learning Needs",
+     "credit": null
+    }
+   ],
+   "why": "The page prints the program's own section with its courses and 43 units. The one listed course, CDEV 212, stands only under Master Teacher. A reader took the same section for the A.A. degree of the same name.",
+   "twin": "15183",
+   "verdict": "other_list",
+   "listed": 1,
+   "paired": 0,
+   "pairs": [],
+   "flag": "other_courses",
+   "bar": 85,
+   "proof": "a reader took the same section, with the same courses, for the program's other award (15183)"
+  },
+  {
+   "slug": "allan_hancock",
+   "cn": "43479",
+   "college": "Allan Hancock College",
+   "title": "Personal Care Attendant",
+   "award": "Noncredit program",
+   "page": {
+    "run": "52756339000",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
+    "sha256": "d3d41956e37c6dff",
+    "heading": "Personal Care Attendant - Certificate of Completion",
+    "record_run": "47078673351"
+   },
+   "state_list": [
+    {
+     "code": "HLTH7001",
+     "title": "Personal Care Attendant I",
+     "units": 0.0,
+     "control_number": "CCC000631984"
+    },
+    {
+     "code": "HLTH7002",
+     "title": "Personal Care Attendant II",
+     "units": 0.0,
+     "control_number": "CCC000631985"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "CST 7200",
+     "title": "CR Central Service Technician Concepts",
+     "credit": false
+    },
+    {
+     "code": "CST 7201",
+     "title": "CR Central Service Technician Applications",
+     "credit": false
+    }
+   ],
+   "why": "The catalog prints CST 7200 and 7201 under this title, the two courses it also prints for Certified Registered Central Service Technician (43741). The state lists HLTH7001 and HLTH7002, Personal Care Attendant I and II.",
+   "verdict": "stays_low",
+   "listed": 2,
+   "paired": 0,
+   "pairs": []
+  },
+  {
+   "slug": "cabrillo",
+   "cn": "06362",
+   "college": "Cabrillo College",
+   "title": "Nursing",
+   "award": "A.S. Degree",
+   "page": {
+    "run": "52756339000",
+    "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,nursing-2-0-associate-of-science-a-s-fall-2027?tenant=cabrillo.elumenapp.com",
+    "sha256": "185f3aa98f4c13ec",
+    "heading": "Nursing 2.0 - Associate of Science (A.S.)",
+    "record_run": "47076021007"
+   },
+   "state_list": [
+    {
+     "code": "N12",
+     "title": "Maternal Health and Nursing Fundamentals I",
+     "units": 8.0,
+     "control_number": "CCC000587218"
+    },
+    {
+     "code": "N22",
+     "title": "Pediatric and Medical-Surgical Nursing II",
+     "units": 9.0,
+     "control_number": "CCC000587223"
+    },
+    {
+     "code": "N32",
+     "title": "Geriatric and Medical-Surgical Nursing III",
+     "units": 10.0,
+     "control_number": "CCC000587217"
+    },
+    {
+     "code": "N16",
+     "title": "Basic Nursing Skills and Medications Laboratory I",
+     "units": 1.5,
+     "control_number": "CCC000587215"
+    },
+    {
+     "code": "N26",
+     "title": "Advanced Nursing Skills and Medications Laboratory II",
+     "units": 1.5,
+     "control_number": "CCC000587214"
+    },
+    {
+     "code": "N17",
+     "title": "Pharmacology A",
+     "units": 0.5,
+     "control_number": "CCC000587224"
+    },
+    {
+     "code": "N27",
+     "title": "Pharmacology B",
+     "units": 0.5,
+     "control_number": "CCC000587225"
+    },
+    {
+     "code": "N37",
+     "title": "Pharmacology C",
+     "units": 0.5,
+     "control_number": "CCC000587226"
+    },
+    {
+     "code": "N47",
+     "title": "Pharmacology D",
+     "units": 0.5,
+     "control_number": "CCC000587227"
+    },
+    {
+     "code": "N42",
+     "title": "Psychiatric and Nursing Care Management IV",
+     "units": 8.0,
+     "control_number": "CCC000624653"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "BIO4",
+     "title": "Human Anatomy",
+     "state_title": "Human Anatomy",
+     "state_units": 4.0,
+     "control_number": "CCC000353437",
+     "credit": true
+    },
+    {
+     "code": "BIO5",
+     "title": "Human Physiology",
+     "state_title": "Human Physiology",
+     "state_units": 4.0,
+     "control_number": "CCC000379188",
+     "credit": true
+    },
+    {
+     "code": "BIO6",
+     "title": "Microbiology",
+     "state_title": "Microbiology",
+     "state_units": 4.0,
+     "control_number": "CCC000367253",
+     "credit": true
+    },
+    {
+     "code": "ENGLC1000",
+     "title": "Academic Reading and Writing",
+     "state_title": "Academic Reading and Writing",
+     "state_units": 3.0,
+     "control_number": "CCC000349762",
+     "credit": true
+    },
+    {
+     "code": "ENGLC1000H",
+     "title": "Academic Reading and Writing - Honors",
+     "state_title": "Academic Reading and Writing - Honors",
+     "state_units": 3.0,
+     "control_number": "CCC000459196",
+     "credit": true
+    },
+    {
+     "code": "ESL1A",
+     "title": "College Composition for ESL",
+     "state_title": "College Composition for ESL",
+     "state_units": 3.0,
+     "control_number": "CCC000594686",
+     "credit": true
+    },
+    {
+     "code": "NURS11",
+     "title": "Nursing Practice I",
+     "credit": true
+    },
+    {
+     "code": "NURS13",
+     "title": "Nursing Skills I",
+     "credit": true
+    },
+    {
+     "code": "NURS15",
+     "title": "Nursing Pharmacology I",
+     "credit": true
+    },
+    {
+     "code": "NURS18",
+     "title": "Nursing Professionalism I",
+     "credit": true
+    },
+    {
+     "code": "NURS21",
+     "title": "Nursing Practice II",
+     "credit": true
+    },
+    {
+     "code": "NURS23",
+     "title": "Nursing Skills II",
+     "credit": true
+    },
+    {
+     "code": "NURS25",
+     "title": "Nursing Pharmacology II",
+     "credit": true
+    },
+    {
+     "code": "NURS28",
+     "title": "Nursing Professionalism II",
+     "credit": true
+    },
+    {
+     "code": "NURS31",
+     "title": "Nursing Practice III",
+     "credit": true
+    },
+    {
+     "code": "NURS33",
+     "title": "Nursing Skills III",
+     "credit": true
+    },
+    {
+     "code": "NURS35",
+     "title": "Nursing Pharmacology III",
+     "credit": true
+    },
+    {
+     "code": "NURS38",
+     "title": "Nursing Professionalism III",
+     "credit": true
+    },
+    {
+     "code": "NURS41",
+     "title": "Nursing Practice IV",
+     "credit": true
+    },
+    {
+     "code": "NURS43",
+     "title": "Nursing Skills IV",
+     "credit": true
+    },
+    {
+     "code": "NURS45",
+     "title": "Nursing Pharmacology IV",
+     "credit": true
+    },
+    {
+     "code": "NURS48",
+     "title": "Nursing Professionalism IV",
+     "credit": true
+    },
+    {
+     "code": "COMMC1000",
+     "title": "Introduction to Public Speaking",
+     "state_title": "Introduction to Public Speaking",
+     "state_units": 3.0,
+     "control_number": "CCC000347336",
+     "credit": true
+    },
+    {
+     "code": "COMMC1000H",
+     "title": "Introduction to Public Speaking - Honors",
+     "state_title": "Introduction to Public Speaking - Honors",
+     "state_units": 3.0,
+     "control_number": "CCC000521549",
+     "credit": true
+    },
+    {
+     "code": "COMM2",
+     "title": "Group Discussion",
+     "state_title": "Group Discussion",
+     "state_units": 3.0,
+     "control_number": "CCC000373150",
+     "credit": true
+    },
+    {
+     "code": "PSYCC1000",
+     "title": "Introduction to Psychology",
+     "state_title": "Introduction to Psychology",
+     "state_units": 3.0,
+     "control_number": "CCC000348193",
+     "credit": true
+    },
+    {
+     "code": "PSYCH1H",
+     "title": "Honors General Psychology",
+     "state_title": "Honors General Psychology",
+     "state_units": 3.0,
+     "control_number": "CCC000530411",
+     "credit": true
+    },
+    {
+     "code": "SOC2",
+     "title": "Contemporary Social Problems",
+     "state_title": "Contemporary Social Problems",
+     "state_units": 3.0,
+     "control_number": "CCC000351442",
+     "credit": true
+    },
+    {
+     "code": "SOC2H",
+     "title": "Honors Contemporary Social Problems",
+     "state_title": "Honors Contemporary Social Problems",
+     "state_units": 3.0,
+     "control_number": "CCC000504174",
+     "credit": true
+    },
+    {
+     "code": "ANTHR2",
+     "title": "Introduction to Cultural Anthropology",
+     "state_title": "Introduction to Cultural Anthropology",
+     "state_units": 3.0,
+     "control_number": "CCC000380375",
+     "credit": true
+    },
+    {
+     "code": "ANTHR2H",
+     "title": "Honors Introduction to Cultural Anthropology",
+     "state_title": "Honors Introduction to Cultural Anthropology",
+     "state_units": 3.0,
+     "control_number": "CCC000528151",
+     "credit": true
+    },
+    {
+     "code": "ALH101",
+     "title": "A Review of Anatomy and Physiology",
+     "state_title": "A Review of Anatomy and Physiology",
+     "state_units": 2.0,
+     "control_number": "CCC000446042",
+     "credit": true
+    },
+    {
+     "code": "NURS101",
+     "title": "Foundations for Success for Registered Nursing Students",
+     "credit": true
+    },
+    {
+     "code": "N109A",
+     "title": "Nursing Skills Practice Lab I",
+     "state_title": "Nursing Skills Practice Lab I",
+     "state_units": 1.0,
+     "control_number": "CCC000587219",
+     "credit": true
+    },
+    {
+     "code": "N109B",
+     "title": "Nursing Skills Practice Lab II",
+     "state_title": "Nursing Skills Practice Lab II",
+     "state_units": 1.0,
+     "control_number": "CCC000587220",
+     "credit": true
+    },
+    {
+     "code": "N109C",
+     "title": "Nursing Skills Practice Lab III",
+     "state_title": "Nursing Skills Practice Lab III",
+     "state_units": 1.0,
+     "control_number": "CCC000587221",
+     "credit": true
+    },
+    {
+     "code": "N109D",
+     "title": "Nursing Skills Practice Lab IV",
+     "state_title": "Nursing Skills Practice Lab IV",
+     "state_units": 1.0,
+     "control_number": "CCC000587222",
+     "credit": true
+    }
+   ],
+   "why": "The page is headed Nursing 2.0 A.S., which the state lists as a program of its own, 46464. The record belongs to that program.",
+   "verdict": "stays_low",
+   "listed": 10,
+   "paired": 0,
+   "pairs": []
+  },
+  {
+   "slug": "fresno_city",
+   "cn": "41110",
+   "college": "Fresno City College",
+   "title": "Competencies for Today’s Evolving Workplace",
+   "award": "Noncredit program",
+   "page": {
+    "run": "52696876345",
+    "url": "https://fresno.curriqunet.com/catalog/iq/6542/6542/6542",
+    "sha256": "6641a5f1d9e47da5",
+    "heading": "Competencies for Today's Evolving Workplace - Formerly 21st Century Work Competencies, Certificate - Major #2037",
+    "record_run": "47076892984"
+   },
+   "state_list": [
+    {
+     "code": "BA310",
+     "title": "Introduction to Business",
+     "units": 0.0,
+     "control_number": "CCC000601145"
+    },
+    {
+     "code": "BA333",
+     "title": "Human Relations in the Workplace",
+     "units": 0.0,
+     "control_number": "CCC000619301"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "BA 10",
+     "title": "Introduction to Business",
+     "state_title": "Introduction to Business",
+     "state_units": 3.0,
+     "control_number": "CCC000105600",
+     "credit": true
+    },
+    {
+     "code": "BA 33",
+     "title": "Human Relations in the Workplace",
+     "state_title": "Human Relations in the Workplace",
+     "state_units": 3.0,
+     "control_number": "CCC000335707",
+     "credit": true
+    }
+   ],
+   "why": "The page prints the credit courses BA 10 and BA 33. The state lists their noncredit twins BA310 and BA333, and all four are live, so this reads as the credit certificate's page.",
+   "verdict": "stays_low",
+   "listed": 2,
+   "paired": 0,
+   "pairs": []
+  },
+  {
+   "slug": "modesto_junior",
+   "cn": "06678",
+   "college": "Modesto Junior College",
+   "title": "Nursing: ADN Program (RN)",
+   "award": "A.S. Degree",
+   "page": {
+    "run": "52756339000",
+    "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027,program,nursing-adn-program-rn-mjc-spring-2026?tenant=mjc.elumenapp.com",
+    "sha256": "c4c5274bab7fa6a2",
+    "heading": "Nursing: ADN Program (RN)",
+    "record_run": 45772245635
+   },
+   "state_list": [
+    {
+     "code": "NURSE270",
+     "title": "Nursing Process: Pharmacology",
+     "units": 2.0,
+     "control_number": "CCC000028453"
+    },
+    {
+     "code": "NURSE274",
+     "title": "Nursing Process: Mental Health",
+     "units": 3.0,
+     "control_number": "CCC000558836"
+    },
+    {
+     "code": "NURSE275",
+     "title": "Nursing Process: Medical-Surgical",
+     "units": 7.0,
+     "control_number": "CCC000558845"
+    },
+    {
+     "code": "NURSE278",
+     "title": "Nursing Process Advanced Medical-Surgical",
+     "units": 10.0,
+     "control_number": "CCC000571751"
+    },
+    {
+     "code": "NURSE272",
+     "title": "Nursing Process: Geriatrics",
+     "units": 1.0,
+     "control_number": "CCC000575684"
+    },
+    {
+     "code": "NURSE271",
+     "title": "Nursing Process: Fundamentals",
+     "units": 7.0,
+     "control_number": "CCC000627244"
+    },
+    {
+     "code": "NURSE273",
+     "title": "Nursing Process: Maternal-Child",
+     "units": 6.0,
+     "control_number": "CCC000627245"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "ANAT125",
+     "title": "Human Anatomy",
+     "state_title": "Human Anatomy",
+     "state_units": 4.0,
+     "control_number": "CCC000568347",
+     "credit": true
+    },
+    {
+     "code": "MICRO101",
+     "title": "Microbiology",
+     "state_title": "Microbiology",
+     "state_units": 4.0,
+     "control_number": "CCC000252198",
+     "credit": true
+    },
+    {
+     "code": "PHYSO101",
+     "title": "Introductory Human Physiology",
+     "state_title": "Introductory Human Physiology",
+     "state_units": 4.0,
+     "control_number": "CCC000568354",
+     "credit": true
+    },
+    {
+     "code": "ENGLC1000",
+     "title": "Academic Reading and Writing",
+     "state_title": "Academic Reading and Writing",
+     "state_units": 3.0,
+     "control_number": "CCC000066812",
+     "credit": true
+    },
+    {
+     "code": "ENGLC1000E",
+     "title": "Academic Reading and Writing",
+     "state_title": "Academic Reading and Writing",
+     "state_units": 5.0,
+     "control_number": "CCC000578423",
+     "credit": true
+    },
+    {
+     "code": "ELIC100",
+     "title": "Intensive Reading, Writing, and Reasoning for English Language Learners",
+     "state_title": "Intensive Reading, Writing, and Reasoning for English Language Learners",
+     "state_units": 5.0,
+     "control_number": "CCC000609484",
+     "credit": true
+    },
+    {
+     "code": "PSYCC1000",
+     "title": "Introduction to Psychology",
+     "state_title": "Introduction to Psychology",
+     "state_units": 3.0,
+     "control_number": "CCC000125258",
+     "credit": true
+    },
+    {
+     "code": "PSYCH141",
+     "title": "Human Lifespan Development",
+     "state_title": "Human Lifespan Development",
+     "state_units": 3.0,
+     "control_number": "CCC000039103",
+     "credit": true
+    },
+    {
+     "code": "ANTHR102",
+     "title": "Cultural Anthropology",
+     "state_title": "Cultural Anthropology",
+     "state_units": 3.0,
+     "control_number": "CCC000101820",
+     "credit": true
+    },
+    {
+     "code": "SOCIO101",
+     "title": "Introduction to Sociology",
+     "state_title": "Introduction to Sociology",
+     "state_units": 3.0,
+     "control_number": "CCC000324419",
+     "credit": true
+    },
+    {
+     "code": "SOCIO102",
+     "title": "Social Problems in the United States",
+     "state_title": "Social Problems in the United States",
+     "state_units": 3.0,
+     "control_number": "CCC000217509",
+     "credit": true
+    },
+    {
+     "code": "SOCIO125",
+     "title": "Sociology of the Family",
+     "state_title": "Sociology of the Family",
+     "state_units": 3.0,
+     "control_number": "CCC000320923",
+     "credit": true
+    },
+    {
+     "code": "SOCIO150",
+     "title": "Ethnicity and Culture in the United States",
+     "state_title": "Ethnicity and Culture in the United States",
+     "state_units": 3.0,
+     "control_number": "CCC000255695",
+     "credit": true
+    },
+    {
+     "code": "SOCIO154",
+     "title": "African-American Cultures and Communities",
+     "state_title": "African-American Cultures and Communities",
+     "state_units": 3.0,
+     "control_number": "CCC000253153",
+     "credit": true
+    },
+    {
+     "code": "SOCIO156",
+     "title": "Mexican Culture in the United States",
+     "state_title": "Mexican Culture in the United States",
+     "state_units": 3.0,
+     "control_number": "CCC000251421",
+     "credit": true
+    },
+    {
+     "code": "COMMC1000",
+     "title": "Introduction to Public Speaking",
+     "state_title": "Introduction to Public Speaking",
+     "state_units": 3.0,
+     "control_number": "CCC000244376",
+     "credit": true
+    },
+    {
+     "code": "COMM102",
+     "title": "Introduction to Human Communication",
+     "state_title": "Introduction to Human Communication",
+     "state_units": 3.0,
+     "control_number": "CCC000242668",
+     "credit": true
+    }
+   ],
+   "why": "The page prints all seven listed courses, NURSE 270 to 275 and 278. The record stops before them, so it needs a full read.",
+   "verdict": "stays_low",
+   "listed": 7,
+   "paired": 0,
+   "pairs": []
+  },
+  {
+   "slug": "san_diego_of_continuing_education",
+   "cn": "40532",
+   "college": "San Diego College of Continuing Education",
+   "title": "Intermediate Low Prevocational ESL",
+   "award": "Noncredit program",
+   "page": {
+    "run": "52430618297",
+    "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf",
+    "sha256": "172015252aba64c7",
+    "heading": "Certificate of Competency: Intermediate Low Prevocational ESL",
+    "record_run": "44739577102"
+   },
+   "state_list": [
+    {
+     "code": "ESLA427A",
+     "title": "INT LOW PREVOCATIONAL ESL 1",
+     "units": 0.0,
+     "control_number": "CCC000620635"
+    },
+    {
+     "code": "ESLA427B",
+     "title": "INT LOW PREVOCATIONAL ESL 2",
+     "units": 0.0,
+     "control_number": "CCC000620636"
+    }
+   ],
+   "page_courses": [
+    {
+     "code": "ESLA 428A",
+     "title": "Int Low Prevocational 1",
+     "state_title": "INT HIGH PREVOCATIONAL ESL 1",
+     "state_units": 0.0,
+     "control_number": "CCC000620637",
+     "credit": false
+    },
+    {
+     "code": "ESLA 428B",
+     "title": "Int Low Prevocational 2",
+     "state_title": "INT HIGH PREVOCATIONAL ESL 2",
+     "state_units": 0.0,
+     "control_number": "CCC000620638",
+     "credit": false
+    }
+   ],
+   "why": "The program's section prints ESLA 428A and 428B beside the titles of ESLA 427A and 427B. The same catalog's course descriptions give those titles to 427A and 427B, as the state does, so the section misprints the codes.",
+   "verdict": "stays_low",
+   "listed": 2,
+   "paired": 0,
+   "pairs": []
+  }
+ ]
+}
