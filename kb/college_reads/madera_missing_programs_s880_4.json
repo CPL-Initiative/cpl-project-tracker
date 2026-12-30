@@ -1,0 +1,73 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Madera College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The third read (run 52762960283) printed the 33 departments by name: Addiction and Drug Studies is one of them. The table of programs also names Instrumental Performance and an Agriculture Business certificate, and the lists of Music and Agriculture do not, so this read opens the three departments' pages as a visitor sees them, and the page of the Cal-GETC pattern. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Madera College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Madera College (madera.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1018/1087/1314",
+   "why": "the department of Addiction and Drug Studies and the entries it lists (45445)",
+   "cq_view": true,
+   "cq_catalog": 6
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1314",
+   "why": "Addiction and Drug Studies, A.S. (45445), as a visitor sees it",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1106",
+   "why": "the music programs as a visitor sees them: Instrumental Performance (45913)",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1118",
+   "why": "the agriculture programs as a visitor sees them: Agriculture Business, Certificate of Achievement (46525)",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1007/1055/1059",
+   "why": "the Cal-GETC pattern (45353)",
+   "cq_view": true,
+   "cq_catalog": 6
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Transfer-Information-and-Requirements/1059",
+   "why": "the same page as a visitor sees it (45353)",
+   "capture_view": true,
+   "expand": true
+  }
+ ]
+}
