@@ -403,10 +403,10 @@ it = headed("Information Technology Specialist", COA, "Networking Fundamentals (
 was, now = B.assess(it), B.assess(it, holders=NETWORK)
 label = [f["words"] for f in now[B.FLAGS] if f["code"] == "label_not_title_award"]
 check(was[B.BAR]["factors"]["course_list_match"] == 67 and was[B.BAR]["value"] == 60 and was[B.FLAGS] == [] and now[B.BAR]["value"] == B.LABEL_MISS and now["refused"] is None
-      and label == [B.NAMES_ANOTHER % "Networking Fundamentals, Certificate of Achievement (35112)"],
+      and label == [B.NAMES_ANOTHER % "Networking Fundamentals, Certificate of Achievement (control number 35112)"],
       "a record whose heading is another program's title keeps its place with a low bar and the flag, which names that program: %r" % now)
 ART = held_by(("08446", "Art History", "A.A. Degree", 1.0))
-check(B.names_another(headed("Art", "A.A. Degree", "Art History Associate in Arts degree", 3, 6), ART) == "Art History, A.A. Degree (08446)"
+check(B.names_another(headed("Art", "A.A. Degree", "Art History Associate in Arts degree", 3, 6), ART) == "Art History, A.A. Degree (control number 08446)"
       and B.names_another(headed("Art", "A.A. Degree", "Art History Associate in Arts degree", 5, 6), ART) is None
       and B.names_another(headed("Art", "A.A. Degree", "Art History Associate in Arts degree", 3, 6), held_by(("08446", "Art History", "A.A. Degree", 0.6))) is None,
       "two programs that share a page are told apart by the list: the flag comes only where the other program's page fits its own list better by a fifth")
@@ -419,11 +419,11 @@ check(B.names_another(headed("Art", "A.A. Degree", "Art History Associate in Art
 check(B.names_another(headed("Accounting", AS, "Business: Accounting, A.S.", 1, 6), held_by(("1", "Business Accounting", AS, 1.0))) is None
       and B.names_another(headed("Culinary Arts Management", AS, "Culinary Arts, Associate in Science", 1, 6), held_by(("1", "Culinary Arts", COA, 1.0))) is None
       and B.names_another(headed("Public Health Science", AST, "Public Health A.S.-T Degree", 3, 6), held_by(("1", "Public Health", AS, 1.0), ("2", "Public Health", AST, 0.9)))
-      == "Public Health, A.S. T Degree (2)",
+      == "Public Health, A.S.-T Degree (control number 2)",
       "the program's own title is never another's, and the award the heading names picks the program of that award, or none")
 check(B.names_another(headed("Hospitality and Tourism", COA, "Hospitality Management (Certi\ufb01cate of Achievement)", 1, 6),
                       held_by(("1", "Hospitality Management", AST, 1.0), ("2", "Hospitality Management", COA, 0.9)))
-      == "Hospitality Management, Certificate of Achievement (2)", "a heading printed with a ligature names its award as any other")
+      == "Hospitality Management, Certificate of Achievement (control number 2)", "a heading printed with a ligature names its award as any other")
 check(B.names_another(headed("Lifeguard Training", COA, "Kinesiology (KINE)", 0, 6, 0), held_by(("1", "Kinesiology", "A.A- T Degree", 1.0))) is None
       and B.names_another(headed("PHYSICAL THERAPIST ASSISTANT AS", AS, "Physical Therapist Assistant Program (Technical Phase)", 1, 6),
                           held_by(("1", "Physical Therapist Assistant", AS, 1.0))) is None
@@ -432,7 +432,7 @@ check(B.names_another(headed("Lifeguard Training", COA, "Kinesiology (KINE)", 0,
       "a department's page, one program the state lists twice, and a noncredit program under a credit award's heading are not another program's page")
 twice = B.assess(headed("Supervision", "A.A. Degree", "Business (Applied), Associate of Science Degree", 0, 9, 0), {"source": {"label": {"award": 0, "title": 0.0}}},
                  holders=held_by(("23043", "Business", AS, 1.0)))
-check([f["code"] for f in twice[B.FLAGS]] == ["places_none_of_list", "label_not_title_award"] and "Business, A.S. Degree (23043)" in twice[B.FLAGS][1]["words"]
+check([f["code"] for f in twice[B.FLAGS]] == ["places_none_of_list", "label_not_title_award"] and "Business, A.S. Degree (control number 23043)" in twice[B.FLAGS][1]["words"]
       and twice[B.BAR]["value"] == B.PLACES_NONE_LIST, "a record that already carried the flag carries it once, now with the other program's name: %r" % twice)
 check(B.names_another(it, None) is None and B.names_another(it, {}) is None and B.names_another(None, NETWORK) is None and B.names_another({"record": None}, NETWORK) is None
       and B.names_another(dict(it, control_number="35112"), NETWORK) is None and dict(NETWORK) == {},

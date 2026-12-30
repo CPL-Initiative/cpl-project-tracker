@@ -519,7 +519,8 @@ def exact_label(title: str | None, heading: str | None, award: str | None = None
 
 class Holders(dict):
     """{url: {control number: title}}, and beside it `programs`, the college's programs as its sources.json lists them:
-    {control number: (title, award, the share of its state list that its own page prints)}. names_another reads those."""
+    {control number: (title, award, the share of its state list that its own page prints, the title's label words)}.
+    names_another reads those."""
 
     def __init__(self):
         super().__init__()
@@ -532,7 +533,8 @@ def url_holders(entries) -> dict:
     out = Holders()
     for e in entries or []:
         if isinstance(e, dict) and e.get("control_number"):
-            out.programs[str(e["control_number"])] = (e.get("title"), e.get("award"), e.get("coverage"))
+            out.programs[str(e["control_number"])] = (e.get("title"), e.get("award"), e.get("coverage"),
+                                                      frozenset(_label_words(e.get("title")).split()))
         if not isinstance(e, dict) or e.get("method") == "pdf_pages":
             continue
         u = ((e.get("source") or {}) if isinstance(e.get("source"), dict) else {}).get("url")
@@ -571,6 +573,7 @@ def heading_exact(src: dict | None) -> bool:
 
 _SUBJECT_PAGE = re.compile(r"\([A-Z]{2,6}\)\s*$")            # "Kinesiology (KINE)": a department's courses, no program's page
 _CREDIT_AWARD = re.compile(r"\bcertificate of achievement\b", re.I)
+_TRANSFER = re.compile(r"\bA\.\s?([AS])\.?\s?-?\s?T\b")                # the state's "A.A- T Degree" and "A.S. T Degree"
 _OWN_AWARD = re.compile(r"[\s,(-]+A\.?\s?[AS]\.?(?:\s?-?\s?T)?\)?\s*$")      # "PHYSICAL THERAPIST ASSISTANT AS"
 
 
@@ -598,7 +601,9 @@ def names_another(filed: dict | None, holders: dict | None) -> str | None:
     mine, cov = {_label_words(title), _label_words(_OWN_AWARD.sub("", title))}, (f.get("score") or {}).get("coverage") or {}
     own = float(cov.get("placed") or 0) / cov["listed"] if cov.get("listed") else None
     bare, apart = not any(b.get("courses") for b in rec.get("blocks") or []), not _stems(head) & _stems(title)
-    for cn, (other, award, share) in sorted(programs.items(), key=lambda kv: (-float(kv[1][2] or 0), kv[0])):
+    printed = set(_label_words(head).split())         # a title with a word the heading lacks is not the heading's
+    near = [(cn, *p[:3]) for cn, p in programs.items() if p[3] and p[3] <= printed]
+    for cn, other, award, share in sorted(near, key=lambda p: (-float(p[3] or 0), p[0])):
         if cn == me or _label_words(other) in mine or not exact_label(other, head, award):
             continue
         names, kind = S.heading_award_types(head, other), S.award_type(award)
@@ -609,7 +614,8 @@ def names_another(filed: dict | None, holders: dict | None) -> str | None:
         if "noncredit" in str(award or "").lower() and names and (names != {"certificate"} or _CREDIT_AWARD.search(head)):
             continue
         if bare or (own is not None and float(share or 0) - own >= ANOTHER_FITS) or (apart and (own is None or own < 1 - ANOTHER_FITS)):
-            return "%s, %s (%s)" % (other, re.split(r" requiring |: ", award)[0], cn) if award and names else "%s (%s)" % (other, cn)
+            named = _TRANSFER.sub(r"A.\1.-T", re.split(r" requiring |: ", award)[0]) if award and names else ""
+            return "%s%s (control number %s)" % (other, ", " + named if named else "", cn)
     return None
 
 
