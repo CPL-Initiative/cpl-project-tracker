@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 796 (Dec 30, 12:55Z)
+
+- **Sierra's change #5860 is ready for COBIx** (head `c2bbf3d502`, I read the diff line by line; both additions are in: *A+* is a word of its own, the marked precedent line comes first). Job `biv7o1rju` posts the Ready line after `test`. The helper is done (`a6b72e3fd9ff0b526`, worktree `synth` stays for a finding). It found one thing left: the exhibit search joins *vocational nursing* into one word and finds nothing for it; a change to the database function, later.
+- **The low records have a helper** (`a1c77e81f1bd5e779`, worktree `links`, branch `claude/low-records-s880`, brief `$S/briefs/low_records.md`): one branch in `assess`, one verdict file, the guard test on the 69 known wrong pages. All four places are taken: this one, round 21, round 22, program outcomes 6.
+- **#5861's Ready line** comes from job `b92sh0vtl`.
+
 ## NEWEST STATE, 795 (Dec 30, 12:46Z)
 
 - **The plan is on `main` (#5856, 12:44Z), and its first step is begun:** worktree `paths`, branch `claude/course-list-additions-1-s880` (pushed, no pull request yet): `kb/course_list.py` (`COLUMNS`, `EXTRA`, `EVIDENCE`, `additions()`, `rows()`), the empty `kb/reference/course_list_additions.csv`, its `withhold` line, and the daily dashboard builder reading its courses through it (one loop, nothing else moved).
