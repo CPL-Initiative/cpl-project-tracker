@@ -2,8 +2,9 @@ name: TypeSafe (Jev) smoke test
 
 # Verifies that the TYPESAFE_API_KEY repository secret is present and that
 # TypeSafe's System One API accepts it. The `smoke` job writes nothing and commits
-# nothing. One input has a second job: `reanalysis` files Jev's answers into the
-# findings file on main (`file-reanalysis`, at the end), in a job that holds no key.
+# nothing. Two inputs write, each in a job that holds no key: `reanalysis` files Jev's
+# answers into the findings file on main (`file-reanalysis`), and `evidence` commits a
+# credit request's scores to the branch it runs on (`file-request-evidence`, at the end).
 #
 # WHY A RUNNER: typesafe.ai is egress-blocked from the agent sandbox — the proxy
 # gateway answers 403 to CONNECT on api.typesafe.ai, docs.typesafe.ai and the
@@ -80,6 +81,11 @@ on:
       agri_limit:
         description: 'Cap the AGRI sitting to the first N identities (blank = all 404)'
         type: string
+        default: ''
+      evidence:
+        description: 'Credit requests: Jev scores the rows of CPL-AI''s strong pairs (kb/_request_evidence_scores.py). pilot asks about 60 pairs and prints a reading sheet; full asks about the rest and, on a branch, commits the scores there. All its runs together stop at $3.50.'
+        type: choice
+        options: ['', 'pilot', 'full']
         default: ''
 
 permissions:
@@ -288,3 +294,90 @@ jobs:
             git pull --rebase origin main
           done
           git push
+
+  # A credit request's evidence, scored (kb/_request_evidence_scores.py holds the question, the pilot and the $3.50 stop).
+  # Each run starts from the newest earlier run's answers and spend, so no pair is paid for twice and the stop holds over
+  # all of them. One step holds the key, and this job can write nothing.
+  request-evidence:
+    needs: smoke
+    if: inputs.evidence != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Find the newest earlier run (of this repository's own code)
+        id: earlier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=request-evidence&per_page=100" --jq '
+            [.artifacts[] | select((.expired | not) and .workflow_run.head_repository_id == .workflow_run.repository_id)]
+            | max_by(.created_at) | .workflow_run.id // empty')"
+          echo "Earlier run: ${RUN:-none}"
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+      - name: Take its answers and its spend
+        if: steps.earlier.outputs.run != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: request-evidence
+          path: kb/jev_out/request_evidence/
+          run-id: ${{ steps.earlier.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Jev scores the rows (the pilot prints its reading sheet)
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+          EVIDENCE: ${{ inputs.evidence }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 kb/_request_evidence_scores.py "--$EVIDENCE"
+      - name: Keep the answers, the spend and the sheet
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: request-evidence
+          path: kb/jev_out/request_evidence/
+          overwrite: true
+
+  # The full run's scores, committed to the branch it was dispatched on, for that branch's pull request. A run that stopped
+  # early files what it has. A push from here starts no checks, so the page's own change goes on the branch after it.
+  file-request-evidence:
+    needs: request-evidence
+    if: ${{ !cancelled() && needs.request-evidence.result != 'skipped' && inputs.evidence == 'full' && github.ref != 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: request-evidence
+          path: kb/jev_out/request_evidence/
+      - name: Write the rating files, and check them
+        run: python3 kb/_request_evidence_scores.py --file
+      - name: Commit them to the branch
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add library/adopt/evidence/ratings/
+          if git diff --cached --quiet; then
+            echo "No changes: the scores were already filed."
+            exit 0
+          fi
+          git commit -m "Request evidence: Jev's scores for CPL-AI's strong pairs (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4; do
+            git push origin "HEAD:$BRANCH" && exit 0
+            git pull --rebase origin "$BRANCH"
+          done
+          git push origin "HEAD:$BRANCH"
