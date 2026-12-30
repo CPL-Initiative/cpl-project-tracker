@@ -9,7 +9,7 @@
  "model": "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run)",
  "error": null,
  "score": {
-  "measure": "units",
+  "measure": "hours",
   "coverage": {
    "placed": 0,
    "listed": 0,
@@ -80,7 +80,7 @@
  "record": {
   "program": {
    "section_heading": "ESL Pre-Academic – Certificate of Competency",
-   "measure": "units",
+   "measure": "hours",
    "total_units": {
     "min": 345,
     "max": 350
@@ -184,7 +184,7 @@
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
+ "extracted_run": "20261230",
  "catalog_year": "2026-2027",
  "hand_filed": {
   "batch": "hand_filed_20261214_rounds",
@@ -213,7 +213,8 @@
   "closed_list": "none: the state Program Course File lists no course for this program",
   "why_below_80": "units check is unequal",
   "filed_changes": [
-   "1 bare alternative codes written as objects"
+   "1 bare alternative codes written as objects",
+   "December 30, 2026: the figures are hours, for a noncredit course carries no units."
   ]
  }
 }

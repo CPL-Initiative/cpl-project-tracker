@@ -88,6 +88,9 @@
    "before_text": "{\n \"college\": \"West Valley College\",\n \"control_number\": \"35588\",\n \"shape\": \"degree\",\n \"title\": \"Liberal Arts\",\n \"award\": \"A.A. Degree\",\n \"source_url\": \"https://www.westvalley.edu/catalog/programs/liberal-arts-associate-in-arts-degree.html\",\n \"record_shape\": 6,\n \"model\": \"claude-opus-5-5\",\n \"stop_reason\": \"max_tokens\",\n \"usage\": {\n  \"input_tokens\": 47906,\n  \"cache_creation_input_tokens\": 0,\n  \"cache_read_input_tokens\": 0,\n  \"output_tokens\": 29882\n },\n \"cost_usd\": 0.78926,\n \"ms\": 117994,\n \"seconds\": 118.7,\n \"parts\": 2,\n \"error\": \"part 1 of 2: the record ran past max_tokens\",\n \"score\": null,\n \"record\": null,\n \"extracted_run\": \"39035604333\"\n}\n"
   }
  ],
+ "changed_since": [
+  {"on": "2026-12-30", "run": "20261230", "records": ["36399", "36979", "35842", "36273", "39490", "39492", "41292", "41611", "41612", "41613", "42864", "36842", "37264", "37276", "37983"], "what": "measure from units to hours, for a noncredit course carries no units; posted again by step=reread with force=20261230"}
+ ],
  "undo": "python3 kb/_program_requirements_staged_rounds.py undo (deletes each record this batch filed and writes each replaced file back from replaced[].before_text); the rows: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261214_rounds';",
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261214_rounds';",
  "colleges": {
@@ -175,7 +178,7 @@
      "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=167",
      "outcomes": 4,
      "replaces_failed_read": false,
-     "sha256": "830935d082dbd60eb0bc40e6ac64e84bed2af1574359a2a92a2510224a3b94e4"
+     "sha256": "909a6872c3194247fad676e460a62f2f5e2a02d6982fc18ad52f3595d08221ff"
     },
     {
      "control_number": "36979",
@@ -192,7 +195,7 @@
      "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=171",
      "outcomes": 2,
      "replaces_failed_read": false,
-     "sha256": "0902a6f9b67135cb105ca4b00708472f9f271259a219dc1c359d5e0cd589d6a3"
+     "sha256": "ea9eda55118f543e362ef7a75f6891db4c1b35d8e0c8ea50d6229b8cfedb6cb0"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"City College of San Francisco\" -f only=16989,17955,22728,22731,36399,36979"
@@ -4601,7 +4604,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
      "outcomes": 1,
      "replaces_failed_read": false,
-     "sha256": "4d474d45fde175e54270990a114e20678dc874e46d32be6898e0a3a978159af7"
+     "sha256": "f72ca0dbeaf3c94c10a70fee49b257444568f09cc0431ce7619353bc986f7f5c"
     },
     {
      "control_number": "36273",
@@ -4617,7 +4620,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/noncreditesl/",
      "outcomes": 1,
      "replaces_failed_read": false,
-     "sha256": "6d30783adaf6438f4c43447bae75109de260be54f2f03d7d728b65a388dde571"
+     "sha256": "67462bf1b9ca1bdde9fe101e6931d70d42b09e75dab2bc89929ddf1943ed947d"
     },
     {
      "control_number": "36442",
@@ -4648,7 +4651,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/noncreditcourses/",
      "outcomes": 1,
      "replaces_failed_read": false,
-     "sha256": "f2c6362422ce33a76ee601abaae8002ce8890f94df87fb06c2054e563a5c60f9"
+     "sha256": "001a7a59310c02d986dddb32976c90a5e8e6682099501b9adf019093e84eba69"
     },
     {
      "control_number": "39492",
@@ -4663,7 +4666,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/noncreditcourses/",
      "outcomes": 1,
      "replaces_failed_read": false,
-     "sha256": "749c7f50755674efdf194fd0d96f272cb5ea45bbe1e26ce0c914384aee10ce39"
+     "sha256": "7e123cf53fc87f27c3846dd527330c5ef4b4e2eb6b8249925135d9520c2dde96"
     },
     {
      "control_number": "41292",
@@ -4676,7 +4679,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "af3b1ae077913f274d20da9c14a01ac0d43a8fac096b0076bee97fe2f5fd03aa"
+     "sha256": "d2e2c1ca5dfb8230de883d7c9f9d74c3fb2e3719934101ffc02f0a3a93b9f8c1"
     },
     {
      "control_number": "41611",
@@ -4691,7 +4694,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "a71b6f86fdafac4339baeff9171ddb8315d2b2e0d4a4ecdd4e01ec53f9342585"
+     "sha256": "f6b53e99a54b59283597cf0f66188c5cd466d4498557e1fbcd4e2fc5f68790c6"
     },
     {
      "control_number": "41612",
@@ -4704,7 +4707,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "a18c7ba3b6dea6822367909ad736cd4f3ad40d9e416e0778d6129c4ab9ecb549"
+     "sha256": "8f7487b38f8988e8f1b2fec2c4d0a145362180e497e8cf5bccd8fcc9d9450a10"
     },
     {
      "control_number": "41613",
@@ -4720,7 +4723,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "ea34db8a0f64974050260cb8269da5def119ff54c9dee9e7b27b34b2bedcbe6c"
+     "sha256": "5f96a49eabfa02b96d166f3d67ff42cf3bc66b15d3f36bccf7cc0d38efd8e160"
     },
     {
      "control_number": "41618",
@@ -4748,7 +4751,7 @@
      "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
      "outcomes": 0,
      "replaces_failed_read": false,
-     "sha256": "a4471a55885f319a65f1f7b62955f2ba29ac669ecb726de2ab1dffcf341a0a17"
+     "sha256": "5c55adaacbf47db194e39b41606ff5710a8443a5431f9d4aa0ad2012661c546e"
     },
     {
      "control_number": "44614",
@@ -7199,7 +7202,7 @@
      "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=229",
      "outcomes": 2,
      "replaces_failed_read": false,
-     "sha256": "6c809944e82a290bc21619ccd8c025b3a61073476937c6791d2a43aa588204d1"
+     "sha256": "4857e7af2dd7a4955d5165602fa6e14240b9a3cd6447541ed3de015d8dd14c5b"
     },
     {
      "control_number": "37264",
@@ -7217,7 +7220,7 @@
      "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=250",
      "outcomes": 3,
      "replaces_failed_read": false,
-     "sha256": "c3ea33a206b8560e429080d6ec63687a64ce4aa5e8198a56d9ed64f7d433b443"
+     "sha256": "3b65be7372caab87e26aa24674ba0228d300a0b73e747565e0dfcc5cb4bcaf81"
     },
     {
      "control_number": "37276",
@@ -7235,7 +7238,7 @@
      "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=250",
      "outcomes": 4,
      "replaces_failed_read": false,
-     "sha256": "e0cd4259acfc3d162c8707136ad6b6fc598ff63b1e260cfed4ebf710b0b0bd41"
+     "sha256": "694f3a61aaeb65963757e3e746e8432ea17250761254a794234d19cdcfadfda1"
     },
     {
      "control_number": "37833",
@@ -7286,7 +7289,7 @@
      "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=232",
      "outcomes": 2,
      "replaces_failed_read": false,
-     "sha256": "e3cafa15dcc04cadee61c374b84ae0483337ae7d98a8dc5ef84d965f67b7e11d"
+     "sha256": "80985903a3a568b28b78346ddb211571c28f26168728dc510e18d1c7a00d2e62"
     },
     {
      "control_number": "38617",
