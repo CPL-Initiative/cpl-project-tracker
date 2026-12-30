@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 644 (Dec 30, 01:07Z)
+
+- **COBIx: No blockers on #5822** (the search's indexes, `46e2d6cc6c`, comment 8205660156): record the `pg_indexes` definitions in the apply's receipt. **And on #5817** (the 59 wrong records, `e83d43a1e71f9851adf67e8a8b2ead0ff7be1071`, comment 8205660343). #5822 merges on a green `test`; #5817 is a draft until I have read samples and its helper has reported.
+
 ## NEWEST STATE, 643 (Dec 30, 01:06Z)
 
 - **COBIx: No blockers on #5808** (round 15, `fc37edf4b6`, comment 8205585477, 01:04Z); it merges on a green `test`. Its load waits with round 13's for the refresh's mend. An idea of COBIx's for later: treat Cal-GETC and IGETC certificate records the same way at every college (Irvine Valley 44990, Cerritos 45455, Allan Hancock 45033).
