@@ -1,0 +1,421 @@
+{
+ "college": "Hartnell College",
+ "control_number": "12331",
+ "shape": "degree",
+ "title": "Agriculture Production",
+ "award": "A.S. Degree",
+ "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/requirements-ipyf8",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 19,
+   "listed": 19,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "ABT160",
+    "ABT41",
+    "ABT81",
+    "ABT82",
+    "ABT93",
+    "ABT94",
+    "ABT96",
+    "ABT97",
+    "ABT98",
+    "MFGT75"
+   ],
+   "flagged": [
+    "ABT160",
+    "ABT41",
+    "ABT81",
+    "ABT82",
+    "ABT93",
+    "ABT94",
+    "ABT96",
+    "ABT97",
+    "ABT98",
+    "MFGT75"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    47.0,
+    58.0
+   ],
+   "stated": [
+    60.0,
+    60.0
+   ],
+   "against": "degree",
+   "ge": [
+    23.0,
+    23.0
+   ],
+   "why": [],
+   "fill": [
+    2.0,
+    13.0
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Agriculture With an Area of Emphasis - AS.AGRI, Area of Emphasis: Agricultural Production",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Local GE",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 23,
+    "max": 23
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Describe and employ current growing practices in the area of desired study.",
+    "Distinguish and propose inputs and controls needed to produce a consistently healthy crop in an area of study.",
+    "Recognize and evaluate how agriculture is in a progressively changing flux of knowledge and innovation.",
+    "Relate why sustainable agriculture is the cornerstone of future growing trends."
+   ],
+   "careers": [
+    "farm management",
+    "harvest operations",
+    "agricultural research"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Major Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 13,
+     "max": 21
+    },
+    "courses": [
+     {
+      "code": "ABT58",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT90",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT92",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT99",
+      "units": 1,
+      "units_max": 8,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT57",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS43",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "BUS50",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Area of Emphasis: Agricultural Production: Complete ALL of the following Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "ABT110",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Area of Emphasis: Agricultural Production: Complete at least 2 of the following courses",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ABT95",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT96",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ABT97",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ABT98",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Area of Emphasis: Agricultural Production: Complete at least 2 of the following courses",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ABT41",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ABT83",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT80",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT81",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ABT82",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ABT93",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ABT94",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ABT101",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT102",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT103",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT104",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT105",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT130",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ABT160",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MFGT70",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MFGT71",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "MFGT75",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog prints one A.S. degree in agriculture, 'Agriculture With an Area of Emphasis', with six areas of emphasis. This program is one of them, 'Agricultural Production': the degree's required major courses and that area's three lists. The whole degree, with all six areas, is on file under 11803, Agriculture Business with an Area of Emphasis.",
+   "The page prints 13 to 21 units for the required major courses and 11 to 14 for this area. Its one total of major units, 88.5 to 105, adds the six areas together, so no total is recorded for the major.",
+   "ABT41, ABT82, ABT160 and MFGT75 print as codes alone, without a title or units.",
+   "'Total Required Credits' is 60, with the college's Local GE pattern. The page prints no units for it; the catalog's page of the pattern asks for 23 in its seven areas (https://hartnell.catalog.prod.coursedog.com/generaleducation/local). Electives fill the degree when the major and general education come to fewer than 60 units.",
+   "The page adds: 'ABT 41 and ABT 83 are recommended.'"
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_14",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/requirements-ipyf8",
+  "retrieved": "2026-12-29 14:24-14:35 PT",
+  "match_confidence": 90,
+  "match_why": "the same award (A.S.); the catalog prints the program as the Agricultural Production area of its agriculture degree",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-14-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "feb46022267c055a275e99b01c21789c1ac48627024444ef5e8b737e82cc7fa9",
+  "parser_notes": [
+   "4 lists, 25 course rows, the degree page's Requirements and General tabs, one area of emphasis of six"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (27 listed)"
+ }
+}

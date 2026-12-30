@@ -1,0 +1,27 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Santa Ana College, the fourth read: the 2026-27 catalog as one PDF (506 pages), each page printed whole and unfolded. It is a second witness for the eight programs the online catalog does not name, and its course section prints each subject's name beside its code, which the online Cal-GETC list (44846) leaves out. The same file's pages 1 to 406 were read on 2026-11-22 (santa_ana_credit_courses_1.json). A page that holds an address or a list of staff is left out. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Santa Ana College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pdf_page_cap": 520,
+ "pdf_span": [
+  1,
+  506
+ ],
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf",
+   "why": "the 2026-27 catalog, whole: its programs and its course section"
+  }
+ ]
+}

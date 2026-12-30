@@ -1,0 +1,96 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Laney College's 17 active programs with no catalog record, the third read of its 2026-2027 curriQunet catalog (catalog 10434). The second read (run 52629349792) named the programs of all 64 departments, and none of the 17 is there. This read opens the pages of the section on transfer, for a Cal-GETC certificate (45097). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Laney College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://lan.curriqunet.com/Catalog/_getNavigation?id=10434&parentId=44573",
+   "why": "Transfer Information: its eight pages, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44574",
+   "why": "Transfer Information: a number beside its list, the pages on the general education patterns (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44575",
+   "why": "Transfer Information: a number beside its list, the pages on the general education patterns (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44576",
+   "why": "Transfer Information: a number beside its list, the pages on the general education patterns (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44577",
+   "why": "Transfer Information: a number beside its list, the pages on the general education patterns (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44578",
+   "why": "Transfer Information: a number beside its list, the pages on the general education patterns (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44579",
+   "why": "Transfer Information: a number beside its list, the pages on the general education patterns (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44580",
+   "why": "Transfer Information: a number beside its list, the pages on the general education patterns (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44581",
+   "why": "Transfer Information: a number beside its list, the pages on the general education patterns (45097)",
+   "cq_view": true,
+   "cq_catalog": 10434
+  }
+ ]
+}
