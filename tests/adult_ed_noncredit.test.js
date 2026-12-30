@@ -283,7 +283,12 @@ t("an Approved COCI noncredit program is listed and its page row joins it (Mt. S
     const route = new Function("sec", "esc", body[0].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&") + "; return routeBlock;")((t, h) => t + "|" + h, (x) => String(x));
     const emt = route({ name: "EMT certification" }, "Chino Valley Adult School");
     assert.ok(emt.includes('href="../../index.html#cpl-pathways/credential/EMT%20certification/class/Chino%20Valley%20Adult%20School"'), emt);
-    for (const f of core.fams.filter((x) => /not named|no single/i.test(x.name))) assert.strictEqual(route(f, "Any School"), "", f.name + " has a link to a page it does not have");
+    for (const f of core.fams.filter((x) => /not named|no single/i.test(x.name))) {
+      const h = route(f, "Any School");
+      assert.ok(!/cpl-pathways\/credential\//.test(h), f.name + " has a link to a page it does not have");
+      assert.ok(h.includes('href="../../index.html#cpl-pathways/schools/Any%20School"'), f.name + " leaves the school's own page out: " + h);
+    }
+    assert.ok(emt.includes('href="../../index.html#cpl-pathways/schools/Chino%20Valley%20Adult%20School"'), emt);
     assert.strictEqual((src.match(/routeBlock\(f,(?:sc\.name|p\[0\])\)\+adoptBlock/g) || []).length, 2, "a school's panel and a program's panel each lead to the route");
     console.log("ok  a school's program leads to its own route to a degree; the groups that name no certification do not");
     pass++;

@@ -494,6 +494,16 @@ async function seedClasses(page, theme) {
   await page.waitForTimeout(400);
 }
 
+/* The adult schools and noncredit programs, and one school's own page (cpl_pathways_school.js), from the site's own files. */
+const CPLPW_SCHOOLS = "cpl-pathways/schools", CPLPW_SCHOOL = CPLPW_SCHOOLS + "/Grossmont%20Adult%20School";
+async function seedSchool(page, theme, hash) {
+  await cplpwAt(page, hash);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, hash === CPLPW_SCHOOLS ? ".cplpsc-list li" : ".cplpsc .cplpcr-t");
+  await closeGreeting(page);
+  await page.waitForTimeout(400);
+}
+
 /* A course beside its program's page, Get credit below it, and the list to take along (cpl_pathways_course.js,
    cpl_pathways_list.js), each at its own address on the Cerritos record. The sweep reads no table, so the course's outcomes
    and the colleges on its shared ID are answered here, in the live reads' shape. ticked: the word that opens the part from
@@ -5495,6 +5505,30 @@ module.exports = {
     routes: [{ hash: cplpwCollege("Cerritos College", "record/42158/career/public"), name: "way-career-dark" }],
     widths: [390, 1440],
     seed: (page) => seedWay(page, "dark", "career"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-schools": {
+    file: "index.html",
+    title: "CPL Pathways: the adult schools and noncredit programs",
+    routes: [{ hash: CPLPW_SCHOOLS, name: "schools" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedSchool(page, "light", CPLPW_SCHOOLS),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-school": {
+    file: "index.html",
+    title: "CPL Pathways: one school's classes and where they lead",
+    routes: [{ hash: CPLPW_SCHOOL, name: "school" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedSchool(page, "light", CPLPW_SCHOOL),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-school-dark": {
+    file: "index.html",
+    title: "CPL Pathways: one school's classes and where they lead, dark",
+    routes: [{ hash: CPLPW_SCHOOL, name: "school-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedSchool(page, "dark", CPLPW_SCHOOL),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-classes": {

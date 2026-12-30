@@ -84,6 +84,56 @@ const CLASSES = { regions: ["Inland Empire/Desert", "Los Angeles"], colleges: { 
   check("(f) where that file does not load, the pathway stands without the stop", names(p).length > 0 && names(p).indexOf("Before college") < 0 && !/\/before/.test(p.w.location.hash) && !p.errors.length, [names(p), p.w.location.hash, p.errors]);
 
   let bad = 0;
+  // ── (h) a school's own page ── every class it teaches once, with where it leads; its consortium's college before a richer one
+  p = await V.open(); p.w.eval(require("fs").readFileSync("cpl_pathways_credential.js", "utf8"));
+  if (!p.w.CPL_PATHWAYS_SCHOOL) p.w.eval(require("fs").readFileSync("cpl_pathways_school.js", "utf8"));
+  const SW = p.w, T = { rows: {
+      "AWS Welder": { programs: [{ adult: true, school: "Norco Adult School", name: "AE: Welding", region: "Inland Empire", county: "Riverside", joint: "River Consortium" }] },
+      "Forklift operator": { programs: [{ adult: true, school: "Norco Adult School", name: "Forklift", region: "Inland Empire", county: "Riverside", joint: "River Consortium" }] } },
+    asks: [{ t: "Forklift operator", ask: { credential: "Forklift operator", issuer: "" } }],
+    rest: [{ programs: [{ adult: true, school: "Norco Adult School", name: "Keyboarding", region: "Inland Empire", county: "Riverside", joint: "River Consortium" }, { adult: false, school: "Cabrillo College", name: "Sewing", region: "Bay Area" }] }],
+    region: (c) => ({ "Norco College": "Inland Empire", "Chaffey College": "Inland Empire" })[c] || "Bay Area", joint: (c) => c === "Norco College" ? "River Consortium" : "" };
+  const DATA = { colleges: [["Norco College"], ["Chaffey College"], ["Foothill College"]], credentials: [{ t: "AWS Welder", a: [[2, 20, []], [1, 9, []], [0, 3, []]] }] };
+  const went = [], sctx = (site) => ({ site, rows: T, data: DATA, trail: [], tools: null, collegeName: (k) => DATA.colleges[k][0], seat() {}, go: (to) => went.push(to), request: (c) => went.push(["request", c.t]), again() {} });
+  await SW.CPL_PATHWAYS_SCHOOL.load();
+  let page = SW.CPL_PATHWAYS_SCHOOL.draw(sctx("Norco Adult School"));
+  const tables = [...page.querySelectorAll("table")].map((t) => [t.caption.textContent, [...t.tBodies[0].rows].map((r) => [...r.cells].map(txt).join(" / "))]);
+  check("⭐ (h) a class that leads to credit names its certification and its own consortium's college, not the one with more units", tables[0][1].join() === "Welding / AWS Welder / Up to 3 units at Norco CollegeSame consortium", tables[0]);
+  check("(h) a certification with no credit yet offers Request, and a class of neither still stands", tables[1][1].join() === "Forklift operator / Forklift / Request" && tables[3][1].join() === "Keyboarding", tables);
+  check("(h) the colleges close to the school, its consortium's first, and none from elsewhere", tables[2][1].map((r) => r.split(" / ")[0]).join() === "Norco College,Chaffey College", tables[2]);
+  [...page.querySelectorAll("button")].forEach((b) => { if (/^(AWS Welder|Request)$/.test(b.textContent)) b.click(); });
+  check("(h) the certification opens the route from this school, and Request the request", JSON.stringify(went) === JSON.stringify([{ college: "", cred: "AWS Welder", school: "Norco Adult School" }, ["request", "Forklift operator"]]), went);
+  page = SW.CPL_PATHWAYS_SCHOOL.draw(sctx("Cabrillo"));
+  check("(h) the Adult Ed page's short name for a college finds its page", /Sewing/.test(txt(page)), txt(page));
+  page = SW.CPL_PATHWAYS_SCHOOL.draw(sctx("Nowhere School"));
+  check("(h) a name no school has says so", /No school by this name/.test(txt(page)), txt(page));
+  page = SW.CPL_PATHWAYS_SCHOOL.draw(sctx(""));
+  const q = page.querySelector("input[type=search]"); q.value = "riverside"; q.dispatchEvent(new SW.Event("input"));
+  check("(h) the list of schools narrows by county", [...page.querySelectorAll(".cplpsc-list button")].map(txt).join() === "Norco Adult School" && txt(page.querySelector("[role=status]")) === "1 school", txt(page));
+
+  // ── (i) its address ── read as a visit starts, written as the reader moves, and a search finds the school
+  const CORE = { fams: [{ id: "1", name: "Welding certification", builders: [], progs: [["Norco Adult School", "Welding", "Riverside", "Inland Empire", "River Consortium", null, null, "", "", "", "", "", "", "", "", "ae"]] }], regionColleges: {}, noncredit: { colleges: {} } };
+  p = await V.open({ hash: "#cpl-pathways/schools", taught: CORE, classes: CLASSES }); await p.settle();
+  check("(i) /schools opens the list of schools", /Adult schools and noncredit programs/.test(txt(p.root)) && !!p.root.querySelector(".cplpsc-list"), txt(p.root).slice(0, 300));
+  await click(p, [...p.root.querySelectorAll(".cplpsc-list button")].find((b) => txt(b) === "Norco Adult School"));
+  check("⭐ (i) a school's name opens its page at its own address", p.w.location.hash === "#cpl-pathways/schools/Norco%20Adult%20School" && p.trail() === "CPL Pathways / Schools / Norco Adult School", [p.w.location.hash, p.trail()]);
+  p = await V.open({ hash: "#cpl-pathways/schools/Norco%20Adult%20School", taught: CORE, classes: CLASSES }); await p.settle();
+  check("(i) and the address opens it again", /Welding/.test(txt(p.root.querySelector(".cplpsc"))), txt(p.root).slice(0, 300));
+
+  // ── (j) the nearest is measured ── a San Diego class once named a college in Lemoore while two in Los Angeles gave the same credit
+  const REAL = JSON.parse(require("fs").readFileSync("library/adult-ed-cpl-starting-points/classes_by_credential.json", "utf8"));
+  const CNA = "Certified Nurse Assistant (CNA)", three = [["Lemoore College"], ["Los Angeles Pierce College"], ["Los Angeles Mission College"]];
+  p = await V.open({ classes: REAL }); p.w.eval(require("fs").readFileSync("cpl_pathways_credential.js", "utf8"));
+  if (!p.w.CPL_PATHWAYS_SCHOOL) p.w.eval(require("fs").readFileSync("cpl_pathways_school.js", "utf8"));
+  const SC = p.w.CPL_PATHWAYS_SCHOOL; await SC.load();
+  const G = { rows: { [CNA]: { programs: [{ adult: true, school: "Grossmont Adult School", name: "CNA", region: "San Diego/Imperial", county: "San Diego" }] } }, asks: [], rest: [], region: (c) => (/Los Angeles/.test(c) ? "Los Angeles" : "Central Valley/Mother Lode"), joint: () => "" };
+  page = SC.draw(Object.assign(sctx("Grossmont Adult School"), { rows: G, data: { colleges: three, credentials: [{ t: CNA, a: [[0, 6, []], [1, 3, []], [2, 3, []]] }] }, collegeName: (k) => three[k][0] }));
+  check("⭐ (j) the closest college is the nearest one, not the one with more units", /Los Angeles (Pierce|Mission) College/.test(txt(page.querySelector("tbody tr"))) && !/Lemoore/.test(txt(page.querySelector("tbody tr"))), txt(page).slice(0, 300));
+  check("(j) every school in the index has a place to measure from", REAL.schools.every((x) => (REAL.points || {})[x[0]]), REAL.schools.filter((x) => !(REAL.points || {})[x[0]]).map((x) => x[0]));
+  const far = SC.near(CNA, "Palo Verde College"), chaffey = SC.near("Emergency Medical Technician", "Chaffey College");
+  check("(j) a class across the region is not nearby: Palo Verde lists none from the Inland Empire's cities", far && !far.here.some((x) => /Chino|Corona|Riverside|San Bernardino|Fontana/.test(x.school)), far && far.here.map((x) => x.school));
+  check("(j) and Chaffey still lists Chino Valley's EMT class", chaffey.here.some((x) => x.school === "Chino Valley Adult School"), chaffey.here.map((x) => x.school));
+
   results.forEach(([n, ok, why]) => { if (!ok) bad++; console.log((ok ? "PASS " : "FAIL ") + n + (ok || why === undefined ? "" : "  <- " + JSON.stringify(why).slice(0, 420))); });
   console.log(`\n${results.length - bad}/${results.length} checks passed`);
   process.exit(bad ? 1 : 0);

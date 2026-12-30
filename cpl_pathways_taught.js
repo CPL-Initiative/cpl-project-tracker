@@ -189,7 +189,7 @@
   function of(D) {
     if (!core || !D) return null;
     if (made && made.D === D) return made;
-    var full = {}, regions = {}, rows = {}, known = {}, exhibits = {}, asks = [], rest = [], ties = join(D.credentials, core.fams), schools = (core.noncredit || {}).colleges || {};
+    var full = {}, regions = {}, joints = {}, rows = {}, known = {}, exhibits = {}, asks = [], rest = [], ties = join(D.credentials, core.fams), schools = (core.noncredit || {}).colleges || {};
     function college(n) { return full[collegeKey(n)] || n; }
     function tally(w) { w.adult = w.programs.filter(function (p) { return p.adult; }).length; w.nc = w.programs.length - w.adult; return w; }
     function at(t) { return rows[t] || (rows[t] = { programs: [], groups: [], noncredit: [], had: {} }); }
@@ -213,8 +213,9 @@
     core.fams.forEach(function (f) {
       var tied = ties[f.id], programs = (f.progs || []).map(function (p) {
         var adult = p[15] !== "nc";
-        return { adult: adult, school: adult ? p[0] : college(p[0]), name: p[1] || "", region: p[3] === "Other" && p[2] ? p[2] + " County" : p[3] || "" };
+        return { adult: adult, school: adult ? p[0] : college(p[0]), name: p[1] || "", region: p[3] === "Other" && p[2] ? p[2] + " County" : p[3] || "", county: p[2] || "", joint: p[4] || "" };
       });
+      programs.forEach(function (p) { if (!p.adult && p.joint) joints[p.school] = p.joint; });
       if (!tied.length) {
         // A college's exhibit the list does not hold is still being reviewed. A group that names no single certification, or
         // that a college already gives credit for under a title the join could not tie, is no request.
@@ -239,7 +240,7 @@
       return f ? opensAt(name, ties[f.id], n, asks.some(function (c) { return c.t === name; })) : null;
     }
     ensureCss();
-    return (made = { D: D, rows: rows, asks: asks, rest: rest, page: page, region: function (c) { return regions[collegeKey(c)] || ""; },
+    return (made = { D: D, rows: rows, asks: asks, rest: rest, page: page, region: function (c) { return regions[collegeKey(c)] || ""; }, joint: function (c) { return joints[c] || ""; },
       label: label, sum: sum, passes: passes, cell: cell, under: under, panel: panel, request: request, foot: foot });
   }
   /* A certification no college gives credit for: its row, and what a request for it names. The Credential Catalog's own
