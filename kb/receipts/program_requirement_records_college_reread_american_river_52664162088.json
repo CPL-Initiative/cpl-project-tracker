@@ -1,0 +1,669 @@
+{
+ "college": "American River College",
+ "reread_run": "52664162088",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52632011143",
+ "at": "2026-12-30T02:37:11Z",
+ "posted": 4,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 4,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "04555",
+  "12189",
+  "31052",
+  "41563"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 4,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'American River College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52632011143;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.A. Degree",
+   "checks": {
+    "listed": 24,
+    "placed": 24,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Degree Requirements",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "ECE 300",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 312",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "PSYC 372",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 314",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 320",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 321",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 325",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 326",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 331",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 404",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 415",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NUTRI 320",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 430",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "A minimum of 3 units from the following",
+      "rule": "choose_units",
+      "stated": {
+       "max": 3,
+       "min": 3
+      },
+      "courses": [
+       {
+        "code": "ECE 330",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 342",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 343",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 350",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "ENGED 324",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 361",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 363",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "HEED 311",
+        "units": 1.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 420",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 422",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 424",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 3,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "teacher"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+      "design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information, and knowledge of culturally diverse child rearing practices.",
+      "incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their childrenâ€™s development and learning.",
+      "assess children's learning through observation, documentation, and interpretation, using results to guide curriculum and teaching strategies.",
+      "recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that supports foundational skills and concepts in language, math, science, art, and social relationships.",
+      "demonstrate practices that maintain standards of health, nutrition, and safety in early childhood settings.",
+      "apply ethical standards of behavior accepted by the profession of early childhood education."
+     ],
+     "ge_pattern": "Local General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+     "total_units": {
+      "max": 38,
+      "min": 38
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "A.A. in Early Childhood Education",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": true
+    }
+   },
+   "measure": "units",
+   "total_max": 38,
+   "total_min": 38,
+   "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=501",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39047245752,
+   "program_title": "Early Childhood Education",
+   "control_number": "04555"
+  },
+  {
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "checks": {
+    "listed": 11,
+    "placed": 11,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Certificate Requirements",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "ECE 300",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 312",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "PSYC 372",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 314",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 320",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 321",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 326",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 331",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 415",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NUTRI 320",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 430",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "teacher"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": 16,
+      "min": 16
+     },
+     "outcomes": [
+      "confirm child development principles in creating environments that are healthy, respectful, supportive, and challenging for all children, from infancy through adolescence.",
+      "design early childhood programs that build respectful, reciprocal family relationships with the intention of involving families in their childrenâ€™s development and learning.",
+      "utilize systematic child assessment strategies in order to guide decisions about curriculum and teaching strategies.",
+      "evaluate and implement curriculum and teaching plans, as evidenced through documentation, that support foundational skills and concepts in language, math, science, art, and social relationships.",
+      "demonstrate practices in maintaining health/safety standards and preventing infectious disease in group-care settings.",
+      "analyze principles of culturally relevant and anti-biased education in developing and analyzing early childhood curriculum and environments that respond to and respect diverse cultures and individual needs of children.",
+      "develop a continuing professional growth plan and advocate for public policy that supports children, families and the profession of early childhood education."
+     ],
+     "ge_pattern": "ARC General Education",
+     "total_units": {
+      "max": 45,
+      "min": 45
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Teacher Certificate",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 45,
+   "total_min": 45,
+   "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=505",
+   "catalog_year": "2026-2027",
+   "extracted_run": 43693265189,
+   "program_title": "Teacher",
+   "control_number": "12189"
+  },
+  {
+   "award": "A.S. T Degree",
+   "checks": {
+    "listed": 10,
+    "placed": 10,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Degree Requirements",
+      "rule": "all",
+      "stated": {
+       "max": 26,
+       "min": 26
+      },
+      "courses": [
+       {
+        "code": "ECE 300",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 312",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "PSYC 372",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 314",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 320",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 321",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 326",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 415",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NUTRI 320",
+          "units": 3,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 430",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "teaching",
+      "Child Development Specialist",
+      "Program Directors",
+      "Child Life Specialists"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+      "design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices.",
+      "incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their childrenâ€™s development and learning.",
+      "assess children's learning through observation, documentation, and interpretation, using results to guide curriculum and teaching strategies.",
+      "recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that support foundational skills and concepts in language, math, science, art, and social relationships.",
+      "demonstrate practices that maintain standards of health, nutrition, and safety in group care early childhood settings.",
+      "apply ethical standards of behavior accepted by the profession of early childhood education."
+     ],
+     "ge_pattern": "Cal-GETC",
+     "total_units": {
+      "max": 26,
+      "min": 26
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "A.S.-T. in Early Childhood Education for Transfer",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 26,
+   "total_min": 26,
+   "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=500",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39047245752,
+   "program_title": "Early Childhood Education",
+   "control_number": "31052"
+  },
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "listed": 5,
+    "placed": 5,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Certificate Requirements",
+      "rule": "all",
+      "stated": {
+       "max": 21,
+       "min": 21
+      },
+      "courses": [
+       {
+        "code": "ECE 300",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ECE 312",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESL 315",
+        "units": 6,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESL 325",
+        "units": 6,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESLL 320",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "early childhood education profession"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "write formal academic essays as well as apply techniques of written communication, sentence structure, word usage, punctuation, and spelling.",
+      "employ reading strategies, such as summarizing, paraphrasing, and quoting and integrating outside sources into writing.",
+      "analyze written communication and compose and organize paragraphs into effective documents.",
+      "convey intended meaning, including accuracy in sound production, syllabification, and intonation.",
+      "formulate and use a variety of interactive strategies effectively such as clarification, polite interruption, and agreement/disagreement strategies.",
+      "participate in in-depth discussions effectively, take clear notes, and give oral presentations in a business/work environment.",
+      "discuss the history of early childhood education, evolution of professional practices and ethics, educational principles that support child development from birth through the school-age years.",
+      "execute the teaching practices based on observation, documentation, and interpretation of childrenâ€™s behavior.",
+      "discuss the growth and development of children from the prenatal stage through adolescence. For each stage of development, describe the physical, cognitive, linguistic, social-moral, and emotional aspects of development.",
+      "apply research methods and utilize data collection approaches as applied to early childhood education.",
+      "explain the influences of culture, family, and the interaction of maturational and environmental factors in early childhood education.",
+      "exhibit foundation knowledge for early child care and education, teaching, and parenting."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 21,
+      "min": 21
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Guided Pathways Milestone Certificate for Multilingual Speakers: Pathway to Early Childhood Education Certificate",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 21,
+   "total_min": 21,
+   "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=564",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39047245752,
+   "program_title": "Guided Pathways Milestone for Multilingual Speakers: Pathway to Early Childhood Education",
+   "control_number": "41563"
+  }
+ ]
+}

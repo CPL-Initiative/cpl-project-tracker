@@ -1,8 +1,8 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 21e5347a53b3 (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit 7f8e95bcae37 (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
-All colleges: 20521 records, 16908 agree, 182 disagree (127 of them pass on the committed files), 3431 cannot tell (237 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
+All colleges: 20555 records, 16940 agree, 182 disagree (127 of them pass on the committed files), 3433 cannot tell (235 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
 
 The heading check (a heading that names another award type and some of the program's title) would fail 97 records that pass on the committed files (passes_live), 31 of them a transfer degree and a local degree crossed. It is in no pass rule.
 
