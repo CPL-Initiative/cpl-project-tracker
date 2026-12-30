@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 339,
+    "rows": 340,
     "frees": 18672,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -347,7 +347,7 @@
         "frees": 1
       },
       "programs_page_unread": {
-        "rows": 3,
+        "rows": 4,
         "frees": 3
       },
       "wrong_live_row": {
@@ -7929,7 +7929,8 @@
       ],
       "from": "S880, round s880t (kb/reference/programs/catalog_check_round_s880t_2026-12-30.json)",
       "found_on": "2026-12-30",
-      "recheck_on": "2027-01-06"
+      "recheck_on": "2027-01-06",
+      "recheck_note": "S880, 2026-12-30: the loader reads the record's own heading now (own_section in kb/_program_confidence_bar.py), and lets both in. 15183's record is filed in batch hand_filed_20261230_held_3, and 22006 keeps the file an earlier read made. Both are ready to load with only=15183,22006. This row leaves once both are live with their receipt."
     },
     {
       "area": "programs",
@@ -8962,7 +8963,8 @@
       ],
       "from": "S880, round s880p (kb/reference/programs/catalog_check_round_s880p_2026-12-29.json)",
       "found_on": "2026-12-29",
-      "recheck_on": "2027-01-05"
+      "recheck_on": "2027-01-05",
+      "recheck_note": "S880, 2026-12-30: the loader tells the tab AS.RCP from its namesake's now (namesakes_have_their_own in kb/_program_requirements_college.py), because 44537 has another award and a record from a tab of its own. 31590's record is filed in batch hand_filed_20261230_held_3, ready to load with only=31590. This row leaves once the load's receipt is on main."
     },
     {
       "area": "programs",
@@ -9970,6 +9972,34 @@
       ],
       "from": "S880, 2026-12-29 (the missing-records round of Santa Barbara, Orange Coast, Saddleback and College of the Desert)",
       "key": "hunt-programs-desert-contents-page-robots-s880"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-cosumnes-river-live-catalog-edition-s880",
+      "key": "hunt-programs-cosumnes-river-live-catalog-edition-s880",
+      "kind": "programs_page_unread",
+      "college": "Cosumnes River College",
+      "pillar": "Collect",
+      "source": "kb/hand_filed_catalogs/cosumnes_river.json (the 2026-2027 catalog PDF, downloaded by hand on 2026-10-17), read in page read 52696876345 with plan kb/college_reads/cosumnes_river_missing_programs_s880.json; the eight records are in batch hand_filed_20261230_missing_19",
+      "reason": "The eight records that round s880u filed for Cosumnes River College on December 30, 2026 rest on one copy of the college's 2026-2027 catalog: the PDF the CPL curator downloaded in a browser on October 17, 2026. As of December 30 the college's other 217 records cite the same PDF. The college's host answers COBI's page reader with 404, so the round read that copy and did not open the live catalog. Nothing on file says whether the college has published a newer edition or an addendum since October 17. The records stay as they are until the live catalog is opened. A person can open it in a browser, as the CPL curator did; the reader does not go around the 404.",
+      "examples": [
+        "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf (404 for the page reader since October 8, 2026; a browser opened it on October 17)",
+        "14419 Kinesiology, A.A. Degree: read from PDF pages 443 and 444 of that copy"
+      ],
+      "found_on": "2026-12-30",
+      "recheck_on": "2027-01-15",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 0,
+        "what": "programs: none waits, and the recheck says whether the college's records rest on its current catalog"
+      },
+      "leaves_when": "The college's live catalog has been opened and its edition is named.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "from": "S880, round s880u (kb/reference/programs/catalog_check_round_s880u_2026-12-30.json) and the review of its pull request, 5853"
     },
     {
       "area": "programs",

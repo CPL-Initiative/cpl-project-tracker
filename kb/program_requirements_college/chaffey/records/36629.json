@@ -1,0 +1,1130 @@
+{
+ "college": "Chaffey College",
+ "control_number": "36629",
+ "shape": "degree",
+ "title": "Physical Education",
+ "award": "A.A. Degree",
+ "source_url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19148",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 136,
+   "listed": 136,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "KINLEC3"
+   ],
+   "flagged": [
+    "KINLEC3"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    19.0
+   ],
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Physical Education - A.A. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 19
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Define the many health related and skill related fitness components in an exercise program that will be geared toward specific fitness goals like weight control, cardiovascular endurance, muscular development, and/or sport specific movements.",
+    "Utilize components of the wellness model, self management skills and the different factors that will assist in behavior modification.",
+    "Effectively communicate in a variety of competitive and noncompetitive environments.",
+    "Demonstrate knowledge of rules, strategies, techniques, and etiquette of various activities to promote lifelong fitness.",
+    "Identify risk factors of communicable and hypokinetic diseases and design appropriate nutritional plans for various degrees of activity and weight control."
+   ],
+   "careers": [
+    "physical activity specialists"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "KINLEC 15",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINLEC 18",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required Core, Group 1",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Choose one group",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL 1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOL 20",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required Core, Group 2",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Choose one group",
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "BIOL 424",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 424L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Six units from the following",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "BIOL 22",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHEM 10",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINLEC 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINLEC 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINLEC 11",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINLEC 16",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINLEC 17",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINLEC 24",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINLEC 32",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NF 5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Three units from the following",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "KINACT 1",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 2",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 3A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 5A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 6",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 9",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 16",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 17",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 20",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 22",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 23",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 24",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 25",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 26",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 28A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 28B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 29A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 29B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 29C",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 31",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 32A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 32B",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINACT 35",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 1A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 1B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 1C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 1D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 2A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 2B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 2C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 2D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 3A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 3B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 3C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 3D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 5A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 5B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 5C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 5D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 6A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 6B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 6C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 6D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 7A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 7B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 7C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 7D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 8A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 8B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 8C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 8D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 9A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 9B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 9C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 9D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 11A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 11B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 11C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 11D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 14A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 14B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 14C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 14D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 15A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 15B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 15C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 15D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 16",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 17",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 18",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 19",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 26A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 26B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 26C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 26D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 27A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 27B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 27C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 27D",
+        "units": 2,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 41I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 42I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 44I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 45I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 47I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 48I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 49I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 51I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 54I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 55I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 56AI",
+      "units": 1.75,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 56BI",
+      "units": 1.75,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 57AI",
+      "units": 1.75,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 57BI",
+      "units": 1.75,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 59I",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 60A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 60B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 60C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 61A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 61B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 61C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 62A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 62B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 62C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 63A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 63B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 63C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 64A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 64B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 64C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 65A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 65B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 65C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 66A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 66B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 66C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 67A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 67B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 67C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "KINTM 69A",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "KINTM 69B",
+        "units": 1,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "KINTM 69C",
+        "units": 1.5,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The entry prints 10 units for the Required Core: the two courses it names (6) and one of the two groups (4).",
+   "It prints 22 team courses with their letters together and one range of units, as in 'KINTM 1ABCD', 0.50 - 2.00. Each letter is a course of its own, half a unit more than the one before it, so the row holds the first letter's course and the others stand beside it as its alternatives. The state's list gives each letter the same units.",
+   "The catalog's addendum says these requirements were updated on September 9, 2026.",
+   "The career is the description's own words: courses 'prepare students to be physical activity specialists who pursue careers in fitness, health, education, and recreation centers'. The entry has no list of careers."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_20",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19148",
+  "retrieved": "2026-12-30 07:44 to 07:51 UTC",
+  "match_confidence": 98,
+  "match_why": "the entry prints the state's title, award and control number, and every course the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-20-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52701726448, 52705453688, 52707192181",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "2edb86f7343d7c0b5b202bf2f63469c43fb49e3f3cff3b7af8da1168cd8f08f4",
+  "parser_notes": [
+   "5 lists, 80 printed rows, 22 of them with several letters, 5 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (136 listed)"
+ }
+}

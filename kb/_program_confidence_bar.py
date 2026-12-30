@@ -221,6 +221,7 @@ INVENTORY_ONLY_ROUND = os.path.join(HERE, "reference", "programs", "inventory_on
 #   s880s  Copper Mountain, Grossmont and Mendocino (11 each), Solano and Yuba (10 each)
 #   s880t  MiraCosta, Feather River, East Los Angeles, Crafton Hills and College of the Sequoias (10 each)
 #   s880u  Cosumnes River, Long Beach City, Mission, Norco and San Diego Miramar (9 each)
+#   s880v  Chaffey (10), Lake Tahoe and Lassen (8 each), Coastline, Bakersfield and Berkeley City (7 each)
 #   s880w  Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced and Porterville (7 each)
 ROUND_NAME = re.compile(r"^catalog_check_round_(s\d+[a-z]?)_(20\d\d-\d\d-\d\d)\.json$")
 
@@ -639,17 +640,36 @@ def read_elsewhere(filed: dict | None, src: dict | None) -> bool:
     return bool(own and named and own != named)
 
 
+# A heading can print the award ahead of the title: "Certificate of Achievement Child Development Teacher".
+_AWARD_AHEAD = re.compile(r"^\s*(?:certificate of (?:achievement|accomplishment|completion|competency|proficiency)"
+                          r"|associate (?:in|of) (?:arts|science)(?: degree)?(?: for transfer)?)\s+(?=\S)", re.I)
+
+
+def own_section(filed: dict | None) -> bool:
+    """Whether a record read from a page several programs share comes from this program's own section (S880): the
+    section's heading is the program's title, and the record holds courses. MiraCosta prints its nine Child Development
+    programs on one page, and Child Development Teacher (15183, 22006) no longer asks for the one course the state
+    lists for it, so the record places none of the list and is still the program's."""
+    rec = (filed or {}).get("record") or {}
+    head = (rec.get("program") or {}).get("section_heading")
+    if not head or not any((b or {}).get("courses") for b in rec.get("blocks") or []):
+        return False
+    title, award = filed.get("title"), filed.get("award")
+    return exact_label(title, head, award) or exact_label(title, _AWARD_AHEAD.sub("", head), award)
+
+
 def refusal(filed: dict | None, src: dict | None = None, holders: dict | None = None) -> str | None:
     """Why a filed record stays hard (scores 0, never filed or counted), or None. Only what is known wrong or is no
     record: an extraction error or a record with no blocks, and a page that places none of the state's listed courses
     that another program, of a different title, was read from (S753; COBIx on #3971: a label that misses the title or
     award is a renamed program as often as a wrong page, so it is a low bar and a flag, never a 0). A record a later
-    read emptied is not held to the page it was emptied of (read_elsewhere)."""
+    read emptied is not held to the page it was emptied of (read_elsewhere), nor is one whose own heading is the
+    program's title (own_section)."""
     f = filed or {}
     rec = f.get("record")
     if f.get("error") or not isinstance(rec, dict) or not isinstance(rec.get("blocks"), list):
         return hard("no_record", str(f.get("error"))[:80] if f.get("error") else "the read gave no blocks")
-    if S.places_none(f.get("score")) and not read_elsewhere(f, src):
+    if S.places_none(f.get("score")) and not read_elsewhere(f, src) and not own_section(f):
         others = held_by_other(src, holders)
         if others:
             return hard("held_by_other_program", "it places none of the listed courses and program %s was read from "

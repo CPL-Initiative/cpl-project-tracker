@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): the page of catalogs Lassen College's opening page links (live list 2026-12-30 03:32 UTC, read on December 30 (run 52701726448)), for a later edition of the 2026-2027 catalog or an addendum to it; an addendum it links for this year is read. A page of a PDF that holds an address or a list of staff is left out. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Lassen College",
+ "questions": {
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  500
+ ],
+ "pdf_page_cap": 500,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://www.lassencollege.edu/academics/college-catalogs/",
+   "why": "the college's page of catalogs",
+   "links": "catalog|addend|errat|supplement",
+   "links_cap": 80,
+   "follow": "(?:addend|errat|supplement|revis).{0,80}20?26|20?26.{0,80}(?:addend|errat|supplement|revis)"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "batch": "hand_filed_20261230_held_3",
+ "extracted_run": "20261230",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/loader-own-section-s880",
+  "folder": "kb/program_requirements_college/<slug>/held_for_person",
+  "reads": "college-page-read runs 52625394116, 52629349792 (Hartnell College) and 52685684387, 52688041637 (MiraCosta College)",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 2,
+ "public": 1,
+ "not_public": 1,
+ "refused": [],
+ "with_outcomes": 2,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_held_3';",
+ "replaces": {
+  "miracosta": [
+   "15183"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "miracosta",
+   "control_number": "15183",
+   "why": "an empty read (run 39746427354): no course list, no outcome and no career",
+   "before_sha256": "cf8f90c6ff0a9d3ae30ca3070fb4b8d31ca874394376a0641c25abfaf4bea4b0",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "f30b9a0c87902768dc75188df6583f61f5d3fcc8a6b91d7d1ab7fac51d737b53",
+   "before": {
+    "college": "MiraCosta College",
+    "control_number": "15183",
+    "shape": "degree",
+    "title": "Child Development Teacher",
+    "award": "A.A. Degree",
+    "source_url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 11473,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 11473,
+       "output_tokens": 1212,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1212,
+     "output_tokens_details": {
+      "thinking_tokens": 788
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.07013,
+    "ms": 12556,
+    "seconds": 13.6,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 1,
+      "share": 0.0,
+      "missing": [
+       "CDEV212"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "unstated",
+      "computed": null,
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record states no figure, but the catalog text names 16 units, 3 units, 6 units, 16 units"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "major only",
+      "why": [
+       "the record names no degree total and no general education units"
+      ]
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "A.A. Degree section for Child Development Teacher not found in the text",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "CDEV212",
+       "why": "A.A. Degree section not in the text; CDEV 212 is named only in the Early Intervention and Inclusion and the Child Development Master Teacher certificate sections."
+      }
+     ],
+     "notes": [
+      "The catalog text begins mid-word ('tes.'), so any A.A. Degree sections printed earlier on the page were cut off. The text holds no A.A. Degree section for Child Development Teacher.",
+      "The text prints a 'Certificate of Achievement: Child Development Teacher' section with its own requirements: Total Units 43, including 16 units of general education, and its own Program Student Learning Outcome. It is a different award from the A.A. Degree, so none of it was recorded here.",
+      "A reviewer should check the full catalog page for the A.A. Degree in Child Development Teacher and record its requirements from that section."
+     ]
+    },
+    "extracted_run": "39746427354"
+   }
+  }
+ ],
+ "colleges": {
+  "hartnell": {
+   "college": "Hartnell College",
+   "records": [
+    {
+     "control_number": "31590",
+     "title": "Respiratory Care Practitioner",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8",
+     "outcomes": 3,
+     "sha256": "de60251495cb2e17c1024fae8d6c82724f2d16ca2dd896d8e4c73db84702072e"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Hartnell College\" -f only=31590"
+  },
+  "miracosta": {
+   "college": "MiraCosta College",
+   "records": [
+    {
+     "control_number": "15183",
+     "title": "Child Development Teacher",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "places_none_of_list"
+     ],
+     "source_url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+     "outcomes": 1,
+     "sha256": "1bf29c5c59938f4f70546a351c065ad93558632efb39a5b423187df9f6178b6e"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"MiraCosta College\" -f only=15183"
+  }
+ },
+ "at_or_over_public_line": 1,
+ "held_from_public_by_flag": 0
+}

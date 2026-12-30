@@ -26,8 +26,9 @@
 //      titles do say LVN, so they land in the named bucket correctly. Whether
 //      one fits the person asking is a question about the title and the award,
 //      which no bucketing can answer — PROGRAMS_RULE carries it, and block 6
-//      asserts the rule still says so. Detecting "to RN" in a title would be an
-//      unmeasured heuristic, so this does not attempt one.
+//      asserts the rule still says so. The bucket still does not read "to RN" in
+//      a title. The count that closes the block does, since S880, by a rule read
+//      against every title in the catalog: sierra_program_count.test.js.
 //
 // Run from repo root: `npm test` (or `node tests/sierra_program_search.test.js`).
 const fs = require("fs");
@@ -144,7 +145,7 @@ block("3. teachout is visible", () => {
   }];
   const ctx = M.buildProgramsContext(teachout, null, null, null);
   check("(3) a teachout program says so",
-    /Teachout/.test(ctx),
+    /Welding Technology .*\(being taught out\)/.test(ctx),
     "a program closing to new students must not be offered as though it were open");
   const active = JSON.parse(JSON.stringify(teachout));
   active[0].status = "Active";

@@ -173,8 +173,15 @@
   }
  },
  "twice_then_undone": "Through scripts/supabase_migrate.py's own transaction: the migration twice, then its undo twice. The undo gave back the function's text, its grants, the list of indexes and every row exactly.",
- "applied": null,
+ "applied": {
+  "at": "2026-12-30T05:45:05Z",
+  "run": "52688907235",
+  "receipt": "kb/receipts/migration_s880_program_search_indexes_52688907235.json",
+  "rows": "none: four indexes and one function, no row of any table"
+ },
  "after_the_apply": {
+  "read_at": "2026-12-30T08:34:34Z",
+  "read": "Every value as expected: the four indexes with these definitions, all valid, the function's fingerprint, the three grants, 117 rows for LVN.",
   "sql": "select jsonb_build_object( 'indexes', (select jsonb_object_agg(indexname, indexdef) from pg_indexes where schemaname = 'public' and tablename = 'coci_college_programs' and indexname ~ '^coci_college_programs_(title|code)_(english|simple)_fts$'), 'all_valid', (select bool_and(i.indisvalid) from pg_index i join pg_class c on c.oid = i.indexrelid where c.relname ~ '^coci_college_programs_(title|code)_(english|simple)_fts$'), 'function_md5', (select string_agg(md5(prosrc), ', ') from pg_proc where proname = 'search_college_programs'), 'may_run', (select jsonb_object_agg(r, has_function_privilege(r, 'public.search_college_programs(text[], text, integer, numeric, real, text, text)', 'execute')) from unnest(array['anon', 'authenticated', 'service_role']) r), 'lvn_rows', (select count(*) from public.search_college_programs(array['lvn', 'practical nursing', 'vocational nursing'])))",
   "expect": {
    "indexes": {

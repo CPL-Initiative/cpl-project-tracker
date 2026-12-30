@@ -37,6 +37,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       College of the Sequoias (10 each); the words of its records: tests/missing_records_s880t_test.py
   kb/reference/programs/catalog_check_round_s880u_2026-12-30.json   Cosumnes River, Long Beach City, Mission, Norco and San Diego
       Miramar (9 each); the words of its records: tests/missing_records_s880u_test.py
+  kb/reference/programs/catalog_check_round_s880v_2026-12-30.json   Chaffey (10), Lake Tahoe and Lassen (8 each),
+      Coastline, Bakersfield and Berkeley City (7 each); the words of its records: tests/missing_records_s880v_test.py
   kb/reference/programs/catalog_check_round_s880w_2026-12-30.json   Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced
       and Porterville (7 each); the words of its records: tests/missing_records_s880w_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
@@ -51,7 +53,8 @@ WHAT GOES RED HERE.
      programs came to be called not in the catalog
   5. a record of a batch that does not post, or one the display build leaves out; an earlier read's file the batch
      replaced and did not keep whole; a row that still says it keeps an earlier read after a later batch's record took that
-     file's place (College of the Desert's 36139, kb/_program_records_read_again.py)
+     file's place (College of the Desert's 36139, kb/_program_records_read_again.py); a program the loader's own rule left out at first and
+     that does not post now (Hartnell's 31590, MiraCosta's 15183 and 22006)
   6. a course code, a heading, a figure, an outcome or a career in a record of the second batch or a later one that the
      page as the reader printed it does not hold (tests/fixtures/missing_records_s880b_pages.json, ..._s880c_, ..._s880d_, ..._s880e_)
 
@@ -77,6 +80,7 @@ import _program_records_read_again as READ_AGAIN  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
 import _program_requirements_reconcile as R  # noqa: E402
+import collection_lane as LANE  # noqa: E402
 import _program_requirements_score as S  # noqa: E402
 
 FAILS, N = [], [0]
@@ -157,6 +161,12 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "mission": re.compile(r"list of \d+ awards"),
     "norco": re.compile(r"list of \d+ programs"),
     "san_diego_miramar": re.compile(r"list of \d+ programs"),
+    "chaffey": re.compile(r"list of \d+ programs"),
+    "coastline_community": re.compile(r"A to Z list of \d+ degrees and certificates"),
+    "lake_tahoe_community": re.compile(r"department's page names"),
+    "lassen": re.compile(r"PDF pp?\.\d"),
+    "bakersfield": re.compile(r"menu's .+ Pathway lists '|menu lists its programs by pathway"),
+    "berkeley_city": re.compile(r"list of \d+ programs"),
     "las_positas": re.compile(r"chart of degrees and certificates"),
     "lemoore": re.compile(r"list of its \d+ programs"),
     "los_angeles_valley": re.compile(r"list of programs names '[^']+' \(PDF p\.\d"),
@@ -292,6 +302,8 @@ def problems(d):
 # since, where a round has one: a program whose earlier read the round kept, because it held something, and which a later
 # batch gave a record with its courses; its tracked row, and the outcomes and careers that earlier read held.
 # filed_before, where a round has one: a printed program whose record another batch had filed when the round was read, and that batch.
+# placed, where a round has one: a program the loader's own rule left out when the round read it. Its record was filed by the batch HELD_3, once the
+# rule told a program's own section or tab from another's.
 PINS = {
     "catalog_check_round_s880_2026-12-28.json": {
         "colleges": {"City College of San Francisco": 92, "Skyline College": 50}, "answers": {"a": 10, "b": 3, "c": 129},
@@ -357,7 +369,7 @@ PINS = {
     "catalog_check_round_s880p_2026-12-29.json": {
         "colleges": {"Cerro Coso Community College": 18, "Santa Ana College": 17, "Laney College": 17, "Hartnell College": 16},
         "answers": {"a": 23, "b": 2, "c": 43}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_14, "records": 22,
-        "public": 18, "replaced": []},
+        "public": 18, "placed": [("hartnell", "31590")], "replaced": []},
     "catalog_check_round_s880r_2026-12-29.json": {
         "colleges": {"San Diego City College": 14, "College of Alameda": 14, "Los Angeles Trade Technical College": 12, "Palomar College": 11},
         "answers": {"a": 20, "b": 3, "c": 28}, "freed": [], "own_gap": [], "retired_c": ["36134"], "renames": [], "batch": HF.MISSING_16,
@@ -371,13 +383,18 @@ PINS = {
     "catalog_check_round_s880t_2026-12-30.json": {
         "colleges": {"MiraCosta College": 10, "Feather River College": 10, "East Los Angeles College": 10, "Crafton Hills College": 10,
                      "College of the Sequoias": 10},
-        "answers": {"a": 17, "c": 33}, "freed": [], "own_gap": [("miracosta", "15183"), ("miracosta", "22006")], "renames": ["17363"],
-        "batch": HF.MISSING_18, "records": 15, "public": 11, "replaced": [("miracosta", "36144"), ("miracosta", "36171")]},
+        "answers": {"a": 17, "c": 33}, "freed": [], "own_gap": [], "renames": ["17363"], "batch": HF.MISSING_18, "records": 15, "public": 11,
+        "placed": [("miracosta", "15183")], "replaced": [("miracosta", "36144"), ("miracosta", "36171")]},
     "catalog_check_round_s880u_2026-12-30.json": {
         "colleges": {"Cosumnes River College": 9, "Long Beach City College": 9, "Mission College": 9, "Norco College": 9,
                      "San Diego Miramar College": 9},
         "answers": {"a": 28, "c": 17}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_19, "records": 27, "public": 24,
         "filed_before": {("long_beach_city", "11314"): "reread_20261230_wrong_page_2"}, "replaced": []},
+    "catalog_check_round_s880v_2026-12-30.json": {
+        "colleges": {"Chaffey College": 10, "Coastline Community College": 7, "Lake Tahoe Community College": 8, "Lassen College": 8,
+                     "Bakersfield College": 7, "Berkeley City College": 7},
+        "answers": {"a": 16, "b": 2, "c": 29}, "freed": ["09247"], "own_gap": [("berkeley_city", "19976")],
+        "retired_c": ["40529", "40530", "40531"], "renames": [], "batch": HF.MISSING_20, "records": 16, "public": 10, "replaced": []},
     "catalog_check_round_s880w_2026-12-30.json": {
         "colleges": {"Las Positas College": 7, "Lemoore College": 7, "Los Angeles Valley College": 7, "Los Medanos College": 7,
                      "Merced College": 7, "Porterville College": 7},
@@ -465,17 +482,15 @@ def one_round(name, pin):
                     lambda rows, c=change: pick(rows, kept=True)["kept"]["holds"].update(c))
         spoiled("a kept earlier read with no tracked row", "not on file as the row says",
                 lambda rows: pick(rows, kept=True)["kept"].update(hunt_row="hunt-of-no-one"))
-    # A record filed since the round over an earlier read it had kept: the row names the record and its batch, whose manifest
-    # says what it replaced. The row as it was answers for the earlier read alone, and is red against the file on disk now.
+    # A record of another batch than the round's own is one the pins name, with its batch: it was on file when the round was read (filed_before), it
+    # took the place of an earlier read the round had kept (since), or the loader's own rule had left it out (placed, HELD_3). For the second kind
+    # that batch's manifest says what it replaced; the row as it was answers for the earlier read alone, and is red against the file on disk now.
     elsewhere = {k: r["record"] for k, r in P.items() if r.get("record") and r["record"]["batch"] != pin["batch"]}
-    before_it = pin.get("filed_before", {})
-    check(all(k in elsewhere and elsewhere[k]["batch"] == batch and elsewhere[k]["confidence"] == record_on_file(*k)["hand_filed"]["confidence"]
-              for k, batch in before_it.items()),
-          "%d of the records were on file from another batch when the round was read: %r" % (len(before_it), sorted(before_it)))
-    since = {k: rec for k, rec in elsewhere.items() if k not in before_it}
-    check(set(since) == set(pin.get("since", {})) and all(
-              rec["batch"] == READ_AGAIN.BATCH and rec["confidence"] == record_on_file(*k)["hand_filed"]["confidence"] for k, rec in since.items()),
-          "%d of the records were filed after the round, over an earlier read it had kept: %r" % (len(since), sorted(since)))
+    batches = {**pin.get("filed_before", {}), **{k: READ_AGAIN.BATCH for k in pin.get("since", {})}, **{k: HF.HELD_3 for k in pin.get("placed", [])}}
+    check({k: rec["batch"] for k, rec in elsewhere.items()} == batches
+          and all(rec["confidence"] == record_on_file(*k)["hand_filed"]["confidence"] for k, rec in elsewhere.items()),
+          "%d of the records are of another batch: on file when the round was read, filed over an earlier read it had kept, or let in later by the "
+          "loader's own rule: %r" % (len(elsewhere), sorted(elsewhere)))
     for (slug, cn), (hunt, outcomes, careers) in pin.get("since", {}).items():
         was = READ_AGAIN.replaced(slug, cn)
         holds = {"course_lists": 0, "outcomes": outcomes, "careers": careers}
@@ -551,25 +566,40 @@ def one_round(name, pin):
           "a probable rename Sam's ruling keeps stays in the count: %r" % pin["renames"])
     # a record that places none of the courses the state lists says so in a flag, and the census names the gap by that
     apart = {k for k in printed if P[k].get("record") and "places_none_of_list" in record_on_file(*k)["hand_filed"]["flags"]}
-    # one its college's own gap file names is counted there, printed or not: MiraCosta's Child Development Teacher, whose files place none
-    named = {k for k in printed if P[k].get("counted_by")}
-    check(all(place[k] == ("collected" if k in named else "gap") and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record") and k not in apart)
-              and (member[k]["cause"] == "places_none") == bool(P[k].get("kept") or k in apart | named) for k in printed),
-          "a printed program waits in the gap: %d to load (%d with none of the state's courses), %d held by a ruling or by the loader's own rule, %d whose earlier file places no course; "
-          "%d stand in their college's own gap file" % (D["totals"]["records_filed"], len(apart), D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0), len(named)))
-    check(all(place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
-              for k, r in P.items() if r["verdict"] == "RETIRED"), "a certificate retired for Cal-GETC scores 0 and says so")
+    # A program its college's own gap file names is counted there, printed or not, and no longer as one to load. MiraCosta's Child Development Teacher
+    # was the last printed one to stand in such a file; a later one shows here.
+    named = [k for k in printed if P[k].get("counted_by")]
+    check(not named, "no printed program is counted by its college's own gap file or as a second listing: %r" % named)
+    check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record") and k not in apart)
+              and (member[k]["cause"] == "places_none") == bool(P[k].get("kept") or k in apart) for k in printed),
+          "a printed program waits in the gap: %d to load (%d with none of the state's courses), %d held by a ruling or by the loader's own rule, %d whose earlier file places no course"
+          % (D["totals"]["records_filed"], len(apart), D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0)))
+    # The census gives no label of its own to a program of a college the collection lane holds (kb/collection_lane.py), so a retired
+    # certificate there waits in the gap until the college leaves that list.
+    waits = {k for k, r in P.items() if r["verdict"] == "RETIRED" and LANE.held(r["college"])}
+    check(all(place[k] == "gap" and not member[k].get("flags") if k in waits else
+              place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
+              for k, r in P.items() if r["verdict"] == "RETIRED"),
+          "a certificate retired for Cal-GETC scores 0 and says so%s"
+          % ("; at a college the collection lane holds it waits in the gap: %r" % sorted(waits) if waits else ""))
     check(not [k for k in P if member[k].get("named_gap") == G.NCL_PAGE_FOUND],
           "no empty page is counted as a page that prints the program (%d answer with no course)"
           % D["totals"]["found_page_empty"])
 
     # ── 5. the batch posts ──
+    posted = batch_posts({k: r for k, r in P.items() if r.get("record") and k not in elsewhere}, pin)
+    c1, after = census({k[1]: {"checks": v} for k, v in posted.items()})
+    check(c1["gap"] == c0["gap"] - len(posted) and not [k for k in posted if [w for w, _ in after.get(k) or [] if w != "collected"]],
+          "once loaded, the %d leave the gap and nothing else moves" % len(posted))
+
+
+def batch_posts(P, pin):
+    """Every guard on one batch (5): P holds the verdicts that name its records. The answer is what each row carries once it is posted."""
     path = HF.manifest_path(pin["batch"])
     with open(path, encoding="utf-8") as fh:
         M = json.load(fh)
     batch = {(s, r["control_number"]): r for s, c in M["colleges"].items() for r in c["records"]}
-    check(not HF.check(path) and set(batch) == {k for k, r in P.items() if r.get("record")} - set(elsewhere)
-          and len(batch) == M["records"] == pin["records"],
+    check(not HF.check(path) and set(batch) == set(P) and len(batch) == M["records"] == pin["records"],
           "the batch is the %d printed programs, and every record matches its manifest" % pin["records"])
     check(all(P[k]["record"]["confidence"] == r["confidence"] for k, r in batch.items())
           and all(r["public"] == (r["confidence"] >= HF.PUBLIC_AT) for r in batch.values())
@@ -612,13 +642,29 @@ def one_round(name, pin):
           and all((B.READER_LOW in [f["code"] for f in bars[k][B.FLAGS]]) != r["public"] for k, r in batch.items()),
           "all %d show with their reader's confidence, the %d under %d flagged"
           % (len(batch), len(batch) - pin["public"], HF.PUBLIC_AT))
-    c1, after = census({k[1]: {"checks": v} for k, v in posted.items()})
-    check(c1["gap"] == c0["gap"] - len(batch) and not [k for k in batch if [w for w, _ in after.get(k) or [] if w != "collected"]],
-          "once loaded, the %d leave the gap and nothing else moves" % len(batch))
+    return posted
 
 
 for name in listed:
     one_round(name, PINS[name])
+
+# ── 5, the programs the loader's own rules had left out ──
+# Two waited in held_for_person/ and are the batch HELD_3 (placed, above). The third keeps its earlier read, which holds its courses, so no batch
+# takes its place and it loads on a line of its own.
+print("\n%s" % HF.HELD_3)
+ALL = {(r["slug"], r["cn"]): r for d in ROUNDS.values() for r in d["programs"]}
+placed, kept = [k for pin in PINS.values() for k in pin.get("placed", [])], ("miracosta", "22006")
+posted = batch_posts({k: ALL[k] for k in placed}, {"batch": HF.HELD_3, "records": 2, "public": 1, "replaced": [("miracosta", "15183")]})
+check(not [k for k in placed if os.path.exists(os.path.join(COLLEGE_DIR, k[0], "held_for_person", "%s.json" % k[1]))],
+      "a record that is filed no longer waits in held_for_person/ too")
+rows, skipped = C.load_rows(ALL[kept]["college"])
+posted.update({kept: x["checks"] for x in rows if x["control_number"] == kept[1]})
+check([x["control_number"] for x in rows].count(kept[1]) == 1 and not [s for s in skipped if s["control_number"] == kept[1]]
+      and "hand_filed" not in posted[kept], "MiraCosta's 22006 posts once, from the file an earlier read made, and carries no batch")
+universe = [{"college": ALL[k]["college"], "control_number": k[1], "title": ALL[k]["title"]} for k in posted]
+gaps = [G.census(universe, {k[0]: COLS[k[0]] for k in posted}, live, {}, parked={}, college_named=OWN, not_in_catalog=everywhere)["gap"]
+        for live in ({}, {k[1]: {"checks": v} for k, v in posted.items()})]
+check(gaps == [3, 0], "with no live record the three stand in the gap, and once loaded they leave it: %r" % gaps)
 
 # ── 3 and 4, statewide ──
 print("\nstatewide")

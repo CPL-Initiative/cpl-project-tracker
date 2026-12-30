@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 242,
+  "rows": 241,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 68,
-   "programs": 119,
+   "programs": 118,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -1140,7 +1140,7 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)",
-   "recheck_note": "S872n, 2026-12-24 about 12:17Z: partly moved since this row was filed. kb/collection_lane.py now holds four colleges (Lassen, Allan Hancock, Chabot, Santiago Canyon; Cosumnes River left in S720). HELD_S681 in kb/_program_named_gaps.py still names 12, Cosumnes River among them, with no date or owner on any."
+   "recheck_note": "S880, 2026-12-30 (round s880v): one effect of the hold. Lassen's IGETC certificate (18331) is retired for Cal-GETC, and the census gives no label to a program of a college the lane holds, so it stays in the gap with no bar, where the same certificate at another college scores 0 and says why. S872n, 2026-12-24 about 12:17Z: partly moved since this row was filed. kb/collection_lane.py now holds four colleges (Lassen, Allan Hancock, Chabot, Santiago Canyon; Cosumnes River left in S720). HELD_S681 in kb/_program_named_gaps.py still names 12, Cosumnes River among them, with no date or owner on any."
   },
   {
    "area": "programs",
@@ -2627,7 +2627,7 @@
    ],
    "pillar": "Collect",
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
-   "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 21 hold a live record (Golden West 15, Orange Coast 3, Coastline 2, Moorpark 1). No page of the right college was found for any since Dec 2."
+   "recheck_note": "S880, 2026-12-30 (round s880v): the missing-records rounds have read each college's own 2026-27 catalog, and 20 of the 21 have a verdict from it: Golden West's 15 (round s880c), Orange Coast's 3 (s880e, one of them, 08641, with a record at 75) and Coastline's 2 (s880v: 18050 prints as the transfer degree 41337 alone, and 37793 is not in the catalog). Moorpark 39413 UCTP Chemistry is the one left. Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 21 hold a live record (Golden West 15, Orange Coast 3, Coastline 2, Moorpark 1). No page of the right college was found for any since Dec 2."
   },
   {
    "area": "programs",
@@ -4940,7 +4940,7 @@
    "from": "S803n night run, the 11:12Z firing of 2026-12-13",
    "found_on": "2026-12-13",
    "recheck_on": "2027-01-03",
-   "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19976 holds no live row. No page read names it yet."
+   "recheck_note": "S880, 2026-12-30 (round s880v): the college's 2026-27 list of 95 programs was read whole. It names no program for heritage speakers, and its one Spanish program is the A.A.-T degree (40244), which prints 5 of the 8 courses the state lists for this one. The round's verdict is not in the current catalog, and the college's own gap file keeps counting the program. What is left is a person's word that the catalog does not print it. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19976 holds no live row. No page read names it yet."
   },
   {
    "area": "programs",
@@ -5504,7 +5504,7 @@
     "No source"
    ],
    "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
-   "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 14 of Grossmont College's rows from the Dec 14 rounds batch carry public false, the same 14 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
+   "recheck_note": "S880, 2026-12-30 (round s880v): four of the 14 were read again from the Cardiovascular Technology page they cite. 05011, 21389, 21390 and 43515 each added the page's three areas of emphasis together. 05011 and 21389 now hold the Invasive area, 43515 the Adult Echocardiography area, and 21390 offers the two noninvasive areas as one choice. Their confidence stays under 80 (05011 and 43515 at 70, 21389 at 60, 21390 at 50), so they still wait for a person. The step=reread of batch hand_filed_20261214_rounds with force=20261230 brings them live. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 14 of Grossmont College's rows from the Dec 14 rounds batch carry public false, the same 14 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
   },
   {
    "area": "programs",
@@ -7427,33 +7427,6 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-hartnell-31590-loader-title-rule-s880",
-   "key": "hunt-programs-hartnell-31590-loader-title-rule-s880",
-   "kind": "programs_held_for_person",
-   "college": "Hartnell College",
-   "pillar": "Collect",
-   "source": "kb/program_requirements_college/hartnell/held_for_person/31590.json, read from https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8; the rule is tab_names_another in kb/_program_requirements_college.py (wrong_tabs)",
-   "reason": "Hartnell's 2026-27 catalog prints the Respiratory Care Practitioner degree (31590, A.S.) as Respiratory Care, on a tab of its own, AS.RCP, and its record is read and waits in held_for_person/. The loader leaves a record from that tab out. Its title rule takes the tab for the bachelor's degree 44537, which is also named Respiratory Care and holds its record from its own tab, BS.RC. The rule compares titles alone; it does not look at the award, nor at the tab the other program was read from. What decides it: a rule that lets a program read a tab when its namesake has another award and a tab of its own, tried first on every college whose catalog has tabs, or a person who says the tab is not this program's.",
-   "examples": [
-    "31590 Respiratory Care Practitioner, A.S. Degree: tab AS.RCP, 'Respiratory Care', award 'AS - Associate in Science'",
-    "44537 Respiratory Care, B.S. Degree: tab BS.RC, 'Respiratory Care', its record is on file"
-   ],
-   "owner": "Sky (Programs)",
-   "frees": {
-    "n": 1,
-    "what": "programs with no record at Hartnell College"
-   },
-   "leaves_when": "31590's record is filed and loaded with its receipt, or a person says the tab AS.RCP is another program's",
-   "actions": [
-    "Name a contact",
-    "No source"
-   ],
-   "from": "S880, round s880p (kb/reference/programs/catalog_check_round_s880p_2026-12-29.json)",
-   "found_on": "2026-12-29",
-   "recheck_on": "2027-01-05"
-  },
-  {
-   "area": "programs",
    "id": "hunt-programs-wrong-page-closed-catalogs-s880",
    "key": "hunt-programs-wrong-page-closed-catalogs-s880",
    "kind": "programs_record_from_another_page",
@@ -7539,33 +7512,6 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880",
-   "key": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880",
-   "kind": "programs_held_for_person",
-   "college": "MiraCosta College",
-   "pillar": "Collect",
-   "source": "kb/program_requirements_college/miracosta/held_for_person/15183.json and records/22006.json, read from https://catalog.miracosta.edu/disciplines/childdevelopment/; the rule is held_by_other_program in kb/_program_confidence_bar.py (refusal)",
-   "reason": "MiraCosta's 2026-27 catalog prints Child Development Teacher, a certificate (22006) and the A.A. degree earned by completing it (15183), in a section of its own with two course lists, 43 units and one outcome. Both are read: 22006 in records/, 15183 in held_for_person/. The loader leaves both out. The state lists one course for each, CDEV 212, which the catalog prints for two other certificates, so neither record places a course of the state's list. The loader then takes the page for another program's, because programs of other titles (07879, 15310, 22003) were read from it: one page prints all nine of the college's Child Development programs. The rule does not look at the record's own heading, which is this program's title. What decides it: a rule that lets a record in where its own heading is the program's title and it holds courses, or a person who says the section is not this program's. Measured on December 30: the rule leaves out 28 records on file. 27 of them hold no course and the other is 22006, so that change brings in these two programs alone, 22006 once its heading is read without the award in front of it.",
-   "examples": [
-    "15183 Child Development Teacher, A.A. Degree: https://catalog.miracosta.edu/disciplines/childdevelopment/, section 'Child Development Teacher', 43 units",
-    "22006 Child Development Teacher, Certificate of Achievement: the same section; the filed record's heading reads 'Certificate of Achievement Child Development Teacher'"
-   ],
-   "owner": "Sky (Programs)",
-   "frees": {
-    "n": 2,
-    "what": "programs with no live record at MiraCosta College"
-   },
-   "leaves_when": "both records are loaded with their receipt, or a person says the section is not these programs' own",
-   "actions": [
-    "Name a contact",
-    "No source"
-   ],
-   "from": "S880, round s880t (kb/reference/programs/catalog_check_round_s880t_2026-12-30.json)",
-   "found_on": "2026-12-30",
-   "recheck_on": "2027-01-06"
-  },
-  {
-   "area": "programs",
    "id": "hunt-programs-el-camino-45307-total-not-confirmed-s880",
    "key": "hunt-programs-el-camino-45307-total-not-confirmed-s880",
    "kind": "programs_page_unread",
@@ -7590,6 +7536,34 @@
     "No source"
    ],
    "from": "S880, the missing-records round of 2026-12-30 (noncredit programs whose totals read as units)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-cosumnes-river-live-catalog-edition-s880",
+   "key": "hunt-programs-cosumnes-river-live-catalog-edition-s880",
+   "kind": "programs_page_unread",
+   "college": "Cosumnes River College",
+   "pillar": "Collect",
+   "source": "kb/hand_filed_catalogs/cosumnes_river.json (the 2026-2027 catalog PDF, downloaded by hand on 2026-10-17), read in page read 52696876345 with plan kb/college_reads/cosumnes_river_missing_programs_s880.json; the eight records are in batch hand_filed_20261230_missing_19",
+   "reason": "The eight records that round s880u filed for Cosumnes River College on December 30, 2026 rest on one copy of the college's 2026-2027 catalog: the PDF Sam downloaded in a browser on October 17, 2026. As of December 30 the college's other 217 records cite the same PDF. The college's host answers COBI's page reader with 404, so the round read that copy and did not open the live catalog. Nothing on file says whether the college has published a newer edition or an addendum since October 17. The records stay as they are until the live catalog is opened. A person can open it in a browser, as Sam did; the reader does not go around the 404.",
+   "examples": [
+    "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf (404 for the page reader since October 8, 2026; a browser opened it on October 17)",
+    "14419 Kinesiology, A.A. Degree: read from PDF pages 443 and 444 of that copy"
+   ],
+   "found_on": "2026-12-30",
+   "recheck_on": "2027-01-15",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 0,
+    "what": "programs: none waits, and the recheck says whether the college's records rest on its current catalog"
+   },
+   "leaves_when": "The college's live catalog has been opened and its edition is named.",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "from": "S880, round s880u (kb/reference/programs/catalog_check_round_s880u_2026-12-30.json) and the review of its pull request, 5853"
   },
   {
    "area": "programs",
@@ -8846,6 +8820,38 @@
     "frees": {
      "n": 1,
      "what": "program printed in the catalog, with no live record"
+    },
+    "owner": "Sky (Programs)"
+   },
+   "area": "programs"
+  },
+  {
+   "id": "hunt-programs-hartnell-31590-loader-title-rule-s880",
+   "kind": "close",
+   "reason": "live since December 30, 11:01 UTC: loaded by runs 52735204515 and 52735364741",
+   "on": "2026-12-30",
+   "by": "S880",
+   "before": {
+    "leaves_when": "31590's record is filed and loaded with its receipt, or a person says the tab AS.RCP is another program's",
+    "frees": {
+     "n": 1,
+     "what": "programs with no record at Hartnell College"
+    },
+    "owner": "Sky (Programs)"
+   },
+   "area": "programs"
+  },
+  {
+   "id": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880",
+   "kind": "close",
+   "reason": "live since December 30, 11:01 UTC: loaded by runs 52735204515 and 52735364741",
+   "on": "2026-12-30",
+   "by": "S880",
+   "before": {
+    "leaves_when": "both records are loaded with their receipt, or a person says the section is not these programs' own",
+    "frees": {
+     "n": 2,
+     "what": "programs with no live record at MiraCosta College"
     },
     "owner": "Sky (Programs)"
    },

@@ -5165,6 +5165,31 @@ with tempfile.TemporaryDirectory() as td:
         {"code": "BA2.0-AST", "name": "Business Administration 2.0 - Associate in Science for Transfer",
          "control_number": "43038"}]))
     check(C.wrong_tabs(dest, ba_cap) == [], "32267's read of its 2.0 successor's tab is never held")
+    # Two tabs of one name: the bachelor's degree has a tab and a record of its own, so the A.S. tab is not its
+    # (Hartnell 31590 and 44537, S880). A namesake on the same tab, with no record, or of the same award keeps it.
+    kept_sources = open(os.path.join(dest, "sources.json"), encoding="utf-8").read()
+    rc_cap = dict(cn_cap, coursedog=dict(cn_cap["coursedog"], catalog=[
+        {"code": "AS.RCP", "name": "Respiratory Care"}, {"code": "BS.RC", "name": "Respiratory Care"}]))
+
+    def rc_held(other_tab, other_award="Baccalaureate of Science (B.S.) Degree."):
+        for cn, tab in (("31590", "AS.RCP"), ("44537", other_tab)):
+            at = os.path.join(dest, "records", cn + ".json")
+            if os.path.exists(at):
+                os.remove(at)
+            if tab:
+                C._write(at, dict(rec_24432, control_number=cn, source_url=GL_ROOT + "/programs/" + tab + "/" + GL_SUFFIX))
+        with open(os.path.join(dest, "sources.json"), "w") as fh:
+            json.dump([{"control_number": "31590", "title": "Respiratory Care Practitioner", "award": "A.S. Degree"},
+                       {"control_number": "44537", "title": "Respiratory Care", "award": other_award}], fh)
+        return [w["control_number"] for w in C.wrong_tabs(dest, rc_cap)]
+    check(rc_held("BS.RC") == [], "a tab whose namesake has another award and a tab of its own is not the namesake's")
+    check([rc_held("AS.RCP"), rc_held(None), rc_held("BS.RC", "A.S. Degree")] == [["31590"]] * 3,
+          "a namesake on the same tab, with no record, or of the same award keeps the tab")
+    for cn in ("31590", "44537"):
+        if os.path.exists(os.path.join(dest, "records", cn + ".json")):
+            os.remove(os.path.join(dest, "records", cn + ".json"))
+    with open(os.path.join(dest, "sources.json"), "w", encoding="utf-8") as fh:
+        fh.write(kept_sources)
     # A hold restores main's copy, never an older filing's, and never deletes a record main holds. The --from
     # filing holds an older passing copy (page 7); main holds page 9.
     maind = os.path.join(td, "main")

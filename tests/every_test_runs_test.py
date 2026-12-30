@@ -123,6 +123,8 @@ UNRUN = {
         "run by tests/catalog_check_round_test.py",
     "missing_records_s880u_test.py":
         "run by tests/catalog_check_round_test.py",
+    "missing_records_s880v_test.py":
+        "run by tests/catalog_check_round_test.py",
     "missing_records_s880w_test.py":
         "run by tests/catalog_check_round_test.py",
     "missing_records_common.py":
