@@ -26,6 +26,11 @@ THE MANIFEST, kb/program_requirements_college/reread_20261229_empty_1.json, name
 carries its pages, its confidence and what it replaced: the earlier file's git blob, sha256 and run, and the outcomes and
 careers it held. One that is left carries its verdict and why.
 
+THE AREA CHOICE BATCH, reread_20261230_area_choice (apply DIR --batch reread_20261230_area_choice). One record: Foothill's
+General Studies: Science (06103) held its six area lists, 130 courses, as required in full. Its page asks for 20 units from
+one category and for so many units from each of the four areas of the other, which is the 39.5 units it prints as its total.
+The new record says so list by list. Its guard is tests/missing_records_s880t_test.py.
+
 THE SECOND BATCH, reread_20261229_wrong_page_1 (apply DIR --batch reread_20261229_wrong_page_1). 59 records at 30 colleges
 looked wrong on the live pages the same day: another program's page or courses, or letters a PDF's font had broken. Each has one
 verdict in its manifest:
@@ -100,11 +105,18 @@ VERDICTS = {
 WAS = {"no_course": "the live record holds no course", "another_program": "the live record holds another program's courses",
        "no_live_record": "the program has no live record, and the read on file for it holds no course"}
 WHAT = "New catalog reads in place of program records that held no course, or another program's courses"
+AREA_CHOICE = "reread_20261230_area_choice"
 WRONG_PAGE = "reread_20261229_wrong_page_1"
 WRONG_PAGE_2 = "reread_20261230_wrong_page_2"
 # Each batch's own words. The first keeps its names, which its test and the scripts that read its manifest use.
 BATCHES = {
     BATCH: {"what": WHAT, "handoff": HANDOFF, "verdicts": VERDICTS, "was": WAS},
+    AREA_CHOICE: {
+        "what": "A new catalog read in place of a program record that held each list of a choice as required in full",
+        "handoff": {"branch": "claude/missing-records-18-s880", "by": "S880, the page reader's run of 2026-12-29", "filed_by": "S880, 2026-12-30"},
+        "verdicts": {"filed": "the current catalog prints the program, and the new record stands in the old one's place"},
+        "was": {"choices_as_required": "the record holds each area's list as required in full, where the page asks for units from it"},
+    },
     WRONG_PAGE: {
         "what": "One verdict for each of 59 program records that looked wrong, and a new record where one was",
         "handoff": {"branch": "claude/wrong-page-records-s880", "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",

@@ -1,0 +1,242 @@
+{
+ "college": "College of the Sequoias",
+ "control_number": "39336",
+ "shape": "degree",
+ "title": "Culinary Arts",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.cos.edu/areas-study/culinary-nutrition/associate-science-culinary-arts/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 10,
+   "listed": 10,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "WEXP193DD"
+   ],
+   "flagged": [
+    "WEXP193DD"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    63.0,
+    63.0
+   ],
+   "stated": [
+    60.0,
+    60.0
+   ],
+   "against": "degree",
+   "ge": [
+    25.0,
+    25.0
+   ],
+   "why": [],
+   "double_count": 3.0
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 5,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Associate of Science in Culinary Arts (AS)",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": 8,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "College of the Sequoias Associate Degree General Education (COS-GE)",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 25,
+    "max": 25
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify and practice food safety and sanitation to industry standards.",
+    "Use proper food service equipment and apply proper cooking methods and technique in food preparation.",
+    "Given a standard recipe, correctly increase the yield of the recipe, including adjustment amounts, cooking techniques, and cooking time, if necessary.",
+    "Students will demonstrate professionalism and ability to perform in industry setting through work experience."
+   ],
+   "careers": [
+    "Line cook",
+    "prep cook",
+    "short order cook",
+    "entry-level baker",
+    "restaurant management"
+   ],
+   "ge_overlap": {
+    "min": 3,
+    "max": 3
+   }
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED MAJOR COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 30,
+     "max": 30
+    },
+    "courses": [
+     {
+      "code": "CULN 221",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CULN 222",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CULN 223",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CULN 224",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CULN 225",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CULN 226",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NUTR 020",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "NUTR 107",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WEXP 193DD",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WEXP 194DD",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "WEXP 195DD",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page marks NUTR 020: 'Course(s) meet General Education requirement and 3 units may double count above in COS-GE.' So 25, 30 and 8 make the 60 the page prints.",
+   "The page prints '8' as electives with 'Select additional degree applicable courses numbered 1-299 to achieve 60 units.' and no one total for the major, so the record holds the degree's total of 60, the general education's 25 and the electives."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_18",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.cos.edu/areas-study/culinary-nutrition/associate-science-culinary-arts/",
+  "retrieved": "2026-12-29 21:37-21:40 PT",
+  "match_confidence": 98,
+  "match_why": "exact title and award (Associate of Science); all 11 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-18-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52685684387, 52688041637, 52688841611, 52689712853",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "a0986d2efdfa8d9f1e2bcb392f91b02cc304e50b6dea0d119e9b86047d3f24b7",
+  "parser_notes": [
+   "1 list of courses"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
+}

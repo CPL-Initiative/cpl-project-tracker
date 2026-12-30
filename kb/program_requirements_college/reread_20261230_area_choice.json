@@ -1,0 +1,75 @@
+{
+ "what": "A new catalog read in place of a program record that held each list of a choice as required in full",
+ "batch": "reread_20261230_area_choice",
+ "handoff": {
+  "branch": "claude/missing-records-18-s880",
+  "by": "S880, the page reader's run of 2026-12-29",
+  "filed_by": "S880, 2026-12-30"
+ },
+ "public_at": 80,
+ "programs": 1,
+ "filed": 1,
+ "by_verdict": {
+  "filed": 1
+ },
+ "verdicts": {
+  "filed": "the current catalog prints the program, and the new record stands in the old one's place"
+ },
+ "was": {
+  "choices_as_required": "the record holds each area's list as required in full, where the page asks for units from it"
+ },
+ "under_80": 0,
+ "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before is null or names another file; the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
+ "colleges": {
+  "foothill": {
+   "college": "Foothill College",
+   "extracted_run": "52685684387",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Foothill College\" -f force=52685684387",
+   "records": [
+    {
+     "control_number": "06103",
+     "title": "General Studies: Science",
+     "award": "A.S. Degree",
+     "was": "choices_as_required",
+     "verdict": "filed",
+     "why": "It held six area lists, 130 courses in all, as required in full, with no units on any of them. The page asks for 20 units from Category I and for 5, 4.5, 5 and 5 units from the four areas of Category II, which is the 39.5 units it prints as its total.",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "no_state_course_list"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://catalog.foothill.edu/degrees-certificates/general-studies-science/",
+     "pages": [
+      {
+       "url": "https://catalog.foothill.edu/degrees-certificates/general-studies-science/",
+       "run": "52685684387",
+       "sha256": "e2c24747794e5878"
+      }
+     ],
+     "courses": 130,
+     "outcomes": 2,
+     "careers": 4,
+     "path": "kb/program_requirements_college/foothill/records/06103.json",
+     "sha256": "35d209a3815cb6e78f0555cea388e1bf75c34e1decdccb0977155fdef09a8a79",
+     "before": {
+      "path": "kb/program_requirements_college/foothill/records/06103.json",
+      "blob": "73dfab159b61b2c65f0bfcd190b695ff74f61482",
+      "sha256": "5629cb9dba2f1c94cbdb82f3486b4bd854d32ba0cdc56c7cf92559fd4358a01c",
+      "filed_sha256": "c3126ceae400f87236e169513390fd7c595755160b24757b4def5f94ef4a0a99",
+      "extracted_run": "20261216",
+      "source_url": "https://catalog.foothill.edu/degrees-certificates/general-studies-science/",
+      "courses": 130,
+      "outcomes": [
+       "Students will be able to integrate the various fields of science in order to critically evaluate and interpret scientific information.",
+       "Students will be able to assess how relevant scientific information could be used to inform their own personal economic, political, and social decisions."
+      ],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  }
+ }
+}

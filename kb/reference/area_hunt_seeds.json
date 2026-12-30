@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 240,
+  "rows": 241,
   "by_area": {
    "exhibits": 27,
    "subjects": 7,
    "common_crs": 2,
    "courses": 68,
-   "programs": 117,
+   "programs": 118,
    "skyview": 4,
    "library": 4,
    "credentials": 10,
@@ -2359,7 +2359,7 @@
    ],
    "pillar": "Build",
    "from": "S773n night run, the 13:12Z firing, 2026-12-04 (the second reader of #4179)",
-   "recheck_note": "S880, 2026-12-29 (round s880p): Santa Ana 04197 is answered from its 2026-27 catalog. It has a record, read from the entry that prints its number, in batch hand_filed_20261229_missing_14, which waits for its load."
+   "recheck_note": "S880, 2026-12-30 (round s880t): College of the Sequoias 20064 is answered from its 2026-27 catalog. Its page is headed 'Certificate of Achievement in Graphic Communication Design', so it is a close match, and its record (confidence 60) is in batch hand_filed_20261230_missing_18, which waits for its load. S880, 2026-12-29 (round s880p): Santa Ana 04197 is answered from its 2026-27 catalog. It has a record, read from the entry that prints its number, in batch hand_filed_20261229_missing_14, which waits for its load."
   },
   {
    "area": "programs",
@@ -2448,7 +2448,7 @@
    ],
    "pillar": "Build",
    "from": "S773n night run, the 08:12Z firing, 2026-12-04 (docs/session_773_handoff.md, Night run (S773n))",
-   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged. Norco 30056 and College of the Sequoias 20064 hold no record. No capture and no paid read was sent (tail mode)."
+   "recheck_note": "S880, 2026-12-30 (round s880t): College of the Sequoias 20064 has a record now, read from its own page and filed at confidence 60 (batch hand_filed_20261230_missing_18), which waits for its load. Norco 30056 was not looked at. S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged. Norco 30056 and College of the Sequoias 20064 hold no record. No capture and no paid read was sent (tail mode)."
   },
   {
    "area": "courses",
@@ -2673,7 +2673,7 @@
     "San Bernardino Valley College (1 program)"
    ],
    "found_on": "2026-12-02",
-   "recheck_on": "2026-12-31",
+   "recheck_on": "2027-01-06",
    "owner": "Programs",
    "frees": {
     "n": 18,
@@ -2687,7 +2687,7 @@
    ],
    "pillar": "Collect",
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
-   "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 18 hold a live record (Irvine Valley 11, Feather River 6, San Bernardino Valley 1). The curriQunet index and sitemap reads have placed none since Dec 2."
+   "recheck_note": "S880, 2026-12-30: 17 of the 18 are answered. Feather River's six, from its 2026-27 catalog (round s880t): the catalog prints 17753 and 30384, and each has a record (batch hand_filed_20261230_missing_18, ready to load); it prints none of 04334, 12243, 12244 and 32763. Irvine Valley's eleven, in round s880q of 2026-12-29: 04149, 10280, 10281, 20845 and 20847 have records, 32814, 45859, 45868 and 45871 are printed under another number, and 10292 and 18480 are not printed. San Bernardino Valley's 35564 has no answer yet. Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 18 hold a live record (Irvine Valley 11, Feather River 6, San Bernardino Valley 1). The curriQunet index and sitemap reads have placed none since Dec 2."
   },
   {
    "area": "signin",
@@ -3173,7 +3173,7 @@
    "leaves_when": "each of the 45 has a record read from its own page and loaded, or a recorded reason",
    "pillar": "Build",
    "from": "S776n night run, the 09:12Z firing of 2026-12-06 (handoff 764, item 3d)",
-   "recheck_note": "S880, 2026-12-30: the second wrong-page round (reread_20261230_wrong_page_2) answers eight of the 45. The 2026-27 catalogs of Coastline, Mission and Saddleback do not print 11459, 30680, 04054, 22895, 22897, 22899 and 36224, so each file holds no course now. Long Beach City 11314 has a record of its own page, ready to load with only=11314. Fullerton 18750, Monterey Peninsula 39294 and North Orange Continuing Education 46253 wait on a closed catalog (hunt-programs-wrong-page-closed-catalogs-s880). S880, 2026-12-29: Allan Hancock 42208 and 42210 were filed from other programs' entries (28876/30924, Viticulture Level 1, and 28876/31644, Winemaking). A record of each one's own entry (28876/30923 and 28876/30922) takes its place in batch hand_filed_20261229_missing_15, ready to load. S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
+   "recheck_note": "S880, 2026-12-30 (round s880t): MiraCosta 36144 and 36171 (Tech Support) were filed from a page whose text was cut before their section. A record of the section takes the place of each in batch hand_filed_20261230_missing_18, ready to load. 15183 and 22006 (Child Development Teacher) were read again: the section is their own, and they wait on hunt-programs-miracosta-child-development-teacher-loader-places-none-s880. MiraCosta's other three (05143, 07862, 46055) are not among the college's programs with no live record on December 30 (03:32 UTC). S880, 2026-12-30: the second wrong-page round (reread_20261230_wrong_page_2) answers eight of the 45. The 2026-27 catalogs of Coastline, Mission and Saddleback do not print 11459, 30680, 04054, 22895, 22897, 22899 and 36224, so each file holds no course now. Long Beach City 11314 has a record of its own page, ready to load with only=11314. Fullerton 18750, Monterey Peninsula 39294 and North Orange Continuing Education 46253 wait on a closed catalog (hunt-programs-wrong-page-closed-catalogs-s880). S880, 2026-12-29: Allan Hancock 42208 and 42210 were filed from other programs' entries (28876/30924, Viticulture Level 1, and 28876/31644, Winemaking). A record of each one's own entry (28876/30923 and 28876/30922) takes its place in batch hand_filed_20261229_missing_15, ready to load. S880, 2026-12-29: Gavilan 21290's filed read was of another program's page (4148/4045, Spanish Non-Native Speakers Option 2). A record from its own page (4148/4043) takes its place in batch hand_filed_20261229_missing_8, ready to load. The other 44 were not looked at in this round. S880n, 2026-12-27 (the 12:12Z firing), one live read at database time 12:14Z: 0 of the 45 held a record then."
   },
   {
    "area": "programs",
@@ -5473,7 +5473,7 @@
     "No source"
    ],
    "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
-   "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 21 of Foothill College's rows from the Dec 14 rounds batch carry public false, the same 21 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
+   "recheck_note": "S880, 2026-12-30: General Studies: Science (06103) was read again from its page and stands at confidence 85 (batch reread_20261230_area_choice), ready for its re-read line. Once it is live, 20 of the 21 are left. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 21 of Foothill College's rows from the Dec 14 rounds batch carry public false, the same 21 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
   },
   {
    "area": "programs",
@@ -7536,6 +7536,33 @@
     "Name a contact",
     "No source"
    ]
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880",
+   "key": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880",
+   "kind": "programs_held_for_person",
+   "college": "MiraCosta College",
+   "pillar": "Collect",
+   "source": "kb/program_requirements_college/miracosta/held_for_person/15183.json and records/22006.json, read from https://catalog.miracosta.edu/disciplines/childdevelopment/; the rule is held_by_other_program in kb/_program_confidence_bar.py (refusal)",
+   "reason": "MiraCosta's 2026-27 catalog prints Child Development Teacher, a certificate (22006) and the A.A. degree earned by completing it (15183), in a section of its own with two course lists, 43 units and one outcome. Both are read: 22006 in records/, 15183 in held_for_person/. The loader leaves both out. The state lists one course for each, CDEV 212, which the catalog prints for two other certificates, so neither record places a course of the state's list. The loader then takes the page for another program's, because programs of other titles (07879, 15310, 22003) were read from it: one page prints all nine of the college's Child Development programs. The rule does not look at the record's own heading, which is this program's title. What decides it: a rule that lets a record in where its own heading is the program's title and it holds courses, or a person who says the section is not this program's. Measured on December 30: the rule leaves out 28 records on file. 27 of them hold no course and the other is 22006, so that change brings in these two programs alone, 22006 once its heading is read without the award in front of it.",
+   "examples": [
+    "15183 Child Development Teacher, A.A. Degree: https://catalog.miracosta.edu/disciplines/childdevelopment/, section 'Child Development Teacher', 43 units",
+    "22006 Child Development Teacher, Certificate of Achievement: the same section; the filed record's heading reads 'Certificate of Achievement Child Development Teacher'"
+   ],
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 2,
+    "what": "programs with no live record at MiraCosta College"
+   },
+   "leaves_when": "both records are loaded with their receipt, or a person says the section is not these programs' own",
+   "actions": [
+    "Name a contact",
+    "No source"
+   ],
+   "from": "S880, round s880t (kb/reference/programs/catalog_check_round_s880t_2026-12-30.json)",
+   "found_on": "2026-12-30",
+   "recheck_on": "2027-01-06"
   },
   {
    "area": "programs",
