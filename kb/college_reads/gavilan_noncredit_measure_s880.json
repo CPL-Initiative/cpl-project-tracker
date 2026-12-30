@@ -1,0 +1,54 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): a noncredit course carries no units, and four noncredit records of Gavilan College (36286, 36844, 36978, 39624) state their totals in units. Nobody has opened their catalog pages for that question. This read prints each line of it, so the record says what the page says. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Gavilan College",
+ "questions": {
+  "measure": "What the figure beside the program's total and its courses is: hours or units, in the page's own words."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Gavilan College (gavilan.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "measure"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4349",
+   "why": "36286",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "measure"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4345",
+   "why": "36844",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "measure"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
+   "why": "36978",
+   "cq_view": true,
+   "cq_catalog": 19344
+  },
+  {
+   "answers": [
+    "measure"
+   ],
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4346",
+   "why": "39624",
+   "cq_view": true,
+   "cq_catalog": 19344
+  }
+ ]
+}
