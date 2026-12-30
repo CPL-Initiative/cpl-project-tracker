@@ -88,13 +88,14 @@ function visit(p, hash) {
     colOf(every) === "" && pathText(every) === "" && every.root.querySelector(".cplpf-title").textContent === "Every program" && !!every.root.querySelector("#cplpw-list"));
   check("(3) ⭐ and it reports itself", ask(every) === "cpl-pathways/programs", ask(every));
   // A filter, the credentials, the colleges and a search each have one, at every college and at one.
-  const LIST = "#cplpw-list", SEARCH = ".cplps", COLLEGE = ".cplpc";
+  const LIST = "#cplpw-list", SEARCH = ".cplps", COLLEGE = ".cplpc", CREDENTIAL = ".cplpcr";
   [["programs/degree", LIST], ["credentials", LIST], ["colleges", LIST], ["search/ironworker", SEARCH], ["search/ironworker/programs", LIST], ["search/ironworker/credentials", LIST],
     ["college/Cerritos%20College", COLLEGE], ["college/Cerritos%20College/programs", LIST], ["college/Cerritos%20College/programs/cert", LIST], ["college/Cerritos%20College/search/ironworker", SEARCH],
-    ["college/Cerritos%20College/search/ironworker/programs", LIST], ["college/Cerritos%20College/credentials", LIST]].forEach(([v, opens]) => {
-    const l = page("#cpl-pathways/" + v), on = [LIST, SEARCH, COLLEGE].filter((x) => l.root.querySelector(x));
-    check("(3) ⭐ /" + v + " opens " + (opens === LIST ? "its list" : opens === SEARCH ? "the search" : "the college’s page") + ", it alone, and reports itself", ask(l) === "cpl-pathways/" + v && on.join() === opens && l.w.location.hash === "#cpl-pathways/" + v, [ask(l), on, l.w.location.hash]);
-    l.w.close();
+    ["college/Cerritos%20College/search/ironworker/programs", LIST], ["college/Cerritos%20College/credentials", LIST],
+    ["credential/OSHA%2030", CREDENTIAL], ["college/Cerritos%20College/credential/OSHA%2030", CREDENTIAL]].forEach(([v, opens]) => {
+    const l = page("#cpl-pathways/" + v), on = [LIST, CREDENTIAL, SEARCH, COLLEGE].filter((x) => l.root.querySelector(x) && !(x === SEARCH && opens === CREDENTIAL));
+    check("(3) ⭐ /" + v + " opens " + (opens === LIST ? "its list" : opens === SEARCH ? "the search" : opens === CREDENTIAL ? "the credential" : "the college’s page") + ", it alone, and reports itself", ask(l) === "cpl-pathways/" + v && on.join() === opens && l.w.location.hash === "#cpl-pathways/" + v, [ask(l), on, l.w.location.hash]);
+    setTimeout(() => l.w.close(), 0);   // a credential draws again once its files have answered
   });
   const open = page("#cpl-pathways/programs/conf");
   check("(3) a reviewer's filter in the address opens every program for anyone else", ask(open) === "cpl-pathways/programs", ask(open));
