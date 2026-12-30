@@ -4,7 +4,7 @@
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
  "what": "One verdict for each active COCI program of Cerro Coso Community College (18), Santa Ana College (17), Laney College (17) and Hartnell College (16) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
  "answers": {
-  "a": "Printed in the current catalog: its record is filed.",
+  "a": "Printed in the current catalog: its record is filed. The loader leaves Hartnell's 31590 out: held names its rule and the tracked row.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
   "c": "Not in the college's current catalog.",
   "d": "Could not be read (why says what stood in the way). No program here."
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Cerro Coso's 42678 and 30793 were held for a person because their earlier readings took the pages of other programs and kept no courses; the batch files both from the programs' own sections (PDF pp.79-80 and 105-106), and the two held files leave. The college's site refuses this reader, so no addendum to the catalog was looked for; the catalog itself names none. Santa Ana's online entries print the state's own control number, so a program there is found by its number: eight of the nine records stand on such an entry, and 46057 on the PDF, which alone prints its number. Its Science degree is two entries under one number, one for each emphasis, and 04264 holds both. Laney College's catalog has no department named for media, so nine of its programs in video, audio and virtual production stand in no list. Its Cal-GETC certificate (45097) is in the catalog's page of certificates and degrees and in none of the departments' lists; its record holds the courses of the college's own form for 2026-2027, and the catalog prints no outcomes for it. Hartnell's degree 'Agriculture With an Area of Emphasis' holds two numbers: 11803 has the whole degree and 12331 the area of Agricultural Production alone. Its A.A. in Spanish (19518) still stands in the catalog's list and prints no requirements, so it needs the college's word more than a new search.",
+ "when_loaded": "Cerro Coso's 42678 and 30793 were held for a person because their earlier readings took the pages of other programs and kept no courses; the batch files both from the programs' own sections (PDF pp.79-80 and 105-106), and the two held files leave. The college's site refuses this reader, so no addendum to the catalog was looked for; the catalog itself names none. Santa Ana's online entries print the state's own control number, so a program there is found by its number: eight of the nine records stand on such an entry, and 46057 on the PDF, which alone prints its number. Its Science degree is two entries under one number, one for each emphasis, and 04264 holds both. Laney College's catalog has no department named for media, so nine of its programs in video, audio and virtual production stand in no list. Its Cal-GETC certificate (45097) is in the catalog's page of certificates and degrees and in none of the departments' lists; its record holds the courses of the college's own form for 2026-2027, and the catalog prints no outcomes for it. Hartnell's Respiratory Care degree (31590) is printed and read, and the loader leaves its record out; held on its row says why. Hartnell's degree 'Agriculture With an Area of Emphasis' holds two numbers: 11803 has the whole degree and 12331 the area of Agricultural Production alone. Its A.A. in Spanish (19518) still stands in the catalog's list and prints no requirements, so it needs the college's word more than a new search.",
  "colleges": {
   "Cerro Coso Community College": {
    "slug": "cerro_coso_community",
@@ -201,8 +201,8 @@
    "R": 5,
    "none": 22
   },
-  "records_filed": 23,
-  "held_by_ruling": 0,
+  "records_filed": 22,
+  "held_by_ruling": 1,
   "found_page_empty": 0,
   "colleges": {
    "Cerro Coso Community College": {
@@ -282,8 +282,8 @@
      "R": 2,
      "none": 3
     },
-    "records_filed": 3,
-    "held_by_ruling": 0,
+    "records_filed": 2,
+    "held_by_ruling": 1,
     "found_page_empty": 0
    }
   }
@@ -3643,7 +3643,7 @@
     }
    ],
    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8",
-   "evidence": "The catalog prints the degree under the same award and a shorter title, 'Respiratory Care' (AS.RCP), and its list of its 108 programs names it. Its courses carry the letters RCP, and its first outcome names 'a respiratory care practitioner'. The state lists no course to compare. The bachelor's degree of the same name holds its own record.",
+   "evidence": "The catalog prints the degree under the same award and a shorter title, 'Respiratory Care' (AS.RCP), and its list of its 108 programs names it. Its courses carry the letters RCP, and its first outcome names 'a respiratory care practitioner'. The state lists no course to compare. No record is filed: the loader takes this page for the bachelor's degree of the same name (44537), which holds its record from a page of its own (BS.RC). The record read here waits in held_for_person/.",
    "state_courses": null,
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
@@ -3651,10 +3651,11 @@
    "catalog_title": "Respiratory Care",
    "catalog_heading": "Respiratory Care - AS.RCP",
    "our_title": "Respiratory Care Practitioner",
-   "record": {
-    "batch": "hand_filed_20261229_missing_14",
-    "file": "kb/program_requirements_college/hartnell/records/31590.json",
-    "confidence": 75
+   "held": {
+    "ruling": "the loader's title rule for a catalog tab (tab_names_another in kb/_program_requirements_college.py, from the S646 to S648 reviews)",
+    "words": "The tab AS.RCP is named 'Respiratory Care', which is also the title of 44537, the bachelor's degree, so the loader reads it as that program's tab. The rule compares titles alone: it does not look at the award, nor at the tab 44537 was read from, BS.RC.",
+    "file": "kb/program_requirements_college/hartnell/held_for_person/31590.json",
+    "hunt_row": "hunt-programs-hartnell-31590-loader-title-rule-s880"
    }
   },
   {

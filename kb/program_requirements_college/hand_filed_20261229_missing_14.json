@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 23,
+ "records": 22,
  "public": 18,
- "not_public": 5,
+ "not_public": 4,
  "refused": [],
- "with_outcomes": 22,
+ "with_outcomes": 21,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_14';",
  "colleges": {
   "cerro_coso_community": {
@@ -183,21 +183,6 @@
      "sha256": "8197e18f089c774a2c99c99ccfb5d76819dd68489e8e1fd0afb81be3c49e1c8f"
     },
     {
-     "control_number": "31590",
-     "title": "Respiratory Care Practitioner",
-     "award": "A.S. Degree",
-     "confidence": 75,
-     "public": false,
-     "flags": [
-      "no_state_course_list",
-      "course_added",
-      "close_match_verify"
-     ],
-     "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8",
-     "outcomes": 3,
-     "sha256": "2ce2778c06c0af3fc38a7bbf6fe79499a5d98ea7f1370e481855f61aec3cf6a6"
-    },
-    {
      "control_number": "40742",
      "title": "High School Equivalency Preparation",
      "award": "Noncredit program",
@@ -212,7 +197,7 @@
      "sha256": "c7c198127beacee880e9c91b2a8a7dacaa1dbef5b421b4924d64e56525e0a8ff"
     }
    ],
-   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Hartnell College\" -f only=12331,31590,40742"
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Hartnell College\" -f only=12331,40742"
   },
   "laney": {
    "college": "Laney College",

@@ -648,33 +648,22 @@
   ]
  },
  "catalog_year": "2026-2027",
- "extracted_run": "20261229",
- "hand_filed": {
-  "batch": "hand_filed_20261229_missing_14",
-  "confidence": 75,
-  "public": false,
+ "staging": {
   "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8",
+  "machine_bar": 0,
+  "parser_issues": [],
+  "confidence": 75,
   "retrieved": "2026-12-29 14:24-14:35 PT",
   "match_confidence": 95,
   "match_why": "the same award (A.S.), under the title 'Respiratory Care'; the state lists no course to compare",
-  "machine_bar": 0,
   "flags": [
    "no_state_course_list",
    "course_added",
    "close_match_verify"
   ],
-  "parser_issues": [],
-  "handoff": {
-   "branch": "claude/missing-records-14-s880",
-   "folder": "kb/college_reads",
-   "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
-   "by": "the missing-records worker (S880)",
-   "filed_by": "the missing-records worker (S880)"
-  },
-  "staged_sha256": "93efc61f39ee49d08e39c906c0ab2bd3ea9e8273c8a83b8e9cbdd665e944e941",
+  "closed_list": "none: the state Program Course File lists no course for this program",
   "parser_notes": [
    "9 lists, 34 course rows, the program page's Requirements and General tabs"
-  ],
-  "closed_list": "none: the state Program Course File lists no course for this program"
+  ]
  }
 }

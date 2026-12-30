@@ -1,20 +1,20 @@
 {
- "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261229_missing_14.json (run names the reader's runs of 2026-12-29 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else. Read by tests/missing_records_s880p_test.py.",
+ "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261229_missing_14.json (run names the reader's runs of 2026-12-29 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else. aside holds the lines of the one record that stands beside the batch, in held_for_person/. Read by tests/missing_records_s880p_test.py.",
  "programs": {
   "01957": {
    "slug": "cerro_coso_community",
    "run": "52625305496",
    "pages": [
     {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=121",
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
      "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=64",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
      "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
-     "sha256": "fc55c1ef8098dcd0"
-    },
-    {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=121",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
@@ -133,15 +133,15 @@
    "run": "52625305496",
    "pages": [
     {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=100",
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
      "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=64",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
      "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
-     "sha256": "fc55c1ef8098dcd0"
-    },
-    {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=100",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
@@ -358,15 +358,15 @@
    "run": "52625305496",
    "pages": [
     {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=101",
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
      "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=64",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
      "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
-     "sha256": "fc55c1ef8098dcd0"
-    },
-    {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=101",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
@@ -544,15 +544,15 @@
    "run": "52625305496",
    "pages": [
     {
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=102",
+     "sha256": "fc55c1ef8098dcd0"
+    },
+    {
      "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=64",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
      "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
-     "sha256": "fc55c1ef8098dcd0"
-    },
-    {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=102",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
@@ -784,11 +784,11 @@
    "run": "52625305496",
    "pages": [
     {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=105",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=105",
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
@@ -887,11 +887,11 @@
    "run": "52625305496",
    "pages": [
     {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=114",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=114",
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
@@ -982,11 +982,11 @@
    "run": "52625305496",
    "pages": [
     {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=91",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=91",
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
@@ -1187,11 +1187,11 @@
    "run": "52625305496",
    "pages": [
     {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=79",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
-     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=79",
+     "url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=65",
      "sha256": "fc55c1ef8098dcd0"
     },
     {
@@ -3153,6 +3153,82 @@
     "2 units required"
    ]
   },
+  "40742": {
+   "slug": "hartnell",
+   "run": "52633155308",
+   "pages": [
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/requirements-ipyf8",
+     "sha256": "4d3b237ed336ceea"
+    },
+    {
+     "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/general-aoYks",
+     "sha256": "712588bd7e3b0f2b"
+    }
+   ],
+   "lines": [
+    "High School Equivalency - NCCT.HSE",
+    "High School Equivalency - NCCT.HSE",
+    "Download as PDF",
+    "High School Equivalency",
+    "General",
+    "Requirements",
+    "Required Courses",
+    "Required Course",
+    "Complete ALL of the following Courses:",
+    "HSE640",
+    "High School Equivalency: HISET/GED Level 1 or",
+    "0 cr",
+    "HSE650",
+    "High School Equivalency: HISET/GED Level 2",
+    "0 cr",
+    "Complete ALL of the following Courses:",
+    "HSE650",
+    "High School Equivalency: HISET/GED Level 2 or",
+    "0 cr",
+    "HSE650S",
+    "High School Equivalency: HISET/GED Level 2 in Spanish",
+    "0 cr",
+    "Complete ALL of the following Courses:",
+    "HSE660",
+    "High School Equivalency: HISET/GED Level 3 or",
+    "0 cr",
+    "HSE660S",
+    "High School Equivalency: HISET/GED Level 3 in Spanish",
+    "0 cr",
+    "Total Required Credits",
+    "0",
+    "Non Credit - Total hours",
+    "162",
+    "High School Equivalency - NCCT.HSE",
+    "High School Equivalency - NCCT.HSE",
+    "Download as PDF",
+    "High School Equivalency",
+    "General",
+    "Requirements",
+    "Program Type",
+    "Non Credit - Competency",
+    "Meta-Major",
+    "Counseling",
+    "Department Title",
+    "High School Equivalency",
+    "Catalog Description",
+    "The Certificate of Competency in High School Equivalency Preparation is awarded upon the successful completion of the High School Equivalency (HSE) preparation courses: HSE 640, 650, and 660 (or HSE 640S, 650S and 660S). This noncredit program is intended for individuals who are preparing to attempt the state of California approved High School Equivalency exams (GED or HiSET). This certificate also prepares students to achieve academic, career, and lifelong learning goals, including preparing to succeed in college level work.",
+    "Degree",
+    "CTN-I - Non-Credit Cert of Competency",
+    "Program Goal",
+    "Local",
+    "Program Outcomes",
+    "Upon completion of this course, students will be able to:",
+    "Outcome",
+    "This noncredit program will provide students without a High School Diploma or its equivalent, the necessary skills to prepare for taking and passing the GED or HiSET equivalency exams and earning a California Certificate of High School Equivalency. Students will gain academic skills including: reading comprehension, critical thinking, basic composition including writing and",
+    "editing a coherent text, inferences and interpretation, arithmetic, prealgebra, algebra and basic trigonometry skills. Students will also be able to apply those skills to the subject area tests for the GED or HiSET examinations. The program-level learning outcome for these courses is the preparation and successful completion of a high school equivalency by taking the GED/HiSET examinations, and acquiring skills necessary for continuing a student’s career or academic goals. These are no-cost courses, however, students will pay for High School Equivalency (GED or HiSET) examinations. This certificate is a zero-cost textbook program.",
+    "Program Objective: Upon successful completion of this program a student will be able to: Apply the academic skills necessary for continuing career or academic goals by preparing for and successfully completing a high school equivalency examination",
+    "*There is a $10 Student Activities fee. However, there are no tuition fees because noncredit courses do not earn units/credits."
+   ]
+  }
+ },
+ "aside": {
   "31590": {
    "slug": "hartnell",
    "run": "52625394116",
@@ -3307,80 +3383,6 @@
     "2. demonstrate effective oral and written communication skills",
     "3. interact effectively with other members of the healthcare team",
     "4. communicate effectively in diverse groups while respecting beliefs and values of all persons"
-   ]
-  },
-  "40742": {
-   "slug": "hartnell",
-   "run": "52633155308",
-   "pages": [
-    {
-     "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/requirements-ipyf8",
-     "sha256": "4d3b237ed336ceea"
-    },
-    {
-     "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/general-aoYks",
-     "sha256": "712588bd7e3b0f2b"
-    }
-   ],
-   "lines": [
-    "High School Equivalency - NCCT.HSE",
-    "High School Equivalency - NCCT.HSE",
-    "Download as PDF",
-    "High School Equivalency",
-    "General",
-    "Requirements",
-    "Required Courses",
-    "Required Course",
-    "Complete ALL of the following Courses:",
-    "HSE640",
-    "High School Equivalency: HISET/GED Level 1 or",
-    "0 cr",
-    "HSE650",
-    "High School Equivalency: HISET/GED Level 2",
-    "0 cr",
-    "Complete ALL of the following Courses:",
-    "HSE650",
-    "High School Equivalency: HISET/GED Level 2 or",
-    "0 cr",
-    "HSE650S",
-    "High School Equivalency: HISET/GED Level 2 in Spanish",
-    "0 cr",
-    "Complete ALL of the following Courses:",
-    "HSE660",
-    "High School Equivalency: HISET/GED Level 3 or",
-    "0 cr",
-    "HSE660S",
-    "High School Equivalency: HISET/GED Level 3 in Spanish",
-    "0 cr",
-    "Total Required Credits",
-    "0",
-    "Non Credit - Total hours",
-    "162",
-    "High School Equivalency - NCCT.HSE",
-    "High School Equivalency - NCCT.HSE",
-    "Download as PDF",
-    "High School Equivalency",
-    "General",
-    "Requirements",
-    "Program Type",
-    "Non Credit - Competency",
-    "Meta-Major",
-    "Counseling",
-    "Department Title",
-    "High School Equivalency",
-    "Catalog Description",
-    "The Certificate of Competency in High School Equivalency Preparation is awarded upon the successful completion of the High School Equivalency (HSE) preparation courses: HSE 640, 650, and 660 (or HSE 640S, 650S and 660S). This noncredit program is intended for individuals who are preparing to attempt the state of California approved High School Equivalency exams (GED or HiSET). This certificate also prepares students to achieve academic, career, and lifelong learning goals, including preparing to succeed in college level work.",
-    "Degree",
-    "CTN-I - Non-Credit Cert of Competency",
-    "Program Goal",
-    "Local",
-    "Program Outcomes",
-    "Upon completion of this course, students will be able to:",
-    "Outcome",
-    "This noncredit program will provide students without a High School Diploma or its equivalent, the necessary skills to prepare for taking and passing the GED or HiSET equivalency exams and earning a California Certificate of High School Equivalency. Students will gain academic skills including: reading comprehension, critical thinking, basic composition including writing and",
-    "editing a coherent text, inferences and interpretation, arithmetic, prealgebra, algebra and basic trigonometry skills. Students will also be able to apply those skills to the subject area tests for the GED or HiSET examinations. The program-level learning outcome for these courses is the preparation and successful completion of a high school equivalency by taking the GED/HiSET examinations, and acquiring skills necessary for continuing a student’s career or academic goals. These are no-cost courses, however, students will pay for High School Equivalency (GED or HiSET) examinations. This certificate is a zero-cost textbook program.",
-    "Program Objective: Upon successful completion of this program a student will be able to: Apply the academic skills necessary for continuing career or academic goals by preparing for and successfully completing a high school equivalency examination",
-    "*There is a $10 Student Activities fee. However, there are no tuition fees because noncredit courses do not earn units/credits."
    ]
   }
  }

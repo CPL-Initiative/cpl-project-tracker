@@ -23,6 +23,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       words of its records: tests/missing_records_s880k_test.py
   kb/reference/programs/catalog_check_round_s880l_2026-12-29.json   Santa Rosa Junior College (25), Napa Valley and Diablo Valley (19
       each), and Cuesta (18); the words of its records: tests/missing_records_s880l_test.py
+  kb/reference/programs/catalog_check_round_s880p_2026-12-29.json   Cerro Coso (18), Santa Ana and Laney (17 each), and Hartnell
+      (16); the words of its records: tests/missing_records_s880p_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -110,6 +112,10 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "napa_valley": re.compile(r"list of \d+ degrees and certificates"),
     "diablo_valley": re.compile(r"department pages link \d+ programs"),
     "cuesta": re.compile(r"Programs Index lists \d+ entries"),
+    "cerro_coso_community": re.compile(r"PDF pp?\.\d"),
+    "santa_ana": re.compile(r"lists of its \d+ programs"),
+    "laney": re.compile(r"lists of its \d+ programs"),
+    "hartnell": re.compile(r"list of its \d+ programs"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -292,6 +298,10 @@ PINS = {
         "answers": {"a": 14, "b": 3, "c": 64}, "freed": ["13898", "35878", "36080"],
         "own_gap": [("napa_valley", cn) for cn in ("19126", "31158", "36528")], "retired_c": ["37015"], "renames": [], "batch": HF.MISSING_12,
         "records": 14, "public": 8, "replaced": [("santa_rosa_junior", "37016")]},
+    "catalog_check_round_s880p_2026-12-29.json": {
+        "colleges": {"Cerro Coso Community College": 18, "Santa Ana College": 17, "Laney College": 17, "Hartnell College": 16},
+        "answers": {"a": 23, "b": 2, "c": 43}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_14, "records": 22,
+        "public": 18, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -457,7 +467,7 @@ def one_round(name, pin):
     apart = {k for k in printed if P[k].get("record") and "places_none_of_list" in record_on_file(*k)["hand_filed"]["flags"]}
     check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record") and k not in apart)
               and (member[k]["cause"] == "places_none") == bool(P[k].get("kept") or k in apart) for k in printed),
-          "a printed program waits in the gap: %d to load (%d with none of the state's courses), %d under Sam's ruling, %d whose earlier file places no course"
+          "a printed program waits in the gap: %d to load (%d with none of the state's courses), %d held by a ruling or by the loader's own rule, %d whose earlier file places no course"
           % (D["totals"]["records_filed"], len(apart), D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0)))
     check(all(place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
               for k, r in P.items() if r["verdict"] == "RETIRED"), "a certificate retired for Cal-GETC scores 0 and says so")

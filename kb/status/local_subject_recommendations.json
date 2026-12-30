@@ -58,15 +58,15 @@
   },
   "program_titles": {
    "one or mixed": {
-    "right": 1091,
+    "right": 1090,
     "asked": 1935,
-    "share": 0.564,
+    "share": 0.563,
     "score": 56
    },
    "several agree": {
-    "right": 779,
-    "asked": 1200,
-    "share": 0.649,
+    "right": 781,
+    "asked": 1201,
+    "share": 0.65,
     "score": 65
    }
   },

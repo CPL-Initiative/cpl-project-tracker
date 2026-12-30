@@ -8,23 +8,25 @@ verdicts stand in kb/reference/programs/catalog_check_round_s880p_2026-12-29.jso
 holds the lines each record was read from.
 
 This file holds one reader a college (READERS). WHAT GOES RED HERE: tests/missing_records_common.py, whose run() reads
-each record's lines again with them.
+each record's lines again with them, and aside(), for the one record the loader leaves out.
 
 Offline, no network. tests/catalog_check_round_test.py runs this file (tests/every_test_runs_test.py UNRUN).
 """
+import copy
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb"))
+import _program_requirements_college as C  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
-from missing_records_common import COUNT, NO_DEGREE, a_list, ends, run  # noqa: E402
+from missing_records_common import COUNT, NO_DEGREE, SPOILS, a_list, differs, ends, read, run  # noqa: E402
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880p_2026-12-29.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880p_pages.json")
 BATCH = HF.MISSING_14
-SIZE = {"courses": 1129, "outcomes": 61, "careers": 46}      # what the records hold, all together
+SIZE = {"courses": 1082, "outcomes": 58, "careers": 45}      # what the records hold, all together
 FIGURE = r"\d+(?:\.\d+)?(?: ?- ?\d+(?:\.\d+)?)?"               # '3', '2.5', '1 -4', '18 - 26'
 
 
@@ -293,5 +295,26 @@ def hartnell(lines):
 READERS = {"cerro_coso_community": cerro_coso, "santa_ana": santa_ana, "laney": laney, "hartnell": hartnell}
 
 
+def aside():
+    """Hartnell's 31590, read from the same catalog and kept beside the batch: the loader's title rule leaves out a record of its
+    tab. The record says what the page says, a changed copy does not, and the rule still refuses the tab. Once it no longer
+    does, the record is filed and this check goes."""
+    college = os.path.join("kb", "program_requirements_college", "hartnell")
+    filed, page = read(os.path.join(college, "held_for_person", "31590.json")), read(PAGES)["aside"]["31590"]
+    wrong = differs(filed, page, hartnell)
+    print("%s  31590 stands beside the batch, and its page and its record read the same, list by list: %r" % ("FAIL" if wrong else "ok  ", wrong[:3]))
+    missed = []
+    for what, change in SPOILS.items():
+        bad = copy.deepcopy(filed)
+        change(bad["record"])
+        missed += [] if differs(bad, page, hartnell) else [what]
+    print("%s  red on each of the %d changes to it: %r" % ("FAIL" if missed else "ok  ", len(SPOILS), missed))
+    title = {s["control_number"]: C._plain(s["title"]) for s in read(os.path.join(college, "sources.json"))}
+    tab = next(e["name"] for e in read(os.path.join(college, "capture.json"))["coursedog"]["catalog"] if e["code"] == "AS.RCP")
+    refused = C.tab_names_another(filed["title"], C.cd_name_title_kind(tab)[0], {t for cn, t in title.items() if cn != "31590"})
+    print("%s  the loader takes the tab %r for 44537's, %r" % ("ok  " if refused and title["44537"] == C._plain(tab) else "FAIL", tab, title["44537"]))
+    return 1 if wrong or missed or not refused or title["44537"] != C._plain(tab) else 0
+
+
 if __name__ == "__main__":
-    sys.exit(run(ROUND, BATCH, PAGES, READERS, SIZE))
+    sys.exit(max(run(ROUND, BATCH, PAGES, READERS, SIZE), aside()))
