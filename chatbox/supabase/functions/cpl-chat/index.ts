@@ -4197,6 +4197,7 @@ function buildCredentialCheck(check: any, shown: any[], recs?: Map<string, any> 
 function namesFurther(title: any, credential: string): boolean {
   const asked = credentialNames(credentialWords(credential)), words = credentialWords(title), row = credentialNames(words);
   for (const k of Object.keys(CREDENTIAL_OTHER)) {
+    if (k === "post") continue;   // "post production" is another thing, not a step past the peace officers' certificate
     if (!asked.all.has(k) || !row.all.has(k)) continue;
     if (CREDENTIAL_OTHER[k].some((w: any) => row.all.has(w) && !asked.all.has(w))) return true;
   }
@@ -4211,22 +4212,24 @@ function plainTitle(title: any): string {
 // The exhibits that name each credential anywhere in the state. Null when the read fails: no result is no answer.
 async function fetchCredentialStatewide(credentials: string[], askedGeo: any, geoMap: any, sb: any): Promise<any> {
   if (!credentials || credentials.length === 0) return null;
-  const like = new Set();
-  for (const c of credentials) {
-    const words = credentialWords(c);
+  // One read for each credential: a broad short name ("rn" stands in 808 titles) never crowds out another credential's rows.
+  const reads = await Promise.all(credentials.slice(0, 3).map((c: any) => {
+    const like = new Set(), words = credentialWords(c);
     like.add(words.join("%"));
     for (const k of credentialNames(words).all) {
       if (!CREDENTIAL_SHORT[k]) continue;
       like.add(k);
       for (const long of CREDENTIAL_SHORT[k]) like.add(credentialWords(long).join("%"));
     }
-  }
-  const ex = await sb.from("chatbox_exhibits").select("college,exhibit_title,cpl_type,courses").or([...like].map((p: any) => `exhibit_title.ilike."%${p}%"`).join(",")).limit(1000);
-  if (ex.error || !ex.data) { console.error("credential statewide, exhibits unavailable:", ex.error && ex.error.message); return null; }
+    return sb.from("chatbox_exhibits").select("college,exhibit_title,cpl_type,courses").or([...like].map((p: any) => `exhibit_title.ilike."%${p}%"`).join(",")).limit(1000);
+  }));
+  const lost = reads.find((r: any) => r.error || !r.data);
+  if (lost) { console.error("credential statewide, exhibits unavailable:", lost.error && lost.error.message); return null; }
+  const rows = reads.flatMap((r: any) => r.data);
   const near = (c: any) => proximityBand((geoMap && geoMap.get(c)) || null, askedGeo), km = (c: any) => { const d = proximityKm(c, askedGeo); return d === null ? 1e6 : d; };
   const gather = (test: any) => {
     const by = new Map();
-    for (const r of ex.data) {
+    for (const r of rows) {
       const name = credentials.find((c: any) => test(r.exhibit_title, c));
       if (!name) continue;
       const at = by.get(r.college) || { college: r.college, credential: name, courses: new Map(), areas: new Set(), titles: new Set(), types: new Set() };
@@ -4240,32 +4243,52 @@ async function fetchCredentialStatewide(credentials: string[], askedGeo: any, ge
     }
     return [...by.values()].sort((a: any, b: any) => near(b.college) - near(a.college) || km(a.college) - km(b.college) || String(a.college).localeCompare(String(b.college)));
   };
-  return { credentials, own: gather(namesCredential), further: gather(namesFurther), whole: ex.data.length < 1000 };
+  return { credentials, own: gather(namesCredential), further: gather(namesFurther), whole: reads.every((r: any) => r.data.length < 1000) };
 }
 
-// The result, as the last thing the model reads before it writes.
-function buildCredentialStatewide(found: any, askedGeo: any, geoMap: any): string {
-  if (!found) return "";
-  const names = found.credentials.map((c: any) => c.toUpperCase()).join(" and "), place = (askedGeo && askedGeo.label) || "";
+// The credit to name, settled here: the nearest college first, then the visitor's own credential before a further one, then
+// general education credit. The model left it out twice while it was one line of a list (S880).
+function settledPrecedent(found: any, askedGeo: any, geoMap: any): any {
+  if (!found) return null;
   const own = found.own.filter((r: any) => r.courses.size > 0), areas = found.own.filter((r: any) => r.courses.size === 0 && r.areas.size > 0);
   const further = own.length < 3 ? found.further.filter((r: any) => r.courses.size > 0) : [];
-  if (own.length + areas.length + further.length === 0) return "";
+  const all = own.concat(further, areas);
+  if (all.length === 0) return null;
+  const names = found.credentials.map((c: any) => (CREDENTIAL_SHORT[c] ? c.toUpperCase() : c)).join(" and ");
+  const band = (r: any) => proximityBand((geoMap && geoMap.get(r.college)) || null, askedGeo);
+  const best = all.reduce((x: any, y: any) => (band(y) > band(x) ? y : x), all[0]);
+  const place = `${best.college}${geoLabel((geoMap && geoMap.get(best.college)) || null, distanceText(best.college, askedGeo))}`;
+  const holder = further.includes(best) ? `people who hold the further credential ${[...best.titles][0] || "a level above"}, a step past ${names}` : `people who hold ${names}`;
+  const sentence = best.courses.size
+    ? `${place} has already approved ${[...best.courses.values()].slice(0, 3).join(", ")} for ${holder}`
+    : `${place} has already approved general education credit (${[...best.areas].slice(0, 2).join(", ")}), and no course, for ${holder}`;
+  return { best, own, further, areas, names, sentence };
+}
+
+// The credit on record as one block. Where the prospective block stands, this takes the place of its own precedent lines
+// (buildPrecedentLines); elsewhere it is the last thing the model reads before it writes.
+function buildCredentialStatewide(found: any, askedGeo: any, geoMap: any): string {
+  const settled = settledPrecedent(found, askedGeo, geoMap);
+  if (!settled) return "";
+  const { own, further, areas, names } = settled, place = (askedGeo && askedGeo.label) || "";
   const line = (r: any) => {
     const codes = [...r.courses.values()], titles = [...r.titles];
     const what = codes.length ? `${codes.slice(0, 6).join(", ")}${codes.length > 6 ? ` and ${codes.length - 6} more` : ""}` : [...r.areas].slice(0, 4).join(", ");
     return `  - ${r.college}${geoLabel((geoMap && geoMap.get(r.college)) || null, distanceText(r.college, askedGeo))}: ${what} (${[titles.slice(0, 2).join("; "), [...r.types].join(", ")].filter(Boolean).join("; ")})\n`;
   };
-  let ctx = `\n\n--- Credit colleges have already approved for ${names} (worked out from every college's own exhibits${place ? `, nearest ${place} first` : ""}) ---\n`;
+  let ctx = `\nPRECEDENT ON RECORD for ${names} (worked out from every college's own exhibits${place ? `, nearest ${place} first` : ""}):\n`;
+  ctx += `NAME THIS ONE, in one sentence after the courses: ${settled.sentence}.\n`;
   if (own.length) ctx += `${found.whole ? own.length : `At least ${own.length}`} ${own.length === 1 ? "college gives" : "colleges give"} a course for it:\n${own.slice(0, 6).map(line).join("")}`;
   if (further.length) ctx += `For people who hold a FURTHER credential in the same line, not for ${names} alone:\n${further.slice(0, 3).map(line).join("")}`;
   if (areas.length) ctx += `General education or elective credit only, no course:\n${areas.slice(0, 4).map(line).join("")}`;
-  // The one to name is settled here, by the place asked about and then by whose credential it is, and not left to the model.
-  const band = (r: any) => proximityBand((geoMap && geoMap.get(r.college)) || null, askedGeo);
-  const all = own.concat(further, areas), best = all.reduce((a: any, b: any) => (band(b) > band(a) ? b : a), all[0]);
-  const who = further.includes(best) ? `, for people who hold the further credential (${[...best.titles][0] || "a level above"})` : "";
-  const gives = best.courses.size ? [...best.courses.values()].slice(0, 3).join(", ") : `general education credit (${[...best.areas].slice(0, 2).join(", ")})`;
-  ctx += `Answer what was asked first. Then name this one in one sentence, as credit a college has already approved: ${best.college}, ${gives}${who}. Never say that no college has done it. At a college not named here nothing is on record yet, which is not a refusal: its CPL office can review a request.\n`;
+  ctx += `Never say that no college has done it, and never call the request a first. At a college not named here nothing is on record yet, which is not a refusal: its CPL office can review a request.\n`;
   return ctx;
+}
+
+// The same sentence beside the question. Said only among the instructions, it was passed over in two answers of two (S880).
+function precedentNote(found: any, askedGeo: any, geoMap: any): string {
+  const settled = settledPrecedent(found, askedGeo, geoMap);
+  return settled ? `\n\n(COBI's records, to include in one sentence after the courses to ask about: ${settled.sentence}.)` : "";
 }
 
 // ── Prospective credit: the courses a held credential could count toward ──────
@@ -5010,7 +5033,9 @@ function buildProspectiveContext(
   // matched title and an LVN award would read as the CNA holder's precedent).
   const typical: Map<string, any> = extras && extras.typical instanceof Map ? extras.typical : new Map<string, any>();
   out += buildQuickList(typical, ordered.map((x) => ({ top_code: x.top, background: marked ? x.background : null })));
-  if (extras && extras.recs && (heldPhrases || []).length > 0) {
+  if (extras && extras.settled) {
+    out += extras.settled;
+  } else if (extras && extras.recs && (heldPhrases || []).length > 0) {
     out += buildPrecedentLines(credentials, extras.recs, extras.adopters || null, extras.precedentCourses || null,
       marked ? targets.map((x) => ({ top: x.top, title: x.title })) : null);
   }
@@ -8165,7 +8190,7 @@ Deno.serve(async (req: Request) => {
     // askedGeo anchor, so the two catalog sections agree about what "nearest"
     // means. Empty until the search_college_programs migration is applied.
     let programsContext = "";
-    let credentialCheck = "";
+    let credentialCheck = "", statewideCredit: any = null;
     if (programsResults && programsResults.length > 0) {
       const home = singleProfile?.college || null;
       programsContext = buildProgramsContext(programsResults, home, askedGeo, geoMap, askedProgram(routeText, home));
@@ -8194,7 +8219,7 @@ Deno.serve(async (req: Request) => {
       }
     } else if (!singleProfile?.college) {
       const credentials = creditCredentials(routeText);
-      if (credentials.length) credentialCheck = buildCredentialStatewide(await fetchCredentialStatewide(credentials, askedGeo, geoMap, sb), askedGeo, geoMap);
+      if (credentials.length) statewideCredit = await fetchCredentialStatewide(credentials, askedGeo, geoMap, sb);
     }
 
     // Credit disposition — shaped once detection has resolved, so "at MY college"
@@ -8381,7 +8406,8 @@ Deno.serve(async (req: Request) => {
             heldPhrases.length > 0 ? fetchPrecedentCourses(heldTitles, recs, adopters, sb).catch(() => null) : Promise.resolve(null),
           ]);
           prospectiveContext = buildProspectiveContext(pairs, courseRows, heldTitles, college, askedGeo, heldPhrases, heldTerms,
-            { typical: foldTypicalRows(typicalRows), teachers: teacherRows, recs, adopters, geoMap, precedentCourses });
+            { typical: foldTypicalRows(typicalRows), teachers: teacherRows, recs, adopters, geoMap, precedentCourses,
+              settled: buildCredentialStatewide(statewideCredit, askedGeo, geoMap) });
         }
       }
     } catch (e) {
@@ -8463,6 +8489,9 @@ Deno.serve(async (req: Request) => {
     const rulesOverlay = await fetchSierraRules(sb);
     const ruleReport = { fired: [] as string[], overridden: [] as string[] };
 
+    // One place for the precedent: inside the prospective block where that stands, and last of all where it does not.
+    if (statewideCredit && !prospectiveContext) credentialCheck = buildCredentialStatewide(statewideCredit, askedGeo, geoMap);
+
     const systemPrompt = buildSystemPrompt(
       promptSections, liveMetrics, collegeContext, topicContext, searchMode,
       multiTurn, offeringsContext, programsContext, audienceKey ? AUDIENCE_RULES[audienceKey] : "",
@@ -8523,7 +8552,7 @@ Deno.serve(async (req: Request) => {
           },
           { type: "text", text: systemPrompt.volatile },
         ],
-        messages: [...convo, { role: "user", content: trimmedQuery }],
+        messages: [...convo, { role: "user", content: trimmedQuery + precedentNote(statewideCredit, askedGeo, geoMap) }],
       }),
     });
 

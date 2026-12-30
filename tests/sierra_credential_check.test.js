@@ -58,7 +58,7 @@ const listRows = (which) => [].concat(...PROGRAMS.filter(([n]) => which.includes
     M = liftBlock(FN, "// ── The courses a program lists, at the one college asked", "// ── Prospective credit: the courses a held credential could count toward",
       ["asksProgramCourses", "creditCredentials", "namesCredential", "withoutCredentials", "creditKey", "fetchCredentialCheck",
        "buildCredentialCheck", "programsShown", "buildProgramCoursesContext", "CREDENTIAL_SHORT", "fetchCredentialStatewide",
-       "buildCredentialStatewide", "namesFurther", "plainTitle"]);
+       "buildCredentialStatewide", "namesFurther", "plainTitle", "precedentNote"]);
     // The distance helpers stand elsewhere in the file; the block above finds them by name.
     Object.assign(global, liftBlock(FN, "const REGION_NEIGHBORS", "// ── One college under the course list's two spellings (S343)",
       ["proximityBand", "proximityKm", "distanceText", "geoLabel"]));
@@ -216,23 +216,33 @@ const listRows = (which) => [].concat(...PROGRAMS.filter(([n]) => which.includes
     const got = await M.fetchCredentialStatewide(["cna"], near, geo, db(rows));
     const text = M.buildCredentialStatewide(got, near, geo);
     check("who gives a CNA credit, and who gives it one step on", got.own.length === 3 && got.further.map((r) => r.college).join() === "Chaffey College", JSON.stringify(got.own.map((r) => r.college)));
-    const own = text.split("FURTHER credential")[0], further = text.split("FURTHER credential")[1] || "";
+    const list = text.split("NAME THIS ONE")[1].split("\n").slice(1).join("\n"), own = list.split("FURTHER credential")[0], further = list.split("FURTHER credential")[1] || "";
     check("a course for it: the colleges and their courses", /2 colleges give a course for it:/.test(own) && /Mission College[^\n]*: HOC 019A/.test(own) && /Lemoore College[^\n]*: HS 061/.test(own), text);
     check("the acute care credit is named, for those who hold it", /Chaffey College \(San Bernardino County, Inland Empire[^)]*\): NURVN 414 \(Acute Care Nursing Assistant/.test(further) && !/Chaffey/.test(own), text);
     check("general education credit stands apart", /General education or elective credit only, no course:\n  - Los Angeles Pierce College[^\n]*LACCD GE Area 7/.test(text), text);
     check("a teacher's name in a title is never passed on", !/Pat Example|LC Faculty/.test(text) && M.plainTitle("Ms. Example, Medical Terminology") === "" && M.plainTitle("AP Art History") === "AP Art History", text);
     check("another credential's exhibit stays out", !/EMT 1/.test(text));
-    check("the one to name is the nearest, with who it is for", /as credit a college has already approved: Chaffey College, NURVN 414, for people who hold the further credential \(Acute Care Nursing Assistant: Vocational Nursing Foundations\)\./.test(text), text);
+    check("the one to name is the nearest, with who it is for", /NAME THIS ONE, in one sentence after the courses: Chaffey College \(San Bernardino County[^)]*\) has already approved NURVN 414 for people who hold the further credential Acute Care Nursing Assistant: Vocational Nursing Foundations, a step past CNA\./.test(text), text);
+    // Said only among the instructions, the sentence was passed over in two live answers of two (December 30, 2026).
+    const note = M.precedentNote(got, near, geo);
+    check("the same sentence stands beside the question", /^\n\n\(COBI's records, to include in one sentence after the courses to ask about: Chaffey College \(San Bernardino County[^)]*\) has already approved NURVN 414 for people who hold the further credential/.test(note) && note.length < 420, note);
+    check("nothing on record: no note", M.precedentNote(null, near, geo) === "" && M.precedentNote({ credentials: ["cna"], own: [], further: [], whole: true }, near, geo) === "");
+    check("it goes with the question to the model, and the log keeps the question alone", /messages: \[\.\.\.convo, \{ role: "user", content: trimmedQuery \+ precedentNote\(statewideCredit, askedGeo, geoMap\) \}\]/.test(FN) && (FN.match(/precedentNote\(/g) || []).length === 2);
+    check("the precedent has one place: the prospective block, or last where that block is empty", /if \(extras && extras\.settled\) \{\s*out \+= extras\.settled;\s*\} else if \(extras && extras\.recs/.test(FN)
+      && /settled: buildCredentialStatewide\(statewideCredit, askedGeo, geoMap\) \}\);/.test(FN) && /if \(statewideCredit && !prospectiveContext\) credentialCheck = buildCredentialStatewide\(/.test(FN));
+    check("POST's other words are another thing, not a further credential", !M.namesFurther("Post Production Certificate", "post") && !M.namesFurther("Post-Secondary Teaching", "post certificate") && M.namesFurther("Advanced EMT", "emt") && M.namesFurther("Acute Care Nursing Assistant", "cna"));
+    const two = await M.fetchCredentialStatewide(["cna", "emt"], near, geo, db(rows));
+    check("two credentials, two reads, each college once", two.own.length === 4 && two.whole === true && /for \(const r of rows\)/.test(FN) && /credentials\.slice\(0, 3\)\.map/.test(FN), JSON.stringify(two.own.map((r) => r.college)));
     const anywhere = M.buildCredentialStatewide(await M.fetchCredentialStatewide(["cna"], null, geo, db(rows)), null, geo);
-    check("no place asked: the visitor's own credential comes first", /already approved: Lemoore College, HS 061\./.test(anywhere), anywhere);
+    check("no place asked: the visitor's own credential comes first", /NAME THIS ONE[^\n]*: Lemoore College \(Kings County[^)]*\) has already approved HS 061 for people who hold CNA\./.test(anywhere), anywhere);
     const only = M.buildCredentialStatewide(await M.fetchCredentialStatewide(["cna"], near, geo, db(rows.filter((r) => /Pierce/.test(r.college)))), near, geo);
-    check("general education credit alone is named as that", /already approved: Los Angeles Pierce College, general education credit \(LACCD GE Area 7\)\./.test(only), only);
-    check("the answer leads, then the precedent", /Answer what was asked first\./.test(text) && /Never say that no college has done it/.test(text) && /not a refusal/.test(text), text);
+    check("general education credit alone is named as that", /NAME THIS ONE[^\n]*: Los Angeles Pierce College[^\n]* has already approved general education credit \(LACCD GE Area 7\), and no course, for people who hold CNA\./.test(only), only);
+    check("the courses lead, then the precedent", /in one sentence after the courses/.test(text) && /Never say that no college has done it/.test(text) && /not a refusal/.test(text), text);
     const emt = ["A", "B", "C"].map((x) => ({ college: x + " College", exhibit_title: "EMT Certification", cpl_type: "Industry Certification", courses: ["EMS 1"] }))
       .concat({ college: "D College", exhibit_title: "Advanced EMT", cpl_type: "Industry Certification", courses: ["EMS 9"] });
     const three = M.buildCredentialStatewide(await M.fetchCredentialStatewide(["emt"], null, null, db(emt)), null, null);
     check("three colleges give it: the further one is left out", /3 colleges give a course for it/.test(three) && !/FURTHER|EMS 9/.test(three), three);
-    check("no place asked, none named", !/nearest/.test(three.split("\n--- ")[1].split("\n")[0]), three);
+    check("no place asked, none named", !/nearest/.test(three.split("PRECEDENT ON RECORD")[1].split("\n")[0]), three);
     const many = Array.from({ length: 1000 }, (_, i) => ({ college: "College " + (i % 7), exhibit_title: "EMT", cpl_type: "Industry Certification", courses: ["EMS 1"] }));
     check("a read at its limit says at least", /At least 7 colleges give/.test(M.buildCredentialStatewide(await M.fetchCredentialStatewide(["emt"], null, null, db(many)), null, null)));
     check("exhibits unread: no block", await M.fetchCredentialStatewide(["cna"], near, geo, db(rows, "chatbox_exhibits")) === null && M.buildCredentialStatewide(null, near, geo) === "");
