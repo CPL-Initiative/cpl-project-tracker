@@ -2,7 +2,7 @@
  "round": "catalog-check-s880y-2026-12-30",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5), Foothill College (5) and Madera College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5), Foothill College (5), Madera College (5) and Moreno Valley College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them.",
+ "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them. Moreno Valley College prints Fire Service Leadership and the modular peace officer academy each as a degree and a certificate in one entry; one of each pair had a record and the other gets it here. Its two older general education certificates, CSU General Education and IGETC, are retired for Cal-GETC.",
  "colleges": {
   "Coalinga College": {
    "slug": "coalinga",
@@ -44,6 +44,12 @@
    "programs": 5,
    "catalog": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1314",
    "index_read": "the college's 2026-2027 catalog (catalog 6, whose address keeps last year's name): its table of 102 programs, the program entries of its 33 departments and its 26 transfer degrees by name, the pages of the three programs printed, the Music and Agriculture pages, and its transfer requirements. No addendum is named there"
+  },
+  "Moreno Valley College": {
+   "slug": "moreno_valley",
+   "programs": 5,
+   "catalog": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702",
+   "index_read": "the college's 2026-2027 catalog (catalog 115): its list of 126 programs, the entries of the three programs printed, its addendum with notes dated to December 2026, and its section on graduation and transfer requirements"
   }
  },
  "reads": [
@@ -469,25 +475,44 @@
    "sha256": "fc5dedfe4545b8a8",
    "pages": 6,
    "how": "6 pages: the entry of Addiction and Drug Studies, the Music and Agriculture pages, and the page of the Cal-GETC pattern."
+  },
+  {
+   "run": "52757309657",
+   "plan": "kb/college_reads/moreno_valley_missing_programs_s880.json",
+   "college": "Moreno Valley College",
+   "url": "https://rccd.curriqunet.com/Catalog/_getCatalogs",
+   "sha256": "dd79fbc5091ab91a",
+   "pages": 8,
+   "how": "8 pages: the list of catalogs, the 2026-2027 catalog's sections, where its programs stand, the three program entries and the addendum."
+  },
+  {
+   "run": "52759854104",
+   "plan": "kb/college_reads/moreno_valley_missing_programs_s880_2.json",
+   "college": "Moreno Valley College",
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&parentId=5096",
+   "sha256": "d170f1dc7be22e1e",
+   "pages": 4,
+   "how": "4 pages: the list of programs with their numbers, and the graduation and transfer requirements."
   }
  ],
  "totals": {
-  "programs": 20,
+  "programs": 25,
   "answers": {
-   "a": 18,
-   "c": 2
+   "a": 21,
+   "c": 4
   },
   "verdicts": {
    "CLOSE": 1,
-   "EXACT": 17,
-   "NOT LISTED": 2
+   "EXACT": 20,
+   "NOT LISTED": 2,
+   "RETIRED": 2
   },
   "letters": {
    "D": 2,
    "R": 1,
-   "none": 17
+   "none": 22
   },
-  "records_filed": 18,
+  "records_filed": 21,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -551,6 +576,23 @@
     "letters": {
      "D": 2,
      "none": 3
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Moreno Valley College": {
+    "programs": 5,
+    "answers": {
+     "a": 3,
+     "c": 2
+    },
+    "verdicts": {
+     "EXACT": 3,
+     "RETIRED": 2
+    },
+    "letters": {
+     "none": 5
     },
     "records_filed": 3,
     "held_by_ruling": 0,
@@ -1355,6 +1397,189 @@
     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1118/1123",
     "shared_courses": 5,
     "listed_courses": 5
+   }
+  },
+  {
+   "college": "Moreno Valley College",
+   "slug": "moreno_valley",
+   "cn": "30139",
+   "title": "Dental Hygiene",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&parentId=5096",
+     "status": 200,
+     "sha256": "d170f1dc7be22e1e"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4494",
+     "status": 200,
+     "sha256": "c7d4505e2408cc00"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4494",
+   "evidence": "The catalog's list of 126 programs names 'Dental Hygiene - Associate of Science Degree - MAS724/C'. Its entry prints 37 courses, 61.5 units and 5 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657, 52759854104",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/moreno_valley/records/30139.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Moreno Valley College",
+   "slug": "moreno_valley",
+   "cn": "30171",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&parentId=5096",
+     "status": 200,
+     "sha256": "d170f1dc7be22e1e"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4703/4703/4703",
+     "status": 200,
+     "sha256": "5b5d1bca43545aec"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4703/4703/4703",
+   "evidence": "The catalog's list of 126 programs names no 'CSU General Education' and no other general education certificate. Its Graduation and Transfer Requirements say: 'Students pursuing an associate degree must complete either the RCCD GE or Cal-GETC general education pattern.' and 'Students who have maintained catalog rights prior to 25-26, who already completed the CSU GE or IGETC pattern prior to Fall 25, or who previously completed an ADT may be eligible for CSU GE or IGETC certification.'",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52759854104"
+  },
+  {
+   "college": "Moreno Valley College",
+   "slug": "moreno_valley",
+   "cn": "30172",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&parentId=5096",
+     "status": 200,
+     "sha256": "d170f1dc7be22e1e"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4703/4703/4703",
+     "status": 200,
+     "sha256": "5b5d1bca43545aec"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4703/4703/4703",
+   "evidence": "The catalog's list of 126 programs names no 'IGETC' and no other general education certificate. Its Graduation and Transfer Requirements say: 'Students pursuing an associate degree must complete either the RCCD GE or Cal-GETC general education pattern.' and 'Students who have maintained catalog rights prior to 25-26, who already completed the CSU GE or IGETC pattern prior to Fall 25, or who previously completed an ADT may be eligible for CSU GE or IGETC certification.'",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52759854104"
+  },
+  {
+   "college": "Moreno Valley College",
+   "slug": "moreno_valley",
+   "cn": "37431",
+   "title": "Fire Service Leadership",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&parentId=5096",
+     "status": 200,
+     "sha256": "d170f1dc7be22e1e"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
+     "status": 200,
+     "sha256": "206bb0a675da8d56"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/6375",
+     "status": 200,
+     "sha256": "6722e1e7f0e83be3"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
+   "evidence": "The catalog's list of 126 programs names 'Fire Service Leadership - Associate of Science Degree and Certificate of Achievement - MAS895/C/MCE895'. Its entry prints 15 courses, 18 units and 4 outcomes. It prints all 15 courses the state lists. The entry prints a second version for January 1, 2027, and the catalog's addendum, updated December 9, 2026, names the change; the record holds the version in force on December 30, 2026. The associate degree of the same name (37393) was read from this entry too.",
+   "state_courses": {
+    "listed": 15,
+    "active": 14
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657, 52759854104",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/moreno_valley/records/37431.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Moreno Valley College",
+   "slug": "moreno_valley",
+   "cn": "38874",
+   "title": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&parentId=5096",
+     "status": 200,
+     "sha256": "d170f1dc7be22e1e"
+    },
+    {
+     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
+     "status": 200,
+     "sha256": "b2943c396abd1192"
+    }
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
+   "evidence": "The catalog's list of 126 programs names 'Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy - Associate of Science Degree and Certificate of Achievement - MAS922/C/MCE922'. Its entry prints 3 courses, 35.5 units and 5 outcomes. It prints all 3 courses the state lists. The certificate of the same name (38458) was read from this entry too.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657, 52759854104",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/moreno_valley/records/38874.json",
+    "confidence": 90
    }
   }
  ]

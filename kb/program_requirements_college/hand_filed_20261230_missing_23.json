@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 18,
- "public": 16,
+ "records": 21,
+ "public": 19,
  "not_public": 2,
  "refused": [],
- "with_outcomes": 15,
+ "with_outcomes": 18,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_23';",
  "colleges": {
   "coalinga": {
@@ -266,8 +266,51 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Madera College\" -f only=39787,45353,45445"
+  },
+  "moreno_valley": {
+   "college": "Moreno Valley College",
+   "records": [
+    {
+     "control_number": "30139",
+     "title": "Dental Hygiene",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4494",
+     "outcomes": 5,
+     "sha256": "085c2ae9ea14aa6c154773c745d823df968589ba6747bf99b487a64ebc9cf12f"
+    },
+    {
+     "control_number": "37431",
+     "title": "Fire Service Leadership",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
+     "outcomes": 4,
+     "sha256": "522a8b558cedf2b6508e6e3901cd2d24eca3dfcb408bd2611885032d45234a97"
+    },
+    {
+     "control_number": "38874",
+     "title": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
+     "outcomes": 5,
+     "sha256": "53ceab6635cfda27717f42345e556d608dd83a02408a9ad5875010a3b13f11ff"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Moreno Valley College\" -f only=30139,37431,38874"
   }
  },
- "at_or_over_public_line": 16,
+ "at_or_over_public_line": 19,
  "held_from_public_by_flag": 0
 }
