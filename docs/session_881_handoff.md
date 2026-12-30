@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 769 (Dec 30, 11:17Z)
+
+- **#5852 merged 11:12:33Z, #5851 merged 11:12:40Z** (COBIx 11:11Z, both *No blockers*). **Sierra's count is live:** deploy run 52738069820 (Sam's exact command, 11:12:55Z, its fourth use), the deploy step a success; its smoke job (35 answers, about 15 minutes) still runs: read its end.
+- **Asked live once, 11:15Z (run 52738449298), the whole answer read:** *"Statewide, 38 California community colleges have an active LVN program of their own"* and *12 colleges offer only an "LVN-to-RN" bridge*: right. **Still wrong in it:** two of the ten colleges in her table (Golden West, Lemoore) have only a bridge.
+- **The small follow-up is with the count's helper** (`a6b72e3fd9ff0b526`, worktree `synth`, new branch `claude/sierra-program-rows-s880`, brief `$S/briefs/sierra_program_rows.md`): 1,000 rows from one constant, no word *California* in the program search, a college with a program of its own first and a bridge never under *AWARDS THIS*, one pinned place case (COBIx's two ideas on #5852 are in it). High risk: COBIx, then the deploy with Sam's exact command, the smoke run, one live question.
+- **Three helpers run:** round 21 (`aa125924dbdfed25d`, `ladders`), program outcomes 6 (`a3c477de71f5cb158`, `official`), Sierra's rows (`synth`); the fourth place is free.
+- #5855 (round 20): `test` runs since 11:06Z; jobs `bq77ve2ta` and `b5qr8hlnd` wait.
+
 ## NEWEST STATE, 768 (Dec 30, 11:09Z)
 
 - **The ninth record test of #5855 passes** (`catalog_check_round_test.py`: 76 checks, 0 failed), so its text is true.
