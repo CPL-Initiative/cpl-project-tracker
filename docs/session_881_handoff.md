@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 626 (Dec 30, 00:22Z)
+
+- **The database's refusal changed at 00:22Z** from a time-out to *Database is possibly not accessible at the moment*: a restart is likely under way. Keep trying one small query; then block 625's steps.
+- **Task 60 is [#5815](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5815), a draft** (head `a940a98766`; low-risk). All 155 page tests pass (`column_grants` alone: 70/70); all six guards turn the test red. The 41 accessibility views run (job `ba6wjcsyf`, log `$S/check/a11y_cred.log`): when clean, say so in one comment on the pull request and mark it ready (`gh api -X POST $R/pulls/5815/ccr/ready_for_review`). Then the live look at `#cpl-pathways/college/Fresno%20City%20College/search/POST/public`.
+
 ## NEWEST STATE, 625 (Dec 30, 00:19Z)
 
 - **Sam typed about 4:18 PM PT: "im in supabase, what do i need to do to get it goi ng again?"** Told: Work Plan project, Project Settings, General, *Project availability*, *Restart project* (the full one, not *Fast database reboot*; not *Pause* or *Delete*); a few minutes; if still stuck after 10, tell me what *Compute and Disk* says about disk space. Buttons *Database restarted* / *Button not there*. **On his answer: `select now(), pg_postmaster_start_time(), (select count(*) from sierra_rules)`; steady for several tries; then size of the database and the disk; then COBI's lists, one live EMT question to Sierra, one line to Sam.** No load, display or recount until the refresh is mended.
