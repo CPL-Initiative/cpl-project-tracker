@@ -1,0 +1,236 @@
+{
+ "college": "Cerro Coso Community College",
+ "control_number": "20632",
+ "shape": "certificate",
+ "title": "CC Information Technology",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=96",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 4,
+   "share": 0.5,
+   "missing": [
+    "MATHC130",
+    "STATC1000H"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "ITC101",
+    "ITC143",
+    "ITC146",
+    "ITC251",
+    "ITC260X"
+   ],
+   "flagged": [
+    "ITC101",
+    "ITC143",
+    "ITC146",
+    "ITC251",
+    "ITC260X"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    22.0,
+    22.0
+   ],
+   "stated": [
+    22.0,
+    22.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 12,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Information Technology Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 22,
+    "max": 22
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Configure, install, diagnose, and support hardware and software issues related to client and user needs.",
+    "Design, implement, query, and manage relational databases.",
+    "Design, analyze, and support computer networks.",
+    "Execute problem-solving, programming, and application development including the ability to design, test, debug, and implement complex computer programs.",
+    "Implement and evaluate network security solutions for servers, storage, and virtualization.",
+    "Read, analyze, and evaluate technical information to communicate appropriately for internationally and culturally diverse communities and business cultures."
+   ],
+   "careers": [
+    "help desk providers",
+    "computer support specialists",
+    "entry level programmers",
+    "networking technicians",
+    "information assurance technicians",
+    "cybersecurity technicians",
+    "computer programmer",
+    "computer repair (A+ certified)",
+    "computer operator",
+    "computer support specialist",
+    "network technician",
+    "help desk technician"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Complete all of the following courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "IT C101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT C142",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "IT C143",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT C146",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT C251",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT C260X",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "IT C270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "STAT C1000H",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "MATH C130",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "The catalog prints this certificate as 'Information Technology', without the 'CC' of the state's title. The degree of the same name (10977, PDF p.95) holds its own record."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_14",
+  "confidence": 70,
+  "public": false,
+  "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=96",
+  "retrieved": "2026-12-29 14:14-14:24 PT",
+  "match_confidence": 95,
+  "match_why": "the same award (Certificate of Achievement), under the title 'Information Technology'; 2 of the 4 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-14-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "168f286170e08bad245516f6e1d33327310816e73cc20fa854a7057d4a770f75",
+  "parser_notes": [
+   "1 list, 7 course rows, catalog PDF page 96"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}

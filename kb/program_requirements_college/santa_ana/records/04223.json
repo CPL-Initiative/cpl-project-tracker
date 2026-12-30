@@ -1,0 +1,524 @@
+{
+ "college": "Santa Ana College",
+ "control_number": "04223",
+ "shape": "degree",
+ "title": "Art: Digital Media Arts",
+ "award": "A.A. Degree",
+ "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35983",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 8,
+   "listed": 17,
+   "share": 0.471,
+   "missing": [
+    "ART101",
+    "ART129",
+    "ART131",
+    "ART191A",
+    "ART195",
+    "ART196A",
+    "ART197A",
+    "ART230",
+    "ART9"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 22,
+   "codes": [
+    "ART192A",
+    "CMPR112",
+    "CMPR118",
+    "CMSD103",
+    "DM107",
+    "DM113",
+    "DM115A",
+    "DM121A",
+    "DM121B",
+    "DM122",
+    "DM124",
+    "DM162",
+    "DM164",
+    "DM168",
+    "DM191A",
+    "DM192A",
+    "DM193",
+    "DM195",
+    "DM196A",
+    "DM196B",
+    "ENTR105",
+    "JAMS102"
+   ],
+   "flagged": [
+    "ART192A",
+    "CMPR112",
+    "CMPR118",
+    "CMSD103",
+    "DM107",
+    "DM113",
+    "DM115A",
+    "DM121A",
+    "DM121B",
+    "DM122",
+    "DM124",
+    "DM162",
+    "DM164",
+    "DM168",
+    "DM191A",
+    "DM192A",
+    "DM193",
+    "DM195",
+    "DM196A",
+    "DM196B",
+    "ENTR105",
+    "JAMS102"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    25.0
+   ],
+   "stated": [
+    24.0,
+    25.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 4,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Digital Media Arts: A.A. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 25
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Practice creative self-improvement through critical evaluation, application of design vocabulary and personal creative application.",
+    "Create unique visual communication packages in print, web and media design.",
+    "Create unique graphics for application across multiple media platforms.",
+    "Practice all aspects of the design production process in a professional manner, through client-based interactions, project management, and observation of deadlines."
+   ],
+   "careers": [
+    "digital media",
+    "digital design",
+    "design development",
+    "media publishing"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Basic Foundations",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "DM 195",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 121A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ART 110",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "ART 111",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Digital Design Development",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "DM 121B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 168",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 164",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 191A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 124",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Electives",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 7
+    },
+    "courses": [
+     {
+      "code": "DM 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 162",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ART 162",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 192A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ART 192A",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 121B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 191A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 164",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 115A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 193",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 196A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 196B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 141",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENTR 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 111",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CMPR 112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CMPR 118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM 124",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ART 100H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "JAMS 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CMSD 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHOT 180",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ART 230",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 191A",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 131",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 101",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 195",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 9",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 129",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 196A",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ART 197A",
+    "why": "not printed in the program's entry"
+   }
+  ],
+  "notes": [
+   "The entry prints the state's own number, 04223, and the title 'Digital Media Arts', without the state's word 'Art'.",
+   "The list Digital Design Development prints 9.0 units over six courses that add to more, so it asks for nine units of them."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_14",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35983",
+  "retrieved": "2026-12-29 15:04-15:11 PT",
+  "match_confidence": 95,
+  "match_why": "the state's own number and the same award (A.A.), under the title 'Digital Media Arts'; 8 of the 17 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete",
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-14-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "381b111186588d0493463ec742a5ae92c90fd67dd25f7a0f9298064de7d3d33e",
+  "parser_notes": [
+   "3 lists, 31 course rows, catalog entry 34297/36117/35983"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (28 listed)"
+ }
+}

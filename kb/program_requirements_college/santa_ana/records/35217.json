@@ -1,0 +1,197 @@
+{
+ "college": "Santa Ana College",
+ "control_number": "35217",
+ "shape": "other",
+ "title": "Transition to College Certificate of Competency",
+ "award": null,
+ "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36179",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 4,
+   "codes": [
+    "HSENG84",
+    "HSMTH164",
+    "HSRDG89",
+    "HSS770"
+   ],
+   "flagged": [
+    "HSENG84",
+    "HSMTH164",
+    "HSRDG89",
+    "HSS770"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    80.0,
+    80.0
+   ],
+   "stated": [
+    80.0,
+    80.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Transition to College: Certificate of Competency (Noncredit)",
+   "measure": "hours",
+   "total_units": {
+    "min": 80,
+    "max": 80
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "The Transition to College certificate consists of courses to help students successfully prepare to progress in a career path or undertake degree-applicable or non-degree-applicable credit courses in addition to preparing student with an orientation to college course. This program is especially useful for students who want to transition to the community college setting."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "HSS 770",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Core Requirement (Choose 1)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 72,
+     "max": 72
+    },
+    "courses": [
+     {
+      "code": "HSENG 084",
+      "units": 72,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HSMTH 164",
+      "units": 72,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HSRDG 089",
+      "units": 72,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The entry counts hours: 8 of orientation and 72 of one course."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_14",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36179",
+  "retrieved": "2026-12-29 14:14-14:24 PT",
+  "match_confidence": 95,
+  "match_why": "the state's own number and title (award not stated); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-14-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "23e01df01ee34bf8610a8d497c4ad633b3b12f7b789cfa9309ccf4c9690f664a",
+  "parser_notes": [
+   "2 lists, 4 course rows, catalog entry 34298/36227/36179"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "batch": "hand_filed_20261229_missing_14",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-14-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 23,
+ "public": 18,
+ "not_public": 5,
+ "refused": [],
+ "with_outcomes": 22,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_14';",
+ "colleges": {
+  "cerro_coso_community": {
+   "college": "Cerro Coso Community College",
+   "records": [
+    {
+     "control_number": "01957",
+     "title": "Vocational Nursing",
+     "award": "A.S. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=121",
+     "outcomes": 4,
+     "sha256": "2b310c1bd9e68a5f4d0a174c130b1aff06af17bb35f0c7016c2f1ddefeb70b26"
+    },
+    {
+     "control_number": "18557",
+     "title": "Liberal Arts: Arts & Humanities",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=100",
+     "outcomes": 2,
+     "sha256": "3a208b61042676e9bee2405f7b1e581be2e817ef579b8c88eb306daab41e369e"
+    },
+    {
+     "control_number": "18558",
+     "title": "Liberal Arts: Mathematics & Science",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=101",
+     "outcomes": 2,
+     "sha256": "4b5531eb4c30d67d459aee4b672c5b776b6c06138b2c62b7dcfea26cb3059e48"
+    },
+    {
+     "control_number": "18559",
+     "title": "Liberal Arts: Social & Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=102",
+     "outcomes": 2,
+     "sha256": "9a3c295e4426322586d4d56d16f701c4df5ad2af20425bb689abb9eefe6fa046"
+    },
+    {
+     "control_number": "20632",
+     "title": "CC Information Technology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=96",
+     "outcomes": 6,
+     "sha256": "3de039fdc09c986c14285014034ce12716f321f578cc1b87a5914091c659b2d7"
+    },
+    {
+     "control_number": "30793",
+     "title": "Mathematics",
+     "award": "A.S. T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=105",
+     "outcomes": 7,
+     "sha256": "db0f1e4023ce7efd183041d84525a9c099677d2075a9b15601ae3d5c35f3aa80"
+    },
+    {
+     "control_number": "32276",
+     "title": "Psychology",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=114",
+     "outcomes": 3,
+     "sha256": "a0765cbac5c718d8af58992ec7e541ae640e8cd00a5f6c239c3d71aba1570f90"
+    },
+    {
+     "control_number": "32777",
+     "title": "English",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "places_none_of_list"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=91",
+     "outcomes": 5,
+     "sha256": "ba16953ad626211371b378c595d8b8983d26872938b35025fa69a53a236b8e82"
+    },
+    {
+     "control_number": "33838",
+     "title": "Web Fundamentals",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=123",
+     "outcomes": 4,
+     "sha256": "f5976d50868801858137f29afac983281b232893b3a7ac8e11c4b9e2bdd28f76"
+    },
+    {
+     "control_number": "42678",
+     "title": "Business Administration 2.0",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.cerrocoso.edu/_resources/assets/documents/general-information/2026-2027-catalog.pdf#page=79",
+     "outcomes": 3,
+     "sha256": "59c07b9230821a8312210b8fc0a5a9005a0b6eb25f95f1ceafb832921a742a25"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cerro Coso Community College\" -f only=01957,18557,18558,18559,20632,30793,32276,32777,33838,42678"
+  },
+  "hartnell": {
+   "college": "Hartnell College",
+   "records": [
+    {
+     "control_number": "12331",
+     "title": "Agriculture Production",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/requirements-ipyf8",
+     "outcomes": 4,
+     "sha256": "8197e18f089c774a2c99c99ccfb5d76819dd68489e8e1fd0afb81be3c49e1c8f"
+    },
+    {
+     "control_number": "31590",
+     "title": "Respiratory Care Practitioner",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "course_added",
+      "close_match_verify"
+     ],
+     "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.RCP/requirements-ipyf8",
+     "outcomes": 3,
+     "sha256": "2ce2778c06c0af3fc38a7bbf6fe79499a5d98ea7f1370e481855f61aec3cf6a6"
+    },
+    {
+     "control_number": "40742",
+     "title": "High School Equivalency Preparation",
+     "award": "Noncredit program",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.HSE/requirements-ipyf8",
+     "outcomes": 1,
+     "sha256": "c7c198127beacee880e9c91b2a8a7dacaa1dbef5b421b4924d64e56525e0a8ff"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Hartnell College\" -f only=12331,31590,40742"
+  },
+  "laney": {
+   "college": "Laney College",
+   "records": [
+    {
+     "control_number": "45097",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "course_added"
+     ],
+     "source_url": "https://lan.curriqunet.com/catalog/view/iq/44572/44572/44576",
+     "outcomes": 0,
+     "sha256": "86a7d764cd0ddda22107b399d539c82149f4991e7c2edd0a82c294cc64d17150"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Laney College\" -f only=45097"
+  },
+  "santa_ana": {
+   "college": "Santa Ana College",
+   "records": [
+    {
+     "control_number": "04197",
+     "title": "Computer Science",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "places_none_of_list"
+     ],
+     "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36014",
+     "outcomes": 1,
+     "sha256": "c22e98db5c9d240322473f7239b890724dafcc0f34355d0512144c342e9805dc"
+    },
+    {
+     "control_number": "04223",
+     "title": "Art: Digital Media Arts",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "close_match_verify"
+     ],
+     "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35983",
+     "outcomes": 4,
+     "sha256": "200856698df7eac9e06df3c35781315c72128a5e66f65da64a31b32872386a20"
+    },
+    {
+     "control_number": "04254",
+     "title": "Anthropology",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36085",
+     "outcomes": 1,
+     "sha256": "9b0c19db35332900392efefbd6e67514327f3708b849cff17061c64428abc85e"
+    },
+    {
+     "control_number": "04264",
+     "title": "Science",
+     "award": "A.S. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36168",
+     "outcomes": 1,
+     "sha256": "39f900f4363da930e75f92729201bfd1f0c3ef819892a2f056a9cad194f78f4c"
+    },
+    {
+     "control_number": "31594",
+     "title": "Adult High School Diploma",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36262",
+     "outcomes": 1,
+     "sha256": "3cbc8b9e821b7169e90ddf3787d6d4026473247b3e0988102c6bad6e85fc7b03"
+    },
+    {
+     "control_number": "32396",
+     "title": "Computer Science",
+     "award": "A.S. T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016",
+     "outcomes": 1,
+     "sha256": "a238f437dbd8af7b79b28630019c67e0ffee3b14f3eb5ff321ba0bc7e4034b09"
+    },
+    {
+     "control_number": "35217",
+     "title": "Transition to College Certificate of Competency",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36179",
+     "outcomes": 1,
+     "sha256": "6c287808bc96567b8e2aed2fda066363b409f3ade154b500d1b93b8c148c269a"
+    },
+    {
+     "control_number": "44846",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36269/36284",
+     "outcomes": 3,
+     "sha256": "af0802fee429f9187465b33d0b98a5771dbe8a13c6cd424fa51590481c28a942"
+    },
+    {
+     "control_number": "46057",
+     "title": "Early Childhood Education Apprenticeship Program",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.sac.edu/admissions/catalogarchive/SAC_2026-27_Catalog_11_03_26.pdf#page=122",
+     "outcomes": 2,
+     "sha256": "628a46b1c8b2b195a2c6902fadf1e50dcf85c3c4ebfef8a520fb56f5ccc6b42d"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Santa Ana College\" -f only=04197,04223,04254,04264,31594,32396,35217,44846,46057"
+  }
+ },
+ "at_or_over_public_line": 18,
+ "held_from_public_by_flag": 0
+}

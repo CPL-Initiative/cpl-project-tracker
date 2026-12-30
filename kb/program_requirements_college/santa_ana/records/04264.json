@@ -1,0 +1,278 @@
+{
+ "college": "Santa Ana College",
+ "control_number": "04264",
+ "shape": "degree",
+ "title": "Science",
+ "award": "A.S. Degree",
+ "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36168",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "ASTR109",
+    "ASTR110",
+    "ASTR110H",
+    "ASTR140",
+    "CHEM219",
+    "CHEM219H",
+    "MATH180H",
+    "MATHC2210",
+    "MATHC2220"
+   ],
+   "flagged": [
+    "ASTR109",
+    "ASTR110",
+    "ASTR110H",
+    "ASTR140",
+    "CHEM219",
+    "CHEM219H",
+    "MATH180H",
+    "MATHC2210",
+    "MATHC2220"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    22.0,
+    26.0
+   ],
+   "stated": [
+    22.0,
+    26.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 1,
+   "courses": 0,
+   "count": 1,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Science Degree - Astronomy Emphasis: A.S. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 22,
+    "max": 26
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will understand the influence that the acquisition of scientific knowledge has on the development of the world?s civilizations."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "MATH C2210",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MATH 180H",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 219",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHEM 219H",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Option 1: Astronomy Emphasis: Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Astronomy Emphasis or General Science Emphasis",
+    "stated": {
+     "min": 11,
+     "max": 11
+    },
+    "courses": [
+     {
+      "code": "ASTR 109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASTR 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ASTR 110H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASTR 140",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH C2220",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Option 1: Astronomy Emphasis: Electives",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": "Astronomy Emphasis or General Science Emphasis",
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": []
+   },
+   {
+    "name": "Option 2: General Science Emphasis: Courses",
+    "rule": "choose_units",
+    "minimum": 13,
+    "option_group": "Astronomy Emphasis or General Science Emphasis",
+    "stated": {
+     "min": 13,
+     "max": 13
+    },
+    "courses": [
+     {
+      "code": "MATH C2220",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog prints this one degree, with the state's own number 04264, as two entries, one for each emphasis: 'Science Degree - Astronomy Emphasis' (26.0 units) and 'Science Degree - General Science Emphasis' (22.0 units, https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36171). Both print the same core.",
+   "Electives, as printed: 'Any course numbered 100 or higher in Astronomy, Biology, Chemistry, Earth Science, Environmental Studies, Geology, Physical Science or Physics'. No list names them.",
+   "The General Science Emphasis prints 13.0 units over MATH C2220 (4.0), which it requires, and electives, so nine units are electives.",
+   "The outcome's 'world?s' stands as the online catalog prints it."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_14",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36167/36168",
+  "retrieved": "2026-12-29 15:04-15:11 PT",
+  "match_confidence": 95,
+  "match_why": "the state's own number, title and award (A.S.); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-14-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52625305496, 52625394116, 52629349792, 52633155308, 52634605496, 52635061851, 52635607540, 52635812006",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "2acc5cc31a9b16eb4f05bd358f82997e9535aa332cc4980555450faa8d79d594",
+  "parser_notes": [
+   "4 lists, 7 course rows, catalog entries 34297/36167/36168 and 34297/36167/36171"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
