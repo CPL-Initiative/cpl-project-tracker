@@ -274,9 +274,14 @@ def rec(cn):
     return {"control_number": cn, "record": {"blocks": [], "program": {}}, "score": SCORE}
 
 
+def key(e):
+    return e["slug"], str(e["cn"])
+
+
 # Two rows of this round that no newer round has read again (a missing-records round, S880, stands over this one for the
 # programs it read): the first close match on a page another program holds, and the first program not listed.
-NEWER = {(e["slug"], str(e["cn"])) for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
+ROWS = [e for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]]
+NEWER = {key(e) for e in ROWS}
 STANDS = [e for e in built["programs"] if (e["slug"], e["cn"]) not in NEWER]
 HELD = next(e for e in STANDS if e["verdict"] == "CLOSE" and e["action"] == "listed_twice")
 GONE = next(e for e in STANDS if e["verdict"] == "NOT LISTED")
@@ -301,9 +306,7 @@ check(ret[B.BAR]["value"] == 0 and [f["code"] for f in ret[B.FLAGS]][-1:] == [B.
       "RETIRED: the old title scores 0 and is flagged, never refused; HARD_RULES is unchanged")
 check(B.retired_record({"verdict": "RETIRED"})[B.BAR]["value"] == 0, "a retired certificate with no record is 0")
 # The two 11-28 rounds as filed (item 1 adds D). prints=None: a program the current catalog prints stays in its round's
-# file and leaves the letters by CATALOG_PRINTS (S880: Mt. San Antonio 36115, Saddleback 43591 and 43732, three at College
-# of the Canyons, Fresno City 21227, Butte 30774, Gavilan 33134 and 42771, College of Marin 45592, Rio Hondo 42032, nine at
-# Mt. San Jacinto, Allan Hancock 45970 and nine at Riverside City).
+# file and leaves the letters by CATALOG_PRINTS. Which programs those are is read from the missing-records rounds below.
 NIC = B.not_in_catalog_round((B.NOT_IN_CATALOG_ROUND, B.CATALOG_CHECK_ROUND), prints=None)
 letters = {}
 for v in NIC.values():
@@ -316,15 +319,49 @@ check(f == {"not_in_catalog": "B", "bar": 25, "flags": ["not_in_current_catalog"
       "a NOT LISTED row carries the B flag and bar 25, never a status: %r" % f)
 r385 = B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUND, prints=None)
 check(len(r385) == 385 and not (set(r385) & set(nl)), "the 385 round reads alone, and shares no program with the 28")
-left = set(r385) - set(B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUND))
-check(left == set(r385) & B.catalog_prints() == {("mt_san_antonio", "36115"), ("saddleback", "43591"), ("saddleback", "43732")} | {
-          ("college_of_the_canyons", cn) for cn in ("43385", "44235", "45875")} | {
-          ("fresno_city", "21227"), ("butte", "30774"), ("gavilan", "33134"), ("gavilan", "42771"),
-          ("college_of_marin", "45592"), ("rio_hondo", "42032")} | {
-          ("mt_san_jacinto", cn) for cn in ("24376", "24448", "24450", "35093", "38818", "38820", "39949", "43810", "45127")} | {
-          ("allan_hancock", "45970")} | {
-          ("riverside_city", cn) for cn in ("44001", "44002", "44003", "44032", "44145", "44156", "44157", "44158", "44159")},
-      "a program of the 385 the current catalog prints takes no letter: %r" % sorted(left))
+
+
+def printed_by_a_round(found):
+    """The programs these rows of the missing-records rounds say the current catalog prints under their own title (EXACT),
+    each with a record on file from the batch its row names. A close match is not one: it keeps letter R until a person
+    verifies it."""
+    out = set()
+    for e in found:
+        batch = (e.get("record") or {}).get("batch")
+        if e["verdict"] == "EXACT" and batch:
+            with open(os.path.join(ROOT, e["record"]["file"]), encoding="utf-8") as fh:
+                if (json.load(fh).get("hand_filed") or {}).get("batch") == batch:
+                    out.add(key(e))
+    return out
+
+
+def unlettered(prints=B.CATALOG_PRINTS):
+    """The programs of the 385 that lose their letter to a list of printed programs."""
+    return set(r385) - set(B.not_in_catalog_round(B.NOT_IN_CATALOG_ROUND, prints=prints))
+
+
+left, found = unlettered(), printed_by_a_round(ROWS) & set(r385)
+check(left and left == set(r385) & B.catalog_prints() == found,
+      "a program of the 385 the current catalog prints takes no letter, and a missing-records round filed each one's record: "
+      "%d of them, and on one side alone %r" % (len(left), sorted(left ^ found)))
+# The same comparison goes red on a list, or on a round's row, that says something else.
+prints = json.load(open(B.CATALOG_PRINTS, encoding="utf-8"))["programs"]
+more = {"no round has read": min(set(r385) - NEWER),
+        "a round looked for and did not find": min(key(e) for e in ROWS if key(e) in r385 and e["verdict"] == "NOT LISTED"),
+        "a round filed as a close match": min(key(e) for e in ROWS if key(e) in r385 and e["verdict"] == "CLOSE")}
+lists = {"a program that %s" % why: prints + [{"slug": k[0], "cn": k[1]}] for why, k in more.items()}
+lists["no line for a program a round filed"] = [p for p in prints if key(p) != min(found)]
+seen = []
+with tempfile.TemporaryDirectory() as folder:
+    for what, programs in lists.items():
+        path = os.path.join(folder, "prints.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"programs": programs}, fh)
+        if unlettered(path) != found:
+            seen.append(what)
+check(seen == list(lists), "red on a list with %s" % ", with ".join(lists))
+other = [dict(e, record=dict(e["record"], batch="another_batch")) if key(e) == min(found) else e for e in ROWS]
+check(printed_by_a_round(other) & set(r385) == found - {min(found)}, "red on a row whose record on file is another batch's")
 
 
 # ── 7. the census ──
