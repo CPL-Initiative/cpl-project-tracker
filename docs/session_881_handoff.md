@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 718 (Dec 30, 05:44Z)
+
+- **#5839 (the cap) merged at 05:42:16Z;** a background job (`bua2a6bak`, `$S/door/display_after.sh 5839`) runs one display step for every college and prints its result. Then the live count: rows with `figure.up_to` above `coalesce(total.max, total.min)`, 0 expected (11 before), and the 11 programs looked at; one line to Sam.
+- **The 15 noncredit programs:** `main` is in, the page file built again; a background job (`$S/door/nch_ship.sh`) commits it, runs `check_generated.sh` and the batch's two tests, pushes, opens the pull request (text `$S/posts/pr_nchours.md`) and posts the Ready line for COBIx when green. After its merge: `reread_seq.sh` on a file of three lines (`City College of San Francisco|20261230`, `MiraCosta College|20261230`, `West Los Angeles College|20261230`), one display step, one line to Sam.
+
 ## NEWEST STATE, 717 (Dec 30, 05:37Z)
 
 - **#5840 (the lighter recount) merged at 05:37:15Z.** Before it, since the restart of 00:24:55Z: 1,896 page reads of `coci_program_courses` took 204.5 s (107.9 ms each), six recounts, 34 s each (`pg_stat_statements`, queryid `-5285241797141480825`, read 05:37:22Z). After the next `harvest-gap-census.yml` run read the new shape's calls and time (375 pages and 236 one-row counts expected), then one line to Sam.
