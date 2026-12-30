@@ -86,7 +86,7 @@
       overall: scored ? Math.round(sum / rows.length) : null, marks: x.scale || null,
       rest: { slo: left(slo), objective: left(obj) }, slo: slo.map(bare), objective: obj.map(bare),
       named: x.course.description ? ((String(x.course.description).match(/[^.!?]+[.!?]+/g) || []).filter(function (s) { return flat(s).indexOf(flat(x.cert.title)) >= 0; })[0] || "").trim() : "",
-      exam: exam, moved: !!(x.ratings && x.ratings.issuer_lists_other_areas),
+      about: bare(x.cert.description), card: x.card || null, exam: exam, moved: !!(x.ratings && x.ratings.issuer_lists_other_areas),
       awards: x.awards || [], status: x.status || "", statewide: x.statewide || [], credit: x.credit || "", caveat: x.caveat || ""
     };
   }
@@ -171,7 +171,9 @@
     return '<section class="ev-decide"><h2>Faculty decide</h2><p>' + esc(m.college) + "’s faculty decide whether " + (m.code ? esc(m.code) : "one of its courses") + " carries this credit, through the college’s own review. To start one, take this page to the college’s credit for prior learning contact, listed at "
       + out(FIND_COLLEGE, "Find your college") + ".</p>" + (m.compared ? '<p class="ev-credit">' + esc([m.credit, m.caveat].filter(Boolean).join(" ")) + "</p>" : "") + "</section>";
   }
-  function page(m) { return lead(m) + (m.rows.length ? table(m) + after(m) : beside(m)) + decide(m); }
+  // The exhibit it leads to in MAP: one to adopt, or MAP's own form answered (exhibit_draft.js).
+  function exhibit(m) { var X = window.CPL_EXHIBIT_DRAFT; return X && m.card ? X.html(X.draft(m)) : ""; }
+  function page(m) { return lead(m) + (m.rows.length ? table(m) + after(m) : beside(m)) + exhibit(m) + decide(m); }
 
   /* ── The same page, small, in the request form ── */
   var FEW = 3;
@@ -276,7 +278,8 @@
       if (at < 0) return null;
       return (c ? Promise.resolve([c, ""]) : json(BASE + "adopt_more.json").then(function (m) { var h = pick(m.held), n = h ? null : pick(m.harvested); return [h || n, h ? "held" : (n && n.ms) || ""]; })).then(function (got) {
         c = got[0];
-        return c && { title: c.t, issuer: c.i || "", url: c.u && c.lk !== "broken" ? c.u : "", at: at, college: d.colleges[at][0], status: got[1], statewide: c.sw || [], awards: (c.a || []).map(function (a) {
+        return c && { exhibits: (c.m || []).map(function (e) { return { id: e[0], college: e[1] >= 0 ? d.colleges[e[1]][0] : e[2] || "" }; }), types: (c.y || []).map(function (i) { return d.types[i]; }), sector: (d.sectors || {})[c.s] || "", kind: c.k || "",
+          title: c.t, issuer: c.i || "", url: c.u && c.lk !== "broken" ? c.u : "", at: at, college: d.colleges[at][0], status: got[1], statewide: c.sw || [], awards: (c.a || []).map(function (a) {
           var codes = String(a[2] || "").split(";").map(function (s) { return s.split(":")[0].replace(/[\s.]+$/, "").trim(); }).filter(function (s, i, all) { return s && all.indexOf(s) === i; });
           return { college: d.colleges[a[0]][0], course: list(codes), units: a[1] };
         }).sort(function (x, y) { return x.college.localeCompare(y.college); }) };
@@ -316,7 +319,7 @@
               areas: sk ? (pub.s || []).map(function (s) { return [s[0], s[2]]; }) : null,
               as: best && !same(best.cert.title, c.title) ? best.cert.title.replace(/_/g, "/") : "", related: best && best.cert.kind === "related" },
             course: { college: c.college, code: course.code, title: course.title || (o && o.title) || "", units: course.units && course.units.value, description: course.description || "" },
-            pair: pair, outline: o, ratings: pair ? rt.pairs[pair.id] : null, scale: rt.scale, awards: c.awards, status: c.status, statewide: c.statewide, credit: ai.credit, caveat: ai.caveat, aiPage: ai.page });
+            card: c, pair: pair, outline: o, ratings: pair ? rt.pairs[pair.id] : null, scale: rt.scale, awards: c.awards, status: c.status, statewide: c.statewide, credit: ai.credit, caveat: ai.caveat, aiPage: ai.page });
         });
       });
     });
@@ -362,6 +365,7 @@
       $("ev-copy").onclick = function () { copy(it, $("ev-copied")); };
       $("ev-catalog").href = it.replace("/evidence/?", "/?");
       $("ev-body").innerHTML = page(m);
+      if (window.CPL_EXHIBIT_DRAFT && m.card) window.CPL_EXHIBIT_DRAFT.wire($("ev-body"), window.CPL_EXHIBIT_DRAFT.draft(m));
       fold($("ev-body"));
       window.addEventListener("resize", function () { fold($("ev-body")); });
       return m;
