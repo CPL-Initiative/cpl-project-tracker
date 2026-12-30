@@ -1,16 +1,16 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-30 11:37Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-30 11:46Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
-Universe 20282 · passing 16128 · without a passing record 193.
+Universe 20282 · passing 16129 · without a passing record 187.
 
 Of the passing, 55 counts as passing on the tab; the scorer's own test fails (listed in the JSON, not counted as gaps).
 
 Out of the gap, 921 set aside, college to confirm (Sam, 2026-12-09: the not-in-catalog rounds' letters A and D and E; listed in the JSON).
 
-Collected with a named gap, out of the gap: 3040 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 136, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 19, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
+Collected with a named gap, out of the gap: 3045 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 136, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 19, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
 
-Their public flags (ruling, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 82, coci_only_not_in_catalog 10, college_named 19, course_added 599, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 407, ge_figures_other_pattern 1, ge_pattern_certificate 41, ge_units_not_read 136, heading_not_in_text 5, heading_not_title 7, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, item1_candidate_uncertain 94, label_not_title_award 61, list_incomplete 162, listed_twice 10, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 161, low_page_coverage 24, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 1143, no_state_course_list_page_found 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 86, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 69, section_cut_off 19, small_sample 14, text_truncated 166, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 1050, units_within_printed_range 14, waived_course_counted 8.
+Their public flags (ruling, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 83, coci_only_not_in_catalog 10, college_named 19, course_added 595, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 407, ge_figures_other_pattern 1, ge_pattern_certificate 41, ge_units_not_read 136, heading_not_in_text 5, heading_not_title 7, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, item1_candidate_uncertain 94, label_not_title_award 61, list_incomplete 162, listed_twice 10, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 161, low_page_coverage 24, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 1147, no_state_course_list_page_found 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 86, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 69, section_cut_off 19, small_sample 14, text_truncated 166, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 1053, units_within_printed_range 14, waived_course_counted 8.
 
 Read by the harvest but outside the universe: Active - Teachout Only 630, Approved 1423.
 
@@ -29,7 +29,6 @@ Of those without a passing record, 19 are named as a gap in their college's own 
 | no closed list in the Program Course File | 76 |
 | page not found | 107 |
 | extracted, places none of its courses | 3 |
-| extracted, not loaded | 6 |
 | live, coverage fails | 1 |
 
 ## Top levers
@@ -51,16 +50,16 @@ Of those without a passing record, 19 are named as a gap in their college's own 
 | 13 | a reader change finds the program's page (a free page read first) | Madera College | 4 | free |  |
 | 14 | a reader change finds the program's page (a free page read first) | Santa Monica College | 4 | free |  |
 | 15 | a reader change finds its page by title and award: the state lists no course for it, and the title lookup found no page | Pasadena City College | 4 | free |  |
-| 16 | the saved record fails: a team session writes correction rules from the catalog's own wording, rescores the record, then loads it into the database | Lake Tahoe Community College | 4 | free |  |
-| 17 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | De Anza College | 3 | free |  |
-| 18 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Los Medanos College | 3 | free |  |
-| 19 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | San Diego Mesa College | 3 | free |  |
-| 20 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Woodland Community College | 3 | free |  |
-| 21 | a reader change finds the program's page (a free page read first) | Coalinga College | 3 | free |  |
-| 22 | a reader change finds the program's page (a free page read first) | College of the Redwoods | 3 | free |  |
-| 23 | a reader change finds the program's page (a free page read first) | Lemoore College | 3 | free |  |
-| 24 | a reader change finds the program's page (a free page read first) | Mt. San Antonio College | 3 | free |  |
-| 25 | a reader change finds the program's page (a free page read first) | Pasadena City College | 3 | free |  |
+| 16 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | De Anza College | 3 | free |  |
+| 17 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Los Medanos College | 3 | free |  |
+| 18 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | San Diego Mesa College | 3 | free |  |
+| 19 | a fresh capture reads it by its title and award: the state lists no course for it, and the capture on file ran before the title lookup | Woodland Community College | 3 | free |  |
+| 20 | a reader change finds the program's page (a free page read first) | Coalinga College | 3 | free |  |
+| 21 | a reader change finds the program's page (a free page read first) | College of the Redwoods | 3 | free |  |
+| 22 | a reader change finds the program's page (a free page read first) | Lemoore College | 3 | free |  |
+| 23 | a reader change finds the program's page (a free page read first) | Mt. San Antonio College | 3 | free |  |
+| 24 | a reader change finds the program's page (a free page read first) | Pasadena City College | 3 | free |  |
+| 25 | a reader change finds the program's page (a free page read first) | Reedley College | 3 | free |  |
 
 ## Worst first: the collected programs by their confidence bar
 
