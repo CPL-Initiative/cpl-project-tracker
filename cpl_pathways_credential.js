@@ -1,7 +1,9 @@
 // cpl_pathways_credential.js: one credential, with the best of every view on one page (Sam, 2026-12-30: "one pathway looks
 // like the right idea" and "pick the best features from each view and make sure a version of those are on our views").
 //
-// #cpl-pathways/credential/<name>, and inside one college #cpl-pathways/college/<College>/credential/<name>
+// #cpl-pathways/credential/<name>, and inside one college #cpl-pathways/college/<College>/credential/<name>; after either,
+// /class/<School>, the route from that school's own class: its name first, its region's colleges next, and a page to print
+// and hand to the people who finish the class.
 //   the route  Class, Certification, Credit, Program, Degree, Work, in the program page's own drawing (Sam's yes to the
 //              mock One pathway, five views): each stop opens what it names
 //   Credit     the colleges that give credit for it, the picked college first, then its region; then those that teach a
@@ -14,7 +16,7 @@
 // as those pages publish them. It holds no figure of its own and writes nothing.
 //
 // cpl_pathways.js keeps the address and calls draw(ctx). Of ctx this file reads:
-//   name, college             the credential's title, and the college the page is for, or ""
+//   name, college, school     the credential's title, the college the page is for and the school the route starts at, or ""
 //   credential(name)          the Catalog's record: { t, i, a: [[college, units, courses]], c: [[college, courses]] }, or a
 //                             certification no college gives credit for: { t, i, ask }; null where neither holds the name,
 //                             undefined while they are read
@@ -42,19 +44,20 @@
   /* What the page says, from the records alone. here: the picked college's own credit; could: the courses it teaches that
      the credential fits; credit: every college that gives credit, the picked one first, then its region, then by units. */
   function model(ctx, c) {
-    var region = ctx.college ? ctx.region(ctx.college) : "", rows, t = ctx.classes(c.t);
+    var t = ctx.classes(c.t), all = (t && t.programs) || [], own = ctx.school ? all.filter(function (p) { return p.school === ctx.school; }) : [], rows;
+    var region = ctx.college ? ctx.region(ctx.college) : own.length ? own[0].region : "";
     rows = (c.a || []).map(function (a) { var n = ctx.collegeName(a[0]); return { college: n, units: Number(a[1]) || 0, codes: codes(a[2]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
     rows.sort(function (x, y) { return y.here - x.here || y.near - x.near || y.units - x.units || x.college.localeCompare(y.college); });
-    var programs = ((t && t.programs) || []).map(function (p) { return { adult: p.adult, school: p.school, name: p.name, region: p.region, course: p.course || "", near: !!region && p.region === region }; });
-    programs.sort(function (x, y) { return y.near - x.near || y.adult - x.adult || x.school.localeCompare(y.school) || x.name.localeCompare(y.name); });
+    var programs = all.map(function (p) { return { own: own.indexOf(p) >= 0, adult: p.adult, school: p.school, name: p.name, region: p.region, course: p.course || "", near: !!region && p.region === region }; });
+    programs.sort(function (x, y) { return y.own - x.own || y.near - x.near || y.adult - x.adult || x.school.localeCompare(y.school) || x.name.localeCompare(y.name); });
     var fits = (c.c || []).map(function (x) { var n = ctx.collegeName(x[0]); return { college: n, codes: codes(x[1]), near: !!region && ctx.region(n) === region, here: !!ctx.college && ctx.same(n, ctx.college) }; });
     fits.sort(function (x, y) { return y.here - x.here || y.near - x.near || x.college.localeCompare(y.college); });
-    return { title: c.t, issuer: c.i || "", ask: c.ask || null, region: region, credit: rows, here: rows[0] && rows[0].here ? rows[0] : null, fits: fits, could: fits[0] && fits[0].here ? fits[0].codes : [],
-      classes: programs, adult: programs.filter(function (p) { return p.adult; }).length, regions: regionsOf(ctx, rows, fits, programs) };
+    return { title: c.t, issuer: c.i || "", ask: c.ask || null, region: region, school: own.length ? programs[0] : null, credit: rows, here: rows[0] && rows[0].here ? rows[0] : null, fits: fits, could: fits[0] && fits[0].here ? fits[0].codes : [],
+      classes: programs, adult: programs.filter(function (p) { return p.adult; }).length, regions: regionsOf(ctx, rows, fits, programs, region) };
   }
   // Each region with a class, a college that gives credit or one that could: how many of each, the picked college's first.
-  function regionsOf(ctx, credit, fits, classes) {
-    var by = {}, mine = ctx.college ? ctx.region(ctx.college) : "";
+  function regionsOf(ctx, credit, fits, classes, mine) {
+    var by = {};
     function at(g) { return by[g] || (by[g] = { region: g, classes: 0, credit: 0, fits: 0 }); }
     classes.forEach(function (p) { if (p.region) at(p.region).classes++; });
     [["credit", credit], ["fits", fits]].forEach(function (k) { k[1].forEach(function (r) { var g = ctx.region(r.college); if (g) at(g)[k[0]]++; }); });
@@ -88,7 +91,7 @@
     var w = W(), out = [], c = m.classes[0], n = m.credit.length, p = to && to.program, top = to && to.top, then = to ? to.next.filter(function (s) { return s !== top || s.level !== "bachelor"; }).map(function (s) { return awardOf(s.level); }) : [];
     function stop(name, strong, text, press) { out.push({ name: name, strong: strong, text: text || "", to: !!press, press: press }); }
     function open(control, at) { return function () { ctx.go({ college: ctx.college, control: control, at: at || "" }); }; }
-    if (c) stop("Class", c.school, m.classes.length > 1 ? some(m.classes, "program") : c.name, function () { reveal(V.classes); });
+    if (c) stop("Class", c.school, m.school || m.classes.length < 2 ? c.name : some(m.classes, "program"), function () { reveal(V.classes); });
     out.push({ name: "Certification", strong: m.title, text: m.issuer, at: true });
     if (m.here) stop("Credit", m.here.units ? "Up to " + w.amount(m.here.units, null, "units") : "Credit", (m.here.codes.length ? w.said(few(m.here.codes)) + " at " : "At ") + w.short(ctx.college), function () { reveal(V.credit); });
     else if (ctx.college) stop("Credit", "No credit yet", m.could.length ? w.said(few(m.could)) + (m.could.length === 1 ? " fits it" : " fit it") : "", function () { reveal(V.credit); });
@@ -106,8 +109,20 @@
   function reveal(part) { var h = part.querySelector("h3"); if (!h) return; h.tabIndex = -1; if (part.scrollIntoView) part.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
   function paintRoute(m, ctx, to) {
     var had = V.route.contains(document.activeElement), i = had ? [].indexOf.call(V.route.querySelectorAll("button"), document.activeElement) : -1, b;
-    R().fill(V.route, [window.CPL_PATHWAYS_WAY.route(stops(m, ctx, to), "The route")]);
+    if (!V.share) V.share = share();
+    R().fill(V.route, [window.CPL_PATHWAYS_WAY.route(stops(m, ctx, to), "The route"), V.share]);
     if (had && (b = V.route.querySelectorAll("button")[i])) b.focus({ preventScroll: true });
+  }
+  /* The page to hand on: its address copied, or the page on paper (what stays off it: ensureCss). The browser may refuse
+     the clipboard, so the address then stands there to select. */
+  function share() {
+    var said = el("span", "cplpcr-said"), copy = F().word("Copy link", function () {
+      var at = window.location.href;
+      function shown(t) { said.textContent = t; }
+      try { navigator.clipboard.writeText(at).then(function () { shown("Copied"); }, function () { shown(at); }); } catch (e) { shown(at); }
+    }), print = F().word("Print", function () { V.at.textContent = window.location.href; if (typeof window.print === "function") window.print(); });
+    copy.setAttribute("aria-label", "Copy link to this page"); print.setAttribute("aria-label", "Print this page"); said.setAttribute("role", "status");
+    return el("p", "cplpcr-share", [copy, print, said]);
   }
   function lead(m) {
     var n = m.credit.length, f = m.fits.length, w = W();
@@ -154,7 +169,7 @@
       });
     }
     if (m.credit.length) kids = kids.concat([el("h4", "cplpf-h3", "Colleges that give credit")], rows("Colleges that give credit for " + m.title, m.credit, true));
-    if (m.fits.length) kids = kids.concat([el("h4", "cplpf-h3", "Colleges that could adopt it")], rows("Colleges that could adopt " + m.title, m.fits, false));
+    if (m.fits.length) kids.push(el("div", "cplpcr-could", [el("h4", "cplpf-h3", "Colleges that could adopt it")].concat(rows("Colleges that could adopt " + m.title, m.fits, false))));
     R().fill(V.credit, kids);
   }
   /* The programs that list the courses, and with them the rest of the route: both wait for the college's own records. */
@@ -176,12 +191,12 @@
       R().fill(V.programs, [R().heading("Programs"), el("p", null, "The programs did not load. Reload to try again.")]);
     });
   }
-  function paintClasses(m) {
+  function paintClasses(m, ctx) {
     var w = W(), nc = m.classes.length - m.adult;
     if (!m.classes.length) { R().fill(V.classes, []); return; }
     R().fill(V.classes, [R().heading("Classes"), el("p", null, w.said([m.adult ? w.many(m.adult, "adult ed program") : "", nc ? w.many(nc, "noncredit program") : ""].filter(Boolean)) + (m.classes.length === 1 ? " teaches" : " teach") + " toward it" + (m.region ? ", " + m.region + " first." : "."))]
       .concat(table("Classes toward " + m.title, ["School or college", "Program", "Region"], m.classes, FEW, function (p) {
-        return [th(p.school), td([p.name, p.course ? el("span", "cplpcr-c", "Its course: " + p.course) : null].filter(Boolean), "Program"), td(p.region, "Region")];
+        return [th([F().word(p.school, function () { ctx.go({ college: ctx.college, cred: m.title, school: p.school }); })]), td([p.name, p.course ? el("span", "cplpcr-c", "Its course: " + p.course) : null].filter(Boolean), "Program"), td(p.region, "Region")];
       })));
   }
   // Who teaches toward it, who gives credit and who could, by region: a workforce board's or an employer's own view of it.
@@ -206,19 +221,19 @@
   }
   function make() {
     R().ensureCss(); ensureCss();
-    V = { route: el("section", "cplpy cplpcr-route"), bar: el("div", "cplpw-gbar-host"), regions: el("section", "cplpf-box"), credit: el("section", "cplpf-box"), programs: el("section", "cplpf-box"), classes: el("section", "cplpf-box"), skills: el("section", "cplpf-box") };
-    V.page = el("div", "cplpf cplps cplpcr", [V.route, V.credit, V.programs, V.classes, V.regions, V.skills, V.bar]);
+    V = { route: el("section", "cplpy cplpcr-route"), bar: el("div", "cplpw-gbar-host"), at: el("p", "cplpcr-at"), regions: el("section", "cplpf-box cplpcr-regions"), credit: el("section", "cplpf-box"), programs: el("section", "cplpf-box"), classes: el("section", "cplpf-box cplpcr-classes"), skills: el("section", "cplpf-box cplpcr-skillbox") };
+    V.page = el("div", "cplpf cplps cplpcr", [V.route, V.credit, V.programs, V.classes, V.regions, V.skills, V.at, V.bar]);
   }
   function draw(ctx) {
     var c = ctx.credential(ctx.name), m, key;
     if (!V) make();
-    key = JSON.stringify([ctx.name, ctx.college, c === undefined ? 0 : c ? 1 : 2, !!ctx.classes(ctx.name), F().say.view]);
+    key = JSON.stringify([ctx.name, ctx.college, ctx.school, c === undefined ? 0 : c ? 1 : 2, !!ctx.classes(ctx.name), F().say.view]);
     if (V.key !== key) {
       V.key = key; now = ctx;
       if (!c) { [V.route, V.programs, V.classes, V.regions, V.skills].forEach(function (n) { R().fill(n, []); }); R().fill(V.credit, [el("p", "cplpf-big", c === null ? "The Credential Catalog holds no credential by this name." : "Reading the credential\u2026")]); }
-      else { m = V.m = model(ctx, c); ctx.seat(V.bar); paintRoute(m, ctx); paintCredit(m, ctx, c); paintPrograms(m, ctx); paintClasses(m); paintRegions(m); paintSkills(m, ctx, c); }
+      else { m = V.m = model(ctx, c); ctx.seat(V.bar); paintRoute(m, ctx); paintCredit(m, ctx, c); paintPrograms(m, ctx); paintClasses(m, ctx); paintRegions(m); V.page.classList.toggle("cplpcr-own", !!m.school); paintSkills(m, ctx, c); }
     }
-    F().set({ shape: "small", trail: ctx.trail, title: c ? c.t : ctx.name, lead: c ? lead(V.m) : "", views: true, ask: true, tools: ctx.tools });
+    F().set({ shape: "small", trail: ctx.trail, title: c ? (V.m.school ? V.m.school.school + ": " : "") + c.t : ctx.name, lead: c ? lead(V.m) : "", views: true, ask: true, tools: ctx.tools });
     return V.page;
   }
   function ensureCss() {
@@ -232,6 +247,13 @@
       // The heading over a table names it on the page; its caption names it to a screen reader.
       IN + ".cplpcr-t caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
       IN + ".cplpcr-route { margin:14px 0; border:1px solid var(--border); border-radius:14px; background:var(--surface-opaque); overflow:hidden; } " + IN + ".cplpcr-route .cplpy-path { border-bottom:0; }",
+      IN + ".cplpcr-share { display:flex; flex-wrap:wrap; gap:4px 18px; margin:0; padding:0 18px 12px; } " + IN + ".cplpcr-said { color:var(--text-muted); overflow-wrap:anywhere; } " + IN + ".cplpcr-at { display:none; }",
+      // The line under each stop stays on a phone and on paper: which courses, which award.
+      IN + ".cplpcr-route button.cplpy-at:not([aria-current]) span { display:block; }",
+      /* On paper: the route, who gives credit and what it counts toward, with the page's address. The controls stay off it,
+         and so does what a college or a workforce board reads; a school's own page leaves the other schools out too. */
+      "@media print { " + IN + ":is(.cplpcr-share, .cplpcr-could, .cplps-acts, .cplpf-box > .cplpf-word, .cplpcr-regions, .cplpw-gbar-host), .cplpcr-own :is(.cplpcr-classes, .cplpcr-skillbox), #cpl-pathways-root :is(.cplpf-trail, .cplpf-tools, .cplpf-guide) { display:none !important; } " +
+        IN + ".cplpcr-at { display:block; margin:12px 0 0; overflow-wrap:anywhere; } " + IN + ".cplpf-box { padding:0; border:0; margin:14px 0; } " + IN + ":is(tr, li, .cplpcr-route) { break-inside:avoid; } " + IN + ":is(h3, h4) { break-after:avoid; } " + IN + ".cplpcr-t :is(th, td) { padding-top:5px; padding-bottom:5px; } }",
       IN + ".cplpcr-skills { margin:0 0 10px; padding-left:1.2em; line-height:1.5; } " + IN + ".cplpcr-skills .cplpcr-c { display:inline; margin-left:8px; }",
       IN + "a { color:var(--cobalt); font-weight:600; text-decoration:none; } " + IN + "a:is(:hover, :focus-visible) { text-decoration:underline; }",
       "@media (max-width:560px) { " + IN + ".cplpcr-t :is(tbody, tr, th, td) { display:block; width:auto; } " + IN + ".cplpcr-t thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } " + IN + ".cplpcr-t :is(tbody th, td) { border:0; padding:2px 0; } " + IN + ".cplpcr-t tbody tr { padding:10px 0; border-bottom:1px solid var(--border-subtle); } " + IN + ".cplpcr-t td:empty { display:none; } }"

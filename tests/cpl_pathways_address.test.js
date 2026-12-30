@@ -92,7 +92,8 @@ function visit(p, hash) {
   [["programs/degree", LIST], ["credentials", LIST], ["colleges", LIST], ["search/ironworker", SEARCH], ["search/ironworker/programs", LIST], ["search/ironworker/credentials", LIST],
     ["college/Cerritos%20College", COLLEGE], ["college/Cerritos%20College/programs", LIST], ["college/Cerritos%20College/programs/cert", LIST], ["college/Cerritos%20College/search/ironworker", SEARCH],
     ["college/Cerritos%20College/search/ironworker/programs", LIST], ["college/Cerritos%20College/credentials", LIST],
-    ["credential/OSHA%2030", CREDENTIAL], ["college/Cerritos%20College/credential/OSHA%2030", CREDENTIAL]].forEach(([v, opens]) => {
+    ["credential/OSHA%2030", CREDENTIAL], ["college/Cerritos%20College/credential/OSHA%2030", CREDENTIAL],
+    ["credential/OSHA%2030/class/Chino%20Valley%20Adult%20School", CREDENTIAL], ["college/Cerritos%20College/credential/OSHA%2030/class/Chino%20Valley%20Adult%20School", CREDENTIAL], ["credentials/no-credit", LIST]].forEach(([v, opens]) => {
     const l = page("#cpl-pathways/" + v), on = [LIST, CREDENTIAL, SEARCH, COLLEGE].filter((x) => l.root.querySelector(x) && !(x === SEARCH && opens === CREDENTIAL));
     check("(3) ⭐ /" + v + " opens " + (opens === LIST ? "its list" : opens === SEARCH ? "the search" : opens === CREDENTIAL ? "the credential" : "the college’s page") + ", it alone, and reports itself", ask(l) === "cpl-pathways/" + v && on.join() === opens && l.w.location.hash === "#cpl-pathways/" + v, [ask(l), on, l.w.location.hash]);
     setTimeout(() => l.w.close(), 0);   // a credential draws again once its files have answered
