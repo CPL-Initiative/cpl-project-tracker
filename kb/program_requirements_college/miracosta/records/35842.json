@@ -9,7 +9,7 @@
  "model": "none (deterministic parse of the 2026-27 Courseleaf discipline page, one award section; staged 2026-12-14; not an extraction run)",
  "error": null,
  "score": {
-  "measure": "units",
+  "measure": "hours",
   "coverage": {
    "placed": 2,
    "listed": 2,
@@ -66,7 +66,7 @@
  "record": {
   "program": {
    "section_heading": "Computer Applications - Microsoft Word (Certificate of Completion)",
-   "measure": "units",
+   "measure": "hours",
    "total_units": {
     "min": 48,
     "max": 54
@@ -123,7 +123,7 @@
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
+ "extracted_run": "20261230",
  "catalog_year": "2026-2027",
  "hand_filed": {
   "batch": "hand_filed_20261214_rounds",
@@ -145,6 +145,9 @@
    "filed_by": "S819"
   },
   "staged_sha256": "f32b86cfa79595af4aefbc6e697b0ebd221044f9eb45005463455a85d3efd901",
-  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)"
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "filed_changes": [
+   "December 30, 2026: the figures are hours, for a noncredit course carries no units."
+  ]
  }
 }

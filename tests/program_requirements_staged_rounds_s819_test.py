@@ -45,6 +45,10 @@ def check(cond, msg):
 
 # ── 1. the committed batch and its counts ────────────────────────────────────
 man = json.load(open(R.MANIFEST, encoding="utf-8"))
+# A correction the manifest names (S880: 15 noncredit programs' figures are hours, not units) posts under its own hand
+# run, later than the batch's and below every Actions run id, so step=reread takes it and it alone.
+corrected = {cn: c["run"] for c in man.get("changed_since") or [] for cn in c["records"]}
+check(all(re.match(r"^\d{8}$", r) and int(r) > int(R.HAND_RUN) for r in corrected.values()), "a named correction has a later hand run")
 recs = [(slug, r) for slug, col in man["colleges"].items() for r in col["records"]]
 check(man["listed"] == 446 and man["staged"] == 446, "the handoff lists 446 records and stages 446")
 check(man["at_or_over_public_line"] + man["below_public_line"] + len(man["left_out"]) == 446
@@ -92,6 +96,13 @@ check(not os.path.exists(os.path.join(R.COLLEGE_DIR, "glendale_community", "reco
       "Glendale 11180 is not filed")
 
 # ── 2. the load posts every one, with the batch in checks ────────────────────
+# A noncredit course carries no units, so a noncredit program's figures are hours (S880).
+_nc = [(slug, cn) for slug, col in man["colleges"].items() for cn in [r["control_number"] for r in col["records"]]
+       for rec in [json.load(open(os.path.join(R.COLLEGE_DIR, slug, "records", cn + ".json"), encoding="utf-8"))]
+       if rec["award"] == "Noncredit program" and (rec["record"]["program"].get("total_units") or {}).get("max")
+       and rec["record"]["program"].get("measure") != "hours"]
+check(not _nc, "a noncredit program of this batch with a total counts it in hours: %r" % _nc[:5])
+
 # A record that a later read of its page was put in place of is that read's batch's to post: its manifest names this
 # batch's record, by the digest pinned here, as what it replaced (kb/_program_records_read_again.py, S880).
 import _program_records_read_again as RA  # noqa: E402
@@ -115,9 +126,9 @@ for slug, col in man["colleges"].items():
         if not ok:
             check(False, "%s %s posts with its batch, confidence and public flag (%r; skipped: %r)"
                   % (slug, cn, hf, why.get(cn)))
-        run = LS.RUN if slug == LS.SLUG and cn in settled else R.HAND_RUN
+        run = LS.RUN if slug == LS.SLUG and cn in settled else corrected.get(cn, R.HAND_RUN)
         if have.get(cn) and have[cn]["extracted_run"] != run:
-            check(False, "%s %s posts under the hand run (a settled Sierra record under the subject fix's)" % (slug, cn))
+            check(False, "%s %s posts under the hand run (a settled Sierra record under the subject fix's, a named correction under its own)" % (slug, cn))
     keys = col["load"].split("only=")[-1].split(",")
     check(keys == [r["control_number"] for r in col["records"]] and ('college="%s"' % col["college"]) in col["load"]
           and "step=load" in col["load"], "%s: the load line names the college and exactly its keys" % slug)

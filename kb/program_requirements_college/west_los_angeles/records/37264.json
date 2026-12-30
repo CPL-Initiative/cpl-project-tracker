@@ -9,7 +9,7 @@
  "model": "none (deterministic layout-aware parse of the 2026-27 WLAC catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
  "error": null,
  "score": {
-  "measure": "units",
+  "measure": "hours",
   "coverage": {
    "placed": 0,
    "listed": 1,
@@ -73,7 +73,7 @@
  "record": {
   "program": {
    "section_heading": "WORKPLACE SUCCESS I: CREATIVE LEADERSHIP (CN)",
-   "measure": "units",
+   "measure": "hours",
    "total_units": {
     "min": 108,
     "max": 108
@@ -133,7 +133,7 @@
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
+ "extracted_run": "20261230",
  "catalog_year": "2026-2027",
  "hand_filed": {
   "batch": "hand_filed_20261214_rounds",
@@ -161,6 +161,9 @@
   },
   "staged_sha256": "4fc122a01abd84c24d110c1bd55d569da7203d5837b75c619fb6dd2d68bcc04d",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
-  "why_below_80": "the record places none of the courses on the state course list; the catalog label does not match the COCI title and award"
+  "why_below_80": "the record places none of the courses on the state course list; the catalog label does not match the COCI title and award",
+  "filed_changes": [
+   "December 30, 2026: the figures are hours, for a noncredit course carries no units."
+  ]
  }
 }
