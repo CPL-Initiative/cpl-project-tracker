@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 735 (Dec 30, 07:41Z)
+
+- **The wrong-page round 2 is live:** the last of its 32 rereads and the one load ended by 07:36Z, the display step wrote 62 of 62 (errors 0, not confirmed 0; its 66 *missing* are the 22 old ones, round 17's 37 files not loaded yet and seven emptied programs with no live row). 20,554 records, each with a display. For cp19's arguments: `twp` = 2026-12-30T07:40:00Z.
+- **Round 17's loads run now** (`after17.sh`, job `be735k27p`), then its display step.
+
 ## NEWEST STATE, 734 (Dec 30, 07:27Z)
 
 - **Checkpoint 19's script is written and tried on a copy of `main`:** `$S/cp19.py`, run once from a fresh worktree off `origin/main` as `python3 ../cp19.py ../cp19_args.json`. The arguments' file (pattern `$S/cp19_dry.json`): `hh`, `pt`, `ptday`, `open` (numbers), `records`, `held`, `without`, `passing`, `colleges`, `counted`, `t17` and `twp` (UTC times the 37 and the 81 went live). Then as at checkpoint 18: `kb/_docs_audit.py` first, the headline and the split by piece (`cp13_h.sql`, `cp13_v.sql`, `scripts/queue_status.py --stamp …`), `kb/_build_spend_daily.py --sessions-only`, `kb/_build_docs_index.py`, the 58 checkpoint tests, the pull request (text: copy `$S/posts/pr_cp18.md`), the vault note stays for the close.
