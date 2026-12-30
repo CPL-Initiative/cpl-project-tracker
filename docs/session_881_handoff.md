@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 780 (Dec 30, 12:03Z)
+
+- **The plan for the missing courses is with COBIx: #5856** (`docs/plans/missing_courses_plan.md`, head `bcafa42e44fcfa9d02980971236022e86916b273`, label `cobix-review`; a job posts the Ready line after its `test`). Three questions stand at its end. What it promises: 1,087 courses placed, at least 332 active programs with a new *Adopt* chip (the 306 with a common number count for none yet: their credit stands under the older C-ID). Nothing is built before the verdict.
+- Checkpoint 20's tests run in job `bhzc7hpuh`; it opens its own pull request at the end. Its handoff item 17 says *the 223 first, then the 289 by their number*; the plan has the finer figures (306 with a card).
+
 ## NEWEST STATE, 779 (Dec 30, 12:01Z)
 
 - **Facts for the plan (task 67; scripts `docs/session_881_files/missing_courses_*.py`):**
