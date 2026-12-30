@@ -1,0 +1,38 @@
+course_id,batch,kind,discipline
+KINE M1864,1,single,Sociology
+ASTR M1033,1,bulk,Astronomy
+MACH M1022,1,bulk,Machine Tool Technology
+DANC M1223,1,bulk,Dance
+DANC M1367,1,bulk,Dance
+ARTS M9026,1,bulk,Art
+BIOL M9017,1,bulk,Biological Sciences
+RECR M1011,1,bulk,Recreation Administration
+FTVE M1036,1,bulk,Film and Media Studies
+HORT M1110,1,bulk,Ornamental Horticulture
+KINE M2030,1,bulk,Kinesiology
+KINE M2031,1,bulk,Kinesiology
+KINE M2032,1,bulk,Kinesiology
+KINE M2016,1,bulk,Kinesiology
+KINE M1795,1,bulk,Kinesiology
+KINE M1939,1,bulk,Kinesiology
+KINE M1874,1,bulk,Kinesiology
+ATHL M1071,1,bulk,Kinesiology
+MUSI M9053,1,bulk,Music
+MUSI M9012,1,bulk,Music
+MUSI M1001,1,bulk,Music
+ENVR M1027,2,single,Ecology
+NRSR M1036,2,bulk,Nursing
+DENT M1063,2,bulk,Dental Technology
+DENT M1132,2,bulk,Dental Technology
+DENT M1141,2,bulk,Dental Technology
+AUTO M1172,2,bulk,Automotive Technology
+AUTO M1250,2,bulk,Automotive Technology
+AUTO M1274,2,bulk,Automotive Technology
+PARA M1042,2,bulk,Legal Assisting
+RSPT M1066,2,bulk,Respiratory Technologies
+AVIA M1057,2,bulk,Aviation
+BRDC M1024,2,bulk,Broadcasting Technology
+ENGL M1198,2,bulk,English
+BUSI M1430,2,bulk,Business
+BUSI M9087,2,bulk,Business
+WELD M1137,2,bulk,Welding
