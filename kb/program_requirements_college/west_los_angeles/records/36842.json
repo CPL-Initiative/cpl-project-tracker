@@ -9,7 +9,7 @@
  "model": "none (deterministic layout-aware parse of the 2026-27 WLAC catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)",
  "error": null,
  "score": {
-  "measure": "units",
+  "measure": "hours",
   "coverage": {
    "placed": 2,
    "listed": 2,
@@ -66,7 +66,7 @@
  "record": {
   "program": {
    "section_heading": "CAREER EXPLORATION: INFORMATION COMMUNICATIONS TECHNOLOGY/DIGITAL MEDIA (CN)",
-   "measure": "units",
+   "measure": "hours",
    "total_units": {
     "min": 36,
     "max": 36
@@ -125,7 +125,7 @@
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
+ "extracted_run": "20261230",
  "catalog_year": "2026-2027",
  "hand_filed": {
   "batch": "hand_filed_20261214_rounds",
@@ -149,6 +149,9 @@
    "filed_by": "S819"
   },
   "staged_sha256": "ca846dd8b6b1c84189204f01ac91681e2585a88a99801217aa9b71d7d120e41d",
-  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)"
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
+  "filed_changes": [
+   "December 30, 2026: the figures are hours, for a noncredit course carries no units."
+  ]
  }
 }

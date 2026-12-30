@@ -193,7 +193,10 @@ revoke all on function public.coci_programs_replace(jsonb, boolean) from public,
 revoke all on function public.coci_offerings_replace(jsonb, boolean) from public, anon, authenticated;
 revoke all on function public.college_geo_replace(jsonb) from public, anon, authenticated;
 
--- ── NO INDEXES ARE ADDED HERE, and that is a measured decision ────────────────
+-- ── THREE INDEXES WENT IN AND CAME OUT ON 2026-09-17 ──────────────────────────
+-- The loader and the function have both changed since, and this file makes four
+-- indexes now (THE FOUR INDEXES below). The warning stands.
+--
 -- This file originally created three GIN indexes over cx_search_norm(program_title)
 -- — english, simple and trigram — to keep the per-surface DF loop below fast.
 -- Applied 2026-09-17, they BROKE THE LOADER within the hour:
@@ -203,7 +206,7 @@ revoke all on function public.college_geo_replace(jsonb) from public, anon, auth
 --     "message":"canceling statement due to statement timeout"}
 --                                       (coci-offerings-sync run 11)
 --
--- coci_programs_replace deletes and reinserts all 22,335 rows in ONE statement.
+-- coci_programs_replace deleted and reinserted all 22,335 rows in ONE statement.
 -- The table already carried a GIN FTS index (coci_programs_fts, on the combined
 -- english program_title+top_title vector) and coped; three more tripled the
 -- index maintenance on that statement and pushed it past the timeout. No data
@@ -219,12 +222,12 @@ revoke all on function public.college_geo_replace(jsonb) from public, anon, auth
 -- A 4 ms difference, inside the noise. 22,335 rows is a seq scan of a few
 -- milliseconds, and a `count(*)` over a predicate matching a large share of the
 -- table is not what a GIN index helps. The evidence was already in this file's
--- own design: the CODE surface has never had an index and performs the same.
+-- own design: the CODE surface had never had an index and performed the same.
 -- Reversed by migration drop_coci_programs_search_indexes_loader_timeout.
 --
 -- The lesson worth keeping: an index added on reasoning rather than on a
 -- measurement is a write-path cost with no read-path benefit, and the write path
--- here is a single statement under a fixed timeout.
+-- here was a single statement under a fixed timeout.
 
 -- ── STORED VECTORS (2026-09-30, S308; Sam: "Go ahead with the stored vectors") ─
 -- The one-pass rewrite below still built the four tsvectors for all 22,335
@@ -236,8 +239,8 @@ revoke all on function public.college_geo_replace(jsonb) from public, anon, auth
 -- over the limit when it is busy. The row's vectors depend only on the row, so
 -- they are stored once, at write time, and the route reads them.
 --
--- Not an index (see NO INDEXES above): no GIN, no index maintenance. The write
--- cost is computing four vectors per inserted row, and the loader now writes
+-- Not an index by themselves (their indexes came later, below). The write cost
+-- is computing four vectors per inserted row, and the loader now writes
 -- 1,000 rows a request and halves a canceled chunk (sync_coci_offerings.py
 -- _load_chunked), so a chunk carries a bounded share of it. coci_programs_replace
 -- names its INSERT columns, and a generated column takes no value there.
@@ -251,8 +254,8 @@ revoke all on function public.college_geo_replace(jsonb) from public, anon, auth
 --
 -- Measured 2026-09-30, direct and uncontended, before → after: a 4-term call
 -- 1,473 → 415 ms; the LVN question 896 → 355–749 ms; the 30-term call 2,724 →
--- 1,943 ms. What remains is the per-term document-frequency count (~20 ms a
--- term since the copy went, NO COPY below), which is the design. Output
+-- 1,943 ms. What remained was the per-term document-frequency count (~20 ms a
+-- term once the copy went, NO COPY below), until the four indexes. Output
 -- identical on 13 term sets
 -- (kb/receipts/search_college_programs_stored_vectors_2026-09-30.sql).
 alter table public.coci_college_programs
@@ -265,9 +268,37 @@ alter table public.coci_college_programs
   add column if not exists tsv_code_simple tsvector generated always as
     (to_tsvector('simple', public.cx_search_norm(coalesce(top_title,'') || ' ' || coalesce(cip_title,'')))) stored;
 
+-- ── THE FOUR INDEXES (2026-12-29, S880) ───────────────────────────────────────
+-- One GIN index on each stored vector. Until they came, a call tested all 22,335
+-- programs for every term and again for the match: 35 calls at a mean of 2,260 ms
+-- after the restart of 2026-12-30, the slowest read behind an answer. Now a term
+-- reads the programs the index names, and the match reads the programs the four
+-- of them find.
+--
+-- What stopped the three of September is gone, measured on a private copy of the
+-- live rows:
+--   * The loader sends 1,000 rows a statement since 2026-09-18, and these indexes
+--     take a vector the row already carries, where those built one again. The
+--     loader's own function, in its own chunks: 31 ms a chunk without the four,
+--     34 ms with them.
+--   * They answer the read. Every `@@` that chooses rows stands on the bare
+--     column; a CASE, a coalesce or a to_tsvector() around one would bring the
+--     full scan back without an error, and
+--     tests/sierra_program_search_indexes.test.js holds that.
+-- New rows wait in each index's pending list until autovacuum comes by, so right
+-- after a load a call gains little: 24 ms for the LVN words, against 49 without
+-- the indexes and 5 once vacuumed. The loader runs only when its own files
+-- change, and `fastupdate = off` would make every chunk cost three times as much,
+-- so the default stays.
+create index if not exists coci_college_programs_title_english_fts on public.coci_college_programs using gin (tsv_title_en);
+create index if not exists coci_college_programs_title_simple_fts on public.coci_college_programs using gin (tsv_title_simple);
+create index if not exists coci_college_programs_code_english_fts on public.coci_college_programs using gin (tsv_code_en);
+create index if not exists coci_college_programs_code_simple_fts on public.coci_college_programs using gin (tsv_code_simple);
+
 -- ── The route ─────────────────────────────────────────────────────────────────
--- ⚠️ ONE PASS OVER THE TABLE PER CALL, AND THAT IS A MEASURED DECISION
--- (2026-09-17, S273). The first version of this function counted document
+-- ⚠️ NO TERM READS THE WHOLE TABLE, AND THAT IS A MEASURED DECISION (2026-09-17,
+-- S273: one pass for all the terms; since 2026-12-29 the indexes answer each
+-- term). The first version of this function counted document
 -- frequency with two `count(*)` statements PER TERM, each recomputing two
 -- tsvectors for all 22,335 rows — about 320 ms a count. The cost scaled with
 -- the term count, and the term count is set by the synonym table, not by the
@@ -275,13 +306,13 @@ alter table public.coci_college_programs
 -- firefighter question 12, and a Boys & Girls Club question 30. Measured on the
 -- live table, uncontended, as the postgres role:
 --
---                                     per-term loop      one pass (this)
+--                                     per-term loop      one pass (S273)
 --     3 terms  (the LVN question) ........  1,788 ms          1,168 ms
 --     6 terms  (an EMT question) .........  4,255 ms          1,098 ms
 --     12 terms (a firefighter question) ..  8,076 ms          1,382 ms
 --     30 terms (a Boys & Girls Club ask) . 19,784 ms          2,522 ms
 --
--- The slope is what changed: ~650 ms per term before, ~60 ms per term now, on
+-- The slope is what changed: ~650 ms per term before, ~60 ms per term after, on
 -- a ~700 ms floor (the four vectors, computed once). Row-for-row identical on
 -- nine term sets — the four above, a college_filter, the per-surface generic
 -- rule ("technology"), a nonsense token, the fuzzy fallback ("excellance") and
@@ -300,15 +331,16 @@ alter table public.coci_college_programs
 -- delays the whole answer, and a timed-out one costs the Program Catalog
 -- section silently — the answer reads fluent and complete.
 --
--- The fix is structural, not an index (see the NO INDEXES note above — three
--- GIN indexes broke the loader for a measured 4 ms). Every term's document
--- frequency is counted in one pass over the table, and the ranked match reads
--- the table once more. Semantics are unchanged — the same per-surface DF rule,
--- the same keep-all-if-all-generic rule, the same english/simple split, the
--- same phrase handling, the same ranking. chatbox/verify_search_college_programs.sql
--- Part D pins the cost so the per-term scan cannot come back unnoticed.
+-- The fix then was structural, not an index: every term's document frequency
+-- counted in one pass over the table, and one more pass for the ranked match.
+-- With the vectors stored and indexed, a term has its own two counts again, and
+-- each reads an index instead of building a vector for every row. Semantics are
+-- unchanged through both — the same per-surface DF rule, the same
+-- keep-all-if-all-generic rule, the same english/simple split, the same phrase
+-- handling, the same ranking. chatbox/verify_search_college_programs.sql Part D
+-- pins the cost so the per-term scan cannot come back unnoticed.
 --
--- ⚠️ NO COPY OF THE TABLE (2026-10-30, S521). Both passes read
+-- ⚠️ NO COPY OF THE TABLE (2026-10-30, S521). Every step reads
 -- coci_college_programs itself. Until S521 they read a MATERIALIZED CTE (`tv`)
 -- holding every row, its four stored vectors and two concatenations of them.
 -- That copy did not fit in work_mem (2 MB here), so it went to temp files and
@@ -323,11 +355,13 @@ alter table public.coci_college_programs
 -- connections on this instance. Read straight from the table, which sits in
 -- shared buffers, the passes write nothing to temp: the Orange County question
 -- 555 → ~175 ms warm, the 30-term DF pass 622 ms (the whole call read 3,570 ms).
--- The DF pass groups by the term's ordinal alone. The first no-copy apply
+-- That DF pass grouped by the term's ordinal alone. The first no-copy apply
 -- (00:38Z 2026-10-30) kept `group by tm.ord, tm.q, tm.kind`; a tsquery has
 -- no hash opclass, so that sorted every term-row pair with its vectors and
 -- spilled more than the copy had (set 05: 52,999 pages, 6.8 s). By ordinal
--- the DF pass is a 24 kB hash aggregate: 161 ms for six terms.
+-- it was a 24 kB hash aggregate: 161 ms for six terms. Since 2026-12-29 no count
+-- is grouped, and the one step that is materialized, q4, is one row of four
+-- queries, never a program.
 -- `tb @@ q` on the concatenation became `te @@ q or ts @@ q`; for the
 -- single-lexeme queries the 'eng' and 'sim' kinds produce they are the same
 -- test. Equivalence and the after-read:
@@ -423,31 +457,40 @@ begin
     kinds := kinds || (case when use_simple then 'sim' else 'eng' end)::text;
   end loop;
 
-  -- ── 2. One pass: stored vectors, every DF in one scan, then the ranked match.
-  -- The four vectors are columns of the row (STORED VECTORS above, 2026-09-30);
-  -- nothing here builds a tsvector. PER-SURFACE document frequency. A term generic among the code vocabulary
+  -- ── 2. Every DF from the indexes, then the ranked match. ───────────────────
+  -- The four vectors are columns of the row (STORED VECTORS above, 2026-09-30),
+  -- each with its own index (THE FOUR INDEXES above, 2026-12-29); nothing here
+  -- builds a tsvector.
+  -- PER-SURFACE document frequency. A term generic among the code vocabulary
   -- can still be the discriminating word in a freehand program title. If EVERY
   -- term looks generic on a surface, that surface keeps them all, so a broad
   -- question still answers rather than returning nothing.
-  -- Both passes read the table itself, never a copy of it (NO COPY above).
+  -- Every step reads the table itself, never a copy of it (NO COPY above).
   if array_length(qs, 1) is not null then
     return query
     with terms as (
       select u.ord, u.q::tsquery as q, u.kind
       from unnest(qs, kinds) with ordinality as u(q, kind, ord)
     ),
-    -- Grouped by ord alone, which is unique per term: a tsquery has no hash
-    -- opclass, so grouping by q as well forced a sort of every term-row pair
-    -- with its vectors (11,719 temp pages for the six-term question, 52,999
-    -- for 30 terms).
+    -- One count for each term and surface, from that surface's indexes. A phrase
+    -- counts on the english vector alone; any other term counts a program that
+    -- either vector holds. Two arms, because no index answers a CASE.
     df as (
-      select tm.ord,
-             count(*) filter (where case when tm.kind = 'phrase' then p.tsv_title_en @@ tm.q
-                                          else p.tsv_title_en @@ tm.q or p.tsv_title_simple @@ tm.q end) as df_t,
-             count(*) filter (where case when tm.kind = 'phrase' then p.tsv_code_en @@ tm.q
-                                          else p.tsv_code_en @@ tm.q or p.tsv_code_simple @@ tm.q end) as df_c
-      from terms tm cross join public.coci_college_programs p
-      group by tm.ord
+      select tm.ord, title.n as df_t, code.n as df_c
+      from terms tm
+      cross join lateral (select count(*) as n from public.coci_college_programs p
+                          where p.tsv_title_en @@ tm.q) title
+      cross join lateral (select count(*) as n from public.coci_college_programs p
+                          where p.tsv_code_en @@ tm.q) code
+      where tm.kind = 'phrase'
+      union all
+      select tm.ord, title.n, code.n
+      from terms tm
+      cross join lateral (select count(*) as n from public.coci_college_programs p
+                          where p.tsv_title_en @@ tm.q or p.tsv_title_simple @@ tm.q) title
+      cross join lateral (select count(*) as n from public.coci_college_programs p
+                          where p.tsv_code_en @@ tm.q or p.tsv_code_simple @@ tm.q) code
+      where tm.kind <> 'phrase'
     ),
     sel as (
       select tm.ord, tm.q, tm.kind,
@@ -457,7 +500,10 @@ begin
                or not bool_or(df.df_c <= corpus_n * generic_pct) over () as use_c
       from df join terms tm on tm.ord = df.ord
     ),
-    q4 as (
+    -- One row of four queries. MATERIALIZED so that the planner prices the match
+    -- by itself: with the counts' price mixed in, the rest looked free to it, and
+    -- a cached plan compared every match with every college.
+    q4 as materialized (
       select
         nullif(string_agg(case when sel.kind = 'phrase' then '(' || sel.q::text || ')' else sel.q::text end,
                           ' | ' order by sel.ord)
@@ -480,13 +526,18 @@ begin
              (   (q4.qc_eng is not null and p.tsv_code_en @@ q4.qc_eng)
               or (q4.qc_sim is not null and p.tsv_code_simple @@ q4.qc_sim)
              ) as code_hit,
+             -- A vector that does not match ranks 0, so only one that does is
+             -- ranked: the rank is most of what a broad question still costs.
              greatest(
-               case when q4.qt_eng is null then 0 else ts_rank_cd(setweight(p.tsv_title_en, 'A'), q4.qt_eng) end,
-               case when q4.qt_sim is null then 0 else ts_rank_cd(setweight(p.tsv_title_simple, 'A'), q4.qt_sim) end,
-               case when q4.qc_eng is null then 0 else ts_rank_cd(setweight(p.tsv_code_en, 'B'), q4.qc_eng) end,
-               case when q4.qc_sim is null then 0 else ts_rank_cd(setweight(p.tsv_code_simple, 'B'), q4.qc_sim) end
+               case when p.tsv_title_en @@ q4.qt_eng then ts_rank_cd(setweight(p.tsv_title_en, 'A'), q4.qt_eng) else 0 end,
+               case when p.tsv_title_simple @@ q4.qt_sim then ts_rank_cd(setweight(p.tsv_title_simple, 'A'), q4.qt_sim) else 0 end,
+               case when p.tsv_code_en @@ q4.qc_eng then ts_rank_cd(setweight(p.tsv_code_en, 'B'), q4.qc_eng) else 0 end,
+               case when p.tsv_code_simple @@ q4.qc_sim then ts_rank_cd(setweight(p.tsv_code_simple, 'B'), q4.qc_sim) else 0 end
              ) as rank
-      from public.coci_college_programs p cross join q4
+      -- Only the programs that one of the four indexes finds.
+      from q4 join public.coci_college_programs p
+        on p.tsv_title_en @@ q4.qt_eng or p.tsv_title_simple @@ q4.qt_sim
+        or p.tsv_code_en @@ q4.qc_eng or p.tsv_code_simple @@ q4.qc_sim
       where (college_filter is null or p.college = college_filter)
     )
     select h.college, h.program_title, h.award, h.status,
@@ -498,7 +549,6 @@ begin
     from hits h
     left join public.college_geo g on g.college = h.college
     left join public.chatbox_college_profiles pr on pr.college = h.college
-    where h.title_hit or h.code_hit
     -- The place anchor leads (never null: IS NOT DISTINCT FROM under the
     -- not-null guard), then the rank the caller has always had.
     order by (anchor_county is not null and g.county is not distinct from anchor_county) desc,

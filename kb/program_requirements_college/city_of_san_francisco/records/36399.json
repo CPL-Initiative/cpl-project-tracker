@@ -9,7 +9,7 @@
  "model": "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run)",
  "error": null,
  "score": {
-  "measure": "units",
+  "measure": "hours",
   "coverage": {
    "placed": 0,
    "listed": 0,
@@ -76,7 +76,7 @@
  "record": {
   "program": {
    "section_heading": "ESL Intermediate Low – Certificate of Competency",
-   "measure": "units",
+   "measure": "hours",
    "total_units": {
     "min": 175,
     "max": 350
@@ -169,7 +169,7 @@
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
+ "extracted_run": "20261230",
  "catalog_year": "2026-2027",
  "hand_filed": {
   "batch": "hand_filed_20261214_rounds",
@@ -194,6 +194,9 @@
    "filed_by": "S819"
   },
   "staged_sha256": "d556eba62b4c32eee7d816b05eaec49813d405a9bea33ce7add02124e0eb5b81",
-  "closed_list": "none: the state Program Course File lists no course for this program"
+  "closed_list": "none: the state Program Course File lists no course for this program",
+  "filed_changes": [
+   "December 30, 2026: the figures are hours, for a noncredit course carries no units."
+  ]
  }
 }

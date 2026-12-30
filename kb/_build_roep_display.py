@@ -883,6 +883,14 @@ def courses_of(block):
 LECTURE_HOURS_PER_UNIT = (16, 18)
 
 
+def within_total(value, total):
+    """A program never shows more credit than it holds (S880). Its lists can add past the total it prints: a general
+    education pattern prints the least units of its areas (34) while the courses add to 37, a prerequisite list stands
+    beside the program's own 40 units, and a choice of two options reads as both. The figure stops at the total."""
+    cap = (total or {}).get("max") or (total or {}).get("min")
+    return cap if cap and value is not None and value > cap else value
+
+
 def equivalent_units(hours):
     """Hours as estimated equivalent units at the lecture rate, in half units; None where no hours are printed."""
     if hours is None:
@@ -1475,15 +1483,18 @@ def build() -> dict:
         relisted = len({ck(code) for code, e in courses.items() if (e.get("coci") or {}).get("listed")})
         display = OrderedDict()
         display["v"] = SHAPE_VERSION
-        display["figure"] = {"up_to": pl["cpl"], "measure": measure, "total": total, "picks": pl["picks"],
-                             "path": along["cpl"] if along else None,
+        up_to = within_total(pl["cpl"], total)
+        display["figure"] = {"up_to": up_to, "measure": measure, "total": total, "picks": pl["picks"],
+                             "path": within_total(along["cpl"], total) if along else None,
                              "path_picks": along["picks"] if along else [],
                              "path_why": None if along else "No pathway map has been read for this program."}
+        if up_to != pl["cpl"]:
+            display["figure"]["lists_add_to"] = pl["cpl"]
         if measure == "hours":
             display["equivalent_units"] = {"rate": "lecture", "hours_per_unit": list(LECTURE_HOURS_PER_UNIT),
                                            "total": {"min": equivalent_units(total["min"]),
                                                      "max": equivalent_units(total["max"])},
-                                           "up_to": equivalent_units(pl["cpl"])}
+                                           "up_to": equivalent_units(up_to)}
             for b in blocks:
                 for c in courses_of(b):
                     for x in [c] + list(c.get("alternatives") or []):
