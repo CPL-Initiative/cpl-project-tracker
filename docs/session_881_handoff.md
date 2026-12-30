@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 731 (Dec 30, 07:09Z)
+
+- **Round 20's helper is `ac3919fdb889b7170`.**
+- **A small change to the page reader is on its way** (worktree `links`, branch `claude/page-reader-section-lines-s880`; the background job `$S/ship_reader.sh` runs `check_generated.sh`, pushes, opens the pull request and marks it ready; low risk, it merges when its tests are green): the read of one part of a catalog's PDF treats an *Advisor:* label like its other staff lines. The page reader is not started by this branch's push unless a request file changes.
+
 ## NEWEST STATE, 730 (Dec 30, 07:08Z)
 
 - **Round 20 has started** (worktree `plan`, branch `claude/missing-records-20-s880`, brief `$S/briefs/missing_records_20.md` made by `make20.py`, round mark `s880v`, batch ending `_missing_20`): 48 programs at Chaffey 10, Coastline 8, Lake Tahoe 8, Lassen 8, Bakersfield 7, Berkeley City 7, and Grossmont's three older records (21389, 21390, 43515). Three helpers run: 18, 19, 20.
