@@ -1,0 +1,100 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Reedley College's 4 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The college's Spring 2027 catalog addendum (catalog 140, run 52775814397) names four departments, Counseling, Criminology, Physics and Political Science, with one entry each. This read opens each department's part, because the addendum can add a program or change one: Counseling prints the Cal-GETC certificate in the catalog itself. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4586",
+   "why": "the addendum's part on Counseling",
+   "cq_view": true,
+   "cq_catalog": 140
+  },
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4583",
+   "why": "the addendum's part on Criminology",
+   "cq_view": true,
+   "cq_catalog": 140
+  },
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/3735",
+   "why": "the addendum's part on Physics",
+   "cq_view": true,
+   "cq_catalog": 140
+  },
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/iq/3716/3717/4328",
+   "why": "the addendum's part on Political Science",
+   "cq_view": true,
+   "cq_catalog": 140
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&parentId=4586",
+   "why": "the entry the addendum holds under Counseling",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&parentId=4583",
+   "why": "the entry the addendum holds under Criminology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&parentId=3735",
+   "why": "the entry the addendum holds under Physics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&parentId=4328",
+   "why": "the entry the addendum holds under Political Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/spring-2027-catalog-addendum/iq/3716/4586",
+   "why": "the addendum's part on Counseling as a visitor sees it",
+   "capture_view": true,
+   "expand": true
+  }
+ ]
+}
