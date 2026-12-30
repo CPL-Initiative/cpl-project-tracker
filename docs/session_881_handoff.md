@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 758 (Dec 30, 10:44Z)
+
+- **#5854 (the loader's fix) is ready,** head `f8f3c30c98b79846045dbff48cd15bc67e50c5ab`, `test` green at 10:42Z; a job posts its Ready line. Its helper `aced2d20c7c3a3a65` may still hand back. After the merge: load the three with `inputs[only]` (Hartnell 31590; MiraCosta 15183, 22006; batch file `hand_filed_20261230_held_3.json`), one display step.
+- **#5855 (round 20): its helper `ac3919fdb889b7170` has reported and is done;** all checks green on `729b0215f8f67d15091a25d00090a7f13cbe63eb`. **My sample: six records read** (Bakersfield 09247 at 60, which prints no course; 36745; Coastline 20391, whose page prints the state's own number; Lake Tahoe 20048 and 41705; Grossmont 21389 mended): sound, each with its reasons. It widened the rule of `set_aside_catalog_prints_s811.json` by name for 09247: right, the record says why it stands at 60. **It stays a draft until #5854 has merged;** then `main` is joined once, the page file built again, *ready*, COBIx, the five load lines and Grossmont's reread (`force=20261230`: 21389, 21390, 43515, 05011), one display step.
+- From its report: Chaffey, Berkeley City and Lassen print outcomes for programs whose records hold none; Lake Tahoe prints an empty heading; round 21 should compare its list with the `wrong_page_round_*` files (I tell its helper).
+
 ## NEWEST STATE, 757 (Dec 30, 10:20Z)
 
 - **Round 20 is #5855** (draft, head `729b0215f8f67d15091a25d00090a7f13cbe63eb`, branch `claude/missing-records-20-s880`, worktree `plan`, 56 files): 16 records (Chaffey 3, Coastline 2, Lake Tahoe 5, Lassen 1, Bakersfield 5; 2 at 90, 3 at 85, 5 at 80, 4 at 75, 1 at 70, 1 at 60), two printed under a number that holds a record, 29 not in the 2026-27 catalog, and four older Grossmont records mended. Its helper `ac3919fdb889b7170` has not handed back yet.
