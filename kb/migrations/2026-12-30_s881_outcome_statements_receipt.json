@@ -40,5 +40,12 @@
   }
  },
  "check_after": "select json_object_agg(kind, j) from (select kind, json_build_object('statements', count(*), 'in_two_or_more', count(*) filter (where used_in > 1), 'at_two_or_more_colleges', count(*) filter (where colleges > 1), 'ids_short', count(*) filter (where jsonb_array_length(used_ids) <> used_in)) j from public.outcome_statements group by kind) x",
+ "proof": {
+  "file": "tests/outcome_statements_sql_proof.py",
+  "checks": "25 of 25, the database half included",
+  "run_on": "2026-12-30, a throwaway PostgreSQL 16 on the worker's machine",
+  "in_ci": "suite (1) of js-tests.yml runs it on every head; the count it printed for the reviewed head stands in the body of pull request 5899"
+ },
+ "if_the_first_fill_runs_out_of_time": "The file's limit is 280 seconds, under the runner's own 300-second wait for an answer. Past it the whole file rolls back: no table, no function, nothing half made, and the page goes on as before.",
  "applied": null
 }

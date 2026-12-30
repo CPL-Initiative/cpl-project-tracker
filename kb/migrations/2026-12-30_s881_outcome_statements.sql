@@ -8,7 +8,7 @@
 -- (2) refresh_outcome_statements(), which folds course_outcomes (kind slo) and program_requirement_records again and writes only what
 -- changed (Sam, 2026-12-29: "A refresh writes only what changed"); (3) the first fill, below.
 -- Two wordings are one statement when they differ only in case, spaces, a list mark at the head ("1.", "a)", a bullet) or end marks.
--- The row prints the spelling most of them use. A course is a college and its course code, so two outlines of one course count once.
+-- The row prints the spelling most courses or programs use, one vote each. A course is a college and its course code, so two outlines of one course count once.
 --
 -- It changes no table that exists today: no declared-rows line. The table is public text the page already reads from the two sources.
 -- The nightly job is a file of its own, 2026-12-30_s881_outcome_statements_schedule.sql: cron.job belongs to supabase_admin, so the
@@ -81,11 +81,11 @@ begin
     select w.*, /* folded */ pg_catalog.lower(pg_catalog.regexp_replace(t2, '[\s.;:,!]+$', '')) as fold from worded w),
   keyed as materialized (
     select kind, pg_catalog.md5(fold)::uuid as statement_key, t2, college, code, newest, used_id, named from folded where fold <> ''),
-  spelled as (
-    select kind, statement_key, pg_catalog.mode() within group (order by t2) as statement from keyed group by kind, statement_key),
   used as (   -- one row for each course or program, the newest outline of a course speaking for it
-    select distinct on (kind, statement_key, college, code) kind, statement_key, college, code, used_id, named
-      from keyed order by kind, statement_key, college, code, newest desc),
+    select distinct on (kind, statement_key, college, code) kind, statement_key, college, code, used_id, named, t2
+      from keyed order by kind, statement_key, college, code, newest desc, t2),
+  spelled as (   -- the spelling most courses or programs print, one vote each
+    select kind, statement_key, pg_catalog.mode() within group (order by t2) as statement from used group by kind, statement_key),
   placed as (
     select u.*, pg_catalog.row_number() over (partition by kind, statement_key order by college, code) as place from used u),
   counted as (

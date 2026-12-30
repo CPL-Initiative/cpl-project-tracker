@@ -6,7 +6,7 @@ migration folds them into public.outcome_statements. This holds the file itself 
   (1) the wording rule, read from the SQL file and never restated here: "1. Analyze", "a) Analyze", a bullet and capitals
       with a full stop fold into one, and two statements that differ by a word stay apart;
   against a throwaway Postgres, over invented rows:
-  (2) a statement stands once with the spelling most rows use, its count of courses and of colleges; one course's two
+  (2) a statement stands once with the spelling most courses or programs use, one vote each, its count of courses and of colleges; one course's two
       outlines, or one statement twice in a course, count once; objectives and empty lines stay out;
   (3) used_ids holds as many as used_in, the newest outline speaks for a course, and first_names stops at 8;
   (4) a second refresh writes nothing, a changed source writes only its own rows, and a statement no source holds goes;
@@ -105,6 +105,8 @@ def against_postgres():
                  course("Beta College", "HIST 9", "World History, revised", [SAME[4]]),
                  course("Beta College", "HIST 8", "Research", APART),
                  course("Beta College", "HIST 7", "Aims", ["An aim of the course."], "objective")]
+        rows += [course("Gamma College", "DRFT 1", "Drafting, outline %d" % i, ["Read a blueprint."]) for i in range(3)]
+        rows += [course("Gamma College", "DRFT %d" % i, "Drafting", ["READ A BLUEPRINT"]) for i in (2, 3)]
         rows += [course("Gamma College", "ART %02d" % i, "Art", ["Draw from life."]) for i in range(11)]
         rows += [program("Alpha College", "00001", "Welding", "A.S. Degree", ["Work safely.", "1) Work safely"]),
                  program("Beta College", "00001", "Welding", "Certificate", ["WORK SAFELY"]),
@@ -116,7 +118,7 @@ def against_postgres():
         check("(7) the file applies through the runner's safety nets", ok, err)
 
         got = row("analyze a primary")
-        check("(1)(2) the six spellings are one statement, in the spelling most rows use",
+        check("(1)(2) the six spellings are one statement, in the spelling most courses use",
               len(got) == 1 and got[0]["statement"] == "Analyze a primary source.", got)
         s = got[0] if got else {}
         check("(2) it counts seven courses at two colleges: two outlines of one course, and a repeat inside one, count once",
@@ -124,11 +126,14 @@ def against_postgres():
         newest = val("select max(id) from course_outcomes where course_code = 'HIST 9';")
         check("(3) used_ids holds one id for each course, the newest outline's", len(s.get("used_ids", [])) == 7
               and s["used_ids"][-1] == int(newest) and s["first_names"][-1] == ["HIST 9", "World History, revised", "Beta College"], s)
+        draft = row("read a blueprint")
+        check("(2) a course has one vote on the spelling: three outlines of one course do not outvote two other courses",
+              len(draft) == 1 and draft[0]["statement"] == "READ A BLUEPRINT" and draft[0]["used_in"] == 3, draft)
         art = row("draw from life")[0]
         check("(3) the first names stop at 8 and the ids do not", len(art["first_names"]) == 8 and len(art["used_ids"]) == 11 == art["used_in"], art)
         check("(3) everywhere, as many ids as the count says", val("select count(*) from outcome_statements where jsonb_array_length(used_ids) <> used_in;") == "0")
         check("(1) statements that differ by a word stay apart", val(
-            "select count(*) from outcome_statements where kind = 'slo';") == "5", val("select statement from outcome_statements;"))
+            "select count(*) from outcome_statements where kind = 'slo';") == "6", val("select statement from outcome_statements;"))
         check("(2) no objective and no empty line", val("select count(*) from outcome_statements where statement ~* 'aim' or btrim(statement) in ('', '...');") == "0")
         p = row("work safely")
         check("(2) programs the same way, a control number told apart by its college", len(p) == 1 and p[0]["kind"] == "plo" and p[0]["used_in"] == 2
