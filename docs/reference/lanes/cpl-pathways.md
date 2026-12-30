@@ -25,7 +25,7 @@ which also holds this lane's paragraphs as they stood in the My College lane unt
 
 ## Status
 
-As of December 30, 2026, 3:25 PM PT. A line is live on `main` unless it says otherwise.
+As of December 30, 2026, 3:30 PM PT. A line is live on `main` unless it says otherwise.
 
 **What the page is (Sam, December 28):** *"cpl pathways are really all CCC pathways and any with cpl opportunities available or
 adoptable embedded on the course cards. should be an opportunity for everyone to see what's already approved and what could be
@@ -147,7 +147,8 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
    - **Then a page for each school,** built and not yet in a pull request; it opens one once the line above is live: `#cpl-pathways/schools` lists
      175 adult schools and 83 colleges by region, with a search, and `/schools/<School>` holds *Classes that lead to credit*, its own
      consortium first, *No credit yet* with *Request*, *Colleges nearby* and *Other classes*; *Copy link* and *Print* carry the whole
-     page. A search finds a school by name. Left: the accessibility pass (both pages, in Light and Dark), and pictures for Sam.
+     page. A search finds a school by name. *Nearby* goes by distance there, 40 miles at most, then by units; until it lands, a *Before
+     college* stop can name a class across a wide region (Chino for Palo Verde College). Left: its tests once more, and a picture for Sam.
    - **A class takes its group's certifications,** so *Adobe Character Animator* leads to Adobe's Photoshop certification, and *CEUs for
      CNA* to *CNA*. The fix belongs in the Adult Ed page's groups (`caep_core.json`).
    - **The index's nightly step** in `cer-procedures.yml` is a pull request of its own, since a workflow is high risk. Retiring the Adult
