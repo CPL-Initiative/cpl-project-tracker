@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 859 (Dec 30, 17:17Z): THE ADMIN CARD LOOKED AT; THE OUTCOMES TOLD
+
+- **Told to Sam (17:06Z):** the 151 programs' 741 outcomes are live. #5881 (their receipts): green, merges by itself.
+- **The Admin card's picture is good** (`$S/walk_mock/20261230_Admin_front_page_card.png`; the wall in `…_Front_highlights.png`). Helper 2 was told at 17:18Z: keep the program picture; *More places* offers only the views everyone may open (from the menu's own marks), and a saved place that is team-only is skipped for a reader who may not open it; its report names where the card saves, who may save, what a signed-out page reads, and any database change.
+- **Helper 1** (names and bars) was in its last edits and tests at 17:17Z.
+
 ## NEWEST STATE, 858 (Dec 30, 17:06Z): PROGRAM OUTCOMES, ROUND 6, ARE LIVE
 
 - **Written 17:00Z** (#5880 cleared 16:59Z and merged; run 52797462754). **Read live 17:03:53Z: 151 programs, 151 with outcomes, 741 outcomes, all 16 batches equal to their receipts.** A program page reads them from the record, so no page file and no display run are needed. **To tell Sam.**
