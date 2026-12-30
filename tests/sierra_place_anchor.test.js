@@ -174,6 +174,7 @@ const OFFERINGS = [
   off("Saddleback College", "1230.10", "Registered Nursing", 33, ["N 164L|LVN TO RN CLINICAL LAB"]),
   off("Golden West College", "1230.30", "Certified Nurse Assistant", 2, ["NURS G060N|Certified Nurse Assistant"]),
 ];
+const LVN_ASK = { words: ["vocational", "nursing"], bridge: false };   // what askedProgram reads from "vocational nursing"
 const headings = (ctx) => [...ctx.matchAll(/^## ([^\n(]+?)(?: \(|$)/gm)].map((m) => m[1].trim());
 
 block("3. the builders lead with the place", () => {
@@ -184,7 +185,11 @@ block("3. the builders lead with the place", () => {
   const ph = headings(pc);
   check("(3) ⭐ programs: the Orange County colleges come first",
     ph.length >= 4 && ph.slice(0, 4).every((c) => geoMap.get(c) && geoMap.get(c).county === "Orange"), JSON.stringify(ph));
-  check("(3) programs: the place line counts the county's colleges", /### In Orange County: 4 college\(s\) have a matching program/.test(pc), pc);
+  // S880: the line counts by what each college has (sierra_program_count.test.js). Three of these four hold only a bridge
+  // into registered nursing, and Santa Ana holds a nursing assistant program, so none is a college with an LVN program.
+  const plc = G.buildProgramsContext(PROGRAMS, null, anchor, geoMap, LVN_ASK);
+  check("(3) programs: the place line counts the county's colleges, a bridge apart from the program asked for",
+    /### In Orange County: the catalog data lists no college with an active program of its own; 3 have only a bridge such as "/.test(plc), plc);
   check("(3) programs: the place line warns about the bridge before it is called the program asked for",
     /LVN to RN.*already hold the license/.test(pc));
   const none = G.buildProgramsContext(PROGRAMS.filter((r) => geoMap.get(r.college).county !== "Orange"), null, anchor, geoMap);
@@ -402,8 +407,8 @@ block("8. the padded-table rule is gone", () => {
 // place's band, and a sub-region's band is its whole county, so every Los
 // Angeles County college was labeled San Gabriel Valley. inAskedPlace() counts a
 // sub-region by its own campuses; a county keeps the band (block 3 still pins
-// "In Orange County: 4"). Driven through the real builders, not a fixture of the
-// helper alone.
+// Orange County). Driven through the real builders, not a fixture of the helper
+// alone.
 block("10. a sub-region's place line counts its own campuses", () => {
   if (!P || !G) return;
   const sgv = P.resolveAskedPlace(SAM_Q3, geoMap);
@@ -415,8 +420,8 @@ block("10. a sub-region's place line counts its own campuses", () => {
   const laP = colleges(PROGRAMS, inCounty), ownP = colleges(PROGRAMS, own);
   check("(10) the program fixture has a Los Angeles County college outside the San Gabriel Valley",
     ownP.length > 0 && laP.length > ownP.length, JSON.stringify({ county: laP, own: ownP }));
-  const pc = G.buildProgramsContext(PROGRAMS, null, sgv, geoMap);
-  const mp = /### In the San Gabriel Valley: (\d+) college\(s\) have a matching program/.exec(pc);
+  const pc = G.buildProgramsContext(PROGRAMS, null, sgv, geoMap, LVN_ASK);
+  const mp = /### In the San Gabriel Valley: (\d+) colleges? (?:has|have) an active program/.exec(pc);
   check("(10) ⭐ programs: the count is the sub-region's own campuses, never its county",
     mp && Number(mp[1]) === ownP.length, (mp ? mp[1] : "no place line") + " counted; " + ownP.length + " own, " + laP.length + " in the county");
   const pnone = G.buildProgramsContext(PROGRAMS.filter((r) => !own(r)), null, sgv, geoMap);
