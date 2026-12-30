@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 690 (Dec 30, 04:28Z)
+
+- **`main` is green again** (run 52675110064, 04:27:57Z). Sam has the correction on Allan Hancock (one of 50, not the first; *passes* means passes, gaps named or set aside).
+- **#5834** (https://github.com/CPL-Initiative/cpl-project-tracker/pull/5834, `6ea60bd01d`, low-risk, green, *No blockers* 8209377578): only a chip that opens something is underlined on hover, and the wrong comment is gone. Merges by itself.
+- **#5819** (`0c195689e8`, *No blockers* twice, 8209276464 and 8209431438): its own run 52675201501 was still on at 04:28Z; merges by itself when green. **Then load round 14** (`load_seq.sh`, batch `hand_filed_20261229_missing_14`, 22 records), **then message round 16's helper** for #5827.
+- **Check-in about 05:18Z** (*See the record batches through (2)*). Three helpers still at work (block 688); none has reported.
+
 ## NEWEST STATE, 689 (Dec 30, 03:59Z)
 
 - **#5833 merged 03:57:49Z** (all 60 other readers of the page passed here too). `main`'s tests run again on it; every merge waits for that run.
