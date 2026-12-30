@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 681 (Dec 30, 03:06Z)
+
+- **#5819 (round 14, 22 records) holds today's `main` and is ready:** head `136db4ff3e67a9048287279a415c7256b8ed0813`, by its helper (nothing refused, no test failed here, `check_generated.sh` 0). A background job asks COBIx once `test` is green (a new verdict is needed: 12 shared files differ). After its merge: `load_seq.sh` with `hand_filed_20261229_missing_14.json` (22 records), and message round 16's helper (`a8170a6100ff0ef2d`) to take `main` into #5827 with `join.py`.
+
 ## NEWEST STATE, 680 (Dec 30, 03:06Z)
 
 - The whole display run (52667758893) was still building its receipt on the runner at 03:06Z; its fill had not begun (242 fingerprints), the database at rest. A background job prints its result at the end (`tasks/b9jdmz1cz.output`; log `$S/check/display_all.log`). **The 03:06Z check-in fired; the next one stands about 03:17Z** (*Watch the big refresh*). Re-arm one after it.
