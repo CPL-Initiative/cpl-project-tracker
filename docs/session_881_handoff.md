@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 738 (Dec 30, 07:58Z)
+
+- **The recount (run 52706388404, 07:56Z):** 16,102 of 20,282 active programs pass every check at 118 colleges, gap 273 (310 before), 3,024 with gaps named, 883 set aside. The split by piece, read 07:58Z: 19,000 programs with a record, figures and outcomes field, careers on 18,035, outcomes on 71,908 of 88,735 courses.
+- **Checkpoint 19 is committed** (worktree `links`, branch `claude/checkpoint-19-s880`, `802543091c`); the background job `$S/ship_cp19.sh` runs its 58 tests, pushes, opens the pull request and marks it ready (low risk: it merges when `test` is green). After its merge: two memory rows as proposed (a paged read pays its count on every page; a new batch of a person's answers counts only once `RULED_BATCHES` names it) and the shared-memory page only if a ruling changed (none did). The vault note stays for the close.
+
 ## NEWEST STATE, 737 (Dec 30, 07:50Z)
 
 - **Round 17's 37 records are live** (loads 07:41Z to 07:47Z, display run 52705929763: 37 of 37, errors 0). Read 07:50:25Z: 20,591 records, each with a display; **19,000 of 20,282 active programs hold one, 1,282 do not.** For cp19: `t17` = 2026-12-30T07:50:00Z, `records` 20591, `held` 19000, `without` 1282.
