@@ -142,7 +142,7 @@ seal"* (`r-funding-page-takes-the-blue-header-sam-2026-12-27`, #5595).
 - **Live since December 27** on the funding page (#5595), 25 more public pages
   (#5609), Sierra's page while she arrives (#5623) and CPL Pathways' new front page
   (#5628). A page that comes next goes with a picture to Sam first. The list:
-  [`my-college-action-page`](../reference/lanes/my-college-action-page.md).
+  [`cpl_pathways_lessons`](../cpl_pathways_lessons.md), *Moved from the My College lane*.
 
 ## Controls: blue words (Sam, 2026-12-27)
 

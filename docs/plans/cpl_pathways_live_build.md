@@ -5,7 +5,7 @@ updated: 2026-12-30
 tags: [plan, cpl-pathways]
 kb-status: internal
 related:
-  - "[[my-college-action-page]]"
+  - "[[docs/reference/lanes/cpl-pathways]]"
   - "[[cpl_pathways_lessons]]"
 ---
 

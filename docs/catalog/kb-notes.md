@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-640 document(s).
+641 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -367,7 +367,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [CER ⇄ CCR crossover — course-identity integrations for exhibit-title curation](../kb-notes/cer-ccr-crossover-integrations.md) | methodology | published | 2026-07-07 |  |
 | [Change the input, not the consumers — derive the old field at the single seam](../kb-notes/methodology-invert-an-input-derive-at-the-single-seam.md) | methodology | published | 2026-07-27 |  |
 | [Check a page inside every frame that embeds it](../kb-notes/methodology-check-a-page-inside-every-frame-that-embeds-it.md) | methodology | published | 2026-10-09 | 2026-10-09 |
-| [Check the saved reads before calling a source blocked](../kb-notes/methodology-check-the-saved-reads-before-calling-a-source-blocked.md) | methodology | published | 2026-11-20 | 2026-11-20 |
+| [Check the saved reads before calling a source blocked](../kb-notes/methodology-check-the-saved-reads-before-calling-a-source-blocked.md) | methodology | published | 2026-11-20 | 2026-12-30 |
 | [Coarse TOP-division discipline fallback — make the orphan tail visible without faking precision](../kb-notes/methodology-coarse-top-division-discipline-fallback.md) | methodology | published | 2026-06-09 | 2026-06-09 |
 | [College-homonym subject codes — detect, scope, retract](../kb-notes/methodology-college-homonym-subject-codes.md) | methodology | published | 2026-06-11 | 2026-12-19 |
 | [Confirmed merges via a decision row — never infer, never block the clean set](../kb-notes/methodology-confirmed-merge-via-decision-row.md) | methodology | published | 2026-07-08 |  |
@@ -599,6 +599,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Playbook — where a college's local subject title comes from](../kb-notes/playbook-local-subject-title-sources.md) | playbook | internal | 2026-11-22 | 2026-11-27 |
 | [Playbook: gated bulk auto-curation (dry-run → md5-pinned server-side apply)](../kb-notes/playbook-gated-bulk-autocuration.md) | playbook | published | 2026-06-12 |  |
 | [Playbook: unattended news aggregation into a live dashboard tab](../kb-notes/playbook-cpl-news-aggregation.md) | playbook | published | 2026-06-21 |  |
+| [Put right a record read from the wrong page](../kb-notes/playbook-put-right-a-record-read-from-the-wrong-page.md) | playbook | published | 2026-12-30 | 2026-12-30 |
 | [Re-keying a shared DB from a committed re-mint alias map](../kb-notes/playbook-rekey-shared-db-from-alias-map.md) | playbook | published | 2026-06-15 | 2026-06-15 |
 | [Resume a long multi-agent workflow across task death, model swaps, and spend caps](../kb-notes/playbook-resume-long-workflow-across-failures.md) | playbook | published | 2026-07-12 |  |
 | [Resuming a frozen session — check main before rebuilding its in-flight work](../kb-notes/playbook-resume-frozen-session-check-main-first.md) | playbook | published | 2026-06-02 | 2026-06-02 |
