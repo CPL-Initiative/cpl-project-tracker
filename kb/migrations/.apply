@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-29_s880_program_display_facts_md5.sql
-name=s880_program_display_facts_md5
+file=kb/migrations/2026-12-29_s880_program_search_indexes.sql
+name=s880_program_search_indexes
