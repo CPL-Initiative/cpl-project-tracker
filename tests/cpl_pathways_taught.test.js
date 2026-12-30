@@ -92,10 +92,15 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   press(p, "Medical assistant (CCMA)", "Request"); await p.settle();
   same("(2) ⭐ Request opens the Credential Catalog's own form, in the bar below", [txt(bar(p).querySelector("h3")), bar(p).querySelector("iframe").getAttribute("src")],
     ["Request", "library/adopt/?credential=Certified%20Clinical%20Medical%20Assistant%20(CCMA)&issuer=National%20Healthcareer%20Association"]);
-  row(p, "Notary public").querySelector(".cplpwc-open").click(); await p.settle();
-  same("(2) its name opens the same, and one the Catalog does not hold goes by its own", bar(p).querySelector("iframe").getAttribute("src"), "library/adopt/?credential=Notary%20public");
-  row(p, "Tax preparer").querySelector(".cplpwc-open").click(); await p.settle();
-  same("(2) one being reviewed opens its record there", [txt(bar(p).querySelector("h3")), bar(p).querySelector("iframe").getAttribute("src")], ["In the Credential Catalog", "library/adopt/?credential=H%26R%20Block%20Income%20Tax%20Preparation%20Certificate"]);
+  // Its name opens its own page (cpl_pathways_credential.js), whose next step is the same form.
+  for (const [name, word, head, src] of [["Notary public", "Request", "Request", "library/adopt/?credential=Notary%20public"], ["Tax preparer", "See its review", "In the Credential Catalog", "library/adopt/?credential=H%26R%20Block%20Income%20Tax%20Preparation%20Certificate"]]) {
+    p = await start("credentials"); row(p, name).querySelector(".cplpwc-open").click(); await p.settle(); await p.settle();
+    const at = p.w.location.hash, go = [...p.root.querySelectorAll(".cplpcr button")].find((x) => txt(x) === word);
+    if (go) go.click();
+    await p.settle();
+    same("(2) ⭐ " + name + ": its name opens its page, and " + word + " there opens the same form", go && [at, txt(bar(p).querySelector("h3")), bar(p).querySelector("iframe").getAttribute("src")], ["#cpl-pathways/credential/" + encodeURIComponent(name), head, src]);
+  }
+  p = await start("credentials");
 
   const boxes = () => [...p.root.querySelectorAll("#cplpwc-host thead input:not([type=checkbox])")];
   const narrow = async (n, v) => { const b = boxes()[n]; b.value = v; b.dispatchEvent(new p.w.Event("input", { bubbles: true })); await p.settle(); const c = cells(p).map((x) => x[1]); boxes()[n].value = ""; boxes()[n].dispatchEvent(new p.w.Event("input", { bubbles: true })); await p.settle(); return c; };
@@ -129,7 +134,12 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   check("(3) an ROP's own course names the ROP and the college", /Colton-Redlands-Yucaipa ROP teaches this course, and Norco College awards credit for it\./.test(words), words);
 
   /* (4) the filters */
-  same("(4) three words above the list, with how many", filters(p), ["All credentials (11)", "Adult ed (6)", "Noncredit (4)"]);
+  same("(4) four words above the list, with how many", filters(p), ["All credentials (11)", "Adult ed (6)", "Noncredit (4)", "No credit yet (3)"]);
+  {
+    // The mock's Ready to build: what is taught and earns credit nowhere yet, the most taught first (Sam, 2026-12-30).
+    const q = await start("credentials/no-credit"), n = cells(q).map((c) => c[1]);
+    check("(4) ⭐ No credit yet has an address and holds only what no college gives credit for", q.w.location.hash === "#cpl-pathways/credentials/no-credit" && n.length === 3 && n.every((t) => ["Medical assistant (CCMA)", "Notary public", "Tax preparer"].includes(t)) && /3 of 11 credentials\. None of them earns credit at a California community college yet\./.test(txt(q.root)), n.join(" | ") + " · " + q.w.location.hash);
+  }
   await p.press(/^Adult ed \(/);
   same("(4) ⭐ Adult ed: its address, its title and its rows, the most programs first", [p.at(), p.title(), cells(p).map((c) => c[1])],
     ["#cpl-pathways/credentials/adult-ed", "Credentials adult schools teach toward", ["Medical assistant (CCMA)", "OSHA 30 Card", "Certified Nurse Assistant (CNA)", "Notary public", "Tax preparer", "Creating an Online Business"]]);
@@ -147,7 +157,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   p = await start("college/Cerritos%20College/credentials");
   same("(5) ⭐ the status is a word to press: Adopt, or Request", cells(p).map((c) => [c[1], c[5]]), [["Journeyman Ironworker", "Earns credit here"], ["OSHA 30 Card", "Earns credit here"], ["Basic Computer Keyboarding", "Adopt"], ["Certified Nurse Assistant (CNA)", "Adopt"], ["Medical assistant (CCMA)", "Request"], ["Notary public", "Request"], ["Tax preparer", "Being reviewed"]]);
   press(p, "Certified Nurse Assistant (CNA)", "Adopt"); await p.settle();
-  check("(5) Adopt opens the Catalog for the college, as the credential's name does", /^library\/adopt\/\?college=Cerritos/.test(bar(p).querySelector("iframe").getAttribute("src")), bar(p).querySelector("iframe").getAttribute("src"));
+  check("(5) Adopt opens the Catalog for the college", /^library\/adopt\/\?college=Cerritos/.test(bar(p).querySelector("iframe").getAttribute("src")), bar(p).querySelector("iframe").getAttribute("src"));
   press(p, "Medical assistant (CCMA)", "Request"); await p.settle();
   check("(5) a request names the college", /&college=Cerritos%20College$/.test(bar(p).querySelector("iframe").getAttribute("src")), bar(p).querySelector("iframe").getAttribute("src"));
   cell(p, "Medical assistant (CCMA)", 7).querySelector("button").click(); await p.settle();
@@ -158,13 +168,13 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   /* (6) a search */
   p = await start("search/medical/credentials");
   same("(6) a search finds the ones to request, and says no college awards credit yet", [cells(p).map((c) => c[1]), /No college credits it yet\.$/.test(p.lead())], [["Medical assistant (CCMA)"], true]);
-  same("(6) its filters count what the search keeps", filters(p).map(count), [1, 1, 1]);
+  same("(6) its filters count what the search keeps", filters(p).map(count), [1, 1, 1, 1]);
   p = await start("search/medical/credentials/noncredit");
   same("(6) and their addresses hold in it", [p.at(), cells(p).length], ["#cpl-pathways/search/medical/credentials/noncredit", 1]);
 
   /* (7) the file is late, or never comes */
   p = await start("credentials", { slowTaught: true });
-  check("(7) ⭐ before the file lands the column stands empty, and its filters say no figure", cells(p).length === 8 && cells(p).every((c) => c[8] === "") && filters(p).join() === "All credentials,Adult ed,Noncredit", filters(p).join());
+  check("(7) ⭐ before the file lands the column stands empty, and its filters say no figure", cells(p).length === 8 && cells(p).every((c) => c[8] === "") && filters(p).join() === "All credentials,Adult ed,Noncredit,No credit yet", filters(p).join());
   const box = p.root.querySelector("#cplpwc-find"); box.focus(); box.value = "osha"; box.dispatchEvent(new p.w.Event("input", { bubbles: true }));
   await p.landTaught(); await p.settle();
   check("(7) ⭐ it fills where the list stands: the words being typed, and the keyboard, stay", p.root.querySelector("#cplpwc-find") === box && box.value === "osha" && p.w.document.activeElement === box && labels(p)["OSHA 30 Card"] === "Adult ed and noncredit, 2 programs" && filters(p)[1] === "Adult ed (6)", filters(p).join() + " " + JSON.stringify(labels(p)));

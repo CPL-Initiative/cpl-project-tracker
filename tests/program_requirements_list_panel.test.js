@@ -99,17 +99,16 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
 
 
 const COMMONS_DOC = { schema: 1, rows: [{ key: "requirements", title: "Common Programs",
-  pair: [{ n: 13553, of: 20282, words: "complete at 114 colleges", open: "#program-requirements/list" },
-    { n: 32, of: 20282, words: "confirmed by a person, 28 of them complete", open: "#program-requirements/list", error: null }],
+  pair: [{ n: 13553, of: 20282, words: "complete at 114 colleges", open: "#program-requirements/list" }],
   issues: [{ n: 3380, words: "programs active in COCI whose record fails a check", open: "#program-requirements/list/fail" },
     { n: 3349, words: "programs active in COCI with no record yet", open: "#program-requirements/list/unread" }] }] };
 function full(r) {
-  return Object.assign(r, { _light: false, checked: true, checked_by: "A reviewer", checked_at: "2026-10-20T17:00:00Z", measure: "units",
+  return Object.assign(r, { _light: false, checked: true, checked_by: "Dana Reader", checked_at: "2026-10-20T17:00:00Z", measure: "units",
     total_min: 18, total_max: 18, catalog_year: "2026-2027", source_url: "https://example.edu/welding",
     record: { blocks: [
       { name: "Required core", rule: "all", courses: [{ code: "WELD 101", units: 4 }, { code: "WELD 102", units: 4, alternatives: [{ code: "WELD 103" }] }] },
       { name: "Electives", rule: "choose_units", min: 6, courses: [{ code: "WELD 201", units: 3 }, { code: "MATH 105", units: 3 }] }] },
-    display: { courses: { "WELD 101": { title: "Intro to Welding", here: { exhibits_n: 4 } }, "WELD 102": { title: "Arc Welding" },
+    display: { checks: { confidence_bar: { value: 88 } }, courses: { "WELD 101": { title: "Intro to Welding", here: { exhibits_n: 4 } }, "WELD 102": { title: "Arc Welding" },
       "WELD 201": { title: "Pipe Welding", here: { recs: 1, credentials_n: 1 } }, "MATH 105": { title: "Shop Math" } } } });
 }
 function withFull() { const R = JSON.parse(JSON.stringify(RECORDS)); full(R[0]); return R; }
@@ -123,11 +122,11 @@ function titleBtn(d, title) { const r = rowOf(d, title); return r && r.querySele
   await settle();
   const ln = lineOf(t.d);
   const parts = ln ? Array.from(ln.children).map((x) => { const c = x.cloneNode(true); Array.from(c.querySelectorAll("[aria-hidden=true]")).forEach((e) => e.remove()); return txt(c); }) : [];
-  check("(1) ⭐ the line reads the requirements row", parts.join(" | ") === "13,553 of 20,282 complete at 114 colleges | 32 confirmed by a person"
+  check("(1) ⭐ the line reads the requirements row", parts.join(" | ") === "13,553 of 20,282 complete at 114 colleges"
     + " | 3,380 programs active in COCI whose record fails a check | 3,349 programs active in COCI with no record yet", parts.join(" | "));
   check("(1) the Commons file is read once", t.reads.filter((u) => /commons\.json/.test(u)).length === 1);
   const lw = (re) => Array.from(lineOf(t.d).querySelectorAll("button")).find((b) => re.test(txt(b)));
-  check("(2) the List's own counts are plain text on All; the issues are words", !lw(/^13,553/) && !lw(/^32 /) && !!lw(/^3,380/) && !!lw(/^3,349/));
+  check("(2) the List's own count is plain text on All; the issues are words", !lw(/^13,553/) && !!lw(/^3,380/) && !!lw(/^3,349/));
   lw(/^3,380/).click(); await settle();
   check("(2) ⭐ the failing count sets Fail a machine check and shows its rows", listOf(t) === "fail"
     && rows(t.d).map((r) => txt(cell(t.d, r, "Program"))).sort().join("|") === "Accounting|Nursing", rows(t.d).map((r) => txt(cell(t.d, r, "Program"))).join("|"));
@@ -158,8 +157,10 @@ function titleBtn(d, title) { const r = rowOf(d, title); return r && r.querySele
   const p = panel(t.d);
   check("(5) ⭐ a title opens the panel, named for the program", !!p && txt(t.d.getElementById("prl-panel-t")) === "Program: Welding Technology"
     && /Los Angeles Valley College/.test(txt(p.querySelector(".prl-pn-meta"))) && /Control number 10001/.test(txt(p.querySelector(".prl-pn-meta"))));
-  check("(5) the record's checks in words, and who confirmed it", /A person confirmed it, A reviewer\b/.test(txt(p.querySelector(".prl-pn-dec")))
-    && /every listed course placed/.test(txt(p.querySelector(".prl-pn-dec"))) && /units: they add up to the printed total/.test(txt(p.querySelector(".prl-pn-dec"))));
+  check("(5) \u2b50 the record's checks in words, and no word of who read it (Sam, 2026-12-30)", /^Courses: every listed course placed/.test(txt(p.querySelector(".prl-pn-dec")))
+    && /units: they add up to the printed total/.test(txt(p.querySelector(".prl-pn-dec"))) && !/confirmed|Dana Reader|Oct 20|2026-10-20/i.test(txt(p)), txt(p).slice(0, 400));
+  const facts = p.querySelector("dl.prh-checks");
+  check("(5) \u2b50 its confidence stands first among its checks", !!facts && txt(facts.querySelector("dt")) === "Confidence" && txt(facts.querySelector("dd")) === "88 of 100", facts && txt(facts));
   const ct = p.querySelector("#prl-pn-courses");
   const crow = ct ? Array.from(ct.querySelectorAll("tbody tr")).map((r) => Array.from(r.children).map(txt).slice(2).join(",")) : [];
   check("(5) ⭐ its courses block by block: the course and its alternative, title, units and the CPL here",
@@ -175,15 +176,15 @@ function titleBtn(d, title) { const r = rowOf(d, title); return r && r.querySele
   check("(5) the panel carries the record, so no word sends it to Program records (S574)",
     !Array.from(panel(t.d).querySelectorAll("button")).some((b) => /Program records/.test(txt(b))));
 
-  // Signed out, the page reads the day of a check and no name: both lines keep their words.
+  // The page's key reads the day of a reading and no name: with only the day, the panel still says nothing of it.
   const RN = withFull(); delete RN[0].checked_by;
   const tn = tab({ commons: COMMONS_DOC, records: RN });
   await settle();
   titleBtn(tn.d, "Welding Technology").click(); await settle();
   const pn = panel(tn.d);
-  check("(5) ⭐ signed out, the confirmed line keeps its day and carries no name", /^A person confirmed it 2026-10-20 17:00Z\. Courses:/.test(txt(pn.querySelector(".prl-pn-dec"))),
+  check("(5) ⭐ signed out, no line says a person read the record, or when", /^Courses:/.test(txt(pn.querySelector(".prl-pn-dec"))) && !/confirmed|checked by|read against|Oct 20|2026-10-20/i.test(txt(pn)),
     txt(pn.querySelector(".prl-pn-dec")).slice(0, 90));
-  check("(5) and the source line still says it was read against the catalog", /; read against the catalog\./.test(txt(pn)) && !/read against the catalog by/.test(txt(pn)));
+  check("(5) and the source line names the catalog page and its year", /Read from the catalog page \(2026-27\)\./.test(txt(pn)), txt(pn.querySelector("details.prl-pn-more")));
 
   // ── (6) a light record, an unread program ──
   const tl = tab({ recordsFail: true });

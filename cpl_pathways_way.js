@@ -792,15 +792,15 @@
   }
 
   /* The stops. */
-  function path(list) {
+  function path(list, name) {
     var ol = el("ol", "cplpy-path" + (list.length < 2 ? " one" : ""));
-    ol.setAttribute("aria-label", "The pathway"); ol.hidden = !list.length;
+    ol.setAttribute("aria-label", name || "The pathway"); ol.hidden = !list.length;
     list.forEach(function (s) {
       var kids = [el("i"), el("b", null, s.name), el("strong", null, s.strong), s.text ? el("span", null, s.text) : null, s.credit ? el("em", null, s.credit) : null];
       var at = el(list.length > 1 && s.to ? "button" : "div", "cplpy-at", kids);
       if (at.tagName === "BUTTON") {
         at.type = "button";
-        at.addEventListener("click", function () { if (at.getAttribute("aria-current") !== "step") press(s); });
+        at.addEventListener("click", function () { if (s.press) s.press(); else if (at.getAttribute("aria-current") !== "step") press(s); });
       }
       if (s.at) at.setAttribute("aria-current", "step");
       ol.appendChild(el("li", null, [at]));
@@ -1247,6 +1247,8 @@
   }
 
   var W = { words: { amount: amount, block: blockWords, lanes: laneWords, group: groupWords, level: levelOf, award: awardShort, big: bigWords, stop: stopTitle, short: short, of: of, many: many, spell: spell, said: said, upper: upper, lower: lower, tidy: tidy, key: key },
+    // The same line of stops for a credential's page (cpl_pathways_credential.js): each stop brings what its press does.
+    route: function (list, name) { F = window.CPL_PATHWAYS_FRAME; ensureCss(); return path(list, name); },
     draw: draw, refresh: refresh, show: show, stops: stops, head: head, line: line, listed: listed, toAdopt: toAdopt, eachHere: eachHere, facts: facts, credentials: credentials, at: function () { return now ? now.at : ""; }, left: function () { return left(now.k); } };
   window.CPL_PATHWAYS_WAY = W;
 })();

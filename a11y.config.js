@@ -554,6 +554,27 @@ async function seedTaught(page, theme) {
   await page.waitForTimeout(400);
 }
 
+/* One credential's page (cpl_pathways_credential.js), on the site's own files. The college's programs that list the
+   credit's courses stand in for the database: Moreno Valley's own 13 for the EMT certification, read 2026-12-30. */
+const CPLPW_CRED = "cpl-pathways/credential/Emergency%20Medical%20Technician", CPLPW_CRED_AT = cplpwCollege("Moreno Valley College", "credential/Emergency%20Medical%20Technician");
+const EMT_PROGRAMS = [["30144", "Early Childhood Education", "A.S. Degree", "KIN-30"], ["30145", "Early Childhood Education", "Certificate of Achievement", "KIN-30"], ["30158", "Fire Technology", "A.S. Degree", "EMS-50 EMS-51"],
+  ["30159", "Fire Technology", "Certificate of Achievement", "EMS-50 EMS-51"], ["30160", "Firefighter Academy", "A.S. Degree", "EMS-50 EMS-51"], ["30161", "Firefighter Academy", "Certificate of Achievement", "EMS-50 EMS-51"],
+  ["30164", "Kinesiology, Health and Wellness", "A.A. Degree", "KIN-30"], ["37440", "Kinesiology", "A.A- T Degree", "KIN-30"], ["40586", "Fitness Professionals", "Certificate of Achievement", "KIN-30"],
+  ["41544", "Emergency Management and Homeland Security - Emergency Medical Services", "A.S. Degree", "EMS-50 EMS-51"], ["41738", "Emergency Management and Homeland Security", "Certificate of Achievement", "EMS-50 EMS-51"],
+  ["41743", "Emergency Management and Homeland Security", "A.S. Degree", "EMS-50 EMS-51"], ["41752", "Emergency Management and Homeland Security - Emergency Medical Services", "Certificate of Achievement", "EMS-50 EMS-51"]];
+async function seedCredential(page, theme, at) {
+  await page.route(/program_requirement_records\?select=control_number,program_title,award,courses/, (r) => r.fulfill({ json: EMT_PROGRAMS.map((x) => ({ control_number: x[0], program_title: x[1], award: x[2],
+    courses: Object.fromEntries(x[3].split(" ").map((c) => [c, { here: { exhibits: [{ credential: "Emergency Medical Technician" }] } }])) })) }));
+  await cplpwAt(page, "cpl-pathways");   // the page may have asked before the stand-in stood: it asks again when opened again
+  await page.waitForTimeout(600);
+  await cplpwAt(page, at);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, ".cplpcr-skills li");
+  await cplpwDrawn(page, at === CPLPW_CRED ? ".cplpcr-t tbody tr" : ".cplpcr-route li:nth-child(5)");
+  await closeGreeting(page);
+  await page.waitForTimeout(400);
+}
+
 /* Request Adopt beside a program's page, and Request recorded, the page after it (cpl_pathways_sent.js), as a college
    reads them. at: the program and the course, one with a single exhibit or one with several and their details shown. sent:
    on to the page after. The form's send is stood in for before anything is pressed, so no request is made. */
@@ -3624,6 +3645,40 @@ module.exports = {
     },
   },
 
+  /* ── A request's evidence (Sam, 2026-12-28) ── library/adopt/evidence/, the page a college opens from a request, and the
+     same page small in the Catalog's request form. Measured on the rated example, with every quote's shaded words and the
+     bars; on one CPL-AI has not compared; and on the form. */
+  "public-adopt-evidence": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public)",
+    seed: (page) => page.waitForSelector("#ev-rows-h", { timeout: 20000 }),
+  },
+  "public-adopt-evidence-dark": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public), dark",
+    widths: [390, 1280],
+    seed: async (page) => {
+      await page.waitForSelector("#ev-rows-h", { timeout: 20000 });
+      await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+    },
+  },
+  "public-adopt-evidence-none": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=Certified%20Ethical%20Hacker%20(CEH)&issuer=EC-Council&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "A request's evidence (public), a certification CPL-AI has not compared",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector(".ev-beside", { timeout: 20000 }),
+  },
+  "public-adopt-request": {
+    file: "library/adopt/index.html",
+    query: "?credential=CompTIA%20SecurityX&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
+    title: "Credential Catalog (public), a request with what the college will see",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector("#pn-see .ev-mini", { timeout: 20000 }),
+  },
+
   /* ── The CPL opportunity visual (Ashley and Sam, 2026-10-20) ──
      library/cpl-opportunity/index.html (moved from cpl-opportunity/, which forwards,
      Sheet 131 card 2, 2026-10-26), one college per ?college=, linked from My
@@ -5457,6 +5512,31 @@ module.exports = {
     routes: [{ hash: CPLPW_TAUGHT, name: "taught-dark" }],
     widths: [390, 1440],
     seed: (page) => seedTaught(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  // One credential, every college's and one college's: the route, who gives credit, the classes, the skills (2026-12-30).
+  "cpl-pathways-credential": {
+    file: "index.html",
+    title: "CPL Pathways: the EMT certification at one college, its route and who gives credit",
+    routes: [{ hash: CPLPW_CRED_AT, name: "credential" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedCredential(page, "light", CPLPW_CRED_AT),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-credential-school-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the EMT certification from one adult school's class, dark",
+    routes: [{ hash: CPLPW_CRED_AT + "/class/Chino%20Valley%20Adult%20School", name: "credential-school-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCredential(page, "dark", CPLPW_CRED_AT + "/class/Chino%20Valley%20Adult%20School"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-credential-statewide-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the EMT certification at every college, dark",
+    routes: [{ hash: CPLPW_CRED, name: "credential-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCredential(page, "dark", CPLPW_CRED),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // A course beside its program's page, Get credit below it, and the list to take along (2026-12-27).

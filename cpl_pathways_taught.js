@@ -22,7 +22,7 @@
 //   of(D)                   what D, the list's own file, holds of it; null until both are read:
 //     asks, rest            the rows of their own; the groups of programs that match no single row
 //     label(r), sum(r)      the column's words, and what it sorts by; cell and under, the button that says them
-//     passes(r, f)          the two filters; foot(f, o), the programs a filter's rows leave out
+//     passes(r, f)          the three filters; foot(f, o), the programs a filter's rows leave out
 //     panel(r, h, o)        the programs behind a row; request(r, o, opener), the Catalog's form for one of its own
 //                           o: { college, bar(o) }, the college the list is for and the page's bottom bar
 // It writes nothing, and asks the database for nothing. Test: tests/cpl_pathways_taught.test.js.
@@ -254,7 +254,8 @@
   }
   function label(r) { var w = behind(r); return w ? parts(w).join(", ") : ""; }
   function sum(r) { var w = behind(r); return w ? w.programs.length || .5 : null; }   // the most programs first, then a course of its own
-  function passes(r, f) { var w = f && behind(r); return !f || !!w && has(w, f); }
+  // no-credit: a certification those programs teach toward that no college gives credit for yet, a row of its own.
+  function passes(r, f) { var w = f && behind(r); return !f || (f === "no-credit" ? !!r.ask : !!w && has(w, f)); }
   // press(r, from) opens the programs beside the list, or closes them. from: the label's own selector, for the focus.
   function word(r, open, press, from) {
     var w = behind(r), b, s;
@@ -324,6 +325,7 @@
   }
   // The programs a filter's rows leave out, in one line under the list.
   function foot(f, o) {
+    if (f === "no-credit") return null;
     var on = f === "adult-ed" ? "adult" : "nc", left = made.rest.filter(function (x) { return x[on]; }), n = left.reduce(function (sum, x) { return sum + x[on]; }, 0);
     return n ? tag("p", { cls: "cplpt-p" }, ["Another " + many(n, on === "adult" ? "adult ed program" : "noncredit program") + (n === 1 ? " matches" : " match") + " no single credential here: " + listed(left.map(function (x) { return x.name; })) + ". ", place(tag, o, "", "Their")]) : null;
   }

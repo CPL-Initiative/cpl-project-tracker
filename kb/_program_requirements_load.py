@@ -7,7 +7,9 @@ block and give the program total, citing the catalog and its year. This builds
 the upsert that puts the filed records where Sierra reads them
 (chatbox/supabase_program_requirement_records.sql).
 
-CHECKED means all four checks passed, read from the files, never assumed:
+CHECKED, the column, means all four checks passed, read from the files, never
+assumed. It is one of the measures in the record's confidence, and no page says a
+person confirmed or checked a record (Sam, 2026-12-30):
   1-3. the scorer's verdict filed with the record (coverage, no invented course,
        unit arithmetic): record["score"]["pass"];
   4.   Sam's reading (kb/program_requirements_pilot/review_2026-10-04.json): a
@@ -18,8 +20,8 @@ CHECKED means all four checks passed, read from the files, never assumed:
        (kb/program_requirements_pilot/reviewed_readings.json, S334): a rerun
        that adds outcomes (record shape 3) keeps the verdict, and one that
        changes a block loses it until a person reads it again.
-A record failing any of them loads with checked false, and the public read
-never shows it.
+A record failing any of them loads with checked false; the public reads every
+row (Sam, Open Asks Sheet 67, 2026-10-12).
 
 It writes SQL and nothing else. A session applies the file (the first load:
 migration program_requirement_records_load_2026_10_04). The repo's files are the

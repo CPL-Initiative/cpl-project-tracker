@@ -1,7 +1,7 @@
 ---
 title: "Program requirements harvest — lane state"
 created: 2026-10-03
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -50,13 +50,13 @@ The plan is a Claude Doc Sam edits and comments on:
 
 **A refusal is on the college's record (Sam, sheet 29 card 3, revised 2026-10-17; `sam-sheet-29-revised-refusal-workarounds-2026-10-17`).** ⚠️ **Automated reads still name the CPL Initiative in the user agent and still respect blocks and robots.txt.** The paragraph as it stood: lessons, *Moved from the lane (S653 checkpoint)*.
 
-**Sam's ruling (2026-10-04): no Governance pass**, everything is public record; the tab shows its records marked **Beta draft** (vault braindump `braindump-2026-10-04-1115-program-requirements-tab-public-record.md`). The paragraph as it stood: lessons, *Moved from the lane (S684 checkpoint)*.
+**Sam's ruling (2026-10-04): no Governance pass**, everything is public record; the tab is labeled **Beta draft** (vault braindump `braindump-2026-10-04-1115-program-requirements-tab-public-record.md`). The paragraph as it stood: lessons, *Moved from the lane (S684 checkpoint)*.
 
 **The tab is in COBI** (Beta draft, #1860, `program_requirements.js`; five views: Progress, Catalogs, Sequences, Procedures and the List; no Sierra, Sam 2026-10-14): the paragraph as it stood, lessons, *Moved from the lane (S681 checkpoint)*.
 
 **The List (`#program-requirements/list`):** one row per active COCI program, read only, and the workspace (a program's side panel carries its record's card). The paragraph as it stood: lessons, *Moved from the lane (S680 checkpoint)*.
 
-**CPL Pathways reads the ROEP record (Sam, 2026-10-04 ~17:20Z):** every record shows, checked or not, each marked; no record is edited by hand. The paragraph as it stood: lessons, *Moved from the lane (S653 checkpoint)*.
+**CPL Pathways reads the ROEP record (Sam, 2026-10-04 ~17:20Z):** every record shows with its confidence, none marked confirmed or checked by a person (Sam, 2026-12-30; a reviewer's reading is one measure in it); no record is edited by hand. The paragraph as it stood: lessons, *Moved from the lane (S653 checkpoint)*.
 
 **CPL Pathways (S744 to S747):** verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *Moved from lanes/program-requirements-harvest.md (S856 checkpoint)*; the record is [`cpl_pathways_lessons`](../../cpl_pathways_lessons.md). Standing: **DECIDED** `d-trained-by-committees-only-s746`, `r-request-adopt-one-form-sam-2026-11-28`.
 

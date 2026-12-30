@@ -306,6 +306,15 @@ table.dom td, table.dom th { vertical-align: top; }
 .panel.open { display: block; }
 .in-frame .panel { width: 100%; border-left: 0; }
 .in-frame .panel-grip { display: none; }
+/* Ask Sierra's button floats over the window's bottom right corner. The panel ends above it, so no row's score lies under it, and a
+   strip in the panel's color holds the button. A short window keeps its height; there the panel's last lines scroll clear. */
+html.sbar-chip-on { --chip-room: calc(60px + max(16px, env(safe-area-inset-bottom, 0px))); }
+html.sbar-chip-on .panel { padding-bottom: calc(var(--chip-room) + 12px); }
+@media (min-height: 360px) {
+  html.sbar-chip-on .panel { bottom: var(--chip-room); padding-bottom: 28px; }
+  html.sbar-chip-on body.panel-open::after { content: ""; position: fixed; z-index: 55; right: 0; bottom: 0; box-sizing: border-box; width: var(--panel-w); height: var(--chip-room); background: var(--surface); border: solid var(--line-strong); border-width: 1px 0 0 1px; }
+  html.sbar-chip-on.in-frame body.panel-open::after { width: 100%; border-left-width: 0; }
+}
 .panel-grip { position: absolute; top: 0; bottom: 0; left: 0; width: 12px; cursor: col-resize; touch-action: none; }
 .panel-grip::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: transparent; }
 .panel-grip:hover::after, .panel-grip:focus-visible::after, body.panel-resizing .panel-grip::after { background: var(--accent); }
@@ -645,7 +654,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 <script src="./adopt.js"></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 29, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261229-200538Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 30, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20261230-215912Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

@@ -348,6 +348,8 @@
   }
   /* A credential leads to the colleges that award credit for it. The file names no program for a credential statewide, so
      none is claimed. */
+  // A credential's name opens its page (cpl_pathways_credential.js).
+  function named(c, ctx) { var b = kit().word(c.t, function () { ctx.go({ college: ctx.college, cred: c.t }); }); b.classList.add("cplps-t"); return b; }
   function paintCredentials(ctx, creds) {
     var F = kit(), W = words();
     if (!creds || !creds.length) { fill(V.creds, []); return; }
@@ -356,7 +358,7 @@
       if (ctx.college && here(c)) return earnsHere(c, ctx, led && !i);
       var by = grantors(c, ctx), names = by.names, b = by.see;
       if (led && !i) return couldEarn(c, ctx, by);
-      return F.el("li", null, [F.el("div", null, [F.el("span", "cplps-t", c.t), c.i ? F.el("p", null, c.i) : null]),
+      return F.el("li", null, [F.el("div", null, [named(c, ctx), c.i ? F.el("p", null, c.i) : null]),
         F.el("p", null, [ctx.college ? (c.st === "Earns credit here" ? "It earns credit here. " : W.short(ctx.college) + " teaches " + taught(c.course) + ". ") : null, F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " awards credit." : " award credit."]),
         c.n ? b : null, names]);
     });
@@ -384,7 +386,7 @@
     fill(box, [F.el("p", "cplpf-quiet", "Reading the programs\u2026")]);
     ctx.listing(codes).then(function (list) { fill(box, list.length ? programsList(list, ctx, false, "Could count in " + W.many(list.length, "program")) : []); },
       function () { fill(box, [F.el("p", null, "The programs did not load. Reload to try again.")]); });
-    return F.el("li", "cplps-here", [F.el("div", null, [F.el("span", "cplps-t", c.t), c.i ? F.el("p", null, c.i) : null]),
+    return F.el("li", "cplps-here", [F.el("div", null, [named(c, ctx), c.i ? F.el("p", null, c.i) : null]),
       F.el("p", null, [F.el("b", null, "Could earn " + W.many(codes.length, "course")), ": " + W.said(codes.length > 6 ? codes.slice(0, 5).concat(num(codes.length - 5) + " more") : codes)]),
       F.el("p", "cplps-acts", [ask, by.see]), by.names, box]);
   }
@@ -413,7 +415,7 @@
       }, function () { fill(box, [F.el("p", null, "The programs did not load. Reload to try again.")]); });
     }
     if (open) show(true);
-    return F.el("li", "cplps-here", [F.el("div", null, [F.el("span", "cplps-t", c.t), c.i ? F.el("p", null, c.i) : null]),
+    return F.el("li", "cplps-here", [F.el("div", null, [named(c, ctx), c.i ? F.el("p", null, c.i) : null]),
       F.el("p", null, [F.el("b", null, c.u ? "Up to " + W.amount(c.u, null, "units") : "Earns credit"), e.n ? ", " + (e.more ? W.many(e.n, "course") : W.said(e.codes)) : null]), b, box]);
   }
   // "CJ 4: 3 hours in Community Relations; CJ 51: 3 hours in Introduction to Corrections; and 6 more", as the Catalog lists them.

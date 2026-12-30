@@ -230,7 +230,7 @@ const REGISTRY = [
 const IRONWORKER = {
   college: "Cerritos College", control_number: "42158", program_title: "Apprenticeship: Field Ironworkers",
   award: "A.S. Degree", catalog_year: "2026-2027", source_url: "https://cerritos-public.courseleaf.com/field-ironworkers-aa/",
-  measure: "units", total_min: 34, total_max: 38, checked: true, checked_by: "Sam",
+  measure: "units", total_min: 34, total_max: 38, checked: true, checked_by: "Sam", checked_at: "2026-10-04T17:22:45Z",
   checks: { coverage: true, invented: true, reviewer: { by: "Sam", verdict: "ok" }, arithmetic: "equal" },
   record: { program: { measure: "units" }, blocks: [
     { name: "Core Requirements", rule: "all", stated: { min: 19, max: 19 }, option_group: null, courses: [
@@ -240,16 +240,18 @@ const IRONWORKER = {
     { name: "Option 2: Structural Program", rule: "all", option_group: "Reinforcing or Structural option",
       stated: { min: null, max: null }, courses: [{ code: "IWAP 40.16", units: 2, alternatives: [] }] }] },
   display: { build: "bbbbfb611f15", built: "2026-10-04",
-    checks: { checked: true, coverage: { listed: 24, placed: 24 }, reviewer: "ok", additions: 0, arithmetic: "equal" },
+    checks: { checked: true, coverage: { listed: 24, placed: 24 }, reviewer: "ok", additions: 0, arithmetic: "equal",
+      confidence_bar: { value: 93 } },
     counts: { here: 15, adopt: 0, courses: 24, consider: 0 },
     figure: { up_to: 31.5, total: { min: 34, max: 38 } },
     courses: { "IWAP 40.07": { title: "FIW - Orientation", here: { recs: 0, credentials: ["FIW Orientation"], credentials_n: 1 } } },
     gaps: [{ kind: "Reader's note", text: "Catalog prints IWAP 40.50; the closed list stores 40.5." }] }
 };
-// One check fails (a person has not read it): the record must NOT pass.
+// The same record read by no one: it carries its own confidence, and nothing about it waits on a person.
 const UNREAD = JSON.parse(JSON.stringify(IRONWORKER));
 UNREAD.control_number = "99999"; UNREAD.program_title = "Unread Program";
 UNREAD.checks.reviewer = null; UNREAD.display.checks.reviewer = null; UNREAD.display.counts.here = 0;
+UNREAD.display.checks.confidence_bar = { value: 62 };
 
 function ready(opts) {
   const m = loadModule(opts);
@@ -288,9 +290,14 @@ block("(2)", function () {
 // ── (3) The pure derivations ──────────────────────────────────────────────
 block("(3)", function () {
   const { M } = loadModule();
-  check("(3) a record with all four checks passes", M.recordChecks(IRONWORKER).passes === true);
-  check("(3) a record no person has read does not pass", M.recordChecks(UNREAD).passes === false,
-    "passing on three of four checks is the failure this guards");
+  check("(3) a record's confidence is its display build's score, 0 to 100", M.confidenceOf(IRONWORKER) === 93 && M.confidenceOf(UNREAD) === 62,
+    M.confidenceOf(IRONWORKER) + " " + M.confidenceOf(UNREAD));
+  check("(3) a record with no score, a light row and no record have none, never a 0",
+    M.confidenceOf({ display: { checks: { arithmetic: "equal" } }, _light: true }) === null && M.confidenceOf({ display: { checks: { confidence_bar: { value: null } } } }) === null &&
+    M.confidenceOf({}) === null && M.confidenceOf(null) === null);
+  check("(3) \u2b50 no record passes or fails by who read it (Sam, 2026-12-30)",
+    ["passes", "confirmed", "checked"].every(function (k) { return !(k in M.recordChecks(IRONWORKER)) && !(k in M.recordChecks(UNREAD)); }),
+    "a record that needs a person's reading to pass is the failure this guards");
   check("(3) the procedure filter keeps only colleges with a record",
     M.filterRegistry(REGISTRY, "", "procedure", "all").map(function (r) { return r.college; }).join() === "Cerritos College");
   check("(3) last year's catalog is found", M.filterRegistry(REGISTRY, "", "last", "all").length === 1);
@@ -391,12 +398,12 @@ block("(6b)", function () {
     return Promise.resolve({ ok: true, json: function () { return Promise.resolve(REGISTRY); } });
   } });
   return M._load().then(function () { return new Promise(function (r) { setTimeout(r, 800); }); }).then(function () {
-    // The index and the checked records' read each fail; a 5xx page gets one retry, never more.
+    // The index is the one read of the records, and it fails; a 5xx page gets one retry, never more.
     const recs = asked.filter(function (u) { return /\/rest\/v1\/program_requirement_records\?select=/.test(u) && !/&display=/.test(u); });
-    check("(6b) each failed records read is retried once, never more",
-      recs.length === 4 && new Set(recs).size === 2, recs.join(" "));
+    check("(6b) the failed records read is retried once, never more",
+      recs.length === 2 && new Set(recs).size === 1, recs.join(" "));
     // The Progress view's reads: the addenda, COCI's active programs, the display build (two), the status file.
-    check("(6b) both tables are read, the Progress view's five reads, the framing file and the districts beside them", asked.length === 12 &&
+    check("(6b) both tables are read, the Progress view's five reads, the framing file and the districts beside them", asked.length === 10 &&
       asked.filter(function (u) { return /program_requirement_records\?.*&display=/.test(u); }).length === 2 &&
       asked.some(function (u) { return /\/rest\/v1\/program_source_registry\?select=/.test(u); }) &&
       asked.some(function (u) { return /\/rest\/v1\/program_requirement_records\?select=/.test(u); }) &&
@@ -675,8 +682,8 @@ block("(8)", function () {
     /22 of 22 records have them\.Built Oct 6/.test(byTitle["CPL figures"].textContent) && !/8292780f6cd5/.test(byTitle["CPL figures"].textContent),
     byTitle["CPL figures"].textContent);
   check("(8) Sierra's card says she quotes the complete records (Sheet 95 card 2), never only the confirmed",
-    /Sierra quotes the \d[\d,]* complete records \(a program active in COCI whose record passes the machine checks\); CPL Pathways draws every record, each marked\./.test(byTitle["Sierra and CPL Pathways"].textContent)
-    && !/a person confirmed/.test(byTitle["Sierra and CPL Pathways"].textContent), byTitle["Sierra and CPL Pathways"].textContent);
+    /Sierra quotes the \d[\d,]* complete records \(a program active in COCI whose record passes the machine checks\); CPL Pathways draws every record with its confidence\./.test(byTitle["Sierra and CPL Pathways"].textContent)
+    && !/a person confirmed|each marked/.test(byTitle["Sierra and CPL Pathways"].textContent), byTitle["Sierra and CPL Pathways"].textContent);
   const partsSum = root.querySelector('details[data-sec="progress:parts"] > summary');
   check("(8) the parts section's summary counts the done ones, so it reads shut", !!partsSum && /3 of 8 done/.test(partsSum.textContent),
     partsSum && partsSum.textContent);
@@ -1116,16 +1123,20 @@ block("(12)", function () {
     return fullRows(r);
   }).then(function () {
     const iw = cardAt(r, "Apprenticeship: Field Ironworkers, Cerritos College");
-    check("(12) a checked record names who read it", iw && /^Checked by Sam/.test(iw.querySelector(".prh-state").textContent));
+    check("(12) \u2b50 a reviewer reads who read a record, and the day", iw && iw.querySelector(".prh-state").textContent === "Read by Sam, Oct 4",
+      iw && iw.querySelector(".prh-state").textContent);
     // Side by side's card; the List's panel carries the same box (program_requirements_list_record_port (5)).
     const card = cardAt(r, "Art, Irvine Valley College");
-    check("(12) the unchecked record a reviewer may read opens side by side", !!card);
-    check("(12) an unread record shows its machine state in words, never a not-yet line (S758)", card && card.querySelector(".prh-state.prh-state-waiting").textContent === "Machine checks only");
+    check("(12) the unread record a reviewer may read opens side by side", !!card);
+    check("(12) a record no reviewer has read says so to a reviewer", card && card.querySelector(".prh-state.prh-state-waiting").textContent === "No reviewer's reading",
+      card && card.querySelector(".prh-state").textContent);
     const box = card.querySelector(".prh-verdict");
     check("(12) each record ends with Your reading, Confirm and Needs a fix", box && /Your reading/.test(box.textContent) &&
       box.querySelectorAll("button")[0].textContent === "Confirm" && box.querySelectorAll("button")[1].textContent === "Needs a fix");
-    check("(12) a record passing its machine checks says confirming checks it, and its items stay with the college",
-      /so Sierra quotes it already; confirming records that you read it and marks it checked\. The 2 items for the college stay open with Irvine Valley/.test(box.textContent), box.textContent);
+    check("(12) \u2b50 Your reading counts in the record's confidence, and the college's items stay with the college",
+      box.querySelector("p").textContent === "Confirm says the record reads the catalog as printed. Your reading counts in the record's confidence." +
+        " The 2 items for the college stay open with Irvine Valley, since they concern the catalog itself.", box.querySelector("p").textContent);
+    check("(12) \u2b50 and never that the record becomes checked or confirmed", !/confirmed|\bchecked\b|unchecked/i.test(box.textContent), box.textContent);
     box.querySelectorAll("button")[0].click();
     return tick().then(tick).then(function () {
       const post = r.posts[0];
@@ -1137,10 +1148,10 @@ block("(12)", function () {
       // The in-place flow (the said line, the state line, Needs a fix's note) is the List panel's:
       // program_requirements_list_record_port (15).
       check("(12) in side by side, a save with nothing else waiting closes it and the tab says so",
-        !r.w.document.querySelector(".prh-split") && /Confirmed Art.*Nothing else waits on your reading\./.test(r.root.textContent),
+        !r.w.document.querySelector(".prh-split") && /Saved your reading of Art\. No more records to read\./.test(r.root.textContent),
         r.root.textContent.slice(0, 300));
       const again = cardAt(r, "Art, Irvine Valley College");
-      check("(12) the record's state line then names the reading", again && /^Confirmed by you, Oct 8/.test(again.querySelector(".prh-state").textContent),
+      check("(12) the record's state line then names the reading", again && again.querySelector(".prh-state").textContent === "Read by you, Oct 8",
         again && again.querySelector(".prh-state").textContent);
       const box2 = again.querySelector(".prh-verdict");
       const fixBtn = box2.querySelectorAll("button")[1];
@@ -1171,7 +1182,7 @@ block("(12b)", function () {
       return tick().then(tick).then(function () { return [card.querySelector(".prh-said").textContent, card.querySelector(".prh-state").textContent]; });
     });
   })).then(function (got) {
-    check("(12b) a refusal says so and leaves the record waiting", /^Not saved\. Your account is not on the reviewer list/.test(got[0][0]) && got[0][1] === "Machine checks only", got[0].join(" | "));
+    check("(12b) a refusal says so and leaves the record waiting", /^Not saved\. Your account is not on the reviewer list/.test(got[0][0]) && got[0][1] === "No reviewer's reading", got[0].join(" | "));
     check("(12b) a stale fingerprint asks for a reload", /^Not saved\. The record changed since this page read it/.test(got[1][0]), got[1][0]);
   });
 });
@@ -1185,9 +1196,9 @@ block("(12c)", function () {
 });
 
 // ── (12d) The page asks for the columns it shows, by name ──
-// The stand-in answers with the asked columns alone, and refuses the page's key a whole row or the checker. The
-// failures this guards: a read that asks for more than its key is given (the whole request fails), a checked record
-// that loses its line when no name comes back, and a reviewer who can no longer see who checked a record.
+// The stand-in answers with the asked columns alone, and refuses the page's key a whole row or the reader's name. The
+// failures this guards: a read that asks for more than its key is given (the whole request fails), a visitor shown who
+// read a record or that anyone did (Sam, 2026-12-30), and a reviewer who can no longer see it.
 block("(12d)", function () {
   const db = restDb({ records: [IRONWORKER, UNREAD] });
   const out = Object.assign(loadModule({ fetch: db.fetch }), { db: db });
@@ -1196,27 +1207,33 @@ block("(12d)", function () {
   const source = function (card) { return (/Read from the catalog page[^.]*\./.exec(card ? card.textContent : "") || [""])[0]; };
   return out.M._load().then(function () { return fullRows(out); }).then(function () {
     const reads = recordReads(db);
-    check("(12d) signed out, every record read names its columns and asks for no checker", !out.M._state.error && reads.length >= 3 &&
+    check("(12d) signed out, every record read names its columns and asks for no reader's name", !out.M._state.error && reads.length >= 2 && reads.some(asksFull) &&
       reads.every(function (a) { return a.select.indexOf("*") < 0 && a.select.indexOf("checked_by") < 0; }), out.M._state.error + " " + reads.length);
+    check("(12d) \u2b50 signed out, no read picks out the records someone read", !reads.some(function (a) { return "checked" in a.filters; }),
+      reads.map(function (a) { return a.url; }).join(" "));
     const reg = db.asked.filter(function (a) { return /program_source_registry\?/.test(a.url); });
     check("(12d) the registry read names its columns: the day of a correction and of a procedure", reg.length === 1 &&
       /[=,]corrected_at,/.test(reg[0].url) && /,procedure_at&/.test(reg[0].url) && !/_by\b/.test(reg[0].url), reg.map(function (a) { return a.url; }).join(" "));
-    check("(12d) the card still says the record was read against the catalog", / read against the catalog\.$/.test(source(cardAt(out, label))), source(cardAt(out, label)));
+    const seen = cardAt(out, label), dts = Array.prototype.map.call(seen.querySelectorAll(".prh-checks dt"), function (n) { return n.textContent; });
+    check("(12d) \u2b50 signed out, the source line names the catalog page and its year, and no reading", source(seen) === "Read from the catalog page (2026-27).", source(seen));
+    check("(12d) \u2b50 signed out, the card carries no state line and no reader's name", !seen.querySelector(".prh-state") && !/\bSam\b|Person's reading|read against/.test(seen.textContent), seen.textContent.slice(0, 300));
+    check("(12d) \u2b50 its confidence stands first among its checks", dts[0] === "Confidence" && seen.querySelector(".prh-checks dd").textContent === "93 of 100", dts.join() + " " + seen.querySelector(".prh-checks dd").textContent);
     return inn.M._load();
   }).then(function () { return fullRows(inn); }).then(function () {
-    check("(12d) signed in, the reviewer's own reads ask who checked a record",
+    check("(12d) signed in, the reviewer's own reads ask who read a record",
       recordReads(inn.db).filter(function (a) { return a.select.indexOf("checked_by") >= 0; }).length >= 2 &&
       recordReads(inn.db).every(function (a) { return a.select.indexOf("checked_by") < 0 || a.auth === "Bearer tok"; }));
-    check("(12d) and the card names them", source(cardAt(inn, label)).slice(-(" by " + IRONWORKER.checked_by + ".").length) === " by " + IRONWORKER.checked_by + ".",
-      source(cardAt(inn, label)));
+    const mine = cardAt(inn, label), st = mine.querySelector(".prh-state");
+    check("(12d) \u2b50 and the card's state line names them, with the day", !!st && st.textContent === "Read by " + IRONWORKER.checked_by + ", Oct 4", st && st.textContent);
+    check("(12d) once: the source line leaves it to the state line", source(mine) === "Read from the catalog page (2026-27).", source(mine));
   });
 });
 
 // ── (13) Find a record: search, show and college (Sam, 2026-10-09, "Yes, do them") ──
 // Sam read Cerritos's 274 records on his phone with no way to find one. The failures this
-// guards: a search that misses a control number, a "waiting" filter offered to a reader who
-// cannot see the unchecked records, a match hidden inside a closed college section, and a
-// Phase 2 record showing "Not measured" when its loader carried the scorer's counts.
+// guards: a search that misses a control number, a reviewer's filter offered to a visitor,
+// a match hidden inside a closed college section, and a Phase 2 record showing "Not measured"
+// when its loader carried the scorer's counts.
 const CERR = {
   college: "Cerritos College", control_number: "02201", program_title: "Architectural Technology", award: "A.A. Degree",
   catalog_year: "2026-2027", source_url: "https://example.org/arch", measure: "units", total_min: 34, total_max: 34,
@@ -1235,10 +1252,24 @@ block("(13)", function () {
   M._state.registry = REGISTRY; M._state.records = [IRONWORKER, CERR, MUSIC];
   const stateOf = function (p) { const st = cardOf(M, w, p).querySelector(".prh-state"); return st ? st.textContent : ""; };
   check("(13) the Phase 2 card says how many courses it placed", /12 of 12 placed/.test(cardOf(M, w, CERR).textContent));
-  // The public reads every record (Sam, Open Asks Sheet 67, 2026-10-12); one no person has
-  // checked says so in Sam's words, and a checked one carries no mark.
-  check("(13) signed out, an unchecked record carries no not-yet line (Sam, 2026-11-30, call 3; S758)", stateOf(CERR) === "", stateOf(CERR));
-  check("(13) signed out, a checked record names its provenance", stateOf(IRONWORKER) === "Confirmed by a person", stateOf(IRONWORKER));
+  // The public reads every record (Sam, Open Asks Sheet 67, 2026-10-12), and none says whether a person read it
+  // (Sam, 2026-12-30: "Now we are using a confidence score and multiple measures").
+  check("(13) signed out, a record no one has read carries no state line", stateOf(CERR) === "", stateOf(CERR));
+  check("(13) \u2b50 signed out, nor does one a person read", stateOf(IRONWORKER) === "", stateOf(IRONWORKER));
+  const confOf = function (p) { return Array.prototype.filter.call(cardOf(M, w, p).querySelectorAll(".prh-check"), function (n) { return n.querySelector("dt").textContent === "Confidence"; })[0] || null; };
+  check("(13) a record its build has not scored draws no Confidence row, never a 0", confOf(CERR) === null, confOf(CERR) && confOf(CERR).textContent);
+  // The bar is the one every Commons view draws (commons.js), loaded once: its number in words until the file lands.
+  const asked = [];
+  let land = null;
+  w.CPL_TABS = Object.assign({}, w.CPL_TABS, { loadScript: function (src, name, cb) { asked.push([src, name].join()); land = cb; } });
+  const row = confOf(IRONWORKER);
+  check("(13) the score reads in words until commons.js lands", row.querySelector("dd").textContent === "93 of 100" && asked.join(" ") === "commons.js,CPL_COMMONS", row.textContent + " " + asked.join(" "));
+  w.eval(fs.readFileSync("commons.js", "utf8"));
+  land();
+  const bar = row.querySelector(".prh-conf .cmn-cbar[role=img]");
+  check("(13) \u2b50 then it is the Commons' bar, named for a screen reader, its number beside it", !!bar && bar.getAttribute("aria-label") === "confidence 93 of 100" &&
+    bar.querySelector(".cmn-cbar-fill").style.width === "93%" && row.querySelector("dd").textContent === "93", row.innerHTML);
+  check("(13) and the tab carries the bar's own styles, in tokens", /\.prh-conf \.cmn-cbar-fill \{[^}]*background:var\(--cobalt\)/.test(SRC) && /\.prh-conf \.cmn-cbar-track \{[^}]*border:1px solid var\(--border-strong\)/.test(SRC));
   M.closeSplit();
 });
 
@@ -1276,8 +1307,8 @@ block("(14)", function () {
     card = r.root.querySelector('details[data-sec="progress:call:0"]');
     const recs = card.querySelectorAll(".prh-callrec");
     const art = recs[0];
-    check("(14) signed in, each record carries its state in its summary", /Machine checks only/.test(art.querySelector("summary").textContent) &&
-      /Checked by Sam/.test(recs[1].querySelector("summary").textContent));
+    check("(14) signed in, each record carries its state in its summary", /No reviewer's reading/.test(art.querySelector("summary").textContent) &&
+      /Read by Sam, Oct 4/.test(recs[1].querySelector("summary").textContent));
     check("(14) each record opens to its catalog page and Confirm and Needs a fix",
       !!art.querySelector('a[href="https://example.org/art"]') && !!art.querySelector(".prh-verdict") &&
       art.querySelectorAll(".prh-verdict button")[0].textContent === "Confirm");
@@ -1288,7 +1319,7 @@ block("(14)", function () {
       check("(14) Confirm on the card writes the verdict through the one RPC, with the record's fingerprint",
         r.posts.length === 1 && r.posts[0].body.p_college === "Irvine Valley College" && r.posts[0].body.p_control_number === "10265" &&
         r.posts[0].body.p_verdict === "confirm" && r.posts[0].body.p_requirements_fp === "fp-art", JSON.stringify(r.posts.map(function (p) { return p.body; })));
-      check("(14) the summary says the answer without a reload", /^Confirmed by you/.test(art.querySelector("summary .prh-state").textContent),
+      check("(14) the summary says the answer without a reload", /^Read by you/.test(art.querySelector("summary .prh-state").textContent),
         art.querySelector("summary .prh-state").textContent);
       wordButton(art, "Open it in the List").click();
       return r.M._idle().then(function () {
@@ -1381,7 +1412,7 @@ block("(15d)", function () {
     rec.querySelector(".prh-verdict button").click();
     return tick().then(tick).then(function () {
       check("(15d) with nothing else waiting, the verdict closes the split and frees the page", !r.w.document.querySelector(".prh-split") && !r.root.hasAttribute("inert"));
-      check("(15d) a verdict saved in the split shows on the record", /^Confirmed by you/.test(cardAt(r, "Art, Irvine Valley College").querySelector(".prh-state").textContent));
+      check("(15d) a verdict saved in the split shows on the record", /^Read by you/.test(cardAt(r, "Art, Irvine Valley College").querySelector(".prh-state").textContent));
       r.M.closeSplit();
     });
   });
@@ -1499,15 +1530,15 @@ block("(16d)", function () {
       /left=0,top=0,width=720,height=900/.test(opened[0][2]), JSON.stringify(opened));
     wordButton(d, "Show the catalog on the left").click();
     check("(16d) Show the catalog on the left opens it again", opened.length === 2 && opened[1][1] === "prh-catalog", JSON.stringify(opened));
-    wordButton(d, "Next waiting record").click();
-    check("(16d) with nothing else waiting, Next says so and stays", /Nothing else waits on your reading/.test(d.textContent) &&
+    wordButton(d, "Next record").click();
+    check("(16d) with nothing else to read, Next says so and stays", /No more records to read\./.test(d.textContent) &&
       r.w.document.querySelector(".prh-split") === d);
     // Ironworkers waits again (in the table, and in the index the page holds); the page holds
     // only its index row, so Next reads it by key first.
     r.db.find("Cerritos College", "42158").checked = false;
     r.M._state.review.records[0].checked = false;
     check("(16d) the next waiting record is an index row the page has not read in full", r.M._state.review.records[0]._light === true);
-    wordButton(d, "Next waiting record").click();
+    wordButton(d, "Next record").click();
     return r.M._idle().then(function () {
       const d2 = r.w.document.querySelector(".prh-split");
       check("(16d) Next moves the record and the catalog window on one click",
@@ -1689,7 +1720,7 @@ block("(18b)", function () {
       check("(18b) Confirm saves and brings the next record on the call, in place",
         r.posts.length === 1 && r.posts[0].body.p_verdict === "confirm" && d2 !== d && !d.isConnected &&
         d2.querySelector("#prh-split-t").textContent.indexOf(IRONWORKER.program_title) === 0);
-      check("(18b) the next record says what was saved", /Confirmed Art; it is checked\./.test(d2.querySelector(".prh-split-bar").textContent),
+      check("(18b) the next record says what was saved", /Saved your reading of Art\./.test(d2.querySelector(".prh-split-bar").textContent) && !/confirmed|checked/i.test(d2.querySelector(".prh-split-bar").textContent),
         d2.querySelector(".prh-split-bar").textContent);
       const box = d2.querySelector(".prh-verdict");
       box.querySelectorAll("button")[1].click();
@@ -1699,8 +1730,8 @@ block("(18b)", function () {
         const status = r.root.querySelector('.prh-mast p[role="status"]');
         check("(18b) Save the note on the last record closes the screens", r.posts.length === 2 && r.posts[1].body.p_verdict === "needs_fix" &&
           !r.w.document.querySelector(".prh-split") && !r.root.hasAttribute("inert"));
-        check("(18b) and the tab says the note saved and nothing else waits", !!status &&
-          /^Saved your note on Apprenticeship: Field Ironworkers\. Nothing else waits on your reading\.$/.test(status.textContent),
+        check("(18b) and the tab says the note saved and no record is left to read", !!status &&
+          /^Saved your note on Apprenticeship: Field Ironworkers\. No more records to read\.$/.test(status.textContent),
           status && status.textContent);
         check("(18b) the to-do word reads all answered", r.root.querySelector("#prh-todo-go").textContent === "To-dos: all answered");
         check("(18b) focus returns to the last record's line on the call",
@@ -1722,7 +1753,7 @@ block("(18c)", function () {
     return tick().then(tick).then(function () {
       check("(18c) the last verdict in the reading room closes its window and the catalog's",
         closed === 1 && o.wins.length >= 1 && o.wins[o.wins.length - 1].closed === true, closed + " " + JSON.stringify(o.wins));
-      check("(18c) and tells the tab that opened it", /^Confirmed Art; it is checked\. Nothing else waits on your reading\.$/.test(told || ""), told);
+      check("(18c) and tells the tab that opened it", /^Saved your reading of Art\. No more records to read\.$/.test(told || ""), told);
     });
   });
 });
@@ -1832,6 +1863,10 @@ block("(19)", function () {
     /"\.prh-split-rec \{ container:prh-rec \/ inline-size; \}"/.test(SRC) &&
     /"@container prh-rec \(max-width: 560px\) \{" \+ STACK_CSS/.test(SRC) &&
     /"@media \(max-width: 560px\) \{[^"]*" \+ STACK_CSS/.test(SRC));
+  // A 1024px screen leaves side by side's record pane under 200px, where four forced columns ran CONFIDENCE into COURSES.
+  check("(19) the record's checks fit their pane: four columns at most, none narrower than the label Confidence",
+    /"\.prh-checks \{ display:grid; grid-template-columns:repeat\(auto-fit, minmax\(max\(87px, calc\(\(100% - 36px\) \/ 4\)\), 1fr\)\);/.test(SRC) &&
+    !/\.prh-checks \{[^}]*repeat\([3-9], ?minmax/.test(SRC));
   check("(19) a stacked cell's chips sit in the value's column", /tbody td > \* \{ grid-column:2; \}/.test(SRC));
   const plain = JSON.parse(JSON.stringify(IRONWORKER));
   plain.record.blocks[0].courses.push({ code: "ZZ 1", units: 3, alternatives: [], catalog_addition: true });
@@ -2104,26 +2139,27 @@ block("(24a)", function () {
   const A = loadModule({ fetch: db.fetch });
   return A.M._load().then(function () {
     const reads = recordReads(db);
-    check("(24a) the first load reads the index and the checked records' details, and never a record or a whole display",
-      reads.length === 2 && reads.every(function (a) { return !asksFull(a) && !a.filters.college && !a.filters.control_number; }) &&
-      reads.some(function (a) { return a.filters.checked === "is.true"; }), reads.map(function (a) { return a.select.join(","); }).join(" | "));
+    check("(24a) \u2b50 the first load reads the index alone: no read of the records a person read (Sam, 2026-12-30), and never a record or a whole display",
+      reads.length === 1 && reads.every(function (a) { return !asksFull(a) && !a.filters.college && !a.filters.control_number && !("checked" in a.filters); }),
+      reads.map(function (a) { return a.select.join(","); }).join(" | "));
     check("(24a) the public index never asks for the fingerprint, which only a reviewer's Confirm needs",
       reads.every(function (a) { return !asksFp(a); }) && !A.M._state.error, A.M._state.error);
     check("(24a) the page holds every record as an index row",
-      A.M._state.records.length === HARVEST.length && A.M._state.records.every(function (p) { return p._light === true && !p.record || p.checked; }));
+      A.M._state.records.length === HARVEST.length && A.M._state.records.every(function (p) { return p._light === true && !p.record; }));
     check("(24a) the districts come from map_colleges", A.M._state.districts && A.M._state.districts[22] === "Riverside Community College District");
     // The same harvest held in full, as every record was read before: every count must agree.
     const B = loadModule();
     B.M._state.registry = HREG; B.M._state.records = JSON.parse(JSON.stringify(HARVEST)); B.M._state.error = null;
     B.M._state.progress = A.M._state.progress; B.M._state.districts = A.M._state.districts;
     const now = new Date("2026-10-13T21:00:00Z");
-    const keep = function (x) { return JSON.stringify({ checked: x.checked, read: x.read, readColleges: x.readColleges,
+    const keep = function (x) { return JSON.stringify({ read: x.read, readColleges: x.readColleges,
       passing: x.passing, failing: x.failing, failUnits: x.failUnits, failCourses: x.failCourses, failAdded: x.failAdded,
       complete: x.complete, completeColleges: x.completeColleges, activeUnread: x.activeUnread, notActive: x.notActive,
-      checkedDay: x.checkedDay, build: x.build, builtDay: x.builtDay, here: x.here, next: x.next }); };
+      build: x.build, builtDay: x.builtDay, here: x.here, next: x.next }); };
     const xa = A.M.progressContext(now), xb = B.M.progressContext(now);
     check("(24a) the Progress view's counts from the index match the counts from every full record", keep(xa) === keep(xb) &&
-      xa.checked === 4 && xa.read === 28 && xa.passing === 26 && xa.failing === 2, keep(xa) + " vs " + keep(xb));
+      xa.read === 28 && xa.passing === 26 && xa.failing === 2, keep(xa) + " vs " + keep(xb));
+    check("(24a) \u2b50 Progress counts no record by who read it", ["P", "checked", "checkedComplete", "checkedDay"].every(function (k) { return !(k in xa); }), Object.keys(xa).join());
     check("(24a) and so does the headline: complete, their colleges, every record read, the failing",
       JSON.stringify(A.M.headlineFacts(xa)) === JSON.stringify(B.M.headlineFacts(xb)) &&
       A.M.headlineFacts(xa).complete === 26 && A.M.headlineFacts(xa).completeColleges === 6 && A.M.headlineFacts(xa).failing === 2,
@@ -2136,7 +2172,16 @@ block("(24a)", function () {
     const pa = A.root.querySelector('[role="tabpanel"]').textContent, pb = B.root.querySelector('[role="tabpanel"]').textContent;
     check("(24a) the Progress view reads the same, word for word", pa === pb && pa.length > 500, pa.slice(0, 200) + " | " + pb.slice(0, 200));
     check("(24a) the view switch counts the same records", A.root.querySelector(".prh-switch").textContent === B.root.querySelector(".prh-switch").textContent);
-    check("(24a) nothing else was read to draw them", recordReads(db).length === 2);
+    check("(24a) nothing else was read to draw them", recordReads(db).length === 1);
+    // A reviewer's own sign-in reads who read a record and the day, for the line only a reviewer sees.
+    const R = harvestReviewer();
+    return R.M._load().then(function () {
+      const own = recordReads(R.db).filter(function (a) { return "checked" in a.filters; });
+      check("(24a) signed in, one second read names the reader and the day, of the read records alone", own.length === 1 && own[0].filters.checked === "is.true" &&
+        own[0].auth === "Bearer tok" && own[0].select.join() === "college,control_number,checked_at,checked_by", own.map(function (a) { return a.auth + " " + a.select.join(); }).join(" | "));
+      const at = R.M._state.records.filter(function (p) { return p.control_number === "10001"; })[0], none = R.M._state.records.filter(function (p) { return p.control_number === "10003"; })[0];
+      check("(24a) and it lands on those rows", at.checked_by === "Sam" && /^2026-10-0/.test(at.checked_at) && none.checked_by === null && none.checked_at === null, JSON.stringify([at.checked_by, at.checked_at]));
+    });
   });
 });
 
@@ -2178,7 +2223,7 @@ block("(24g)", function () {
     const norco = r.M._state.review.records.filter(function (p) { return p.control_number === "50402"; })[0];
     check("(24g) opening it reads the next one on the call ahead, by key, so Next is instant", norco && !norco._light && !!norco.record.blocks &&
       recordReads(r.db).filter(asksFull).every(function (a) { return !!a.filters.control_number; }));
-    wordButton(d, "Next waiting record").click();
+    wordButton(d, "Next record").click();
     const d2 = r.w.document.querySelector(".prh-split");
     check("(24g) Next jumps to the waiting record in another college, never picked", d2 !== d && /^Program 50402/.test(d2.querySelector("#prh-split-t").textContent) &&
       (r.M._state.pick || []).length === 0);
@@ -2190,7 +2235,7 @@ block("(24g)", function () {
     }).then(function () {
       const d3 = r.w.document.querySelector(".prh-split");
       check("(24g) Confirm moves to the next waiting record on the call, in a third college", !!d3 && /^Program 60504/.test(d3.querySelector("#prh-split-t").textContent) &&
-        /Confirmed Program 50402/.test(d3.querySelector(".prh-split-bar").textContent), d3 && d3.querySelector(".prh-split-bar").textContent);
+        /Saved your reading of Program 50402\./.test(d3.querySelector(".prh-split-bar").textContent), d3 && d3.querySelector(".prh-split-bar").textContent);
       check("(24g) no college was read whole", !recordReads(r.db).some(function (a) { return asksFull(a) && !a.filters.control_number; }));
     });
   });
@@ -2205,9 +2250,9 @@ block("(24h)", function () {
     r.M.goTo(r.M.TO.waiting);
     return r.M._idle();
   }).then(function () {
-    /* S574: the waiting count opens the List on Machine checks only (formerly Waiting on your reading), every college; the List's own first-waiting
-       word and its order are guarded in program_requirements_list_record_port (11). */
-    check("(24h) the waiting list spans every college, whatever is picked: the List on Machine checks only",
+    /* S574: the waiting count opens the List on the reviewer's filter, No reviewer's reading, every college; the List's own
+       Start reading and its order are guarded in program_requirements_list_record_port (11). */
+    check("(24h) the waiting list spans every college, whatever is picked: the List on No reviewer's reading",
       r.M._state.view === "list" && r.M._state.ls.f === "waiting" && r.M._state.pick.length === 0,
       JSON.stringify({ v: r.M._state.view, f: (r.M._state.ls || {}).f, pick: r.M._state.pick }));
   });
@@ -2298,7 +2343,7 @@ block("(20)", function () {
   check("(20) a bar for the whole and one a part, each saying its share", bars.length === 6 &&
     bars[0].getAttribute("aria-label") === "About 28% of the whole harvest" && bars[1].getAttribute("aria-label") === "Links, 98%");
   check("(20) each part opens what it totals", band.querySelectorAll(".prh-pg-hlgo").length === 5 && /Open the colleges/.test(txt) && /Open the records/.test(txt));
-  check("(20) it says the confirm step is left out, and why", /The confirm step is left out: it becomes an optional college confirm/.test(txt));
+  check("(20) \u2b50 the five parts count equally, and no confirm step is named (Sam, 2026-12-30)", /The five parts count equally\./.test(txt) && !/confirm/i.test(txt), txt);
   // No harvest block yet, or a malformed one: it says so and draws no number.
   p.M._state.progress.queue = Object.assign({}, p.f.queue);
   delete p.M._state.progress.queue.harvest;

@@ -313,7 +313,10 @@
   // credited course 40 times in 100 and faculty interpretation 15. So the first is a chip on a card, and the second waits
   // in the course's details.
   function strong(it) { return it.kind === "request" && it.tier === 1; }
-  function evidence(it) { return TIER[it.tier] + ": " + it.hit + " of its " + several(it.areas, "skill area") + " matched"; }
+  // CPL-AI drew the skill areas from the course's outline and looked for each in the certification: the count is the course's.
+  function evidence(it) {
+    return TIER[it.tier] + ": " + (it.hit === it.areas && it.areas > 1 ? "all " + it.areas + " of the course’s skill areas" : it.hit + " of the course’s " + several(it.areas, "skill area")) + " matched";
+  }
   // How many of each kind n chips hold: every kind there is has one while there is room, and the first kinds take what is left.
   function deal(sizes, n) {
     var on = sizes.filter(Boolean).length, one = on ? Math.max(1, Math.floor(n / on)) : 0, left = n;
@@ -407,9 +410,10 @@
   }
 
   /* ── Its place ── */
-  // The Credential Catalog's own request, in the bar below the page. A card already being reviewed takes none, so it opens.
+  // The Credential Catalog's own request, in the bar below the page, for the course where a course asks: its form shows the
+  // college that course's evidence. A card already being reviewed takes none, so it opens.
   function ask(t, it, opener) {
-    var q = [["credential", it.card], ["issuer", it.issuer], ["college", t.rec.college]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+    var q = [["credential", it.card], ["issuer", it.issuer], ["college", t.rec.college], ["course", it.course]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
     t.P.bar({ college: t.rec.college, what: it.name, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: it.see ? "In the Credential Catalog" : it.kind === "adopt" ? "Request Adopt" : "Request",
       via: it.see ? "Under review." : "Faculty decide.", frameTitle: "The Credential Catalog on " + it.name });
   }

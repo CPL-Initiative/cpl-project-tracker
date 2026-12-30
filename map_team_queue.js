@@ -667,8 +667,7 @@
         if (last !== null) h += "</ul>";
         last = r.control_number;
         var meta = [r.award, r.control_number ? "control number " + r.control_number : "",
-                    r.catalog_year ? r.catalog_year + " catalog" : "", r.checked ? "checked record" : ""]   // provenance only (S758, call 3)
-          .filter(Boolean).join(", ");
+                    r.catalog_year ? r.catalog_year + " catalog" : ""].filter(Boolean).join(", ");
         h += "<h4>" + esc(r.program_title || r.control_number) + (meta ? ' <span class="m">(' + esc(meta) + ")</span>" : "")
           + "</h4><ul>";
       }
@@ -684,7 +683,7 @@
         d.setAttribute("data-read", "1");
         box.textContent = "Reading the list…";
         jgetAll(REST + "/program_record_college_items?college=eq." + encodeURIComponent(c)
-          + "&select=program_title,control_number,award,catalog_year,checked,text,n&order=control_number,n")
+          + "&select=program_title,control_number,award,catalog_year,text,n&order=control_number,n")
           .then(function (rows) {
             if (!rows) {
               d.removeAttribute("data-read");
