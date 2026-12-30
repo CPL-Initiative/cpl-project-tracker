@@ -1,0 +1,26 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-29_s880_disciplines_to_confirm.sql: 37 cards on Disciplines to confirm, 35 kept in the subject they show and 2 moved.",
+ "migration": "kb/migrations/2026-12-29_s880_disciplines_to_confirm.sql",
+ "rollback": "kb/migrations/2026-12-29_s880_disciplines_to_confirm_rollback.sql",
+ "source": "kb/reference/disciplines_to_confirm_rulings_2026-12-29.csv",
+ "table": "public.kb_curation",
+ "cohort_reviewer_email": [
+  "cc-subjects-s880c@bot"
+ ],
+ "decided_at": "2026-12-29",
+ "decided": [
+  "docs/reference/sam_rulings.md, two rows of 2026-12-29 (batches 1 and 2)",
+  "https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-8205860948"
+ ],
+ "rows": {
+  "discipline": 2,
+  "discipline_bulk_confirm": 35
+ },
+ "rows_md5": "fc0b301be33408cc592a7f1a0167da4a",
+ "read_before": {
+  "at": "2026-12-30T04:54:01Z",
+  "rows_with_a_discipline_or_a_confirm": 0,
+  "note": "None of the 37 cards holds a discipline row or a group confirm. 23 hold a title row, which this file leaves alone."
+ },
+ "applied": null
+}
