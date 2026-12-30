@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 684 (Dec 30, 03:26Z)
+
+- **The 76th compact is behind me; re-grounded** (shared memory, rulings to Dec 29, COBIx's newest: *No blockers* on #5819, the nightly brief on #3358 and its source issue #5830). Sam has typed nothing since *Great! Thanks:)* (Dec 29, about 4:31 PM PT).
+- The fix for the red `main` is written in worktree `verify` (branch `claude/complete-college-program-words-s880`, not committed yet): `commons_data.js` and `tests/commons_data_controls.test.js` (*bases 5* now looks at a college with a list and at one with nothing left to pass). Its test runs (`$S/check/cdc_fix.log`); its 61 reader files are listed in `$S/check/cdc_readers.txt`.
+- The whole display run (52667758893): all 20,408 rows that the feed holds had a fingerprint at 03:24Z, so its writing part is on.
+
 ## NEWEST STATE, 683 (Dec 30, 03:24Z)
 
 - **`main` is red by the same check, and the cause is good news:** Allan Hancock College, the first in the list, has **no program left to pass** (223 programs, gap 0, since round 15's load), so it has no list file and the page says *No program list on file.* where it should say that the count does not list that program. **The fix** (`commons_data.js` lines 1380 to 1386, branch `claude/complete-college-program-words-s880`, worktree `verify`, label `fixes-main`): a college on the live basis with a gap of 0 and no list file gets the live sentence; `tests/commons_data_controls.test.js` *bases 5* then checks one college with a list and one with none left. #5819 waits for it (its `test` runs again on the new `main`: the merge workflow does that for a cleared pull request that failed behind `main`).
