@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 846 (Dec 30, 15:42Z): THE SIX TITLES ARE WRITTEN
+
+- **Six titles: written 15:41:50Z** (run 52782597323: 12 inserted, 0 skipped, 0 replaced; receipt `applied_2026-12-30T15-41-50Z.json`), read live 15:42:16Z: 12 rows, 6 titles, cohort `exhibits-another-look-s880@bot`. Told to Sam. The nightly fold moves the titles and takes the cards out of Another look: **look after the next site build** (about 07:40Z). Undo: `cer-decision-apply.yml` with `plan_dir=kb/cer_decisions_out/2026-12-30`, `mode=rollback`.
+- **Page file: [#5878](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5878)** (build `d6b32d8dcccc`, low risk, ready); the display step follows its merge by itself (job `b5bdurav5`). Round 22's loads: Los Angeles City in (run 52783052165), the other five running (job `bgl25bwhm`).
+- **#5872 (outcomes 6) conflicts with main since #5871 merged;** its helper `a3c477de71f5cb158` joins main once, looks at Ohlone 45895 again and reports; it stays a draft. After that: `cobix-review`, ready, `.apply`, the live read, one more page file.
+
 ## NEWEST STATE, 845 (Dec 30, 15:40Z)
 
 - **#5859's pull request is [#5877](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5877)** (low risk, ready, merges on green; 54 of 54 test files, a11y passes). After the merge: `bash scratchpad/mend_run.sh main main_run.log`, the run's link on the issue, one line to Sam.
