@@ -1,0 +1,155 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Diego City College's 14 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The 2026-2027 catalog is a curriQunet site (catalog 69) the district shares with Mesa and Miramar. Its list of 228 programs was printed this morning by name (run 52501038755), without their numbers. This read asks for the numbers, the catalog's addendum, its Cal-GETC pattern, and the entries nearest to these programs. Three entries whose records hold no outcomes answer whether the catalog prints any. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15605",
+   "why": "All Programs: the 228 entries with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getPage?catalogId=69&id=17457",
+   "why": "the catalog's Addendum: programs added, changed or removed after the catalog",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=17457",
+   "why": "what the Addendum holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/15485/15951",
+   "why": "the Cal-GETC pattern of the Transfer Guide (44738)",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=15951",
+   "why": "the parts of the Cal-GETC pattern",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/15951/17350",
+   "why": "Cal-GETC, Area 1",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/15951/17356",
+   "why": "Cal-GETC, Area 3",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/15951/17361",
+   "why": "Cal-GETC, Area 5",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15692",
+   "why": "HVAC/R Service and Direct Digital Control, the certificate an earlier search named for 22951",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15691",
+   "why": "HVAC/R Service and Direct Digital Control A.S., the degree nearest to 05241",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15806",
+   "why": "Labor Studies, the certificate; whether the entry names an associate degree (05232)",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15809",
+   "why": "Liberal Arts and Sciences: Language Arts and Humanities (18100), whose record holds no outcomes; the entry an earlier search named for 05295",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15740",
+   "why": "Solar Turbines apprenticeship A.S. (09469), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15792",
+   "why": "Cyber Defense and Analysis B.S. (43523), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 69
+  }
+ ]
+}

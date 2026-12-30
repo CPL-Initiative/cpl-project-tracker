@@ -1,0 +1,470 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): College of Alameda's 14 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The 2026-2027 catalog is a curriQunet site (catalog 10507), as Laney's is. The harvest read its 89 program entries on November 30 and kept none of their text. This read prints the catalogs the site lists, its sections and each department's list, with their numbers, then the entries earlier files named for these programs. One entry whose record holds no outcomes, the only one at this college, answers whether the catalog prints any. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of Alameda",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47221",
+   "why": "Courses & Programs: its departments, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47229",
+   "why": "the programs of the department that holds African-American Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47233",
+   "why": "the programs of the department that holds Aviation Maintenance Technology: Airframe Technician, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47245",
+   "why": "the programs of the department that holds Art, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47257",
+   "why": "the programs of the department that holds Automotive Electronics Specialist, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47265",
+   "why": "the programs of the department that holds Auto Body, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47269",
+   "why": "the programs of the department that holds Biology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47273",
+   "why": "the programs of the department that holds Business Administration 2.0, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47277",
+   "why": "the programs of the department that holds General Chemistry, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47285",
+   "why": "the programs of the department that holds Desktop Support Technician, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47289",
+   "why": "the programs of the department that holds Communication Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47301",
+   "why": "the programs of the department that holds Dance, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47305",
+   "why": "the programs of the department that holds Dental Assisting, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47309",
+   "why": "the programs of the department that holds Diesel Mechanics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47313",
+   "why": "the programs of the department that holds Economics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47317",
+   "why": "the programs of the department that holds English, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47321",
+   "why": "the programs of the department that holds ESOL Advanced, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47329",
+   "why": "the programs of the department that holds Geography, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47333",
+   "why": "the programs of the department that holds Geology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47341",
+   "why": "the programs of the department that holds History, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47353",
+   "why": "the programs of the department that holds Humanities, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47357",
+   "why": "the programs of the department that holds Athletic Trainer Aide, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47361",
+   "why": "the programs of the department that holds Digital Literacy and Critical Inquiry, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47365",
+   "why": "the programs of the department that holds Mexican/Latin-American Studies, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47369",
+   "why": "the programs of the department that holds Making with Hand Tools, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47373",
+   "why": "the programs of the department that holds Mathematics, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47377",
+   "why": "the programs of the department that holds Gospel Music Performance, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47389",
+   "why": "the programs of the department that holds Political Science, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47393",
+   "why": "the programs of the department that holds Psychology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47397",
+   "why": "the programs of the department that holds Sociology, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47539",
+   "why": "the programs of the department that holds Liberal Arts Emphasis in Arts and Humanities, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47544",
+   "why": "the programs of the department that holds Pathway to Academic English, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47225",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47237",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47241",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47249",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47253",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47261",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47281",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47293",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47297",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47325",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47337",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47345",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47349",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47381",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47385",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47401",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47405",
+   "why": "a department number between two known ones that no filed page stands in: its programs, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47376",
+   "why": "Automotive Electronic Specialist A.S., the entry the capture of November 30 found by title and award (09013)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47446",
+   "why": "ESOL Intermediate, the entry nearest to ESOL High Intermediate (40310)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47539/47542",
+   "why": "Liberal Arts Emphasis in Natural Sciences, the entry nearest to the STEM emphasis (46531)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47369/47499",
+   "why": "Making with Desktop Cutter, the entry nearest to Making with the Laser Cutter (43962)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47365/47536",
+   "why": "Mexican Latin American Studies A.A. (09020), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 10507
+  }
+ ]
+}

@@ -1,9 +1,0 @@
-{"schema":1,"college":"Irvine Valley College","slug":"irvine_valley","basis":"live","census_at":"2026-12-30 02:44Z","correction_rules":true,"programs":[
-{"cn":"44990","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://irvine.curriqunet.com/Catalog/iq/48963/48963/48963"},
-{"cn":"04149","title":"Humanities","award":"A.A. Degree","cause":"not_loaded","lever":"reconcile_then_load","url":"https://irvine.curriqunet.com/Catalog/iq/48959/49229/51395"},
-{"cn":"10280","title":"Infant/Toddler","award":"A.S. Degree","cause":"not_loaded","lever":"reconcile_then_load","url":"https://irvine.curriqunet.com/Catalog/iq/48959/49229/51468","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
-{"cn":"20847","title":"Infant/Toddler","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"not_loaded","lever":"reconcile_then_load","url":"https://irvine.curriqunet.com/Catalog/iq/48959/49229/51467","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
-{"cn":"10281","title":"School-Age Child","award":"A.S. Degree","cause":"not_loaded","lever":"reconcile_then_load","url":"https://irvine.curriqunet.com/Catalog/iq/48959/49229/51466","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
-{"cn":"20845","title":"School-Age Child","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"not_loaded","lever":"reconcile_then_load","url":"https://irvine.curriqunet.com/Catalog/iq/48959/49229/51465","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]},
-{"cn":"04177","title":"Sociology","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://irvine.curriqunet.com/Catalog/iq/48959/49229/51347"}
-]}

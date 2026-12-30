@@ -1,0 +1,51 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Diego City College's 14 active programs with no catalog record, the second read of its 2026-2027 curriQunet catalog (catalog 69). The first read (run 52639257898) printed the list of 229 programs with their numbers, the addendum and areas 1 to 5 of the Cal-GETC pattern. The list names one of the 14, the Cal-GETC certificate (44738). This read prints that entry, the pattern's Area 6, and the page that offers the catalog as a download. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15605/15979",
+   "why": "California General Education Transfer Curriculum (Cal-GETC), Certificate of Achievement (44738)",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=69&parentId=17349",
+   "why": "the six areas of the Cal-GETC pattern, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15485/17349/17366",
+   "why": "Cal-GETC, Area 6",
+   "cq_view": true,
+   "cq_catalog": 69
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15521/15521/15521",
+   "why": "General Catalog Download: whether the college also offers this catalog as one file",
+   "cq_view": true,
+   "cq_catalog": 69
+  }
+ ]
+}

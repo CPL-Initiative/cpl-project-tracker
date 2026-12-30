@@ -1,7 +1,7 @@
 ---
 title: A refresh writes only what changed
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [methodology, supabase, postgres, performance, pipeline-safety]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -26,3 +26,5 @@ A derived column that carries a build mark makes every row look new at each buil
 - A partial run can be started again, and it finds what is already done.
 
 **Signs of the fault:** a run whose count of written rows equals the size of the table; a build mark inside the value that is compared; a refresh that takes as long for one new row as for all of them.
+
+**Measured after the mend (December 30, 2026, UTC).** A stored fingerprint of each row's facts, set by a trigger to empty when the row changes, answers the comparison without opening a large value. The first run for every college filled 20,253 fingerprints and wrote 185 of 20,511 rows in 23 minutes; the next, for 22 new programs, wrote 22 in four minutes. The database kept one active session at each look.

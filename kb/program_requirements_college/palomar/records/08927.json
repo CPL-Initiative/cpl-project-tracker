@@ -1,0 +1,226 @@
+{
+ "college": "Palomar College",
+ "control_number": "08927",
+ "shape": "degree",
+ "title": "Auto Chassis and Drive Lines",
+ "award": "A.S. Degree",
+ "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 6,
+   "share": 0.333,
+   "missing": [
+    "AB50",
+    "AT160",
+    "AT170",
+    "WELD100"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 4,
+   "codes": [
+    "AT100",
+    "AT105",
+    "AT130",
+    "AT210"
+   ],
+   "flagged": [
+    "AT100",
+    "AT105",
+    "AT130",
+    "AT210"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Automotive Chassis and Drive Lines - Certificate Achievement (18 units or more)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify key components and functions of modern automotive transmissions and transaxles, and explain how gear ratios affect torque output.",
+    "Identify the components and operation of steering and suspension systems, and perform wheel alignments using the latest technological equipment.",
+    "Troubleshoot and repair the hydraulic, mechanical, and electronic functions of modern automotive brake systems, including power, drum, and disc brakes."
+   ],
+   "careers": [
+    "automotive industry"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Program Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "AT 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AT 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AT 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AT 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AT 135",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AT 210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "AT 160",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "AT 170",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "AB 50",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "WELD 100",
+    "why": "not printed in the entry"
+   }
+  ],
+  "notes": [
+   "The state's title is 'Auto Chassis and Drive Lines'. The entry prints the program as 'Automotive Chassis and Drive Lines - Certificate Achievement (18 units or more)'. A line lower on the page still names both awards under the state's title: 'Trade & Industry Department - Auto Chassis and Drive Lines - A.S. Degree Major/Cert. Achievement (18 units or more)'.",
+   "The catalog's list of programs and the entry's heading name the certificate alone, so this degree rests on that line. The entry prints no general education and no total for a degree."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_16",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33138/33354/33019",
+  "retrieved": "2026-12-29 16:08-16:22 PT",
+  "match_confidence": 60,
+  "match_why": "a close title, 'Automotive Chassis and Drive Lines - Certificate Achievement (18 units or more)', which names the certificate alone; a line lower on the page names the degree (A.S.) as well, under the state's title; 4 of the 11 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-16-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52639257898, 52642965300, 52646024547, 52646854765",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "fc4f3a38fa4f20592ad7acd699722663845b9df79a381371a8fb8aa242a0ba0b",
+  "parser_notes": [
+   "1 list, 6 course rows, entry 33019"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
+}
