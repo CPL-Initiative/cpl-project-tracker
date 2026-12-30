@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 847 (Dec 30, 15:47Z): ROUND 22'S 23 RECORDS ARE IN
+
+- **Loaded 15:41Z to 15:47Z, all 23** (Los Angeles City 6, San Diego Mesa 6, Chabot 1, Moorpark 3, Ventura 5, Taft 2; 23 inserted, 0 skipped), read live 15:47:11Z: 23 of 23, 20,696 records in all. They show on CPL Pathways after [#5878](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5878) and its display step (job `b5bdurav5`). Runs 52783052165, 52783253767, 52783463959, 52783675183, 52783868376, 52784091784.
+
 ## NEWEST STATE, 846 (Dec 30, 15:42Z): THE SIX TITLES ARE WRITTEN
 
 - **Six titles: written 15:41:50Z** (run 52782597323: 12 inserted, 0 skipped, 0 replaced; receipt `applied_2026-12-30T15-41-50Z.json`), read live 15:42:16Z: 12 rows, 6 titles, cohort `exhibits-another-look-s880@bot`. Told to Sam. The nightly fold moves the titles and takes the cards out of Another look: **look after the next site build** (about 07:40Z). Undo: `cer-decision-apply.yml` with `plan_dir=kb/cer_decisions_out/2026-12-30`, `mode=rollback`.
