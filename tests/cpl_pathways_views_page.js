@@ -9,9 +9,9 @@ const read = (f) => fs.readFileSync(f, "utf8");
 
 const COLLEGES = ["Cerritos College", "Norco College", "Santa Ana College", "El Camino College", "Foothill College"];
 const AWARDS = ["", "A.S. Degree", "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units", "Noncredit program", "Baccalaureate of Science (B.S.) Degree."];
-// [college, control number, title, award, confirmed, CPL here, could adopt, for consideration, courses]
+// [college, control number, title, award, 0, CPL here, could adopt, for consideration, courses]; each one's confidence is in BARS
 const ROWS = [
-  [0, "42158", "Apprenticeship: Field Ironworkers", 1, 1, 24, 3, 0, 24],   // a person drew this one whole, to a bachelor's
+  [0, "42158", "Apprenticeship: Field Ironworkers", 1, 0, 24, 3, 0, 24],   // a person drew this one whole, to a bachelor's
   [0, "41001", "Welding", 2, 0, 2, 5, 0, 7],
   [0, "41002", "Ironworker Safety", 3, 0],                                  // read from the catalog, not counted yet
   [1, "50001", "Management for Welding Shops", 1, 0, 20, 1, 0, 21],         // shares only the word Management with its college's bachelor's
@@ -24,14 +24,15 @@ const ROWS = [
   [3, "43002", "Medical Assisting", 2, 0, 1, 0, 0, 9],
   [4, "34001", "Dental Hygiene", 1, 0, 12, 0, 0, 20]                        // its bachelor's is no longer active
 ];
-const LIST = { at: "2026-12-27T14:00:00Z", n: ROWS.length, counted: 11, colleges: COLLEGES, awards: AWARDS, platforms: {}, rows: ROWS };
+const BARS = [100, 88, 90, 97, 100, 92, 100, 81, 100, 95, null, 100];
+const LIST = { at: "2026-12-27T14:00:00Z", n: ROWS.length, counted: 11, colleges: COLLEGES, awards: AWARDS, platforms: {}, rows: ROWS, bars: BARS };
 const BACHELORS = { programs: [
   { id: "t-auto", college: "Santa Ana College", program: "Automotive Technology", control: "46284", status: "Active" },
   { id: "t-cons", college: "Norco College", program: "Construction Management", control: "50009", status: "Active" },
   { id: "t-resp", college: "El Camino", program: "Respiratory Care", control: "43210", status: "Active" },   // the state's own spelling
   { id: "t-dent", college: "Foothill College", program: "Dental Hygiene", control: "34003", status: "Inactive" }
 ] };
-const TABLE = ROWS.map((r) => ({ college: COLLEGES[r[0]], control_number: r[1], program_title: r[2], award: AWARDS[r[3]], checked: !!r[4],
+const TABLE = ROWS.map((r) => ({ college: COLLEGES[r[0]], control_number: r[1], program_title: r[2], award: AWARDS[r[3]],
   counts: r.length > 5 ? { here: r[5], adopt: r[6], consider: r[7], courses: r[8] } : null })).sort((a, b) => (a.college + a.control_number < b.college + b.control_number ? -1 : 1));
 const to = (n) => ({ leads_to: [{ control_number: n }] });
 // A pathway as kb/_build_program_ladders.py files it: its stops, from the associate degree to the bachelor's.
@@ -78,7 +79,7 @@ const earns = (name, exhibit, type) => ({ credentials: [name], exhibits: [{ exhi
 function record(college, control, title, award, blocks, courses, o) {
   o = o || {};
   const n = Object.keys(courses).length, here = Object.values(courses).filter((c) => c.here).length;
-  return { college, control_number: control, program_title: title, award, catalog_year: "2026-2027", source_url: "https://catalog.example.edu/" + control, measure: o.measure || "units", checked: false, plo: null,
+  return { college, control_number: control, program_title: title, award, catalog_year: "2026-2027", source_url: "https://catalog.example.edu/" + control, measure: o.measure || "units", plo: null,
     record: { program: Object.assign({ outcomes: [], careers: [] }, o.program), blocks, course_outcomes: [] },
     display: { figure: { up_to: o.up || 0, measure: o.measure || "units", total: { min: o.total || null, max: o.total || null } }, counts: o.uncounted ? null : { courses: n, here, adopt: 0, consider: 0 },
       courses, checks: { confidence_bar: { value: 88 } }, map: { status: "none" }, gaps: [] } };

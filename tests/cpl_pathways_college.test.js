@@ -159,26 +159,35 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   check("⭐ (e) a college asked for by the state's spelling opens under the catalog's", p.title() === "El Camino College" && p.lead() === "2 programs. Credit counts in all of them.", [p.title(), p.lead()]);
   p.w.close();
 
-  // ── (f) signed in ──
+  // ── (f) the catalog check: the College view's, for anyone; a signed-in reviewer also sees the records that fail a check ──
+  const lowOne = (l) => { l.low = [[2, 62, [0]]]; l.flags = ["Few of its courses match."]; return l; };
   const PASS = { coverage: true, invented: true, arithmetic: "equal" }, bad = { coverage: false, invented: true, arithmetic: "equal" };
   const checks = { [CERR]: [{ control_number: "42158", checks: PASS, loaded_at: "2026-12-20T00:00:00Z" }, { control_number: "41001", checks: bad, loaded_at: "2026-12-20T00:00:00Z" }, { control_number: "41002", checks: PASS, loaded_at: "2026-12-20T00:00:00Z" }] };
-  p = await V.open({ hash: at(CERR), checks });
-  check("⭐ (f) signed out there is no record check on the page, and none is asked for", !/Record checks|confirmed|fail a check/i.test(txt(p.root)) && !p.asked.some((a) => /select=control_number,checks/.test(a.url)));
+  p = await V.open({ hash: at(CERR), checks, list: lowOne });
+  check("⭐ (f) a student sees no catalog check on the page, and none is asked for (Sam, 2026-12-30)", !/Catalog check|low confidence|confirmed|fail a check/i.test(txt(p.root)) && !p.asked.some((a) => /select=control_number,checks/.test(a.url)));
+  await p.press("College");
+  check("⭐ (f) a college sees it with no sign-in, last on the page: its programs with low confidence, and none that a reviewer alone sees",
+    [...p.root.querySelectorAll(".cplpc > .cplpf-box")].filter(p.shown).pop() === p.part("Catalog check") && txt(p.figure("program with low confidence")) === "1" && !/fail a check/.test(txt(p.root)), txt(p.root).slice(-300));
+  p.figure("program with low confidence").click(); await p.settle();
+  check("⭐ (f) and the figure opens them", p.at() === at(CERR, "/programs/low") && p.rows().join() === "Ironworker Safety", [p.at(), p.rows()]);
   p.w.close();
-  p = await V.open({ hash: at(CERR), checks, reviewer: true });
-  const rev = p.part("Record checks, for signed-in reviewers"), last = [...p.root.querySelectorAll(".cplpc > .cplpf-box")].filter(p.shown).pop();
-  check("⭐ (f) signed in they stand last, below the public part", rev && rev === last && txt(p.figure("records a person confirmed")) === "1" && txt(p.figure("records that fail a check")) === "1", rev && txt(rev));
+  p = await V.open({ hash: at(CERR), checks, reviewer: true, list: lowOne });
+  check("⭐ (f) a signed-in reviewer in the student's view sees the student's page", !/Catalog check/.test(txt(p.root)));
+  await p.press("College");
+  const rev = p.part("Catalog check"), last = [...p.root.querySelectorAll(".cplpc > .cplpf-box")].filter(p.shown).pop();
+  check("⭐ (f) signed in they stand last, below the public part", rev && rev === last && txt(p.figure("program with low confidence")) === "1" && txt(p.figure("records that fail a check")) === "1", rev && txt(rev));
   check("(f) with the line on the college's program data", /disagrees with the state's course list/.test(txt(rev.querySelector(".cplpw-colstat"))), txt(rev.querySelector(".cplpw-colstat")));
-  for (const [label, to, title] of [["records a person confirmed", "/programs/conf", "Apprenticeship: Field Ironworkers"], ["records that fail a check", "/programs/fail", "Welding"]]) {
+  for (const [label, to, title] of [["program with low confidence", "/programs/low", "Ironworker Safety"], ["records that fail a check", "/programs/fail", "Welding"]]) {
     p.figure(label).click(); await p.settle();
     check("⭐ (f) " + label + ": the figure opens them", p.at() === at(CERR, to) && p.rows().join() === title, [p.at(), p.rows()]);
     await p.back();
   }
   p.who.current = null; p.w.dispatchEvent(new p.w.CustomEvent("cpl-session-changed")); await p.settle();
-  check("⭐ (f) signing out takes them away", !p.part("Record checks, for signed-in reviewers") && !/Record checks/.test(txt(p.root)));
+  check("⭐ (f) signing out takes the reviewer's figure away", !/fail a check/.test(txt(p.root)));
   p.w.close();
   p = await V.open({ hash: at(CERR), checks: "down", reviewer: true });
-  check("(f) checks that could not be read say so, and count nothing", txt(p.figure("records that fail a check")) === "TBA" && /The program data did not load\. Reload to try again\./.test(txt(p.part("Record checks, for signed-in reviewers"))), txt(p.part("Record checks, for signed-in reviewers")));
+  await p.press("College");
+  check("(f) checks that could not be read say so, and count nothing", txt(p.figure("records that fail a check")) === "TBA" && /The program data did not load\. Reload to try again\./.test(txt(p.part("Catalog check"))), txt(p.part("Catalog check")));
   p.w.close();
 
   // ── (g) late, failed, empty ──

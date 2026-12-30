@@ -22,7 +22,7 @@ def check(name, ok, why=""):
 
 
 TABLE = [{"college": c, "control_number": "%05d" % n, "program_title": 'Welding "A", %s' % n, "award": "A.S. Degree" if n % 2 else None,
-          "checked": n == 7, "counts": {"here": 1, "adopt": 2, "courses": 9, "consider": 3} if n % 5 else None}
+          "bar": 40 + n % 60 if n % 7 else None, "counts": {"here": 1, "adopt": 2, "courses": 9, "consider": 3} if n % 5 else None}
          for c in ("Alpha College", "Beta, College", 'Gamma "G" College') for n in range(1, 501)]
 
 
@@ -56,14 +56,15 @@ for name, bad in (("short of the table's own count", table(TABLE[:499], 1500)), 
         check("⭐ a read %s publishes nothing" % name, True)
 
 p = b.pack(TABLE, [{"college": "Alpha College", "catalog_platform": "Acalog"}], "2026-12-27T14:00:00Z")
-back = [{"college": p["colleges"][r[0]], "control_number": r[1], "program_title": r[2], "award": p["awards"][r[3]] or None, "checked": bool(r[4]),
-         "counts": dict(zip(b.COUNTS, r[5:])) or None} for r in p["rows"]]
-check("⭐ the file gives back every row as the table held it", back == TABLE)
+back = [{"college": p["colleges"][r[0]], "control_number": r[1], "program_title": r[2], "award": p["awards"][r[3]] or None, "bar": p["bars"][i],
+         "counts": dict(zip(b.COUNTS, r[5:])) or None} for i, r in enumerate(p["rows"])]
+check("⭐ the file gives back every row as the table held it, each with its confidence", back == TABLE)
+check("⭐ no row says a person confirmed it (Sam, 2026-12-30), and the read never asks", all(r[4] == 0 for r in p["rows"]) and "checked" not in b.SELECT)
 check("a program with no counts says so, and is never shown as zero", p["counted"] == 1200 and [len(r) for r in p["rows"][:5]] == [9, 9, 9, 9, 5], p["counted"])
 
 # What no row can say, marked once at the publish (Sam, 2026-11-28), so no page holds a rule of its own.
 SF, thin, field = "City College of San Francisco", {"code": "low_course_match", "words": "Few of its courses  match."}, {"code": "low_confidence", "words": "Low confidence."}
-row = lambda n, t, **more: dict({"college": SF, "control_number": n, "program_title": t, "award": "Certificate", "checked": False, "counts": {"here": 0, "adopt": 1, "consider": 0, "courses": 4}}, **more)
+row = lambda n, t, **more: dict({"college": SF, "control_number": n, "program_title": t, "award": "Certificate", "counts": {"here": 0, "adopt": 1, "consider": 0, "courses": 4}}, **more)
 lost = lambda n, t, bar=20, award="A.A. Degree": {"college": SF, "control_number": n, "program_title": t, "award": award, "bar": bar, "words": "Not in the current catalog."}
 SEEN = [row("31602", "CCSF High School Diploma", bar=100, flags=[]), row("45768", "Cal-GETC: California General Education Transfer Curriculum", bar=60, flags=[thin]),
         row("45900", "Welding", bar=b.LOW_UNDER - 1, flags=[field, thin]), row("45901", "Baking", bar=b.LOW_UNDER, flags=[thin]), row("45902", "Drafting", bar=5, flags=None), row("45903", "Not scored yet")]

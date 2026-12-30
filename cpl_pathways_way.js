@@ -669,7 +669,7 @@
     now.sheet = el("div", "cplpy-sheet", [now.have, now.path, now.split]);
     box.appendChild(now.sheet);
     paintMain(); paintSide(); paintHave();
-    var checks = k.rec && k.reviewer ? review(k) : null;
+    var checks = k.rec && !k.student ? review(k) : null;
     if (checks) box.appendChild(checks);
     var bar = el("div", "cplpw-gbar-host");
     box.appendChild(bar);
@@ -1001,16 +1001,16 @@
     var x = spare(k), h = k.hand.stops.associate || {}, on = blocksOf(k.rec).filter(function (b) { return b.group; })[0];
     now.geNote.textContent = (h.ge || "") + (x ? " The " + (on ? laneWords(on.lanes)[laneOf(k.rec, on.group, on.lanes)] + " option" : "degree") + " also takes " + amount(x, null, "elective units") + " to reach " + k.hand.total + "." : "");
   }
-  /* A record the list marks low says so here too, its bar and what its checks found, as its row in a search does (Sam,
-     2026-11-28 and 2026-12-28). */
+  /* A record the list marks low says so here too (Sam, 2026-11-28 and 2026-12-28): its bar, and what its checks found is
+     the college's to read, never the student's (Sam, 2026-12-30). */
   function lowLine(k) {
-    var low = k.rec.low, says = low ? low.says.join(" ") : "";
-    return low ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(low.bar), says ? ". " + says : "."]) : null;
+    return k.rec.low ? el("p", "cplpf-quiet cplpy-low", [k.P.confidence(k.rec.low.bar), ". "].concat(k.student ? "Still being matched with the catalog." : [checkWord(), "."])) : null;
   }
+  function checkWord() { return F.word("Catalog check", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }); }
   function source(k) {
     var rec = k.rec, c = (rec.display && rec.display.checks) || {}, bar = c.confidence_bar && typeof c.confidence_bar.value === "number" ? c.confidence_bar.value : null, year = (rec.catalog_year ? rec.catalog_year.replace("-", "–") + " " : "") + "catalog";
     return el("p", "cplpf-quiet cplpy-source", ["From the ", /^https:\/\//.test(rec.source_url || "") ? out(rec.source_url, year) : year, ", control number " + rec.control_number + ". ",
-      el("span", "cplpw-rstatus", c.checked ? "Checked record" : bar != null && !rec.low ? "Confidence " + bar + " of 100" : ""), c.checked || bar != null && !rec.low ? ". " : "", "Confirm your plan with a counselor."]);
+      el("span", "cplpw-rstatus", bar != null && !rec.low ? "Confidence " + bar + " of 100" : ""), bar != null && !rec.low ? ". " : "", "Confirm your plan with a counselor."]);
   }
   function fold(words, body, open, toggled) {
     var d = el("details", "cplpy-fold", [el("summary", null, words), body]);
@@ -1077,8 +1077,7 @@
     who = opens(F.word("CPL coordinator", function () { contact(k, who, "coordinator"); }));
     add(h3("The record"), quiet(!p.counted ? "Credit not counted yet." : (p.here >= p.courses ? (p.courses === 1 ? "The one course" : "All " + p.courses + (p.level === "associate" ? " major" : "") + " courses") : p.here ? p.here + " of " + p.courses + " courses" : "None of the " + p.courses + " courses")
       + (p.here === 1 || p.courses === 1 ? " has" : " have") + " credit in MAP."),
-      words([k.reviewer ? F.word("Record checks", function () { var h = now.box.querySelector(".cplpy-review h3"); if (h) { h.focus(); if (h.scrollIntoView) h.scrollIntoView({ block: "start" }); } }) : null,
-        mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
+      words([checkWord(), mapWord(rec), who, k.ask ? k.ask() : null, printWord()]));
   }
   function mapWord(rec) {
     var m = rec.display.map || {};
@@ -1218,11 +1217,12 @@
     paintHave();
   }
 
-  /* ── The record checks, for a signed-in reviewer, below the public part ── */
+  /* ── The catalog check, for the college, below the page's own part (Sam, 2026-12-30). Our own list of what a college
+     has still to confirm shows to a signed-in reviewer alone. ── */
   function review(k) {
-    var h = el("h3", "cplpf-h2", "Record checks, for signed-in reviewers"), sec = el("section", "cplpf-box cplpy-review", [h, k.P.checks(k.rec)]);
+    var h = el("h3", "cplpf-h2", "Catalog check"), sec = el("section", "cplpf-box cplpy-review", [h, k.P.checks(k.rec, k.reviewer)]);
     h.tabIndex = -1;
-    if (k.entry && k.hand) {
+    if (k.reviewer && k.entry && k.hand) {
       var to = facts2(k.entry, "confirm");
       if (to.firstChild) { sec.appendChild(el("h4", "cplpf-h3", "To confirm with the college")); sec.appendChild(to); }
     }

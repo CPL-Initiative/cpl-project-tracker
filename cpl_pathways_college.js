@@ -41,11 +41,11 @@
   function R() { return window.CPL_PATHWAYS_SEARCH.rows; }
 
   function figures(rows) {
-    var f = { all: rows.length, here: 0, adopt: 0, checked: 0, uncounted: 0 };
+    var f = { all: rows.length, here: 0, adopt: 0, low: 0, uncounted: 0 };
     rows.forEach(function (r) {
       if (r.here > 0) f.here++;
       if (r.adopt > 0) f.adopt++;
-      if (r.checked) f.checked++;
+      if (r.low) f.low++;
       if (r.here == null) f.uncounted++;
     });
     return f;
@@ -143,15 +143,18 @@
     K.fill(V.patterns, [head, quiet("Courses CSU or UC accepts for transfer"), ul]);
   }
 
-  /* ── The record checks, for a signed-in reviewer, below the public part ── */
-  function paintReview(ctx, rows, f) {
-    var F = kit(), K = R(), at = ctx.college, mine = {}, line = F.el("p", "cplpw-colstat"), fig = F.el("span", "cplpf-wait", "Reading"), fails;
-    if (!ctx.review) { K.fill(V.review, []); return; }
+  /* ── The catalog check, in the College view, at the foot (Sam, 2026-12-30: the college's to read, never the student's).
+     A signed-in reviewer also sees the records that fail a check. ── */
+  function paintReview(ctx, rows, f, college) {
+    var F = kit(), K = R(), at = ctx.college, mine = {}, line = F.el("p", "cplpw-colstat"), fig = F.el("span", "cplpf-wait", "Reading"), fails, low;
+    if (!college || !ctx.review && !f.low) { K.fill(V.review, []); return; }
     function figure(n, to) { var b = F.word(K.num(n), go(to)); b.className += " cplpf-fig"; return b; }
+    low = F.card([figure(f.low, { f: "low" }), F.el("p", null, f.low === 1 ? "program with low confidence" : "programs with low confidence")]);
+    if (!ctx.review) { K.fill(V.review, [K.heading("Catalog check"), F.el("ul", "cplpf-three", [low])]); return; }
     line.setAttribute("role", "status");
     line.textContent = "Reading the program data…";
     fails = F.card([fig, F.el("p", null, "records that fail a check")]);
-    K.fill(V.review, [K.heading("Record checks, for signed-in reviewers"), F.el("ul", "cplpf-three", [F.card([figure(f.checked, { f: "conf" }), F.el("p", null, "records a person confirmed")]), fails]), line]);
+    K.fill(V.review, [K.heading("Catalog check"), F.el("ul", "cplpf-three", [low, fails]), line]);
     rows.forEach(function (r) { mine[r.control] = true; });
     ctx.review.read().then(function (got) {
       if (!line.isConnected || now.college !== at) return;
@@ -187,8 +190,8 @@
     if (V.besideKey !== key) { V.besideKey = key; paintPatterns(ctx, patterns); K.fill(V.gone, [ctx.failed ? null : K.gone(absent, false)]); }
     var fold = college ? ctx.mine() : null;
     if (V.mine.firstChild !== fold || !fold !== V.mine.hidden) K.fill(V.mine, [fold]);
-    key = JSON.stringify([at, !!ctx.review && !wait, f.checked]);
-    if (V.reviewKey !== key) { V.reviewKey = key; if (wait) K.fill(V.review, []); else paintReview(ctx, rows, f); }
+    key = JSON.stringify([at, !!ctx.review, college && !wait, f.low]);
+    if (V.reviewKey !== key) { V.reviewKey = key; paintReview(ctx, rows, f, college && !wait); }
     if (!set && !ctx.creditFailed()) ctx.loadCredentials().then(function () { if (F.onScreen(V.page) && now.credentials(now.college)) now.again(); });
     F.set({ shape: "small", trail: ctx.trail, title: at, lead: lead(ctx, f, college), views: true, ask: true, tools: ctx.tools });
     return V.page;
