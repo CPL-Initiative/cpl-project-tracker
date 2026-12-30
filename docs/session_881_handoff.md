@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 745 (Dec 30, 08:23Z)
+
+- **#5848 merged 08:22:58Z.** Its loads run (job `bb9qogtxa`: Sequoias 7, Feather River 6, MiraCosta 2, Foothill's reread, one display step).
+- **The loader's fix is on `origin/main` with #5848 in it:** worktree `paths`, branch `claude/loader-own-section-s880`, local commit `ea7517397e`, not pushed. Round 18's helper `aced2d20c7c3a3a65` was asked at 08:24Z to place MiraCosta 15183 and Hartnell 31590 in `records/`, make the small batch (`_held_3`), move the two pinned tests, and open one draft pull request; then: read it, ready, COBIx (high-risk path), load, display.
+- **A fifth helper runs for this small job;** the others: rounds 19, 20, 21 and Sierra's count.
+
 ## NEWEST STATE, 744 (Dec 30, 08:22Z)
 
 - **Checkpoint 19 (#5849) merged 08:17Z;** its two memory rows are filed as proposed (`p-paged-read-pays-its-count-every-page-s880`, `p-new-answer-batch-named-before-it-counts-s880`).
