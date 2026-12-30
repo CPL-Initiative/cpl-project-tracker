@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 747 (Dec 30, 08:41Z)
+
+- **#5851** (worktree `elumen2`, branch `claude/two-small-lines-s880`, head `c65b9ff3b9b04b81052a61fe8c0bcc2f1c3d9bcb`): the program search receipt's `applied` and its read of 08:34:34Z (all as expected), and `("count", "coci_program_courses", "")` in the recount's `plan()` with a check that compares the plan with a run. High-risk path (`kb/migrations/`), so COBIx; ready, the Ready line goes out when `test` is green. Nothing runs from it.
+- **#5850:** its 37 test files pass here; ready since 08:33:48Z (block 746 says 08:36Z, wrong). Its display job is `blrqy33aj`.
+
 ## NEWEST STATE, 746 (Dec 30, 08:33Z)
 
 - **Round 18's 15 records and Foothill 06103 are loaded** (08:23Z to 08:27Z). **19,015 of 20,282 active programs hold a record.** The display step (run 52711812222) refused: last night's site build moved the exhibits after #5848 built `cpl_pathways_roep_data.js` (*the committed records build aeb7fb1fb5ec and the page carries 57b552bb9436*). So the 15 have no figure yet.
