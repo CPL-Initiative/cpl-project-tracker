@@ -1,7 +1,7 @@
 window.CPL_PATHWAYS_ROEP = {
  "_generated_by": "kb/_build_roep_display.py",
  "_note": "Each harvested program's catalog record and its display facts: CPL in three kinds per course, the up-to figure, the gaps and the map's status. The same facts sit in program_requirement_records.display, where Sierra reads them; both carry this build stamp. Do not edit; rerun the builder.",
- "build": "524e4b9c500d",
+ "build": "2a4760c12b51",
  "built": "2026-11-13",
  "inputs": {
   "records": 20686,
@@ -287,7 +287,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -877,7 +877,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -2395,7 +2395,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -3311,7 +3311,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -4406,7 +4406,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -5367,7 +5367,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -6328,7 +6328,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -7944,7 +7944,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -8105,7 +8105,7 @@ window.CPL_PATHWAYS_ROEP = {
     "counts": {
      "courses": 10,
      "here": 1,
-     "adopt": 6,
+     "adopt": 9,
      "consider": 0
     },
     "courses": {
@@ -8227,11 +8227,123 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "ECON C2002": {
       "title": null,
-      "identity": null
+      "identity": {
+       "kind": "CCN",
+       "id": "ECON C2002",
+       "title": "Principles of Macroeconomics"
+      },
+      "ids": [
+       {
+        "kind": "CCN",
+        "id": "ECON C2002",
+        "title": "Principles of Macroeconomics"
+       },
+       {
+        "kind": "C-ID",
+        "id": "ECON 202",
+        "title": "Principles of Macroeconomics"
+       }
+      ],
+      "adopt": {
+       "credentials_n": 3,
+       "colleges_n": 14,
+       "credentials": [
+        {
+         "credential": "AP Macroeconomics",
+         "colleges": [
+          "Chaffey College",
+          "Coastline Community College",
+          "Glendale Community College",
+          "Los Angeles Pierce College",
+          "Merced College",
+          "Moreno Valley College",
+          "Mt. San Jacinto College",
+          "Napa Valley College",
+          "Norco College",
+          "Riverside City College",
+          "Saddleback College",
+          "San Jose City College",
+          "Santa Ana College",
+          "Woodland Community College"
+         ]
+        },
+        {
+         "credential": "CLEP Principles of Macroeconomics",
+         "colleges": [
+          "Coastline Community College",
+          "Moreno Valley College",
+          "Norco College",
+          "Riverside City College"
+         ]
+        },
+        {
+         "credential": "IB Economics HL",
+         "colleges": [
+          "Los Angeles Pierce College"
+         ]
+        }
+       ]
+      }
      },
      "ECON C2001": {
       "title": null,
-      "identity": null
+      "identity": {
+       "kind": "CCN",
+       "id": "ECON C2001",
+       "title": "Principles of Microeconomics"
+      },
+      "ids": [
+       {
+        "kind": "CCN",
+        "id": "ECON C2001",
+        "title": "Principles of Microeconomics"
+       },
+       {
+        "kind": "C-ID",
+        "id": "ECON 201",
+        "title": "Principles of Microeconomics"
+       }
+      ],
+      "adopt": {
+       "credentials_n": 3,
+       "colleges_n": 14,
+       "credentials": [
+        {
+         "credential": "AP Microeconomics",
+         "colleges": [
+          "Chaffey College",
+          "Coastline Community College",
+          "Glendale Community College",
+          "Los Angeles Pierce College",
+          "Merced College",
+          "Moreno Valley College",
+          "Mt. San Jacinto College",
+          "Napa Valley College",
+          "Norco College",
+          "Riverside City College",
+          "Saddleback College",
+          "San Jose City College",
+          "Santa Ana College",
+          "Woodland Community College"
+         ]
+        },
+        {
+         "credential": "CLEP Principles of Microeconomics",
+         "colleges": [
+          "Coastline Community College",
+          "Moreno Valley College",
+          "Norco College",
+          "Riverside City College"
+         ]
+        },
+        {
+         "credential": "IB Economics HL",
+         "colleges": [
+          "Los Angeles Pierce College"
+         ]
+        }
+       ]
+      }
      },
      "BUSE 115": {
       "title": "Statistics for Business",
@@ -8292,7 +8404,65 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "STAT C1000": {
       "title": "Introduction to Statistics",
-      "identity": null
+      "identity": {
+       "kind": "CCN",
+       "id": "STAT C1000",
+       "title": "Introduction to Statistics"
+      },
+      "ids": [
+       {
+        "kind": "CCN",
+        "id": "STAT C1000",
+        "title": "Introduction to Statistics"
+       },
+       {
+        "kind": "C-ID",
+        "id": "MATH 110",
+        "title": "Introduction to Statistics"
+       }
+      ],
+      "adopt": {
+       "credentials_n": 5,
+       "colleges_n": 10,
+       "credentials": [
+        {
+         "credential": "AP Statistics",
+         "colleges": [
+          "Chaffey College",
+          "Coastline Community College",
+          "Glendale Community College",
+          "Los Angeles Pierce College",
+          "Madera College",
+          "Mt. San Jacinto College",
+          "Santa Ana College"
+         ]
+        },
+        {
+         "credential": "Business Statistics",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Elementary Statistics",
+         "colleges": [
+          "Modesto Junior College"
+         ]
+        },
+        {
+         "credential": "Elementary Statistics with Applications for Health Care Professionals",
+         "colleges": [
+          "Ventura College"
+         ]
+        },
+        {
+         "credential": "Introduction to Statistics",
+         "colleges": [
+          "Copper Mountain College"
+         ]
+        }
+       ]
+      }
      },
      "MATH 121": {
       "title": "Basic Techniques of Applied Calculus I",
@@ -8491,7 +8661,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -9936,7 +10106,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -11211,7 +11381,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -11949,7 +12119,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -12319,7 +12489,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -12659,7 +12829,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -14599,7 +14769,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -14967,7 +15137,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -15762,7 +15932,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -17582,7 +17752,7 @@ window.CPL_PATHWAYS_ROEP = {
       }
      ]
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -18433,7 +18603,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -19507,7 +19677,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -20374,7 +20544,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   },
@@ -20559,7 +20729,7 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "flags": []
     },
-    "build": "524e4b9c500d",
+    "build": "2a4760c12b51",
     "built": "2026-11-13"
    }
   }
