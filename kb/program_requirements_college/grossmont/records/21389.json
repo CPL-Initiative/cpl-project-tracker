@@ -24,47 +24,52 @@
    "pass": false
   },
   "invented": {
-   "count": 21,
+   "count": 14,
    "codes": [
     "CVTE100",
     "CVTE101",
     "CVTE102",
     "CVTE103",
     "CVTE109",
-    "CVTE110",
     "CVTE111",
     "CVTE113",
     "CVTE114",
-    "CVTE115",
     "CVTE116",
-    "CVTE117",
     "CVTE130",
     "CVTE220",
-    "CVTE221",
     "CVTE222",
-    "CVTE223",
     "CVTE250",
-    "CVTE251",
-    "CVTE252",
-    "CVTE253"
+    "CVTE252"
    ],
-   "flagged": [],
-   "pass": false
+   "flagged": [
+    "CVTE100",
+    "CVTE101",
+    "CVTE102",
+    "CVTE103",
+    "CVTE109",
+    "CVTE111",
+    "CVTE113",
+    "CVTE114",
+    "CVTE116",
+    "CVTE130",
+    "CVTE220",
+    "CVTE222",
+    "CVTE250",
+    "CVTE252"
+   ],
+   "pass": true
   },
   "arithmetic": {
    "pass": false,
-   "status": "unequal",
+   "status": "incomplete",
    "computed": [
-    105.0,
-    105.0
+    47.0,
+    47.0
    ],
-   "stated": [
-    29.0,
-    29.0
-   ],
-   "against": "program",
+   "stated": null,
+   "against": null,
    "why": [
-    "the blocks sum to 105.0-105.0; the catalog states 29.0-29.0"
+    "the record names no total"
    ]
   },
   "repeated": {
@@ -96,8 +101,8 @@
    "section_heading": "Cardiovascular Technology Associate in Science",
    "measure": "units",
    "total_units": {
-    "min": 29,
-    "max": 29
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -127,13 +132,13 @@
   },
   "blocks": [
    {
-    "name": "All students complete the following core courses in the first year of the program:",
+    "name": "Core Curriculum",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 18,
+     "max": 18
     },
     "courses": [
      {
@@ -141,60 +146,60 @@
       "units": 2,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-101",
       "units": 4,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-102",
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-103",
       "units": 2,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-111",
       "units": 4,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-113",
       "units": 1,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-114",
       "units": 2,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      }
     ]
    },
    {
-    "name": "Program Learning Outcomes",
+    "name": "Invasive Area of Emphasis",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 29,
+     "max": 29
     },
     "courses": [
      {
@@ -202,171 +207,49 @@
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-116",
       "units": 4,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-130",
       "units": 2,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-220",
       "units": 5,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-222",
       "units": 5,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-250",
       "units": 5,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "CVTE-252",
       "units": 5,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Program Learning Outcomes",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CVTE-110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-115",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-130",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-220",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-221",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-250",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-251",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Program Learning Outcomes",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CVTE-110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-117",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-130",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-220",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-223",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-250",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-253",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      }
     ]
    }
@@ -375,7 +258,7 @@
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
+ "extracted_run": "20261230",
  "catalog_year": "2026-2027",
  "hand_filed": {
   "batch": "hand_filed_20261214_rounds",
@@ -387,9 +270,9 @@
   "match_why": "one title contains the other (Cardiovascular Technology: Invasive vs Cardiovascular Technology)",
   "machine_bar": 0,
   "flags": [
-   "units_dont_add_up",
    "no_state_course_list",
-   "course_added"
+   "course_added",
+   "close_match_verify"
   ],
   "parser_issues": [],
   "handoff": {
@@ -402,6 +285,9 @@
   },
   "staged_sha256": "cf5ff1719d8a296e337fa5b2b4eef444c02aa84f7de87f9d96ef74f85b27a5f1",
   "closed_list": "none: the state Program Course File lists no course for this program",
-  "why_below_80": "units check is unequal"
+  "why_below_80": "the page prints one associate degree with this area and names no certificate",
+  "filed_changes": [
+   "December 30, 2026: the record held the core and all three areas of emphasis as required, 105 units of courses. The page asks for the core and one area, so it holds the core and the area its title names, Invasive Area of Emphasis."
+  ]
  }
 }
