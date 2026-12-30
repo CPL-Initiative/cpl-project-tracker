@@ -94,6 +94,25 @@ check(fx.mid("Cerritos College", "IWAP 41.09", "CCC1") == "WELD M10CA", "identit
 check(fx.mid("Cerritos College", "IWAP 40.63") == "INDT M1149", "identity: by college and code where no control number is given")
 check(fx.ids("Cerritos College", "STAT C1000", "CCC2") == ["STAT C1000", "MATH 110"],
       "identity: a course under a CCN id and a C-ID holds both, CCN first")
+# A common course number names one course at every college, so the number itself finds its card where the course list
+# holds no row for the college (San Diego Mesa's STAT C1000 had no card and no Adopt chip, S880).
+check(fx.ids("San Diego Mesa College", "STAT C1000") == ["STAT C1000", "MATH 110"],
+      "identity: a printed common course number finds its card at a college whose list lacks it")
+check(fx.ids("San Diego Mesa College", "STAT-C1000", "CCC999") == ["STAT C1000", "MATH 110"],
+      "identity: with a hyphen, and with a control number no card holds, it is the same number")
+check(fx.ids("San Diego Mesa College", "MATH 110") == [],
+      "identity: a college's own MATH 110 is never read as the C-ID of that name")
+check(fx.ids("San Diego Mesa College", "STAT C1000H") == [], "identity: an honors number counts only where it has a card")
+half = b.Identity({"colleges": ["A College", "B College"], "members": {
+    "COMM C1000": [{"c": 0, "n": "COMM C1000", "cn": "CCC6"}, {"c": 1, "n": "SPCH 1", "cn": "CCC7"}],
+    "COMM 110": [{"c": 1, "n": "SPCH 1", "cn": "CCC7"}],
+    "SPCH M1001": [{"c": 0, "n": "STAT C1000", "cn": "CCC8"}]}},
+    [["COMM C1000", "Introduction to Public Speaking", "COMM", "CCN-ID", None],
+     ["COMM 110", "Public Speaking", "COMM", "C-ID", 3], ["SPCH M1001", "Voice", "SPCH", "Course", 3],
+     ["STAT C1000", "Introduction to Statistics", "STAT", "CCN-ID", None]], minted={})
+check(half.ids("C College", "COMM C1000") == ["COMM C1000"],
+      "identity: a C-ID that half of the number's members hold is not read as its own")
+check(half.ids("A College", "STAT C1000") == ["SPCH M1001"], "identity: the college's own row still comes first")
 r = fx.ref("STAT C1000", fx.ids("Cerritos College", "STAT C1000", "CCC2"))
 check(r and r["kind"] == "CCN" and r["cid"] == "MATH 110", "identity: a CCN id carries the C-ID beside it (got %s)" % r)
 r = fx.ref("MATH 110")

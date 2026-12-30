@@ -92,7 +92,7 @@ import os
 import re
 import subprocess
 import sys
-from collections import OrderedDict, defaultdict
+from collections import Counter, OrderedDict, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -214,15 +214,34 @@ class Identity:
                 if m.get("cn"):
                     self.by_control[str(m["cn"])].add(mid)
                 self.by_code[(norm_college(cols[m["c"]]), ck(m["n"]))].add(mid)
+        self.common = self._common_numbers()
+
+    def _common_numbers(self) -> dict[str, list[str]]:
+        """A common course number's key to its ids: the number itself, then the C-ID that more than half of its own
+        members also hold. The number names one course at every college, so a catalog that prints it needs no row in
+        the course list: San Diego Mesa's 'STAT C1000' reached no card while 109 colleges' did (S880)."""
+        held: dict[str, Counter] = defaultdict(Counter)
+        size: Counter = Counter()
+        for ids in list(self.by_control.values()):
+            for i in ids:
+                size[i] += 1
+                held[i].update(j for j in ids if (self.live.get(j) or {}).get("kind") == "C-ID")
+        out = {}
+        for i, live in self.live.items():
+            if live.get("kind") == "CCN-ID":
+                out[ck(i)] = [i] + [j for j, n in held[i].most_common(1) if 2 * n > size[i]]
+        return out
 
     def _order(self, ids) -> list[str]:
         return sorted(ids, key=lambda i: (self.KIND_ORDER.get((self.live.get(i) or {}).get("kind"), 9), i))
 
     def ids(self, college: str, code: str, control: str | None = None) -> list[str]:
-        """Every id the course holds, strongest first."""
+        """Every id the course holds, strongest first: by its control number, by the college's own code, and a
+        common course number by itself (_common_numbers)."""
         if control and control in self.by_control:
             return self._order(self.by_control[control])
-        return self._order(self.by_code.get((norm_college(college), ck(code))) or ())
+        own = self.by_code.get((norm_college(college), ck(code)))
+        return self._order(own) if own else list(self.common.get(ck(code)) or ())
 
     def mid(self, college: str, code: str, control: str | None = None) -> str | None:
         ids = self.ids(college, code, control)
