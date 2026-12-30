@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 723 (Dec 30, 06:11Z)
+
+- **#5842 merged at 06:10:49Z;** the background job (`bnncy11hj`) starts the three rereads after 06:20Z, then a display step.
+- **#5835 conflicts again** (the page file; head `1383259f35`): its helper was told to join the newest `main` once more, push once and report; then I mark it ready and bring it to COBIx **at once**, before any other change of mine to the page file merges.
+- No recount has run since #5840: the next one comes after the rereads (baseline in block 717).
+
 ## NEWEST STATE, 722 (Dec 30, 05:52Z)
 
 - **#5842 (15 noncredit programs in hours) is open, ready and cleared by COBIx** (05:51Z: *No blockers on 7b55974c1170563de309d6f61daca4376eb7bd81*); it merges when its tests are green. A background job (`bnncy11hj`, `$S/door/nch_after.sh`) then runs the three rereads one at a time and one display step, nothing between 06:08Z and 06:20Z. **After it:** a live count (noncredit programs with a total in units: 23 before, 8 expected) and one line to Sam.
