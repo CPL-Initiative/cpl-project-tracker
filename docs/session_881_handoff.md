@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 641 (Dec 30, 01:03Z)
+
+- **The three indexes work.** On the private PostgreSQL 16 with 12,418 live exhibits and the function's own text (`bash $S/search/pg.sh`; `setup.sql`, `idx.sql`, `ask.sql`, `before.txt`, `after.txt` beside it): 30 questions of 1 to 15 words, all colleges and one college. **Same rows in the same order in 30 of 30; the slowest 3,822 ms before, 34 ms after; all 30 together 36.5 s before, 0.19 s after.** The three take 0.8 s to build and 1.6 MB.
+- **Next (task 62):** `kb/migrations/2026-12-30_s880_exhibit_search_indexes.sql` (the three lines of `idx.sql`, in the runner's form), its undo (`drop index if exists`), a test that the function's expressions and the indexes' stay the same, the pull request (high-risk), COBIx, the `.apply` pull request, one live timing, one question to Sierra. Then `search_college_programs` (11,944 letters) and `search_college_offerings`: their texts are in `$S/search/defs.json`.
+- **#5818 (lists) is ready:** the 11 other list tests pass too. It merges by itself on green.
+
 ## NEWEST STATE, 640 (Dec 30, 01:01Z)
 
 **Why Sierra's exhibit search takes 5 seconds, found.** `public.search_exhibits_by_topic_v2(text[],text,integer,numeric,real)` counts, for each search word, how many of the 12,421 exhibits hold it, and works out the searchable form of every title and discipline again each time: no index of `chatbox_exhibits` fits its expressions. Six words took 2.5 s on the quiet larger database (01:04Z); a dozen pass the 5-second limit.
