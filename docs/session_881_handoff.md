@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 642 (Dec 30, 01:05Z)
+
+- **The exhibit search's indexes are [#5822](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5822)** (head `46e2d6cc6c4101b739d903e387f4b278a74b6f6e`, worktree `ladders`, high-risk, ready). The migration file itself, run twice and undone on the private database (`bash $S/search/pg2.sh`), gives the same rows in 30 of 30 questions; the runner's rehearsal accepts it. A job of mine posts *Ready for COBIx review* when `test` is green. **After COBIx's No blockers and the merge:** the `.apply` pull request (`file=kb/migrations/2026-12-30_s880_exhibit_search_indexes.sql`, `name=s880_exhibit_search_indexes`), then `explain (analyze)` of the six-word call (2.5 s at 01:04Z), one question to Sierra, one line to Sam.
+- **Then** `search_college_programs` (8 of 40 cut) and `search_college_offerings` (7 of 40), texts in `$S/search/defs.json`.
+
 ## NEWEST STATE, 641 (Dec 30, 01:03Z)
 
 - **The three indexes work.** On the private PostgreSQL 16 with 12,418 live exhibits and the function's own text (`bash $S/search/pg.sh`; `setup.sql`, `idx.sql`, `ask.sql`, `before.txt`, `after.txt` beside it): 30 questions of 1 to 15 words, all colleges and one college. **Same rows in the same order in 30 of 30; the slowest 3,822 ms before, 34 ms after; all 30 together 36.5 s before, 0.19 s after.** The three take 0.8 s to build and 1.6 MB.
