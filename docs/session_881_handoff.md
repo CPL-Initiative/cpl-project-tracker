@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 672 (Dec 30, 02:21Z)
+
+- **The small display run is right** (52661594501): *242 rows hold none yet … plan: 1 to write, 241 already hold … confirmed: written 1 of 1 … errors 0*; its record went to the private bucket. Read live at 02:21:27Z: 242 rows, 242 fingerprints, one new build mark, the database at rest. **So the whole run is open** once the loads are in (rereads, round 15, round 14, round 16 if ready): `step=display`, `extract=0`, no college; about 20 minutes, at most 25 rows a second.
+- The rereads: 02:21:09Z San Diego Mesa College run 52662058819 started. #5808 is cleared twice (8207037564, 8207138824) and waits for its `test`.
+
 ## NEWEST STATE, 671 (Dec 30, 02:17Z)
 
 - **The program facts' column is live** (#5826 merged about 02:15Z, run 52661258013; the column and its trigger read live at 02:17:22Z).
