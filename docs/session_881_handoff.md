@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 793 (Dec 30, 12:42Z)
+
+- **Two briefs are ready for the next free places:** `$S/briefs/missing_records_23.md` (36 programs at Coalinga, De Anza, Foothill, Madera, Moreno Valley, American River, Compton and Reedley; mark `s880y`, batch `_missing_23`, list `$S/missing23/live_list.tsv`, worktree `ladders` once #5858 is in) and `$S/briefs/low_records.md` (the 22 records at 9 or 10; the rule is `min(factors)`, so a verdict cannot lift the 10 today: the change is one branch in `assess`). After round 23, 39 programs at 16 colleges are left for round 24. Copies of both in `docs/session_881_files/`.
+
 ## NEWEST STATE, 792 (Dec 30, 12:41Z)
 
 - **The common numbers' lookup is open as #5861** (head `fa0daf9b73`, label `cobix-review`, ready; 11 of 11 Python and 26 of 26 browser tests, generated files current). It goes side by side with #5858: whichever merges second joins `main` and rebuilds the page file (`python3 kb/_build_roep_display.py`), and a COBIx verdict carries over a merge of `main` with a rebuilt generated file. **One display step after both are in** serves both: `$S/door/after21.sh` ends with it, so start that one once #5858 is ready.
