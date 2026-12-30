@@ -140,7 +140,7 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 ## NEWEST STATE, 793 (Dec 30, 12:42Z)
 
-- **Two briefs are ready for the next free places:** `$S/briefs/missing_records_23.md` (36 programs at Coalinga, De Anza, Foothill, Madera, Moreno Valley, American River, Compton and Reedley; mark `s880y`, batch `_missing_23`, list `$S/missing23/live_list.tsv`, worktree `ladders` once #5858 is in) and `$S/briefs/low_records.md` (the 22 records at 9 or 10; the rule is `min(factors)`, so a verdict cannot lift the 10 today: the change is one branch in `assess`). After round 23, 39 programs at 16 colleges are left for round 24. Copies of both in `docs/session_881_files/`.
+- **Two briefs are ready for the next free places:** `$S/briefs/missing_records_23.md` (37 programs at Coalinga, De Anza, Foothill, Madera, Moreno Valley, American River, Compton and Reedley; mark `s880y`, batch `_missing_23`, list `$S/missing23/live_list.tsv`, worktree `ladders` once #5858 is in) and `$S/briefs/low_records.md` (the 22 records at 9 or 10; the rule is `min(factors)`, so a verdict cannot lift the 10 today: the change is one branch in `assess`). After round 23, 38 programs at 16 colleges are left for round 24. Copies of both in `docs/session_881_files/`.
 
 ## NEWEST STATE, 792 (Dec 30, 12:41Z)
 
