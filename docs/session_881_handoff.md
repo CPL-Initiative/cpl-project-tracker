@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 640 (Dec 30, 01:01Z)
+
+**Why Sierra's exhibit search takes 5 seconds, found.** `public.search_exhibits_by_topic_v2(text[],text,integer,numeric,real)` counts, for each search word, how many of the 12,421 exhibits hold it, and works out the searchable form of every title and discipline again each time: no index of `chatbox_exhibits` fits its expressions. Six words took 2.5 s on the quiet larger database (01:04Z); a dozen pass the 5-second limit.
+**The fix (nothing written yet): three indexes, the function untouched, so the answers stay the same.** A migration, `kb/migrations/2026-12-30_s880_exhibit_search_indexes.sql` with its undo (`drop index`), high-risk (COBIx), applied through `.apply`. The expressions, exactly as the function writes them (`cx_search_norm` is immutable, SQL):
+1. `gin ((to_tsvector('english', cx_search_norm(exhibit_title) || ' ' || cx_search_norm(discipline)) || to_tsvector('simple', cx_search_norm(exhibit_title) || ' ' || cx_search_norm(discipline))))` (the count per word)
+2. `gin ((setweight(to_tsvector('english', cx_search_norm(exhibit_title)), 'A') || setweight(to_tsvector('english', cx_search_norm(discipline)), 'B')))`
+3. the same as 2 with `'simple'`.
+**Test first on the private PostgreSQL 16** (`$S/letters/pgtest.sh` is the pattern): the table with about 12,000 titles and disciplines from the repository, the function's own text, ten word lists of 1 to 15 words, the rows before and after equal in order, the times, and that the plan uses the indexes. Then look at `search_college_programs` (8 of 40 cut) and `search_college_offerings` (7 of 40) the same way.
+
 ## NEWEST STATE, 639 (Dec 30, 01:00Z)
 
 - **#5820 (Sierra's service) and #5808 (round 15) are marked ready.** Two jobs of mine wait for each head's `test` and then post *Ready for COBIx review* (`$S/ready_when_green.sh`). Her 55 service tests pass (55 of 55). I read four of round 15's lower records against their pages and notes (Allan Hancock 07181 and 10151, Irvine Valley 10280 and 20845) and Riverside City 44001 and Cerritos 02229: each names the page it stands on and says what it leaves out.
