@@ -1,0 +1,130 @@
+{
+ "what": "A new catalog read in place of two program records that held the entry of a program with nearly the same title",
+ "batch": "reread_20261230_own_entry",
+ "handoff": {
+  "branch": "claude/missing-records-21-s880",
+  "by": "S880, the page reader's runs of 2026-12-30",
+  "filed_by": "S880, 2026-12-30"
+ },
+ "public_at": 80,
+ "programs": 2,
+ "filed": 2,
+ "by_verdict": {
+  "filed": 2
+ },
+ "verdicts": {
+  "filed": "the current catalog prints the program, and the new record stands in the old one's place"
+ },
+ "was": {
+  "another_page": "the record cites another program's entry, with the same courses, and holds that program's outcomes"
+ },
+ "under_80": 0,
+ "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before is null or names another file; the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
+ "colleges": {
+  "las_positas": {
+   "college": "Las Positas College",
+   "extracted_run": "52715673163",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Las Positas College\" -f force=52715673163",
+   "records": [
+    {
+     "control_number": "39074",
+     "title": "Occupational Safety",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "was": "another_page",
+     "verdict": "filed",
+     "why": "It cited entry 2022, Occupational Safety and Health, and held its three outcomes. The program has its own entry, 2023, with the same three courses and 9 units and one outcome, the second of those three.",
+     "another_programs": [
+      "Design programs to control, eliminate, and prevent disease or injury caused by chemical, physical, radiological, and biological agents or ergonomic factors.",
+      "Prepare an emergency response plan meeting regulatory requirements"
+     ],
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023",
+     "pages": [
+      {
+       "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2023",
+       "run": "52711273803",
+       "sha256": "05b94a8db1d0580f"
+      }
+     ],
+     "courses": 3,
+     "outcomes": 1,
+     "careers": 8,
+     "path": "kb/program_requirements_college/las_positas/records/39074.json",
+     "sha256": "bccd33b544c63061f3473a719b2bbd61aad013c0eff82b0400bcee3815c631c9",
+     "before": {
+      "path": "kb/program_requirements_college/las_positas/records/39074.json",
+      "blob": "d7b374d36d7054608f3de54b30bf8d3dd4d315e1",
+      "sha256": "728b87ba5efddeed2b2ca2233ff06d99b557a635c8e93ec445f3d08dbfe9c0ea",
+      "filed_sha256": "32d48cfc75dc05fb695de90b21779eacd3a40cdd181f180204b0cc3c2bc776af",
+      "extracted_run": "38984747530",
+      "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
+      "courses": 3,
+      "outcomes": [
+       "Design programs to control, eliminate, and prevent disease or injury caused by chemical, physical, radiological, and biological agents or ergonomic factors.",
+       "Perform basic duties of a safety specialist.",
+       "Prepare an emergency response plan meeting regulatory requirements"
+      ],
+      "careers": [
+       "occupational safety and health specialists",
+       "Safety Technician",
+       "Safety Specialist",
+       "Safety Officer",
+       "Industrial Hygienist",
+       "Safety Professional – Construction",
+       "Safety Professional – Manufacturing",
+       "Safety Professional – Metals",
+       "Field Safety and OSHA Specialist"
+      ]
+     }
+    },
+    {
+     "control_number": "45735",
+     "title": "AAG Automotive Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_page",
+     "verdict": "filed",
+     "why": "It cited entry 2173, AAG Automotive Electrical Technician, and held its outcome. The program has its own entry, 2176, with the same nine courses and 38 units and another outcome.",
+     "another_programs": [
+      "Repair a check engine light on a current model year vehicle."
+     ],
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2176",
+     "pages": [
+      {
+       "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2176",
+       "run": "52715673163",
+       "sha256": "b6367da5b62b9d9e"
+      }
+     ],
+     "courses": 9,
+     "outcomes": 1,
+     "careers": 1,
+     "path": "kb/program_requirements_college/las_positas/records/45735.json",
+     "sha256": "baf060aff35c1e57ec5a2895e22dc239d402dad88a70e33e1bac14379f509485",
+     "before": {
+      "path": "kb/program_requirements_college/las_positas/records/45735.json",
+      "blob": "72eefe98b0707827e2cd5957d8f995f299c155f4",
+      "sha256": "f3962f08b0cdb7ee7c84635a1ec8330fd23bc90eef9a924e29ee5ed8a9ad1d7b",
+      "filed_sha256": "ca39d34c14920c782859f793bbd0800fe872f546809304497fbe020e5ec40807",
+      "extracted_run": "38984747530",
+      "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2173",
+      "courses": 9,
+      "outcomes": [
+       "Repair a check engine light on a current model year vehicle."
+      ],
+      "careers": [
+       "Automotive Technician"
+      ]
+     }
+    }
+   ],
+   "left": []
+  }
+ }
+}

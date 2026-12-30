@@ -1,7 +1,7 @@
 ---
 title: A capped list must never read as a census
 created: 2026-08-21
-updated: 2026-08-21
+updated: 2026-12-30
 tags: [methodology, retrieval, sierra, disclosure, pitfall]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -80,3 +80,17 @@ Disclosure changes what a model *is told*, not what it *must* say. It is
 necessary, not sufficient — pair it with retrieval that can answer the question
 asked. Here the real unlock is a district dimension, which did not exist: zero
 columns named district in the entire public schema.
+
+## December 30, 2026: when raising the cap is right
+
+Sierra's program search read 150 rows and her code counted the colleges in them. The count was right about what it saw and short of the state. Colleges with an active program whose title names the subject:
+
+| Subject | In 150 rows | In 1,000 rows |
+|---|---|---|
+| Electrical | 21 | 68 |
+| Paramedic | 22 | 33 |
+| Welding | 49 | 62 |
+| Nursing | 67 | 88 |
+| Real estate | 55 | 61 |
+
+Section 2 says a larger cap makes the error harder to see. It holds where nobody knows the size of the whole. Here the whole was measured: the largest subject tried holds 673 rows, and the API returns 1,000 at most. So the cap goes above the whole, one constant serves the call and the count, and the answer says *at least* whenever the rows reach the cap.

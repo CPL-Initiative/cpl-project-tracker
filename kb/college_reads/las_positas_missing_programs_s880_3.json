@@ -1,0 +1,154 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Las Positas College's 7 active programs with no catalog record (live list 2026-12-30 03:32 UTC), the third read of its 2026-2027 catalog. The chart of degrees and certificates names Cal-GETC under University Transfer and Career Exploration and Preparation under Psychology-Counseling, and neither department's list was among the 63 the second read printed (run 52715673163). This read prints what the two departments hold (45027, 43734) and the catalog's chart of Cal-GETC courses. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Las Positas College",
+ "outside_hosts": {
+  "curriqunet.com": "Las Positas College (laspositas.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "pattern": "The pattern of courses the Cal-GETC certificate asks for: each area, its units and its courses."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2115",
+   "why": "University Transfer: what the department holds (45027)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2001",
+   "why": "Noncredit Psychology-Counseling: what the department holds (43734)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2192",
+   "why": "Program & General Education Charts: its three charts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2116",
+   "why": "University Transfer: the list after its first block",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2117",
+   "why": "University Transfer: the list after its second block",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2002",
+   "why": "Noncredit Psychology-Counseling: the list in its block",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/179",
+   "why": "University Transfer, as a visitor opens it (45027)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/167",
+   "why": "Noncredit Psychology-Counseling, as a visitor opens it (43734)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/1678",
+   "why": "English as a Second Language, as a visitor opens it (42163, 45080)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2115/2116",
+   "why": "University Transfer, the entry after its tabs (45027)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2115/2117",
+   "why": "University Transfer, the next entry (45027)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2115/2118",
+   "why": "University Transfer, the last entry (45027)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2001/2002",
+   "why": "Noncredit Psychology-Counseling, its entry (43734)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "pattern"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2192/2195",
+   "why": "the chart of Cal-GETC courses",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "pattern"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2192/2194",
+   "why": "the chart before it",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "pattern"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/2191/2192/2195",
+   "why": "the chart of Cal-GETC courses, as a visitor opens it",
+   "capture_view": true
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "college": "Los Angeles Valley College",
+ "control_number": "02969",
+ "shape": "degree",
+ "title": "Registered Nurse",
+ "award": "A.S. Degree",
+ "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=103",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 12,
+   "share": 0.0,
+   "missing": [
+    "NRSCE101",
+    "NRSCE102",
+    "NRSCE103",
+    "NRSCE104",
+    "NRSCE105",
+    "NRSCE106",
+    "NRSCE107",
+    "NRSCE108",
+    "NRSCE109",
+    "NRSCE110",
+    "NRSCE111",
+    "NRSCE112"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 12,
+   "codes": [
+    "NRSCE1",
+    "NRSCE10",
+    "NRSCE11",
+    "NRSCE12",
+    "NRSCE2",
+    "NRSCE3",
+    "NRSCE4",
+    "NRSCE5",
+    "NRSCE6",
+    "NRSCE7",
+    "NRSCE8",
+    "NRSCE9"
+   ],
+   "flagged": [
+    "NRSCE1",
+    "NRSCE10",
+    "NRSCE11",
+    "NRSCE12",
+    "NRSCE2",
+    "NRSCE3",
+    "NRSCE4",
+    "NRSCE5",
+    "NRSCE6",
+    "NRSCE7",
+    "NRSCE8",
+    "NRSCE9"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    36.0
+   ],
+   "stated": [
+    36.0,
+    36.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     71.0,
+     71.0
+    ],
+    "stated": [
+     71.0,
+     71.0
+    ],
+    "against": "degree",
+    "ge": [
+     35.0,
+     35.0
+    ],
+    "why": []
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 8,
+   "courses": 0,
+   "count": 8,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "REGISTERED NURSE",
+   "measure": "units",
+   "total_units": {
+    "min": 36,
+    "max": 36
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "LACCD GE Plan",
+   "degree_total": {
+    "min": 71,
+    "max": 71
+   },
+   "ge_units": {
+    "min": 35,
+    "max": 35
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Engage in nursing practice that is patient-centered and culturally appropriate for individuals, families, and communities.",
+    "Integrate principles of quality improvement into nursing practice within healthcare systems.",
+    "Integrate principles of safety into nursing practice within healthcare organizations and systems.",
+    "Evaluate evidence-based practice in providing nursing care to patients across the lifespan.",
+    "Communicate effectively and collaboratively with the interdisciplinary team, patient, family, and community in the delivery of nursing care.",
+    "Utilize technologies for the management of information in the delivery of patient care.",
+    "Demonstrate professional behaviors that influence individuals and groups in the delivery of nursing care.",
+    "Demonstrate leadership behaviors that influence individuals and groups in the delivery of nursing care."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "NURSING SCIENCE COURSES: COMPLETE THE FOLLOWING 11 REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "NRSCE 001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 002",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 003",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 004",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 005",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 006",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 007",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 008",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 009",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 010",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NRSCE 011",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "ROUTE 2 LVN to RN STUDENTS MUST COMPLETE THE FOLLOWING COURSE",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "NRSCE 012",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "NRSCE109",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE104",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE105",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE103",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE110",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE101",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE111",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE107",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE102",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE106",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE108",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "NRSCE112",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "The page's sum: 'Major Units: 36' and 'Total Minimum Units: 71'. Of the rest it says: 'approximately 35 units of science and general education courses', and those stand as the record's general education units. NRSCE 012, 2.5 units, is asked of Route 2 LVN to RN students alone and prints in brackets, outside the 36.",
+   "The page lists what a student completes before applying, apart from the 36 units: ANATOMY 001, PHYSIOL 001, MICRO 020 or an equivalent, PSYC C1000, PSYCH 041, ENGL C1000, COMM C1000, one college chemistry course with a laboratory (CHEM 060 or CHEM 051) and transfer-level mathematics. They are conditions of entry and stand in no list here.",
+   "It asks for the LACCD general education plan: 'Students entering the Nursing program must follow the LACCD GE Plan in the catalog.'"
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_21",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=103",
+  "retrieved": "2026-12-30 00:53-01:04 PT",
+  "match_confidence": 95,
+  "match_why": "the state's own number, title and award (A.S.); the twelve courses the state lists, NRSCE 101 to 112, are all inactive and none is printed: the department's courses run from NRSCE 001 to 012 now",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "places_none_of_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-21-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52711273803, 52715673163, 52718546560, 52724827362, 52725793926",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "97027bb5d3b8e7a05eeac0b1b9f5b99050b40fd434947e3a938fdd3e72e33fd5",
+  "parser_notes": [
+   "2 lists, 12 course rows, 8 outcomes, catalog PDF pages 103 and 106"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (12 listed)"
+ }
+}

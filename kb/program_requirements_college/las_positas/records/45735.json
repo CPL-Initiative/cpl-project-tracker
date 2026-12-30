@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "AAG Automotive Technician",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2173",
+ "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2176",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6981,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6981,
-    "output_tokens": 1160,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1160,
-  "output_tokens_details": {
-   "thinking_tokens": 253
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.05112,
- "ms": 10295,
- "seconds": 10.8,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-2027 catalog page, staged 2026-12-30; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -100,7 +65,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "AAG Automotive Electrical Technician, Certificate of Achievement (CA)",
+   "section_heading": "AAG Automotive Technician, Certificate of Achievement (CA)",
    "measure": "units",
    "total_units": {
     "min": 38,
@@ -122,7 +87,7 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Repair a check engine light on a current model year vehicle."
+    "Diagnose and repair a vehicle using the correct service information."
    ],
    "careers": [
     "Automotive Technician"
@@ -208,12 +173,30 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The catalog section is titled 'AAG Automotive Electrical Technician, Certificate of Achievement (CA)' while the program is named 'AAG Automotive Technician'; the closed list matches the courses exactly, so this appears to be the same award under a different printed title. Reviewer should confirm.",
-   "Closed-list codes are stored without spaces (e.g., APAG1); the catalog prints them with a space (APAG 1). Treated as the same courses.",
-   "APWX 94 is printed with 14.0 units in the catalog, while the state file stores 1 unit; likely a variable-unit/repeatable work experience course taken across terms. Recorded as printed (14).",
-   "Each course row is followed by an ordinal (1st, 2nd, 3rd, 4th), apparently the apprenticeship year/term in which it is taken; not a unit value.",
-   "Printed total 38.0 matches the sum of listed course units."
+   "The entry prints an ordinal after the units of each course and does not say what it counts: APAG 1 2nd, APAG 1L 2nd, APAG 2 3rd, APAG 2L 3rd, APAG 3 1st, APAG 3L 1st, APAG 4 4th, APAG 4L 4th, APWX 94 4th. It calls the program a 4-year apprenticeship.",
+   "The catalog prints 14 units for APWX 94, Apprenticeship Work Experience, which the state lists with 1.",
+   "The catalog prints four more AAG certificates with their own entries. AAG Automotive Electrical Technician (45734) has the same nine courses and 38 units, and another outcome."
   ]
  },
- "extracted_run": "38984747530"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52715673163",
+ "hand_filed": {
+  "batch": "reread_20261230_own_entry",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/2167/2169/2176",
+  "retrieved": "2026-12-30 00:53-01:04 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement); all 9 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-21-s880",
+   "by": "S880, the page reader's runs of 2026-12-30",
+   "filed_by": "S880, 2026-12-30"
+  },
+  "staged_sha256": "fd3da6aff9d6e4f38b2d296c63c1160ceccf6c212334734742be4b487c6537c8",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
 }

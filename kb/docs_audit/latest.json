@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1811,
-    "bytes": 22253894,
+    "bytes": 22261019,
     "over_budget": 9,
     "handoff_max": 881,
     "always_loaded_files": 1,
@@ -26,48 +26,46 @@
       },
       "other": {
         "files": 202,
-        "bytes": 8308539,
+        "bytes": 8309654,
         "over": 4
       },
       "index": {
         "files": 1,
-        "bytes": 11129,
+        "bytes": 10876,
         "over": 0
       },
       "lessons": {
         "files": 91,
-        "bytes": 3067847,
+        "bytes": 3069527,
         "over": 2
       },
       "kb_note": {
         "files": 641,
-        "bytes": 3099218,
+        "bytes": 3101356,
         "over": 0
       },
       "roadmap_lane": {
         "files": 45,
-        "bytes": 540892,
+        "bytes": 541272,
         "over": 2
       },
       "handoff": {
         "files": 830,
-        "bytes": 7174454,
+        "bytes": 7176519,
         "over": 1
       }
     },
     "by_rule": {
       "oversized_doc": 9,
-      "unindexed_kb_note": 1,
       "citation_drift": 1,
       "house_voice": 1,
-      "vault_heavy_path": 134,
-      "checkpoint_overdue": 1
+      "vault_heavy_path": 135
     },
     "vault": {
-      "files": 37672,
-      "bytes": 2078828625,
-      "heavy_bytes": 1430227690,
-      "heavy_share": 0.688,
+      "files": 37804,
+      "bytes": 2102381917,
+      "heavy_bytes": 1452657175,
+      "heavy_share": 0.691,
       "ignore_filters": [
         "links/kb/program_requirements_college",
         "links/prototype/ccr_desc",
@@ -89,6 +87,7 @@
         "links/kb/reference/coci_course_list.xlsx",
         "links/kb/subj4_fold_out/2026-06-12/alias_map.json",
         "links/kb/subj4_dryrun/alias_map.json",
+        "links/kb/receipts/program_requirement_records_display_2026-11-13_aeb7fb1fb5ec.sql.gz",
         "links/kb/receipts/program_requirement_records_display_2026-11-13_4ebb6c0a719f.sql.gz",
         "links/kb/receipts/program_requirement_records_display_2026-11-13_ef681b06e790.sql.gz",
         "links/kb/receipts/program_requirement_records_display_2026-11-13_6d74b9ed6665.sql.gz",
@@ -221,15 +220,6 @@
       "path": "docs/cer_v2_redesign_lessons.md"
     },
     {
-      "rule": "unindexed_kb_note",
-      "fixable": false,
-      "detail": {
-        "stem": "methodology-a-paged-read-pays-its-count-on-every-page"
-      },
-      "message": "not referenced from docs/INDEX.md or any catalog it links to — unreachable by browsing",
-      "path": "docs/kb-notes/methodology-a-paged-read-pays-its-count-on-every-page.md"
-    },
-    {
       "rule": "citation_drift",
       "fixable": false,
       "detail": {
@@ -244,26 +234,26 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 124697,
+        "bytes": 126377,
         "limit": 120000,
         "lane": "lessons",
-        "over_by": 4697,
-        "ratio": 1.04
+        "over_by": 6377,
+        "ratio": 1.05
       },
-      "message": "124,697 B is 1.0× the lessons budget (120,000 B) — candidate for compaction",
+      "message": "126,377 B is 1.1× the lessons budget (120,000 B) — candidate for compaction",
       "path": "docs/program_requirements_harvest_lessons.md"
     },
     {
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 535458,
+        "bytes": 535548,
         "limit": 150000,
         "lane": "other",
-        "over_by": 385458,
+        "over_by": 385548,
         "ratio": 3.57
       },
-      "message": "535,458 B is 3.6× the other budget (150,000 B) — candidate for compaction",
+      "message": "535,548 B is 3.6× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -361,10 +351,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 180543451,
+        "bytes": 181400892,
         "kind": "dir"
       },
-      "message": "directory totals 180,543,451 B inside the vault"
+      "message": "directory totals 181,400,892 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -401,10 +391,10 @@
       "fixable": false,
       "path": "kb/migrations",
       "detail": {
-        "bytes": 28507559,
+        "bytes": 28507958,
         "kind": "dir"
       },
-      "message": "directory totals 28,507,559 B inside the vault"
+      "message": "directory totals 28,507,958 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -471,10 +461,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 12034890,
+        "bytes": 12058377,
         "kind": "dir"
       },
-      "message": "directory totals 12,034,890 B inside the vault"
+      "message": "directory totals 12,058,377 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -555,6 +545,16 @@
         "kind": "file"
       },
       "message": "21,616,130 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/receipts/program_requirement_records_display_2026-11-13_aeb7fb1fb5ec.sql.gz",
+      "detail": {
+        "bytes": 21541469,
+        "kind": "file"
+      },
+      "message": "21,541,469 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1471,10 +1471,10 @@
       "fixable": false,
       "path": "kb/status/program_ladders/search.json",
       "detail": {
-        "bytes": 2492776,
+        "bytes": 2499192,
         "kind": "file"
       },
-      "message": "2,492,776 B single file inside the vault"
+      "message": "2,499,192 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1571,10 +1571,10 @@
       "fixable": false,
       "path": "kb/dependency_map.json",
       "detail": {
-        "bytes": 2352315,
+        "bytes": 2352588,
         "kind": "file"
       },
-      "message": "2,352,315 B single file inside the vault"
+      "message": "2,352,588 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1695,17 +1695,6 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
-    },
-    {
-      "rule": "checkpoint_overdue",
-      "fixable": false,
-      "path": "docs/session_881_handoff.md",
-      "detail": {
-        "commits_since": 68,
-        "budget": 6,
-        "handoff": "session_881_handoff.md"
-      },
-      "message": "68 commit(s) have landed since `docs/session_881_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     }
   ]
 }

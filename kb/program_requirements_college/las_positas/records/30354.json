@@ -1,0 +1,218 @@
+{
+ "college": "Las Positas College",
+ "control_number": "30354",
+ "shape": "certificate",
+ "title": "Occupational Safety and Health",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog page, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 11,
+   "share": 0.273,
+   "missing": [
+    "BIO20",
+    "CHEM30A",
+    "FST4",
+    "OSH60",
+    "PHYS10",
+    "RADS40A",
+    "RADS40B",
+    "RADS40C"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    9.0,
+    9.0
+   ],
+   "stated": [
+    9.0,
+    9.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 8,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Occupational Safety and Health, Certificate of Achievement (CA)",
+   "measure": "units",
+   "total_units": {
+    "min": 9,
+    "max": 9
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Design programs to control, eliminate, and prevent disease or injury caused by chemical, physical, radiological, and biological agents or ergonomic factors.",
+    "Perform basic duties of a safety specialist.",
+    "Prepare an emergency response plan meeting regulatory requirements"
+   ],
+   "careers": [
+    "Safety Technician",
+    "Safety Specialist",
+    "Safety Officer",
+    "Industrial Hygienist",
+    "Safety Professional – Construction",
+    "Safety Professional – Manufacturing",
+    "Safety Professional – Metals",
+    "Field Safety and OSHA Specialist"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "OSH 50",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "OSH 62",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "OSH 67",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "PHYS 10",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "OSH 60",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "RADS 40B",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "RADS 40A",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "RADS 40C",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "CHEM 30A",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "BIO 20",
+    "why": "not printed in the entry"
+   },
+   {
+    "code": "FST 4",
+    "why": "not printed in the entry"
+   }
+  ],
+  "notes": [
+   "The entry prints 9 units for the certificate, three courses. The state lists the program as a certificate of 16 to fewer than 30 semester units with eleven courses, and the catalog's own chart marks it CA, which its legend gives as '16 to fewer than 30 units'. The record holds what the entry prints; the college can say whether its entry is complete.",
+   "The catalog prints a smaller certificate too, Occupational Safety (39074), with the same three courses and 9 units. The state's award for that one is 8 to fewer than 16 units, so 9 fits it. This entry may be printing that certificate's list a second time."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_21",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
+  "retrieved": "2026-12-30 00:24-00:40 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement); 3 of the 11 courses the state lists; it prints 9 units, where the state's award is 16 to fewer than 30",
+  "machine_bar": 0,
+  "flags": [
+   "total_outside_award",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-21-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52711273803, 52715673163, 52718546560, 52724827362, 52725793926",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "155676631748dff6fdeecd40225f89720b6b135aee30a02e14cc980b6e5a0e51",
+  "parser_notes": [
+   "1 list, 3 course rows, 3 outcomes, entry 2022"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
+}

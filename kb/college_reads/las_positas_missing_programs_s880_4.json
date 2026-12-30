@@ -1,0 +1,26 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Las Positas College's Vocational ESL: Retail (42163) and Achievement in Community College for ESL Students (45080), live list 2026-12-30 03:32 UTC, the fourth read of its 2026-2027 catalog. The department of noncredit English as a Second Language lists neither certificate among its five entries. This read prints the department's own page, where the six courses the state lists for them stand, to see whether a course names its certificate. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Las Positas College",
+ "outside_hosts": {
+  "curriqunet.com": "Las Positas College (laspositas.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "questions": {
+  "own_page": "Whether the department's page or one of its courses names a certificate, and what the certificate asks for; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/164",
+   "why": "Noncredit English as a Second Language: the department's page with its courses (42163, 45080)",
+   "capture_view": true
+  }
+ ]
+}
