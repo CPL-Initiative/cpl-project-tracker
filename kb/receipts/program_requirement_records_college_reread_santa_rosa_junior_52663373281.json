@@ -1,0 +1,423 @@
+{
+ "college": "Santa Rosa Junior College",
+ "reread_run": "52663373281",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "52607990633",
+ "at": "2026-12-30T02:31:35Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "09626",
+  "42269"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 1,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Santa Rosa Junior College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 52607990633;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "A.S. Degree",
+   "checks": {
+    "listed": 4,
+    "placed": 1,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Medium Heavy Truck Technology Requirements",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "ATL 101",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 105",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 110",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 161",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 162",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 170",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 220",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 230",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 240",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "ATL 290",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "MACH 51.1A",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "WELD 170",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "Select any combination totaling at least 3.00 units from the following",
+      "rule": "choose_units",
+      "stated": {
+       "max": 3,
+       "min": 3
+      },
+      "courses": [
+       {
+        "code": "ATL 280",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "WEOC 99",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": 3,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [
+      "advanced entry-level apprentice Medium Heavy truck technicians"
+     ],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Demonstrate the correct use of safety procedures utilized by a mobile equipment repair technician.",
+      "Locate and interpret technical manuals from online computerized databases.",
+      "Demonstrate the appropriate use and maintenance of hand, shop, and precision tools.",
+      "Prepare initial, revised, and ﬁnal repair orders in compliance with California law (BAR).",
+      "Identify engine block assembly components and conﬁgurations.",
+      "Demonstrate the proper steps to remove a cylinder head; inspect gasket condition; install cylinder head and gasket; tighten according to manufacturer's speciﬁcation and procedure.",
+      "Demonstrate the proper steps for performing a timing belt replacement and setting the timing belt, crankshaft, and camshafts in proper positions.",
+      "Demonstrate the proper use of a Digital Multimeter (DMM) during diagnosis of electrical circuit problems, including: source voltage, voltage drop, current flow, and resistance.",
+      "Analyze and diagnose a mobile equipment charging system using appropriate electrical tools and equipment.",
+      "Analyze and diagnose a mobile equipment starting system using appropriate electrical tools and equipment.",
+      "Analyze and diagnose a mobile equipment low-voltage battery system using appropriate electrical tools and equipment.",
+      "Test the Controller Area Network (CAN) BUS system signal with a Digital Storage Oscilloscope (DSO). Set up the DSO to capture the CAN hi (+) and CAN lo (-) signals.",
+      "Identify and describe the theory, service, and repair of common types of automotive heating and air conditioning systems.",
+      "Use industry standard recovery, recycling, and recharging equipment to diagnose and service automotive air conditioning systems.",
+      "Identify the basic principles of the modern diesel engine.",
+      "Deﬁne the basic troubleshooting of diesel electronic fuel control systems.",
+      "Inspect, diagnose, and repair heavy duty drivetrain components.",
+      "Interpret and understand repair manuals for repair of drivetrain components.",
+      "Evaluate and diagnose medium heavy-duty brake components/ system malfunctions.",
+      "Evaluate and diagnose medium heavy-duty steering systems.",
+      "Evaluate and diagnose medium heavy-duty suspension systems.",
+      "Perform maintenance inspections on agricultural, construction, public transportation, and trucking equipment.",
+      "Evaluate equipment condition and determine repair options.",
+      "Describe and interpret hydraulic schematics and repair manuals in relation to hydraulic systems.",
+      "Demonstrate ability to diagnose and repair hydraulic systems on agricultural and instruction equipment.",
+      "Demonstrate knowledge of the theory of machining as applied to machine tool techniques.",
+      "Demonstrate use of tools and equipment in a welding shop per American National Standards Institute (ANSI) safety standards Z49.",
+      "Perform arc weld from the flat, ﬁllet weld position per American Welding Society (AWS) standards.",
+      "Perform oxy-acetylene weld on a butt joint, lap joint, ﬁllet joint, and brazing ﬁllet joint per AWS standards.",
+      "Demonstrate ability to safely use oxy-acetylene cutting torch per AWS standards."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 37,
+      "min": 37
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Medium Heavy Truck Technology (AS)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 37,
+   "total_min": 37,
+   "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=174",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39006464249,
+   "program_title": "Diesel Equipment Technology",
+   "control_number": "09626"
+  },
+  {
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "checks": {
+    "listed": 17,
+    "placed": 17,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Computer Studies: Network and Systems Security Administration Requirements",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "CS 81.41",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 82.2A",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 82.2B",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 82.2C",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 82.58",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 82.71",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 84.26",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 180.3",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 181.2",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 181.3",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "Computer Studies: Network and Systems Security Administration Electives",
+      "rule": "choose_units",
+      "stated": {
+       "max": 6,
+       "min": 6
+      },
+      "courses": [
+       {
+        "code": "CS 50A",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 55.13",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 81.62",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 82.57",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 98",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "CS 8",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "MATH 8",
+          "units": null,
+          "catalog_addition": false
+         }
+        ],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 6,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Demonstrate ability to work as a team member in an information technology group which designs, evaluates, tests, installs and maintains corporate computer systems and networks.",
+      "Communicate clearly and professionally as an Information Technology (IT) professional, in written and verbal formats.",
+      "Apply basic knowledge of secure computer networks and systems in assisting individuals and organizations with IT services and solutions."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 39,
+      "min": 39
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Computer Studies: Network and Systems Security Administration Requirements",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 39,
+   "total_min": 39,
+   "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=133",
+   "catalog_year": "2026-2027",
+   "extracted_run": 39006464249,
+   "program_title": "CS Cybersecurity",
+   "control_number": "42269"
+  }
+ ]
+}

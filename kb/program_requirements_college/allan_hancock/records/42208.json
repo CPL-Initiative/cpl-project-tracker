@@ -4,101 +4,63 @@
  "shape": "certificate",
  "title": "Viticulture Level 2",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30924",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30923",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9629,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9629,
-    "output_tokens": 1493,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1493,
-  "output_tokens_details": {
-   "thinking_tokens": 398
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.06838,
- "ms": 12439,
- "seconds": 12.9,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 0,
+   "placed": 16,
    "listed": 17,
-   "share": 0.0,
+   "share": 0.941,
    "missing": [
-    "AG149",
-    "VEN102",
-    "VEN120",
-    "VEN121",
-    "VEN125",
-    "VEN130",
-    "VEN135",
-    "VEN140",
-    "VEN141",
-    "VEN142",
-    "VEN307",
-    "VEN314",
-    "VEN315",
-    "VEN324",
-    "VEN325",
-    "VEN330",
-    "VEN331"
+    "VEN315"
    ],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 5,
+   "codes": [
+    "AG125",
+    "AG126",
+    "AG130",
+    "VEN122",
+    "VEN126"
+   ],
+   "flagged": [
+    "AG125",
+    "AG126",
+    "AG130",
+    "VEN122",
+    "VEN126"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "incomplete",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    0.0,
-    0.0
+    34.0,
+    34.0
    ],
-   "stated": null,
-   "against": null,
-   "why": [
-    "the record names no total"
-   ]
+   "stated": [
+    34.0,
+    34.0
+   ],
+   "against": "program",
+   "why": []
   },
   "repeated": {
    "codes": [],
    "pass": true
   },
   "outcomes": {
-   "program": 0,
+   "program": 4,
    "courses": 0,
-   "count": 0,
+   "count": 4,
    "not_verbatim": [],
    "why": [],
    "heading_printed": false,
@@ -106,22 +68,22 @@
    "pass": true
   },
   "careers": {
-   "count": 0,
+   "count": 8,
    "not_verbatim": [],
    "pass": true
   },
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "(none: the text prints only the Viticulture Level 1 - Certificate of Achievement section; no Viticulture Level 2 section)",
+   "section_heading": "Viticulture Level 2 - Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": null,
-    "max": null
+    "min": 34,
+    "max": 34
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -138,87 +100,268 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
-   "careers": []
+   "outcomes": [
+    "Use basic ideas and concepts in viticulture, including biology, and ecophysiology of vines and grape cultivars, to work in the viticulture industry.",
+    "Assess and differentiate effects of viticultural activities and processes in final grapes and wines produced using sustainable and ecological processes.",
+    "Identify effects on different soils in viticulture and analyze precision viticulture practices and be able to use the information for continuous vineyard improvement.",
+    "Understand possibilities for assessing and applying sustainable ecological vineyard practices."
+   ],
+   "careers": [
+    "vineyard management",
+    "vineyard pest management",
+    "vineyard irrigation",
+    "fertilizer sales",
+    "management roles in vineyards and related facilities",
+    "vineyard supervisor",
+    "vineyard foreperson",
+    "assistant vineyard manager"
+   ]
   },
-  "blocks": [],
+  "blocks": [
+   {
+    "name": "Viticulture Level 1: Required core courses (17 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 17,
+     "max": 17
+    },
+    "courses": [
+     {
+      "code": "VEN 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 125",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AG 125",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 130",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AG 130",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Viticulture Level 1: Plus a minimum of 6 units selected from the following:",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "VEN 122",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VEN 135",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AG 149",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 307",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 324",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 330",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 331",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required core courses for Viticulture Level 2 (8 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "VEN 126",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AG 126",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "VEN 314",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 325",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 3 units selected from the following:",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "AG 149",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 141",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VEN 142",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "AG 149",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 102",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 120",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 121",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 125",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 130",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 135",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 140",
-    "why": "not in the text"
-   },
-   {
-    "code": "VEN 141",
-    "why": "not in the text"
-   },
-   {
-    "code": "VEN 142",
-    "why": "not in the text"
-   },
-   {
-    "code": "VEN 307",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 314",
-    "why": "not in the text"
-   },
-   {
     "code": "VEN 315",
-    "why": "not in the text"
-   },
-   {
-    "code": "VEN 324",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 325",
-    "why": "not in the text"
-   },
-   {
-    "code": "VEN 330",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
-   },
-   {
-    "code": "VEN 331",
-    "why": "named only in the Level 1 certificate section; no Level 2 section in the text"
+    "why": "printed in neither entry"
    }
   ],
   "notes": [
-   "The supplied catalog text covers only Viticulture Level 1 - Certificate of Achievement (23 units: 17-unit core of VEN 102, 120, 121, 125, 130 plus a minimum of 6 units from VEN 122, VEN 135, AG 149, VEN 307, VEN 324, VEN 330, VEN 331). It contains no section for the requested Viticulture Level 2 certificate, so no blocks, totals, outcomes or careers were recorded for Level 2.",
-   "The Level 1 outcomes and careers (e.g., vineyard technician, crew/equipment supervisor, assistant vineyard supervisor) were not recorded because they belong to a different award.",
-   "Reviewer should fetch the Viticulture Level 2 page; the source URL appears to return the Level 1 program. Level 2 likely includes VEN 140, 141, 142, 314, 315, 325, which do not appear in the text.",
-   "The Level 1 suggested course sequence totals 29.0 units, inconsistent with its stated 23-unit total; irrelevant to Level 2 but noted."
+   "The certificate asks for the Level 1 certificate and 11 units more: 'Viticulture Level 1 Certificate of Achievement: 23 units' The entry names no course of Level 1; the lists of that certificate's own entry (19896) stand here first."
   ]
  },
- "extracted_run": "38843474519"
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_15",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30923",
+  "retrieved": "2026-12-29 13:53-14:14 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement); 16 of the 17 active courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-15-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52621629279, 52625900573, 52627643162, 52629199470, 52630276712, 52630694563, 52637631337",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "35731c5a9430f61c0ae4abc4d49a471f630b853a0932c203cafbec98fbb4beab",
+  "parser_notes": [
+   "4 lists, 19 course rows, entries 30923 and 30924"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (18 listed)",
+  "replaces": {
+   "why": "an empty read (run 38843474519): no course list, no outcome and no career",
+   "before_sha256": "c2a2e9cc6b707275b716145b9595d31c47950f49adf621bbb33eb80d898f811e"
+  }
+ }
 }

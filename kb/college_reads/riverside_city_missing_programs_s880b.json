@@ -1,0 +1,142 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): the entries Riverside City College's index names for its programs with no catalog record (run 52621629279), and its section of graduation and transfer requirements, which answers for the two general education certificates. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Riverside City College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's number.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6086",
+   "why": "Advanced Professional Skills in Baking & Pastry Arts, the certificate of achievement (44001)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6090",
+   "why": "the same title, the certificate of completion (44156)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6087",
+   "why": "Intermediate Professional Skills in Baking & Pastry Arts, the certificate of achievement (44002)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6091",
+   "why": "the same title, the certificate of completion (44157)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6088",
+   "why": "Introduction to Professional Skills in Baking & Pastry Arts, the certificate of achievement (44003)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6092",
+   "why": "the same title, the certificate of completion (44158)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6089",
+   "why": "Professional Skills of Baking & Pastry Arts, the certificate of achievement (44145)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6093",
+   "why": "the same title, the certificate of completion (44159)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6094",
+   "why": "Mathematics Readiness (44032)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5945",
+   "why": "Dance A.A. (40271)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6009",
+   "why": "Kinesiology A.A.-T (37474)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6036",
+   "why": "Pilates Dance/Conditioning Instructor (40446)",
+   "cq_view": true,
+   "cq_catalog": 124
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=124&parentId=6301",
+   "why": "Graduation and Transfer Requirements, the pages it holds (18013, 18014)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5844/5844/5844",
+   "why": "Graduation and Transfer Requirements, with the pages under it (18013, 18014)",
+   "cq_view": true,
+   "cq_catalog": 124
+  }
+ ]
+}

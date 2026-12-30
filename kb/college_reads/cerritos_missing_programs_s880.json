@@ -1,0 +1,132 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Cerritos College's 16 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The 2026-2027 catalog's list of programs was printed this morning (run 52501038755), without the addresses. This read asks for the addresses, then opens the page of Liberal Arts and Sciences (ten of the 16), the pages of Dental Assisting, Medical Assistant and the two welding degrees, the noncredit list with its High School Equivalency page, the general education pages and the catalog's addendums. Two pages whose records hold no outcomes answer whether the catalog prints any. Every line is printed, so a record is parsed from the page's own words. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Cerritos College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index",
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/",
+   "why": "the programs the catalog lists, with their addresses; the Cal-GETC certificate's page is opened from it (45455)",
+   "links": "degrees-certificates-programs-majors/.",
+   "links_cap": 400,
+   "follow": "^California General Education Transfer"
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/liberal-arts-sciences/",
+   "why": "Liberal Arts and Sciences: 19162, 19163, 19166, 19168, 19170, 19172, 19174, 19176, 19178 and 19180",
+   "capture_view": true,
+   "links": "liberal|general-education|cgec|area",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/dental-assisting-certificate-achievement/",
+   "why": "Dental Assisting, whose list entry reads CERT & A.A. (02242)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/medical-assistant-certifciate-achievement/",
+   "why": "Medical Assistant, whose list entry names no award (02241)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/arc-welding-as/",
+   "why": "Welding Technology: Arc Welding, the associate degree (02229)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/gas-tungsten-arc-welding-as/",
+   "why": "Welding Technology: Gas Tungsten Arc Welding, the associate degree (09930)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/",
+   "why": "the noncredit programs the catalog lists (24018)",
+   "capture_view": true,
+   "links": "noncredit-career-development-college-preparation/.",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/",
+   "why": "Courses in High School Equivalency, the page another program claims (24018)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/policies-and-resources/graduation-and-transfer-requirements/",
+   "why": "the graduation and transfer requirements, and the pages under them (45455)",
+   "capture_view": true,
+   "links": "graduation-and-transfer-requirements/.",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/policies-and-resources/graduation-and-transfer-requirements/calgetc/",
+   "why": "the Cal-GETC pattern (45455)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/policies-and-resources/addendums/",
+   "why": "the catalog's addendums, whether one adds a program",
+   "capture_view": true,
+   "links": "addend|\\.pdf",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/global-resources-aa/",
+   "why": "International Studies: Global Resources A.A. (09956), whose record holds no outcomes",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/business-essentials-certificate-achievement/",
+   "why": "Business Administration: Business Essentials (35025), whose record holds no outcomes",
+   "capture_view": true
+  }
+ ]
+}

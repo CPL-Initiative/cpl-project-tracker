@@ -60,8 +60,8 @@ STEPS = R.load_steps()
 COA = "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units"
 
 # ── 1. the relists: each is named in its college's own file ────────────────────────────────────────────
+# Allan Hancock's two, 42208 and 42210, left their file in S880: each has a record of its own entry (hand_filed_20261229_missing_15.json).
 RELISTS = (("north_orange_continuing_education", "s727", {"38320", "39325", "39625", "46253"}),
-           ("allan_hancock", "s730", {"42208", "42210"}),
            ("college_of_the_redwoods", "s721", {"13559", "30811"}),
            ("moorpark", "s727", {"12383", "45352"}))
 for slug, tag, want in RELISTS:
