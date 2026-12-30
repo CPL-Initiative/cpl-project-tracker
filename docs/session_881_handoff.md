@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 829 (Dec 30, 14:40Z)
+
+- **#5861 is live:** display run 52769595192 wrote 1,802 of 1,802 programs, 0 errors. Read live 14:39:54Z: San Diego Mesa 05304's STAT C1000 carries STAT C1000 and MATH 110 and an *Adopt* chip (10 colleges, AP Statistics at 7 of them); the program shows 2 here, 11 to adopt. One line to Sam.
+- **#5867 is merged (14:39:15Z) and its deploy runs** (52772072294, started 14:39:26Z with Sam's exact command; watched by job `bfn3i1y2d`, log `$S/smoke_1439.log`). Then the Orange County question once live, read whole, one line to Sam.
+- **The completed rule:** tests pass (`course_id_route_test` alone too), its text is at `$S/posts/pr_withcid.md` (fill @@TABLE@@ from `$S/engl/rule_step.log`, job `bmciw9qsq`); `check_generated.sh` runs (job `bdwo2fbth`). Then a branch `claude/common-number-carries-its-cid-s880` from `main` with the three files of worktree `plan`, label `cobix-review`, ready; then #5869 ready.
+
 ## NEWEST STATE, 828 (Dec 30, 14:34Z)
 
 - **#5869 is step 2 of the missing courses** (507 courses; branch `claude/missing-courses-507-s880`, head `329948c6f4`, a draft). Its gain on the completed rule: 687 course places in 199 programs at 22 colleges, 115 programs gain 201 chips, 6 their first, none loses one, no figure moves. **It waits for the completed rule's pull request to be open;** then label `cobix-review`, ready, `ready2.sh`.
