@@ -711,7 +711,7 @@
      ],
      "title": "A capped list must never read as a census",
      "type": "methodology",
-     "updated": "2026-08-21"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-07-02",
@@ -6546,7 +6546,7 @@
      ],
      "title": "Ask whether the list can contain what you are counting",
      "type": "methodology",
-     "updated": "2026-08-24"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-09-05",
