@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 819 (Dec 30, 14:04Z)
+
+- **#5864 (the rate limit check) is merged;** mode 16x runs alone once more (`cpl-chat-smoke.yml`, started about 14:04Z): read its log, then one line to Sam that the red ending was a false alarm.
+- **Step 2 of the missing courses:** its 14 test files pass (10 Python, 4 browser); text ready at `$S/posts/pr_step2_draft.md` (fill @@GAIN@@ from `$S/engl/gain3.log`; run `check_generated.sh` in `paths` first). COBIx's two notes on #5862 are answered in it.
+- **Round 24 is ready for the next free helper place** (four run now): brief `$S/briefs/missing_records_24.md`, list `$S/missing24/live_list.tsv` (38 programs at 16 colleges), worktree `ladders`, branch `claude/missing-records-24-s880`, mark `s880z`, batch `_missing_24`.
+- #5865 and #5866 wait for `test`; #5861 waits for the last lines of `check_generated.sh` (job `b3kwf7sbz`).
+
 ## NEWEST STATE, 818 (Dec 30, 13:58Z)
 
 - **After the 86th compact:** re-grounded; line on #3358 is comment 8223199350 (13:58:32Z). 18 queued notifications read, 0 left. A check-in stands about 14:55Z.
