@@ -1,0 +1,437 @@
+{
+ "college": "West Los Angeles College",
+ "reread_run": "52694107709",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "20261230",
+ "at": "2026-12-30T06:23:31Z",
+ "posted": 4,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 4,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "36842",
+  "37264",
+  "37276",
+  "37983"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 2,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'West Los Angeles College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 20261230;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [],
+    "listed": 2,
+    "placed": 2,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 95
+    },
+    "confidence_bar": {
+     "value": 60,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 100
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Courses",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "VOC ED 281CE",
+        "units": 18,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "VOC ED 294CE",
+        "units": 18,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Identify and evaluate career opportunities and pathways within the computer science information technology field",
+      "Use current and emerging computing technology to enhance scientific, business, and individual productivity."
+     ],
+     "ge_pattern": null,
+     "unit_basis": "hours (noncredit)",
+     "total_units": {
+      "max": 36,
+      "min": 36
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "CAREER EXPLORATION: INFORMATION COMMUNICATIONS TECHNOLOGY/DIGITAL MEDIA (CN)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 36,
+   "total_min": 36,
+   "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=229",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Career Exploration: Information Communications Technology/Digital Media",
+   "control_number": "36842"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 1,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 50
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 100,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Courses",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "BSICSKL 072CE",
+        "units": 54,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "BSICSKL 079CE",
+        "units": 54,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Listen and speak actively and effectively by pitching, clarifying and supporting one’s vision (solution, ideas, innovation) and communicating it to others.",
+      "Collect and organize research data, using credible sources to write a convincing/persuasive document analyzing the qualities of great leadership.",
+      "Collect and organize research data, using credible sources to write a convincing/persuasive document analyzing conditions and environments conducive to creativity and how a leader can affect creative climate."
+     ],
+     "ge_pattern": null,
+     "unit_basis": "hours (noncredit)",
+     "total_units": {
+      "max": 108,
+      "min": 108
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "WORKPLACE SUCCESS I: CREATIVE LEADERSHIP (CN)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 108,
+   "total_min": 108,
+   "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=250",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Workplace Success I: Creative Leadership",
+   "control_number": "37264"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "places_none_of_list",
+      "words": "The page is the program's own by its title and award, and it prints none of the courses the state lists for this program."
+     },
+     {
+      "code": "label_not_title_award",
+      "words": "The page does not name the program's title and award as the state lists them: it may be the program under another name, or another program's page."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 2,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 50
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "heading_match": 20,
+      "unit_arithmetic": 100,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Courses",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "BSICSKL 070CE",
+        "units": 54,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "BSICSKL 076CE",
+        "units": 54,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Work effectively as a team member and a team facilitator by analyzing and recognizing individual team members’ creative and innovative strengths.",
+      "Analyze, synthesize and evaluate solutions to assess the validity and usefulness of a solution and choose the most appropriate one.",
+      "Listen and speak actively and effectively by pitching, clarifying and supporting one’s vision (solution, ideas, innovation) and communicating it to others.",
+      "Collect and organize research data, using credible sources to write a convincing/persuasive document analyzing conditions and environments conducive to creativity and innovation."
+     ],
+     "ge_pattern": null,
+     "unit_basis": "hours (noncredit)",
+     "total_units": {
+      "max": 108,
+      "min": 108
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "WORKPLACE SUCCESS II: CREATIVITY & INNOVATION IN THE WORKPLACE (CN)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 108,
+   "total_min": 108,
+   "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=250",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Workplace Success II: Creativity and Innovation in the Workplace",
+   "control_number": "37276"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [],
+    "listed": 2,
+    "placed": 2,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 95
+    },
+    "confidence_bar": {
+     "value": 60,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 100
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Courses",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "BSICSKL 077CE",
+        "units": 36,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "BSICSKL 078CE",
+        "units": 36,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Identify and develop effective communication and leadership skills 231",
+      "Develop and practice collaborative teamwork problem-solving and project management techniques"
+     ],
+     "ge_pattern": null,
+     "unit_basis": "hours (noncredit)",
+     "total_units": {
+      "max": 72,
+      "min": 72
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "EMPLOYMENT READINESS (CN)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 72,
+   "total_min": 72,
+   "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=232",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Employment Readiness",
+   "control_number": "37983"
+  }
+ ]
+}
