@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 629 (Dec 30, 00:38Z)
+
+- **[#5815](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5815) (Fresno City answer) is ready:** all 41 accessibility views pass (exit 0), its text says so, its `fast` job runs. It merges by itself on green, once `main` is green. **Then a live look** at `#cpl-pathways/college/Fresno%20City%20College/search/POST/public` and one line to Sam.
+- **Sierra's Try again: head `8c71b9c863`** (branch `claude/slow-database-words-s880`, worktree `synth`): `a11y.config.js` view `sierra-who` now also checks a question that gets no answer. Nine Sierra views run (job `bvv0d1rk1`, log `$S/check/a11y_again.log`). **When clean: the pull request** (title: *Sierra stops waiting, says so and offers Try again*; low-risk; body: Sam's words of 3:38 PM PT, the limits 45 and 30 seconds and where they come from, the four sentences, 32 checks for both places, 42 page tests, undo by revert; what it does not do: her service still waits long, that is the next change).
+- **Then the lists, on their own branch from `origin/main`:** `commons_canonical_lists.js` says *Loading…* at 2142 and 4710 and has a failure line at 2413 (*This list could not be read. Reload to try again.*); the status table's words near 4745. The reads need a limit (they waited without end on Dec 29), then that line with a *Try again* button in place of *Reload*, and no zeros on *All* and *Curate* while nothing has loaded.
+- **`main`'s test run 52639823411 was still on its last job at 00:37Z;** #5796 is green and clean and waits for it.
+
 ## NEWEST STATE, 628 (Dec 30, 00:34Z)
 
 - **Sam: "Great! Thanks:)"** (about 4:31 PM PT). Nothing asked.
