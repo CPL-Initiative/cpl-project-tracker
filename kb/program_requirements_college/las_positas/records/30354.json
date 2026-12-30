@@ -183,21 +183,22 @@
   ],
   "notes": [
    "The entry prints 9 units for the certificate, three courses. The state lists the program as a certificate of 16 to fewer than 30 semester units with eleven courses, and the catalog's own chart marks it CA, which its legend gives as '16 to fewer than 30 units'. The record holds what the entry prints; the college can say whether its entry is complete.",
-   "The catalog prints a second certificate, Occupational Safety, with the same three courses and 9 units. It is another program with its own record (39074)."
+   "The catalog prints a smaller certificate too, Occupational Safety (39074), with the same three courses and 9 units. The state's award for that one is 8 to fewer than 16 units, so 9 fits it. This entry may be printing that certificate's list a second time."
   ]
  },
  "catalog_year": "2026-2027",
  "extracted_run": "20261230",
  "hand_filed": {
   "batch": "hand_filed_20261230_missing_21",
-  "confidence": 85,
-  "public": true,
+  "confidence": 60,
+  "public": false,
   "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
   "retrieved": "2026-12-30 00:24-00:40 PT",
   "match_confidence": 95,
-  "match_why": "exact title and award (Certificate of Achievement); 3 of the 11 courses the state lists",
+  "match_why": "exact title and award (Certificate of Achievement); 3 of the 11 courses the state lists; it prints 9 units, where the state's award is 16 to fewer than 30",
   "machine_bar": 0,
   "flags": [
+   "total_outside_award",
    "list_incomplete"
   ],
   "parser_issues": [],
@@ -208,7 +209,7 @@
    "by": "the missing-records worker (S880)",
    "filed_by": "the missing-records worker (S880)"
   },
-  "staged_sha256": "f88bfc999c7b999ddbd91d3e3878d24f3685f6517dde66311115d66c65f7ff73",
+  "staged_sha256": "155676631748dff6fdeecd40225f89720b6b135aee30a02e14cc980b6e5a0e51",
   "parser_notes": [
    "1 list, 3 course rows, 3 outcomes, entry 2022"
   ],

@@ -1413,7 +1413,7 @@
     }
    ],
    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
-   "evidence": "The catalog prints the program under its own title and award, 'Occupational Safety and Health, Certificate of Achievement (CA)', as entry 2022 of its Occupational Safety and Health department, and its chart of degrees and certificates names it. It prints 3 of the 11 courses the state lists, OSH 50, OSH 62 and OSH 67, and none beside them. It asks for 9 units, where the state's award and the catalog's own chart make it a certificate of 16 to fewer than 30.",
+   "evidence": "The catalog prints the program under its own title and award, 'Occupational Safety and Health, Certificate of Achievement (CA)', as entry 2022 of its Occupational Safety and Health department, and its chart of degrees and certificates names it. It prints 3 of the 11 courses the state lists, OSH 50, OSH 62 and OSH 67, and none beside them. It asks for 9 units, where the state's award and the catalog's own chart make it a certificate of 16 to fewer than 30. The smaller certificate, Occupational Safety (39074), prints the same three courses and 9 units, so this entry may be printing that one's list a second time.",
    "state_courses": {
     "listed": 11,
     "active": 10
@@ -1424,7 +1424,7 @@
    "record": {
     "batch": "hand_filed_20261230_missing_21",
     "file": "kb/program_requirements_college/las_positas/records/30354.json",
-    "confidence": 85
+    "confidence": 60
    }
   },
   {

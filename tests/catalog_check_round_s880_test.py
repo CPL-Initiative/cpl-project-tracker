@@ -399,7 +399,7 @@ PINS = {
         "colleges": {"Las Positas College": 7, "Lemoore College": 7, "Los Angeles Valley College": 7, "Los Medanos College": 7,
                      "Merced College": 7, "Porterville College": 7},
         "answers": {"a": 21, "b": 4, "c": 17}, "freed": [], "own_gap": [("merced", "40858")], "renames": [], "batch": HF.MISSING_21,
-        "records": 21, "public": 21, "replaced": []},
+        "records": 21, "public": 20, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))

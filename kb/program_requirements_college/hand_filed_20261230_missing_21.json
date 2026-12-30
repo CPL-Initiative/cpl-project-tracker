@@ -10,8 +10,8 @@
   "filed_by": "the missing-records worker (S880)"
  },
  "records": 21,
- "public": 21,
- "not_public": 0,
+ "public": 20,
+ "not_public": 1,
  "refused": [],
  "with_outcomes": 19,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_21';",
@@ -23,14 +23,15 @@
      "control_number": "30354",
      "title": "Occupational Safety and Health",
      "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-     "confidence": 85,
-     "public": true,
+     "confidence": 60,
+     "public": false,
      "flags": [
+      "total_outside_award",
       "list_incomplete"
      ],
      "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
      "outcomes": 3,
-     "sha256": "1923214f7caf592e166ada43523500ea271b5a9a0fd18d780d3760889adbb326"
+     "sha256": "c8b159cf5ebd801508ee7572f55410d68987d69107b826b5cf2a68a7f5044251"
     },
     {
      "control_number": "30408",
@@ -310,6 +311,6 @@
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Porterville College\" -f only=32284,36021,36022,36023,37239,44014,45470"
   }
  },
- "at_or_over_public_line": 21,
+ "at_or_over_public_line": 20,
  "held_from_public_by_flag": 0
 }
