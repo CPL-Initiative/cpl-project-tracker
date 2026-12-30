@@ -1,0 +1,24 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-30_s880_engl_c1000e_own_card.sql: ENGL C1000E gets its own card.",
+ "migration": "kb/migrations/2026-12-30_s880_engl_c1000e_own_card.sql",
+ "rollback": ["kb/migrations/2026-12-30_s880_engl_c1000e_own_card_rollback.sql"],
+ "table": "public.kb_curation",
+ "ruling": "sam-ccn-structures-gold-standard-2026-11-14: \"CCN structures should be our gold standard\"",
+ "read_at": "2026-12-30 13:08:56.900548+00",
+ "rows": 1,
+ "before": [
+  {"course_id": "ENGL C1000E", "field": "merge_into", "value": "ENGL C1000", "reviewer_email": "automerge-v1@bot", "reviewed_at": "2026-06-12T22:47:01.69179+00:00", "validated_at": null, "validated_by": null}
+ ],
+ "read_beside_it": {"rows_by_a_person_on_either_number": 0, "rows_folded_into_engl_c1000e": 0, "other_common_numbers_folded": 0},
+ "rehearsal": {
+  "how": "export_unified_courses() run twice through UC_KB_DIR and UC_OUT_DIR, on kb/ and on a copy whose overlay lacks the row",
+  "new_cards": ["ENGL C1000E"],
+  "courses_on_it": 33,
+  "colleges_on_it": 33,
+  "units": [3, 6],
+  "cards_gone": 0,
+  "members_moved_on_other_cards": 0,
+  "changed": "ENGL C1000's count of folded numbers reads 1 where it read 2; one merge suggestion for a person names the new card"
+ },
+ "applied": null
+}
