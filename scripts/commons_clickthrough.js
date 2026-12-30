@@ -61,6 +61,13 @@ async function openCommons(browser, base, desk) {
   await ctx.addInitScript(() => { try { localStorage.setItem("cplFirstLight.optOut.v1", "1"); } catch (e) { /* blocked */ } });
   const page = await ctx.newPage();
   page.threw = [];
+  await ctx.addInitScript(() => { window.__log = []; const sb = window.scrollBy.bind(window), st = window.scrollTo.bind(window), t0 = () => Math.round(performance.now());
+    window.scrollBy = function (x, y) { const b = window.scrollY; sb(x, y); window.__log.push(["by", Math.round(y), Math.round(b), Math.round(window.scrollY), t0()].join(" ")); };
+    window.scrollTo = function (...a) { const b = window.scrollY; st(...a); window.__log.push(["to", JSON.stringify(a), Math.round(b), Math.round(window.scrollY), t0()].join(" ")); };
+    const siv = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function (...a) { const b = window.scrollY; siv.apply(this, a); window.__log.push(["into", this.id || this.className, Math.round(b), Math.round(window.scrollY), t0()].join(" ")); };
+    let last = ""; const tick = () => { const h = document.getElementById("ccol-panel-h"), r = h && h.getBoundingClientRect(), u = document.querySelector("#commons-root .ccol-tabs");
+      const now = ["top " + (r ? Math.round(r.top) : "-"), "y " + Math.round(window.scrollY), "doc " + document.documentElement.scrollHeight, "cards " + (u ? u.offsetHeight : "-"), "open " + document.querySelectorAll("#commons-root .ccol-keys").length].join(", ");
+      if (now !== last) { last = now; window.__log.push(t0() + ": " + now); } requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
   page.on("pageerror", (e) => page.threw.push(String(e && e.message || e).slice(0, 160)));
   await page.route("**/*", (route) => {
     const u = route.request().url();
@@ -181,6 +188,7 @@ function judge(link, L, threw) {
         // The rows may come from a file read after the press, so a landing not right yet is read again for a while.
         let L = await landing(page, link), j = judge(link, L, page.threw);
         for (let i = 0; i < 40 && j.why.length; i++) { await page.waitForTimeout(500); L = await landing(page, link); j = judge(link, L, page.threw); }
+        if (link.number) (await page.evaluate(() => window.__log.slice(-14))).forEach((x) => console.log("LOOK " + (j.why.length ? "BAD " : "good ") + link.href.slice(15) + " | " + x));
         results.push(Object.assign({ href: link.href, said: link.said, from: link.number ? "card" : "AI Assist", ok: !j.why.length }, j));
       } catch (e) {
         results.push({ href: link.href, said: link.said, ok: false, why: ["the press failed: " + String(e && e.message || e).split("\n")[0].slice(0, 200)] });
