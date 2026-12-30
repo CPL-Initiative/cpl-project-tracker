@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 706 (Dec 30, 05:06Z)
+
+- **#5827 is cleared by COBIx** at `cc7132cf3872586bd845d54dd35f9b231baac643` (05:01Z) and marked ready (05:05Z); its helper was told to push nothing more and report. It merges when its tests are green. **Then the load:** `bash $S/door/load_seq.sh <copy of kb/program_requirements_college/hand_filed_20261229_missing_16.json>` (4 colleges, 20 records; put the copy at `$S/door/m16.json`), a display step, **one recount** (`harvest-gap-census.yml`), one line to Sam.
+- **Round 18's brief is written:** `$S/briefs/missing_records_18.md` (made by `make18.py`; 50 programs at MiraCosta, Feather River, East Los Angeles, Crafton Hills, Sequoias; list `$S/missing18/live_list.tsv`; round mark `s880t`, batch ending `_missing_18`, worktree `official`, branch `claude/missing-records-18-s880`; it also mends Foothill 06103 and Los Angeles Trade-Technical 21842). **Start it when a helper finishes** (`Agent`, `general-purpose`, the brief's path in the prompt); four run now.
+
 ## NEWEST STATE, 705 (Dec 30, 05:05Z)
 
 - **#5839 (the cap) is ready since 05:04Z,** head `a822612bcb`; marking it ready started its tests again (run 52683445797), and a background job posts the Ready line when they are green. `check_generated.sh` passed.
