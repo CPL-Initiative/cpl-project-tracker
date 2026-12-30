@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 657 (Dec 30, 01:25Z)
+
+- **Checkpoint 17 is [#5824](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5824)** (`6578e957ef`, branch `claude/s880-checkpoint-17`, worktree `verify`), ready; its 58 tests pass and `check_generated.sh` named only the spend file, now rebuilt. A checkpoint's merge restarts Rule 9's count.
+- Memory rows still to add as `proposed`: the two wrong-page checks, a rule told to Sierra in words did not hold, the database library's retry rule, the exhibit search's cause (after its indexes are live).
+
 ## NEWEST STATE, 656 (Dec 30, 01:22Z)
 
 - **Round 14, its helper's second report.** The load lines (`gh workflow run program-requirements-college.yml -f step=load -f college="…" -f only=…`) and the undo stand in `hand_filed_20261229_missing_14.json`; expect 10, 9, 1 and 2 new rows. **For a person:** 42678, 20632 (2 of the state's 5 courses), 04223, 12331 (close matches); 01957 (the page says 43 units, its lists add to 47.5); 45097 (from Laney's own Cal-GETC form); 40742 (HSE650 where the state lists HSE 640S); 32777 (prints neither course the state lists). Hartnell 31146 and 43620 share a page, as do 35458 and 44729; Santa Ana 46120 and 46121 share one entry.
