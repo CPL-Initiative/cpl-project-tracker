@@ -1,7 +1,7 @@
 ---
 title: The Catalog Commons List norms, what every common reference's List shares and what stays different
 created: 2026-11-01
-updated: 2026-12-27
+updated: 2026-12-30
 tags: [reference, commons, commons-list, ui]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -42,8 +42,8 @@ nice side bar that opens for courses on SkyView."* (cpl_memory `sam-the-list-is-
 Each reference's List becomes its one workspace, in this shape, top to bottom:
 
 1. **One line of the reference's counts,** each a word that opens where its card's count opens, outside the fold: the
-   CSM Workspace's *Today* line (#2727). The line carries the Commons row (the headline, confirmed by a person, each
-   known issue); the List's own filter row keeps the per-filter counts, so a count shows once.
+   CSM Workspace's *Today* line (#2727). The line carries the Commons row (the headline, each known issue); the List's
+   own filter row keeps the per-filter counts, so a count shows once.
 2. **The action and metric cards,** folded behind one word for the visit (*Hide the summary*, *Show the summary*).
 3. **The List,** full width. A row's title opens **a side panel** beside the table: the engine's `panel` hook
    (`commons_list.js`, #2738; the title's drawer moves into it, so nothing is lost), SkyView's course outline the model.
@@ -58,7 +58,7 @@ count opening the List's own filter where it has one. A line's count resets the 
 null limit drew an empty table. Programs (2026-11-04): a program's panel lists its courses block by block with the CPL on
 record at its college, reading a light record once from the panel. Courses (2026-11-04): every count opens the List, SkyView one word away (Sam, 2026-11-04: *"Skyview is still too buggy to make the main workspace"*, reversing 2026-11-03's SkyView first; each job count opens its filter, `tests/coci_list_jobs.test.js`), the line shares the tab's one read of the
 Commons file with its Progress page, and a course's panel lists the local courses its M-ID holds. Programs' Program
-records view is next, in three PRs: the panel carries the record's card (its checks in full, the flags, each course's codes, flag marks, outcomes and CPL dialog, Side by side, and Confirm and Needs a fix or the sign-in) with *Confirmed by a person* and a reviewer's *Waiting on your reading* as List filters (2026-11-04, `tests/program_requirements_list_record_port.test.js`); then every way in opens the List (each Progress count on its filter, a call's record searched with its panel open, CPL Pathways' college line on the College filter; an older `view: "records"` address maps to the List), Program records' District, College, SWP Region and CIP Sector dropdowns sit over the List, the records on programs COCI does not list as active are rows under their own filter, a record with items for the college points to its drafts on Catalogs, and side by side's next record follows the List's order (2026-11-04); then the view is deleted. Courses' older view follows.
+records view is next, in three PRs: the panel carries the record's card (its checks in full, the flags, each course's codes, flag marks, outcomes and CPL dialog, Side by side, and Confirm and Needs a fix or the sign-in) with a reviewer's *No reviewer's reading* as a List filter (2026-11-04, `tests/program_requirements_list_record_port.test.js`; the filter *Confirmed by a person* left on 2026-12-30); then every way in opens the List (each Progress count on its filter, a call's record searched with its panel open, CPL Pathways' college line on the College filter; an older `view: "records"` address maps to the List), Program records' District, College, SWP Region and CIP Sector dropdowns sit over the List, the records on programs COCI does not list as active are rows under their own filter, a record with items for the college points to its drafts on Catalogs, and side by side's next record follows the List's order (2026-11-04); then the view is deleted. Courses' older view follows.
 
 ## What every List shares
 
