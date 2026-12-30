@@ -168,7 +168,7 @@
   }
   // Mt. San Antonio, Mt. San Antonio College: one key for the names the two files give a college.
   function collegeKey(n) { return String(n || "").toLowerCase().replace(/\b(college|community|the|of)\b/g, "").replace(/[^a-z]/g, ""); }
-  /* What stands behind each row, by its title: { programs: [{ adult, school, name, region, course, near }], adult, nc: how
+  /* What stands behind each row, by its title: { programs: [{ adult, school, name, region, course, sure }], adult, nc: how
      many of each; groups: the groups it is tied to; noncredit: colleges where noncredit training earns it; teaches: the
      ROP or adult school whose course it is }. asks: the rows of their own. rest: the groups that match no single row. */
   function of(D) {
@@ -213,7 +213,7 @@
     Object.keys(schools).forEach(function (n) {
       (schools[n].programs || []).forEach(function (p) {
         (p[2] || []).forEach(function (x) {
-          if (known[x[5]] && x[6] >= SURE) put(at(x[5]), { adult: false, school: college(n), name: p[0] || "", region: schools[n].region || "", course: x[1], near: x[6] < 100 });
+          if (known[x[5]] && x[6] >= SURE) put(at(x[5]), { adult: false, school: college(n), name: p[0] || "", region: schools[n].region || "", course: x[1], sure: x[6] });
         });
       });
     });
@@ -271,23 +271,23 @@
 
   /* ── The programs behind it, beside the list ── */
   function listed(names) { return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1]; }
-  // Request it, or the review of one a college has sent: the Credential Catalog's own page on it, in the bar below.
+  // Request, or the review of one a college has sent: the Credential Catalog's own page on it, in the bar below.
   function asking(r, o) {
-    var says = r.ask.review ? "See its review" : "Request it", b = tag("button", { type: "button", cls: "cplpwc-act", "aria-label": says + ": " + r.t + ", in the bar below" }, [says]);
+    var says = r.ask.review ? "See its review" : "Request", b = tag("button", { type: "button", cls: "cplpwc-act", "aria-label": says + ": " + r.t }, [says]);
     b.addEventListener("click", function () { request(r, o, b); });
     return b;
   }
   function request(r, o, opener) {
     var a = r.ask, q = [["credential", a.credential], ["issuer", a.issuer], ["college", o.college]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
-    return o.bar({ college: o.college, what: r.t, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: a.review ? "In the Credential Catalog" : "Request this certification",
-      via: a.review ? "A review of it is under way." : "The Credential Catalog\u2019s own form. A college\u2019s faculty decide.", frameTitle: "The Credential Catalog on " + r.t });
+    return o.bar({ college: o.college, what: r.t, exhibits: [], opener: opener, url: CATALOG + "?" + q, heading: a.review ? "In the Credential Catalog" : "Request",
+      via: a.review ? "Under review." : "Faculty decide.", frameTitle: "The Credential Catalog on " + r.t });
   }
   // A credential's place on the Adult Ed page, in the same bar; a new tab is the reader's own choice.
   function place(el, o, at, name) {
-    var a = el("a", { cls: "cplpwc-act", href: PAGE + at, text: name + " on " + PAGE_NAME });
+    var a = el("a", { cls: "cplpwc-act", href: PAGE + at, text: name + " starting points" });
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      if (o.bar({ college: o.college, what: name, exhibits: [], opener: a, url: PAGE + at, heading: PAGE_NAME, via: "The schools, the colleges nearby and a first step for each credential.", frameTitle: PAGE_NAME })) e.preventDefault();
+      if (o.bar({ college: o.college, what: name, exhibits: [], opener: a, url: PAGE + at, heading: PAGE_NAME, via: "Schools, nearby colleges and first steps.", frameTitle: PAGE_NAME })) e.preventDefault();
     });
     return a;
   }
@@ -302,7 +302,7 @@
         text: function (p, k) { return k === "name" && p.course ? p.name + " " + p.course : p[k]; },
         cell: function (p, k) {
           if (k === "region" && p.region.indexOf("/") > 0) return el("span", null, [].concat.apply([], p.region.split("/").map(function (x, i) { return i ? ["/", el("wbr"), x] : [x]; })));
-          return k === "name" && p.course ? el("span", null, [p.name, el("span", { cls: "cplpt-c", text: (p.near ? "Its course, matched by title: " : "Its course: ") + p.course })]) : p[k];
+          return k === "name" && p.course ? el("span", null, [p.name, el("span", { cls: "cplpt-c", text: "Its course" + (p.sure < 100 ? ", confidence " + p.sure : "") + ": " + p.course })]) : p[k];
         } }));
     }
     out.push(h.title(r.t));
@@ -311,8 +311,7 @@
     if (r.ask) say([r.ask.review ? "A college\u2019s record of it is being reviewed. " : "No California community college awards credit for it yet. ", asking(r, o)]);
     if (w.teaches) say(w.teaches.who + " teaches this course, and " + listed(w.teaches.credit) + (w.teaches.credit.length === 1 ? " awards" : " award") + " credit for it.");
     if (w.noncredit.length) say("At " + listed(w.noncredit) + ", noncredit training earns this credit.");
-    if (exam.length) say("Where a program names its course, that college has exam credit in MAP for the course\u2019s credit version. A student who completes the noncredit course can ask for that credit on the college\u2019s credit side."
-      + (exam.some(function (p) { return p.near; }) ? " Matched by title means the college hasn\u2019t confirmed the pair yet." : ""));
+    if (exam.length) say("A course named under a program has a credit version with exam credit in MAP. A student who completes the noncredit course can ask the college for that credit.");
     if (near.length && near.length < all.length) {
       out.push(h.heading("In " + region + " (" + near.length + ")"));
       table("near", "Programs in " + region, near, true);
@@ -326,7 +325,7 @@
   // The programs a filter's rows leave out, in one line under the list.
   function foot(f, o) {
     var on = f === "adult-ed" ? "adult" : "nc", left = made.rest.filter(function (x) { return x[on]; }), n = left.reduce(function (sum, x) { return sum + x[on]; }, 0);
-    return n ? tag("p", { cls: "cplpt-p" }, ["Another " + many(n, on === "adult" ? "adult ed program" : "noncredit program") + (n === 1 ? " matches" : " match") + " no single credential here: " + listed(left.map(function (x) { return x.name; })) + ". ", place(tag, o, "", "See them")]) : null;
+    return n ? tag("p", { cls: "cplpt-p" }, ["Another " + many(n, on === "adult" ? "adult ed program" : "noncredit program") + (n === 1 ? " matches" : " match") + " no single credential here: " + listed(left.map(function (x) { return x.name; })) + ". ", place(tag, o, "", "Their")]) : null;
   }
 
   // Its words to press are the list's own (.cplpwc-act, cpl_pathways.js).

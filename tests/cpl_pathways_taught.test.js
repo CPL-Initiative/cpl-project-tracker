@@ -91,7 +91,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   same("(2) its issuer where the Catalog's record is that certification, and its programs' field", [txt(cell(p, "Medical assistant (CCMA)", 1)), txt(cell(p, "Medical assistant (CCMA)", 2)), txt(cell(p, "Notary public", 1))], ["National Healthcareer Association", "Health Professions", ""]);
   press(p, "Medical assistant (CCMA)", "Request"); await p.settle();
   same("(2) ⭐ Request opens the Credential Catalog's own form, in the bar below", [txt(bar(p).querySelector("h3")), bar(p).querySelector("iframe").getAttribute("src")],
-    ["Request this certification", "library/adopt/?credential=Certified%20Clinical%20Medical%20Assistant%20(CCMA)&issuer=National%20Healthcareer%20Association"]);
+    ["Request", "library/adopt/?credential=Certified%20Clinical%20Medical%20Assistant%20(CCMA)&issuer=National%20Healthcareer%20Association"]);
   row(p, "Notary public").querySelector(".cplpwc-open").click(); await p.settle();
   same("(2) its name opens the same, and one the Catalog does not hold goes by its own", bar(p).querySelector("iframe").getAttribute("src"), "library/adopt/?credential=Notary%20public");
   row(p, "Tax preparer").querySelector(".cplpwc-open").click(); await p.settle();
@@ -110,7 +110,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   label().click(); await p.settle();
   check("(3) ⭐ its programs open beside the list, its title in the keyboard's hands", panel(p) && p.w.document.activeElement.id === "cplpwc-panel-t" && txt(p.w.document.activeElement) === "Also taught in" && txt(panel(p).querySelector("h2")) === "Medical assistant (CCMA)" && label().getAttribute("aria-expanded") === "true");
   same("(3) ⭐ each with its school or college, its name and its region", programs(panel(p)), ["Amador Adult Education | Medical Assistant | Amador County", "Downey Adult School | Medical Assistant | Los Angeles", "El Camino College | Medical Assistant | Los Angeles", "Turlock Adult School | Clinical Medical Assistant | Central Valley/Mother Lode"]);
-  check("(3) how many of each, and the way to ask", /3 adult ed programs and 1 noncredit program teach toward it\. No California community college awards credit for it yet\. Request it/.test(txt(panel(p)).replace(/\.(?=[A-Z])/g, ". ")), txt(panel(p)).slice(0, 260));
+  check("(3) how many of each, and the way to ask", /3 adult ed programs and 1 noncredit program teach toward it\. No California community college awards credit for it yet\. Request/.test(txt(panel(p)).replace(/\.(?=[A-Z])/g, ". ")), txt(panel(p)).slice(0, 260));
   const away = [...panel(p).querySelectorAll("a")].pop();
   away.click(); await p.settle();
   same("(3) ⭐ its place on the Adult Ed page opens in the bar below", [away.getAttribute("href"), bar(p).querySelector("iframe").getAttribute("src"), txt(bar(p).querySelector("h3")), opened], ["library/adult-ed-cpl-starting-points/#credential-medical-assistant-ccma", "library/adult-ed-cpl-starting-points/#credential-medical-assistant-ccma", "Adult Education and Noncredit CPL Starting Points", 0]);
@@ -122,7 +122,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   check("(3) on a phone the label under the name does the same, and keeps its own place", !panel(p) && !!p.w.document.activeElement.closest(".cplpt-under"));
   const says = async (t) => { cell(p, t, 7).querySelector("button").click(); await p.settle(); return txt(panel(p)); };
   let words = await says("Basic Computer Keyboarding");
-  check("(3) a noncredit course says what its college has for its credit version, and which pair no college has confirmed", /that college has exam credit in MAP for the course’s credit version/.test(words) && /Its course: Keyboarding for the Office/.test(words) && /Its course, matched by title: Keyboarding Practice/.test(words) && !/Office Machines/.test(words), words);
+  check("(3) a noncredit course says what its college has for its credit version, and the confidence of a pair matched by title", /has a credit version with exam credit in MAP/.test(words) && /Its course: Keyboarding for the Office/.test(words) && /Its course, confidence \d\d: Keyboarding Practice/.test(words) && !/Office Machines/.test(words), words);
   words = await says("Apparel Construction 1");
   check("(3) credit earned through noncredit names its college", /At El Camino College, noncredit training earns this credit\./.test(words), words);
   words = await says("Creating an Online Business");
@@ -135,7 +135,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
     ["#cpl-pathways/credentials/adult-ed", "Credentials adult schools teach toward", ["Medical assistant (CCMA)", "OSHA 30 Card", "Certified Nurse Assistant (CNA)", "Notary public", "Tax preparer", "Creating an Online Business"]]);
   same("(4) its lead says how many already earn credit", p.lead(), "6 of 11 credentials. 3 of them earn credit at a California community college.");
   const foot = [...p.root.querySelectorAll(".cplpw-list > .cplpt-p, #cplpw-list > .cplpt-p")].map(txt).join(" ");
-  check("(4) ⭐ the programs that match no single credential are counted under it", /^Another 2 adult ed programs match no single credential here: Welding and Gas metal arc license\. See them on Adult Education/.test(foot), foot);
+  check("(4) ⭐ the programs that match no single credential are counted under it", /^Another 2 adult ed programs match no single credential here: Welding and Gas metal arc license\. Their starting points$/.test(foot), foot);
   await p.press(/^Noncredit \(/);
   same("(4) Noncredit has its own", [p.at(), p.title(), cells(p).length], ["#cpl-pathways/credentials/noncredit", "Credentials noncredit programs teach toward", 4]);
   p = await start("credentials/noncredit");

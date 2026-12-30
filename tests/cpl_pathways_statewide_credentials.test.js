@@ -102,7 +102,7 @@ function load(opts) {
   await settle();
   check("a college's head names it", txt(root.querySelector(".cplpw-h")) === MT);
   const c2 = [...root.querySelectorAll(".cplpw-card")];
-  check("its Credentials card: awarded here, and how many it could add", txt(c2[1].querySelector(".cplpw-card-n")) === "1" && /7 more could be added/.test(txt(c2[1])), txt(c2[1]));
+  check("its Credentials card: awarded here, and how many it could add", txt(c2[1].querySelector(".cplpw-card-n")) === "1" && /7 more to adopt/.test(txt(c2[1])), txt(c2[1]));
   const box = root.querySelector(".cplpw-recs");
   check("the recommended box counts all six", box && /could adopt \(6\)/.test(txt(box.querySelector("h3"))), box && txt(box.querySelector("h3")));
   let names = [...root.querySelectorAll(".cplpw-rec h4")].map(txt);

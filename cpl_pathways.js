@@ -5288,7 +5288,7 @@
       : fit.t + " can earn " + andList(codes) + " at " + rec.college + ". " + (codes.length === 1 ? "It is not" : "None is") + " in this program.";
   }
   function couldEarnHere(rec, c) {
-    var printed = c && !c.st.indexOf("Could") ? Object.keys(rec.display.courses).map(statKey) : [], mine = printed.length ? courseCodes(c).filter(function (x) { return printed.indexOf(statKey(x)) >= 0; }) : [];
+    var printed = c && c.adopt ? Object.keys(rec.display.courses).map(statKey) : [], mine = printed.length ? courseCodes(c).filter(function (x) { return printed.indexOf(statKey(x)) >= 0; }) : [];
     return !mine.length ? "" : c.t + " could earn " + (mine.length > 5 ? mine.length + " courses" : andList(mine)) + " in this program, once " + rec.college + " adopts it.";
   }
   function andList(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]; }
@@ -5631,7 +5631,7 @@
       if (mine) { row.st = "Earns credit here"; row.u = mine[1] != null ? Number(mine[1]) : row.u; row.course = mine[2] || ""; here.push(row); return; }
       var cc = (c.c || []).filter(function (x) { return x[0] === at; })[0];
       if (!cc) return;
-      row.st = "Adopt"; row.course = cc[1] || "";
+      row.st = "Adopt"; row.adopt = true; row.course = cc[1] || "";   // the flag is for rules, the status for readers
       could.push(row);
       if ((row.sw || row.ai) && a.length) recs.push(row);
     });
@@ -5706,7 +5706,7 @@
         var url = "library/adopt/" + (college ? "?college=" + encodeURIComponent(college) : "");
         if (college && getBar.host) {
           openGetCreditBar({ college: college, what: r ? r.t : "", exhibits: [], opener: opener, url: url,
-            heading: "Credential Catalog for " + college, via: "Could be added" + (r && r.course ? ", for " + r.course : ""),
+            heading: "Credential Catalog for " + college, via: "To adopt" + (r && r.course ? " for " + r.course : ""),
             frameTitle: "The Credential Catalog for " + college });
           return;
         }
@@ -6290,7 +6290,7 @@
         var cs = credSet(college);
         card(cs ? statNum(cs.here.length) : adoptState.error ? "TBA" : "Reading", "Credentials", state
           ? "Earn credit"
-          : "Earn credit here" + (cs ? "; " + statNum(cs.could.length) + " more could be added" : ""), "creds");
+          : "Earn credit here" + (cs ? "; " + statNum(cs.could.length) + " more to adopt" : ""), "creds");
         card(fig(count(function (r) { return r.h > 0; })), "CPL here", "Programs where credit counts", "here", notYet);
         card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with credit to adopt", "adopt", notYet);
         // The fourth card counts programs too (Sam, 2026-11-06, call 1: "Yes to all"), so every card opens the List.
