@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 785 (Dec 30, 12:15Z)
+
+- **#5856 (the plan) has its Ready line; it waits for COBIx.** #5857 (checkpoint 20): its fast tests run.
+- **`$S/door/after21.sh` is written, not started:** six loads from the batch file on `main`, the reread of Las Positas 39074 and 45735 (extracted run read from `main`: 52715673163 at the first look), one display step. Start it in the background once #5858 is ready.
+- **Round 22: West Valley College is closed to automated reads** (robots.txt, sorted December 2), so its six programs get their verdict from what is on file and 45363 stays *could not be read* with a tracked row. The catalog PDF a person supplied (463 pages, build of December 1) would settle them: **to ask Sam when it fits**, beside Monterey Peninsula.
+
 ## NEWEST STATE, 784 (Dec 30, 12:09Z)
 
 - **Round 21 is open as #5858 (draft, head `d4b9b23158` at the first look):** 21 of the 42 are printed and filed, 21 have their answer (4 under another number, 5 retired for Cal-GETC, 12 not in the catalog); two older Las Positas records mended (39074, 45735). I read seven against the page's words: six stand; **Las Positas 30354 goes from 85 to 60** (9 units printed for a certificate of 16 to under 30; asked of its helper). After its push: ready, COBIx, then the loads from a copy of `after20.sh` (six colleges, the two mended ones by reread), then the word to round 22's helper.
