@@ -1,0 +1,388 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Reedley College's 4 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The first read (run 52757309657) printed the catalog's sections and showed that each department keeps its entries one level lower. This read prints the 42 departments by name, the entries of the 39 departments that hold a record of ours, the pages on certificates, transfer patterns and areas of study, and the downloads page for an addendum. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3102",
+   "why": "the 42 departments, by name and number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3201",
+   "why": "the entries of department 3505",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3210",
+   "why": "the entries of department 3506",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3213",
+   "why": "the entries of department 3507",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3218",
+   "why": "the entries of department 3508",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3223",
+   "why": "the entries of department 3509",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3226",
+   "why": "the entries of department 3510",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3231",
+   "why": "the entries of department 3511",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3234",
+   "why": "the entries of department 3512",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3248",
+   "why": "the entries of department 3513",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3252",
+   "why": "the entries of department 3514",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3257",
+   "why": "the entries of department 3516",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3263",
+   "why": "the entries of department 3517",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3268",
+   "why": "the entries of department 3519",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3278",
+   "why": "the entries of department 3520",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3290",
+   "why": "the entries of department 3521",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3294",
+   "why": "the entries of department 3522",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3299",
+   "why": "the entries of department 3523",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3305",
+   "why": "the entries of department 3524",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3307",
+   "why": "the entries of department 3525",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3311",
+   "why": "the entries of department 3526",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3327",
+   "why": "the entries of department 3527",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3302",
+   "why": "the entries of department 3529",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3342",
+   "why": "the entries of department 3530",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3346",
+   "why": "the entries of department 3531",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3357",
+   "why": "the entries of department 3532",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3359",
+   "why": "the entries of department 3533",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3371",
+   "why": "the entries of department 3534",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3380",
+   "why": "the entries of department 3535",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3384",
+   "why": "the entries of department 3536",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3397",
+   "why": "the entries of department 3537",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3400",
+   "why": "the entries of department 3538",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3404",
+   "why": "the entries of department 3539",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3409",
+   "why": "the entries of department 3540",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3419",
+   "why": "the entries of department 3541",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3425",
+   "why": "the entries of department 3542",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3154",
+   "why": "the entries of department 3634",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3645",
+   "why": "the entries of department 3644",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3650",
+   "why": "the entries of department 3649",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3711",
+   "why": "the entries of department 3710",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3082",
+   "why": "the parts of the certificate and degree requirements",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3083",
+   "why": "the parts of the transfer requirements",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3088",
+   "why": "the areas of study",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getPage?catalogId=23&id=3082",
+   "why": "the certificate and degree requirements",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getPage?catalogId=23&id=3083",
+   "why": "the transfer requirements: Cal-GETC (45205)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getPage?catalogId=23&id=3093",
+   "why": "the catalog's downloads, for an addendum",
+   "capture_view": true
+  }
+ ]
+}
