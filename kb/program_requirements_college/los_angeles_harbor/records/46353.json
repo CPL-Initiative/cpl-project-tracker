@@ -1,0 +1,184 @@
+{
+ "college": "Los Angeles Harbor College",
+ "control_number": "46353",
+ "shape": "certificate",
+ "title": "Business Management",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=7",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 5,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    17.0,
+    17.0
+   ],
+   "stated": [
+    17.0,
+    17.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 4,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Business Management – Certificate of Achievement (CA)",
+   "measure": "units",
+   "total_units": {
+    "min": 17,
+    "max": 17
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Communication: Demonstrate effective written and oral communication skills by presenting clear, concise, and professional business information tailored to diverse audiences.",
+    "Cognition. Apply critical Thinking and problem-solving strategies to evaluate business scenarios, make informed decisions, and develop practical management solutions.",
+    "Information Literacy and Technological Competency: Identify, evaluate, and utilize relevant business information and digital tools to analyze data, support operations, and improve organizational performance.",
+    "Social Responsibility and Ethics: Recognize ethical issues in business and demonstrate responsible decision-making that reflects integrity, equity, and respect for diverse perspectives."
+   ],
+   "careers": [
+    "general and operations managers",
+    "administrative service managers",
+    "buyers and purchasing agents",
+    "cost estimators"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED CORE COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 17,
+     "max": 17
+    },
+    "courses": [
+     {
+      "code": "BUS 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 005",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 032",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ACCTG 001",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MGMT 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The program is one of the ten the catalog's addendum of September 10, 2026 adds ('Degree and Certificate Additions'); 'Effective Spring 2026'.",
+   "BUS 032 prints with a star: '*This course has a prerequisite.'"
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_13",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=7",
+  "retrieved": "2026-12-29 13:18-13:24 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement), and the section prints the state's own number, 46353; all 5 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-13-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52608072813, 52615876973",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "3ef4859aff4ca3a00a361df08de5d5d8c0ae3651aff46e0260046378949ff55c",
+  "parser_notes": [
+   "1 list, 5 course rows, addendum PDF pages 7 and 8"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}

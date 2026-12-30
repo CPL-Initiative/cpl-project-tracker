@@ -302,8 +302,8 @@ check(ret[B.BAR]["value"] == 0 and [f["code"] for f in ret[B.FLAGS]][-1:] == [B.
 check(B.retired_record({"verdict": "RETIRED"})[B.BAR]["value"] == 0, "a retired certificate with no record is 0")
 # The two 11-28 rounds as filed (item 1 adds D). prints=None: a program the current catalog prints stays in its round's
 # file and leaves the letters by CATALOG_PRINTS (S880: Mt. San Antonio 36115, Saddleback 43591 and 43732, three at College
-# of the Canyons, Fresno City 21227, Butte 30774, Gavilan 33134 and 42771, College of Marin 45592, Rio Hondo 42032 and nine
-# at Mt. San Jacinto).
+# of the Canyons, Fresno City 21227, Butte 30774, Gavilan 33134 and 42771, College of Marin 45592, Rio Hondo 42032, nine at
+# Mt. San Jacinto, Los Angeles Harbor 46354 and 46494, and Imperial Valley 39802 and 40055).
 NIC = B.not_in_catalog_round((B.NOT_IN_CATALOG_ROUND, B.CATALOG_CHECK_ROUND), prints=None)
 letters = {}
 for v in NIC.values():
@@ -321,7 +321,8 @@ check(left == set(r385) & B.catalog_prints() == {("mt_san_antonio", "36115"), ("
           ("college_of_the_canyons", cn) for cn in ("43385", "44235", "45875")} | {
           ("fresno_city", "21227"), ("butte", "30774"), ("gavilan", "33134"), ("gavilan", "42771"),
           ("college_of_marin", "45592"), ("rio_hondo", "42032")} | {
-          ("mt_san_jacinto", cn) for cn in ("24376", "24448", "24450", "35093", "38818", "38820", "39949", "43810", "45127")},
+          ("mt_san_jacinto", cn) for cn in ("24376", "24448", "24450", "35093", "38818", "38820", "39949", "43810", "45127")} | {
+          ("los_angeles_harbor", "46354"), ("los_angeles_harbor", "46494"), ("imperial_valley", "39802"), ("imperial_valley", "40055")},
       "a program of the 385 the current catalog prints takes no letter: %r" % sorted(left))
 
 
@@ -383,7 +384,7 @@ s880 = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.absp
 check(s880.returncode == 0, "tests/catalog_check_round_s880_test.py passes")
 for words in ("missing_records_s880f_test.py", "missing_records_s880g_test.py", "missing_records_s880h_test.py",
               "missing_records_s880i_test.py", "missing_records_s880j_test.py", "missing_records_s880k_test.py",
-              "missing_records_s880l_test.py"):
+              "missing_records_s880l_test.py", "missing_records_s880m_test.py"):
     ran = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), words)])
     check(ran.returncode == 0, "tests/%s passes" % words)
 

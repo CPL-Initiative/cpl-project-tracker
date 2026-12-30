@@ -1,0 +1,615 @@
+{
+ "batch": "hand_filed_20261229_missing_13",
+ "extracted_run": "20261229",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-13-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52608072813, 52615876973",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 43,
+ "public": 38,
+ "not_public": 5,
+ "refused": [],
+ "with_outcomes": 39,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261229_missing_13';",
+ "replaces": {
+  "los_angeles_pierce": [
+   "45035"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "los_angeles_pierce",
+   "control_number": "45035",
+   "why": "an empty read (run 39006383070): no course list, no outcome and no career",
+   "before_sha256": "1f95f688d7fc52a894d665c83ee2de23f5b1dc85e731c0dd90bb30b2d164565a",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "f420603b1771bdf37130fe050baf920ac8d53434ba5a17a039825777b48060c3",
+   "before": {
+    "college": "Los Angeles Pierce College",
+    "control_number": "45035",
+    "shape": "certificate",
+    "title": "Cal-GETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=31",
+    "record_shape": 6,
+    "stop_reason": "max_tokens",
+    "usage": {
+     "input_tokens": 42176,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "output_tokens": 29753
+    },
+    "cost_usd": 0.76376,
+    "ms": 121375,
+    "seconds": 121.9,
+    "parts": 2,
+    "error": "part 1 of 2: the record ran past max_tokens",
+    "score": null,
+    "record": null,
+    "extracted_run": "39006383070",
+    "catalog_year": "2026-2027"
+   }
+  }
+ ],
+ "colleges": {
+  "imperial_valley": {
+   "college": "Imperial Valley College",
+   "records": [
+    {
+     "control_number": "08995",
+     "title": "Child Development - Infant/Toddler Specialization",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8625",
+     "outcomes": 3,
+     "sha256": "2093cc8992ed7ce0fd6551e3b0afa9883de5a35b5eebd0f87465326b48c700a7"
+    },
+    {
+     "control_number": "15727",
+     "title": "Child Development - Administration: Specialization",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8623",
+     "outcomes": 5,
+     "sha256": "0d95c809f7c8cae0cce5e6f8225e6bc6535e5fa38d1ed27be211bed19892824b"
+    },
+    {
+     "control_number": "19060",
+     "title": "University Studies: Arts and Humanities",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+     "outcomes": 0,
+     "sha256": "52775541b4baf633008df2de9b6b45bf2ae6efddfa79578f64209cd0fe11f23d"
+    },
+    {
+     "control_number": "19061",
+     "title": "University Studies: Behavioral and Social Sciences",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+     "outcomes": 0,
+     "sha256": "9542009770a98641494718b4b410253c7c4628b2e91af45a02b219c4b3350499"
+    },
+    {
+     "control_number": "19062",
+     "title": "University Studies: Science and Mathematics",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+     "outcomes": 0,
+     "sha256": "ff355f830d6aa7b269703c0ebd43bf828bce5306ccbb1ab54ff70aec2a5fe9d7"
+    },
+    {
+     "control_number": "30263",
+     "title": "Building Construction Technology: Carpentry Specialization",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8647",
+     "outcomes": 3,
+     "sha256": "80774d8f480b00f8032811af1659bcd2d121c23e99203a3d2c6fd9aed136b54a"
+    },
+    {
+     "control_number": "30445",
+     "title": "Water Treatment Systems Technology: Wastewater Treatment Specialization",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8645",
+     "outcomes": 3,
+     "sha256": "4c1ab77d891848383b3e355918e552fa3da9644967e7a2b22adb53f8dba68942"
+    },
+    {
+     "control_number": "31442",
+     "title": "Mathematics",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "close_match_verify"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336",
+     "outcomes": 3,
+     "sha256": "35d2df54ae3bed648a953fdd4b2980d898417a28ae2a6d4f6374611a08af3632"
+    },
+    {
+     "control_number": "35191",
+     "title": "Child Development Children with Special Needs Specialization",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8624",
+     "outcomes": 4,
+     "sha256": "fa1bc36b293e5b48a8bbbabe4fcdd82aabc5a5fe4ac945abea4991a209e7ea52"
+    },
+    {
+     "control_number": "39802",
+     "title": "Chicana/o Studies",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8311",
+     "outcomes": 3,
+     "sha256": "eeef0420425d2aecc2c9a3d7aed92944c7256d51254405e9f22381d8697e420f"
+    },
+    {
+     "control_number": "40055",
+     "title": "Nutrition and Dietetics",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8340",
+     "outcomes": 3,
+     "sha256": "454d36b5dceed5746cca76b566b040ea470df727cbadfd365ab71a39fcb17c3a"
+    },
+    {
+     "control_number": "45036",
+     "title": "California General Education Transfer Curriculum",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8639",
+     "outcomes": 0,
+     "sha256": "6beecac7ef6c0ca0d6d595dd2883984a6c07433bd50b8310cdf13b3ed87fe153"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Imperial Valley College\" -f only=08995,15727,19060,19061,19062,30263,30445,31442,35191,39802,40055,45036"
+  },
+  "los_angeles_harbor": {
+   "college": "Los Angeles Harbor College",
+   "records": [
+    {
+     "control_number": "08305",
+     "title": "Child Development",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=76",
+     "outcomes": 6,
+     "sha256": "0949fb7366233afa89a75d5032245500de3406fbe3a9b02839f111fee9a5c011"
+    },
+    {
+     "control_number": "36972",
+     "title": "ESL I - Beginning",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=100",
+     "outcomes": 6,
+     "sha256": "160bf31f5d8d82be3707c0569cceef1876c7d8d369aa901e16f3fe9f7c53d02e"
+    },
+    {
+     "control_number": "38718",
+     "title": "ESL Civics",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=100",
+     "outcomes": 3,
+     "sha256": "125338759776c7d5699410470e90e95ff7d3f075e8a217030ed5a15431bfe8f2"
+    },
+    {
+     "control_number": "44947",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=68",
+     "outcomes": 6,
+     "sha256": "b6db1ece75517e1f4f15707cdea936f2ef511b5d6719c1d5e2e7324d00ec8f78"
+    },
+    {
+     "control_number": "46276",
+     "title": "Library Technical Services",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=11",
+     "outcomes": 4,
+     "sha256": "af162fa6199e8abab04a03889a9c19e46314b1ef74680740a09f79c8eb2a9761"
+    },
+    {
+     "control_number": "46353",
+     "title": "Business Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=7",
+     "outcomes": 4,
+     "sha256": "44b70229a1971e1014594c2ce23eaca1ff787296acbe3b4152421b549f80a60f"
+    },
+    {
+     "control_number": "46354",
+     "title": "Entrepreneurial Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=9",
+     "outcomes": 4,
+     "sha256": "d4009545dc4e54051ab8b73d78fcdbb3f3a91bcc87250dbc67e81c14db391263"
+    },
+    {
+     "control_number": "46494",
+     "title": "Banking and Finance",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=4",
+     "outcomes": 4,
+     "sha256": "bbb89e474e5599910cfb76c2f18ed8827c09039528d7a2ef6159800943e38530"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Angeles Harbor College\" -f only=08305,36972,38718,44947,46276,46353,46354,46494"
+  },
+  "los_angeles_pierce": {
+   "college": "Los Angeles Pierce College",
+   "records": [
+    {
+     "control_number": "19182",
+     "title": "General Studies: Science, Technology, Engineering & Mathematics",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+     "outcomes": 8,
+     "sha256": "e1280c79b9a71ebce8b1019911d8d44f56fe78d22b98b92781361499c1fbbe5e"
+    },
+    {
+     "control_number": "19183",
+     "title": "General Studies: Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+     "outcomes": 8,
+     "sha256": "6f0793211affdc6c8cdd253130123ad7b802ef9a1fdb84bcaedb167493b3ffdd"
+    },
+    {
+     "control_number": "30477",
+     "title": "General Studies: Gender Studies",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+     "outcomes": 8,
+     "sha256": "523603ed465813bdc3722aaef270fa2532501040ca04e0f6eb60ccfc01d94935"
+    },
+    {
+     "control_number": "32484",
+     "title": "Studio Arts",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=72",
+     "outcomes": 6,
+     "sha256": "f4ff74ebcb9d63e6f5c26ea32fc06b96cc0294f5928a4141952763e0c8a042f2"
+    },
+    {
+     "control_number": "32520",
+     "title": "Political Science",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=65",
+     "outcomes": 4,
+     "sha256": "0fcb7e9d4e01b91cf032b7d8efbbc53bc40c034e589713432052e53deedb1abe"
+    },
+    {
+     "control_number": "32621",
+     "title": "Journalism",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=59",
+     "outcomes": 4,
+     "sha256": "49ba96aa483399c7d25366d3d2b70805c27fd87d827aff324cbe9cd9b47ef47e"
+    },
+    {
+     "control_number": "33055",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=63",
+     "outcomes": 5,
+     "sha256": "c7bc6c0dde8655cf333fcd23be7a81acc3b36c4bdc05651c9a0c240ef8b9d5ad"
+    },
+    {
+     "control_number": "33721",
+     "title": "History",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=57",
+     "outcomes": 2,
+     "sha256": "4d581accd39b68aa060585233aaeadc5ce4aa956be98b3325ab1d3daf206b42f"
+    },
+    {
+     "control_number": "33773",
+     "title": "Economics",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=51",
+     "outcomes": 4,
+     "sha256": "73905981d05e2d706fa28f1a4b8ba1d5d62bfd95511f4400fccc2e3688133e27"
+    },
+    {
+     "control_number": "35979",
+     "title": "Biology",
+     "award": "A.S. T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "list_incomplete",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=46",
+     "outcomes": 3,
+     "sha256": "4e5a7086d66c914e3a95d5da5116d44f1ccd6d8a51f639909baf54587366c9dd"
+    },
+    {
+     "control_number": "36027",
+     "title": "Social Justice: General",
+     "award": "A.A- T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=69",
+     "outcomes": 4,
+     "sha256": "a151aeee4f466f7a9d2151bc9b46c428d850b11f6811c381ae79b0092397803f"
+    },
+    {
+     "control_number": "36038",
+     "title": "Workplace Success",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=168",
+     "outcomes": 5,
+     "sha256": "6120904dd48c888633355dba161007950652efe820521ec9bc3487657bad671c"
+    },
+    {
+     "control_number": "36587",
+     "title": "Custodial Technician Preparation",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=162",
+     "outcomes": 3,
+     "sha256": "8c89121d10bcb0693451ba813bcc9ae79c2c025d03d5d5a3d2eaf33be8c0c81c"
+    },
+    {
+     "control_number": "41780",
+     "title": "Law, Public Policy, and Society",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=61",
+     "outcomes": 3,
+     "sha256": "422199fd63db603f69cd7907b0a419f372c18630038aa1bd3735c1c872dec200"
+    },
+    {
+     "control_number": "41935",
+     "title": "Financial Literacy",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=157",
+     "outcomes": 4,
+     "sha256": "59c775ce92c2eb0d86881eaf6325344a99cc6f287f8a1c0e8d4d5ea3005d6a5d"
+    },
+    {
+     "control_number": "42270",
+     "title": "Level 4 - English as a Second Language for Life Skills",
+     "award": "Noncredit program",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=159",
+     "outcomes": 4,
+     "sha256": "7522a36b82a10cebd1e0593bff0bfee8312a027e6f48a266c86298aeec0a21f4"
+    },
+    {
+     "control_number": "44232",
+     "title": "Environmental Science",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=53",
+     "outcomes": 5,
+     "sha256": "66fb2ae52d6c3a0749f6c094f7e134c496cefacda42ebaa6f3cdb31c7ad66aab"
+    },
+    {
+     "control_number": "45035",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=117",
+     "outcomes": 8,
+     "sha256": "318a6c11634928c192705275b70562c0b9a9399126779a61764b1e4e7664b404"
+    },
+    {
+     "control_number": "45479",
+     "title": "Health Science",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=126",
+     "outcomes": 4,
+     "sha256": "011606e8af5140794d37dc1f945d1d8b5f977b6d3467ad9fcec026d82467cfd9"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Angeles Pierce College\" -f only=19182,19183,30477,32484,32520,32621,33055,33721,33773,35979,36027,36038,36587,41780,41935,42270,44232,45035,45479"
+  },
+  "west_los_angeles": {
+   "college": "West Los Angeles College",
+   "records": [
+    {
+     "control_number": "19432",
+     "title": "Liberal Arts & Sciences Behavioral & Social Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=126",
+     "outcomes": 3,
+     "sha256": "022e814ca0c1f922ec68f48e79967e79eaf6b2117f9db7b07ac8e9c46f059af7"
+    },
+    {
+     "control_number": "19434",
+     "title": "Liberal Arts & Science Math, Sciences & Computer Science",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "close_match_verify"
+     ],
+     "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=127",
+     "outcomes": 3,
+     "sha256": "89ed63230eccd3531d7fc27d327c667c3d93a5593b91deeb3c1b8d0fd38e6a5e"
+    },
+    {
+     "control_number": "39510",
+     "title": "21st Century Employability Skills: Empathy and Adaptability",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=226",
+     "outcomes": 5,
+     "sha256": "a6edfe6d5ea06aee5d868df35017e60342fbf07ce2f7fd49638e7c7cda53cdd9"
+    },
+    {
+     "control_number": "46261",
+     "title": "Spanish for the Workplace Fundamentals",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=247",
+     "outcomes": 5,
+     "sha256": "efdfc94ccc9de71f25e52d3796eb0256a418b9ce7610d2596f5c3d972ce0360b"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"West Los Angeles College\" -f only=19432,19434,39510,46261"
+  }
+ },
+ "at_or_over_public_line": 38,
+ "held_from_public_by_flag": 0
+}

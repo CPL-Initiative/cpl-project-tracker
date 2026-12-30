@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "what": "Each program ever listed in the gap census's collected_with_gaps: the UTC day of the first census that listed it, and 1 when that listing named a gap (checks.gaps), 0 when it carried only flags and a bar.",
- "census_day": "2026-12-29",
+ "census_day": "2026-12-30",
  "first": {
   "Allan Hancock College|05844": [
    "2026-12-15",
@@ -7723,12 +7723,20 @@
    "2026-11-29",
    0
   ],
+  "Napa Valley College|03698": [
+   "2026-12-30",
+   0
+  ],
   "Napa Valley College|03707": [
    "2026-11-29",
    0
   ],
   "Napa Valley College|11495": [
    "2026-12-15",
+   0
+  ],
+  "Napa Valley College|12909": [
+   "2026-12-30",
    0
   ],
   "Napa Valley College|18047": [
@@ -7767,6 +7775,10 @@
    "2026-11-29",
    0
   ],
+  "Napa Valley College|19947": [
+   "2026-12-30",
+   0
+  ],
   "Napa Valley College|31158": [
    "2026-11-29",
    0
@@ -7785,6 +7797,10 @@
   ],
   "Napa Valley College|33287": [
    "2026-11-29",
+   0
+  ],
+  "Napa Valley College|35806": [
+   "2026-12-30",
    0
   ],
   "Napa Valley College|36251": [
@@ -10433,6 +10449,10 @@
   ],
   "Santa Rosa Junior College|35738": [
    "2026-11-29",
+   0
+  ],
+  "Santa Rosa Junior College|37014": [
+   "2026-12-30",
    0
   ],
   "Santa Rosa Junior College|37015": [
