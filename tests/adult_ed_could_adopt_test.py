@@ -34,5 +34,26 @@ adoption = {"colleges": ["Chaffey College"],
 lists, rep = A.build(core, adoption)
 check("the builder's own id finds the credential, and its could-adopt college is listed",
       [r[0] for r in lists["tax-preparer"]] == ["Chaffey"] and not rep["unmatched"], (lists, rep["unmatched"]))
+
+# Get credit at (S881, 2026-12-30): the page's own list was written once, in November, so CompTIA Security+ read 1 college
+# where the Credential Catalog had 25. Every college that gives credit today joins it; none leaves without a word.
+MAPX = "https://example.org/insights/exhibit-courses?Exhibit=MAPX-1-001"
+core = {"regionColleges": {"Inland Empire/Desert": ["Norco", "Chaffey", "Riverside"], "Orange County": ["Fullerton"]},
+        "fams": [{"id": "sec", "credit": [["Fullerton", "Orange County", 0], ["Riverside", "Inland Empire/Desert", 1]], "potential": [],
+                  "builders": [["Fullerton", "Orange County", MAPX, "Security+", "MAPX-1-001"], ["Norco", "Inland Empire/Desert", MAPX, "Security+", "MAPX-1-001"]]},
+                 {"id": "none", "potential": [], "builders": []}]}
+adoption = {"colleges": ["Chaffey College", "Fullerton College", "Norco College", "A College No Region Lists"],
+            "credentials": {"CompTIA Security+": {"x": [["MAPX-1-001", "Security+", 3]],
+                                                  "a": {"0": [3, []], "1": [3, []], "2": [3, []], "3": [3, []]}, "c": {"0": [["CIS 1", "", 3]]}}}}
+credit, said = A.credit_lists(core, adoption)
+check("every college that gives credit today is listed, each with an exhibit its name opens",
+      credit["sec"] == [["Chaffey", "Inland Empire/Desert", 1], ["Fullerton", "Orange County", 0], ["Norco", "Inland Empire/Desert", 1],
+                        ["Riverside", "Inland Empire/Desert", 1]], credit["sec"])
+check("a pairing the credentials do not list today stays, and is printed", said["kept"] == [("sec", "Riverside")], said["kept"])
+check("a college no region lists is printed, never dropped in silence", said["unplaced"] == ["A College No Region Lists"], said["unplaced"])
+check("a credential with no exhibit has an empty list", credit["none"] == [], credit["none"])
+core["fams"][0]["credit"] = credit["sec"]
+check("a college that gives credit is never also listed as one that could adopt", A.build(core, adoption)[0]["sec"] == [], A.build(core, adoption)[0]["sec"])
+check("a second run changes nothing", A.credit_lists(core, adoption)[0]["sec"] == credit["sec"])
 print("\n%s" % ("all checks passed" if not fails else "%d failed" % fails))
 sys.exit(1 if fails else 0)

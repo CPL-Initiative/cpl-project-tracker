@@ -158,6 +158,8 @@ def main() -> int:
     print("gives-credit pairings: %d -> %d" % (pairs, sum(len(v) for v in credit.values())))
     for fid, college in said["kept"]:
         print("kept (its exhibits' credentials do not list the college today): %s, %s" % (fid, college))
+    for name in said["unplaced"]:
+        print("gives credit, and the page's region list has no such college: " + name)
     lists, rep = build(core, adoption)
     was = now = 0
     for fid, (before, after) in rep["families"].items():
