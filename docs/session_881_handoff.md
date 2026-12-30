@@ -138,6 +138,16 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 712 (Dec 30, 05:22Z)
+
+- **Round 16 is live:** 20,553 program records at 05:22Z, none without a display (the display run 52685657553 was still finishing). **Next: one recount** (`gh api -X POST $R/actions/workflows/harvest-gap-census.yml/dispatches -f ref=main`; no inputs needed), clear of 06:12 to 06:17Z, then one line to Sam.
+- **#5839 (the cap): COBIx says "Verdict: No blockers on 7cb9446fbd3afd77028236a2fc1c513d3838578f"** (05:20Z and 05:21Z). It merges when its tests are green (my Ready job is stopped, not needed). COBIx's two side notes are answered by the live rows at 05:22Z: no record has a least without a most, and no record's path passes its total; 11 are over, 695 stand at their total. **After the merge:** one display step for every college, then the count (0 over expected), one line to Sam.
+- **#5838 (Sierra's program search): its helper `a7f4968d301deac6e` has reported and is done;** head `ed87c7c4afe6c366f8a30a224dce1c028c8db78a`, `test` green at 05:21Z, 1,116 calls the same. **Next: mark it ready and post the Ready line** (it has SQL, so COBIx reviews), then the `.apply` pull request.
+- **#5837 (the 37 subjects, a draft that waits on Sam): `test` is red** on `lints (6)`: `tests/course_rescore_test.py`; its log is `$S/check/d37_l6.log` (my new file is likely one it scans). Mend it there, push once.
+- **The recount's course lists:** `claude/courses-read-by-key-s880` (worktree `elumen2`), pushed; four test files run in the background (`bztkwim96`, logs `$S/check/bk_*.log`); then its small pull request (low risk). Told to Sam as *in testing, not live yet*.
+- The check-in of 05:19Z fired and is done; the next one is to be set (about 06:20Z).
+- The 15 noncredit programs: 70 of 113 record tests done at 05:21Z, none failed.
+
 ## NEWEST STATE, 711 (Dec 30, 05:18Z)
 
 - **After the 78th compact:** re-grounded (the memory notes on direct statements, private gaps and long runs; the vault's shared page; Sam's rulings to December 29; COBIx's newest comment, the clearance of #5827); the one line for it is on #3358.
