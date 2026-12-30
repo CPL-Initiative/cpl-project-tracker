@@ -24,11 +24,11 @@
     "rule": "the record's own catalog page prints the set; the page prints no control number"
    }
   },
-  "kept_as_they_are": 161,
-  "left_with_none": 6,
+  "kept_as_they_are": 162,
+  "left_with_none": 5,
   "left_with_none_by_reason": {
-   "the live table holds no row for this record, so there is nothing to add to": 4,
-   "the catalog does not print this program": 1,
+   "the live table holds no row for this record, so there is nothing to add to": 3,
+   "the only list the catalog prints under this title is another program's (the Certificate of Achievement, 22002)": 1,
    "it is a general education pattern, and its catalog page prints no outcomes": 1
   }
  },
@@ -59,7 +59,7 @@
    "title": "Licensed Vocational Nursing",
    "award": "A.A. Degree",
    "holds": 0,
-   "why": "the catalog does not print this program"
+   "why": "the only list the catalog prints under this title is another program's (the Certificate of Achievement, 22002)"
   },
   {
    "control_number": "05136",
@@ -219,8 +219,8 @@
    "control_number": "15183",
    "title": "Child Development Teacher",
    "award": "A.A. Degree",
-   "holds": 0,
-   "why": "the live table holds no row for this record, so there is nothing to add to"
+   "holds": 1,
+   "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
    "control_number": "15309",
@@ -1327,13 +1327,12 @@
  ],
  "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its MiraCosta College statement empties the 6 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_miracosta_20261227'.",
  "live_check_before": {
-  "read_at": "2026-12-30T09:58Z",
+  "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 8,
   "same_records_as_committed": false,
   "committed_with_no_live_row": [
    "05143",
    "07862",
-   "15183",
    "46055"
   ]
  },

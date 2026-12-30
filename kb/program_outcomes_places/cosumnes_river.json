@@ -78,6 +78,22 @@
    ]
   },
   {
+   "heading": "377:68",
+   "lead": "377:69",
+   "outcomes": "377:70-74; 75-77; 78-80; 81-83; 378:1-2; 3-5; 6-7; 8-9; 10-12; 13-16; 17-21",
+   "aside": "377:84-85",
+   "then": "Honors Certificate",
+   "programs": [
+    {
+     "record": "45203",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate",
+     "control_number": null,
+     "named": "377:52-53"
+    }
+   ]
+  },
+  {
    "heading": "417:72",
    "lead": "417:73",
    "outcomes": "417:74-75; 76-78; 79-81; 82-84; 85-88; 89-91",
@@ -153,7 +169,6 @@
   "20220": "its catalog page prints no outcomes",
   "35350": "the catalog does not print this program",
   "35408": "the catalog does not print this program",
-  "35742": "the catalog names this program in its list of degrees and certificates only, and prints no section for it",
-  "45203": "it is a general education pattern, and its catalog page prints no outcomes"
+  "35742": "the catalog names this program in its list of degrees and certificates only, and prints no section for it"
  }
 }

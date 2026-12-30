@@ -38,7 +38,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from missing_records_common import FAILS, LIVE, N, R, ROOT, S, check, read  # noqa: E402
+from missing_records_common import FAILS, LIVE, N, R, ROOT, S, check, read, seen_by_rounds  # noqa: E402
 import program_records_wrong_page_test as FIRST  # noqa: E402
 import _harvest_gap_census as G  # noqa: E402
 import _program_confidence_bar as B  # noqa: E402
@@ -307,9 +307,9 @@ def main():
         aside[cn] = c["set_aside"]["programs"]
     check({cn for cn, k in aside.items() if k} == {cn for cn in absent if said[cn]["recommendation"] == "D"} and sum(1 for k in aside.values() if k) == 52 + SADDLEBACK_D,
           "the gap census sets each program with letter D aside, as it does one with no record: %r" % sorted(cn for cn, k in aside.items() if not k))
-    looked = {(slug, cn): O.records(slug).get(cn) for cn, (slug, _, _) in entry.items() if slug in O.COLLEGES}
-    seen = {k: rec["source_url"] == entry[k[1]][2]["before"]["source_url"] for k, rec in looked.items() if rec}
-    check(seen and all(seen.values()), "the outcomes rounds see the %d programs they counted as they found them: %r" % (len(seen), [k for k, ok in seen.items() if not ok]))
+    seen, wrong = seen_by_rounds(entry, ours, BATCH)
+    check(not wrong and seen["hartnell", "35458"] is False and seen["san_diego_city", "32691"] is True,
+          "the outcomes rounds see the %d programs they counted as they found them: %r" % (len(seen), wrong))
     check(not {r["control_number"] for r in O.by_hand()} & set(absent), "an emptied record is not put on the list of records to look at again for outcomes")
 
     # 6. the undo

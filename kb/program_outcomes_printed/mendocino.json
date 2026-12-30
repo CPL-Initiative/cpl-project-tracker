@@ -11,10 +11,10 @@
  "places": "kb/program_outcomes_places/mendocino.json",
  "text_sha256": "ccf30f3a9a6a2007a53c6c87497e7570774f56a495945b5afad14ae0596a6692",
  "counts": {
-  "programs": 14,
-  "with_outcomes": 14,
+  "programs": 15,
+  "with_outcomes": 15,
   "with_control_number": 0,
-  "outcomes": 70
+  "outcomes": 75
  },
  "programs": [
   {
@@ -102,6 +102,37 @@
    ],
    "named": [
     "EARTH SCIENCE ASSOCIATE OF SCIENCE"
+   ]
+  },
+  {
+   "key": "p.150 CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (Cal-GETC) – CERTIFICATE OF ACHIEVEMENT",
+   "title": "CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (Cal-GETC)",
+   "award": "CERTIFICATE OF ACHIEVEMENT",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Apply critical thinking and information competency skills to reach well-supported factual or judgmental",
+    "conclusions which are effectively communicated in written and oral English.",
+    "2. Apply the scientific method, principles and concepts in order to test scientific hypotheses and theories.",
+    "3. Explain and apply mathematical concepts to solve problems through quantitative reasoning.",
+    "4. Express themselves subjectively as well as objectively when engaging with the creative arts and humanities in",
+    "various cultural contexts.",
+    "5. Apply methods of social scientific inquiry to analyze key current and historical social, political, economic and",
+    "individual issues in a variety of cultural contexts."
+   ],
+   "outcomes": [
+    "Apply critical thinking and information competency skills to reach well-supported factual or judgmental conclusions which are effectively communicated in written and oral English.",
+    "Apply the scientific method, principles and concepts in order to test scientific hypotheses and theories.",
+    "Explain and apply mathematical concepts to solve problems through quantitative reasoning.",
+    "Express themselves subjectively as well as objectively when engaging with the creative arts and humanities in various cultural contexts.",
+    "Apply methods of social scientific inquiry to analyze key current and historical social, political, economic and individual issues in a variety of cultural contexts."
+   ],
+   "named": [
+    "CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (Cal-",
+    "GETC) CERTIFICATE OF ACHIEVEMENT"
    ]
   },
   {

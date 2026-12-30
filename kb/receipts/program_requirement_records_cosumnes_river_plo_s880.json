@@ -13,12 +13,12 @@
  ],
  "counts": {
   "records": 225,
-  "programs_filled": 9,
-  "outcomes_added": 59,
+  "programs_filled": 10,
+  "outcomes_added": 70,
   "by_rule": {
    "own_page": {
-    "programs": 8,
-    "outcomes": 54,
+    "programs": 9,
+    "outcomes": 65,
     "flag": "outcomes_from_the_catalog_page",
     "confidence": 90,
     "rule": "the record's own catalog page prints the set; the page prints no control number"
@@ -32,12 +32,11 @@
    }
   },
   "kept_as_they_are": 200,
-  "left_with_none": 16,
+  "left_with_none": 15,
   "left_with_none_by_reason": {
    "the catalog does not print this program": 7,
    "its catalog page prints no outcomes": 6,
-   "the catalog names this program in its list of degrees and certificates only, and prints no section for it": 2,
-   "it is a general education pattern, and its catalog page prints no outcomes": 1
+   "the catalog names this program in its list of degrees and certificates only, and prints no section for it": 2
   }
  },
  "skipped": [
@@ -1505,13 +1504,6 @@
    "why": "the record already holds outcomes; it keeps them and takes nothing"
   },
   {
-   "control_number": "45203",
-   "title": "California General Education Transfer Curriculum (Cal-GETC)",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "holds": 0,
-   "why": "it is a general education pattern, and its catalog page prints no outcomes"
-  },
-  {
    "control_number": "45317",
    "title": "Surgical Technology",
    "award": "A.S. Degree",
@@ -2131,6 +2123,120 @@
    ]
   },
   {
+   "control_number": "45203",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "printed": "p.377 California General Education Transfer Curriculum (Cal-GETC) – Certificate",
+   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=377",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Identify the modes of inquiry that characterize the different areas of human thought: the nature of the questions that can be addressed, the way questions are formulated, the way analysis is conducted, and the validity and implications of the answers obtained.",
+     "lines": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Recognize the contributions to knowledge, civilization, and society that have been made by men, women, and members of various ethnic or cultural groups.",
+     "lines": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Understand the nature and richness of human culture and social structures through a comparative approach and have a pronounced historical perspective.",
+     "lines": [
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Develop varied and flexible strategies for generating, drafting, and revising in multiple genres for multiple communities/audiences.",
+     "lines": [
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Develop and refine critical thinking skills necessary to evaluate and produce academic and argumentative writing.",
+     "lines": [
+      17,
+      18
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Communicate ideas of an informative and persuasive nature in the public speaking mode, and to critically evaluate the speeches of others.",
+     "lines": [
+      19,
+      20,
+      21
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Develop, present, use, and critique quantitative arguments.",
+     "lines": [
+      22,
+      23
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Analyze and appreciate works of philosophical, historical, literary, aesthetic, religious and cultural importance.",
+     "lines": [
+      24,
+      25
+     ]
+    },
+    {
+     "seq": 9,
+     "text": "Examine how individuals, organizations, institutions, and societies interact and/or behave within socially-constructed dynamics.",
+     "lines": [
+      26,
+      27,
+      28
+     ]
+    },
+    {
+     "seq": 10,
+     "text": "Develop a comprehension of the basic scientific concepts of the physical and biological aspects of the world as well as an understanding of science as a human endeavor including its limitations and power.",
+     "lines": [
+      29,
+      30,
+      31,
+      32
+     ]
+    },
+    {
+     "seq": 11,
+     "text": "Demonstrate an understanding of Ethnic Studies as the interdisciplinary and comparative study of race and ethnicity with special focus on four historically defined racialized groups: Native Americans, African Americans, Asian Americans & Pacific Islanders, and Latina/o Americans.",
+     "lines": [
+      33,
+      34,
+      35,
+      36,
+      37
+     ]
+    }
+   ]
+  },
+  {
    "control_number": "45615",
    "title": "Music Theory",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
@@ -2176,17 +2282,17 @@
    ]
   }
  ],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Cosumnes River College statement empties the 9 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_cosumnes_river_20261227'.",
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Cosumnes River College statement empties the 10 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_cosumnes_river_20261227'.",
  "live_check_before": {
-  "read_at": "2026-12-30T09:58Z",
+  "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 25,
   "same_records_as_committed": true
  },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_cosumnes_river_20261227') group by college order by college;",
  "live_select_expected": {
-  "rows": 9,
-  "with_outcomes": 9,
-  "outcomes": 59
+  "rows": 10,
+  "with_outcomes": 10,
+  "outcomes": 70
  },
  "live_select_result": null
 }

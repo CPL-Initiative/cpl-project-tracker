@@ -13,8 +13,8 @@
  ],
  "counts": {
   "records": 117,
-  "programs_filled": 14,
-  "outcomes_added": 70,
+  "programs_filled": 15,
+  "outcomes_added": 75,
   "by_rule": {
    "own_page": {
     "programs": 11,
@@ -31,18 +31,17 @@
     "rule": "the record's own catalog page prints one set for a program, and the record is one of the program's options"
    },
    "own_page_title_spelled": {
-    "programs": 2,
-    "outcomes": 8,
+    "programs": 3,
+    "outcomes": 13,
     "flag": "outcomes_title_printed_differently",
     "confidence": 80,
     "rule": "the record's own catalog page spells or prefixes the title differently; the award is the same"
    }
   },
   "kept_as_they_are": 101,
-  "left_with_none": 2,
+  "left_with_none": 1,
   "left_with_none_by_reason": {
-   "the catalog does not print this program": 1,
-   "it is a general education pattern, and its catalog page prints no outcomes": 1
+   "the catalog does not print this program": 1
   }
  },
  "skipped": [
@@ -584,13 +583,6 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "holds": 0,
    "why": "the catalog does not print this program"
-  },
-  {
-   "control_number": "36789",
-   "title": "California General Education Transfer Curriculum",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "holds": 0,
-   "why": "it is a general education pattern, and its catalog page prints no outcomes"
   },
   {
    "control_number": "37283",
@@ -1420,6 +1412,58 @@
    ]
   },
   {
+   "control_number": "36789",
+   "title": "California General Education Transfer Curriculum",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "rule": "own_page_title_spelled",
+   "flag": "outcomes_title_printed_differently",
+   "confidence": 80,
+   "why": "the page adds the short name, Cal-GETC, to the title",
+   "printed": "p.150 CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (Cal-GETC) – CERTIFICATE OF ACHIEVEMENT",
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=150",
+   "outcomes_before": [],
+   "added": [
+    {
+     "seq": 1,
+     "text": "Apply critical thinking and information competency skills to reach well-supported factual or judgmental conclusions which are effectively communicated in written and oral English.",
+     "lines": [
+      2,
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply the scientific method, principles and concepts in order to test scientific hypotheses and theories.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Explain and apply mathematical concepts to solve problems through quantitative reasoning.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Express themselves subjectively as well as objectively when engaging with the creative arts and humanities in various cultural contexts.",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply methods of social scientific inquiry to analyze key current and historical social, political, economic and individual issues in a variety of cultural contexts.",
+     "lines": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
    "control_number": "39213",
    "title": "Culinary Arts Management",
    "award": "A.S. Degree",
@@ -1486,17 +1530,17 @@
    ]
   }
  ],
- "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Mendocino College statement empties the 14 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_mendocino_20261227'.",
+ "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Mendocino College statement empties the 15 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_mendocino_20261227'.",
  "live_check_before": {
-  "read_at": "2026-12-30T09:58Z",
+  "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 16,
   "same_records_as_committed": true
  },
  "live_select": "select college, count(*) as rows, count(*) filter (where jsonb_array_length(record->'program'->'outcomes') > 0) as with_outcomes, sum(jsonb_array_length(record->'program'->'outcomes')) as outcomes from public.program_requirement_records where checks->'plo_handover'->>'batch' in ('plo_mendocino_20261227') group by college order by college;",
  "live_select_expected": {
-  "rows": 14,
-  "with_outcomes": 14,
-  "outcomes": 70
+  "rows": 15,
+  "with_outcomes": 15,
+  "outcomes": 75
  },
  "live_select_result": null
 }

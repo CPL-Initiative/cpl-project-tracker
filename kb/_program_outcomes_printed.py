@@ -1049,7 +1049,8 @@ def place_rows(slug: str, texts: list[str]) -> tuple[list[dict], dict]:
         shown, lines, outcomes = place_list(doc, pages, words, place)
         for program in place["programs"]:
             named = [pages[(address, p)][n - 1] for item in spans(program["named"]) for p, a, b in item for n in range(a, b + 1)]
-            absent = [k for k in ("title", "award", "control_number") if program.get(k) and program[k] not in " ".join(named)]
+            said = (" ".join(named), joined(named, words))      # a title the line's end breaks (Cal-/GETC) is joined as an outcome is
+            absent = [k for k in ("title", "award", "control_number") if program.get(k) and not any(program[k] in x for x in said)]
             new = row(key=place_key(place, program), title=program["title"], award=program["award"], control_number=program.get("control_number"),
                       address=address + ("#page=%d" % page if page else ""), heading=shown[0], lines=shown + lines, outcomes=outcomes, named=named,
                       **({} if page else {"page_sha256": sha("\n".join(pages[(address, None)]))}))

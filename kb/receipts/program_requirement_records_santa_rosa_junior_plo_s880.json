@@ -2379,7 +2379,7 @@
  ],
  "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Santa Rosa Junior College statement empties the 8 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_santa_rosa_junior_20261227'.",
  "live_check_before": {
-  "read_at": "2026-12-30T09:58Z",
+  "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 11,
   "same_records_as_committed": true
  },

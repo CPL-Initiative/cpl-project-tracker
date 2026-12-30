@@ -172,7 +172,7 @@ def batch_of(slug: str) -> str:
 # The later reads round 6 found on file at its colleges.
 SEEN = dict.fromkeys(P.BY_PLACE, (
     "reread_20261229_empty_1", "reread_20261229_wrong_page_1", "reread_20261230_wrong_page_2", "hand_filed_20261229_missing_12",
-    "hand_filed_20261229_missing_13", "hand_filed_20261229_missing_15", "hand_filed_20261230_missing_18"))
+    "hand_filed_20261229_missing_13", "hand_filed_20261229_missing_15", "hand_filed_20261230_missing_18", "hand_filed_20261230_held_3"))
 
 
 def read_again(slug: str, cn: str) -> dict | None:
@@ -941,7 +941,7 @@ LIVE_CHECK = {
 LIVE_CHECK.update({slug: {"read_at": "2026-12-28T14:39Z", "rows_with_no_outcome": n, "same_records_as_committed": True}
                    for slug, n in (("sierra", 73), ("mt_san_jacinto", 114), ("victor_valley", 185), ("el_camino", 162), ("ca_ada", 51))})
 LIVE_CHECK.update({
-    slug: {"read_at": "2026-12-30T09:58Z", "rows_with_no_outcome": n, "same_records_as_committed": slug not in PAIRS.LIVE_LACKS and slug not in PAIRS.LIVE_OLDER,
+    slug: {"read_at": "2026-12-30T11:02Z", "rows_with_no_outcome": n, "same_records_as_committed": slug not in PAIRS.LIVE_LACKS and slug not in PAIRS.LIVE_OLDER,
            **({"committed_with_no_live_row": sorted(PAIRS.LIVE_LACKS[slug])} if slug in PAIRS.LIVE_LACKS else {}),
            **({"live_rows_older_than_the_committed_record": sorted(PAIRS.LIVE_OLDER[slug])} if slug in PAIRS.LIVE_OLDER else {})}
     for slug, n in zip(P.BY_PLACE, (24, 29, 27, 19, 15, 25, 11, 9, 8, 8, 4, 5, 8, 3, 2, 16))})

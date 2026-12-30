@@ -1084,7 +1084,7 @@
  ],
  "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its San Diego Miramar College statement empties the 2 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_san_diego_miramar_20261227'.",
  "live_check_before": {
-  "read_at": "2026-12-30T09:58Z",
+  "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 3,
   "same_records_as_committed": true
  },

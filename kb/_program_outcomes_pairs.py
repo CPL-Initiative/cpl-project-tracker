@@ -348,8 +348,8 @@ CATALOG_LEFT = {
     },
 }
 
-# Read live on 2026-12-27 at 21:40 UTC; MiraCosta and Los Angeles Trade-Technical on 2026-12-30 at 09:58 UTC.
-LIVE_LACKS = {"antelope_valley": {"35818"}, "merced": {"40858"}, "miracosta": {"05143", "07862", "15183", "46055"}}
+# Read live on 2026-12-27 at 21:40 UTC; MiraCosta and Los Angeles Trade-Technical on 2026-12-30 at 11:02 UTC.
+LIVE_LACKS = {"antelope_valley": {"35818"}, "merced": {"40858"}, "miracosta": {"05143", "07862", "46055"}}
 LIVE_OLDER = {"los_angeles_trade_technical": {"08481", "21852"}}
 LIVE_ONLY = {
     "glendale_community": {cn: (title, "Noncredit program") for cn, title in (

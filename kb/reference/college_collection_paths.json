@@ -6932,7 +6932,7 @@
     "kb/receipts/program_requirement_records_cosumnes_river_plo_s880.json",
     "kb/program_outcomes_leads.json"
    ],
-   "notes": "16 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
+   "notes": "15 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Cosumnes River College",
@@ -15197,7 +15197,7 @@
     "kb/receipts/program_requirement_records_mendocino_plo_s880.json",
     "kb/program_outcomes_leads.json"
    ],
-   "notes": "2 records stay empty, each with its reason in rechecks of kb/program_outcomes_leads.json."
+   "notes": "1 record stays empty, with its reason in rechecks of kb/program_outcomes_leads.json."
   },
   {
    "college": "Mendocino College",
@@ -15877,7 +15877,7 @@
     "kb/receipts/program_requirement_records_miracosta_plo_s880.json",
     "kb/program_outcomes_leads.json"
    ],
-   "notes": "6 records stay empty. The 2 with a live row have their reason in rechecks of kb/program_outcomes_leads.json; the other 4 have no live row."
+   "notes": "5 records stay empty. The 2 with a live row have their reason in rechecks of kb/program_outcomes_leads.json; the other 3 have no live row."
   },
   {
    "college": "MiraCosta College",

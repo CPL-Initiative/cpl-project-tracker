@@ -6,7 +6,8 @@
  "read_date": "2026-12-30",
  "read_runs": [
   "52685684387",
-  "52688041637"
+  "52688041637",
+  "52736720013"
  ],
  "lists": [
   {
@@ -101,7 +102,7 @@
   }
  ],
  "without": {
-  "05130": "the catalog does not print this program",
+  "05130": "the only list the catalog prints under this title is another program's (the Certificate of Achievement, 22002)",
   "45045": "it is a general education pattern, and its catalog page prints no outcomes"
  }
 }

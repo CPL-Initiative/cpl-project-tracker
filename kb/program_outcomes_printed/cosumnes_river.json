@@ -11,10 +11,10 @@
  "places": "kb/program_outcomes_places/cosumnes_river.json",
  "text_sha256": "4f21901bc634c447cf27211f0e21a05e024e6732eb1d78e77b27cc3fc468c588",
  "counts": {
-  "programs": 8,
-  "with_outcomes": 8,
+  "programs": 9,
+  "with_outcomes": 9,
   "with_control_number": 0,
-  "outcomes": 54
+  "outcomes": 65
  },
  "programs": [
   {
@@ -206,6 +206,71 @@
    "named": [
     "Certificate of Achievement",
     "Emergency Medical Technician Certificate"
+   ]
+  },
+  {
+   "key": "p.377 California General Education Transfer Curriculum (Cal-GETC) – Certificate",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate",
+   "control_number": null,
+   "department": null,
+   "address": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=377",
+   "heading": "Student Learning Outcomes",
+   "lines": [
+    "Student Learning Outcomes",
+    "Upon completion of this program, the student will be able to:",
+    "• PSLO 1: Identify the modes of inquiry that characterize the",
+    "different areas of human thought: the nature of the questions",
+    "that can be addressed, the way questions are formulated, the",
+    "way analysis is conducted, and the validity and implications of",
+    "the answers obtained.",
+    "• PSLO 2: Recognize the contributions to knowledge, civilization,",
+    "and society that have been made by men, women, and",
+    "members of various ethnic or cultural groups.",
+    "• PSLO 3:Understand the nature and richness of human culture",
+    "and social structures through a comparative approach and have",
+    "a pronounced historical perspective.",
+    "• PSLO 4: Develop varied and flexible strategies for generating,",
+    "drafting, and revising in multiple genres for multiple",
+    "communities/audiences.",
+    "• PSLO 5:Develop and refine critical thinking skills necessary to",
+    "evaluate and produce academic and argumentative writing.",
+    "• PSLO 6: Communicate ideas of an informative and persuasive",
+    "nature in the public speaking mode, and to critically evaluate",
+    "the speeches of others.",
+    "• PSLO 7: Develop, present, use, and critique quantitative",
+    "arguments.",
+    "• PSLO 8: Analyze and appreciate works of philosophical,",
+    "historical, literary, aesthetic, religious and cultural importance.",
+    "• PSLO 9: Examine how individuals, organizations, institutions,",
+    "and societies interact and/or behave within socially-constructed",
+    "dynamics.",
+    "• PSLO 10: Develop a comprehension of the basic scientific",
+    "concepts of the physical and biological aspects of the world as",
+    "well as an understanding of science as a human endeavor",
+    "including its limitations and power.",
+    "• PSLO 11: Demonstrate an understanding of Ethnic Studies as",
+    "the interdisciplinary and comparative study of race and ethnicity",
+    "with special focus on four historically defined racialized groups:",
+    "Native Americans, African Americans, Asian Americans & Pacific",
+    "Islanders, and Latina/o Americans."
+   ],
+   "outcomes": [
+    "Identify the modes of inquiry that characterize the different areas of human thought: the nature of the questions that can be addressed, the way questions are formulated, the way analysis is conducted, and the validity and implications of the answers obtained.",
+    "Recognize the contributions to knowledge, civilization, and society that have been made by men, women, and members of various ethnic or cultural groups.",
+    "Understand the nature and richness of human culture and social structures through a comparative approach and have a pronounced historical perspective.",
+    "Develop varied and flexible strategies for generating, drafting, and revising in multiple genres for multiple communities/audiences.",
+    "Develop and refine critical thinking skills necessary to evaluate and produce academic and argumentative writing.",
+    "Communicate ideas of an informative and persuasive nature in the public speaking mode, and to critically evaluate the speeches of others.",
+    "Develop, present, use, and critique quantitative arguments.",
+    "Analyze and appreciate works of philosophical, historical, literary, aesthetic, religious and cultural importance.",
+    "Examine how individuals, organizations, institutions, and societies interact and/or behave within socially-constructed dynamics.",
+    "Develop a comprehension of the basic scientific concepts of the physical and biological aspects of the world as well as an understanding of science as a human endeavor including its limitations and power.",
+    "Demonstrate an understanding of Ethnic Studies as the interdisciplinary and comparative study of race and ethnicity with special focus on four historically defined racialized groups: Native Americans, African Americans, Asian Americans & Pacific Islanders, and Latina/o Americans."
+   ],
+   "named": [
+    "California General Education Transfer",
+    "Curriculum (Cal-GETC) Certificate"
    ]
   },
   {

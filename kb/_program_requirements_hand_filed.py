@@ -384,7 +384,8 @@ def replaced(slug: str, rec: dict) -> dict | None:
     with open(manifest_path(hand["batch"]), encoding="utf-8") as fh:
         kept = {(e["slug"], e["control_number"]): e.get("before") for e in json.load(fh).get("replaced") or []}
     was = kept.get((slug, str(rec.get("control_number"))))
-    return was and {"source_url": was["source_url"], "outcomes": list(was["record"]["program"].get("outcomes") or [])}
+    program = ((was or {}).get("record") or {}).get("program") or {}      # a file the reader left empty has no record (Pierce 45035)
+    return was and {"source_url": was["source_url"], "outcomes": list(program.get("outcomes") or [])}
 
 
 def summary_rows(src_dir: str, batch: str) -> list[dict] | None:

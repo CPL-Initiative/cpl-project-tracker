@@ -2310,7 +2310,7 @@
  ],
  "undo": "Apply kb/migrations/2026-12-27_s880_plo_round_6_rollback.sql through kb/migrations/.apply: its Los Angeles Pierce College statement empties the 18 rows' outcome lists again, each found by checks->'plo_handover'->>'batch' = 'plo_los_angeles_pierce_20261227'.",
  "live_check_before": {
-  "read_at": "2026-12-30T09:58Z",
+  "read_at": "2026-12-30T11:02Z",
   "rows_with_no_outcome": 19,
   "same_records_as_committed": true
  },

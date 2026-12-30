@@ -1171,10 +1171,10 @@
   }
  ],
  "rechecks_by_reason": {
-  "college_prints_none": 183,
+  "college_prints_none": 181,
   "catalog_prints_none": 76,
-  "program_not_in_the_catalog": 25,
-  "only_another_programs_set_is_printed": 11,
+  "program_not_in_the_catalog": 24,
+  "only_another_programs_set_is_printed": 12,
   "department_not_known": 4,
   "only_an_assessment_plan_prints_them": 1,
   "outcomes_page_not_read": 1
@@ -3469,17 +3469,6 @@
    "look_again": "2027-28"
   },
   {
-   "college": "Cosumnes River College",
-   "slug": "cosumnes_river",
-   "control_number": "45203",
-   "title": "California General Education Transfer Curriculum (Cal-GETC)",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "reason": "college_prints_none",
-   "why": "it is a general education pattern, and its catalog page prints no outcomes",
-   "looked": "2026-12-30",
-   "look_again": "2027-28"
-  },
-  {
    "college": "Santa Rosa Junior College",
    "slug": "santa_rosa_junior",
    "control_number": "09626",
@@ -3540,8 +3529,8 @@
    "control_number": "05130",
    "title": "Licensed Vocational Nursing",
    "award": "A.A. Degree",
-   "reason": "program_not_in_the_catalog",
-   "why": "the catalog does not print this program",
+   "reason": "only_another_programs_set_is_printed",
+   "why": "the only list the catalog prints under this title is another program's (the Certificate of Achievement, 22002)",
    "looked": "2026-12-30",
    "look_again": "2027-28"
   },
@@ -3641,17 +3630,6 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "reason": "program_not_in_the_catalog",
    "why": "the catalog does not print this program",
-   "looked": "2026-12-30",
-   "look_again": "2027-28"
-  },
-  {
-   "college": "Mendocino College",
-   "slug": "mendocino",
-   "control_number": "36789",
-   "title": "California General Education Transfer Curriculum",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "reason": "college_prints_none",
-   "why": "it is a general education pattern, and its catalog page prints no outcomes",
    "looked": "2026-12-30",
    "look_again": "2027-28"
   },
