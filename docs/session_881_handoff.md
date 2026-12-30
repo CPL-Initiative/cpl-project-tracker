@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 863 (Dec 30, 18:08Z): THE NESTED BARS DRAW; PICTURES OF THE WALL AND THE CARD SENT
+
+- **Sent to Sam:** the wall and the Admin card (two pictures), and the plan for the nested bars and the names' size. Told: order of going live is names (#5882), then the wall and the card, then nested bars with a picture first.
+- **First picture of the nested bars looked at:** nesting, widths, scale and the small bar marks are right. Asked helper 1 (18:09Z) to keep the blue sky with its light and to use the mountains' lit colors instead of a flat navy; it sends one line and a new picture, then finishes the names' size and the tests.
+- **#5882** still in *fast* (its only open check).
+
 ## NEWEST STATE, 862 (Dec 30, 17:59Z): TWO MORE ASKS FROM SAM ON THE FRONT PAGE
 
 - **Sam, about 9:56 AM PT, on the picture of the bars:** *"can we nest the bars in each other the way the mountains are? so there's just one row of bars"* (`r-front-page-bars-nested-in-one-row-sam-2026-12-30`).
