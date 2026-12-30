@@ -1,0 +1,89 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Moreno Valley College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a curriQunet site (catalog 115) on the district's host. This read prints the catalogs the site lists, the catalog's sections, the whole list of degrees and certificates, and the entries nearest to three of these programs, whose headings name two awards at once. The list also says whether the catalog still prints the two general education certificates. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Moreno Valley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Moreno Valley College (rccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&parentId=4702",
+   "why": "the section the programs' list stands under",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://rccd.curriqunet.com/Catalog/_getNavigation?id=115&parentId=4731",
+   "why": "every degree and certificate, with its number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4494",
+   "why": "Dental Hygiene A.S. (30139)",
+   "cq_view": true,
+   "cq_catalog": 115
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4521",
+   "why": "Fire Service Leadership (37431), a page headed with a degree and a certificate",
+   "cq_view": true,
+   "cq_catalog": 115
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4459",
+   "why": "Administration of Justice/Law Enforcement Basic Peace Officer Modular Academy (38874), a page headed with a degree and a certificate",
+   "cq_view": true,
+   "cq_catalog": 115
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/6375",
+   "why": "the catalog's page of addenda",
+   "capture_view": true,
+   "links": "addend|\\.pdf",
+   "links_cap": 60
+  }
+ ]
+}

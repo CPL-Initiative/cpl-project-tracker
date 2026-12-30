@@ -1,0 +1,372 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Reedley College's 4 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a curriQunet site (catalog 23). This read prints the catalogs the site lists, the catalog's sections, its departments and each department's own list of degrees and certificates, and the entry nearest to Leadership Development. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3100",
+   "why": "the section of requirements",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3101",
+   "why": "the departments, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3505",
+   "why": "a department's degrees and certificates: General Agriculture",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3506",
+   "why": "a department's degrees and certificates: American Sign Language Conversational Proficiency",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3507",
+   "why": "a department's degrees and certificates: Animal Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3508",
+   "why": "a department's degrees and certificates: Art: Two-Dimensional",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3509",
+   "why": "a department's degrees and certificates: Automotive Technician",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3510",
+   "why": "a department's degrees and certificates: Aviation Maintenance Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3511",
+   "why": "a department's degrees and certificates: Biological Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3512",
+   "why": "a department's degrees and certificates: Business Intern",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3513",
+   "why": "a department's degrees and certificates: Communication",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3514",
+   "why": "a department's degrees and certificates: Computer Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3516",
+   "why": "a department's degrees and certificates: Criminology-Law Enforcement",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3517",
+   "why": "a department's degrees and certificates: Dental Assisting",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3519",
+   "why": "a department's degrees and certificates: Early Childhood Education",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3520",
+   "why": "a department's degrees and certificates: Physics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3521",
+   "why": "a department's degrees and certificates: English",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3522",
+   "why": "a department's degrees and certificates: Academic and Vocational English as a Second Language",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3523",
+   "why": "a department's degrees and certificates: Environmental Horticulture",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3524",
+   "why": "a department's degrees and certificates: Fine Arts",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3525",
+   "why": "a department's degrees and certificates: Flight Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3526",
+   "why": "a department's degrees and certificates: Forest Surveying Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3527",
+   "why": "a department's degrees and certificates: Health Care Interpreter",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3529",
+   "why": "a department's degrees and certificates: Information Systems, Information Technology Support",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3530",
+   "why": "a department's degrees and certificates: Liberal Arts & Sciences: Arts & Humanities",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3531",
+   "why": "a department's degrees and certificates: Machine Tool Technology",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3532",
+   "why": "a department's degrees and certificates: Mathematics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3533",
+   "why": "a department's degrees and certificates: Mechanized Agriculture",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3534",
+   "why": "a department's degrees and certificates: Music: Instrumental",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3535",
+   "why": "a department's degrees and certificates: Nursing Assistant Training",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3536",
+   "why": "a department's degrees and certificates: Administrative Assistant",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3537",
+   "why": "a department's degrees and certificates: Philosophy",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3538",
+   "why": "a department's degrees and certificates: Physical Education",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3539",
+   "why": "a department's degrees and certificates: Physical Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3540",
+   "why": "a department's degrees and certificates: Plant and Soil Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3541",
+   "why": "a department's degrees and certificates: Social Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3542",
+   "why": "a department's degrees and certificates: World Languages",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3634",
+   "why": "a department's degrees and certificates: Accounting",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3644",
+   "why": "a department's degrees and certificates: Live Events Management",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3649",
+   "why": "a department's degrees and certificates: Manufacturing Professional",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3710",
+   "why": "a department's degrees and certificates: Learning Design",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3529/3339",
+   "why": "the entry whose title is nearest to Leadership Development, noncredit (43594)",
+   "cq_view": true,
+   "cq_catalog": 23
+  }
+ ]
+}
