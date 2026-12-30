@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 632 (Dec 30, 00:41Z)
+
+- **Sierra's Try again is [#5816](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5816)** (head `8c71b9c863`, ready, low-risk; nine accessibility views pass, exit 0). It merges by itself on a green `fast` job. Then: a live look, one line to Sam.
+- **#5815 (Fresno City)** was still on its `fast` job at 00:41Z.
+- **Next, mine:** the lists' test and the empty counts (block 630), then her service (block 624).
+
 ## NEWEST STATE, 631 (Dec 30, 00:40Z)
 
 - **Round 13 (#5796) merged at 00:39:59Z;** `main` is green again. Its load (`$S/door/load76.sh` with `load_13.json` from `kb/program_requirements_college/hand_filed_20261229_missing_13.json`) waits for the refresh's mend, as Sam was told.
