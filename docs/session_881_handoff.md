@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 653 (Dec 30, 01:20Z)
+
+- **COBIx: No blockers on #5819** (round 14, 22 records, `c5eaf40a2f`, comment 8205927127). Still a draft: read samples, then mark it ready after #5808 and #5817 have merged (they rebuild three of the same files); its helper (`a7bdb336fcd75b399`) takes `main` in once then, and is asked for its report.
+- The next check-in is armed for 02:10Z (`trig_01NVzibqFue2rpo3Zfm9Xw7S`).
+
 ## NEWEST STATE, 652 (Dec 30, 01:19Z)
 
 - **COBIx: Blockers on #5821** (the refresh, head `721d141f0c`, comment 8205900070): a fill whose response is lost leaves rows without a fingerprint, and the undo record would then erase their displays. Sent to its helper (`a121a83432dac7522`), with the asks for its report: the fill's pace on 20,433 large values, the order of steps after the merge, the undo of each, the SQL proof's result.
