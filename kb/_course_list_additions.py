@@ -120,6 +120,23 @@ def stop(title):
     return any(re.search(p, title, re.I) for p in STOP_PATTERNS)
 
 
+APPRENTICE = {("Chabot College", "ECAP"), ("Santiago Canyon College", "APCD")}      # their early childhood apprenticeships
+_named = {}
+
+
+def apprentice(number, subject, college):
+    """A course only apprenticeship programs name. It stays apart from the course of that title taught to everyone
+    (Sam, 2026-12-16: "really specific to the college and trade")."""
+    if not _named:
+        from _build_program_course_graph import load_program_meta
+        titles = {p: m["title"] for p, m in load_program_meta().items()}
+        for r in program_rows():
+            t = titles.get(r["ProgramControlNumber"].strip())
+            if t:
+                _named.setdefault(r["CourseControlNumber"].strip().upper(), set()).add("apprentic" in t.lower())
+    return (college, subject) in APPRENTICE or _named.get(number) == {True}
+
+
 def fall_rows():
     out = {}
     with open(FALL_FILE, encoding="utf-8-sig", errors="replace", newline="") as fh:
@@ -139,7 +156,7 @@ def make():
         number = r["CourseControlNumber"].strip().upper()
         if r["ProgramStatus"] in LIVE and r["CourseStatus"] in LIVE and number and number not in held:
             want.setdefault(number, r)
-    lines, why = [], collections.defaultdict(list)
+    lines, found, why = [], [], collections.defaultdict(list)
     for number, r in sorted(want.items()):
         college, crs, title = names.get(r["CollegeCode"], ""), r["CrsId"].strip().upper(), " ".join(r["Title"].split())
         row = {k: "" for k in L.COLUMNS + L.EXTRA}
@@ -167,16 +184,33 @@ def make():
             alike = [o for o in same if digits(o["code"]) == digits(num)]
             where = {tuple(cards.get(o["number"], ())) for o in same}
             sure = len({o["number"] for o in same}) == 1
-            one = same[0] if sure or (len(where) == 1 and where != {()}) else alike[0] if len({o["number"] for o in alike}) == 1 else None
+            one = (alike[0] if len({o["number"] for o in alike}) == 1
+                   else same[0] if sure or (len(where) == 1 and where != {()}) else None)
             if not one:
                 why["several courses of that title at the college, on more than one card: the next step's"].append((number, crs, title))
-                continue
-            row.update(CourseTitle=one["title"] or row["CourseTitle"], beside=one["number"],
-                       card="; ".join(cards.get(one["number"], ())), evidence="same course under a new code",
-                       confidence="90" if sure else "85", flag="continues %s" % one["code"])
-            lines.append(row)
+            else:
+                found.append((row, one, crs))
         else:
             why["no course of that title at the college: the next step's"].append((number, crs, title))
+    subject_of = lambda o: re.sub(r"[ .\-]*\S*\d\S*$", "", o["code"].upper()).strip(" .-")   # noqa: E731
+    pairs = collections.Counter((r["College"], subject_of(o), r["Subject"]) for r, o, _ in found)
+    for row, o, crs in found:
+        bare = code_key(o["code"]).replace(".", "") == code_key(crs)
+        if apprentice(row["CourseControlNumber"], row["Subject"], row["College"]) and not (
+                bare or apprentice(o["number"], subject_of(o), row["College"])):
+            why["an apprenticeship's course beside one that is not: they stay apart"].append(
+                (row["CourseControlNumber"], crs, row["CourseTitle"], o["code"]))
+            continue
+        how = (95 if bare else 90 if digits(o["code"]) == digits(row["Course_Number"])
+               else 85 if subject_of(o) == row["Subject"] or pairs[(row["College"], subject_of(o), row["Subject"])] > 1 else 0)
+        if not how:
+            why["the title alone, under another subject and another number: the next step's"].append(
+                (row["CourseControlNumber"], crs, row["CourseTitle"], o["code"]))
+            continue
+        row.update(CourseTitle=o["title"] or row["CourseTitle"], beside=o["number"],
+                   card="; ".join(cards.get(o["number"], ())), evidence="same course under a new code",
+                   confidence=str(how), flag="continues %s" % o["code"])
+        lines.append(row)
     return lines, why
 
 

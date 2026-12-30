@@ -10418,6 +10418,7 @@ def export_unified_courses():
     # memory only; stripped from the members file output). One ent object is
     # shared across the pair/cid/ccn indexes it belongs to.
     cid_rows, ccn_rows, cn_rows = {}, {}, {}
+    _later = {}  # control number -> how many later codes of the same course stand beside it (course_list.py)
     top_titles = {}  # TOP code -> program title, deduped (raw TopCode is "code: title")
     # CIDNumber / CommonCourseNumber cells sometimes carry a literal sentinel
     # instead of being blank — treat these as "no official id".
@@ -10519,6 +10520,22 @@ def export_unified_courses():
                 cid_rows.setdefault(cidn, []).append(ent)
             if ccnn:
                 ccn_rows.setdefault(ccnn, []).append(ent)
+            if _added and _added["beside"]:
+                # A later code of a course the export holds: it stands wherever that course stands (_cn_match, and the
+                # official number that course claims), so it follows a Move or a re-mint of it. A person's own Move of
+                # the later number wins: it then stands where they put it.
+                _by = _nrm(_added["beside"])
+                _first = next((e for e in cn_rows.get(_by, ()) if e["cn"] == _by), None)
+                if _first is None:
+                    raise ValueError("course_list_additions.csv: %s stands beside %s, which the list does not hold"
+                                     % (ctrl, _by))
+                if ctrl not in member_extract:
+                    cn_rows[_by].append(ent)
+                    _later[_by] = _later.get(_by, 0) + 1
+                    if _first["cid"]:
+                        cid_rows.setdefault(_first["cid"], []).append(ent)
+                    if _first["ccn"]:
+                        ccn_rows.setdefault(_first["ccn"], []).append(ent)
         _fc = drop_false_college_rows(cn_rows, cid_rows, ccn_rows, mcolleges,
                                       load_false_college_list(SCRIPT_DIR))
         write_false_college_queue(SCRIPT_DIR, _fc)
@@ -10655,12 +10672,14 @@ def export_unified_courses():
     # COCI/college error) makes the exact control-number join ambiguous: cn_rows[cn]
     # then holds >1 raw course. Disambiguate by the member's subject+number code;
     # fall back to ALL ents if none match (never hide a member on a formatting quirk).
+    # The later codes of the course that stand beside it come along (course_list.py, `beside`).
     def _cn_match(cn, code):
-        ents = cn_rows.get(cn, [])
+        ents = [e for e in cn_rows.get(cn, []) if e["cn"] == cn]
+        beside = [e for e in cn_rows.get(cn, []) if e["cn"] != cn]
         if len(ents) <= 1 or not code:
-            return ents
+            return ents + beside
         kept = [e for e in ents if _nrm(e.get("n", "")) == code]
-        return kept or ents
+        return (kept or ents) + beside
 
     # Candidate college-course ents for a displayed row — exact control-number join.
     def _row_candidates(r):
@@ -11139,7 +11158,7 @@ def export_unified_courses():
         if r.get("id_system") in ("C-ID", "CCN-ID"):
             continue  # official rows: stats come from displayed members (below)
         mus = []
-        _n_routed_here = _n_kept_here = 0
+        _n_routed_here = _n_kept_here = _n_later_here = 0
         # Same union as the eu/st rollup: curator merge targets inherit their
         # members' membership units (a UC-CUR id has no memberships of its own).
         # Members routed to a descriptor row by the articulation authority no
@@ -11148,6 +11167,7 @@ def export_unified_courses():
         # arithmetic on the seed member_count (which can drift).
         for c in [r["id"]] + list(r.get("consolidated_from") or []) + merge_members.get(r["id"], []):
             for m in memships.get(c, []):
+                _n_later_here += _later.get(_nrm(m.get("control_number") or ""), 0)
                 if _nrm(m.get("control_number") or "") in _routed_live:
                     _n_routed_here += 1
                     continue
@@ -11161,6 +11181,7 @@ def export_unified_courses():
         # its count grows by each one the state list holds: the count and the
         # member table say the same thing (second read of #3618).
         _joined_here = sum(1 for k in joined_courses.get(r["id"], ()) if _leaf_cns(k))
+        _joined_here += _n_later_here + sum(_later.get(_nrm(str(k)[3:]), 0) for k in joined_courses.get(r["id"], ()))
         if _joined_here and isinstance(r.get("members"), int):
             r["members"] += _joined_here
         shown = [e["u"] for e in _row_ents(r) if isinstance(e.get("u"), (int, float))]
