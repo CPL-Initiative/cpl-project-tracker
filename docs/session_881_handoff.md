@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 737 (Dec 30, 07:50Z)
+
+- **Round 17's 37 records are live** (loads 07:41Z to 07:47Z, display run 52705929763: 37 of 37, errors 0). Read 07:50:25Z: 20,591 records, each with a display; **19,000 of 20,282 active programs hold one, 1,282 do not.** For cp19: `t17` = 2026-12-30T07:50:00Z, `records` 20591, `held` 19000, `without` 1282.
+- The recount that the 07:25Z merge started failed only at its push (the small runs moved `main` five times). **A recount by hand started 07:51Z;** `$S/door/census_wait.sh` prints its figures. Then checkpoint 19.
+
 ## NEWEST STATE, 736 (Dec 30, 07:45Z)
 
 - **Round 18 is #5848** (draft, opened 07:45Z, head `f5376df335a29d15d1a5baa8553a631fc4893ec8`, branch `claude/missing-records-18-s880`, worktree `official`): 15 records of the 17 programs its catalogs print (MiraCosta 2, Feather River 6, Sequoias 7; 11 at 90, 3 at 75, 1 at 60), two MiraCosta programs the loader's own rule leaves out, 33 not in the 2026-27 catalog, and Foothill 06103 mended (its area lists choose 20, 5, 4.5, 5 and 5 units, 39.5 in all). Its helper `aced2d20c7c3a3a65` has not handed back yet. **My sample: six of the 16 read** (Sequoias 20064 and 42410, Feather River 17753 and 44714, MiraCosta 36144, Foothill 06103): sound, each with its reasons; none compared with its page yet. **Next:** its report, ready, COBIx (after it, nothing else of mine that builds the page file), its load lines and the one reread (Foothill 06103), a display step.
