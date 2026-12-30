@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 732 (Dec 30, 07:12Z)
+
+- **#5843 (round 17) is cleared by COBIx** (07:11Z: *No blockers on 351330ab820e55ca1bf2efa1d234e9c60bedd4d9*); it merges when its tests are green, and `$S/door/after17.sh` (job `be735k27p`) loads it. COBIx's idea, not blocking: pin `by_hand == ["30827"]` in `tests/program_reconcile_s741_copper_mountain_test.py:239`, or drop the separate count.
+
 ## NEWEST STATE, 731 (Dec 30, 07:09Z)
 
 - **Round 20's helper is `ac3919fdb889b7170`.**
