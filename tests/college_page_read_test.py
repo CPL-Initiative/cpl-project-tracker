@@ -382,6 +382,11 @@ with contextlib.redirect_stdout(_buf):
 check("SLO #1 Weld a joint.\n(a line left out: it may name staff)\n(a line left out: it may name staff)\nSLO #2 Cut a joint.\n"
       in _buf.getvalue() and "Pat" not in _buf.getvalue() and "pat@" not in _buf.getvalue() and "Joints" not in _buf.getvalue(),
       "a plan's pdf_section prints that section alone, and no line that names staff")
+check(cpr.pdf_section_lines(["LEARNING\nAdvisor: A Name\nAdvisors : Two Names\nCareers: academic advisor, financial advisor"],
+                            {"from": "LEARNING", "to": "Z"})
+      == ["LEARNING", "(a line left out: it may name staff)", "(a line left out: it may name staff)",
+          "Careers: academic advisor, financial advisor"],
+      "a catalog's Advisor label is a staff line too, and a career that is an advisor's stays")
 check(cpr.pdf_section_lines(["A\nB"], {"from": "LEARNING", "to": "Z"}) == []
       and len(cpr.pdf_section_lines(["LEARNING\n" + "x\n" * 99], {"from": "LEARNING", "to": "Z", "lines": 7})) == 7,
       "a section no line opens prints nothing, and one with no end stops at the plan's line cap")

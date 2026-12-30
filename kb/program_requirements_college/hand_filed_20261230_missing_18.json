@@ -1,0 +1,712 @@
+{
+ "batch": "hand_filed_20261230_missing_18",
+ "extracted_run": "20261230",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-18-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52685684387, 52688041637, 52688841611, 52689712853",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 15,
+ "public": 11,
+ "not_public": 4,
+ "refused": [],
+ "with_outcomes": 15,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_18';",
+ "replaces": {
+  "miracosta": [
+   "36144",
+   "36171"
+  ]
+ },
+ "replaced": [
+  {
+   "slug": "miracosta",
+   "control_number": "36144",
+   "why": "an empty read (run 39746427354): no course list, no outcome and no career",
+   "before_sha256": "50fef4b3b6e1258231a2ff9ec5000c8d55e5f2c056e3109ff64ce07dee6082be",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "5f782dd93b3c1d4ba722f3627824a3509b74f4f590ccb9ca254cce7e4abee960",
+   "before": {
+    "college": "MiraCosta College",
+    "control_number": "36144",
+    "shape": "degree",
+    "title": "Tech Support",
+    "award": "A.S. Degree",
+    "source_url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 12063,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 12063,
+       "output_tokens": 1169,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 1169,
+     "output_tokens_details": {
+      "thinking_tokens": 235
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.07163,
+    "ms": 10658,
+    "seconds": 11.2,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 18,
+      "share": 0.0,
+      "missing": [
+       "BUS136",
+       "BUS290",
+       "CS101",
+       "CS111",
+       "CSIT110",
+       "CSIT137",
+       "CSIT146",
+       "CSIT149",
+       "CSIT150",
+       "CSIT151",
+       "CSIT152",
+       "CSIT155",
+       "CSIT180",
+       "CSIT181",
+       "CSIT182",
+       "CSIT191",
+       "CSIT195",
+       "CSIT286"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "major only",
+      "why": [
+       "the record names no degree total and no general education units"
+      ]
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Associate in Science Degrees: Tech Support",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": "MiraCosta College Associate in Science degree general education",
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "BUS 136",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "BUS 290",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CS 101",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CS 111",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 110",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 137",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 146",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 149",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 150",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 151",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 152",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 155",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 180",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 181",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 182",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 191",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 195",
+       "why": "Tech Support section not in the text (text cut off)"
+      },
+      {
+       "code": "CSIT 286",
+       "why": "Tech Support section not in the text (text cut off)"
+      }
+     ],
+     "notes": [
+      "The degree tab lists Tech Support among the Associate in Science degrees and states the degree is earned by completing the respective certificate of achievement requirements plus MiraCosta's A.S. general education courses.",
+      "The catalog text is cut off in the middle of the Systems Administration certificate; the Tech Support certificate of achievement section (which defines the degree's major requirements) does not appear, so no blocks, totals, outcomes or careers could be recorded. A reviewer should fetch the full page.",
+      "No unit total for the degree or for general education is printed in the provided text."
+     ]
+    },
+    "extracted_run": "39746427354"
+   }
+  },
+  {
+   "slug": "miracosta",
+   "control_number": "36171",
+   "why": "an empty read (run 39726634443): no course list, no outcome and no career",
+   "before_sha256": "e8b32aeb8f0f3bf4f534241e7e819afd0e15e4362b52b2224f27352ec8785c0e",
+   "left_out": "the field that names the reader; the whole file stands in git, before this batch",
+   "kept_sha256": "c0a9018264c9dd7b72487c26d4ea49ab9c4079e4ccb4959571f21fa2d6d43a79",
+   "before": {
+    "college": "MiraCosta College",
+    "control_number": "36171",
+    "shape": "certificate",
+    "title": "Tech Support",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "source_url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+    "record_shape": 6,
+    "stop_reason": "end_turn",
+    "usage": {
+     "input_tokens": 12165,
+     "cache_creation_input_tokens": 0,
+     "cache_read_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "iterations": [
+      {
+       "input_tokens": 12165,
+       "output_tokens": 903,
+       "cache_read_input_tokens": 0,
+       "cache_creation_input_tokens": 0,
+       "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+       },
+       "type": "message",
+       "model": null
+      }
+     ],
+     "output_tokens": 903,
+     "output_tokens_details": {
+      "thinking_tokens": 136
+     },
+     "service_tier": "standard",
+     "inference_geo": "global",
+     "speed": "standard"
+    },
+    "cost_usd": 0.06672,
+    "ms": 8534,
+    "seconds": 8.8,
+    "parts": null,
+    "error": null,
+    "score": {
+     "measure": "units",
+     "coverage": {
+      "placed": 0,
+      "listed": 18,
+      "share": 0.0,
+      "missing": [
+       "BUS136",
+       "BUS290",
+       "CS101",
+       "CS111",
+       "CSIT110",
+       "CSIT137",
+       "CSIT146",
+       "CSIT149",
+       "CSIT150",
+       "CSIT151",
+       "CSIT152",
+       "CSIT155",
+       "CSIT180",
+       "CSIT181",
+       "CSIT182",
+       "CSIT191",
+       "CSIT195",
+       "CSIT286"
+      ],
+      "unexplained": [],
+      "none_placed": true,
+      "pass": false
+     },
+     "invented": {
+      "count": 0,
+      "codes": [],
+      "flagged": [],
+      "pass": true
+     },
+     "arithmetic": {
+      "pass": false,
+      "status": "incomplete",
+      "computed": [
+       0.0,
+       0.0
+      ],
+      "stated": null,
+      "against": null,
+      "why": [
+       "the record names no total"
+      ]
+     },
+     "repeated": {
+      "codes": [],
+      "pass": true
+     },
+     "outcomes": {
+      "program": 0,
+      "courses": 0,
+      "count": 0,
+      "not_verbatim": [],
+      "why": [],
+      "heading_printed": true,
+      "heading_without_outcomes": true,
+      "pass": true
+     },
+     "careers": {
+      "count": 0,
+      "not_verbatim": [],
+      "pass": true
+     },
+     "degree": {
+      "status": "n/a"
+     },
+     "pass": false
+    },
+    "record": {
+     "program": {
+      "section_heading": "Tech Support (section not present in the supplied text)",
+      "measure": "units",
+      "total_units": {
+       "min": null,
+       "max": null
+      },
+      "open_elective_units": null,
+      "degree_elective_units": {
+       "min": null,
+       "max": null
+      },
+      "ge_pattern": null,
+      "degree_total": {
+       "min": null,
+       "max": null
+      },
+      "ge_units": {
+       "min": null,
+       "max": null
+      },
+      "electives_fill_degree": false,
+      "outcomes": [],
+      "careers": []
+     },
+     "blocks": [],
+     "course_outcomes": [],
+     "missing_explained": [
+      {
+       "code": "BUS 136",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "BUS 290",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CS 101",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CS 111",
+       "why": "not in the text"
+      },
+      {
+       "code": "CSIT 110",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 137",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 146",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 149",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 150",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 151",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 152",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 155",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 180",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 181",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 182",
+       "why": "Tech Support section not in the text; named only in Cybersecurity certificate"
+      },
+      {
+       "code": "CSIT 191",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 195",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      },
+      {
+       "code": "CSIT 286",
+       "why": "Tech Support section not in the text; named only in other certificates"
+      }
+     ],
+     "notes": []
+    },
+    "extracted_run": "39726634443"
+   }
+  }
+ ],
+ "colleges": {
+  "college_of_the_sequoias": {
+   "college": "College of the Sequoias",
+   "records": [
+    {
+     "control_number": "20064",
+     "title": "Graphic Design",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "places_none_of_list"
+     ],
+     "source_url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-graphic-design/",
+     "outcomes": 4,
+     "sha256": "8f2690bc464ba224018dceabf69bb9e507041a27cdcb78cfbd4d5c04006887f3"
+    },
+    {
+     "control_number": "37463",
+     "title": "Industrial Automation",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.cos.edu/areas-study/industrial-maintenance/associate-science-industrial-automation/",
+     "outcomes": 3,
+     "sha256": "b1f88fce9319952fb5a8c18ba67c6ef7dfca5ce1feeb8725f89bacb2c807e4ad"
+    },
+    {
+     "control_number": "39336",
+     "title": "Culinary Arts",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.cos.edu/areas-study/culinary-nutrition/associate-science-culinary-arts/",
+     "outcomes": 4,
+     "sha256": "678756d3aa477adabfba81e88d82c506671c85beffca81a32489c1000f31f066"
+    },
+    {
+     "control_number": "42410",
+     "title": "Electrical Technology",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.cos.edu/areas-study/electrician-training/associate-science-electrical-technology/",
+     "outcomes": 5,
+     "sha256": "8fa344ce741eb2b02cc52992087f6f90b85934bb351dc01ec5e955746dec37d0"
+    },
+    {
+     "control_number": "42925",
+     "title": "Multimedia Design",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-multimedia-production/",
+     "outcomes": 4,
+     "sha256": "db1acad1d891221e105cd2b9bebf0f94cafb517eef2cfac4824c356ae4e9d6b6"
+    },
+    {
+     "control_number": "44493",
+     "title": "Paramedicine",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.cos.edu/areas-study/paramedic/associate-science-paramedicine/",
+     "outcomes": 8,
+     "sha256": "968a5b7ac1218cb3ed00e4637630fb3534e376f86ddbe0e110028435aa5af7c6"
+    },
+    {
+     "control_number": "45497",
+     "title": "Equipment Technician",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://catalog.cos.edu/areas-study/equipment-technician/associate-science-equipment-technician/",
+     "outcomes": 3,
+     "sha256": "8c0161b88b216128d570023518f39ff01d4a33153a19b1a5c13210fd62058925"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"College of the Sequoias\" -f only=20064,37463,39336,42410,42925,44493,45497"
+  },
+  "feather_river": {
+   "college": "Feather River College",
+   "records": [
+    {
+     "control_number": "17753",
+     "title": "Nutrition, Foods & Culinary Arts",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1836",
+     "outcomes": 7,
+     "sha256": "641861e7fd638c6bd8c65470786b9e0a48fc00b5f006f747a817f760cf055ed5"
+    },
+    {
+     "control_number": "30384",
+     "title": "Health and Exercise Sciences",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1845",
+     "outcomes": 5,
+     "sha256": "4b4958c8926a7b97c76e78b2eb86f31281f0bbad4c9a8d8c4065828bf57613f9"
+    },
+    {
+     "control_number": "34001",
+     "title": "Equine and Ranch Management",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1906",
+     "outcomes": 6,
+     "sha256": "c3d8c4038ee48f53e37729cb98e1bb2d6ca6f1f1fbe11bbadd12f64b00519b92"
+    },
+    {
+     "control_number": "36176",
+     "title": "MATHEMATICS",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1825",
+     "outcomes": 2,
+     "sha256": "55449440ed1a2161092fe866db099afa3370562681997f376c72a38a448cc6d0"
+    },
+    {
+     "control_number": "44714",
+     "title": "Allied Health",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1773/1751",
+     "outcomes": 4,
+     "sha256": "fb1bc57e6db215bce1d17c1e15ce45e6aa8685cba44eec0a1657316e0a8f2cbe"
+    },
+    {
+     "control_number": "46533",
+     "title": "Ecosystem Restoration and Applied Fire Management",
+     "award": "Baccalaureate of Science (B.S.) Degree.",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1794",
+     "outcomes": 9,
+     "sha256": "119a607d135e6d99c6bab887a8f2d390abfb7528e070ac7609ed45eb1236ae00"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Feather River College\" -f only=17753,30384,34001,36176,44714,46533"
+  },
+  "miracosta": {
+   "college": "MiraCosta College",
+   "records": [
+    {
+     "control_number": "36144",
+     "title": "Tech Support",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+     "outcomes": 1,
+     "sha256": "111820bd7a202f7f49667aac9f6a7d7b4e76ce2f7dcfadf11d483409f0ef2700"
+    },
+    {
+     "control_number": "36171",
+     "title": "Tech Support",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+     "outcomes": 1,
+     "sha256": "3669a42c3e15f078a43c2b35bc9eb303d515a59ef6b4e6bf68a5e851dc634109"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"MiraCosta College\" -f only=36144,36171"
+  }
+ },
+ "at_or_over_public_line": 11,
+ "held_from_public_by_flag": 0
+}

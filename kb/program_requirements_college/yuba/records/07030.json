@@ -1,0 +1,302 @@
+{
+ "college": "Yuba College",
+ "control_number": "07030",
+ "shape": "degree",
+ "title": "Theatre Arts",
+ "award": "A.A. Degree",
+ "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=168",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 15,
+   "codes": [
+    "ENGL2",
+    "MCOMM2",
+    "MCOMM4",
+    "SPECH1",
+    "SPECH4R",
+    "THART10",
+    "THART11A",
+    "THART11B",
+    "THART12A",
+    "THART12B",
+    "THART29",
+    "THART29R",
+    "THART34",
+    "THART45A",
+    "THART45B"
+   ],
+   "flagged": [
+    "ENGL2",
+    "MCOMM2",
+    "MCOMM4",
+    "SPECH1",
+    "SPECH4R",
+    "THART10",
+    "THART11A",
+    "THART11B",
+    "THART12A",
+    "THART12B",
+    "THART29",
+    "THART29R",
+    "THART34",
+    "THART45A",
+    "THART45B"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "THEATRE ARTS ASSOCIATE IN ARTS",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "local GE",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Effectively use language, written and oral, and non-verbal communication in performances, critiques, and technical collaboration to facilitate theatre productions and group projects.",
+    "Apply research to the creative and professional process.",
+    "Demonstrate understanding and application of skills related to theater arts in the following areas: performance, scenography, theatre production, and theatre studies",
+    "Demonstrate the ability to work as an ensemble member of a theatre company by meeting professional expectations, following safe production practices, and being respectful of the opinions, feelings, and values of others.",
+    "Analyze global issues, moral dilemmas, cultural competencies, and social systems as encountered through work in Theatre Arts.",
+    "Analyze scripts and other production materials while addressing and evaluating problems and issues in making creative choices."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "THART 10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 11A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 29",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 12A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Complete 6 units from the following",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 6
+    },
+    "courses": [
+     {
+      "code": "ENGL 2",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MCOMM 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MCOMM 4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPECH 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPECH 4R",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 11B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 12B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 29R",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 34",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 45A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 45B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page still prints an older number, SPECH 1: the course's own description gives COMM C1000 (formerly SPECH 1).",
+   "The page asks every A.A. and A.S. student for 'a minimum of 21 units of General Education' and 'a total of 60 degree applicable units'. The 21 units stand as the general education; the 60-unit sentence is the college's rule for every degree, so no total for the degree is recorded.",
+   "The page names no career."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=168",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "c55309f861a1d8f6f36c44629b764bb44716790bcb882c7144d944aedc7f0ae7",
+  "parser_notes": [
+   "two lists of courses"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

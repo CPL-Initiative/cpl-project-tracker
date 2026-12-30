@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-30T04:41:30Z",
+  "written_at": "2026-12-30T07:58:19Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
     "title": "The next catalog records, one college at a time",
-    "text": "The records read at Alameda, Palomar and San Diego City load next. Then come five more colleges and a second look at records whose page belongs to another program."
+    "text": "Three rounds are being read at sixteen colleges, from Chaffey to San Diego Miramar. Then come the outcomes that program pages print and our records do not hold yet."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,26 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-30T07:50:00Z",
+      "text": "37 programs at Copper Mountain, Grossmont, Mendocino, Solano and Yuba gained a catalog record (PR 5843)."
+    },
+    {
+      "at": "2026-12-30T07:40:00Z",
+      "text": "81 records that looked like another program's were read again: 11 mended, 58 emptied because the 2026-27 catalog no longer prints the program, 4 right (PR 5835)."
+    },
+    {
+      "at": "2026-12-30T06:26:00Z",
+      "text": "15 noncredit programs show hours instead of units (PR 5842)."
+    },
+    {
+      "at": "2026-12-30T05:47:00Z",
+      "text": "No program shows more credit than it holds. Eleven were corrected (PR 5839)."
+    },
+    {
+      "at": "2026-12-30T05:20:00Z",
+      "text": "20 programs at Alameda, Palomar and San Diego City gained a catalog record (PR 5827)."
+    },
     {
       "at": "2026-12-30T04:39:00Z",
       "text": "22 programs at Cerro Coso, Santa Ana, Hartnell and Laney gained a catalog record and show their CPL figures (PR 5819)."
@@ -2081,21 +2101,21 @@
     {
       "day": "2026-12-30",
       "active": 20282,
-      "complete": 16092,
+      "complete": 16114,
       "colleges": 118,
-      "gaps_noted": 3006,
-      "set_aside": 874,
+      "gaps_noted": 3025,
+      "set_aside": 890,
       "duplicate_in_coci": 25,
-      "tail": 310
+      "tail": 253
     }
   ],
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-30T06:12:00Z"
+    "at": "2026-12-30T08:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "gaps": 2876,
     "parts": {
       "links": {
@@ -2117,7 +2137,7 @@
         20282
       ],
       "coci": [
-        18826,
+        19000,
         20282
       ],
       "outcomes": {
@@ -2126,12 +2146,12 @@
           88735
         ],
         "plo": [
-          18826,
+          19000,
           20282
         ]
       },
       "careers": [
-        17859,
+        18035,
         20282
       ]
     }

@@ -1,0 +1,256 @@
+{
+ "college": "College of the Sequoias",
+ "control_number": "20064",
+ "shape": "certificate",
+ "title": "Graphic Design",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-graphic-design/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 4,
+   "share": 0.0,
+   "missing": [
+    "GD100",
+    "GD101",
+    "GD102",
+    "GD209"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "ART6",
+    "GD110",
+    "GD112",
+    "GD114",
+    "GD116",
+    "GD118",
+    "GD120",
+    "GD140"
+   ],
+   "flagged": [
+    "ART6",
+    "GD110",
+    "GD112",
+    "GD114",
+    "GD116",
+    "GD118",
+    "GD120",
+    "GD140"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    23.0,
+    23.0
+   ],
+   "stated": [
+    23.0,
+    23.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 11,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Graphic Communication Design",
+   "measure": "units",
+   "total_units": {
+    "min": 23,
+    "max": 23
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Construct visual messages by applying elements and principles of design using industry standard software, tools and techniques.",
+    "Visually communicate messages and concepts through a variety of design mediums and media channels.",
+    "Demonstrate critical thinking to find creative solutions to design challenges and critique work using professional language.",
+    "Create a portfolio that showcases iterative growth in creativity, technical proficiency, and design thinking."
+   ],
+   "careers": [
+    "Graphic Designer",
+    "Production Artist",
+    "Junior Art Director",
+    "Marketing Coordinator",
+    "Social Media Content Creator",
+    "Media Specialist",
+    "Print Production Assistant",
+    "Web Designer",
+    "Freelance Graphic Designer",
+    "Visual Communication Assistant",
+    "Advertising or Marketing Support Specialist"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED CERTIFICATE COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART 006",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 112",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 114",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GD 140",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "GD 101",
+    "why": "an older course number; the page prints the new list, GD 110 to 140"
+   },
+   {
+    "code": "GD 100",
+    "why": "an older course number; the page prints the new list, GD 110 to 140"
+   },
+   {
+    "code": "GD 102",
+    "why": "an older course number; the page prints the new list, GD 110 to 140"
+   },
+   {
+    "code": "GD 209",
+    "why": "an older course number; the page prints the new list, GD 110 to 140"
+   }
+  ],
+  "notes": [
+   "The page is headed 'Certificate of Achievement in Graphic Communication Design'. Its address still reads 'certificate-achievement-graphic-design' and it opens 'With this certificate in graphic design'. The state's title is 'Graphic Design', and the college's degree of that title (10048) prints under the same new name.",
+   "The state's list names five courses of the older version, GD 100, 101, 102, 204 and 209, and the page prints none of them: its design courses are GD 110 to 120 and GD 140. The state gives the certificate 17 units; the page totals 23."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_18",
+  "confidence": 60,
+  "public": false,
+  "source_url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-graphic-design/",
+  "retrieved": "2026-12-29 21:19-21:28 PT",
+  "match_confidence": 70,
+  "match_why": "a close title, 'Graphic Communication Design', on the page whose address and first sentence say graphic design; 0 of the 5 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "course_added",
+   "places_none_of_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-18-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52685684387, 52688041637, 52688841611, 52689712853",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "4ffe423ab637ca1ff3fd39837e800c0ebff818a12e294ac6b445a5eeedbed2fa",
+  "parser_notes": [
+   "one list of courses"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}

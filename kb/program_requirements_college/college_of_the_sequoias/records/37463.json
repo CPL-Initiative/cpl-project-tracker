@@ -1,0 +1,211 @@
+{
+ "college": "College of the Sequoias",
+ "control_number": "37463",
+ "shape": "degree",
+ "title": "Industrial Automation",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.cos.edu/areas-study/industrial-maintenance/associate-science-industrial-automation/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 8,
+   "listed": 8,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    60.0,
+    60.0
+   ],
+   "stated": [
+    60.0,
+    60.0
+   ],
+   "against": "degree",
+   "ge": [
+    25.0,
+    25.0
+   ],
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Associate of Science in Industrial Automation (AS)",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": 3,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "College of the Sequoias Associate Degree General Education (COS-GE)",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 25,
+    "max": 25
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Safely demonstrate technical skills required for employment in automation and manufacturing industries.",
+    "Develop and apply problem-solving skills to design and maintain automated systems.",
+    "Function effectively in a technical capacity as an individual and as a team member, demonstrating a commitment to professionalism, quality, timeliness, and safety."
+   ],
+   "careers": [
+    "Industrial maintenance technician",
+    "industrial automation technician",
+    "instrumentation technician",
+    "electronics technician",
+    "field service technician",
+    "technical sales representative"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED MAJOR COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 32,
+     "max": 32
+    },
+    "courses": [
+     {
+      "code": "ITEC 174",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITEC 176",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITEC 182",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITEC 184",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITEC 279",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITEC 283",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITEC 285",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ITEC 287",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "ITEC 279 is printed as 'Industrial Robots (Proposed course: Industrial Robots)'.",
+   "The page says students complete the industrial maintenance program, or have equivalent experience, before this one.",
+   "The page prints '3' as electives with 'Select additional degree applicable courses numbered 1-299 to achieve 60 units.' and no one total for the major, so the record holds the degree's total of 60, the general education's 25 and the electives."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_18",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.cos.edu/areas-study/industrial-maintenance/associate-science-industrial-automation/",
+  "retrieved": "2026-12-29 21:37-21:40 PT",
+  "match_confidence": 98,
+  "match_why": "exact title and award (Associate of Science); all 8 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-18-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52685684387, 52688041637, 52688841611, 52689712853",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "d1fb8ffd0195d432e9c2221d9b79a2ea4552037676da93b8d8cc10e1f78efbe3",
+  "parser_notes": [
+   "1 list of courses"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
+}

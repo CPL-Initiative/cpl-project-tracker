@@ -31,6 +31,10 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       (16); the words of its records: tests/missing_records_s880p_test.py
   kb/reference/programs/catalog_check_round_s880r_2026-12-29.json   San Diego City and College of Alameda (14 each), Los Angeles
       Trade-Technical (12) and Palomar (11); the words of its records: tests/missing_records_s880r_test.py
+  kb/reference/programs/catalog_check_round_s880s_2026-12-30.json   Copper Mountain, Grossmont and Mendocino (11 each), Solano and
+      Yuba (10 each); the words of its records: tests/missing_records_s880s_test.py
+  kb/reference/programs/catalog_check_round_s880t_2026-12-30.json   MiraCosta, Feather River, East Los Angeles, Crafton Hills and
+      College of the Sequoias (10 each); the words of its records: tests/missing_records_s880t_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -134,6 +138,16 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "college_of_alameda": re.compile(r"lists of \d+ programs|department's list names|list of departments"),
     "los_angeles_trade_technical": re.compile(r"table of programs"),
     "palomar": re.compile(r"list of \d+ credit programs"),
+    "copper_mountain": re.compile(r"PDF pp?\.\d"),
+    "grossmont": re.compile(r"list of \d+ programs"),
+    "mendocino": re.compile(r"PDF pp?\.\d"),
+    "solano_community": re.compile(r"PDF pp?\.\d"),
+    "yuba": re.compile(r"PDF pp?\.\d"),
+    "miracosta": re.compile(r"list of \d+ (?:credit|noncredit) programs"),
+    "feather_river": re.compile(r"list of \d+ programs"),
+    "east_los_angeles": re.compile(r"table of its state-approved programs \(PDF pp\.18-27, \d+ rows\)"),
+    "crafton_hills": re.compile(r"site map names \d+ credit programs"),
+    "college_of_the_sequoias": re.compile(r"list of \d+ degrees and certificates"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -332,6 +346,17 @@ PINS = {
         "colleges": {"San Diego City College": 14, "College of Alameda": 14, "Los Angeles Trade Technical College": 12, "Palomar College": 11},
         "answers": {"a": 20, "b": 3, "c": 28}, "freed": [], "own_gap": [], "retired_c": ["36134"], "renames": [], "batch": HF.MISSING_16,
         "records": 20, "public": 11, "replaced": []},
+    "catalog_check_round_s880s_2026-12-30.json": {
+        "colleges": {"Copper Mountain College": 11, "Grossmont College": 11, "Mendocino College": 11, "Solano Community College": 10,
+                     "Yuba College": 10},
+        "answers": {"a": 37, "b": 7, "c": 9}, "freed": ["08772", "08774", "08786", "14778", "21403", "10592", "18535"],
+        "own_gap": [("copper_mountain", "33162")], "renames": ["12336", "21391"], "batch": HF.MISSING_17, "records": 37, "public": 26,
+        "replaced": []},
+    "catalog_check_round_s880t_2026-12-30.json": {
+        "colleges": {"MiraCosta College": 10, "Feather River College": 10, "East Los Angeles College": 10, "Crafton Hills College": 10,
+                     "College of the Sequoias": 10},
+        "answers": {"a": 17, "c": 33}, "freed": [], "own_gap": [("miracosta", "15183"), ("miracosta", "22006")], "renames": ["17363"],
+        "batch": HF.MISSING_18, "records": 15, "public": 11, "replaced": [("miracosta", "36144"), ("miracosta", "36171")]},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))
@@ -433,7 +458,7 @@ def one_round(name, pin):
     spoiled("a printed program called not in the catalog", "EXACT carries letter",
             lambda rows: pick(rows, verdict="EXACT").update(LETTER_D))
     if pin["own_gap"]:
-        spoiled("a second label on a program the census already counts", "NOT LISTED carries letter",
+        spoiled("a second label on a program the census already counts", "%s carries letter" % pick(D["programs"], counted_by=True)["verdict"],
                 lambda rows: pick(rows, counted_by=True).update(LETTER_D))
     LETTER_R = dict(recommendation="R", flag=B.NOT_IN_CATALOG["R"][0], bar=B.NOT_IN_CATALOG["R"][1])
     spoiled("a program called a probable rename without the ruling", "NOT LISTED carries letter",
@@ -495,10 +520,12 @@ def one_round(name, pin):
           "a probable rename Sam's ruling keeps stays in the count: %r" % pin["renames"])
     # a record that places none of the courses the state lists says so in a flag, and the census names the gap by that
     apart = {k for k in printed if P[k].get("record") and "places_none_of_list" in record_on_file(*k)["hand_filed"]["flags"]}
-    check(all(place[k] == "gap" and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record") and k not in apart)
-              and (member[k]["cause"] == "places_none") == bool(P[k].get("kept") or k in apart) for k in printed),
-          "a printed program waits in the gap: %d to load (%d with none of the state's courses), %d held by a ruling or by the loader's own rule, %d whose earlier file places no course"
-          % (D["totals"]["records_filed"], len(apart), D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0)))
+    # one its college's own gap file names is counted there, printed or not: MiraCosta's Child Development Teacher, whose files place none
+    named = {k for k in printed if P[k].get("counted_by")}
+    check(all(place[k] == ("collected" if k in named else "gap") and (member[k]["cause"] == "not_loaded") == bool(P[k].get("record") and k not in apart)
+              and (member[k]["cause"] == "places_none") == bool(P[k].get("kept") or k in apart | named) for k in printed),
+          "a printed program waits in the gap: %d to load (%d with none of the state's courses), %d held by a ruling or by the loader's own rule, %d whose earlier file places no course; "
+          "%d stand in their college's own gap file" % (D["totals"]["records_filed"], len(apart), D["totals"]["held_by_ruling"], D["totals"].get("earlier_read_kept", 0), len(named)))
     check(all(place[k] == "collected" and member[k]["bar"] == 0 and B.RETIRED_CAL_GETC in member[k]["flags"]
               for k, r in P.items() if r["verdict"] == "RETIRED"), "a certificate retired for Cal-GETC scores 0 and says so")
     check(not [k for k in P if member[k].get("named_gap") == G.NCL_PAGE_FOUND],

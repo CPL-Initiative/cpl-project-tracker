@@ -1,0 +1,115 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Feather River College's 10 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a curriQunet site (catalog 5) whose entries stand under *Degrees and Certificates* (1464). This read prints the catalogs the site lists, its sections, and the list of its programs with their numbers, then the entries earlier files named for these programs. Two entries whose records hold no outcomes answer whether the catalog prints any. The next plan reads the entries the list names. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Feather River College",
+ "outside_hosts": {
+  "curriqunet.com": "Feather River College (frc.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "outcomes": "Whether the page of a program whose record holds no outcomes prints any."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1464",
+   "why": "Degrees and Certificates: every entry with its number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1452",
+   "why": "Earning a Degree at FRC: its pages, for a general education pattern",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1772",
+   "why": "Allied Health A.S., the entry an earlier capture gave the degree; whether it prints the certificate (44714)",
+   "cq_view": true,
+   "cq_catalog": 5
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1826",
+   "why": "Mathematics (44522), whose record holds no outcomes; the entry an earlier capture claimed for the transfer degree (36176)",
+   "cq_view": true,
+   "cq_catalog": 5
+  },
+  {
+   "answers": [
+    "outcomes"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1771",
+   "why": "CalGETC (45095), whose record holds no outcomes",
+   "cq_view": true,
+   "cq_catalog": 5
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1846",
+   "why": "Health & Exercise Studies, the certificate nearest to Health and Exercise Sciences A.S. (30384)",
+   "cq_view": true,
+   "cq_catalog": 5
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1788",
+   "why": "Equine Studies A.S., the degree nearest to its two named options (12243, 12244)",
+   "cq_view": true,
+   "cq_catalog": 5
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1783",
+   "why": "Equine Studies: Horse Training Skills, the certificate of 12244",
+   "cq_view": true,
+   "cq_catalog": 5
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1821",
+   "why": "General Studies: Social & Behavioral Science, the degree nearest to Social Science A.A. (04334)",
+   "cq_view": true,
+   "cq_catalog": 5
+  }
+ ]
+}

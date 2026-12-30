@@ -1,0 +1,553 @@
+{
+ "batch": "hand_filed_20261230_missing_17",
+ "extracted_run": "20261230",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-17-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52672750487, 52675069291",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 37,
+ "public": 26,
+ "not_public": 11,
+ "refused": [],
+ "with_outcomes": 33,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_17';",
+ "colleges": {
+  "copper_mountain": {
+   "college": "Copper Mountain College",
+   "records": [
+    {
+     "control_number": "24229",
+     "title": "GED Certificate of Completion",
+     "award": null,
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=68",
+     "outcomes": 0,
+     "sha256": "f097cc773dd2920c21be0f260c0d1bdf8644fe2637eff9a34823f3a6c982f162"
+    },
+    {
+     "control_number": "30827",
+     "title": "Sociology",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=118",
+     "outcomes": 5,
+     "sha256": "a05aa7d69d11cc2dcb5219f738cff54a761f920d19db31a70f5f4ae2b6d88746"
+    },
+    {
+     "control_number": "43192",
+     "title": "Adult High School Diploma",
+     "award": "Noncredit program",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=68",
+     "outcomes": 2,
+     "sha256": "09c84c90adf3194a78d7c0be715a0cc2227a72090447606106095b80bfddd166"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Copper Mountain College\" -f only=24229,30827,43192"
+  },
+  "grossmont": {
+   "college": "Grossmont College",
+   "records": [
+    {
+     "control_number": "08772",
+     "title": "Drawing & Painting",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+     "outcomes": 3,
+     "sha256": "123758835aaf24bcdcefd2d79e51d4a3390caafd7a9792359bcf6b9f1c89aef8"
+    },
+    {
+     "control_number": "08774",
+     "title": "Ceramics",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+     "outcomes": 3,
+     "sha256": "fc4f03efe701b4562ee508b14fda8e7b28dfc00479f060ed59a2a12bb7f84a2a"
+    },
+    {
+     "control_number": "08786",
+     "title": "Creative Writing",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+     "outcomes": 4,
+     "sha256": "778f1a66e950cb3fdbad89038a0988bbea05c739ea3389bf097cbf60e897ff84"
+    },
+    {
+     "control_number": "14778",
+     "title": "Art: Digital Media",
+     "award": "A.A. Degree",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+     "outcomes": 3,
+     "sha256": "8220147c676b2d4cd8905a83d8d3544cbb7c0579c695a40414c7583085e29c2b"
+    },
+    {
+     "control_number": "21403",
+     "title": "Creative Writing",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/humanities/english-aa-cert-achievement/",
+     "outcomes": 4,
+     "sha256": "f6eec170c04a698ca7da8a583e7e642b7826b349492f204cf9cc86a53a0daa5c"
+    },
+    {
+     "control_number": "45052",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/social-behavioral-sciences/cal-getc-cert-achievement/",
+     "outcomes": 3,
+     "sha256": "1edf91c979a52cd7be49edd1f92ab48311f0f342e9e41f42cd833dd048999c31"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Grossmont College\" -f only=08772,08774,08786,14778,21403,45052"
+  },
+  "mendocino": {
+   "college": "Mendocino College",
+   "records": [
+    {
+     "control_number": "03438",
+     "title": "Automotive Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=105",
+     "outcomes": 4,
+     "sha256": "aeef67ec73c70f61ba1daddf4430952490e45b3782fc34ff39f50d2d2e0cda0c"
+    },
+    {
+     "control_number": "03441",
+     "title": "Music - Vocal",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=187",
+     "outcomes": 6,
+     "sha256": "2938034d49b15384fd72cb2da7461b51c54556c35d6cc26d56c382328514ec45"
+    },
+    {
+     "control_number": "03442",
+     "title": "Theatre Arts",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=222",
+     "outcomes": 7,
+     "sha256": "368d3c0ebf3b8922bd94a17596955513783ca0dba70547c10e37aabc3824f3ef"
+    },
+    {
+     "control_number": "07782",
+     "title": "Ceramics - Master Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=104",
+     "outcomes": 4,
+     "sha256": "4498cf75f07ae23953d04fc6d2950e651adb1c18d6d6f30de3e060c434c52e15"
+    },
+    {
+     "control_number": "07783",
+     "title": "Theatre Arts: Dance",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=222",
+     "outcomes": 7,
+     "sha256": "26f1a6d2c744c3573ade8d3b1dd9b27c67e7d7ade709836f405bf93d629c899d"
+    },
+    {
+     "control_number": "10592",
+     "title": "Art - Ceramics",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=102",
+     "outcomes": 4,
+     "sha256": "bcbb16b897397e1aa6f71b988dac7115b968ef5909f65332c69ec8786dac3ada"
+    },
+    {
+     "control_number": "32049",
+     "title": "History",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=164",
+     "outcomes": 4,
+     "sha256": "58b24d49470ebba67857f31dd5d8e2b229ea9fac0add29be5c552fb240ab1a16"
+    },
+    {
+     "control_number": "35224",
+     "title": "Art - Printmaking",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=102",
+     "outcomes": 4,
+     "sha256": "1efe7659eb41ad9cbbd5dd64fd1a99502a1582015223bfa0b2e4b9d52e55137c"
+    },
+    {
+     "control_number": "38656",
+     "title": "Social Justice: General Studies",
+     "award": "A.A- T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=211",
+     "outcomes": 3,
+     "sha256": "344b5309a9a245ebfc3e878a57cfbf8f791c0328e19deed96d38cfcab84cb54c"
+    },
+    {
+     "control_number": "38659",
+     "title": "Social Justice: Ethnic Studies",
+     "award": "A.A- T Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=209",
+     "outcomes": 3,
+     "sha256": "33d0f0258a79f1221878ce6061591b7688edda7eff175c441bf4c9a29c2a3398"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Mendocino College\" -f only=03438,03441,03442,07782,07783,10592,32049,35224,38656,38659"
+  },
+  "solano_community": {
+   "college": "Solano Community College",
+   "records": [
+    {
+     "control_number": "06512",
+     "title": "Management",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=176",
+     "outcomes": 6,
+     "sha256": "193d591037dc1f478fd198f24b86aec6eaced833c4ec36446ce8b34773d8839c"
+    },
+    {
+     "control_number": "06514",
+     "title": "Marketing",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=181",
+     "outcomes": 3,
+     "sha256": "4be4a001e9431330448f783c5c5b1a31bfb4180d0de2b7bbe2c13a7ad3a70397"
+    },
+    {
+     "control_number": "06530",
+     "title": "Water & Wastewater Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=443",
+     "outcomes": 3,
+     "sha256": "f2aac0fbfaf8f4218f1db70604fd50729f4142c2ef0fa03cbe85eb64229164d8"
+    },
+    {
+     "control_number": "12273",
+     "title": "Retail Management",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=177",
+     "outcomes": 6,
+     "sha256": "b87b2a6a375cf86a6ae4b49e6d6f73e702170358d19968e58ea62dbdd2fec4f2"
+    },
+    {
+     "control_number": "18535",
+     "title": "Interdisciplinary Studies: Science & Quantitative Reasoning",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=421",
+     "outcomes": 3,
+     "sha256": "0709711678ea6a953264102d88267c3b713791dab377939c191f89ada373f314"
+    },
+    {
+     "control_number": "18616",
+     "title": "Interdisciplinary Studies: Wellness & Self Development",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=230",
+     "outcomes": 3,
+     "sha256": "e9899c2badf6f135ece4a2ad705af206d9824f0790f86b40e9b4d19f3c3c20d9"
+    },
+    {
+     "control_number": "44989",
+     "title": "Trsfr Studies: Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=232",
+     "outcomes": 0,
+     "sha256": "4d79e8ad984a0429b86becfcfa76fb4808863d17372ed8b27205d17d483b0828"
+    },
+    {
+     "control_number": "45560",
+     "title": "Photography",
+     "award": "Noncredit program",
+     "confidence": 85,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=392",
+     "outcomes": 4,
+     "sha256": "6b4f4ccc63da1ed9c27f41251ddfbeda8d9619c46d6c5fc6cd52d79f37245ec1"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Solano Community College\" -f only=06512,06514,06530,12273,18535,18616,44989,45560"
+  },
+  "yuba": {
+   "college": "Yuba College",
+   "records": [
+    {
+     "control_number": "07030",
+     "title": "Theatre Arts",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=168",
+     "outcomes": 6,
+     "sha256": "715e940483a6d9cf83858f5564b14f5ef05aca6def7bcb7f65cc61f96133d907"
+    },
+    {
+     "control_number": "07046",
+     "title": "Communication Studies",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=165",
+     "outcomes": 2,
+     "sha256": "46fe64f4e77f3f3055d832483cbbdad376fa0ec34acffbdb0501a2d7133e1247"
+    },
+    {
+     "control_number": "07058",
+     "title": "Social Science",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=163",
+     "outcomes": 4,
+     "sha256": "5166c9cf12cb007847a362ed91d0445180c8cda861f6b2b25714dbf2d4f46b70"
+    },
+    {
+     "control_number": "07151",
+     "title": "Commercial Art",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=60",
+     "outcomes": 0,
+     "sha256": "ce8f06967133126508b7375908cc7ade201b87acb3c8da62c4c3c50fcd59ca74"
+    },
+    {
+     "control_number": "07155",
+     "title": "School Age Children",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=93",
+     "outcomes": 3,
+     "sha256": "33f07465c27da2ef41a076d69cba49e2818804a8f2775f740eeb62baca07e1bc"
+    },
+    {
+     "control_number": "10998",
+     "title": "Arts and Humanities",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=116",
+     "outcomes": 0,
+     "sha256": "c660ddd71a962f7ac2b979eb2aa0122577b791fbc7c7be6f3afbd33cc3e106fe"
+    },
+    {
+     "control_number": "17946",
+     "title": "Social and Behavioral Sciences",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=117",
+     "outcomes": 3,
+     "sha256": "44baca25c6e340a23c5d27cd4dcac564d6a63d15be89ce959b03e98e5c842748"
+    },
+    {
+     "control_number": "17947",
+     "title": "Natural Sciences",
+     "award": "A.S. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=116",
+     "outcomes": 4,
+     "sha256": "b9e9b8cb4719069aba92a38bb743c38303aeac819d81789691b94ae671a8714d"
+    },
+    {
+     "control_number": "33029",
+     "title": "History",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=121",
+     "outcomes": 3,
+     "sha256": "2d4409e0ffa3c841d5421d20a25102722c06e59761954e1e9beaa216d9e4e27c"
+    },
+    {
+     "control_number": "40743",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 65,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "units_dont_add_up",
+      "courses_not_read"
+     ],
+     "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=117",
+     "outcomes": 5,
+     "sha256": "fb2009effceee0d0038225cc373ba53bbc19813f603c1e5e14fee184ec80550f"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Yuba College\" -f only=07030,07046,07058,07151,07155,10998,17946,17947,33029,40743"
+  }
+ },
+ "at_or_over_public_line": 26,
+ "held_from_public_by_flag": 0
+}

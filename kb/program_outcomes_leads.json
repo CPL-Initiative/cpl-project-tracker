@@ -1172,7 +1172,7 @@
  ],
  "rechecks_by_reason": {
   "college_prints_none": 156,
-  "catalog_prints_none": 72,
+  "catalog_prints_none": 76,
   "only_another_programs_set_is_printed": 7,
   "department_not_known": 4,
   "only_an_assessment_plan_prints_them": 1
@@ -3783,6 +3783,50 @@
    "reason": "catalog_prints_none",
    "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
    "looked": "2026-12-29",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Copper Mountain College",
+   "slug": "copper_mountain",
+   "control_number": "24229",
+   "title": "GED Certificate of Completion",
+   "award": null,
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Solano Community College",
+   "slug": "solano_community",
+   "control_number": "44989",
+   "title": "Trsfr Studies: Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "control_number": "07151",
+   "title": "Commercial Art",
+   "award": "A.S. Degree",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
+   "look_again": "2027-28"
+  },
+  {
+   "college": "Yuba College",
+   "slug": "yuba",
+   "control_number": "10998",
+   "title": "Arts and Humanities",
+   "award": "A.A. Degree",
+   "reason": "catalog_prints_none",
+   "why": "the 2026-27 catalog its record was read from prints no outcomes for it",
+   "looked": "2026-12-30",
    "look_again": "2027-28"
   },
   {

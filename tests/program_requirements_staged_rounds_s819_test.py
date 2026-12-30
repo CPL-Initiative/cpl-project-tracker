@@ -107,8 +107,8 @@ check(not _nc, "a noncredit program of this batch with a total counts it in hour
 # batch's record, by the digest pinned here, as what it replaced (kb/_program_records_read_again.py, S880).
 import _program_records_read_again as RA  # noqa: E402
 later = {(s, r["control_number"]) for s, r in recs if (RA.replaced(s, r["control_number"]) or {}).get("filed_sha256") == r["sha256"]}
-check(later == {("sierra", "10808"), ("sierra", "12059"), ("el_camino", "02483"), ("sierra", "37742")},
-      "a later read stands in place of four records of this batch, the last two on another program's page: %r" % sorted(later))
+check(later == {("sierra", "10808"), ("sierra", "12059"), ("el_camino", "02483"), ("sierra", "37742"), ("foothill", "06103")},
+      "a later read stands in place of five records of this batch: 02483 and 37742 held another program's page, and 06103 each list of a choice as required: %r" % sorted(later))
 posted = 0
 for slug, col in man["colleges"].items():
     rows, skipped = C.load_rows(col["college"])

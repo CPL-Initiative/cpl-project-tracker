@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-30T06:00:48Z",
+ "written_at": "2026-12-30T08:09:45Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 16089,
+     "n": 16097,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 2893,
+     "n": 2922,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 1300,
+     "n": 1263,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -60,10 +60,10 @@
    },
    "facts": {
     "active": 20282,
-    "complete": 16089,
-    "failing": 2893,
-    "unread": 1300,
-    "records": 20597,
+    "complete": 16097,
+    "failing": 2922,
+    "unread": 1263,
+    "records": 20634,
     "colleges": 118,
     "outside_active": 1615,
     "confirmed": 33,
@@ -91,8 +91,8 @@
    "pair": [
     {
      "n": 5684,
-     "of": 6292,
-     "words": "titles carry a review stamp (1,108 AI-checked, each counted at 0.75); 3,192 credentials, 2,813 of 3,615 records stamped",
+     "of": 6296,
+     "words": "titles carry a review stamp (1,108 AI-checked, each counted at 0.75), counting 4 titles MAP carries with no entry yet; 3,192 credentials, 2,813 of 3,615 records stamped",
      "open": "#commons/lists/exhibits"
     }
    ],
@@ -144,12 +144,12 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-29T07:21:49Z",
+    "at": "2026-12-30T07:32:21Z",
     "every_hours": 24
    },
    "facts": {
     "titles": 6292,
-    "backlog": 0,
+    "backlog": 4,
     "stamped": 5961,
     "person": 2841,
     "cohort": 3120,
@@ -161,9 +161,9 @@
     "records": 3615,
     "records_stamped": 2813,
     "saved_at": "2026-12-24T15:11:47Z",
-    "fold_at": "2026-12-29T07:21:49Z",
-    "map_titles": 5914,
-    "unclassified": 0,
+    "fold_at": "2026-12-30T07:32:21Z",
+    "map_titles": 5918,
+    "unclassified": 4,
     "left_map": 1,
     "left_map_titles": 375,
     "left_map_decided": 374,
@@ -273,7 +273,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-29T07:48:40+00:00",
+    "at": "2026-12-30T08:07:45+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -737,7 +737,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-29T22:43:52Z",
+    "at": "2026-12-30T02:30:22Z",
     "every_hours": null
    },
    "facts": {
@@ -863,7 +863,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-29T07:21:47Z",
+    "at": "2026-12-30T07:32:18Z",
     "every_hours": 24
    },
    "facts": {
@@ -876,7 +876,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-29",
+    "scanned_at": "2026-12-30",
     "procedures_on": 6
    },
    "sources": [
@@ -1213,7 +1213,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2893,
+    "n": 2922,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1221,7 +1221,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1300,
+    "n": 1263,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -1249,7 +1249,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 2893,
+    "n": 2922,
     "was": 2640,
     "since": "2026-12-23",
     "words": "active programs whose record fails a check",
@@ -1627,11 +1627,11 @@
   "with_soc": 0,
   "one": 2310,
   "two5": 414,
-  "six10": 58,
-  "eleven": 115,
+  "six10": 57,
+  "eleven": 116,
   "max": 88,
   "lines": 4271,
-  "at": "2026-12-29T07:24:25+00:00",
+  "at": "2026-12-30T07:34:28+00:00",
   "source": "credential_reference_data.js",
   "colleges_from": "kb/exhibits_adoption.json"
  },
