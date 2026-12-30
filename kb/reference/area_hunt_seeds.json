@@ -3200,7 +3200,7 @@
    "leaves_when": "each of the 4 has a record read and loaded, or a recorded reason",
    "pillar": "Build",
    "from": "S776n night run, the 10:12Z firing of 2026-12-06 (handoff 764, item 3d)",
-   "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. West Valley 35588 holds its Dec 16 record; Los Angeles Pierce 45035, Santa Rosa Junior 37016 and Merced 40858 hold none."
+   "recheck_note": "S880, 2026-12-30 (round s880w): Merced 40858 has its recorded reason. The college's 2026-27 catalog does not print the program, its gap file names it (credit_not_in_catalog), and the round's file gives the evidence. The committed record places none of its courses and stays unloaded. Los Angeles Pierce 45035 and Santa Rosa Junior 37016 were not looked at. S880n, 2026-12-27 (the 12:12Z firing), one live read of program_requirement_records at database time 12:14Z (20,041 rows): unchanged since Dec 20. West Valley 35588 holds its Dec 16 record; Los Angeles Pierce 45035, Santa Rosa Junior 37016 and Merced 40858 hold none."
   },
   {
    "area": "programs",
