@@ -3225,12 +3225,14 @@
   /* A card that opens makes its whole row tall, so a row opens and closes together and every card in it shows its numbers. Open rows
      share one height and a row with nothing open stays short (Sam, 2026-12-24: "if one box is expanded and all others are as a result,
      their details should be readable"). Only the cards a person opened are saved: which cards sit beside them depends on the width. */
+  var stood = { open: [], rows: "" };   /* the cards showing their numbers, and the rows' heights, after the last drawing */
   function settleRows() {
     var open = layout().open, rows = cardRows(), ul = rows.length && rows[0][0].parentNode;
     if (!ul) return;
     var on = rows.map(function (row) { return row.some(function (li) { return open.indexOf(listOf(li)) >= 0; }); });
     rows.forEach(function (row, i) { row.forEach(function (li) { showNumbers(li, on[i]); }); });
     ul.style.gridTemplateRows = rows[0][0].offsetWidth ? on.map(function (x) { return x ? "1fr" : "auto"; }).join(" ") : "";
+    stood = { open: [].concat.apply([], rows.filter(function (row, i) { return on[i]; })).map(listOf), rows: ul.style.gridTemplateRows };
     var all = state.host.querySelector("#ccol-keys-all");
     if (all) all.textContent = on.every(Boolean) ? "Hide numbers" : "Show numbers";
   }
@@ -3397,7 +3399,8 @@
     }));
   }
   function listCards(tab) {
-    /* Every card is drawn closed; settleRows opens them once the page has a width. */
+    /* A card is drawn as it stood, and settleRows opens and closes rows once the page has a width. Drawn closed for an instant at each late
+       read, the cards made the browser move the page down by their height, and a list's heading left the screen (#5859). */
     var ul = el("ul", { class: "ccol-tabs", "aria-label": "Lists" });
     shownLists().forEach(function (key) {
       var on = key === cardOf(tab);
@@ -3409,8 +3412,10 @@
       /* The whole card selects its list; its title, arrow and numbers keep their own press. tabindex -1 lets a mouse press
          land on the card, so the title's keyboard ring stays off after it; the Tab key still goes to the title. */
       li.addEventListener("click", function (e) { if (!e.target.closest("a,button")) openList(key); });
+      if (stood.open.indexOf(key) >= 0) showNumbers(li, true);
       ul.appendChild(li);
     });
+    ul.style.gridTemplateRows = stood.rows;
     watchWhy(ul);
     return ul;
   }
@@ -4331,13 +4336,23 @@
     pathN = {};
     var on = document.activeElement, id = on && on.id && state.host && state.host.contains(on) ? on.id : "", caret = null;
     if (id) try { caret = on.selectionStart; } catch (e) { /* not a text box */ }
-    draw(); settleRows(); watchRows();
+    var top = headTop();
+    draw(); settleRows(); watchRows(); keepHead(top);
     var landed = !!state.land, to = state.land || id, n = to && (!document.activeElement || document.activeElement === document.body) ? document.getElementById(to) : null;
     if (!n || !state.host.contains(n)) return;
     state.land = "";
     n.focus({ preventScroll: true });
     if (landed) onScreen(n);
     if (caret != null && n.setSelectionRange) try { n.setSelectionRange(caret, caret); } catch (e) { /* not a text box */ }
+  }
+  /* A reader past the cards keeps the place: the list's heading stands after a drawing where it stood before it, whatever is above it now. */
+  function headTop() {
+    var h = document.getElementById("ccol-panel-h"), t = h && window.scrollY > 0 ? h.getBoundingClientRect().top : null;
+    return t !== null && t < window.innerHeight / 2 ? t : null;
+  }
+  function keepHead(was) {
+    var h = document.getElementById("ccol-panel-h"), off = was !== null && h ? h.getBoundingClientRect().top - was : 0;
+    if (Math.abs(off) > 1) window.scrollBy(0, off);
   }
   /* A heading above the screen, or in its last quarter, moves to the top of it; one already in sight stays where it is. */
   function onScreen(n) {
