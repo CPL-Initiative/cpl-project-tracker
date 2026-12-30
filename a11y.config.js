@@ -540,6 +540,20 @@ async function seedChips(page, theme, what) {
   await page.waitForTimeout(400);
 }
 
+/* What adult schools and noncredit programs teach toward, on a college's credentials (cpl_pathways_taught.js): the Adult
+   ed filter, and the programs of a certification no college gives credit for, beside the list. Both files are the site's. */
+const CPLPW_TAUGHT = cplpwCollege("Cerritos College", "credentials/adult-ed");
+async function seedTaught(page, theme) {
+  await cplpwAt(page, CPLPW_TAUGHT);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await cplpwDrawn(page, "#cplpwc-host .cplpt-label:visible");
+  await closeGreeting(page);
+  // The label under the credential's name on a phone, the one in its column otherwise.
+  await page.evaluate(() => Array.from(document.querySelectorAll("#cplpwc-host .cplpt-label")).find((b) => /^Medical assistant/.test(b.dataset.of) && b.offsetParent).click());
+  await cplpwDrawn(page, "#cplpwc-panel table tbody tr");
+  await page.waitForTimeout(400);
+}
+
 /* Request Adopt beside a program's page, and Request recorded, the page after it (cpl_pathways_sent.js), as a college
    reads them. at: the program and the course, one with a single exhibit or one with several and their details shown. sent:
    on to the page after. The form's send is stood in for before anything is pressed, so no request is made. */
@@ -5427,6 +5441,23 @@ module.exports = {
     widths: [390, 1440],
     seed: (page) => seedChips(page, "dark", "course"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *", ".cplpyq-chip.far"],
+  },
+  // A college's credentials that adult schools and noncredit programs teach toward, the programs beside them (2026-12-28).
+  "cpl-pathways-taught": {
+    file: "index.html",
+    title: "CPL Pathways: the credentials adult schools teach toward, one with its programs beside the list",
+    routes: [{ hash: CPLPW_TAUGHT, name: "taught" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedTaught(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-taught-dark": {
+    file: "index.html",
+    title: "CPL Pathways: the credentials adult schools teach toward, one with its programs beside the list, dark",
+    routes: [{ hash: CPLPW_TAUGHT, name: "taught-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedTaught(page, "dark"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   // A course beside its program's page, Get credit below it, and the list to take along (2026-12-27).
   "cpl-pathways-course": {

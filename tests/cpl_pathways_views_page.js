@@ -93,7 +93,8 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    come; rows, more programs for the list; list, what the published list holds, as a change to the one above; still, a reader who asks for less motion;
    reviewer, a signed-in one, and checks, each college's record checks for one; loader, the files the dashboard loads arrive
    through its loader, and "none" when the views' files never do; without, one file of them that does not; slowCredentials, the credentials wait for
-   landCredentials(); credentials, others in place of the five below; adopt, Request Adopt's own form is on the page. For a program's own page: records, whole records by
+   landCredentials(); credentials, others in place of the five below; taught, what adult schools and noncredit programs
+   teach toward (caep_core.json) or "down", and slowTaught, it waits for landTaught(); adopt, Request Adopt's own form is on the page. For a program's own page: records, whole records by
    "college|control number"; slowRecord, the one whose read waits for landRecord(); ladders, college files in place of
    those above; slow, the college files wait for landWays();
    certs, the training and certification files; fields, the certifications to request (library/adopt/fields/), by file name,
@@ -122,6 +123,7 @@ async function open(opts) {
   let landWays; const ways = opts.slow ? new Promise((r) => { landWays = r; }) : Promise.resolve();
   let landFields; const toAsk = opts.slowFields ? new Promise((r) => { landFields = r; }) : Promise.resolve();
   const answer = { outcomes: opts.outcomes || [], elsewhere: opts.elsewhere || {}, official: opts.official || {} }, chips = [];
+  let landTaught; const teaches = opts.slowTaught ? new Promise((r) => { landTaught = r; }) : Promise.resolve();
   let landCredentials; const paid = opts.slowCredentials ? new Promise((r) => { landCredentials = r; }) : Promise.resolve();
   const files = Object.assign({}, LADDERS, opts.ladders || {}), more = opts.rows ? Object.assign({}, LIST, { n: ROWS.length + opts.rows.length, rows: ROWS.concat(opts.rows) }) : LIST;
   const list = opts.list ? opts.list(JSON.parse(JSON.stringify(more))) : more;
@@ -146,6 +148,7 @@ async function open(opts) {
     if (/map_college_contacts_pub/.test(url) && opts.contacts) return opts.contacts === "down" ? say(null, false) : say(opts.contacts);
     if (/ccr_cpl\.json/.test(url)) return opts.shared ? say(opts.shared) : say(null, false);
     if (/adopt_data\.json/.test(url)) return paid.then(() => (opts.noCredentials ? say(null, false) : say(opts.credentials || CREDENTIALS)));
+    if (/caep_core\.json/.test(url)) return teaches.then(() => (!opts.taught || opts.taught === "down" ? say(null, false) : say(opts.taught)));
     if (/\/course_outcomes\?/.test(url)) {
       const q = decodeURIComponent(url), rows = answer.outcomes, codes = (/course_code=in\.\(([^)]*)\)/.exec(q) || [])[1];
       const at = (/[?&]college=eq\.([^&]+)/.exec(q) || [])[1];
@@ -180,6 +183,7 @@ async function open(opts) {
     w.CPL_SIERRA_BAR = { setChip: (on) => chips.push(on), ask() {}, isOpen: () => false, close() {} };
   }
   if (opts.adopt) w.eval(read("adopt_panel.js"));
+  if (opts.taught && !opts.loader) w.eval(read("cpl_pathways_taught.js"));
   w.eval(read("cpl_pathways.js"));
   w.CPL_PATHWAYS_TAB.activate();
   const root = w.document.getElementById("cpl-pathways-root");
@@ -193,6 +197,7 @@ async function open(opts) {
     landFields: async () => { landFields(); await settle(); },
     landRecord: async () => { landRecord(); await settle(); },
     landCredentials: async () => { landCredentials(); await settle(); },
+    landTaught: async () => { landTaught(); await settle(); },
     next: async (src) => { const q = queue.splice(src ? queue.findIndex((x) => x.src === src) : 0, 1)[0]; if (q) q.run(); await settle(); },   // one of the loader's files arrives
     at: () => w.location.hash,
     title: () => txt(root.querySelector(".cplpf-title")),
