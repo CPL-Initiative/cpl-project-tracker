@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 649 (Dec 30, 01:13Z)
+
+- **Sierra's service is being deployed** (run 52652477508, started 01:12:42Z). Then: one live question with `sierra-ask.yml`, the smoke run's result (up to 35 answers), one line to Sam.
+- **Before #5817's reread lines run** (COBIx, comment 8205709835, point 5): confirm that each `force` run id is the read that produced that college's new records (College of Marin, Contra Costa, Cosumnes River and others share 52629540480).
+- **cp17 is being written** as `$S/cp17.py` from `$S/cp16.py`; it runs from a fresh branch off `origin/main` (worktree `verify` is free once #5818 is merged: it is). Its rulings: `r-write-only-what-changed-sam-2026-12-29`, `r-credential-at-a-college-gets-its-answer-sam-2026-12-29`, `r-no-endless-wait-sam-2026-12-29`, `r-database-size-micro-sam-2026-12-29`.
+
 ## NEWEST STATE, 648 (Dec 30, 01:12Z)
 
 - **Merged: #5820 (Sierra's service, 01:11:58Z) and #5818 (the lists' *Try again*, 01:12:03Z).** The deploy of her service was started at 01:12Z with the exact command Sam allowed (the third use). Next for it: the deploy job's end, one live question (`sierra-ask.yml`), the smoke run's result. Seven human commits stand after checkpoint 16: **run `/checkpoint` (cp17) once #5808, #5816, #5817 and #5822 have merged too, or at the latest when their tests have run.**
