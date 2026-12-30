@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 763 (Dec 30, 11:01Z)
+
+- **The three programs of #5854 are live with their figures** (display run 52735519254: 3 of 3, errors 0). Read 11:01:09Z: Hartnell 31590 up to 10 of 88 units (6 courses with credit here, 16 to adopt, of 47); MiraCosta 15183 and 22006 none of either on their 17 courses. **19,045 of 20,282 active programs hold a record, 1,237 do not;** 20,636 records, none without a display. The two tracked rows (Hartnell 31590, MiraCosta's Child Development Teacher) can close: done in the next catalog pull request.
+- Check-in: 11:59Z (`trig_01DewFuCGdrgE2xmcyvLvtAj`).
+
 ## NEWEST STATE, 762 (Dec 30, 10:59Z)
 
 - **#5855 is joined and committed locally** (`dd3efe9c8b` in worktree `plan`, not pushed yet): eight record tests pass (`$S/t20.out`; `catalog_check_round_test.py` was still running), `check_generated.sh` runs in job `bhl7sq57t` (log `$S/gen20.log`). **Next:** both green, then push, `ready_for_review`, `bash $S/ready2.sh 5855 <full sha>` in the background, `bash $S/door/after20.sh` in the background (written: five loads, Grossmont's reread, one display step).
