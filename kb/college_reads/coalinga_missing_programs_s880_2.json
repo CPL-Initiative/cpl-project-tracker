@@ -1,0 +1,49 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Coalinga College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The first read (run 52757046079) found all five programs. The Cal-GETC certificate names its areas and no course, so this read prints the catalog's own Cal-GETC pattern: its transfer and graduation pages, and the whole catalog in one PDF, which also prints each course with its units. A page that holds an address or a list of staff is left out. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Coalinga College",
+ "questions": {
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "pdf_span": [
+  1,
+  400
+ ],
+ "pdf_page_cap": 400,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://coalingacollege.edu/coalinga/catalog/2026-2027/transfer-information/index.php",
+   "why": "the catalog's transfer pages: the Cal-GETC pattern",
+   "capture_view": true,
+   "links": "getc|general|transfer-information|\\.pdf",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://coalingacollege.edu/coalinga/catalog/2026-2027/graduation-requirements/index.php",
+   "why": "the catalog's graduation pages: the general education patterns",
+   "capture_view": true,
+   "links": "getc|general|graduation-requirements|\\.pdf",
+   "links_cap": 60
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://coalingacollege.edu/coalinga/catalog/2026-2027/catalog.pdf",
+   "why": "the 2026-2027 catalog in one PDF: its edition, any change it names, the pattern and the units of its courses"
+  }
+ ]
+}
