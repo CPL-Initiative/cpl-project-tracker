@@ -1,0 +1,314 @@
+{
+ "college": "Norco College",
+ "control_number": "30056",
+ "shape": "degree",
+ "title": "Business Administration: General Business Concentration",
+ "award": "A.S. Degree",
+ "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5146",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 18,
+   "listed": 18,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "BUS10H",
+    "BUS200"
+   ],
+   "flagged": [
+    "BUS10H",
+    "BUS200"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    30.0,
+    30.0
+   ],
+   "stated": [
+    30.0,
+    30.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 11,
+   "courses": 0,
+   "count": 11,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Business Administration: General Business Concentration - Certificate of Achievement - NAS524/C/NCE524",
+   "measure": "units",
+   "total_units": {
+    "min": 30,
+    "max": 30
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Use technology to analyze business decisions and to enhance business communications.",
+    "Apply basic business and accounting calculations and analyses.",
+    "Have an understanding of legal practices relating to business.",
+    "Apply sound management practices.",
+    "Explain the managerial applications of accounting reports and ratios to the business enterprise.",
+    "Analyze the law as it pertains to business organizations and to determine the legal management of the various forms of law.",
+    "Analyze the business elements that comprise the logistics function.",
+    "Develop and apply principles of moral judgment and ethical behavior to business situations.",
+    "Anticipate and pose problems relative to understanding and supervising personnel.",
+    "Identify and analyze human relations techniques appropriate to a managerial role.",
+    "Explain and develop the marketing mix, including an analysis of the marketing mix variables—product, place, price, and promotion."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Major Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "ACC-1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS-10H",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-18A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-22",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS-24",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS-1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CIS-3",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "CAT-3",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Elective Courses: Select 12 units from the following:",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "ACC-1B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-18B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-40",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-47",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MAG-47",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-80",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS-200",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAG-51",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MAG-53",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MKT-20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The entry is headed 'Certificate of Achievement', with the codes of the degree and the certificate, NAS524/C/NCE524, and its last section is headed 'Associate of Science Degree': 'The Associate of Science Degree in Business Administration: General Business Concentration will be awarded upon completion of the degree requirements, including general education and other graduation requirements as described in the college catalog.'",
+   "Where the entry prints 'Select one', with 'OR' between the courses, the record holds one choice.",
+   "The certificate of the same name (30055) was read from this entry too."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_19",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5146",
+  "retrieved": "2026-12-29 23:05-23:08 PT",
+  "match_confidence": 95,
+  "match_why": "the entry's heading is the state's title; it names the certificate and carries the degree's own code, and the entry's last section awards the Associate of Science degree; all 18 active courses the state lists print in it",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-19-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52696876345, 52699690566, 52701116896, 52701527566, 52702033382, 52702331237",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "d2a897375850f165d8d0edabcdcfa68f65ca4edbdcda6e2ed481700b5c808231",
+  "parser_notes": [
+   "2 lists, 20 course rows, entry 5146"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (21 listed)"
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "college": "Cosumnes River College",
+ "control_number": "31318",
+ "shape": "certificate",
+ "title": "ADT: Building Information Modeling (BIM)",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=159",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 7,
+   "share": 0.0,
+   "missing": [
+    "ADT3001861",
+    "ADT30225585",
+    "ADT3101909",
+    "ADT314382",
+    "ADT32025584",
+    "ADT32225583",
+    "ADT4981927"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "ADT310",
+    "ADT314",
+    "ADT320",
+    "ADT322",
+    "ARCH325",
+    "ARCH326",
+    "ARCH329"
+   ],
+   "flagged": [
+    "ADT310",
+    "ADT314",
+    "ADT320",
+    "ADT322",
+    "ARCH325",
+    "ARCH326",
+    "ARCH329"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    19.0
+   ],
+   "stated": [
+    18.0,
+    19.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 6,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Architectural Design Technology Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 19
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Research, evaluate and apply energy conservation, ergonomic considerations, American Disabilities Act (ADA), ecologically sustainable design solutions and principles (Green Building/LEED) to design projects.",
+    "Formulate, categorize and identify Green Building/LEED certified materials and systems for use in residential and commercial projects.",
+    "Organize, categorize and illustrate the development of initial models into architectural design documents, individually or through work group methods.",
+    "Demonstrate, summarize and recall visual and verbal note taking methods and apply the information into models and finalized residential and commercial project designs.",
+    "Assess, compose and analyze architectural graphic information effectively to create solutions from a criteria matrix, bubble diagram and block diagramming methods.",
+    "Choose, assemble and distinguish the necessary skills in developing marketable BIM/CADD skills for university transfer and the job market, through measurable methods in project development and presentations."
+   ],
+   "careers": [
+    "Architectural Draftsperson",
+    "Designer/Technician",
+    "Planning Assistant",
+    "CADD Technician",
+    "BIM Technician",
+    "Facilities/Space Planner"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ADT 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 325",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 326",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADT 314",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADT 320",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ARCH 329",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADT 322",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ADT314382",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADT3101909",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADT3001861",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADT30225585",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADT4981927",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADT32025584",
+    "why": "not printed in the program's section"
+   },
+   {
+    "code": "ADT32225583",
+    "why": "not printed in the program's section"
+   }
+  ],
+  "notes": [
+   "The associate degree of the same name (31311) is headed the same way: 'A.S. in Architectural Design Technology'.",
+   "The page numbers its outcomes ('SLO #1:'); the numbers are left out."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_19",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=159",
+  "retrieved": "2026-12-29 22:43-22:56 PT",
+  "match_confidence": 75,
+  "match_why": "the catalog's list of degrees and certificates names this award 'Building Information Modeling (BIM)', the state's title, and the department's section heads it 'Architectural Design Technology Certificate'; four of the state's seven courses, all inactive now, print in it",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-19-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52696876345, 52699690566, 52701116896, 52701527566, 52702033382, 52702331237",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "767f967288ef28738d5dd87139928fbb24489b69a99d1c37eaadfc4baee91bdd",
+  "parser_notes": [
+   "the program's own section, PDF pp.159-160; one list"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (7 listed)"
+ }
+}

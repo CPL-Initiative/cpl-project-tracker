@@ -1,0 +1,414 @@
+{
+ "batch": "hand_filed_20261230_missing_19",
+ "extracted_run": "20261230",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-19-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52696876345, 52699690566, 52701116896, 52701527566, 52702033382, 52702331237",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 27,
+ "public": 24,
+ "not_public": 3,
+ "refused": [],
+ "with_outcomes": 27,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_19';",
+ "colleges": {
+  "cosumnes_river": {
+   "college": "Cosumnes River College",
+   "records": [
+    {
+     "control_number": "04638",
+     "title": "Social Science",
+     "award": "A.A. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "current_catalog_prints_totals_only"
+     ],
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=579",
+     "outcomes": 6,
+     "sha256": "08d514ad1502ace656bb8820633bb5c365c92399009ae4f19c8321ce65a1f0c7"
+    },
+    {
+     "control_number": "14395",
+     "title": "CIS: Computer Programmer - SQL",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=251",
+     "outcomes": 6,
+     "sha256": "8da31e448da0a5ed5a1a35d98b688491ab179f5ac8444d27b85768a20fc46f46"
+    },
+    {
+     "control_number": "14419",
+     "title": "Kinesiology",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=443",
+     "outcomes": 6,
+     "sha256": "6f86e6865d366849746c291ba8970ee8a64b7daade212e4b96f7bf572415720a"
+    },
+    {
+     "control_number": "31318",
+     "title": "ADT: Building Information Modeling (BIM)",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added"
+     ],
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=159",
+     "outcomes": 6,
+     "sha256": "1337f41ab5aed89757e92d50bb2bcd6452d4f280af3b9e0450132bc0e437b774"
+    },
+    {
+     "control_number": "35347",
+     "title": "CIS - Web Publishing",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=255",
+     "outcomes": 5,
+     "sha256": "92387b7c1ec8ff666b88cb12a128806f272dbbd07791e916204e76a85f2a76dd"
+    },
+    {
+     "control_number": "35365",
+     "title": "Automotive Brakes",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=183",
+     "outcomes": 11,
+     "sha256": "615bcf500feb889b8a07176dce2ba8441bcd78148b21ae371638d10a0e9d8708"
+    },
+    {
+     "control_number": "35377",
+     "title": "Automotive Emission Control",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=186",
+     "outcomes": 5,
+     "sha256": "3355f4d36356cefb67ac16a42e5f45653407421244b1be20978e8c4bc447898f"
+    },
+    {
+     "control_number": "39444",
+     "title": "Honors",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=410",
+     "outcomes": 5,
+     "sha256": "9e6a608baa6bee3aadddb3f2005b7b16f5fd827ef6d1dacdac9db9dc320d045a"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Cosumnes River College\" -f only=04638,14395,14419,31318,35347,35365,35377,39444"
+  },
+  "long_beach_city": {
+   "college": "Long Beach City College",
+   "records": [
+    {
+     "control_number": "02696",
+     "title": "Physical Sciences",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/physical-sciences/physical-sciences-as/",
+     "outcomes": 2,
+     "sha256": "9b3fd62cf396004665050af5d8ef9f05f1c8e1f9a4187d0660c62bd7ca4d69d2"
+    },
+    {
+     "control_number": "35950",
+     "title": "Reading Skills for ESL Students-Level 3",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/english-second-language/reading-skills-esl-students-level-3-certificate-competency/",
+     "outcomes": 1,
+     "sha256": "406c051ff7726a4f8ab9882ca36034b9a80e83f427216fc6ebebab968cc4541b"
+    },
+    {
+     "control_number": "35952",
+     "title": "Reading Skills for ESL Students-Level 2",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://lbcc-public.courseleaf.com/degrees-certificates/english-second-language/reading-skills-esl-students-level-2-certificate-competency/",
+     "outcomes": 1,
+     "sha256": "7f8a538231efe5d60df99b16164b4dd71eaa6912b047a5ac388c0ebcac087556"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Long Beach City College\" -f only=02696,35950,35952"
+  },
+  "mission": {
+   "college": "Mission College",
+   "records": [
+    {
+     "control_number": "18068",
+     "title": "Liberal Arts: English Communication",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-english-communication-aa-2025fa",
+     "outcomes": 2,
+     "sha256": "5687392b2884b5d388487473834bea2391a0db9772815ec4a875654c138ec9bd"
+    },
+    {
+     "control_number": "18069",
+     "title": "Liberal Arts: Social and Behavioral Sciences",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-social-and-behavioral-sciences-aa-2025fa",
+     "outcomes": 2,
+     "sha256": "ebfd2d46ac610359e7816b68907a64020a340fc868200d24ab25f162a141d2dc"
+    },
+    {
+     "control_number": "18070",
+     "title": "Liberal Arts: Science, Mathematics and Quantitative Reasoning",
+     "award": "A.A. Degree",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-science-mathematics-and-quantitative-reasoning-aa-2025fa",
+     "outcomes": 2,
+     "sha256": "2dfc0a0c453c7d68a94965fd606428946c9466664c28b2b05af9b4dc9731d674"
+    },
+    {
+     "control_number": "38614",
+     "title": "English for Child Care",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://mission.elumenapp.com/catalog/24-25/program/english-for-child-care-cc-2020sp",
+     "outcomes": 2,
+     "sha256": "7e3cb9be5e2607f8ba46cf2427e4eed24d8130712aab9151ee0f616797c14db3"
+    },
+    {
+     "control_number": "40961",
+     "title": "English for Child Development",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://mission.elumenapp.com/catalog/24-25/program/english-for-child-development-cc-2021fa",
+     "outcomes": 2,
+     "sha256": "028e74af0f60c7ac3a46f88ed355b55f7c02ddb48e80a98b17c3dfdc249f92d4"
+    },
+    {
+     "control_number": "45538",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://mission.elumenapp.com/catalog/24-25/program/transfer-studies-cal-getc-ca-2025fa",
+     "outcomes": 4,
+     "sha256": "ad653ebdf84281185ff8ffe4c044a627376e10e5ea13178c41f787b5237d0035"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Mission College\" -f only=18068,18069,18070,38614,40961,45538"
+  },
+  "norco": {
+   "college": "Norco College",
+   "records": [
+    {
+     "control_number": "30056",
+     "title": "Business Administration: General Business Concentration",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5146",
+     "outcomes": 11,
+     "sha256": "3dfc82e9dade2f2ed696c67709fd230f169ea1ccc8bd8421702f0dd73dc24bb0"
+    },
+    {
+     "control_number": "30096",
+     "title": "Construction Technology",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+     "outcomes": 4,
+     "sha256": "d82d25592e6b9b145ec3a14b1b78c8e352301a9508869788eaff9dcdb1d661c2"
+    },
+    {
+     "control_number": "30097",
+     "title": "Construction Technology",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+     "outcomes": 4,
+     "sha256": "038759c1891be5445b8909cfc4db16e2b003d2f56fbc97eb35d7d464c7255d90"
+    },
+    {
+     "control_number": "30100",
+     "title": "Early Childhood Intervention Assistant",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5173",
+     "outcomes": 5,
+     "sha256": "f33b3f75ba00999ffd81c5080d0af371f1bb89ee70e2631ff63d21f4a8221853"
+    },
+    {
+     "control_number": "30101",
+     "title": "Early Childhood Intervention Assistant",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5173",
+     "outcomes": 5,
+     "sha256": "9226da22f843e4b7bde98cddf777f085c51d6b06c0e91c5d3c364a272ef49701"
+    },
+    {
+     "control_number": "37169",
+     "title": "Kinesiology",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5203",
+     "outcomes": 3,
+     "sha256": "7fe7245c2a60cd7c82bd40b5962d0a49ff221cf1b747d9abf2fb5154dc2e5379"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Norco College\" -f only=30056,30096,30097,30100,30101,37169"
+  },
+  "san_diego_miramar": {
+   "college": "San Diego Miramar College",
+   "records": [
+    {
+     "control_number": "05078",
+     "title": "Heavy Duty Transportation Technology (HDTT)",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20058",
+     "outcomes": 3,
+     "sha256": "2ac3b5fbb4d8117ea4bf3ba4f083909b616cf96c88928a91c98009d710657e84"
+    },
+    {
+     "control_number": "09719",
+     "title": "Heavy Duty Diesel and Advanced Transportation Technology (HDDAT)",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20057",
+     "outcomes": 3,
+     "sha256": "44e9d30d0c508806b3983fc2ccbbb5c3840a207793bca87c3ea6a8e711912e02"
+    },
+    {
+     "control_number": "22287",
+     "title": "Heavy Duty Transportation Technology (HDTT)",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20059",
+     "outcomes": 3,
+     "sha256": "3145c8662f511c0dfaed64c18a405ad0f120a2d8a0924d8e46c5df3ce901cffa"
+    },
+    {
+     "control_number": "44740",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21075",
+     "outcomes": 5,
+     "sha256": "d13664416a6d612ee34031971c387fc571b0812aae3fe61484ab24068e5ff60f"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"San Diego Miramar College\" -f only=05078,09719,22287,44740"
+  }
+ },
+ "at_or_over_public_line": 24,
+ "held_from_public_by_flag": 0
+}
