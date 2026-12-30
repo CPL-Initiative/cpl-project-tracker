@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 753 (Dec 30, 09:34Z)
+
+- **Program outcomes, round 6, has started:** helper `a3c477de71f5cb158`, worktree `official`, branch `claude/program-outcomes-6-s880`, brief `$S/briefs/program_outcomes_6.md`, lists `$S/plo6/open.json` and `live_none.json`. Read live 09:33Z: **922 active programs hold a record with a course list and no outcomes** (95% of the 19,015 hold them): 224 were looked at and their colleges print none, 249 stand at colleges closed to us, **500 were never looked at** (Mt. San Antonio 95, Palomar 24, San Diego City 24, Los Angeles Trade-Technical 23, Berkeley City 22, Compton 22, Shasta 22, Pierce 17, San Mateo 15, Cosumnes River 15, Mendocino 15, Cerritos 14, Skyline 14, and the rest). The round takes about 150 at the colleges whose pages are known to print them.
+- **A slip to put right with Sam:** I said *about 50 programs* at Cosumnes River, Long Beach City, Miramar and Norco have printed outcomes we lack. That count held inactive programs and records with no course list; of active ones it is about 21 (Cosumnes River 15, Long Beach City 2, Miramar 2, Norco 2), and only two or three pages a college were opened.
+- Four helpers run: rounds 20 and 21, the loader's small fix, program outcomes 6. No fifth.
+
 ## NEWEST STATE, 752 (Dec 30, 09:32Z)
 
 - **Round 19 (#5853) is ready,** head `f5469984d0430b8ddb78b6692d8d7bcc1356bdd5`, it holds #5850, so its page file is current; its helper `aa15f452f83d38be2` has reported and is done. One job posts the Ready line; one (`$S/door/after19.sh`, load list `$S/door/load19.json`) waits for the merge, loads the five colleges and runs one display step.
