@@ -48,7 +48,8 @@ Where the form's own words came from (the committed reads and the same table, 20
   Reedley College's objective lists do the same (691), and 32 more colleges print one in some lists; 97 wordings.
 - The outline of a common course has two parts, the template's and the college's own. The part's number stood as a line
   in 61 SLO lists, 59 of them at Santa Ana and Santiago Canyon colleges, and in 175 objective lists of 15 colleges.
-- Crafton Hills College marks the course that has an honors version: "Base Course: Course Objectives" (40 lists).
+- Crafton Hills College's honors courses open with their base course's lines, under "Base Course: Course Objectives" (40
+  lists of 27 courses).
 - Ventura College prints "Effective Fall 2018" between its earlier outcomes and the later ones (14 lists); both stay.
 - Madera College's form goes on with "Specifications" after 6 SLO lists, and College of the Canyons parts 3 short SLO
   lists with "Lecture" and "Lab".
@@ -136,13 +137,14 @@ _WHEN = (r"(?:(?:up)?on|after|as a result of)(?: the)?(?: successful(?:ly)?| sat
 LEAD_IN = re.compile(r"(?:I )?(?:" + _PART + r" ?[:.-]? ?)?(?:(?:course )?(?:student learning )?(?:outcomes|objectives):? )?"
                      r"(?P<lead>(?:(?:" + _WHEN + r") ?,? ?)?(?:(?:a|the|successful) ){0,2}students? (?:will|should|shall|can)"
                      r"(?: be able to)?(?: ?:)?)(?:" + _NOTE + r"|[ :\u2013\u2026-]|\.{3,})*", re.I)
-# The form's mark of a course that has an honors version (Crafton Hills College).
+# The form's mark, in an honors course, over the lines that its base course has too (Crafton Hills College).
 BASE_COURSE = re.compile(r"Base Course: Course (?:Student Learning Outcomes|Objectives):?")
 # The term from which the outcomes under it stand (Ventura College).
 TERM_OF_EFFECT = re.compile(r"Effective (?:Fall|Winter|Spring|Summer) \d{4}:?")
 # "Lecture" or "Lab" alone, in an SLO list. An objective list is long and its headings part it, so they stay there.
 LECTURE_LAB = re.compile(r"(?:Lecture|Lab):?", re.I)
-# A scoring rubric: its name alone, and the lines under it that read as one (Shasta College's chemistry courses).
+# A scoring rubric: its name alone, right above a line of points or of what the student does, and each such line under it
+# (Shasta College's chemistry courses). With no such line the word can be a teaching course's topic, and it stays.
 RUBRIC_NAME = "Rubric"
 RUBRIC_LINE = re.compile(r"Student Action: .+|\d points? - .+|Scoring \d+ points .+")
 
@@ -453,12 +455,13 @@ def form_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
     out: dict[int, str] = {}
     whole = ((PART_NUMBER, PART), (BASE_COURSE, BASE), (TERM_OF_EFFECT, TERM)) + (
         ((LECTURE_LAB, HALF),) if kind == "slo" else ())
-    for i, line in enumerate(_said(lines)):
+    said = _said(lines)
+    for i, (line, below) in enumerate(zip(said, said[1:] + [""])):
         if line == HELP_TEXT:
             out[i] = HELP
         elif lead_in(line):
             out[i] = LEAD
-        elif line == RUBRIC_NAME or (out.get(i - 1) == RUBRIC and RUBRIC_LINE.fullmatch(line)):
+        elif RUBRIC_LINE.fullmatch(below if line == RUBRIC_NAME else line) and (line == RUBRIC_NAME or out.get(i - 1) == RUBRIC):
             out[i] = RUBRIC
         else:
             out.update({i: why for pattern, why in whole if pattern.fullmatch(line)})

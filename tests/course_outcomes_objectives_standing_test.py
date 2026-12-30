@@ -692,6 +692,8 @@ READERS = {
     "kb/_build_exhibit_slo_neighbors.py": "kind=eq.slo",
     "kb/_mid_outcomes_compare.py": "keys on kind",
     "kb/_commons_data_live.py": "counts by kind",
+    "kb/_outcome_form_words_fix.py": "either kind, each row changed under its own kind: a lead-in leaves SLO and objective "
+                                     "lists alike, \"Lecture\" and \"Lab\" an SLO list alone (S881)",
     "kb/_outcome_headings_fix.py": "either kind, each row changed under its own kind: a heading leaves SLO and objective "
                                    "lists alike (S880)",
     "kb/_outcome_labels_fix.py": "o.kind = 'slo': a label stands before an outcome alone, never before an objective (S880)",
