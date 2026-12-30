@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 693 (Dec 30, 04:39Z)
+
+- **Round 14's figures are live:** run 52680090436, build `6d74b9ed6665`, *22 to write, 20495 already hold; written 22 of 22; errors 0; not confirmed 0*, under four minutes; read live 04:39:21Z: 20,533 records, 0 without a display. Tell Sam in one line.
+- **Two faults seen while looking at them (live, 04:40Z), to mend after the checkpoint:**
+  1. **11 programs say more credit than the program holds** (`display.figure.up_to` above `figure.total.max`): Foothill 06103 57.5 of 39.5; Napa Valley 18048 Paramedic 47 of 40; El Camino 02538 23 of 20 and 32165 20 of 19; Glendale 36727, 36714, 32394 23 of 20; Hartnell 45096 37 of 34; Santa Ana 44846 36 of 34; Los Angeles Trade-Technical 21842 49 of 48; one more. First see whether the page caps it (`up_to` in `cpl_pathways*.js`); the cure at its source is a cap at the total in `kb/_build_roep_display.py` (COBIx reads that file as high-risk), then a display step for the 11.
+  2. **3 noncredit programs carry hours as units:** City College of San Francisco 36979 (345 to 350) and 36399 (175 to 350), MiraCosta 41611 (192 to 216), all of batch `hand_filed_20261214_rounds`: the record's `measure` should be `hours`. Mend the record files and reload by the reread step.
+
 ## NEWEST STATE, 692 (Dec 30, 04:35Z)
 
 - **Round 14 is live: 22 of 22** (runs 52679386756 Cerro Coso 10, 52679554282 Hartnell 2, 52679732331 Laney 1, 52679886573 Santa Ana 9; read live 04:35:09Z: 20,533 records, 22 without a display). Undo: the one delete by batch `hand_filed_20261229_missing_14`. Owed to Sam: one line when their figures show.
