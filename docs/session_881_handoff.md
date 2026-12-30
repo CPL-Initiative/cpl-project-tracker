@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 677 (Dec 30, 02:38Z)
+
+- **Alert #5828, *Commons data on main* failed once, and the cause is mine:** its rebuild ended well, but its push lost five times (02:13:54Z, run 52655711782) because each reread commits a receipt to `main` a minute apart. Nothing is lost: the next run (52658835389, rebuilding since 02:14Z) does the same work, and one more waits behind it. The alert closes by itself on the next green run. **For the next batches: no reread or load while that job is about to push; a wave of many small runs goes in one stretch, then a pause.**
+- **That job now takes about 26 minutes** (8 to 18 before) and opens every `record` and `checks` of 20,500 programs at each merge, 8 to 44 times a day. It is the next heavy reader to lighten (the refresh's helper named it: two stored flags would answer it without opening the large values). Plan it after these rounds.
+
 ## NEWEST STATE, 676 (Dec 30, 02:38Z)
 
 - **#5831 is open and ready** (`5afe438410`, low-risk): the live proofs on the two receipts of tonight. Numbers beside it: 5828 github-actions[bot] Failing: Commons data on main open / 5829 cobi-cto Sam's rulings: Dec 29 chat rulings filed (2 rows) open / 5830 cobi-cto COBIx sources for the Dec 29 brief open.
