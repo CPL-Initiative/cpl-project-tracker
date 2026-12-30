@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 675 (Dec 30, 02:37Z)
+
+- **All 25 rereads are done; 47 of 47 live rows carry the new read** (02:37:29Z): 21 mended, 26 emptied less Golden West 18419, which had no row. The before-values stand on each college's receipt `kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json`.
+- **#5808 (round 15) merged at 02:36:16Z.** Loading now, in one background job: Golden West 18419 (`seq_gw.json`), then its 36 records (`seq15.json`: Cerritos 8, Allan Hancock 8, Irvine Valley 7, Riverside City 13; batch `hand_filed_20261229_missing_15`).
+- **Round 14's helper takes `main` into #5819 now** (told at 02:36Z). Then ready, COBIx, merge, its loads; then #5827.
+
 ## NEWEST STATE, 674 (Dec 30, 02:30Z)
 
 - **I read six of round 16's 20 records beside their pages** (Alameda 40310, 09013; Palomar 08927, 22525, 22549, 05187): none wrong; the three at 60 say plainly why. #5827 stays a draft until #5808 and #5819 are on `main`, then its helper takes `main` in with `join.py`, and it goes ready (one review, not two).
