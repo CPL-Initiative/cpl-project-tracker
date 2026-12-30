@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 716 (Dec 30, 05:37Z)
+
+- **The recount is done** (census written 05:29Z, read live at 05:36:52Z): 18,962 of 20,282 active programs hold a catalog record (1,320 do not), 16,094 pass every check at 118 colleges. Told to Sam. The day's headline may be stamped now at the next checkpoint (20,282 / 16,094 / 118).
+- **Cleared by COBIx, waiting on tests or the sweep:** #5839 (the cap; one check left), #5840 (the lighter recount; green, merges at the next sweep), #5841 (the program search's switch-on; COBIx: *No blockers on c2fb684ae5023f0f30ca65d6d4c14d9bb126bba6*, my Ready job is stopped, not needed).
+- **Small follow-up from COBIx on #5840:** `plan()` in `kb/_commons_data_live.py` should name the new whole-table count (`("count", "coci_program_courses", "")`). Its idea to skip colleges with no active program is not taken: each college's row count is a figure.
+
 ## NEWEST STATE, 715 (Dec 30, 05:29Z)
 
 - **#5838 merged (05:28Z). Its switch-on is #5841** (`kb/migrations/.apply` alone, branch `claude/apply-program-search-s880`, head `c2fb684ae5023f0f30ca65d6d4c14d9bb126bba6`, ready); a background job (`by85s5hof`) posts the Ready line when its tests are green. After its merge `supabase-migrate.yml` runs by itself: read its receipt under `kb/receipts/`, then `after_the_apply`, a live timing, one question to Sierra, one line to Sam. **No second `.apply` pull request while it is open** (the 37 subjects' one waits for it).
