@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 635 (Dec 30, 00:52Z)
+
+- **Sierra's service is written and pushed: branch `claude/sierra-service-quick-answer-s880`, head `d85b06767e`** (worktree `synth`; no pull request yet; high-risk, so COBIx). A cut read is an `AbortError`; after four reads with no answer and none answered no more are sent (a 404 counts as an answer, a 5xx does not); the reads before the model stop at 25 s; 503 `database_unavailable` before the daily count and the paid call. New `tests/sierra_database_silent.test.js` 14/14; `sierra_route_time_limit` 24/24, `sierra_timing_log` 31/31. **With the real library** (`node $S/pgjs/try.mjs <before.ts> <after.ts>`, limit 200 ms): before, sent 4 times and held 7,814 ms; after, once and 202 ms. **Left:** guards, her 55 service tests (`$S/sierra_tests.txt`), the pull request, *Ready for COBIx review*, after the merge the deploy with the allowed command, one live question.
+- **Her page's words for that code** (*I can't reach COBI's records right now. Give it a few minutes.*) go in after #5816 merges, in this pull request or a small one.
+
 ## NEWEST STATE, 634 (Dec 30, 00:50Z)
 
 **Sierra's service (61c): read, measured, nothing written yet.** Worktree `synth`, branch `claude/sierra-service-quick-answer-s880` from `origin/main` (not pushed; #5816's branch is safe on the remote).
