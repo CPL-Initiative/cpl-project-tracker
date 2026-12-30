@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 691 (Dec 30, 04:30Z)
+
+- **#5834 merged 04:28Z, #5819 (round 14) merged 04:29:37Z.** Its 22 records are loading, one college at a time (`load_seq.sh` with `$S/door/m14.json`: Cerro Coso 10, Hartnell 2, Laney 1, Santa Ana 9). Before the load: 20,511 records, 0 of batch `hand_filed_20261229_missing_14`. Expect 20,533.
+- **Round 16's helper** (`a8170a6100ff0ef2d`, worktree `official`) is bringing `main` into #5827 with `join.py`; then ready, COBIx, merge, `load_seq.sh` with batch `…_missing_16` (20 records).
+- Human merges since checkpoint 17: #5825, #5821, #5826, #5808, #5831, #5833, #5834, #5819 = **8, above 6: run `/checkpoint` (cp18) once round 14 is loaded.**
+
 ## NEWEST STATE, 690 (Dec 30, 04:28Z)
 
 - **`main` is green again** (run 52675110064, 04:27:57Z). Sam has the correction on Allan Hancock (one of 50, not the first; *passes* means passes, gaps named or set aside).
