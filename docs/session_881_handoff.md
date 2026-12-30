@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 801 (Dec 30, 13:05Z)
+
+- **ENGL C1000E, cause found:** one row in `kb_curation` of June 12 by `automerge-v1@bot` (`ENGL C1000E`, `merge_into`, `ENGL C1000`) folds it into ENGL C1000; no person placed it. The common numbering ruling of November 14 came later, and COBIx's answer on #5856 says it stands on its own. **The mend:** a one-row migration that takes that row out, with its undo and receipt (high risk, COBIx, then `.apply`), beside step 2 of the missing courses. Then the next site build makes the card with its 35 rows. Look for other support or honors numbers folded the same way: `select course_id, value, reviewer_email from kb_curation where field='merge_into' and course_id ~ ' C[12][0-9]{3}[A-Z]$'`.
+- **#5862's generated files are current (exit 0); it is ready, its tests run.** #5861 is clean. #5858's tests run.
+
 ## NEWEST STATE, 800 (Dec 30, 13:05Z)
 
 - **Facts for step 2 of the missing courses (the 223, the 306, ENGL C1000E):** the 223 are `$S/nocard/split3.json` keys *another code, same title once* (211: college, number, code, title, status, the older number, its card, its code) and *another code, same title several* (12); the 306 are `$S/nocard/place.json` key *1 common number, card known* (college, number, code, title, card). Each line's units, TOP code and credit status come from `kb/reference/cb_course_basic_fall2025.csv` where the number is in it, else blank.
