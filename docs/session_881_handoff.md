@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 830 (Dec 30, 14:46Z): THE SESSION CLOSES, IN ORDER
+
+- **The grounding test failed in the stretch after the 86th compact (13:58Z to 14:44Z): two of my own fixes needed a second fix.** Sierra's nursing assistant answer (#5866, then #5867) and the common course number's card (#5861, then #5870). Both were found by my own checks and hurt nothing, but Rule 9a says two misses in one stretch: close. So checkpoint 21 is the closing one, unless Sam says to keep going.
+- **Sierra is right now:** #5867 live since 14:40:46Z; the Orange County question asked live (run 52772388792), read whole: Chaffey's NURVN 414 for *Acute Care Nursing Assistant*, *a credential a step past basic CNA*. Told to Sam. The quick test still runs (job `bfn3i1y2d`, log `$S/smoke_1439.log`).
+- **#5870 (the completed rule) and #5869 (507 courses) are ready with the `cobix-review` label** (14:44Z), heads `a429f70ff8` and `329948c6f4`. #5870 adds 1,644 chips on 964 pages at 55 colleges, none lost. Order: #5870 first, one display step, then #5869, the morning build, the page file, a display step.
+- **The four helpers get until about 15:30Z** to push what stands and report: round 22, round 23, low records (#5868), program outcomes 6. Their briefs and lists go to `docs/session_881_files/` for Sky 881.
+
 ## NEWEST STATE, 829 (Dec 30, 14:40Z)
 
 - **#5861 is live:** display run 52769595192 wrote 1,802 of 1,802 programs, 0 errors. Read live 14:39:54Z: San Diego Mesa 05304's STAT C1000 carries STAT C1000 and MATH 110 and an *Adopt* chip (10 colleges, AP Statistics at 7 of them); the program shows 2 here, 11 to adopt. One line to Sam.
