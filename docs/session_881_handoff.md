@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 660 (Dec 30, 01:32Z)
+
+- **#5822 merged at 01:31:36Z; its apply is [#5825](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5825)** (`adb1283c2e`, branch `claude/apply-exhibit-search-indexes-s880`, worktree `ladders`, high-risk, ready; a job of mine posts *Ready for COBIx review* when `test` is green). After its merge `supabase-migrate.yml` runs from `main` by itself. Then: the same six-word call timed live (2.5 s at 01:04Z), the three `pg_indexes` definitions on the receipt, one question to Sierra, one line to Sam.
+
 ## NEWEST STATE, 659 (Dec 30, 01:30Z)
 
 - **COBIx: No blockers on #5821** (the refresh, `b265f5094ee3dd8b787b7acf3f4ed71620f8f9fb`, comment 8206162657): the gap is mended. Still a draft. Next: its helper's report (`a121a83432dac7522`), then my own close read of `kb/_program_requirements_display_apply.py` and the migration (a new column `display_facts_md5` with a trigger; the first fill of 20,433 rows and its pace), then ready, merge, and in order: the migration's `.apply`, the fill, the first display step, each with the database watched.
