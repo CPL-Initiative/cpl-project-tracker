@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 651 (Dec 30, 01:19Z)
+
+- **Live and looked at:** Sierra's *Try again* on the site (a refused answer reads *I couldn't answer just now.*, one **Try again**); the lists' new words are in the live file. **Her answer to Sam's POST sentence agrees with the page:** no credit at Fresno City College yet, 37 colleges award it (run 52652819693). **Sam is told of these in this turn's closing.**
+- **Before the indexes, for the comparison:** four live answers of 01:15 to 01:16Z on the Micro size, no read cut, `search_exhibits_by_topic_v2` 3,419, 1,410, 2,585 and 1,232 ms, each the slowest read of its answer; the reads as a whole 3,446, 1,418, 2,592 and 1,240 ms.
+- **Checkpoint 17 is in worktree `verify`** (branch `claude/s880-checkpoint-17`, staged, not committed): the script has run, the counts are stamped (20,282 active, 16,019 complete, 118 colleges; 18,840 with a record; read 01:17Z), the index is built. A job of mine runs its 58 tests and `check_generated.sh` (`$S/cp17_tests.log`, `$S/cp17_gen.log`); when both are clean: commit *Rule 9 checkpoint: …*, push, open the pull request (text like `$S/posts/pr_cp16.md`), ready.
+
 ## NEWEST STATE, 650 (Dec 30, 01:15Z)
 
 - **Sierra's service is live** (deploy job green, about 01:14Z; run 52652477508, its smoke job still running). One question asked of the live service: *i have a post cert and I want to go to fresno city college* (run 52652819693, job 162941977591): read its log after `=== SIERRA ===`; it should agree with the page (no credit at Fresno City yet, 37 colleges award it, nine courses it could earn).
