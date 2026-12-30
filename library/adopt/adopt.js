@@ -835,6 +835,7 @@
     return '<h3 id="pn-req">' + ASK + askedWord(c) + '</h3><div class="req">'
       + '<p class="rt"><b>At ' + (college ? esc(college) : "your college") + '.</b> Ask its contact, listed on <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>.'
       + ' Students can request credit at <a href="' + PORTAL + '" target="_blank" rel="noopener">Credit for Being You</a>.</p>'
+      + seeBox(c)
       + '<p class="rt"><b>Statewide.</b> Ask the Credit for Prior Learning Initiative and the Academic Senate (ASCCC) to prioritize this credential for review. Each college’s faculty decide.</p>'
       + '<form id="pn-ask-form" class="ask-form" data-cred="' + esc(c.t) + '" data-issuer="' + esc(c.i || "") + '">'
       + '<label for="pn-ask-college">Your college <span class="opt">(optional)</span></label><input id="pn-ask-college" name="college" type="text" maxlength="120" autocomplete="organization" value="' + esc(college) + '">'
@@ -1115,7 +1116,7 @@
     var could = (c.c || []).filter(function (x) { return !sc || sc[x[0]]; });
     if (could.length) html += "<h3>Could adopt, with a matching course</h3><ul>" + could.map(function (x) { return "<li>" + esc(D.colleges[x[0]][1]) + (x[1] ? ": " + esc(x[1]) : "") + "</li>"; }).join("") + "</ul>";
     var qa = quickAdopt(c, sc, "From");
-    if (qa) html += '<h3 id="pn-qa">Request Quick Adopt</h3>' + qa + '<p class="lines">Opens the college’s exhibit in the Mapping Articulated Pathways (MAP) platform. No sign-in needed.</p>';
+    if (qa) html += '<h3 id="pn-qa">Request Quick Adopt</h3>' + qa + '<p class="lines">Opens the college’s exhibit in the Mapping Articulated Pathways (MAP) platform. No sign-in needed.</p>' + seeBox(c);
     if (c.m && c.m.length) html += "<h3>College records (MAP exhibits)</h3><ul>" + c.m.map(function (m) {
       return '<li><a href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener">' + esc(m[0]) + "</a>" + (m[1] >= 0 ? " · " + esc(D.colleges[m[1]][1]) : m[2] ? " · " + esc(m[2]) : "") + "</li>";
     }).join("") + "</ul>";
