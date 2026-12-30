@@ -355,6 +355,37 @@ const AUD_ROWS = [
   }
 })();
 
+/* ── the front page's choice ──
+ * One row of this table is no menu item: what COBI's front hangs under On view
+ * (cobi_front.js), saved by the Admin tab's Front page card. It must reach the
+ * front, stay out of the menu, and outlive a save of the menu, whose answer
+ * carries the menu's rows alone. */
+(async function () {
+  const PICK = { kind: "tab", key: "front-page", orgs: ["skyview", "budget"] };
+  const w = makeWin({ rows: [PICK, { kind: "tab", key: "budget", sort_order: 0 }] });
+  const ov = w.CPL_NAV_OVERLAY, got = await ov.whenRead();
+  check("the front page's list is read, in its order", ov.front().join() === "skyview,budget" && got.length === 2);
+  check("and its row is no item and no heading of the menu",
+    !/front-page/.test(JSON.stringify(ov.plan(GROUPS, TABS))));
+  ov._set([{ kind: "tab", key: "budget", sort_order: 3 }]);
+  check("a save of the menu keeps it", ov.front().join() === "skyview,budget" && ov.rows().length === 2);
+  ov._set([]);
+  check("and so does the menu's return to how it came", ov.front().join() === "skyview,budget" && ov.rows().length === 1);
+  ov._set([{ kind: "tab", key: "budget", label: "Money in" }]);
+  let told = 0;
+  ov.onChange(() => told++);
+  ov._setFront({ kind: "tab", key: "front-page", orgs: ["raci"] });
+  check("a new list takes the place of the old one, tells the listeners and leaves the menu as it was",
+    ov.front().join() === "raci" && ov.rows().length === 2 && ov.labelFor("budget") === "Money in" && told === 1);
+  check("this browser's copy has both", (function () {
+    const kept = JSON.parse(w.localStorage.getItem(Object.keys(w.localStorage)[0]));
+    return kept.length === 2 && kept.some((r) => r.key === "front-page" && r.orgs.join() === "raci");
+  })());
+  const none = makeWin({}), lost = makeWin({ httpError: true });
+  check("with no row there is no list", (await none.CPL_NAV_OVERLAY.whenRead()).length === 0 && none.CPL_NAV_OVERLAY.front() === null);
+  check("a read that failed says so to whoever asks", (await lost.CPL_NAV_OVERLAY.whenRead()) === null && lost.CPL_NAV_OVERLAY.front() === null);
+})();
+
 setTimeout(function () {
   let pass = 0;
   results.forEach(([n, ok]) => { console.log((ok ? "  ok   " : "  FAIL ") + n); if (ok) pass++; });

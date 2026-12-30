@@ -428,7 +428,7 @@
      ],
      "title": "The side menu as a curator overlay over code defaults",
      "type": "adr",
-     "updated": "2026-08-14"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-07-24",
@@ -17463,7 +17463,7 @@
      ],
      "title": "Admin tab / the side menu as data \u2014 lane state",
      "type": null,
-     "updated": "2026-12-29"
+     "updated": "2026-12-30"
     },
     {
      "created": "2026-10-12",

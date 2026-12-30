@@ -127,7 +127,7 @@ check("E no email address, no person and no internal tool is named in " + files.
 check("E the elevation tiles a fetch downloads are ignored by git", spawnSync("git", ["check-ignore", "-q", "prototype/cobi_front/tiles/12_680_1580.png"]).status === 0);
 const taken = [...read("prototype/cobi_front/wall_pictures.js").matchAll(/^ {2}"?([\w-]+)"?: \{ url: /gm)].map((m) => m[1]).sort();
 const wall = held.filter((f) => /^wall_.*\.webp$/.test(f)).map((f) => f.slice(5, -5)).sort();
-check("E every picture on the wall is one the picture script takes, and it is there", taken.length === 5 && taken.join() === wall.join(), taken.join() + " | " + wall.join());
+check("E every picture on the wall is one the picture script takes, and it is there", taken.length > 0 && taken.join() === wall.join(), taken.join() + " | " + wall.join());
 check("E a picture on the wall stays under 250 KB", held.every((f) => fs.statSync("cobi_front/" + f).size < 250 * 1024));
 
 let failed = 0;

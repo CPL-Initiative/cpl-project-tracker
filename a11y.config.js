@@ -2303,7 +2303,9 @@ async function seedFirstLight(page, theme, view) {
 
 // Admin as a reviewer sees it (S368 UI pass): the tab is gated, so the signed-out cobi sweep
 // measures the gate. The seed holds a reviewer session and stubs the two reads that need one,
-// cobi_rls_gates() and cobi_live_session. The gate fixture gives each table the tab's surface
+// cobi_rls_gates() and cobi_live_session, and the menu's own (cobi_nav, no rows), which the Front page
+// card opens on. That card has its other places open and one of them added, so Save and every note
+// paint. The gate fixture gives each table the tab's surface
 // file names one of the seven gate shapes in turn, so every badge paints. kb/dependency_map.json
 // is a local file and loads for real. `open` names the arrange row left open: "tab" for
 // rename and sites, "vis" for who sees it.
@@ -2337,20 +2339,22 @@ async function seedAdmin(page, theme, open) {
     const real = window.fetch;
     window.fetch = function (url) {
       const u = String(url);
-      const body = /\/rpc\/cobi_rls_gates/.test(u) ? GATES : /\/cobi_live_session\?/.test(u) ? LIVE : null;
+      const body = /\/rpc\/cobi_rls_gates/.test(u) ? GATES : /\/cobi_live_session\?/.test(u) ? LIVE : /\/cobi_nav\?/.test(u) ? [] : null;
       if (body) return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } }));
       return real.apply(this, arguments);
     };
+    window.CPL_NAV_OVERLAY.load();
     window.CPL_ADMIN_TAB._state.loadState = "idle";
     window.CPL_ADMIN_TAB.activate();
   });
   await page.waitForFunction(() => window.CPL_ADMIN_TAB._state.loadState === "ok"
-    && !!document.querySelector("#admin-root .adm-table"), null, { timeout: 20000 });
+    && !!document.querySelector("#admin-root .adm-table") && !!document.querySelector("#admin-root .adm-front ol"), null, { timeout: 20000 });
   await page.evaluate((open) => {
     const A = window.CPL_ADMIN_TAB, st = A._state;
     const first = A._navItems().filter((it) => !it.link)[0];
     if (first) st.editKey = open + ":" + first.tab;
     A.render(document.getElementById("admin-root"));
+    ["more", "show"].forEach((act) => document.querySelector('.adm-front [data-front="' + act + '"]').click());
   }, open);
   await page.waitForTimeout(400);
 }

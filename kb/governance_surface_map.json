@@ -1,6 +1,6 @@
 {
   "_about": "Persistent memory for the drift detector (kb/_build_governance_candidates.py). 'mapped' = this surface is ALREADY covered by an existing register row. 'dismissed' = it needs no row, and why. Anything in neither is proposed as a candidate. Dismissal lives here, not in a database, so the REASON is reviewable in a diff and cannot silently diverge from the register it annotates.",
-  "_as_of": "2026-11-20",
+  "_as_of": "2026-12-30",
   "mapped": {
     "workflow:daily-dashboard.yml": "CA-01",
     "workflow:map-users-sync.yml": "CA-02",
@@ -172,7 +172,7 @@
     "tab:annual-report": "Covered by the item_updates table proposed separately.",
     "tab:map-data-quality": "A read-and-flag view; its writes go to tables proposed separately.",
     "tab:memory": "The cpl_memory layer has its own documented checkpoint procedure (playbook-cpl-memory-auto-write-at-checkpoint); propose a row only if that lapses.",
-    "tab:admin": "The Admin tab IS the surface DR-12 governs. Its only write is cobi_nav, mapped above; the cobi_rls_gates() RPC it reads is read-only policy metadata.",
+    "tab:admin": "The Admin tab IS the surface DR-12 governs, and its write to cobi_nav is mapped above. Since 2026-12-30 that write also carries one row that is no menu item, key front-page: the places the front page highlights, saved by the same reviewers under the same policies and kept in the same log. The cobi_rls_gates() RPC it reads is read-only policy metadata.",
     "table:cpl_reflections": "A journaling surface whose audience is its own authors: written from the First Light page, read only by the weekly digest that goes back to the same team. No third party relies on it, nothing downstream publishes it, and burdening it with decision rights would discourage the writing it exists for. Reversible if the digest ever grows an outside audience. (Sam's ruling, 2026-08-30, the Fifteen Tables.)",
     "artifact-store:decision-sheet-replies": "A decision sheet's reply store (the Claude artifact's own db, added 2026-09-05 by kb/_decision_sheet_replies.py) holds Sam's verdicts, notes and follow-up flags on that one sheet. The artifact is his, organization-internal, and the only writers are the people he opens the sheet to; sessions READ it (Artifact read_db) and execute the verdicts into the registers, which carry their own decision rights. A right over the reply store would restate 'Sam decides'.",
     "script:kb/_family_tag_apply.py": "The bot writer behind workflow:credential-family-apply.yml (mapped to DR-07) and field:kb_curation.credential_family (DR-07), S639. It adds no decision right and no new write surface: kb_curation (DR-04) is already written by the dispatch-only apply workflows (cer-decision-apply.yml, esl-sheet-apply.yml), and this one inserts only, ignoring duplicates, under the cohort credential-family-s638@bot, so a row a person saved wins; its rollback deletes only rows still under that cohort with the value written, from a receipt pushed to main before the insert. The decision it carries is Sam's ruling sam-bundle-family-is-a-field-2026-11-11. No student data: the rows are _CREDENTIAL_REVIEW:: credential titles and a family name, so the student-detail aggregate disclosure ADR does not apply.",

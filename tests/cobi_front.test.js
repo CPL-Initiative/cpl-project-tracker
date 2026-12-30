@@ -27,7 +27,8 @@
 //      browser (tests/cobi_front_still.js).
 //   I. On view: the places the wall shows by default, CPL Pathways in the large window, with SkyView in the menu and the
 //      search box and not here; full rows for any number of places; the picture of every view that has one on file; a line
-//      for every view, a noun phrase; and nothing a site or a person cannot open.
+//      for every view, a noun phrase; and nothing a site or a person cannot open. A choice saved on the Admin tab takes
+//      the default's place, the wall waits for it unseen, and what that tab's card shows is what is sent and what hangs.
 //
 // Run: node tests/cobi_front.test.js
 const fs = require("fs");
@@ -404,6 +405,53 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   check("G ⭐ no internal name is on the page", !/\bSky\b|COBIx/.test(drawn));
   check("G every control on it is a word", p.$$(".cfr button,.cfr a,.cfr-bar button,.cfr-bar a,.cfr-nav button,.cfr-nav a,.cfr-lead button,.cfr-lead a").every((n) => /[A-Za-z0-9]/.test(n.textContent + (n.getAttribute("aria-label") || "")) || n.getAttribute("aria-hidden") === "true"));
   p.close();
+
+  // ── I again: the choice saved on the Admin tab's Front page card ──
+  {
+  const pick = (views) => row("tab", "front-page", { orgs: views });
+  const c = await open({ nav: [pick(["fact-sheet", "skyview", "gone-from-the-menu", "military-partnerships", "fact-sheet", "cpl-pathways"])] });
+  check("I ⭐ a saved choice is the wall: its order, what it leaves out and what it brings", same(wall(c), ["fact-sheet", "skyview", "military-partnerships", "cpl-pathways"]) && same(hangs(c), ["wide", "third", "third", "third"]) && c.$('.cfr-hang img[src="cobi_front/wall_skyview.webp"]'), wall(c) + " " + hangs(c));
+  check("I a view with no picture hangs as a plate with its name", words(c.$(".cfr-hang .cfr-plate b")) === "Military Partnerships" && c.$$(".cfr-hang .cfr-plate").length === 1 && !c.$(".cfr-hang .cfr-plate > img"));
+  check("I the choice is no item of the menu", !items(c).some((v) => /front/i.test(v.key + v.name)) && !agree(c).length, agree(c).join("; "));
+  c.close();
+
+  const n = await open({ nav: ADMIN.concat(pick(["governance", "budget", "raci", "sierra"])) });
+  check("I ⭐ signed out, a saved view that is now for the team, or off the menu, is skipped, and the first one left is the large one", same(wall(n), ["sierra"]) && same(hangs(n), ["wide"]), wall(n));
+  n.w.localStorage.setItem("cpl_team_pass", "made-up"); n.w.dispatchEvent(new n.w.CustomEvent("cpl-team-pass-unlocked")); await wait(30);
+  check("I ⭐ signed in with the phrase, the view it opens hangs in its place, and the one that needs a link still does not", same(wall(n), ["budget", "sierra"]), wall(n));
+  n.close();
+
+  let answer = null;
+  const late = { before(w) { const real = w.fetch; w.fetch = (u) => /\/cobi_nav\?/.test(String(u)) ? new Promise((ok) => { answer = (list) => ok({ ok: true, status: 200, json: () => Promise.resolve(list) }); }) : real(u); } };
+  const seen = (q) => !q.$(".cfr-hang").classList.contains("cfr-unseen"), h = await open(late);
+  check("I ⭐ until the saved choice arrives the wall keeps its room, unseen", !seen(h) && wall(h).length === 6 && /\.cfr-unseen\{visibility:hidden\}/.test(SOURCE));
+  answer([pick(["sierra", "commons"])]); await wait(20);
+  check("I ⭐ then it is seen, and shows the choice", seen(h) && same(wall(h), ["sierra", "commons"]), wall(h));
+  h.close();
+  const o = await open(late); await wait(1600);
+  check("I ⭐ with no answer in a second and a half, the default is seen", seen(o) && same(wall(o), Array.from(o.F.wall.views)), wall(o));
+  answer([pick(["commons"])]); await wait(20);
+  check("I and a later answer still changes it", same(wall(o), ["commons"]), wall(o));
+  o.close();
+
+  /* the card and the wall together, on one page: what the card shows is what is sent, and what then hangs */
+  const sent = [], e = await open({ nav: [], before(w) {
+    const real = w.fetch, json = (b) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(b) });
+    w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: JWT }));
+    w.fetch = (u, init) => /cobi_rls_gates/.test(u) ? json([{ tbl: "cobi_nav", rls_enabled: true, select_gate: "true", policy_count: 4 }]) : init && init.method === "POST" && /\/cobi_nav$/.test(u) ? (sent.push(JSON.parse(init.body)), json(JSON.parse(init.body))) : real(u);
+  } });
+  e.$("#tab-admin").innerHTML = '<div id="admin-root"></div>';
+  ["cobi_admin_surface.js", "admin.js"].forEach((f) => e.w.eval(read(f)));
+  e.w.CPL_ADMIN_TAB.activate(); await wait(30);
+  const card = () => e.$$('.adm-front [data-front="hide"]').map((b) => b.getAttribute("data-key")), press = (act, key) => e.$('.adm-front [data-front="' + act + '"]' + (key ? '[data-key="' + key + '"]' : "")).click();
+  check("I ⭐ the Admin tab's card opens on what hangs now", same(card(), wall(e)) && wall(e).length === 6, card() + " / " + wall(e));
+  press("hide", "commons"); press("more"); press("show", "skyview"); for (let i = 0; i < 5; i++) press("up", "skyview");
+  check("I nothing changes for anyone before Save", !sent.length && !wall(e).includes("skyview"));
+  const want = card(); press("save"); await wait(30);
+  check("I ⭐ Save sends the card's list, and it hangs at once", sent.length === 1 && same(sent[0][0].orgs, want) && want[0] === "skyview" && same(wall(e), want), JSON.stringify(sent) + " / " + wall(e));
+  check("I no page error with the two together", !e.errors.length, e.errors.join(" "));
+  e.close();
+  }
 
   // ── B again: an arrangement from Admin, signed out, then signed in, then a site ──
   const a = await open({ nav: ADMIN });

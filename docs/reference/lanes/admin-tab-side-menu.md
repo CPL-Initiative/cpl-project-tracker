@@ -1,7 +1,7 @@
 ---
 title: "Admin tab / the side menu as data — lane state"
 created: 2026-08-28
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -34,7 +34,11 @@ it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md
 - ✅ **My CPL Stories is off the visitors' menu** (2026-12-25, #5440). Anyone with a team phrase or a sign-in link still sees it, checked on the page
   both ways. The CSM Workspace has no row, on purpose, because a signed-out teammate asks for access there.
 - ✅ **Admin sits in the Settings category,** the first item the old lane was waiting for.
-- **On the tab today:** Arrange the menu, every menu item and what protects it, Blast Radius, the live-session banner, the Public Library list and
+- **Front page, first on the tab since 2026-12-30,** chooses what COBI's front shows under *On view* and in what order
+  ([plan](../../plans/cobi_front_end_live_build.md)). It is one row of `cobi_nav` that is no menu item: kind `tab`, key `front-page`, the views in
+  `orgs`. The same people may save it, the same log keeps it, and a save of the menu and *Start over* both leave it alone. It offers only the views
+  whose *Seen by* is Everyone. A saved view narrowed later reads *Team* on the card, and the front skips it for a reader who may not open it.
+- **On the tab today:** Front page, Arrange the menu, every menu item and what protects it, Blast Radius, the live-session banner, the Public Library list and
   the funding approvers.
 - **Three tabs read *Not checked*,** down from five: Activities, Military Partnerships and *Exhibits, Credit Recs, Adoption*. Every public table has row
   security on.
@@ -44,6 +48,8 @@ it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md
 
 - **One place for the menu** (2026-08-14): *"I want to make the COBI side menu items rearrangeable by drag and drop from a single place where I can
   manage the org where they appear, hierarchy, naming, visibility, and access."*
+- **What the front highlights is chosen here** (2026-12-30): *"can you also give me a way to adjust what I want to highlight on the view ... maybe
+  on the Admin tab would be the best place to control those features?"*
 - **Blast Radius is on the tab** (2026-08-30): *"yes, blast away"*.
 - **One line per item, not bold** (2026-09-30): *"clean up the Cobi side menu so it doesn't wrap and isn't bold font."* The width is one token,
   `--rail-w`; widen it before letting a label wrap.

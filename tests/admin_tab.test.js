@@ -171,6 +171,7 @@ function makeWin(opts) {
         return Promise.resolve({ ok: !opts.deleteFails, status: opts.deleteFails ? 500 : 200,
           json: () => Promise.resolve([]) });
       }
+      if (opts.navFails) return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve(null) });
       return Promise.resolve({ ok: true, json: () => Promise.resolve(opts.nav || []) });
     }
     return Promise.resolve({ ok: true, json: () => Promise.resolve([]) });
@@ -526,6 +527,125 @@ BLOCKS.push((async function () {
   check("picking Nobody and pressing Save writes the row hidden", !!row && row.hidden === true);
   check("and the page says it saved", /Saved\. The menu updated for everyone/.test(root.innerHTML));
   check("and nothing is left waiting", api._state.dirty === false && api._state.editKey === null);
+})());
+
+// ── The front page (Sam, 2026-12-30: "give me a way to adjust what I want to highlight on the view") ──
+//
+// The card on this tab that chooses what COBI's front hangs. What could go wrong:
+// it saves something other than what it shows; a save of the menu, or its return
+// to how it came, wipes the choice; a save here wipes a menu half arranged; or it
+// says it saved when the database refused.
+BLOCKS.push((async function () {
+  const FRONT = () => ({ on: true, wall: { views: ["cpl-pathways", "fact-sheet", "sierra"], most: 4,
+    pictures: { "cpl-pathways": "0", "fact-sheet": "0", sierra: "50%" } } });
+  const open = async (opts, front) => {
+    const w = makeWin(opts), root = w.document.getElementById("admin-root");
+    w.COBI_FRONT = front === undefined ? FRONT() : front;
+    w.CPL_ADMIN_TAB.activate();
+    await new Promise((r) => setTimeout(r, 20));
+    const q = (s) => root.querySelector(".adm-front " + s), all = (s) => [...root.querySelectorAll(".adm-front " + s)];
+    return { w, root, q, api: w.CPL_ADMIN_TAB, ov: w.CPL_NAV_OVERLAY, get card() { return root.querySelector(".adm-front"); },
+      shown: () => all('[data-front="hide"]').map((b) => b.getAttribute("data-key")),
+      others: () => all('[data-front="show"]').map((b) => b.getAttribute("data-key")),
+      row: (key) => q(`[data-key="${key}"]`).closest("li").textContent.replace(/\s+/g, " ").trim(),
+      press: (act, key) => q(`[data-front="${act}"]` + (key ? `[data-key="${key}"]` : "")).click(),
+      says: () => q("[role=status]").textContent, off: (act, key) => q(`[data-front="${act}"]` + (key ? `[data-key="${key}"]` : "")).disabled,
+      sent: () => w.__fetches.filter((f) => /cobi_nav/.test(f.url) && f.init.method) };
+  };
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+
+  check("no front on this visit, no card", !(await open({}, null)).card && !(await open({}, { on: false })).card);
+  check("signed out, no card", !(await open({ jwt: false })).card);
+
+  let p = await open({ nav: [{ kind: "tab", key: "memory", hidden: true }, { kind: "tab", key: "team-phrases", audience: "magic_link" }] });
+  check("it opens on what the front hangs, the first marked, and says who sees it",
+    p.shown().join() === "cpl-pathways,fact-sheet,sierra" && /^Pathways ?Large window/.test(p.row("cpl-pathways"))
+    && !/Large window/.test(p.row("fact-sheet")) && /On view, seen by everyone/.test(p.card.textContent));
+  check("it stands above the menu's own editor", /Front page[\s\S]*Arrange the menu/.test(p.root.textContent));
+  check("nothing to save yet", p.off("save") && p.off("undo") && p.says() === "");
+  check("the first cannot move up, nor the last down", p.off("up", "cpl-pathways") && !p.off("down", "cpl-pathways") && p.off("down", "sierra"));
+  check("each button's spoken name is its words and its place",
+    [...p.card.querySelectorAll("[data-key]")].every((b) => b.getAttribute("aria-label").indexOf(b.textContent + " ") === 0)
+    && p.q('[data-front="up"][data-key="sierra"]').getAttribute("aria-label") === "Move up Ask Sierra");
+  p.press("more");
+  check("More places opens every other view that everyone sees, by its menu name: none kept for the team, off the menu, the front itself or this tab",
+    p.q('[data-front="more"]').getAttribute("aria-expanded") === "true"
+    && p.others().join() === "activities-projects,sierra-training" && /^Activities ?Show$/.test(p.row("activities-projects")));
+
+  p.press("down", "cpl-pathways");
+  check("Move down moves it one place, keeps the keyboard on it and says where it is",
+    p.shown().join() === "fact-sheet,cpl-pathways,sierra" && p.w.document.activeElement === p.q('[data-front="down"][data-key="cpl-pathways"]')
+    && p.says() === "Pathways, 2 of 3. Not saved" && !p.off("save") && /Large window/.test(p.row("fact-sheet")));
+  p.press("undo");
+  check("Undo changes brings back what is saved, and nothing was sent",
+    p.shown().join() === "cpl-pathways,fact-sheet,sierra" && p.off("save") && p.says() === "" && !p.sent().length);
+
+  // the menu half arranged beside it must live through a save here
+  p.api._moveTab(p.api._ensureDraft(), "memory", "__top__", 0); p.api._state.dirty = true;
+  p.press("hide", "fact-sheet"); p.press("show", "sierra-training"); p.press("up", "sierra-training"); p.press("up", "sierra-training");
+  check("a view with no picture says so", /No picture/.test(p.row("sierra-training")) && p.shown().join() === "sierra-training,cpl-pathways,sierra");
+  const want = p.shown(), draft = p.api._state.draft;
+  p.press("save");
+  check("Save cannot be pressed twice", p.off("save") && p.says() === "Saving");
+  await settle();
+  const sent = p.sent(), body = sent.length === 1 && JSON.parse(sent[0].init.body);
+  check("Save sends one row, the front page's, with exactly the places the card shows, in their order",
+    body && body.length === 1 && body[0].kind === "tab" && body[0].key === "front-page" && body[0].orgs.join() === want.join()
+    && body[0].hidden === false && body[0].audience === "everyone" && !("label" in body[0] && body[0].label));
+  check("it goes out under the person's own sign-in, and says Saved",
+    /^Bearer aaaa/.test(sent[0].init.headers.Authorization) && p.says() === "Saved" && p.off("save") && p.ov.front().join() === want.join());
+  check("the menu half arranged is still there", p.api._state.draft === draft && p.api._state.dirty === true);
+
+  await p.api._saveDraft(p.root);
+  const menu = JSON.parse(p.sent()[1].init.body);
+  check("a save of the menu does not touch it", !menu.some((r) => r.key === "front-page") && p.ov.front().join() === want.join());
+  p.w.confirm = () => true;
+  await p.api._resetAll(p.root);
+  const del = p.sent().filter((f) => f.init.method === "DELETE").pop();
+  check("nor does putting the menu back to how it came",
+    /[?&]key=neq\.front-page(&|$)/.test(del.url) && /kind=in\.\(tab,group\)/.test(del.url) && p.ov.front().join() === want.join() && p.shown().join() === want.join());
+
+  p.press("show", "fact-sheet");
+  check("four is the most this one holds, and it says so", p.shown().length === 4 && /4 places at most/.test(p.card.textContent)
+    && p.others().every((k) => p.off("show", k)));
+  ["fact-sheet", "sierra", "cpl-pathways"].forEach((k) => p.press("hide", k));
+  check("the last one stays", p.shown().join() === "sierra-training" && p.off("hide", "sierra-training"));
+
+  // who sees a view is the menu's own Seen by, never a list kept here
+  p = await open({ nav: [{ kind: "tab", key: "front-page", orgs: ["team-phrases", "memory", "activities-projects", "sierra"] },
+    { kind: "tab", key: "team-phrases", audience: "magic_link" }, { kind: "tab", key: "activities-projects", audience: "signed_in" },
+    { kind: "tab", key: "memory", hidden: true }] });
+  const note = (key) => [...p.q(`[data-key="${key}"]`).closest("li").querySelectorAll(".note")].map((n) => n.textContent).join(", ");
+  check("a saved view that is now for the team keeps its place and says so in one word",
+    p.shown().join() === "team-phrases,memory,activities-projects,sierra" && note("team-phrases") === "Large window, Team, No picture"
+    && note("activities-projects") === "Team, No picture" && note("memory") === "Off the menu, No picture" && note("sierra") === "");
+  p.press("more"); p.press("hide", "team-phrases"); p.press("hide", "memory");
+  check("and once hidden it is not offered again", p.others().join() === "fact-sheet,cpl-pathways,sierra-training");
+  p.press("undo");
+  check("until Undo changes brings it back", p.shown().join() === "team-phrases,memory,activities-projects,sierra");
+  const seen = p.api._ensureDraft();
+  p.api._applyRung(p.api._findTab(seen, "sierra-training").item, "signed_in");
+  p.api._applyRung(p.api._findTab(seen, "activities-projects").item, "everyone");
+  p.api._state.dirty = true;
+  check("a Seen by changed below counts once it is saved", p.others().indexOf("sierra-training") !== -1);
+  await p.api._saveDraft(p.root);
+  check("then the card follows it, both ways", p.others().join() === "fact-sheet,cpl-pathways" && note("activities-projects") === "No picture");
+
+  p = await open({ saveEmpty: true });
+  p.press("hide", "sierra"); p.press("save"); await settle();
+  check("a sign-in the database does not accept is told, and the choice is kept",
+    p.says() === "Not saved. Sign in again" && p.shown().join() === "cpl-pathways,fact-sheet" && !p.off("save") && p.ov.front() === null);
+  p = await open({ saveHttp: { status: 400, body: JSON.stringify({ message: "a reason" }) } });
+  p.press("hide", "sierra"); p.press("save"); await settle();
+  check("any other failure offers another try, with the database's reason behind it",
+    p.says() === "Not saved. Try again" && /a reason/.test(p.q("[role=status]").title) && !p.off("save"));
+
+  const opts = { navFails: true };
+  p = await open(opts);
+  check("when the menu's arrangement could not be read there is nothing to edit or save", /Not loaded/.test(p.card.textContent) && !p.shown().length && p.off("save"));
+  opts.navFails = false; opts.nav = [{ kind: "tab", key: "front-page", orgs: ["sierra", "gone-from-the-menu", "sierra", "memory"] }];
+  p.press("read"); await settle();
+  check("Try again reads it, and a view the menu no longer has is passed over", p.shown().join() === "sierra,memory" && p.off("save"));
 })());
 
 // ── The save PAYLOAD, which is where it actually broke (Sky158) ─────────────

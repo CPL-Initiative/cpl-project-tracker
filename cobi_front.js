@@ -15,6 +15,7 @@
  *   growth, changes     kpi_history.json; growth counts from the first day kept
  *   the week            kb/status/front_week.json (kb/_build_front_week.py)
  *   the menu            nav.cpl-tabs, with one written line for each view (LINES); a view with no line shows by name
+ *   on view             the places chosen on the Admin tab's Front page card (nav_overlay.js, front); WALL when none are
  *
  * It draws once every script has arrived. Until then the sky, the logo and the three figures stand still in their places
  * (drawStill), the numbers read from the old cards.
@@ -182,7 +183,7 @@
     F + ".cfr-fold .cfr-note{padding:12px 0 6px}",
     F + ".cfr-week{display:grid;grid-template-columns:minmax(220px,1fr) 2.6fr;gap:16px 48px;margin:26px calc(var(--cfr-edge)*-1) 0;padding:38px var(--cfr-edge) 40px;background:var(--front-mist)}html.cfr-on .cfr-week[hidden]{display:none}html.cfr-on .cfr-week p{font-size:1.25rem;line-height:1.5}html.cfr-on .cfr-week p+p{margin-top:8px}html.cfr-on .cfr-week .cfr-w{font-weight:600}",
     /* on view: the first picture is large with two beside it, and the rest hang in rows of two or three (hangs, below) */
-    F + ".cfr-wall{padding:52px 0 60px}" + F + ".cfr-hang{display:grid;grid-template-columns:repeat(12,1fr);gap:34px clamp(22px,3vw,44px);margin-top:14px}",
+    F + ".cfr-wall{padding:52px 0 60px}" + F + ".cfr-hang{display:grid;grid-template-columns:repeat(12,1fr);gap:34px clamp(22px,3vw,44px);margin-top:14px}" + F + ".cfr-unseen{visibility:hidden}",
     F + ".cfr-hang figure{grid-column:span 4}" + F + ".cfr-hang .cfr-half{grid-column:span 6}" + F + ".cfr-hang .cfr-side{grid-column:span 5}" + F + ".cfr-hang .cfr-large{grid-column:span 7;display:flex;flex-direction:column}" + F + ".cfr-hang .cfr-large:nth-last-child(n+3){grid-row:span 2}" + F + ".cfr-hang .cfr-wide{grid-column:1/-1}",
     F + ".cfr-pic{display:block;position:relative;aspect-ratio:16/9.4;overflow:hidden;box-shadow:0 2px 3px " + mix("--front-halo", 18) + ",0 16px 32px " + mix("--front-halo", 16) + "}" + F + ".cfr-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .5s}" + F + ".cfr-pic:hover img{transform:scale(1.015)}",
     /* the large picture is as tall as the two beside it, whatever their captions run to; these shapes cut no line of words in two */
@@ -848,7 +849,7 @@
   }
 
   /* ---------- on view: the places worth a visit ---------- */
-  /* What hangs, in order. The first is the large one. */
+  /* What hangs when nobody has chosen, in order. The first is the large one. */
   var WALL = ["cpl-pathways", "commons", "credential-catalog", "fact-sheet", "public-library", "sierra"], MOST = 8;
   /* The views with a picture, cobi_front/wall_<view>.webp (prototype/cobi_front/wall_pictures.js takes them), and the part that
      stays where the window is narrower than the picture: from its left edge, or its middle. Any other view hangs as a plate. */
@@ -866,14 +867,21 @@
     if (n !== 4 && i < 3) return "cfr-side";
     return n !== 4 && i - 3 < [0, 4, 2][(n - 3) % 3] ? "cfr-half" : "cfr-third";
   }
+  /* The choice is made on the Admin tab's Front page card and arrives with the menu's arrangement (nav_overlay.js), a moment
+     after the page draws. The wall keeps its room, unseen, until then, a second and a half at most (wire, below), so WALL
+     never flashes before a choice. With no choice, or no answer, WALL is what hangs. */
+  var waiting = true, hung = null;
+  function chosen() { var N = window.CPL_NAV_OVERLAY; return N && N.front && N.front() || WALL; }
   function drawWall() {
     /* a view this reader's menu does not hold never hangs, and the next one takes its place */
-    var hang = $(".cfr-hang", pane), shown = WALL.map(viewOf).filter(Boolean).slice(0, MOST).map(function (x) { return x.view; });
+    var hang = $(".cfr-hang", pane), shown = chosen().filter(function (k, i, all) { return all.indexOf(k) === i; }).map(viewOf).filter(Boolean).slice(0, MOST).map(function (x) { return x.view; });
     hang.parentNode.hidden = !shown.length;
-    hang.innerHTML = shown.map(function (v, i) {
+    hang.classList.toggle("cfr-unseen", waiting);
+    var now = shown.map(function (v, i) {
       var at = PICTURES[v.key], pic = at ? '<img src="cobi_front/wall_' + v.key + '.webp" alt="" loading="lazy"' + (at === "0" ? "" : ' style="object-position:' + at + ' 0"') + ">" : SKY + "<b>" + esc(v.name) + "</b>";
       return '<figure class="' + hangs(i, shown.length) + '">' + link(v, "cfr-pic" + (at ? "" : " cfr-plate"), pic).replace("<a ", '<a tabindex="-1" aria-hidden="true" ') + "<figcaption>" + link(v) + "<span>" + esc(CAPTIONS[v.key] || v.line) + "</span></figcaption></figure>";
     }).join("");
+    if (now !== hung) hang.innerHTML = hung = now;
   }
 
   var filled = false;
@@ -945,6 +953,9 @@
     if (window.ResizeObserver) new ResizeObserver(live(underBand)).observe(band);
     /* the old menu is the source: a site picked, an arrangement arriving from Admin or a view hidden shows here at once */
     if (window.MutationObserver) new MutationObserver(live(function () { drawMenu(); drawWords(); })).observe($("nav.cpl-tabs"), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["style", "href", "data-org-hidden", "data-nav-hidden"] });
+    /* what hangs on the wall comes with that arrangement, and again when Admin saves another */
+    var N = window.CPL_NAV_OVERLAY, seen = live(function () { waiting = false; drawWall(); });
+    if (N && N.whenRead) { N.onChange(live(drawWall)); N.whenRead().then(seen); setTimeout(seen, 1500); } else seen();
   }
 
   function start() {
@@ -977,6 +988,7 @@
     if (to) to.scrollIntoView();
   }
   FRONT.menu = function () { return menu; };
+  FRONT.wall = { views: WALL, most: MOST, pictures: PICTURES };   /* the Admin tab's Front page card starts from this */
   FRONT._growthStart = growthStart; FRONT._monthName = monthName; FRONT._daysBack = daysBack; FRONT._weekLines = weekLines; FRONT._hangs = hangs; FRONT._colleges = function () { return colleges; };
   /* Every other script sets itself up on DOMContentLoaded. This one waits for all of them, then draws. */
   function ready() { giveAddresses(); setTimeout(start, 0); }
