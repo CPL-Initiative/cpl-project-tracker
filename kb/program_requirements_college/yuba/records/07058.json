@@ -1,0 +1,237 @@
+{
+ "college": "Yuba College",
+ "control_number": "07058",
+ "shape": "degree",
+ "title": "Social Science",
+ "award": "A.A. Degree",
+ "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=163",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "ANTHR1",
+    "ANTHR2",
+    "ECON1A",
+    "GEOG1",
+    "GEOG2",
+    "POLSC1",
+    "PSYCH1A",
+    "SOCIL1"
+   ],
+   "flagged": [
+    "ANTHR1",
+    "ANTHR2",
+    "ECON1A",
+    "GEOG1",
+    "GEOG2",
+    "POLSC1",
+    "PSYCH1A",
+    "SOCIL1"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "SOCIAL SCIENCE ASSOCIATE IN ARTS",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "local GE",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify major theoretical orientations in the social and behavioral sciences.",
+    "Describe and apply basic concepts regarding human behavior, society, and culture.",
+    "Utilize the principles of social scientific methods to generate and evaluate hypotheses about human behavior and culture.",
+    "Appreciate the diversity of human behaviors and cultures across time and space, as well as the more universal aspects of human experience."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANTHR 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ANTHR 2",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECON 1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOG 2",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLSC 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYCH 1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SOCIL 1",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Any History Class",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "'Any History Class' is an open choice of 3 units; the page names no course for it.",
+   "The page still prints three older numbers. The courses' own descriptions give the newer ones: ECON C2002 (formerly ECON 1A), POLS C1000 (formerly POLSC 1) and PSYC C1000 (formerly PSYCH 1A).",
+   "The page asks every A.A. and A.S. student for 'a minimum of 21 units of General Education' and 'a total of 60 degree applicable units'. The 21 units stand as the general education; the 60-unit sentence is the college's rule for every degree, so no total for the degree is recorded.",
+   "The page names no career."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://yc.yccd.edu/wp-content/uploads/2026/08/Yuba-College-Catalog-26.pdf#page=163",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.); the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "b4432f5f5aad902e09acfb03ec121ace1f71bbcb6e9733f1dc3bf05b9c45cff8",
+  "parser_notes": [
+   "one list of courses and one open choice"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

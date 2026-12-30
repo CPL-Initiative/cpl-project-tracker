@@ -1,0 +1,232 @@
+{
+ "college": "Solano Community College",
+ "control_number": "45560",
+ "shape": "noncredit",
+ "title": "Photography",
+ "award": "Noncredit program",
+ "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=392",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 8,
+   "listed": 8,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    512.0,
+    576.0
+   ],
+   "stated": [
+    512.0,
+    576.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 17,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Photography Certificate of Completion",
+   "measure": "hours",
+   "total_units": {
+    "min": 512,
+    "max": 576
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate in-depth knowledge of the technical aspects of photography, including camera operations, exposure, lighting, and post-production, including software applications and printing.",
+    "Conceive and produce a coherent portfolio of original work that meets department and professional industry standards.",
+    "Demonstrate an understanding of industry trends and professional practices related to a career in photography.",
+    "Integrate conceptual elements with aesthetic and technical skills to create cohesive and memorable photographs."
+   ],
+   "careers": [
+    "advertising",
+    "illustration",
+    "industrial",
+    "portraiture",
+    "fine art",
+    "commercial",
+    "photojournalism",
+    "landscape",
+    "self-employment",
+    "assisting",
+    "retail",
+    "post-production",
+    "marketing",
+    "video production",
+    "graphic design",
+    "journalism",
+    "social media management"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PHOT 529",
+      "units": 80,
+      "units_max": 90,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT 531",
+      "units": 80,
+      "units_max": 90,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT 532",
+      "units": 80,
+      "units_max": 90,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT 551",
+      "units": 96,
+      "units_max": 108,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT 556",
+      "units": 80,
+      "units_max": 90,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Professional Topics: (select one course)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 96,
+     "max": 108
+    },
+    "courses": [
+     {
+      "code": "PHOT 552",
+      "units": 96,
+      "units_max": 108,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT 553",
+      "units": 96,
+      "units_max": 108,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOT 554",
+      "units": 96,
+      "units_max": 108,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "A noncredit certificate: its courses and its total print in hours.",
+   "The outcomes stand under the credit program's name: 'Students who complete the Photography, Professional Certificate of Achievement/Associate Degree will be able to:'.",
+   "The careers are the fields and the jobs the description names.",
+   "The PDF's text holds a stand-in letter for the joined pairs ti, tt, ft, fi, fl and ff ('CerƟ ﬁ cate'); the words here hold the letters."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://www.solano.edu/administrative-offices/academic-affairs/files/docs/archived-catalogs/pdf-catalogs/SolanoCatalog%2026-27%2011.16.26.pdf#page=392",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (noncredit certificate); all 8 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "b8a066de2ace615efacf361ecf4b0b02456dd3f4d08dce695110907bbae2c733",
+  "parser_notes": [
+   "two lists of courses, in hours"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
+ }
+}

@@ -396,7 +396,7 @@ def pdf_pages_to_print(pages: list[str], pattern: re.Pattern,
 # address, is left out and says so, wherever it falls.
 PDF_SECTION_LINES = 60
 STAFF_LINE = re.compile(r"\b(?:(?:created|written|prepared|submitted|reviewed|revised|approved|developed)\b[^.]{0,40}\bby|originator|"
-                        r"authors?|contributors?|chair(?:person)?|dean|instructor of record)\b|@", re.I)
+                        r"authors?|contributors?|chair(?:person)?|dean|instructor of record)\b|\badvisors?\s*:|@", re.I)
 
 
 def pdf_section_lines(pages: list[str], sec: dict) -> list[str]:

@@ -28,7 +28,8 @@ Pinned here:
     degree, never the major;
   * the self-recall over every committed Copper Mountain record (the S652 review rule, counting what the step joins
     as well as the verdicts), with the words put on every record's page: the flag lands on the 28 associate degrees
-    and on no certificate or noncredit program; 43854 and 14751 turn passing; no passing record turns failing.
+    the college's run read, on each one filed by hand since, and on no certificate or noncredit program; 43854 and
+    14751 turn passing; no passing record turns failing.
 
 A record a reconcile run has already moved is read in either state: it either takes the flag here or carries it
 already, so the test holds before and after a reconcile files the change.
@@ -235,8 +236,10 @@ for path in sorted(glob.glob(os.path.join(FOLDER, "*.json"))):
 check(read >= 48, "the recall read the college's records (%d)" % read)
 degrees = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(FOLDER, "*.json"))
                  if R.awards_match("associate", filed(os.path.basename(p)[:-5]).get("award")))
-check(flagged == degrees and len(flagged) == 28, "the flag lands on the 28 associate degrees and no other record: %d"
-      % len(flagged))
+by_hand = [cn for cn in degrees if filed(cn).get("hand_filed")]     # filed since from the 2026-27 catalog (S880: 30827)
+check(flagged == degrees and len(set(degrees) - set(by_hand)) == 28,
+      "the flag lands on the 28 associate degrees the college's run read, on each one filed by hand since (%d), and on no other "
+      "record: %d" % (len(by_hand), len(flagged)))
 check(not others, "the step changes no other field of any record: %s" % others)
 check(turned_passing == ["14751", "43854"], "43854 and 14751 turn passing, and no other record: %s" % turned_passing)
 check(not turned_failing, "no passing record turns failing: %s" % turned_failing)

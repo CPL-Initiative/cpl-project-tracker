@@ -1,0 +1,309 @@
+{
+ "college": "Grossmont College",
+ "control_number": "08774",
+ "shape": "degree",
+ "title": "Ceramics",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog page, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 11,
+   "codes": [
+    "ART120",
+    "ART124",
+    "ART126",
+    "ART127",
+    "ART128",
+    "ART129",
+    "ART136",
+    "ART226",
+    "ART227",
+    "ARTHC1100",
+    "ARTHC1200"
+   ],
+   "flagged": [
+    "ART120",
+    "ART124",
+    "ART126",
+    "ART127",
+    "ART128",
+    "ART129",
+    "ART136",
+    "ART226",
+    "ART227",
+    "ARTHC1100",
+    "ARTHC1200"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 28,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Ceramics Area of Emphasis",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Analyze and critically evaluate style and composition of artworks through written, verbal, and creative means.",
+    "Explore, evaluate, analyze artwork within local and global contextual frameworks.",
+    "Investigate, examine, and practice the creative process and motivations of art makers."
+   ],
+   "careers": [
+    "Advertising Manager",
+    "Antique Dealer",
+    "Architect",
+    "Art Historian",
+    "Art Educator",
+    "Art Therapist",
+    "Ceramist",
+    "Curator",
+    "Cartoonist",
+    "Designer",
+    "Fashion",
+    "Floral",
+    "Graphic",
+    "Interior",
+    "Set",
+    "Display Manager",
+    "Face Painter",
+    "Layout Artist",
+    "Make-up Artist",
+    "Museum Curator",
+    "Museum Director",
+    "Museum Technician",
+    "Painter",
+    "Photographer",
+    "Police Artist",
+    "Sculptor",
+    "Teacher/Professor",
+    "Technical Illustrator"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Core Curriculum",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "ART-120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART-124",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART-129",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH-C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ARTH-C1200",
+        "units": null,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Ceramics Area of Emphasis",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART-126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART-127",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART-128",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select one of the following:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ART-136",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART-226",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART-227",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page is 'Art Associate in Arts'. The state lists this area of emphasis as a program of its own, 'Ceramics', and its 24 units are the total printed under it, with the core curriculum: 'Plus Core' 12.",
+   "The outcomes and the careers are printed once for the Art A.A. as a whole, and this area of emphasis shares them.",
+   "Two numbers after a career send the reader to a note ('Bachelor’s Degree or higher required.', 'Bachelor Degree normally recommended.') and are left out. 'Fashion', 'Floral', 'Graphic', 'Interior' and 'Set' stand under 'Designer' on the page.",
+   "'Plus General Education and Elective Requirements' ends the list and names no general education pattern and no total for the degree."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_17",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/art-aa/",
+  "retrieved": "2026-12-29 19:40-19:46 PT",
+  "match_confidence": 85,
+  "match_why": "a close title, 'Ceramics Area of Emphasis' of the Art A.A.; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify",
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-17-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52672750487, 52675069291",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "2cf576eceb9a0bd8a28d722d098e7b9ab2463f4beed660d2e801c445355cb67e",
+  "parser_notes": [
+   "three lists of courses"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}
