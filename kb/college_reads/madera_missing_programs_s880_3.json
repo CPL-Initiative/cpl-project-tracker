@@ -1,0 +1,124 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Madera College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The second read (run 52758757195) printed the entries of 28 departments and the table of programs, which names all five: one has its entry there (Speech-Language Pathology Assistant), four have not. This read prints the 33 departments and the 26 transfer degrees by name, the entries of the four departments not yet read, that one entry, and the pages on the transfer pattern and on certificates. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Madera College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Madera College (madera.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1087",
+   "why": "the 33 departments, by name and number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1062",
+   "why": "the 26 transfer degrees, by name and number",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1055",
+   "why": "the parts of the transfer requirements, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1051",
+   "why": "the parts of the certificate and degree requirements, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1018/1087/1091",
+   "why": "department 1091 and the entries it lists",
+   "cq_view": true,
+   "cq_catalog": 6
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1018/1087/1096",
+   "why": "department 1096 and the entries it lists",
+   "cq_view": true,
+   "cq_catalog": 6
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1018/1087/1097",
+   "why": "department 1097 and the entries it lists",
+   "cq_view": true,
+   "cq_catalog": 6
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1018/1087/1102",
+   "why": "department 1102 and the entries it lists",
+   "cq_view": true,
+   "cq_catalog": 6
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1018/1112/1315",
+   "why": "Speech-Language Pathology Assistant, A.S. (39787)",
+   "cq_view": true,
+   "cq_catalog": 6
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1112/1315",
+   "why": "the same entry as a visitor sees it (39787)",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1007/1007/1007",
+   "why": "the transfer requirements: Cal-GETC (45353)",
+   "cq_view": true,
+   "cq_catalog": 6
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/1008/1008/1008",
+   "why": "the certificate and degree requirements",
+   "cq_view": true,
+   "cq_catalog": 6
+  }
+ ]
+}

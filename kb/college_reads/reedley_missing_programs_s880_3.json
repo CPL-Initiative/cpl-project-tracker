@@ -1,0 +1,98 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Reedley College's 4 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The second read (run 52759854104) printed the entries of 39 departments: Computer Science, A.S.-T has its entry there, the two noncredit programs (Leadership Development, Student Success) have not. This read prints that entry, the three departments not yet read, the parts of the transfer requirements by name with the first of them, and the other two sections' parts. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3194",
+   "why": "the parts of the transfer requirements, by name: Cal-GETC (45205)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3190",
+   "why": "the parts of the certificate and degree requirements, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=23&parentId=3158",
+   "why": "the areas of study, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3102/3515",
+   "why": "the department of Counseling and the entries it lists",
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3102/3518",
+   "why": "the department of Developmental Services and the entries it lists",
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3102/3528",
+   "why": "the department of Honors and the entries it lists",
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3514/3696",
+   "why": "Computer Science, Associate in Science Degree for Transfer (45755)",
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3083/3083/3083",
+   "why": "the transfer requirements: Cal-GETC (45205)",
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3082/3082/3082",
+   "why": "the certificate and degree requirements",
+   "cq_view": true,
+   "cq_catalog": 23
+  }
+ ]
+}
