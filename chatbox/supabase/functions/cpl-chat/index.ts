@@ -4666,7 +4666,7 @@ function buildPrecedentLines(heldTitles: Array<string>, recs: Map<string, any> |
   courseInfo: Map<string, any> | null = null, targets: Array<any> | null = null): string {
   if (!recs || !heldTitles || heldTitles.length === 0) return "";
   const lines: Array<string> = [];
-  let inTarget = false;
+  const marked: Array<string> = [];   // the precedent for this request: it stood last of four when two answers left it out (S880)
   for (const t of heldTitles) {
     const rec = recs.get(t);
     if (!rec || !Array.isArray(rec.recs) || rec.recs.length === 0) continue;
@@ -4677,7 +4677,7 @@ function buildPrecedentLines(heldTitles: Array<string>, recs: Map<string, any> |
       const course = line.example_course ? ` (${line.example_course})` : "";
       const n = Number(line.colleges) || Number(rec.n_adopter_colleges) || 0;
       if (n === 1 && names.length === 1) {
-        let s = `  - ${names[0]} articulated ${t} against ${credit}${course}`;
+        let s = `  - ${names[0]} articulated ${t} against ${credit}${course}`, list = lines;
         const info = line.example_course && courseInfo ? courseInfo.get(precedentCourseKey(names[0], line.example_course)) : null;
         if (info && info.top_title) {
           const units = Number(info.units) > 0 ? ` (${Number(info.units)} units)` : "";
@@ -4686,20 +4686,20 @@ function buildPrecedentLines(heldTitles: Array<string>, recs: Map<string, any> |
             && titleWordsShared(info.course_title || "", x.title || info.top_title));
           if (target) {
             s += `, the program the visitor wants to enter: this is the precedent for this request`;
-            inTarget = true;
+            list = marked;
           }
         }
-        lines.push(s);
+        list.push(s);
       } else lines.push(`  - ${n || "some"} college(s) articulated ${t} as ${credit}${course}${names.length ? ` — adopters on record: ${names.slice(0, 5).join(", ")}` : ""}`);
     }
   }
-  if (lines.length === 0) {
+  if (marked.length + lines.length === 0) {
     return `\nPRECEDENT ON RECORD for the credential held: none — the credential record holds no college that has articulated it against a named course yet. Say so in words and say the request would be a first; never invent one.\n`;
   }
-  const cite = inTarget
+  const cite = marked.length > 0
     ? ` A line that names the program the visitor wants to enter is the precedent for this request: cite its college, course and units after the courses, and never say the request would be a first.`
     : ``;
-  return `\nPRECEDENT ON RECORD for the credential held (from the credential record — cite the college, the course and the units as the evidence that the match has been made before; a general-education award is a precedent for credit, not for a program course):${cite}\n${lines.join("\n")}\n`;
+  return `\nPRECEDENT ON RECORD for the credential held (from the credential record — cite the college, the course and the units as the evidence that the match has been made before; a general-education award is a precedent for credit, not for a program course):${cite}\n${[...marked, ...lines].join("\n")}\n`;
 }
 
 // The catalog line of each course a precedent pairs with its single adopter, so
@@ -6796,17 +6796,24 @@ function cplAiEntry(doc: any, title: string | null): Array<any> {
 // first is not always the one asked about: for "Which Sacramento City College courses could
 // faculty review for credit for CompTIA Security+?" the first was LA City Certified Welder
 // (the preview A/B, 2026-11-07), on the word "city". So the section scores each matched title
-// CPL-AI rated by the share of its words the question uses (a "+" ignored, words that name
-// no credential left out) and takes the best, at half its words or more. "CompTIA Network+"
-// then wins a Network+ question over Security+. On an equal share, the title with more of its
-// words in the question wins: "CompTIA A+" keeps one word, "comptia", which every CompTIA
-// question holds, so a Security+ question got A+'s ratings (S880, 2026-12-30). Only titles
-// equal in both keep the routes' order.
+// CPL-AI rated by the share of its words the question uses (words that name no credential left
+// out) and takes the best, at half its words or more. "CompTIA Network+" then wins a Network+
+// question over Security+. On an equal share, the title with more of its words in the question
+// wins, then the one with more words that the question writes with their plus sign: "I have
+// CompTIA A+. Could it count toward a network security course?" is about A+. Only titles equal
+// in all three keep the routes' order (S880, 2026-12-30: "CompTIA A+" kept one word, "comptia",
+// which every CompTIA question holds, so a Security+ question got A+'s ratings).
 const CPL_AI_WEAK_WORDS = new Set(["certified", "certificate", "certification", "college", "city", "the", "and", "for", "with", "professional", "user"]);
 
+// A "+" makes a short word a word of its own ("A+", "C++"). On a longer one it is ignored, since people write "Security" too.
+// "CompTIA A plus" and "CompTIA A +" are written for "CompTIA A+".
+function cplAiTokens(s: any): Array<string> {
+  return cplAiNorm(s).replace(/\b(comptia [a-z]+) (plus\b|\+)/g, "$1+").split(" ");
+}
+
 function cplAiWords(s: any): Array<string> {
-  return cplAiNorm(s).replace(/\+/g, "").split(" ")
-    .filter((w) => (w.length >= 3 || /\d/.test(w)) && !CPL_AI_WEAK_WORDS.has(w));
+  return cplAiTokens(s).map((w) => (/^[a-z]{1,2}\++$/.test(w) ? w : w.replace(/\+/g, "")))
+    .filter((w) => (w.length >= 3 || /[\d+]/.test(w)) && !CPL_AI_WEAK_WORDS.has(w));
 }
 
 function cplAiPick(doc: any, titles: Array<any>, question: string): string | null {
@@ -6818,19 +6825,18 @@ function cplAiPick(doc: any, titles: Array<any>, question: string): string | nul
 // question the first match was LA City Certified Welder, so ALIGN built the welding worklist.
 // Null when no title reaches half its words; the caller then keeps the routes' first match.
 function askedTitlePick(titles: Array<any>, question: string): string | null {
-  const asked = new Set(cplAiWords(question));
+  const asked = new Set(cplAiWords(question)), written = new Set(cplAiTokens(question));
   let best: string | null = null;
-  let bestScore = 0;
-  let bestNamed = 0;
+  let top = [0, 0, 0];
   for (const t of titles || []) {
     if (!t) continue;
     const words = [...new Set(cplAiWords(t))];   // "… Support Technician (CCST) IT Support" names four words, not five
     if (words.length === 0) continue;
     const named = words.filter((w) => asked.has(w)).length;
-    const score = named / words.length;
-    if (score >= 0.5 && (score > bestScore || (score === bestScore && named > bestNamed))) {
-      best = String(t); bestScore = score; bestNamed = named;
-    }
+    const plus = [...new Set(cplAiTokens(t))].filter((w) => /.\+$/.test(w) && written.has(w)).length;
+    const score = [named / words.length, named, plus];
+    const at = score.findIndex((n, i) => n !== top[i]);   // the first of the three that differs decides
+    if (score[0] >= 0.5 && at >= 0 && score[at] > top[at]) { best = String(t); top = score; }
   }
   return best;
 }
