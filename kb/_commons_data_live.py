@@ -325,7 +325,9 @@ UNIQUE_KEY = {"course_outcomes": ("id",),
               "coci_program_courses": ("college", "program_control_number", "course_control_number"),
               "coci_college_programs": None}
 PROGRAMS_QS = "select=college,control_number,status&status=%s&order=college,control_number,status" % in_list(STATUSES)
-COURSES_QS = ("select=college,program_control_number,course_code"
+# Read one college at a time (S880): every page carries an exact count, and over the whole table that count passed
+# all 313,710 rows for each of 314 pages. Under one college it passes that college's rows alone, on the primary key.
+COURSES_QS = ("select=college,program_control_number,course_code&college=eq.%s"
               "&order=college,program_control_number,course_control_number")
 # Read by keyset on the primary key (S858): an offset page sorts every row before it, so the 145,000-row read grew
 # quadratic and its last pages hit the statement timeout (HTTP 500 at 18:28Z and 18:54Z, 2026-12-21).
@@ -352,6 +354,24 @@ def keyset_paged(fetch_page, table: str, qs: str, page: int = 0) -> list[dict]:
         raise SystemExit("%s changed while it was read (%d rows before, %d after, %d read). Run the dispatch again."
                          % (table, before, after, len(rows)))
     return rows
+
+
+def by_college(src, table: str, qs: str, names: list[str]):
+    """Every row of each named college, one college at a time, each read whole by DR.paged's own rule. The rows under
+    a name outside the list are counted and printed, never read: no figure of this export stands on them."""
+    before, read_n = src.count(table, ""), 0
+    for name in names:
+        rows = DR.paged(src.page, table, qs % q(name))
+        read_n += len(rows)
+        yield from rows
+    after = src.count(table, "")
+    if after != before:
+        raise SystemExit("%s changed while it was read (%d rows before, %d after). Run the dispatch again."
+                         % (table, before, after))
+    if read_n != before:
+        print("%s: %d of %d rows stand under a college outside the list" % (table, before - read_n, before))
+
+
 # The program records' load days, for the ETA clock's cost per CRE (S678; Sam: one program record is 15 CRE): the
 # table holds a person, so these are HEAD counts alone (the guard's rule): one per UTC day of the last BY_DAY_DAYS.
 BY_DAY_DAYS = 35
@@ -368,7 +388,7 @@ REGISTRY_QS = {
 def plan() -> list[tuple[str, str, str]]:
     """Every query shape the export sends, a college name and control numbers stood in by placeholders, and its one call."""
     name, cns = "college=eq.%3CCOLLEGE%3E", "control_number=in.(%3CCONTROL%20NUMBERS%3E)"
-    out = [("page", "coci_college_programs", PROGRAMS_QS), ("page", "coci_program_courses", COURSES_QS),
+    out = [("page", "coci_college_programs", PROGRAMS_QS), ("page", "coci_program_courses", COURSES_QS % "%3CCOLLEGE%3E"),
            ("page", "course_outcomes", OUTCOMES_QS),
            ("count", "program_requirement_records", RECORD_DAY_QS % ("%3CDAY%3E", "%3CNEXT%20DAY%3E")),
            ("count", "program_requirement_records", name), ("count", "program_requirement_records", name + "&checked=is.true")]
@@ -446,7 +466,7 @@ def read(src, resolve) -> dict:
 
     # coci_program_courses: the course codes on each college's Active programs.
     active = {(n, cn) for n in ids for cn in by_name[n]["active"]}
-    for r in DR.paged(src.page, "coci_program_courses", COURSES_QS):
+    for r in by_college(src, "coci_program_courses", COURSES_QS, sorted(ids)):
         cid = ids.get(r.get("college"))
         if cid is None:
             continue
