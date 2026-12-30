@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 694 (Dec 30, 04:41Z)
+
+- **Checkpoint 18 is being written** in worktree `plan`, branch `claude/checkpoint-18-s880`: `$S/cp18.py` has run (handoff, two lanes, lessons, one new note *index the text a search works out*, one updated, the index history, the progress file; headline 20,282 / 16,088 / 118, read live 04:40:26Z). **Left:** the 58 test files (`$S/cp14_py.txt`, `$S/cp14_js.txt`), `check_generated.sh`, commit, the pull request (`$S/posts/pr_cp18.md`), then `cpl_memory` rows for what is new.
+
 ## NEWEST STATE, 693 (Dec 30, 04:39Z)
 
 - **Round 14's figures are live:** run 52680090436, build `6d74b9ed6665`, *22 to write, 20495 already hold; written 22 of 22; errors 0; not confirmed 0*, under four minutes; read live 04:39:21Z: 20,533 records, 0 without a display. Tell Sam in one line.
