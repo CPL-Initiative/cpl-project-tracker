@@ -52,6 +52,23 @@ const HOST = "https://example.supabase.co/rest/v1/", READ = HOST + "chatbox_coll
   T.markTiming(t, "model_sent", now); await go(t, up, READ);
   check("and once the model is asked, a read after a long answer goes again", sent.length === 4, sent.length);
 
+  // The daily count is an RPC as the reads are, and it is never held back: a question is counted however long its reads took.
+  const COUNT = HOST + "rpc/chat_quota_take";
+  sent = []; t = T.newTimings(now); await go(t, up, READ); now += T.READS_BUDGET_MS + 5000;
+  e = await go(t, up, RPC, "POST");
+  const counted = await go(t, up, COUNT, "POST");
+  check("⭐ the daily count is sent after 25 seconds, when a read is not", e.name === "AbortError" && counted.ok === true && sent.length === 2 && sent[1] === COUNT, sent);
+  sent = []; t = T.newTimings(now); for (let i = 0; i < 5; i++) await go(t, down, READ);
+  await go(t, up, COUNT, "POST");
+  check("⭐ and after reads that got no answer", sent.length === 5 && sent[4] === COUNT, sent);
+  global.Deno = global.Deno || { env: { get: () => "" } };
+  const Q = liftBlock(SRC, "const DAILY_IP_LIMIT", "const QUOTA_MESSAGE", ["takeDailyQuota"]);
+  const over = (tt) => ({ rpc: (name) => go(tt, (u) => { sent.push(u); return Promise.resolve({ ok: true, data: "ip" }); }, HOST + "rpc/" + name, "POST")
+    .then((r) => (r && r.name === "AbortError" ? { data: null, error: r } : { data: r.data, error: null })) });
+  sent = []; t = T.newTimings(now); now += T.READS_BUDGET_MS + 5000;
+  const verdict = await Q.takeDailyQuota(over(t), "203.0.113.7");
+  check("⭐ so a question past its daily limit is turned back at 30 seconds as at 3", verdict === "ip" && sent.length === 1, [verdict, sent]);
+
   // The handler: the short answer stands after the wave of reads and before anything that counts or costs.
   const at = (x) => SRC.indexOf(x), stop = at("if (databaseSilent(timings)) {");
   check("⭐ the handler says so after the reads and before the daily count and the paid call",

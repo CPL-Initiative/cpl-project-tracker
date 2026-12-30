@@ -283,8 +283,11 @@ const SILENT_AFTER = 4, READS_BUDGET_MS = 25000;
 function databaseSilent(t: any): boolean {
   return !!t && !t.heard && t.unheard > 0;
 }
+// The daily count is an RPC that writes: it counts the question before its answer is paid for (see takeDailyQuota). It is always sent,
+// however long the reads took and whatever they got back, and it keeps its own time limit.
+const DAILY_COUNT_CALL = /\/rpc\/chat_quota_take(?:[?#]|$)/;
 function readRefused(t: any, url: string, method: string, nowMs: number): string {
-  if (!t || !routeLimitApplies(url, method)) return "";
+  if (!t || !routeLimitApplies(url, method) || DAILY_COUNT_CALL.test(String(url || ""))) return "";
   if (databaseSilent(t) && t.unheard >= SILENT_AFTER) return `${t.unheard} reads got no answer and none got one`;
   if (!Object.prototype.hasOwnProperty.call(t.marks || {}, "model_sent") && nowMs - t.start > READS_BUDGET_MS) return `the reads passed ${READS_BUDGET_MS} ms`;
   return "";
