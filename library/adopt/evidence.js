@@ -137,9 +137,9 @@
         return '<tr role="row"><th scope="row" role="rowheader">' + esc(r.name) + '</th><td role="cell" data-l="' + cols[1] + '">'
           + (r.found && r.cert.length ? r.cert.map(function (t) { return said({ t: t }, r); }).join("") : '<span class="ev-none">Not found in the certification</span>')
           + '</td><td role="cell" data-l="' + cols[2] + '">' + (r.outline.length ? r.outline.map(function (q) { return said(q, r); }).join("") : '<span class="ev-none">Not found in the outline</span>') + "</td>"
-          + (rated ? '<td role="cell" class="ev-c" data-l="Confidence">' + bar(r.score) + "<b>" + r.score + '</b><span class="ev-why">' + esc(r.why) + "</span></td>" : "") + "</tr>";
+          + (rated ? '<td role="cell" class="ev-c" data-l="Confidence">' + bar(r.score) + "<b>" + r.score + "</b>" + (r.why ? '<span class="ev-why">' + esc(r.why) + "</span>" : "") + "</td>" : "") + "</tr>";
       }).join("") + "</tbody></table></div>"
-      + '<p class="ev-note">CPL-AI drew the skill areas from the course outline and chose the quotes.' + (m.rows.some(function (r) { return r.adds; }) ? " This page adds the outcome or objective that asks for the same skill." : "") + (rated ? " Shaded words are the ones each rating compares." : "")
+      + '<p class="ev-note">CPL-AI drew the skill areas from the course outline and chose the quotes.' + (m.rows.some(function (r) { return r.adds; }) ? " This page adds the outcome or objective that asks for the same skill." : "") + (rated && m.rows.some(function (r) { return r.shade.length; }) ? " Shaded words are the ones each rating compares." : "")
       + (m.read ? " The outcomes and objectives are the college’s own words, read " + day(m.read) + "." : "") + "</p>"
       + (m.moved && (m.areas || []).length ? '<p class="ev-exam"><b>The exam has changed since.</b> CPL-AI read the outline of exam ' + esc(m.exam) + "; the issuer’s page now lists " + esc(list(m.areas.map(function (a) { return a[0].charAt(0).toLowerCase() + a[0].slice(1) + (a[1] ? " (" + a[1] + ")" : ""); }))) + ".</p>" : "")
       + "</section>";
@@ -301,6 +301,8 @@
     });
     return best;
   }
+  // The scores of a certification's strong pairs (kb/_request_evidence_scores.py). One written by hand in ratings.json wins.
+  function scores(code) { return json(BASE + "evidence/ratings/" + encodeURIComponent(code) + ".json").then(function (j) { return j.pairs || {}; }).catch(function () { return {}; }); }
   // A course no file confirms still has to look like a course's code before the page prints it.
   function codeLike(s) { return /^[a-z][a-z0-9&.\/ -]{1,15}$/i.test(s) && /\d/.test(s) ? s : ""; }
   function load(q) {
@@ -309,8 +311,8 @@
       var c = got[0], ai = got[1], by = ai.by_exhibit || {}, rt = got[2] || { pairs: {} }, sk = got[3] && got[3].skills;
       if (!c) { var no = new Error("not in the Catalog"); no.unknown = true; throw no; }
       var best = strongest(by[c.title], c.at, q.course);
-      return (best ? shard(best.cert.code) : Promise.resolve(null)).then(function (sh) {
-        var pair = best ? sh.pairs.filter(function (p) { return p.id === best.id; })[0] : null;
+      return Promise.all(best ? [shard(best.cert.code), scores(best.cert.code)] : [null, {}]).then(function (two) {
+        var sh = two[0], jev = two[1], pair = best ? sh.pairs.filter(function (p) { return p.id === best.id; })[0] : null;
         if (best && !pair) throw new Error("the comparison is not in its file");
         var course = pair ? sh.courses[pair.course] : { code: codeLike(q.course || "") };
         var key = Object.keys(sk || {}).filter(function (k) { return same(k.split("|")[1], c.title) && same(k.split("|")[0], c.issuer); })[0], pub = (sk && sk[key]) || {};
@@ -319,7 +321,7 @@
               areas: sk ? (pub.s || []).map(function (s) { return [s[0], s[2]]; }) : null,
               as: best && !same(best.cert.title, c.title) ? best.cert.title.replace(/_/g, "/") : "", related: best && best.cert.kind === "related" },
             course: { college: c.college, code: course.code, title: course.title || (o && o.title) || "", units: course.units && course.units.value, description: course.description || "" },
-            card: c, pair: pair, outline: o, ratings: pair ? rt.pairs[pair.id] : null, scale: rt.scale, awards: c.awards, status: c.status, statewide: c.statewide, credit: ai.credit, caveat: ai.caveat, aiPage: ai.page });
+            card: c, pair: pair, outline: o, ratings: pair ? rt.pairs[pair.id] || jev[pair.id] || null : null, scale: rt.scale, awards: c.awards, status: c.status, statewide: c.statewide, credit: ai.credit, caveat: ai.caveat, aiPage: ai.page });
         });
       });
     });

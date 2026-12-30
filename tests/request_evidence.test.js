@@ -57,7 +57,8 @@ function serve(w, opts, asked) {
     if (opts.no && opts.no.test(url)) return Promise.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error("503")) });
     if (/course_outcomes/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve(/Allan%20Hancock/.test(url) && /AJ%20162/.test(url) ? ROWS : []) });
     if (/\.json\.gz$/.test(name)) return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(Buffer.from(JSON.stringify(shard(name.replace(".json.gz", ""))))) });
-    const body = (opts.files || {})[name] || CATALOG_FILES[name];
+    const own = /\/evidence\/ratings\/([a-z0-9]+\.json)$/.exec(new URL(String(url), BASE).pathname), held = own && "library/adopt/evidence/ratings/" + own[1];
+    const body = (opts.files || {})[name] || CATALOG_FILES[name] || (held && fs.existsSync(held) ? json(held) : null);
     return Promise.resolve(body ? { ok: true, json: () => Promise.resolve(body) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
 }
@@ -195,6 +196,21 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ E nor does a course that is no course's code", txt(p.d.querySelector("h1")) === "Credit for Certified Ethical Hacker (CEH)" && !/urgent/.test(txt(p.d.body)) && /with a course at this college/.test(txt(p.body)), txt(p.d.querySelector("h1")));
   p = await open({});
   check("E the bare address points to the Catalog", /This page opens from a request\./.test(txt(p.body)) && p.body.querySelector("a").href === BASE);
+
+  /* H. A pair no one wrote by hand takes the model's scores (kb/_request_evidence_scores.py), and one written by hand keeps its own */
+  {
+    const at = AI.by_exhibit["CompTIA Security+"][0].code, jev = json("library/adopt/evidence/ratings/" + at + ".json").pairs, ask = { credential: "CompTIA Security+", issuer: "CompTIA", college: "", course: "" };
+    const found = shard(at).pairs.find((x) => jev[x.id] && x.domains.length > 3 && !RATED.pairs[x.id] && DATA.colleges.some((c) => c[0] === shard(at).courses[x.course].college));
+    ask.college = shard(at).courses[found.course].college; ask.course = shard(at).courses[found.course].code;
+    p = await open(ask); const got = rowsOf(p.d), says = found && jev[found.id].rows;
+    check("⭐ H a pair the model scored shows a confidence on every row, its own", got.length === found.domains.length && got.every((r) => Number(txt(r.querySelector(".ev-c > b"))) === says[txt(r.querySelector("th"))].score), ask.college + " " + ask.course + ": " + got.length + " of " + found.domains.length);
+    check("⭐ H and the average of them, said to be AI's, with faculty deciding", txt(p.d.querySelector(".ev-meter-h")) === "Overall confidence " + mean(found.domains.map((x) => says[x.name].score)) + " of 100" && /AI rated each row from its quotes\. Faculty decide\./.test(txt(p.d.querySelector(".ev-meter"))), txt(p.d.querySelector(".ev-meter")));
+    check("H no empty reason, and no word about shading where nothing is shaded", !p.d.querySelector(".ev-why") && !/Shaded words/.test(txt(p.body)));
+    p = await open(ask, { no: /evidence\/ratings\// });
+    check("H its scores unread: the quotes stand without a confidence", rowsOf(p.d).length === found.domains.length && !p.d.querySelector(".ev-meter, .ev-c"));
+    p = await open(q("CompTIA SecurityX", "CompTIA"), { files: { "comptia2.json": { pairs: { comptia2_ccc000648528: { rows: {} } } } } });
+    check("⭐ H a pair written by hand keeps its own ratings and reasons", rowsOf(p.d).every((r) => txt(r.querySelector(".ev-why"))) && !!p.d.querySelector(".ev-meter"));
+  }
 
   /* F. The ratings file */
   // One rule: how much of what the course asks for the certification covers. So a row at 100 leaves nothing out, and a row under it names what is.

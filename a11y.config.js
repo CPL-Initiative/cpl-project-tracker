@@ -3654,6 +3654,14 @@ module.exports = {
     title: "A request's evidence (public)",
     seed: (page) => page.waitForSelector("#ev-rows-h", { timeout: 20000 }),
   },
+  // a pair the model scored: a number on every row and no written reason beside it
+  "public-adopt-evidence-scored": {
+    file: "library/adopt/evidence/index.html",
+    query: "?credential=ServSafe%20Food%20Protection%20Manager%20Certification&college=Riverside%20City%20College&course=CUL%2050",
+    title: "A request's evidence (public), scored by the model",
+    widths: [390, 1280],
+    seed: (page) => page.waitForSelector(".ev-meter", { timeout: 20000 }),
+  },
   "public-adopt-evidence-dark": {
     file: "library/adopt/evidence/index.html",
     query: "?credential=CompTIA%20PenTest%2B&issuer=CompTIA&college=Allan%20Hancock%20College&course=AJ%20162",
