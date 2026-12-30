@@ -283,15 +283,16 @@
       relies: "Mapping a program's required courses and pathway, applying CPL credit toward a degree or certificate, attaching program outcomes, and comparing programs across colleges."
     },
     slos: {
-      label: "Unique SLOs", read: "courses",
+      label: "Unique SLOs", readOnly: true, uses: "Courses", read: "courses",
       mission: "Student learning outcomes (SLOs) consolidated to their most basic forms to support course alignment and credit throughout the system",
       canonical: "No. Each college's own statements.",
       source: "College catalogs and course outlines",
-      caption: "One row per course, so a statement can repeat.",
+      about: "Each statement once. Wordings that differ only in capitals, spacing, a list mark or end punctuation are one statement. Counted each night.",
+      caption: "",
       relies: "Comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete."
     },
     course_slos: {
-      label: "SLOs", part: "Local course SLOs",
+      label: "SLOs", part: "Local course SLOs", readOnly: true,
       mission: "Student learning outcomes (SLOs) written by local faculty, collected course by course to support credit for learning gained anywhere",
       canonical: "No. Each college's own statements.",
       source: "College catalogs and course outlines",
@@ -299,15 +300,16 @@
       relies: "Attaching outcome statements to a course, comparing what a course teaches with what a credential covers, the evidence faculty review for CPL, and checking that course outlines are complete."
     },
     plos: {
-      label: "Unique PLOs", read: "programs",
+      label: "Unique PLOs", readOnly: true, uses: "Programs", read: "programs",
       mission: "Program learning outcomes (PLOs) consolidated to their most basic forms to support program alignment and career attainment throughout the system",
       canonical: "No. Each college's own statements.",
       source: "COBI's program records, read from college catalogs",
-      caption: "One row per program, so a statement can repeat.",
+      about: "Each statement once. Wordings that differ only in capitals, spacing, a list mark or end punctuation are one statement. Counted each night.",
+      caption: "",
       relies: "Lining CPL up with a program's outcomes, checking degree and certificate outcomes, and matching credential skills to programs."
     },
     program_plos: {
-      label: "PLOs", part: "Local program PLOs",
+      label: "PLOs", part: "Local program PLOs", readOnly: true,
       mission: "Program learning outcomes (PLOs) written by local faculty, collected program by program to support clear paths from college to career",
       canonical: "No. Each college's own statements.",
       source: "COBI's program records, read from college catalogs",
@@ -2000,12 +2002,98 @@
     if (ctx.query) q += "&or=(course_code.ilike.*" + encodeURIComponent(ctx.query) + "*,course_title.ilike.*" + encodeURIComponent(ctx.query) + "*)";
     return q;
   }
-  function loadSlos(ctx) {
+  /* The two unique lists read outcome_statements: each statement once, the most used first, folded in the database each night
+     (kb/migrations/2026-12-30_s881_outcome_statements.sql). Where the database has no such table yet, they show what they showed
+     before it, one row for each course or program (perRow). */
+  function perRow(tab) { return !!META[tab].uses && !!state.noStatements; }
+  function loadStatements(kind, ctx, before) {
+    if (state.noStatements) return before(ctx);
+    var off = ctx.offset || 0;
+    var q = "outcome_statements?select=statement_key,statement,used_in,colleges,first_names&kind=eq." + kind + "&order=used_in.desc,sort_text.asc,statement_key.asc";
+    if (ctx.query) q += "&statement=ilike.*" + encodeURIComponent(ctx.query) + "*";
+    return restGet(q, { count: !off, range: off + "-" + (off + PAGE - 1) }).then(function (res) {
+      return { total: res.total, done: res.rows.length < PAGE, rows: res.rows.map(function (s) {
+        return { title: s.statement, uid: s.statement_key, code: "", statusRaw: "", kind: kind, n: s.used_in, colleges: s.colleges, first: (s.first_names || []).map(usedName), fields: [] };
+      }) };
+    }, function (e) {
+      if (off || !(e.status === 404 || /outcome_statements.*does not exist|could not find the table/i.test(e.message || ""))) throw e;
+      state.noStatements = true;
+      return before(ctx);
+    });
+  }
+  function usedName(parts) { return parts.filter(Boolean).join(", "); }
+  /* Everything that uses a statement, by name, a page at a time: the table keeps which courses or programs they are, and their own
+     records name them. A statement of a few courses needs no read, for its row came with them all. */
+  var USED_PAGE = 100;
+  function readUsed(row, more) {
+    var u = row.used;
+    if (u && (u.busy || !more)) return;
+    if (!u) u = row.used = { ids: null, at: 0, names: [], gone: 0 };
+    u.busy = true; u.failed = false;
+    var slo = row.kind === "slo";
+    (u.ids ? Promise.resolve() : restGet("outcome_statements?select=used_ids&kind=eq." + row.kind + "&statement_key=eq." + encodeURIComponent(row.uid)).then(function (res) {
+      u.ids = (res.rows[0] || {}).used_ids || [];
+    })).then(function () {
+      var ids = u.ids.slice(u.at, u.at + USED_PAGE);
+      if (!ids.length) return;
+      return restGet(slo ? "course_outcomes?select=id,college,course_code,course_title&kind=eq.slo&id=in.(" + ids.join(",") + ")"
+        : "program_requirement_records?select=college,program_title,award,control_number,plo_flag:checks->plo_handover->>flag&control_number=in.(" +
+          ids.map(function (x) { return encodeURIComponent('"' + String(x[1]).replace(/["\\]/g, "") + '"'); }).join(",") + ")").then(function (res) {
+        var by = {};
+        res.rows.forEach(function (x) { by[slo ? x.id : x.college + "|" + x.control_number] = x; });
+        ids.forEach(function (id) {
+          var x = by[slo ? id : id.join("|")];
+          if (!x) { u.gone += 1; return; }   /* taken out since last night's count */
+          u.names.push({ text: usedName(slo ? [x.course_code, x.course_title, x.college] : [x.program_title, x.award, x.college]), college: x.college, setBy: slo ? "" : setBy(x) });
+        });
+        u.at += ids.length;
+      });
+    }).then(function () { u.busy = false; }, function () { u.busy = false; u.failed = true; }).then(function () {
+      if (state.host && META[state.tab].uses && state.picked[state.tab] === rowKey(state.tab, row)) paint();
+    });
+  }
+  function usedWords(row, n) { var w = row.kind === "slo" ? "course" : "program"; return fmt(n) + " " + w + (n === 1 ? "" : "s"); }
+  function usedBlock(tab, row) {
+    if (row.kind === "plo" || row.n > row.first.length) readUsed(row);   /* a program's record also says who set its list */
+    var u = row.used, whole = !!u && !!u.names.length, names = whole ? u.names : row.first.map(function (t) { return { text: t }; });
+    var box = el("div", { class: "ccol-block", "data-outcome": tab }), left = u && u.ids ? u.ids.length - u.at : 0;
+    box.appendChild(el("div", { class: "ccol-dt", id: "ccol-used-h", tabindex: "-1", text: "Used by" }));
+    box.appendChild(el("p", { class: "ccol-src", text: usedWords(row, row.n) + " at " + fmt(row.colleges) + (row.colleges === 1 ? " college" : " colleges") }));
+    var list = el("ul", { class: "ccol-dd", id: "ccol-used" });
+    names.forEach(function (x, i) {
+      var next = names[i + 1], last = x.setBy && !(next && next.setBy && next.college === x.college);   /* said once, under the last of a department's programs */
+      list.appendChild(el("li", {}, [x.text, last ? el("span", { class: "ccol-src ccol-under", text: x.setBy }) : null]));
+    });
+    box.appendChild(list);
+    if (u && u.failed) box.appendChild(el("p", { class: "ccol-err" }, [el("span", { role: "status", text: "The full list could not be read." }), " ", wordBtn("Try again", function () { readUsed(row, true); paint(); }, { id: "ccol-used-again" })]));
+    else if (u && u.busy) { if (row.n > names.length) box.appendChild(el("p", { class: "ccol-src", role: "status", text: "Reading the rest…" })); }
+    else if (left > 0) box.appendChild(wordBtn("Show more (" + fmt(left) + ")", function () { state.land = "ccol-used-h"; readUsed(row, true); paint(); }, { id: "ccol-used-more" }));
+    if (u && !left && u.gone) box.appendChild(el("p", { class: "ccol-src", text: usedWords(row, u.gone) + " no longer on file." }));
+    return box;
+  }
+  /* The count of a statement's courses or programs: its first names on hover and on focus, all of them in the sidebar on a press. */
+  function countBtn(row) {
+    var b = wordBtn(fmt(row.n), function (e) { e.stopPropagation(); hideTip(); state.land = "ccol-used-h"; pick(row); }, { "aria-label": usedWords(row, row.n), "data-count": row.uid, id: "ccol-n-" + row.uid });
+    function show() {
+      var at = b.getBoundingClientRect(), rest = row.n - row.first.length;
+      state.tip = { label: usedWords(row, row.n), lines: row.first.concat(rest > 0 ? ["and " + fmt(rest) + " more"] : []), x: at.left, y: at.bottom + 6, top: at.top, of: b };
+      b.setAttribute("aria-describedby", "ccol-tip");
+      paintTip();
+    }
+    function hide() { b.removeAttribute("aria-describedby"); hideTip(); }
+    b.addEventListener("mouseenter", show); b.addEventListener("focus", show);
+    b.addEventListener("mouseleave", hide); b.addEventListener("blur", hide);
+    b.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+    return b;
+  }
+  function loadSlos(ctx) { return loadStatements("slo", ctx, loadSloRows); }
+  function loadPlos(ctx) { return loadStatements("plo", ctx, loadPloRows); }
+  function loadSloRows(ctx) {
     var off = ctx.offset || 0;
     var count = !!(ctx.college && ctx.college !== "all" && (!ctx.subject || ctx.subject === "all") && !ctx.query);
     return restGet(outcomeQuery(ctx), { count: count, range: off + "-" + (off + 24) }).then(function (res) {
       var rows = sloRowsFromCourses(res.rows);
-      return { rows: rows, total: res.total, done: res.rows.length < 25 };
+      return { rows: rows, total: res.total, step: 25, done: res.rows.length < 25 };
     });
   }
   function loadCourseSlos(ctx) {
@@ -2027,7 +2115,7 @@
     if (!Array.isArray(list) && rec.record && rec.record.program) list = rec.record.program.outcomes;
     return Array.isArray(list) ? list.filter(function (t) { return esc(t).trim(); }) : [];
   }
-  function loadPlos(ctx) {
+  function loadPloRows(ctx) {
     var off = ctx.offset || 0;
     var q = "program_requirement_records?select=" + PLO_READ + "&order=control_number.asc";
     if (ctx.query) q += "&program_title=ilike.*" + encodeURIComponent(ctx.query) + "*";
@@ -2319,7 +2407,7 @@
   /* The outcome tables are too large to count on each visit, so their cards read the daily live count (priority_items.json). */
   function onFile(key) { var n = ((PRIO.data || {}).on_file || {})[key]; return n == null ? null : n; }
   /* The database counts the courses or programs a list of statements is read from, never the statements, so such a list
-     prints that number only beside the word for it (META.read). */
+     prints that number only beside the word for it (META.read) while it holds a row for each of them (perRow). */
   function tabCount(key) {
     var b = bagFor(key);
     if (b.inList != null) return fmt(b.inList);
@@ -2352,7 +2440,8 @@
     if (!host || !host.querySelectorAll) return;
     LISTS.forEach(function (k) {
       var part = host.querySelector('[data-part="' + k + '"] span');
-      if (part) part.textContent = tabCount(k);
+      if (part && perRow(k)) part.parentNode.textContent = partLabel(k);
+      else if (part) part.textContent = tabCount(k);
       var pill = host.querySelector("#ccol-tab-" + k + " .ccol-pill");
       if (pill) pill.textContent = tabCount(k);
     });
@@ -2411,7 +2500,7 @@
       bag.ready = true;
       bag.error = res.error || "";
       bag.rows = append ? bag.rows.concat(res.rows || []) : (res.rows || []);
-      bag.offset += SERVER[tab] ? (tab === "slos" ? 25 : PAGE) : (res.rows || []).length;
+      bag.offset += SERVER[tab] ? res.step || PAGE : (res.rows || []).length;
       if (res.total != null) bag.total = res.total;
       if (res.inList != null) bag.inList = res.inList;
       else if (!SERVER[tab]) bag.total = bag.rows.length;
@@ -2468,6 +2557,7 @@
         return alphaKey(rowTitle(tab, r));
       }
       if (state.sortCol == null && tab === "held_codes" && a.held !== b.held) return b.held - a.held;   /* the most courses first */
+      if (state.sortCol == null && META[tab].uses && !perRow(tab)) return 0;   /* the database's own order, the most used first */
       if (state.sortCol == null) return alphaKey(rowTitle(tab, a)).localeCompare(alphaKey(rowTitle(tab, b)));
       var primary = val(a).localeCompare(val(b));
       if (primary !== 0) return primary * state.sortDir;
@@ -2517,13 +2607,20 @@
   function paintTip() {
     var old = document.getElementById("ccol-tip");
     if (old) old.parentNode.removeChild(old);
+    if (state.tip && state.tip.of && !state.tip.of.isConnected) state.tip = null;   /* a repaint took its number away */
     if (!state.tip) return;
     var tip = el("div", { id: "ccol-tip", class: "ccol-tip", role: "tooltip" });
     tip.style.left = state.tip.x + "px";
     tip.style.top = state.tip.y + "px";
     tip.appendChild(el("div", { class: "ccol-tip-l", text: state.tip.label }));
-    tip.appendChild(el("div", { text: state.tip.text }));
+    if (state.tip.lines) state.tip.lines.forEach(function (t) { tip.appendChild(el("div", { text: t })); });
+    else tip.appendChild(el("div", { text: state.tip.text }));
     document.body.appendChild(tip);
+    if (!state.tip.lines) return;
+    /* A list of names is long and its column stands at the right, so it is kept inside the window: above its number where it would not fit below. */
+    tip.style.left = "12px";   /* measured at the width it can have, not the width its number leaves it */
+    tip.style.left = Math.max(12, Math.min(state.tip.x, window.innerWidth - tip.offsetWidth - 12)) + "px";
+    if (state.tip.y + tip.offsetHeight > window.innerHeight) tip.style.top = Math.max(12, state.tip.top - tip.offsetHeight - 6) + "px";
   }
 
   /* The light (Sam, 2026-12-26). On the CO blue band it falls from the corner where the title stands: "the light coming down from the
@@ -2854,6 +2951,7 @@
      program lists its own statements, and a unique statement names where it is used. */
   var OUTCOME = { course_slos: "SLOs", program_plos: "PLOs", slos: "Used by", plos: "Used by" };
   function outcomeBlocks(tab, row) {
+    if (row.kind) return [usedBlock(tab, row)];
     var n = row.narrative || {}, own = n.slos || n.plos || [], box = el("div", { class: "ccol-block", "data-outcome": tab });
     box.appendChild(el("div", { class: "ccol-dt" }, [glossaryNode(OUTCOME[tab])]));
     if (row.usedBy) row.usedBy.forEach(function (u) { box.appendChild(el("p", { class: "ccol-dd", text: u })); });
@@ -2929,10 +3027,9 @@
   }
   function hideableCols(tab) {
     var c = [];
-    if (META[tab].readOnly) return c;
+    if (META[tab].readOnly) return OUTCOME[tab] && SUBJECT_COL[tab] ? ["subject"] : c;
     if (SUBJECT_COL[tab]) c.push("subject");
-    if (!OUTCOME[tab]) c.push("proposed");
-    c.push("status");
+    c.push("proposed", "status");
     return c;
   }
 
@@ -4465,11 +4562,12 @@
     panel.appendChild(el("div", { class: "ccol-panel-top" }, [el("h3", { id: "ccol-panel-h", tabindex: "-1", text: partLabel(tab) })]));
     var parts = [cardOf(tab)].concat(Object.keys(INSIDE).filter(function (k) { return INSIDE[k] === cardOf(tab); }));
     if (parts.length > 1) panel.appendChild(el("div", { class: "ccol-parts", role: "group", "aria-label": "Lists in " + META[cardOf(tab)].label }, parts.map(function (k) {
-      var b = el("button", { type: "button", class: "ccol-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, META[k].read ? [partLabel(k)] : [partLabel(k) + " (", el("span", { text: tabCount(k) }), ")"]);
+      var b = el("button", { type: "button", class: "ccol-word", "data-part": k, "aria-pressed": k === tab ? "true" : "false" }, perRow(k) ? [partLabel(k)] : [partLabel(k) + " (", el("span", { text: tabCount(k) }), ")"]);
       b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
       return b;
     })));
     if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(meta.caption)]));
+    if (perRow(tab)) panel.appendChild(el("p", { class: "ccol-cap", text: "One row per " + meta.read.slice(0, -1) + ", so a statement can repeat." }));
     panel.appendChild(forNode(tab));
     if (bag.error || !bag.ready && !bag.loading) {
       panel.appendChild(el("div", { class: "ccol-err" }, [el("span", { role: "status", text: bag.error || "This list has not loaded." }), " ",
@@ -4512,7 +4610,7 @@
       b.addEventListener("click", function () { state.statusFilter = id; state.visible = PAGE; paint(); });
       tools.appendChild(b);
     }
-    if (!meta.readOnly) statusBtn("all", "All", meta.read ? null : bag.total != null ? bag.total : bag.rows.length);
+    if (!meta.readOnly) statusBtn("all", "All", bag.total != null ? bag.total : bag.rows.length);
     if (counts.Curated) statusBtn("Curated", "Curated", counts.Curated);
     if (!meta.readOnly && counts["Not curated"] || state.statusFilter === "Not curated") statusBtn("Not curated", "Not curated", counts["Not curated"]);
     if (QUEUES[tab] && QUEUES[tab].menus) pickMenus(tab, bag).forEach(function (m) { tools.appendChild(m); });
@@ -4583,7 +4681,7 @@
 
     var note = el("div", { class: "ccol-note" });
     var shown = rowsAll.slice(0, state.visible);
-    if (held) note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : meta.read ? ", " + readFrom(tab, bag.total) : bag.total > rowsAll.length ? ", " + fmt(bag.total) + " in all" : "") + "." }));
+    if (held) note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : perRow(tab) ? ", " + readFrom(tab, bag.total) : bag.total > rowsAll.length ? ", " + fmt(bag.total) + " in all" : "") + "." }));
     if (state.sortCol) {
       var clearSort = el("button", { type: "button", class: "ccol-word", text: "Clear sort" });
       clearSort.addEventListener("click", function () { state.sortCol = null; state.sortDir = 1; paint(); });
@@ -4629,13 +4727,15 @@
     var table = el("table", { class: "ccol-table " + (state.wrap ? "ccol-wrap" : "ccol-nowrap") });
     var colg = el("colgroup");
     var showSubject = SUBJECT_COL[tab] && !colHidden(tab, "subject") && !pastOnly(tab);
-    var showProposed = !meta.readOnly && !OUTCOME[tab] && !colHidden(tab, "proposed");
+    var showProposed = !meta.readOnly && !colHidden(tab, "proposed");
     var showStatus = !meta.readOnly && !colHidden(tab, "status");
     function px(w) { return typeof w === "number" ? w + "px" : w; }
     /* The mappers list has four columns: its shares used to add up to 110%, which left its Status none. */
-    var itemDefault = tab === "ppm" ? "34%" : tab === "exhibits" ? (showSubject ? "37%" : "40%") : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
+    var itemDefault = tab === "ppm" ? "34%" : tab === "exhibits" ? (showSubject ? "37%" : "40%") : OUTCOME[tab] ? (meta.uses ? "84%" : "80%") : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
     colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
-    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || (tab === "exhibits" ? "23%" : "18%")) }));
+    if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || (tab === "exhibits" ? "23%" : OUTCOME[tab] ? "20%" : "18%")) }));
+    var showUses = !!meta.uses && !perRow(tab);
+    if (showUses) colg.appendChild(el("col", { style: "width:" + px(state.widths.n || "16%") }));
     if (tab === "ppm") colg.appendChild(el("col", { style: "width:20%" }));
     if (tab === "connections") {
       colg.appendChild(el("col", { style: "width:" + px(state.widths.stands || "20%") }));
@@ -4658,7 +4758,7 @@
       var cell = el("th", { scope: "col", class: cls || "", "aria-sort": state.sortCol !== col ? "none" : (state.sortDir === 1) === !NUMBER_COL[col] ? "ascending" : "descending" });
       var wrapH = el("div", { style: "position:relative;padding-right:12px" });
       wrapH.appendChild(headerBtn(col, label));
-      wrapH.appendChild(grip(col, { sure: "Confidence", stands: "Status", owner: "Owner" }[col] || ""));
+      wrapH.appendChild(grip(col, { sure: "Confidence", stands: "Status", owner: "Owner", n: label }[col] || ""));
       cell.appendChild(wrapH);
       return cell;
     }
@@ -4681,6 +4781,7 @@
     if (tab === "local_codes") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "sure", "Confidence")); hr.appendChild(th("", "n", "Courses")); }
     if (tab === "noncredit_titles") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "at", "Programs")); }
     if (tab === "held_codes") { hr.appendChild(th("", "held", "Courses held")); hr.appendChild(th("", "at", "Colleges")); }
+    if (showUses) hr.appendChild(th("", "n", meta.uses));
     if (showProposed) hr.appendChild(th("", "proposed", pastOnly(tab) ? "Name in use today" : "Proposed title"));
     if (showStatus) hr.appendChild(th("", "status", "Status"));
     thead.appendChild(hr);
@@ -4730,6 +4831,7 @@
         } else linkTd.textContent = "—";
         tr.appendChild(linkTd);
       }
+      if (showUses) tr.appendChild(el("td", { class: "ccol-center" }, [countBtn(r)]));
       if (showProposed) tr.appendChild(el("td", { class: "ccol-left", text: rowProposed(tab, r) || "—" }));
       if (showStatus) tr.appendChild(el("td", { class: "ccol-center", text: rowStatus(tab, r) }));
       return tr;
@@ -4775,7 +4877,7 @@
     LISTS.forEach(function (key) {
       var b = bagFor(key);
       var m = META[key];
-      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (m.read ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : "Not loaded");
+      var count = b.inList != null ? fmt(b.inList) : b.total != null ? (perRow(key) ? readFrom(key, b.total) : fmt(b.total)) : onFile(key) != null ? fmt(onFile(key)) : (b.ready ? fmt(b.rows.length) : "Not loaded");
       var tr = el("tr");
       tr.appendChild(el("th", { scope: "row", text: m.label }));
       tr.appendChild(el("td", { text: count }));
@@ -5496,9 +5598,9 @@
     if (pastName(tab, selected)) addItem("Name in use today", selected.now ? "" : "None", !selected.now ? null : el("p", { class: "ccol-dd" }, [wordBtn(selected.now, function () {
       openRow("exhibits", function (x) { return !x.record && !x.pending && x.title === selected.now; });
     })]));
-    else if (!meta.readOnly && !OUTCOME[tab] && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
+    else if (!meta.readOnly && rowProposed(tab, selected)) addItem("Proposed title", rowProposed(tab, selected));
     // Sam, 2026-12-19: Subjects shows no Detail line; Status says all a reader needs.
-    if (tab !== "subjects" && !OUTCOME[tab] && !meta.readOnly && !pastName(tab, selected)) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
+    if (tab !== "subjects" && !meta.readOnly && !pastName(tab, selected)) addItem("Detail", state.curated[rowKey(tab, selected)] ? "Curated in this session" : cleanDetail(selected.statusRaw));
     if (selected.entryUrl && meta.codeLabel) {
       var a = el("a", { href: selected.entryUrl, target: "_blank", rel: "noopener noreferrer", text: entryLabel(selected.entryUrl) });
       a.setAttribute("aria-label", entryLabel(selected.entryUrl) + ", opens in a new tab");
@@ -5514,7 +5616,7 @@
     if (selected.secondary && tab !== "exhibits") addItem("Secondary subjects", selected.secondary);
     if (tab === "credentials" && selected.taught) addItem("Learning partners", "", taughtBlock(selected.taught));
     if (selected.ase) addItem("Credit by college", "", aseBlock(selected));
-    else if (!meta.readOnly && !selected.pending && !selected.partner && tab !== "exhibits") narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
+    else if ((!meta.readOnly || OUTCOME[tab]) && !selected.pending && !selected.partner && tab !== "exhibits") narrativeBlocks(selected).forEach(function (n) { body2.appendChild(n); });
     if (!selected.usedBy) (selected.fields || []).forEach(function (f) {   // Used by says them already
       if (f.label === "Reviewed by" || /email/i.test(f.label)) return;
       addItem(f.label, f.value);
@@ -5554,7 +5656,7 @@
     /* The same for every row of the list, so it folds away under the row's own facts. */
     into = el("details", { class: "ccol-about" }, [el("summary", { text: "About this list" })]);
     body2.appendChild(into);
-    if (meta.about) addItem("Contents", meta.about);
+    if (meta.about && !perRow(tab)) addItem("Contents", meta.about);
     into.appendChild(goalNode(tab));
     addItem("Official list", selected.partner ? "No. Learning partner programs are matched to this name; no catalog entry has it." : meta.canonical);
     addItem("Source", selected.partner ? META.offerings.source : selected.ase ? "COBI's credential reference" :

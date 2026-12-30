@@ -1503,13 +1503,19 @@ async function seedCommonsOutcomes(page, theme, tab) {
   const plo = (n, title, said) => ({ college: "Example College", program_title: title, award: "A.S. Degree", control_number: n, plos: said, record: { program: { outcomes: said } } });
   const rows = { course_outcomes: [slo(1, "WELD 100", "Welding Fundamentals", ["Identify the parts of a welding circuit.", "Lay a flat bead to a stated standard."]), slo(2, "ENGL C1000", "Academic Reading and Writing", ["Support a claim with evidence from a text."])],
     program_requirement_records: [plo("00001", "Welding Technology", ["Read a shop drawing and build the part it shows.", "Work safely in a shop."]), Object.assign(plo("00002", "Automotive Technology", ["Find and repair a fault in a brake system."]), { plo_flag: "outcomes_set_by_the_department" })] };
-  await page.route(/supabase\.co\/rest\/v1\/(course_outcomes|program_requirement_records)/, (r) => { const L = rows[/v1\/(\w+)/.exec(r.request().url())[1]], from = Number(/offset=(\d+)/.exec(r.request().url())?.[1] || (/^(\d+)-/.exec(r.request().headers().range || "") || [])[1] || 0);
+  // The unique lists' table, a statement of many courses first: its count's names and "Show more" both draw. A read of one statement's ids answers with them.
+  const many = Array.from({ length: 130 }, (_, i) => slo(i + 1, "WELD " + (100 + i), "Welding Fundamentals", [])), first = (x) => (x.course_code ? [x.course_code, x.course_title, x.college] : [x.program_title, x.award, x.college]);
+  const once = (kind, key, statement, L) => ({ kind, statement_key: key, statement, used_in: L.length, colleges: 1, first_names: L.slice(0, 8).map(first), used_ids: L.map((x) => (x.id ? x.id : [x.college, x.control_number])) });
+  rows.outcome_statements = tab === "plos" ? [once("plo", "p1", "Work safely in a shop.", rows.program_requirement_records), once("plo", "p2", "Find and repair a fault in a brake system.", rows.program_requirement_records.slice(1))]
+    : [once("slo", "s1", "Identify the parts of a welding circuit.", many), once("slo", "s2", "Support a claim with evidence from a text, and answer the strongest reading of the other side.", rows.course_outcomes.slice(1))];
+  await page.route(/supabase\.co\/rest\/v1\/(course_outcomes|program_requirement_records|outcome_statements)/, (r) => { const named = /[?&]id=in\.\(([^)]*)/.exec(decodeURIComponent(r.request().url())), L = named ? many.filter((x) => named[1].split(",").includes(String(x.id))) : rows[/v1\/(\w+)/.exec(r.request().url())[1]], from = Number(/offset=(\d+)/.exec(r.request().url())?.[1] || (/^(\d+)-/.exec(r.request().headers().range || "") || [])[1] || 0);
     const out = from ? [] : L; return r.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*", "access-control-expose-headers": "content-range", "content-range": (out.length ? "0-" + (out.length - 1) : "*") + "/" + L.length }, body: JSON.stringify(out) }); });
   await seedCommonsLists(page, theme);
   await page.evaluate((t) => { location.hash = "commons/lists/" + t; }, tab);
   await page.waitForFunction((t) => { const c = document.querySelector('#commons-root [data-part][aria-pressed="true"], #commons-root [data-part][aria-selected="true"], #commons-root [data-part].is-on'); return !!c && !!document.querySelector("#commons-root .ccol-table tbody tr td") && location.hash.indexOf(t) > 0; }, tab, { timeout: 60000 });
   await page.evaluate(() => { const r = document.querySelector("#commons-root .ccol-table tbody tr"); if (r) r.click(); });
   await page.waitForTimeout(900);
+  if (tab === "slos" || tab === "plos") await page.evaluate(() => { const b = document.querySelector("#commons-root [data-count]"); if (b) b.focus({ preventScroll: true }); });   // the names on focus
 }
 
 // The canonical lists' own tools (Sam, 2026-12-24): every list's key numbers open and one list hidden, then the AI Assist
@@ -4644,6 +4650,22 @@ module.exports = {
     routes: [{ hash: "commons/lists/slos", name: "lists-unique-slos" }],
     widths: [390, 1440],
     seed: (page) => seedCommonsOutcomes(page, "light", "slos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-unique-slos-dark": {
+    file: "index.html",
+    title: "College Collections: the SLO card, by statement, dark",
+    routes: [{ hash: "commons/lists/slos", name: "lists-unique-slos-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "dark", "slos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-lists-unique-plos": {
+    file: "index.html",
+    title: "College Collections: the PLO card, by statement",
+    routes: [{ hash: "commons/lists/plos", name: "lists-unique-plos" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsOutcomes(page, "light", "plos"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-lists-plos-dark": {
