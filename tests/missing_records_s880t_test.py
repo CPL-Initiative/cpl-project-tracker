@@ -8,10 +8,10 @@ kb/reference/programs/catalog_check_round_s880t_2026-12-30.json (tests/catalog_c
 and the batch). tests/fixtures/missing_records_s880t_pages.json holds the lines each record was read from.
 
 This file holds one reader a college (READERS). WHAT GOES RED HERE:
-  1. tests/missing_records_common.py, whose run() reads each record's lines again with them
+  1. tests/missing_records_common.py, whose run() reads each record's lines again with them. It runs twice: MiraCosta's 15183, which
+     the loader's own rule left out at first, was filed after the round (hand_filed_20261230_held_3.json) and has lines of its own
   2. a Sequoias degree whose open electives are not the page's
-  3. MiraCosta's 15183, kept beside the batch, where its record and its page disagree, or once the loader takes it
-  4. Foothill's 06103, an older record read again (kb/_program_records_read_again.py, batch reread_20261230_area_choice): where
+  3. Foothill's 06103, an older record read again (kb/_program_records_read_again.py, batch reread_20261230_area_choice): where
      its record and its page disagree, a list is required in full again, or its re-read line posts anything else
 
 Offline, no network. tests/catalog_check_round_test.py runs this file (tests/every_test_runs_test.py UNRUN).
@@ -29,7 +29,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb"))
-import _program_confidence_bar as B  # noqa: E402
 import _program_records_read_again as RA  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
@@ -39,6 +38,7 @@ ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880t_2
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880t_pages.json")
 BATCH = HF.MISSING_18
 SIZE = {"courses": 253, "outcomes": 66, "careers": 62}        # what the records hold, all together
+LATER = {"courses": 17, "outcomes": 1, "careers": 0}          # what the record filed after the round holds
 CODE = r"[A-Z]{2,4} (?:C\d{4}|\d{3}[A-Z]{0,2})"
 
 
@@ -238,22 +238,6 @@ def open_electives():
     return verdict(held == printed and sorted(x for x in printed.values() if x) == [1, 3, 8], "the open electives of each Sequoias record are its page's: %r" % held)
 
 
-def aside():
-    """MiraCosta's 15183, read from the same catalog and kept beside the batch: the state lists one course for it, which its page
-    does not print, so the loader takes the page for another program's. The record says what the page says, a changed copy
-    does not, and the rule still refuses it. Once it no longer does, the record is filed and this check goes."""
-    college = os.path.join("kb", "program_requirements_college", "miracosta")
-    filed, page = read(os.path.join(college, "held_for_person", "15183.json")), read(PAGES)["aside"]["15183"]
-    wrong, missed = differs(filed, page, miracosta), spoiled(filed, page, miracosta)
-    entries = read(os.path.join(college, "sources.json"))
-    src = next(e for e in entries if str(e["control_number"]) == "15183")
-    why = B.refusal(filed, src, B.url_holders(entries)) or ""
-    same = B.exact_label(filed["title"], filed["record"]["program"]["section_heading"], filed["award"])
-    return max(verdict(not wrong, "15183 stands beside the batch, and its page and its record read the same, list by list: %r" % wrong[:3]),
-               verdict(not missed, "red on each of the changes to it: %r" % missed),
-               verdict("places none of the listed courses" in why and same, "the loader takes its page for another program's, though the heading is its own title: %s" % why))
-
-
 def spoiled(filed, page, reader):
     """The changes of SPOILS that leave the record and its page agreeing: none, where the check can see."""
     missed = []
@@ -295,4 +279,4 @@ def mended():
 
 
 if __name__ == "__main__":
-    sys.exit(max(run(ROUND, BATCH, PAGES, READERS, SIZE), open_electives(), aside(), mended()))
+    sys.exit(max(run(ROUND, BATCH, PAGES, READERS, SIZE), run(ROUND, HF.HELD_3, PAGES, {"miracosta": miracosta}, LATER, "aside"), open_electives(), mended()))
