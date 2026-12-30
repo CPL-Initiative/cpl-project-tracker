@@ -52,6 +52,21 @@ except ValueError:
 check(raised, "a refusal outside HARD_RULES is a programming error, never a new rule")
 check(B.refusal(PN, dict(SRC, source={"url": "https://c.edu/z", "label": {"award": 0, "title": 0.5}})) is None,
       "a label or heading that misses the title is a bar and a flag, never a refusal")
+# A page several programs share: a record under its own program's heading is that program's (MiraCosta 15183, 22006; S880)
+CERT = "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units"
+
+
+def shared(heading, courses=("X 1",)):
+    return B.refusal(dict(PN, title="Alpha", award=CERT, record={"program": {"section_heading": heading}, "blocks": [
+        {"courses": [{"code": c} for c in courses]}]}), SRC, HOLD)
+
+
+check(shared("Alpha") is None and shared("Alpha - Certificate of Achievement") is None,
+      "a record whose own heading is the program's title is not held to a page it shares")
+check(shared("Certificate of Achievement Alpha") is None, "an award printed ahead of the title leaves the title whole")
+check(all("held_by_other_program" in (shared(*a) or "") for a in (
+          ("Beta",), ("Alpha Beta",), ("Certificate of Achievement Beta",), (None,), ("Alpha", ()))),
+      "another title, no heading, or a record with no course stays held")
 
 # 2. every skip in the college load maps to a hard rule
 src = open("kb/_program_requirements_college.py", encoding="utf-8").read()
