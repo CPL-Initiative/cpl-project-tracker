@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 779 (Dec 30, 12:01Z)
+
+- **Facts for the plan (task 67; scripts `docs/session_881_files/missing_courses_*.py`):**
+  - **The 1,604 off every card are off by rule:** `STOP_PATTERNS` in `kb/_seed_coci_minted_mids.py` (internship, practicum, independent study, apprenticeship …) names 1,530; 74 are not named by it (five or more ENGL C1000E rows, Oxnard 8, Los Angeles Trade-Technical 7).
+  - **The 1,540 not in our list:** 62 are such titles too; 306 carry a common number with a card; 321 have the same code and title at another college, on one card; 112 the same subject code and title, one card; 143 the same title alone, one card; 31 on several cards; 565 none like it (five Cañada DANC 14xx codes look like a common number and are not).
+  - **Self-recall of the rules** on the courses we hold (each hidden, then placed): code and title right 98.0% on M-IDs, 92.9% on official numbers; subject and title 98.0 and 92.9; title alone 98.0 and 95.9. The M-ID side is not independent (cards were joined on titles in June); the official side is.
+- Plan branch: `claude/missing-courses-plan-s880` in worktree `paths` (nothing written there yet). Check-in 12:55Z (`trig_01V933SiqUpjDjXTcUhCnNSA`).
+
 ## NEWEST STATE, 778 (Dec 30, 11:58Z)
 
 - **Checkpoint 20 is mended and committed again (`1a4e9f62be`, worktree `links`, not pushed when this was written);** job of `$S/ship_cp20.sh` runs its 58 tests, pushes, opens the pull request and marks it ready (low risk: it merges by itself). Every document now says 1,540, with the split of block 777 and the cause in two parts. The `cpl_memory` row with the wrong count is superseded by `f-1540-courses-programs-name-our-list-lacks-s880`.
