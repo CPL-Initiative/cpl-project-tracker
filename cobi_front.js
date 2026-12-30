@@ -171,7 +171,7 @@
        bars the sky keeps the deeper blue it has higher up, so that both stand out on it */
     F + ".cfr-how{position:relative;z-index:3;top:-26px;display:flex;justify-content:flex-end;gap:0 34px;padding:0 var(--cfr-edge);pointer-events:none}html.cfr-on .cfr-how>div{display:flex;gap:0 18px}html.cfr-on .cfr-how[hidden]," + IN + ".cfr-how{display:none}",
     H + " .cfr-how .cfr-w{color:var(--front-soft);pointer-events:auto}" + H + " .cfr-how .cfr-w[aria-pressed=true]{color:var(--on-seal-blue);font-weight:600}html.cfr-on .cfr-how .cfr-w::after{content:attr(data-word);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}",
-    F + ".cfr-veil::before," + F + ".cfr-veil::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .7s;background:linear-gradient(180deg,transparent 32%,var(--front-sky-2) 66%)}" + F + ".cfr-veil::after{background:linear-gradient(180deg,transparent 18%,var(--front-sky-0) 52%,var(--front-sky-1))}html.cfr-on[data-cfr-look~=names] .cfr-veil::before,html.cfr-on[data-cfr-look~=bars] .cfr-veil::after{opacity:1}",
+    F + ".cfr-veil::before," + F + ".cfr-veil::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .7s;background:linear-gradient(180deg,transparent 14%,var(--front-sky-1) 26%,var(--front-sky-2))}" + F + ".cfr-veil::after{background:linear-gradient(180deg,transparent 18%,var(--front-sky-0) 52%,var(--front-sky-1))}html.cfr-on[data-cfr-look~=names] .cfr-veil::before,html.cfr-on[data-cfr-look~=bars] .cfr-veil::after{opacity:1}",
     F + ".cfr-name{position:absolute;left:0;top:0;margin:0;color:var(--front-faint);font-size:var(--cfr-name);line-height:1.05;writing-mode:vertical-rl;white-space:nowrap;pointer-events:none;transition:opacity .25s}",
     F + ".cfr-measures{position:sticky;left:0;width:0;height:0}html.cfr-on .cfr-measure{position:absolute;left:var(--cfr-edge);margin:0;font-size:.875rem;line-height:18px;font-weight:600;white-space:nowrap;pointer-events:none}" + ["s", "a", "t"].map(function (k) { return "html.cfr-on[data-cfr-ridge=" + k + "] .cfr-measure-" + k + "{color:var(--front-sun)}"; }).join(""),
     F + ".cfr-range stop{transition:stop-color .7s}" + ["near", "mid", "far"].map(function (r, i) { return "html.cfr-on .cfr-ridge-" + "sat"[i] + "{--cfr-mark:var(--front-mark-" + r + ")}html.cfr-on[data-cfr-look~=bars] #cfr-m" + (i + 1) + " stop{stop-color:var(--front-mark-" + r + ")!important}"; }).join(""),
@@ -180,7 +180,7 @@
     "@keyframes cfr-comes{from{opacity:0}}html.cfr-on .cfr-tags>.cfr-comes{animation:cfr-comes .45s .25s backwards}html.cfr-on .cfr-tags>.cfr-goes{opacity:0;transition:opacity .25s}html.cfr-on[data-cfr-look] .cfr-rise{transform:none;transition-duration:.7s}",
     /* bars with their names under them need the height, and a narrow window swipes */
     "html.cfr-on[data-cfr-look='bars names'] .header{min-height:700px}" + F + ".cfr-swipes{overflow-x:scroll;overflow-y:hidden;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:" + mix("--on-seal-blue", 45) + " transparent}",
-    "@media(max-width:900px){" + F + ".cfr-how{top:4px;justify-content:flex-start;gap:0 28px}}",
+    "@media(max-width:900px){" + F + ".cfr-how{top:4px;justify-content:flex-start;gap:0 28px}" + F + ".cfr-veil::before{background:linear-gradient(180deg,transparent 34%,var(--front-sky-1) 46%,var(--front-sky-2))}}",
     "@media(prefers-reduced-motion:reduce){" + F + ".cfr-veil::before," + F + ".cfr-veil::after," + F + ".cfr-range *{transition:none!important;animation:none!important}}@media print{" + F + ".cfr-how{display:none!important}}",
     /* a view that is open: a short band, with the range still along its foot */
     IN + ".header{height:auto;min-height:216px;padding-bottom:66px}" + IN + ".cfr-lead," + IN + ".cfr-tag," + IN + ".cfr-tip," + IN + ".cfr-home{display:none}",
@@ -664,7 +664,7 @@
      twelve. Where the window has less room, the range is wider than the window and swipes sideways inside its own box. */
   function layout() {
     var wide = range.clientWidth, n = colleges.length, today = home(), small = wide < 900, bars = today && look.bars, names = today && look.names, on = [bars && "bars", names && "names"].filter(Boolean).join(" ");
-    var swipes = (bars || names) && small || names && wide * 0.976 / n < 10.4, W = swipes ? Math.max(wide, Math.ceil(12 * n / 0.976)) : wide;
+    var swipes = (bars || names) && small || names && wide * 0.976 / n < 10.5, W = swipes ? Math.max(wide, Math.ceil(12 * n / 0.976)) : wide;
     range.classList.toggle("cfr-swipes", swipes);
     if (on) root.setAttribute("data-cfr-look", on); else root.removeAttribute("data-cfr-look");
     var H = range.clientHeight, order = colleges.map(function (c, i) { return i; });
@@ -731,7 +731,7 @@
     /* the colors stay in place from one drawing to the next, so they can turn into each other */
     if (!$("defs", range)) $("svg", range).innerHTML = "<defs>" + [["near", 1, 0.42], ["mid", 0.82, 0.46], ["far", 0.82, 0.55]].map(function (r, i) { return shade("cfr-m" + (i + 1), "--front-" + r[0], "--front-" + r[0] + "-foot", r[1], 1, 1) + shade("cfr-l" + (i + 1), "--front-lit", "--front-lit", 1, r[2], 0); }).join("") + '</defs><g class="cfr-rise"></g>';
     $(".cfr-rise", range).innerHTML = L.all.slice().reverse().map(function (l) { return l.svg(); }).join("") + '<path class="cfr-pick"/>';
-    paths = L.all.map(function (l) { return { order: l.order, all: $$(".cfr-ridge-" + l.k + '>[fill^="url(#cfr-m"]', range), ground: $(".cfr-ridge-" + l.k + ">rect", range) }; });
+    paths = L.all.map(function (l) { return { order: l.order, all: $$(".cfr-ridge-" + l.k + '>path[fill^="url(#cfr-m"]', range), ground: $(".cfr-ridge-" + l.k + ">rect", range) }; });
   }
   function drawNames() { $(".cfr-tags", range).innerHTML = tags() + '<div class="cfr-tip" hidden></div>'; }
   function tags() {
