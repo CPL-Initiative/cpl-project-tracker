@@ -3297,13 +3297,14 @@
      "confidence": 70,
      "public": false,
      "flags": [
+      "units_dont_add_up",
       "close_match_verify"
      ],
      "why_below_80": "the page prints the title of the whole program, and this program is one of its areas",
      "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
      "outcomes": 7,
      "replaces_failed_read": false,
-     "sha256": "a968e2a8b501dc420d178906e4330e9dd1dad0b17eac8e0c04cb6b281f9687e4"
+     "sha256": "fc37b8142450de6deffa3a3f78473ead6b7aca96a8905359ad85861f84f0dc50"
     },
     {
      "control_number": "08757",
@@ -3586,6 +3587,7 @@
      "confidence": 60,
      "public": false,
      "flags": [
+      "units_dont_add_up",
       "no_state_course_list",
       "course_added",
       "close_match_verify"
@@ -3594,7 +3596,7 @@
      "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
      "outcomes": 7,
      "replaces_failed_read": false,
-     "sha256": "a6e77afbdc4e3438a698fd6b556f1e758da479356b0e21aa3e485489dcbb088d"
+     "sha256": "e3899ba91d1587a9363b10f16a1ff2c39c598dda118fe485b3eca2015bb42141"
     },
     {
      "control_number": "21390",
@@ -3603,6 +3605,7 @@
      "confidence": 50,
      "public": false,
      "flags": [
+      "units_dont_add_up",
       "no_state_course_list",
       "course_added",
       "close_match_verify"
@@ -3611,7 +3614,7 @@
      "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
      "outcomes": 7,
      "replaces_failed_read": false,
-     "sha256": "ead4f86970b8bd8e391ef806e2bc7226972ee28e308d215de39fe8af465dbe66"
+     "sha256": "ff33645d883b036770e048a72a32f79128f11de95665b446acb5c2f0c77796eb"
     },
     {
      "control_number": "21396",
@@ -3652,13 +3655,14 @@
      "confidence": 70,
      "public": false,
      "flags": [
+      "units_dont_add_up",
       "close_match_verify"
      ],
      "why_below_80": "the page prints the title of the whole program, and this program is one of its areas",
      "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
      "outcomes": 7,
      "replaces_failed_read": false,
-     "sha256": "8cfe6ddb85cbf576d7ad52d1bfd23c002a29522e50b1bc18f03fd7075bbbdf18"
+     "sha256": "333a9ef21e35f85199b637e4cd79641801734194e15007d7c5cfe122266427d9"
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Grossmont College\" -f only=04984,04992,04993,05000,05004,05011,08757,08767,08776,08783,13726,14284,17478,19821,19823,21360,21367,21368,21377,21378,21379,21382,21384,21389,21390,21396,42576,43515"

@@ -239,6 +239,7 @@
   "match_why": "one title contains the other (Cardiovascular Technology: Invasive vs Cardiovascular Technology)",
   "machine_bar": 20,
   "flags": [
+   "units_dont_add_up",
    "close_match_verify"
   ],
   "parser_issues": [],
