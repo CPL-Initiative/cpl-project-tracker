@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 833 (Dec 30, 14:57Z): ONE OF FOUR REPORTS IS IN
+
+- **Low records, reported and ready: #5868** (head `3a3a8b0844`, high risk, its Ready line goes out by job). 17 of the 22 rise: El Camino 15492 (78), 19860, 39004 (100); Fresno City 30874, Pasadena 42196, Reedley 43050 (100); Santa Barbara 35508 (75), 36839 (100); San Joaquin Delta 10257, 32820 (80); Victor Valley 35957, 17586 (80); San José City 40875 (100), 42654 (88), 44384 (89); Los Angeles Mission 41447 (80); MiraCosta 22006 (76). Five stay at 9 or 10: Allan Hancock 43479 (another program's courses), Cabrillo 06362 (the page is 46464's), Fresno City 41110 (credit courses, the state lists the noncredit twins), Modesto 06678 (the record stops early, needs a full read), San Diego Continuing Education 40532 (the page misprints two codes). None of the 69 wrong-page records rises. Two read by hand here (El Camino 19860, San José 44384): right.
+- **After #5868's merge:** no reread (each would return *kept*); `python3 kb/_build_roep_display.py`, its page file in a small pull request, the display step, then a live look at El Camino 19860's bar on its page and in the list. If the list still shows 10, the row's `checks` need the reread with `force=`.
+- **Its open points:** nine more renumbered courses would find their common course if the display passed the pair's control number to `Identity.ids`; `assess()` reads `inv["invented"]`, a key no score has.
+- **#5870 is green and with COBIx** (Ready line 14:56:11Z). **#5871 is round 22's draft** (head `554115212b`). Vault 1140 is merged (14:55Z). Eight `cpl_memory` rows are in.
+
 ## NEWEST STATE, 832 (Dec 30, 14:54Z): THE CLOSING, WHERE IT STANDS
 
 - **Vault:** branch `claude/keen-pascal-owk8cq-close` (worktree `vaultnote`) is pushed: the session note closed, two rulings added to the shared page (15.8 KB). No pull request yet: open it, read its comments once, merge it by the vault's rule.
