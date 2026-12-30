@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 714 (Dec 30, 05:27Z)
+
+- **#5838 is cleared by COBIx** (05:27Z: *Verdict: No blockers on ed87c7c4afe6c366f8a30a224dce1c028c8db78a*); its tests are green, so it merges at the next sweep. **Then at once the `.apply` pull request:** a branch off `main` (`claude/apply-program-search-s880`, worktree `synth`), `kb/migrations/.apply` with its two lines (`file=kb/migrations/2026-12-29_s880_program_search_indexes.sql`, `name=s880_program_search_indexes`), rehearsed with `python3 scripts/supabase_migrate.py --trigger <file> --dry`; ready, COBIx, merge; the run is `supabase-migrate.yml`; then the read under `after_the_apply` in its receipt, a live timing (2,260 ms a call before), one question to Sierra, one line to Sam. COBIx's side note: the forward file sets no `lock_timeout` (the build of four small indexes takes about a second; left as it is).
+- The next check-in stands at 06:24Z (`trig_01WdY3kkJ6r4S8icxMYYYGHW`).
+
 ## NEWEST STATE, 713 (Dec 30, 05:26Z)
 
 - **Round 16 is done:** the display run 52685657553 wrote 20 of 20, errors 0. **One recount asked for at 05:23:10Z** (`harvest-gap-census.yml` by hand); when it has passed: one line to Sam with the new counts.
