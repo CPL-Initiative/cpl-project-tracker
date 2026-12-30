@@ -3617,5 +3617,6 @@
   {"id": 200876, "college": "Allan Hancock College", "course_code": "SEWN 7207", "source_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8786?entityType=Course&reportId=503", "kind": "objective", "read_run": 52529864175, "places": [0], "lines": [4], "lead": 4, "from": "342bf09d45eb5fa3287756c9af7032ff", "to": "933f316a4b3424b890e0f16107575a54", "shape": ["list", "list"]},
   {"id": 200878, "college": "Allan Hancock College", "course_code": "WKPR 7198", "source_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8749?entityType=Course&reportId=503", "kind": "objective", "read_run": 52529864175, "places": [0], "lines": [4], "lead": 4, "from": "91ec43695168c39a6d89f566b8c53b32", "to": "a7a15229b55d5ba2b4c2c2e4290512a0", "shape": ["list", "list"]},
   {"id": 200880, "college": "Allan Hancock College", "course_code": "WKPR 7199", "source_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8734?entityType=Course&reportId=503", "kind": "objective", "read_run": 52529864175, "places": [0], "lines": [4], "lead": 4, "from": "bf83c6f30173dbdceb4e39c39b7f6e44", "to": "d91d456f72a2b552ea12778e750861cb", "shape": ["list", "list"]}
- ]
+ ],
+ "applied": {"at": "2026-12-30, supabase-migrate.yml run 52864650359, after #5907 merged", "done_when": {"form_word_lines": 0}, "lists_on_file": 165837, "empty_lists": 0}
 }
