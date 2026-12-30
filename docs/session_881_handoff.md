@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 676 (Dec 30, 02:38Z)
+
+- **#5831 is open and ready** (`5afe438410`, low-risk): the live proofs on the two receipts of tonight. Numbers beside it: 5828 github-actions[bot] Failing: Commons data on main open / 5829 cobi-cto Sam's rulings: Dec 29 chat rulings filed (2 rows) open / 5830 cobi-cto COBIx sources for the Dec 29 brief open.
+- Golden West 18419's load is run 52664348571; round 15's four follow by themselves (`tasks/bxiy08ui5.output`).
+
 ## NEWEST STATE, 675 (Dec 30, 02:37Z)
 
 - **All 25 rereads are done; 47 of 47 live rows carry the new read** (02:37:29Z): 21 mended, 26 emptied less Golden West 18419, which had no row. The before-values stand on each college's receipt `kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json`.
