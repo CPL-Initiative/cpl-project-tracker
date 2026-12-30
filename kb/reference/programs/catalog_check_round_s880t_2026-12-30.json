@@ -1,0 +1,3050 @@
+{
+ "round": "catalog-check-s880t-2026-12-30",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of MiraCosta College (10), Feather River College (10), East Los Angeles College (10), Crafton Hills College (10) and College of the Sequoias (10) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed. The loader leaves MiraCosta's 15183 and MiraCosta's 22006 out: held or kept names its file, its rule and the tracked row.",
+  "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads). Or one of the one Sam's ruling of 2026-12-16 keeps as a probable rename, in the count until a person checks it.",
+  "none": "Printed under its own title, or named by the college's own gap file, which counts it (counted_by)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "MiraCosta College prints four of its ten programs, two titles as a certificate and as a degree. Two of them get a record here, one keeps the file an earlier read made, and one waits because of the loader's own rule. One is printed as a lower certificate, two are retired for Cal-GETC, and three are not named. Feather River College prints six of its ten programs, four under the state's own titles and two under close ones. Three older degrees, Social Science and two areas of Equine Studies, are not named, nor is English as a Second Language. East Los Angeles College prints none of its ten programs. For seven it prints other programs of the same field, each with its own number and record. One was a noncredit certificate built on a course the catalog does not print, and two are retired for Cal-GETC. Crafton Hills College prints none of its ten programs. Seven are older A.A. and A.S. degrees in fields where the catalog now prints other degrees, most of them for transfer, each with its own number and record; one is a programming degree it does not name; and two are retired for Cal-GETC. College of the Sequoias prints seven of its ten programs, each on a page of its own, and each gets a record here: five A.S. degrees under their exact titles and two design certificates under new ones. Three are not named, two in Administration of Justice and one in agriculture.",
+ "colleges": {
+  "MiraCosta College": {
+   "slug": "miracosta",
+   "programs": 10,
+   "catalog": "https://catalog.miracosta.edu/",
+   "index_read": "the 2026-2027 online catalog: its list of 171 credit programs (Degree & Certificate Programs), its list of 16 noncredit programs, its addendum of August 26 and September 4, 2026 with the two pages it changes, and the pages of the fields these programs belong to: Child Development, Computer Studies & Information Technology, Kinesiology, Liberal Arts, Horticulture, Education, Learning Skills, and the college's noncredit courses"
+  },
+  "Feather River College": {
+   "slug": "feather_river",
+   "programs": 10,
+   "catalog": "https://frc.curriqunet.com/Catalog/",
+   "index_read": "the 2026-2027 online catalog: its list of 84 programs, its list of 47 course subjects, the entries of the six programs it prints and of six of their neighbors, and its downloads page, whose PDF is a copy of these entries. No addendum is named there"
+  },
+  "East Los Angeles College": {
+   "slug": "east_los_angeles",
+   "programs": 10,
+   "catalog": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 521 pages: its contents (PDF pp.6-12), its table of state-approved programs (PDF pp.18-27, 282 rows) and its text. The reader printed 477 of the pages and left out the ones that list staff. The college's catalog page links supplements to ten earlier catalogs and none to this one"
+  },
+  "Crafton Hills College": {
+   "slug": "crafton_hills",
+   "programs": 10,
+   "catalog": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
+   "index_read": "the 2026-2027 online catalog: its site map, which names 95 program pages under Credit Programs, its list of 11 noncredit certificates, its page of amended items, which prints none, and the pages of Biology, Computer Information Systems, Communication Studies, Mathematics, Anthropology, Political Science, Sociology, Multidisciplinary Studies and Cal-GETC"
+  },
+  "College of the Sequoias": {
+   "slug": "college_of_the_sequoias",
+   "programs": 10,
+   "catalog": "https://catalog.cos.edu/",
+   "index_read": "the 2026-2027 online catalog: its List of Associate Degrees and Certificates (161 rows), its site map, its Spring 2027 Addendum, which changes four courses and no program of this list, and the pages of the areas these programs belong to: Administration of Justice, Industrial Maintenance, Culinary & Nutrition, Electrician Training, Paramedic, Equipment Technician, Graphic Design, Agriculture, Agricultural Business Management and Animal Science"
+  }
+ },
+ "reads": [
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/sitemap.xml",
+   "sha256": "fae4886b67a82a32",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/",
+   "sha256": "c4bcb5c12a3eed08",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/",
+   "sha256": "da8aab51a3ebaa19",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/generaleducationplans/",
+   "sha256": "f9d5adbd3573b105",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/generaleducationplans/planc/",
+   "sha256": "4178987408958b12",
+   "pages": 1,
+   "how": "the Cal-GETC pattern."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/",
+   "sha256": "f3309f1c4f1801e4",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+   "sha256": "83ceb076be2e5035",
+   "pages": 1,
+   "how": "Child Development: its nine programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+   "sha256": "26f88b6a535e2303",
+   "pages": 1,
+   "how": "Computer Studies & Information Technology: its programs, Tech Support among them."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/kinesiology/",
+   "sha256": "d1d9db79d2164262",
+   "pages": 1,
+   "how": "Kinesiology: Personal Fitness Trainer, a Certificate of Proficiency."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/liberalarts/",
+   "sha256": "7b32ea5256714bd9",
+   "pages": 1,
+   "how": "Liberal Arts: its programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/liberalartsmathematicsandsciences/",
+   "sha256": "86e423a2f4c2dcd2",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/horticulture/",
+   "sha256": "814fac81a7156a56",
+   "pages": 1,
+   "how": "Horticulture: its programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/continuingeducation/",
+   "sha256": "0c5c8eb13e9e3643",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "sha256": "8ccdd4552fde1a4f",
+   "pages": 1,
+   "how": "short-term vocational certificates and courses."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/continuingeducation/noncreditcourses/",
+   "sha256": "16e62d268d4bfbfc",
+   "pages": 1,
+   "how": "noncredit courses, NCSPC 28 among them."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880_2.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+   "sha256": "243fc9107b66dae0",
+   "pages": 1,
+   "how": "the list of credit programs, with the award each is marked for."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880_2.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/certs/",
+   "sha256": "0dbc9badda50af3d",
+   "pages": 1,
+   "how": "certificates of achievement and of proficiency, in words."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880_2.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/continuingeducation/noncreditprograms/",
+   "sha256": "1bca617ae94a659b",
+   "pages": 1,
+   "how": "the list of noncredit programs."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880_2.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/addendum/",
+   "sha256": "602a40e082d2f129",
+   "pages": 1,
+   "how": "the addendum: its entries of August 26 and September 4, 2026 name no program of this list."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880_2.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/addendumbusinesstechnology/",
+   "sha256": "04b3b5a26d929b51",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880_2.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/addendumhealthnutritionkinesiology/",
+   "sha256": "95557d77882474fe",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880_2.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/education/",
+   "sha256": "93264da53a5fe34f",
+   "pages": 1,
+   "how": "Education: no program."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/miracosta_missing_programs_s880_2.json",
+   "college": "MiraCosta College",
+   "url": "https://catalog.miracosta.edu/disciplines/specialeducation/",
+   "sha256": "eba167aacccf732d",
+   "pages": 1,
+   "how": "Learning Skills: no program."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getCatalogs",
+   "sha256": "f8ff9ff363a77e38",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&navigationtypeId=1",
+   "sha256": "bea21af6bb801bd8",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1464",
+   "sha256": "457cfdbf49440649",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1452",
+   "sha256": "f26c63b3af028204",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1772",
+   "sha256": "e94574f372417a71",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1826",
+   "sha256": "4f5b3a2b7872815a",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1771",
+   "sha256": "812c701ecd5bee6e",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1846",
+   "sha256": "b6f67e7bb3e06673",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1788",
+   "sha256": "e0b5d8af20a4f1ff",
+   "pages": 1,
+   "how": "the Equine Studies A.S."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1783",
+   "sha256": "64364f4f177605c8",
+   "pages": 1,
+   "how": "the horse training certificate of specialization."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1821",
+   "sha256": "36f3549229169ec0",
+   "pages": 1,
+   "how": "the General Studies A.A. in Social and Behavioral Sciences."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_2.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+   "sha256": "eed334b118e2ee5a",
+   "pages": 1,
+   "how": "the list of programs, by entry number."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_2.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1461",
+   "sha256": "0c6e6d1d8ade9a3a",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1773",
+   "sha256": "87ada3b34e2b531d",
+   "pages": 1,
+   "how": "the certificate's own place in the list: its heading alone."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1825",
+   "sha256": "e9d9de22555e5233",
+   "pages": 1,
+   "how": "Mathematics- A.S.-T's own entry."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1836",
+   "sha256": "3ced436eda06d3c2",
+   "pages": 1,
+   "how": "Nutrition, Food and Culinary - A.A.'s own entry."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1845",
+   "sha256": "f29b8265f47c03eb",
+   "pages": 1,
+   "how": "Health and Exercise Studies - A.S.'s own entry."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1906",
+   "sha256": "430320a0a8d251d9",
+   "pages": 1,
+   "how": "Equine and Ranch Management - B.S.'s own entry."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1794",
+   "sha256": "3241388cd33f409b",
+   "pages": 1,
+   "how": "Ecosystem Restoration and Applied Fire Management - B.S.'s own entry."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1908",
+   "sha256": "93623a00641cc231",
+   "pages": 1,
+   "how": "the ranch skills certificate of specialization."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getPage?catalogId=5&id=1465",
+   "sha256": "63e0f080b1f9a384",
+   "pages": 1,
+   "how": "the downloads page: a PDF snapshot of the catalog 'as it is today'."
+  },
+  {
+   "run": "52688841611",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_3.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1463",
+   "sha256": "7a72b01c02cc51ba",
+   "pages": 1,
+   "how": "read for context."
+  },
+  {
+   "run": "52689712853",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_4.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1750",
+   "sha256": "ae29ac78c4c8d1e5",
+   "pages": 1,
+   "how": "what that place holds: one entry of the same name."
+  },
+  {
+   "run": "52689712853",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_4.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1773/1751",
+   "sha256": "82f42773ceb6f848",
+   "pages": 1,
+   "how": "Allied Health - Certificate of Achievement's own entry."
+  },
+  {
+   "run": "52689712853",
+   "plan": "kb/college_reads/feather_river_missing_programs_s880_4.json",
+   "college": "Feather River College",
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1470",
+   "sha256": "a7a55eb7c53a9ba0",
+   "pages": 1,
+   "how": "the list of course subjects."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/east_los_angeles_missing_programs_s880.json",
+   "college": "East Los Angeles College",
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf",
+   "sha256": "2a24da3f70426aa7",
+   "pages": 477,
+   "how": "the whole catalog, page by page, without the pages that list staff."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/east_los_angeles_missing_programs_s880.json",
+   "college": "East Los Angeles College",
+   "url": "https://www.elac.edu/academic-resources/catalog",
+   "sha256": "1e67a62916fd0fd1",
+   "pages": 1,
+   "how": "the college's catalog page: the link to the 2026-2027 catalog, with no supplement to it."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
+   "sha256": "77963f446d5ac897",
+   "pages": 1,
+   "how": "the catalog's front page."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs",
+   "sha256": "262c7c526f4c0d91",
+   "pages": 1,
+   "how": "Credit Programs: the list of fields."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/biology-biol",
+   "sha256": "fbffb09ff6e3f41c",
+   "pages": 1,
+   "how": "Biology: one program."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+   "sha256": "a8594c6aa686a6c1",
+   "pages": 1,
+   "how": "Computer Information Systems: five programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/communication-studies-comm",
+   "sha256": "4038957a4f62f9a1",
+   "pages": 1,
+   "how": "Communication Studies: one program."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math",
+   "sha256": "4c79d51969feee94",
+   "pages": 1,
+   "how": "Mathematics: one program."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/anthropology-anth",
+   "sha256": "94659af32abfb86c",
+   "pages": 1,
+   "how": "Anthropology: one program."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/political-science-pols",
+   "sha256": "a21904b2be4404a3",
+   "pages": 1,
+   "how": "Political Science: two programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci",
+   "sha256": "9005189ea9de1862",
+   "pages": 1,
+   "how": "Sociology: two programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies",
+   "sha256": "5795075cb4ef2221",
+   "pages": 1,
+   "how": "Multidisciplinary Studies: six programs, none of them on this list."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/cal-getc-certificate-of-achievement",
+   "sha256": "0e00a63662ccee1d",
+   "pages": 1,
+   "how": "the Cal-GETC certificate."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates",
+   "sha256": "329afd373de4bcc1",
+   "pages": 1,
+   "how": "the list of noncredit certificates."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/workforce-literacy-skills",
+   "sha256": "2862544d8c220503",
+   "pages": 1,
+   "how": "Workforce Literacy Skills, read to see whether the page prints outcomes: it prints none."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880_2.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "sha256": "672ff2f1a083f518",
+   "pages": 1,
+   "how": "the site map: the name and award of every program page."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880_2.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/amended-items",
+   "sha256": "5c84e075212d0a22",
+   "pages": 1,
+   "how": "the page of amended items: none printed."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/crafton_hills_missing_programs_s880_2.json",
+   "college": "Crafton Hills College",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/section-v-what-are-your-options",
+   "sha256": "79298e2c43e5f7e9",
+   "pages": 1,
+   "how": "the section on awards and general education: links to its pages."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/sitemap.xml",
+   "sha256": "954ad1c2458bb9de",
+   "pages": 1,
+   "how": "the site map: the address of every page."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/",
+   "sha256": "66dfb0bd888fae84",
+   "pages": 1,
+   "how": "the catalog's front page."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/",
+   "sha256": "e537d4b83593915d",
+   "pages": 1,
+   "how": "the list of areas of study."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/administration-justice/",
+   "sha256": "0c1026f9e822505f",
+   "pages": 1,
+   "how": "Administration of Justice: two degrees."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/industrial-maintenance/",
+   "sha256": "6f0efd85794f53df",
+   "pages": 1,
+   "how": "Industrial Maintenance: its programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/culinary-nutrition/",
+   "sha256": "b70d6cfb5c1e49a4",
+   "pages": 1,
+   "how": "Culinary & Nutrition: its programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/electrician-training/",
+   "sha256": "f7a5639e88afb7be",
+   "pages": 1,
+   "how": "Electrician Training: its programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/paramedic/",
+   "sha256": "8b19ad8348f5f63a",
+   "pages": 1,
+   "how": "Paramedic: its programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/equipment-technician/",
+   "sha256": "bd9b8da2403dd2d8",
+   "pages": 1,
+   "how": "Equipment Technician: its programs."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/graphic-design/",
+   "sha256": "de903760d7a5871e",
+   "pages": 1,
+   "how": "Graphic Design: its four programs and its courses."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-graphic-design/",
+   "sha256": "9ad29611fae7ad0c",
+   "pages": 1,
+   "how": "Certificate of Achievement in Graphic Communication Design: the program's own page."
+  },
+  {
+   "run": "52685684387",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-multimedia-production/",
+   "sha256": "c45d7d363b33079e",
+   "pages": 1,
+   "how": "Certificate of Achievement in Multimedia Production: the program's own page."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+   "sha256": "b9dcb46af413b0fd",
+   "pages": 1,
+   "how": "the list of degrees and certificates, with the award of each."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/spring-addendum/",
+   "sha256": "12fdb1c52cacf111",
+   "pages": 1,
+   "how": "the Spring 2027 Addendum: changes to courses."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/industrial-maintenance/associate-science-industrial-automation/",
+   "sha256": "971a6e8f6c3aaacb",
+   "pages": 1,
+   "how": "Associate of Science in Industrial Automation (AS): the program's own page."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/culinary-nutrition/associate-science-culinary-arts/",
+   "sha256": "3d8e5f1706a9c8a9",
+   "pages": 1,
+   "how": "Associate of Science in Culinary Arts (AS): the program's own page."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/electrician-training/associate-science-electrical-technology/",
+   "sha256": "d54e3982a16c1b81",
+   "pages": 1,
+   "how": "Associate of Science in Electrical Technology (AS): the program's own page."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/paramedic/associate-science-paramedicine/",
+   "sha256": "bdf1be592eac2e25",
+   "pages": 1,
+   "how": "Associate of Science in Paramedicine (AS): the program's own page."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/equipment-technician/associate-science-equipment-technician/",
+   "sha256": "90ab128ad7e6d6d5",
+   "pages": 1,
+   "how": "Associate of Science in Equipment Technician (AS): the program's own page."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/agriculture/",
+   "sha256": "bc247b2d0186f3d6",
+   "pages": 1,
+   "how": "Agriculture: its programs."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/agricultural-business-management/",
+   "sha256": "8af7e6f7f8889d5b",
+   "pages": 1,
+   "how": "Agricultural Business Management: its programs."
+  },
+  {
+   "run": "52688041637",
+   "plan": "kb/college_reads/college_of_the_sequoias_missing_programs_s880_2.json",
+   "college": "College of the Sequoias",
+   "url": "https://catalog.cos.edu/areas-study/animal-science/",
+   "sha256": "1872425764c3263e",
+   "pages": 1,
+   "how": "Animal Science: its six programs and its courses."
+  }
+ ],
+ "totals": {
+  "programs": 50,
+  "answers": {
+   "a": 17,
+   "c": 33
+  },
+  "verdicts": {
+   "CLOSE": 4,
+   "EXACT": 13,
+   "NOT LISTED": 27,
+   "RETIRED": 6
+  },
+  "letters": {
+   "D": 26,
+   "R": 5,
+   "none": 19
+  },
+  "records_filed": 15,
+  "held_by_ruling": 1,
+  "found_page_empty": 0,
+  "colleges": {
+   "MiraCosta College": {
+    "programs": 10,
+    "answers": {
+     "a": 4,
+     "c": 6
+    },
+    "verdicts": {
+     "EXACT": 4,
+     "NOT LISTED": 4,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 3,
+     "R": 1,
+     "none": 6
+    },
+    "records_filed": 2,
+    "held_by_ruling": 1,
+    "found_page_empty": 0
+   },
+   "Feather River College": {
+    "programs": 10,
+    "answers": {
+     "a": 6,
+     "c": 4
+    },
+    "verdicts": {
+     "CLOSE": 2,
+     "EXACT": 4,
+     "NOT LISTED": 4
+    },
+    "letters": {
+     "D": 4,
+     "R": 2,
+     "none": 4
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "East Los Angeles College": {
+    "programs": 10,
+    "answers": {
+     "c": 10
+    },
+    "verdicts": {
+     "NOT LISTED": 8,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 8,
+     "none": 2
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Crafton Hills College": {
+    "programs": 10,
+    "answers": {
+     "c": 10
+    },
+    "verdicts": {
+     "NOT LISTED": 8,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 8,
+     "none": 2
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "College of the Sequoias": {
+    "programs": 10,
+    "answers": {
+     "a": 7,
+     "c": 3
+    },
+    "verdicts": {
+     "CLOSE": 2,
+     "EXACT": 5,
+     "NOT LISTED": 3
+    },
+    "letters": {
+     "D": 3,
+     "R": 2,
+     "none": 5
+    },
+    "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "15183",
+   "title": "Child Development Teacher",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+     "status": 200,
+     "sha256": "83ceb076be2e5035"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+   "evidence": "The catalog's list of 171 credit programs marks 'Child Development Teacher' as a Certificate of Achievement and as an Associate Degree. The page Child Development names it among its Associate in Arts degrees, and says a student earns one 'by completing a certificate of achievement and the general education courses'. That certificate's section prints two lists, 43 units and one outcome. The state lists one course for it, CDEV 212, which the page prints for two other certificates. No record is filed, for the loader would leave it out. The record read here waits in held_for_person/.",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "counted_by": {
+    "file": "kb/program_requirements_college/miracosta/named_gaps_s721.json",
+    "reason": "catalog_list_differs"
+   },
+   "held": {
+    "ruling": "the loader's hard rule held_by_other_program (refusal in kb/_program_confidence_bar.py)",
+    "words": "A record that places none of the courses the state lists is left out when a program of another title was read from the same page. The state lists CDEV 212 alone. One page prints all nine of the college's Child Development programs, and the rule does not look at the record's own heading, which is this program's title.",
+    "file": "kb/program_requirements_college/miracosta/held_for_person/15183.json",
+    "hunt_row": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880"
+   }
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "17363",
+   "title": "Personal Fitness Trainer",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/kinesiology/",
+     "status": 200,
+     "sha256": "d1d9db79d2164262"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/certs/",
+     "status": 200,
+     "sha256": "0dbc9badda50af3d"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/addendum/",
+     "status": 200,
+     "sha256": "602a40e082d2f129"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/kinesiology/",
+   "evidence": "The catalog's list of 171 credit programs marks 'Personal Fitness Trainer' as a Certificate of Proficiency alone, the college's award of fewer than 16 units. The page Kinesiology prints that certificate with 11 units. The state's program is a Certificate of Achievement of 21 to 23 units, and the catalog names none of that title. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
+   "state_courses": {
+    "listed": 35,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637"
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "22006",
+   "title": "Child Development Teacher",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+     "status": 200,
+     "sha256": "83ceb076be2e5035"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+   "evidence": "The catalog's list of 171 credit programs marks 'Child Development Teacher' as a Certificate of Achievement and as an Associate Degree. The certificate's section on the page Child Development prints eight required courses, eight electives, 16 units of general education, 43 units in all and one outcome. The state lists one course for it, CDEV 212, which the page prints for two other certificates. The file of an earlier read holds those same lists and that outcome, so no new record is filed, and the loader leaves the file out.",
+   "state_courses": {
+    "listed": 1,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "counted_by": {
+    "file": "kb/program_requirements_college/miracosta/named_gaps_s721.json",
+    "reason": "catalog_list_differs"
+   },
+   "kept": {
+    "file": "kb/program_requirements_college/miracosta/records/22006.json",
+    "holds": {
+     "course_lists": 2,
+     "outcomes": 1,
+     "careers": 0
+    },
+    "ruling": "the loader's hard rule held_by_other_program (refusal in kb/_program_confidence_bar.py)",
+    "words": "A record that places none of the courses the state lists is left out when a program of another title was read from the same page. The state lists CDEV 212 alone. One page prints all nine of the college's Child Development programs, and the rule does not look at the record's own heading, which is this program's title.",
+    "hunt_row": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880"
+   }
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "30273",
+   "title": "CSU General Education",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/addendum/",
+     "status": 200,
+     "sha256": "602a40e082d2f129"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/generaleducationplans/planc/",
+     "status": 200,
+     "sha256": "4178987408958b12"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+   "evidence": "The catalog's list of 171 credit programs names no 'CSU General Education'. Its one certificate for transfer general education is 'California General Education Transfer Curriculum (Cal-GETC)', which is 45045 and holds its own record. Neither 'IGETC' nor 'CSU GE' prints on any of the 23 pages read.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637"
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "30274",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/addendum/",
+     "status": 200,
+     "sha256": "602a40e082d2f129"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/generaleducationplans/planc/",
+     "status": 200,
+     "sha256": "4178987408958b12"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+   "evidence": "The catalog's list of 171 credit programs names no 'IGETC'. Its one certificate for transfer general education is 'California General Education Transfer Curriculum (Cal-GETC)', which is 45045 and holds its own record. Neither 'IGETC' nor 'CSU GE' prints on any of the 23 pages read.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637"
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "36144",
+   "title": "Tech Support",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+     "status": 200,
+     "sha256": "26f88b6a535e2303"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+   "evidence": "The catalog's list of 171 credit programs marks 'Tech Support' as a Certificate of Achievement and as an Associate Degree. The page Computer Studies & Information Technology names it among its Associate in Science degrees, and says a student earns one 'by completing its respective certificate of achievement requirements and the general education courses'. That certificate's section prints 20 of the 21 courses the state lists.",
+   "state_courses": {
+    "listed": 21,
+    "active": 17
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/miracosta/records/36144.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "36171",
+   "title": "Tech Support",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+     "status": 200,
+     "sha256": "26f88b6a535e2303"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/disciplines/computerstudiesandinformationtechnology/",
+   "evidence": "The catalog's list of 171 credit programs marks 'Tech Support' as a Certificate of Achievement and as an Associate Degree. The certificate's section on the page Computer Studies & Information Technology prints two lists, 23 units and 20 of the 21 courses the state lists. The one it does not print is BUS 290H.",
+   "state_courses": {
+    "listed": 21,
+    "active": 17
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/miracosta/records/36171.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "38963",
+   "title": "Basic Computer Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/continuingeducation/noncreditprograms/",
+     "status": 200,
+     "sha256": "1bca617ae94a659b"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/continuingeducation/noncreditcourses/",
+     "status": 200,
+     "sha256": "16e62d268d4bfbfc"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/specialeducation/",
+     "status": 200,
+     "sha256": "eba167aacccf732d"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/addendum/",
+     "status": 200,
+     "sha256": "602a40e082d2f129"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/continuingeducation/noncreditprograms/",
+   "evidence": "No name in the catalog's list of 16 noncredit programs is 'Basic Computer Skills'. As a title the words print once in the 23 pages read, in the course 'NCSPC 28: Basic Computer Skills 2 for Learners with Intellectual and Developmental Disabilities'. The state lists two courses for it, NCSPC 27 and NCSPC 28, and NCSPC 27 prints on none of the pages.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637"
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "40264",
+   "title": "Liberal Arts: Elementary Subject Matter Education",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/addendum/",
+     "status": 200,
+     "sha256": "602a40e082d2f129"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/liberalarts/",
+     "status": 200,
+     "sha256": "7b32ea5256714bd9"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/education/",
+     "status": 200,
+     "sha256": "93264da53a5fe34f"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+   "evidence": "The catalog's list of 171 credit programs names no 'Liberal Arts: Elementary Subject Matter Education'. It names seven Liberal Arts degrees, from Arts and Humanities to Social and Behavioral Sciences, and none is for teaching. The words 'Elementary Subject Matter' print on none of the 23 pages read, and the page Education prints no program.",
+   "state_courses": {
+    "listed": 49,
+    "active": 26
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637"
+  },
+  {
+   "college": "MiraCosta College",
+   "slug": "miracosta",
+   "cn": "41617",
+   "title": "Horticulture Basics",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.miracosta.edu/continuingeducation/noncreditprograms/",
+     "status": 200,
+     "sha256": "1bca617ae94a659b"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+     "status": 200,
+     "sha256": "8ccdd4552fde1a4f"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/disciplines/horticulture/",
+     "status": 200,
+     "sha256": "814fac81a7156a56"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/degreecertificatetransferinfo/degreesandcertificates/",
+     "status": 200,
+     "sha256": "243fc9107b66dae0"
+    },
+    {
+     "url": "https://catalog.miracosta.edu/addendum/",
+     "status": 200,
+     "sha256": "602a40e082d2f129"
+    }
+   ],
+   "url": "https://catalog.miracosta.edu/continuingeducation/noncreditprograms/",
+   "evidence": "No name in the catalog's list of 16 noncredit programs is 'Horticulture Basics', and the seven Horticulture programs in its list of 171 credit programs carry other titles. The words print together on none of the 23 pages read. Of the two courses the state lists for it, NCHORT 5 and NCHORT 10, the catalog prints NCHORT 5 alone, as a course.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637"
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "04334",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1821",
+     "status": 200,
+     "sha256": "36f3549229169ec0"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+   "evidence": "The catalog's list of 84 programs names no 'Social Science'. Its nearest name is 'General Studies: Social and Behavioral Sciences Emphasis - A.A.' (18718), a degree with its own record. The state approved this degree in 1968. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "18718",
+    "title": "General Studies: Social & Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://frc.curriqunet.com/Catalog/iq/1464/1821"
+   }
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "12243",
+   "title": "Equine Studies: Ranch Skills",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1788",
+     "status": 200,
+     "sha256": "e0b5d8af20a4f1ff"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1908",
+     "status": 200,
+     "sha256": "93623a00641cc231"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+   "evidence": "The catalog's list of 84 programs names no 'Equine Studies: Ranch Skills'. Its Equine Studies degree is 'Equine Studies - A.S.' (04320), 29 units with no emphasis named, and it holds its own record. The words 'Ranch Skills' print in the certificate 'Fundamentals of Ranch Skills with Horses - Certificate of Specialization', 15 units, and the state's program is a degree of 30. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637, 52688841611",
+   "nearest": {
+    "cn": "04320",
+    "title": "Equine Studies",
+    "award": "A.S. Degree",
+    "url": "https://frc.curriqunet.com/Catalog/iq/1464/1788"
+   }
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "12244",
+   "title": "Equine Studies: Horse Training Skills",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1788",
+     "status": 200,
+     "sha256": "e0b5d8af20a4f1ff"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1783",
+     "status": 200,
+     "sha256": "64364f4f177605c8"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+   "evidence": "The catalog's list of 84 programs names no 'Equine Studies: Horse Training Skills'. Its Equine Studies degree is 'Equine Studies - A.S.' (04320), 29 units with no emphasis named, and it holds its own record. The words 'Horse Training Skills' print in the certificate 'Fundamentals of Horse Training Skills - Certificate of Specialization', 15 units, and the state's program is a degree of 30. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "04320",
+    "title": "Equine Studies",
+    "award": "A.S. Degree",
+    "url": "https://frc.curriqunet.com/Catalog/iq/1464/1788"
+   }
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "17753",
+   "title": "Nutrition, Foods & Culinary Arts",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1836",
+     "status": 200,
+     "sha256": "3ced436eda06d3c2"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1836",
+   "evidence": "The catalog's list of 84 programs names 'Nutrition, Food and Culinary - A.A.', the only one of its titles with nutrition or culinary in it. That entry opens 'The Nutrition, Foods, and Culinary Arts Program is designed for students who intend to earn an AA degree', which is the state's title and award. It prints 18 units, where the state gives the program 30.5. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637, 52688841611",
+   "catalog_title": "Nutrition, Food and Culinary",
+   "our_title": "Nutrition, Foods & Culinary Arts",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/feather_river/records/17753.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "30384",
+   "title": "Health and Exercise Sciences",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1845",
+     "status": 200,
+     "sha256": "f29b8265f47c03eb"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1845",
+   "evidence": "The catalog's list of 84 programs names 'Health and Exercise Studies - A.S.', the state's award. That entry says of the college's degrees 'Two degrees are available: Health and Exercise Sciences and a Kinesiology Transfer Degree.', and its 27 units are the units the state gives this one. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637, 52688841611",
+   "catalog_title": "Health and Exercise Studies",
+   "our_title": "Health and Exercise Sciences",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/feather_river/records/30384.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "32763",
+   "title": "English as a Second Language",
+   "award": "",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1470",
+     "status": 200,
+     "sha256": "a7a55eb7c53a9ba0"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+   "evidence": "The catalog's list of 84 programs names no 'English as a Second Language'. The state gives it no award and lists four courses for it, none of them active. None of the catalog's 47 course subjects is English as a Second Language.",
+   "state_courses": {
+    "listed": 4,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637, 52689712853"
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "34001",
+   "title": "Equine and Ranch Management",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1906",
+     "status": 200,
+     "sha256": "430320a0a8d251d9"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1906",
+   "evidence": "The catalog's list of 84 programs names 'Equine and Ranch Management - B.S.'. That entry prints seven lists, 72 to 75 units, six outcomes and all 39 courses the state lists, and a minimum of 120 units for the degree.",
+   "state_courses": {
+    "listed": 39,
+    "active": 37
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637, 52688841611",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/feather_river/records/34001.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "36176",
+   "title": "MATHEMATICS",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1825",
+     "status": 200,
+     "sha256": "e9d9de22555e5233"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1825",
+   "evidence": "The catalog's list of 84 programs names 'Mathematics- A.S.-T', and that entry is headed 'Associate of Science in Mathematics for Transfer - A.S.-T'. It prints 20 units, two outcomes and all 5 courses the state lists.",
+   "state_courses": {
+    "listed": 5,
+    "active": 3
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637, 52688841611",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/feather_river/records/36176.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "44714",
+   "title": "Allied Health",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1773/1751",
+     "status": 200,
+     "sha256": "82f42773ceb6f848"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1773",
+     "status": 200,
+     "sha256": "87ada3b34e2b531d"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1750",
+     "status": 200,
+     "sha256": "ae29ac78c4c8d1e5"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1773/1751",
+   "evidence": "The catalog's list of 84 programs names 'Allied Health - Certificate of Achievement'. That entry (1773) prints its heading alone and holds one more of the same name (1751), which prints a core of 27 units, five pathways of 9 to 15 units, 36 to 42 units in all and all 18 courses the state lists.",
+   "state_courses": {
+    "listed": 18,
+    "active": 16
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637, 52688841611, 52689712853",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/feather_river/records/44714.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Feather River College",
+   "slug": "feather_river",
+   "cn": "46533",
+   "title": "Ecosystem Restoration and Applied Fire Management",
+   "award": "Baccalaureate of Science (B.S.) Degree.",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://frc.curriqunet.com/Catalog/_getNavigation?id=5&parentId=1466",
+     "status": 200,
+     "sha256": "eed334b118e2ee5a"
+    },
+    {
+     "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1794",
+     "status": 200,
+     "sha256": "3241388cd33f409b"
+    }
+   ],
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1464/1794",
+   "evidence": "The catalog's list of 84 programs names 'Ecosystem Restoration and Applied Fire Management - B.S.'. That entry prints seven lists, 80 to 82 units, nine outcomes and all 42 courses the state lists.",
+   "state_courses": {
+    "listed": 42,
+    "active": 33
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637, 52688841611",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/feather_river/records/46533.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "08261",
+   "title": "Legal Secretary",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=133",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'Legal Secretary'. Its programs for this work are 'Executive Legal Assistant' (38333, certificate, PDF p.127), 'Legal Support Professional' (39523, certificate, PDF p.128), 'Paralegal' (44840, certificate, PDF p.128) and 'Paralegal Studies' (43649, A.A., PDF p.133), each with its own record. 'Legal Secretaries' prints once, among the jobs Paralegal Studies prepares for (PDF p.133). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387",
+   "nearest": {
+    "cn": "43649",
+    "title": "Paralegal Studies",
+    "award": "A.A. Degree",
+    "page": 133
+   }
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "13322",
+   "title": "Microcomputer Programming Specialist",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=127",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'Microcomputer Programming Specialist'. The words 'Microcomputer Programming' print together on none of the 477 pages read. The table names 'Computer Science Information Technology - Programming' (08263, certificate, PDF p.127), 'Computer Science Information Technology - Microcomputers' (15920, certificate, PDF p.126) and 'Computer Science Information Technology' (02440, A.A., PDF p.131), each with its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387",
+   "nearest": {
+    "cn": "08263",
+    "title": "Computer Science Information Technology--Programming",
+    "award": "Certificate of Achievement",
+    "page": 127
+   }
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "14872",
+   "title": "Architectural Drawing",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=101",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'Architectural Drawing'. Its architecture certificates are 'Architectural Design' (15111, PDF p.101) and 'Architectural Technology' (21157, PDF p.102), each with its own record. 'Architectural Drawing' prints as the title of four courses, ARC 172, 173, 271 and 272. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387",
+   "nearest": {
+    "cn": "15111",
+    "title": "Architectural Design",
+    "award": "Certificate of Achievement",
+    "page": 101
+   }
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "17962",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=57",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'CSU General Education Breadth'. Its one certificate for transfer general education is 'California General Education Transfer Curriculum (Cal-GETC)' (45028, PDF p.57), which holds its own record. The catalog prints the CSU pattern only in its rules for students with earlier catalog rights and for those who already hold the certification.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387"
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "17963",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=57",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'IGETC'. Its one certificate for transfer general education is 'California General Education Transfer Curriculum (Cal-GETC)' (45028, PDF p.57), which holds its own record. The catalog prints the pattern only in its rules for students with earlier catalog rights and for those who already hold the certification.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387"
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "21156",
+   "title": "Architectural Computer-Aided Design",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=195",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'Architectural Computer-Aided Design'. Its architecture certificates are 'Architectural Design' (15111, PDF p.101) and 'Architectural Technology' (21157, PDF p.102), and its one certificate for computer-aided drafting is 'Computer-Aided Drafting (CAD)' (21173, PDF p.195), a program of Engineering and Technologies. Each holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387",
+   "nearest": {
+    "cn": "21173",
+    "title": "Computer-Aided Drafting (CAD)",
+    "award": "Certificate of Achievement",
+    "page": 195
+   }
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "21178",
+   "title": "Respiratory Therapy",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=343",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'Respiratory Therapy' as a certificate. It names the title as a bachelor's degree (45540, PDF p.346) and as an A.S. degree (02458, PDF p.343), each with its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387",
+   "nearest": {
+    "cn": "02458",
+    "title": "Respiratory Therapy",
+    "award": "A.S. Degree",
+    "page": 343
+   }
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "38165",
+   "title": "Cloud Computing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=131",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'Cloud Computing'. 'Cloud Computing' prints as the title of one course, CIS 192. The nearest printed program is 'Computer Science Information Technology' (02440, A.A., PDF p.131), which prints 3 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387",
+   "nearest": {
+    "cn": "02440",
+    "title": "Computer Science Information Technology",
+    "award": "A.A. Degree",
+    "page": 131,
+    "shared_courses": 3,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "38340",
+   "title": "Custodial Technician Training",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=390",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'Custodial Technician Training'. The words 'Custodial Technician' print together on none of the 477 pages read, nor does VOC ED 060CE, the course of that name. The other course the state lists for it, VOC ED 096CE, stands in 'Job Readiness' (24133, PDF p.390) and 'Job Readiness and Career Exploration' (24134, PDF p.390), each with its own record.",
+   "state_courses": {
+    "listed": 2,
+    "active": 1
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387",
+   "nearest": {
+    "cn": "24133",
+    "title": "Job Readiness",
+    "award": "award not stated",
+    "page": 390,
+    "shared_courses": 1,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "East Los Angeles College",
+   "slug": "east_los_angeles",
+   "cn": "44374",
+   "title": "Data Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=27",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    },
+    {
+     "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=127",
+     "status": 200,
+     "sha256": "2a24da3f70426aa7"
+    }
+   ],
+   "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=18",
+   "evidence": "The catalog's table of its state-approved programs (PDF pp.18-27, 282 rows) names no 'Data Science'. 'Data Science' prints as part of one course's title, MATH 229 Statistics for Data Science. The nearest printed program is 'Data Analytics' (44375, certificate, PDF p.127), which prints 2 of the 7 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 7,
+    "active": 6
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387",
+   "nearest": {
+    "cn": "44375",
+    "title": "Data Analytics",
+    "award": "Certificate of Achievement",
+    "page": 127,
+    "shared_courses": 2,
+    "listed_courses": 7
+   }
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "04823",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/biology-biol",
+     "status": 200,
+     "sha256": "fbffb09ff6e3f41c"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'Biology' as an A.S. degree. The Biology page lists one program, 'Associate in Science in Biology for Transfer (AS-T) Degree' (35149), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "35149",
+    "title": "Biology",
+    "award": "A.S.-T",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/biology-biol/biology-associate-of-science-for-transfer-degree-as-t"
+   }
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "04829",
+   "title": "Computer Information Systems",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+     "status": 200,
+     "sha256": "a8594c6aa686a6c1"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'Computer Information Systems' as an A.S. degree. The Computer Information Systems page lists five programs. One is a degree, 'Computer Information Systems: Network Administration - Associate of Science Degree' (41025); four are certificates, 'Computer Information Systems Certificate of Achievement' (20896) among them. Each holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "41025",
+    "title": "Computer Information Systems: Network Administration",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/computer-information-systems-network-administration-associate-of-science-degree"
+   }
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "04840",
+   "title": "Speech",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/communication-studies-comm",
+     "status": 200,
+     "sha256": "4038957a4f62f9a1"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'Speech' and no title with the word Speech. The field is Communication Studies in this catalog, whose page lists one program, 'Associate in Arts in Communication Studies for Transfer 2.0 (AA-T) Degree' (43530), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "43530",
+    "title": "Communication Studies 2.0",
+    "award": "A.A.-T",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/communication-studies-comm/communication-studies-associate-in-arts-for-transfer-degree-aa-t"
+   }
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "04843",
+   "title": "Mathematics",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math",
+     "status": 200,
+     "sha256": "4c79d51969feee94"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'Mathematics' as an A.A. degree. The Mathematics page lists one program, 'Associate in Science in Mathematics 2.0 for Transfer (AS-T) Degree' (46391), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "46391",
+    "title": "Mathematics 2.0",
+    "award": "A.S.-T",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math/mathematics-associate-in-science-for-transfer-degree-as-t"
+   }
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "04850",
+   "title": "Anthropology",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/anthropology-anth",
+     "status": 200,
+     "sha256": "94659af32abfb86c"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'Anthropology' as an A.A. degree. The Anthropology page lists one program, 'Associate in Arts in Anthropology for Transfer (AA-T) Degree' (33145), which holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "33145",
+    "title": "Anthropology",
+    "award": "A.A.-T",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/anthropology-anth/anthropology-associate-in-arts-for-transfer-degree-aa-t"
+   }
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "04854",
+   "title": "Political Science",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/political-science-pols",
+     "status": 200,
+     "sha256": "a21904b2be4404a3"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'Political Science' as an A.A. degree. The Political Science page lists two programs, 'Associate in Arts in Political Science for Transfer (AA-T) Degree' (31389) and 'Associate in Arts in Law, Public Policy, and Society for Transfer (AA-T) Degree' (46347), each with its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "31389",
+    "title": "Political Science",
+    "award": "A.A.-T",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/political-science-pols/political-science-associate-in-arts-for-transfer-degree-aa-t"
+   }
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "04855",
+   "title": "Sociology",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci",
+     "status": 200,
+     "sha256": "9005189ea9de1862"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'Sociology' as an A.A. degree. The Sociology page lists two programs, 'Associate in Arts in Sociology for Transfer (AA-T) Degree' (30555) and 'Associate in Arts in Social Justice Studies for Transfer (AA-T) Degree' (41675), each with its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "30555",
+    "title": "Sociology",
+    "award": "A.A.-T",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/sociology-associate-in-arts-for-transfer-degree-aa-t"
+   }
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "18161",
+   "title": "CSU General Education - Breadth",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/cal-getc-certificate-of-achievement",
+     "status": 200,
+     "sha256": "0e00a63662ccee1d"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'CSU General Education - Breadth'. Under Credit Programs it names one certificate for transfer general education, 'Cal-GETC' (45714), which holds its own record.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637"
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "18162",
+   "title": "IGETC",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/cal-getc-certificate-of-achievement",
+     "status": 200,
+     "sha256": "0e00a63662ccee1d"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'IGETC'. Under Credit Programs it names one certificate for transfer general education, 'Cal-GETC' (45714), which holds its own record.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637"
+  },
+  {
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "cn": "41365",
+   "title": "Computer Information Systems: Programming",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+     "status": 200,
+     "sha256": "672ff2f1a083f518"
+    },
+    {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis",
+     "status": 200,
+     "sha256": "a8594c6aa686a6c1"
+    }
+   ],
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/site-map",
+   "evidence": "The catalog's site map names 95 credit programs, each with its award, and no 'Computer Information Systems: Programming' and no title with the word Programming. The Computer Information Systems page lists one degree, 'Computer Information Systems: Network Administration - Associate of Science Degree' (41025), and four certificates, each with its own record. 'Computer Information Systems Certificate of Achievement' (20896) prints 8 of the 13 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 13,
+    "active": 12
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "20896",
+    "title": "Computer Information Systems",
+    "award": "Certificate of Achievement",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/computer-information-systems-certificate-of-achievement",
+    "shared_courses": 8,
+    "listed_courses": 13
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "10064",
+   "title": "Administration of Justice-Corrections",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "954ad1c2458bb9de"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/administration-justice/",
+     "status": 200,
+     "sha256": "0c1026f9e822505f"
+    }
+   ],
+   "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+   "evidence": "The catalog's list of 161 degrees and certificates names no 'Administration of Justice-Corrections' and no title with the word Corrections, and its site map holds no page for it. The Administration of Justice page says 'The department provides two degree pathways': Administration of Justice A.S.-T (32649), which prints 12 of the 16 courses the state lists for this one, and Modern Policing A.S. (45498), which prints 3. Each holds its own record. Corrections prints there as the subject of three courses, AJ 117, AJ 121 and AJ 130.",
+   "state_courses": {
+    "listed": 16,
+    "active": 16
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "32649",
+    "title": "Administration of Justice",
+    "award": "A.S.-T",
+    "url": "https://catalog.cos.edu//areas-study/administration-justice/associate-science-administration-justice-transfer-as-t/",
+    "shared_courses": 12,
+    "listed_courses": 16
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "18585",
+   "title": "Administration of Justice: Law Enforcement",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "954ad1c2458bb9de"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/administration-justice/",
+     "status": 200,
+     "sha256": "0c1026f9e822505f"
+    }
+   ],
+   "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+   "evidence": "The catalog's list of 161 degrees and certificates names no 'Administration of Justice: Law Enforcement' and no title with the word Enforcement, and its site map holds no page for it. The Administration of Justice page says 'The department provides two degree pathways': Administration of Justice A.S.-T (32649), which prints 13 of the 18 courses the state lists for this one, and Modern Policing A.S. (45498), which prints 6. Each holds its own record. Law enforcement prints there as the work the area prepares for.",
+   "state_courses": {
+    "listed": 18,
+    "active": 18
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "32649",
+    "title": "Administration of Justice",
+    "award": "A.S.-T",
+    "url": "https://catalog.cos.edu//areas-study/administration-justice/associate-science-administration-justice-transfer-as-t/",
+    "shared_courses": 13,
+    "listed_courses": 18
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "20064",
+   "title": "Graphic Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 60,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-graphic-design/",
+     "status": 200,
+     "sha256": "9ad29611fae7ad0c"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/graphic-design/",
+     "status": 200,
+     "sha256": "de903760d7a5871e"
+    }
+   ],
+   "url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-graphic-design/",
+   "evidence": "The catalog's list of 161 degrees and certificates names 'Graphic Communication Design' as a certificate of achievement and no certificate 'Graphic Design'. The page keeps the older name in its address, 'certificate-achievement-graphic-design', and opens 'With this certificate in graphic design'. It prints 23 units and none of the 5 courses the state lists, which carry the older numbers.",
+   "state_courses": {
+    "listed": 5,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "catalog_title": "Graphic Communication Design",
+   "our_title": "Graphic Design",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/college_of_the_sequoias/records/20064.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "37463",
+   "title": "Industrial Automation",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/industrial-maintenance/associate-science-industrial-automation/",
+     "status": 200,
+     "sha256": "971a6e8f6c3aaacb"
+    }
+   ],
+   "url": "https://catalog.cos.edu/areas-study/industrial-maintenance/associate-science-industrial-automation/",
+   "evidence": "The catalog's list of 161 degrees and certificates names 'Industrial Automation' as an A.S. degree, and its page is headed 'Associate of Science in Industrial Automation (AS)'. That page prints all 8 courses the state lists, 3 outcomes and a total of 60 units.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/college_of_the_sequoias/records/37463.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "39336",
+   "title": "Culinary Arts",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/culinary-nutrition/associate-science-culinary-arts/",
+     "status": 200,
+     "sha256": "3d8e5f1706a9c8a9"
+    }
+   ],
+   "url": "https://catalog.cos.edu/areas-study/culinary-nutrition/associate-science-culinary-arts/",
+   "evidence": "The catalog's list of 161 degrees and certificates names 'Culinary Arts' as an A.S. degree, and its page is headed 'Associate of Science in Culinary Arts (AS)'. That page prints all 11 courses the state lists, 4 outcomes and a total of 60 units.",
+   "state_courses": {
+    "listed": 11,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/college_of_the_sequoias/records/39336.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "42410",
+   "title": "Electrical Technology",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/electrician-training/associate-science-electrical-technology/",
+     "status": 200,
+     "sha256": "d54e3982a16c1b81"
+    }
+   ],
+   "url": "https://catalog.cos.edu/areas-study/electrician-training/associate-science-electrical-technology/",
+   "evidence": "The catalog's list of 161 degrees and certificates names 'Electrical Technology' as an A.S. degree, and its page is headed 'Associate of Science in Electrical Technology (AS)'. That page prints all 10 courses the state lists, 5 outcomes and a total of 60 units.",
+   "state_courses": {
+    "listed": 10,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/college_of_the_sequoias/records/42410.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "42925",
+   "title": "Multimedia Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-multimedia-production/",
+     "status": 200,
+     "sha256": "c45d7d363b33079e"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/graphic-design/",
+     "status": 200,
+     "sha256": "de903760d7a5871e"
+    }
+   ],
+   "url": "https://catalog.cos.edu/areas-study/graphic-design/certificate-achievement-multimedia-production/",
+   "evidence": "The catalog's list of 161 degrees and certificates names 'Multimedia Production' as a certificate of achievement and no certificate 'Multimedia Design'. The page opens 'With this certificate in Multimedia Design', which is the state's title. It prints 23 units and 2 of the 7 courses the state lists; the area's course list calls three of the others equivalent to courses this page prints.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "catalog_title": "Multimedia Production",
+   "our_title": "Multimedia Design",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/college_of_the_sequoias/records/42925.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "44392",
+   "title": "Food Safety Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/sitemap.xml",
+     "status": 200,
+     "sha256": "954ad1c2458bb9de"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/animal-science/",
+     "status": 200,
+     "sha256": "1872425764c3263e"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/agriculture/",
+     "status": 200,
+     "sha256": "bc247b2d0186f3d6"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/agricultural-business-management/",
+     "status": 200,
+     "sha256": "8af7e6f7f8889d5b"
+    }
+   ],
+   "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+   "evidence": "The catalog's list of 161 degrees and certificates names no 'Food Safety Management' and no title with the word Food or Safety, and its site map holds no page for it. The words print together in the title of one course, ASCI 202 Applied Food Safety Management, on the Animal Science page. The nearest printed programs are the Animal Science A.S. (10022) and certificate (20021), each of which prints 4 of the 6 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 6,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52685684387, 52688041637",
+   "nearest": {
+    "cn": "10022",
+    "title": "Animal Science",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cos.edu//areas-study/animal-science/associate-science-animal-science-not-for-transfer-as/",
+    "shared_courses": 4,
+    "listed_courses": 6
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "44493",
+   "title": "Paramedicine",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/paramedic/associate-science-paramedicine/",
+     "status": 200,
+     "sha256": "bdf1be592eac2e25"
+    }
+   ],
+   "url": "https://catalog.cos.edu/areas-study/paramedic/associate-science-paramedicine/",
+   "evidence": "The catalog's list of 161 degrees and certificates names 'Paramedicine' as an A.S. degree, and its page is headed 'Associate of Science in Paramedicine (AS)'. That page prints all 5 courses the state lists, 8 outcomes and a total of 68 units.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/college_of_the_sequoias/records/44493.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "College of the Sequoias",
+   "slug": "college_of_the_sequoias",
+   "cn": "45497",
+   "title": "Equipment Technician",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.cos.edu/associate-degrees-certificates/",
+     "status": 200,
+     "sha256": "b9dcb46af413b0fd"
+    },
+    {
+     "url": "https://catalog.cos.edu/areas-study/equipment-technician/associate-science-equipment-technician/",
+     "status": 200,
+     "sha256": "90ab128ad7e6d6d5"
+    }
+   ],
+   "url": "https://catalog.cos.edu/areas-study/equipment-technician/associate-science-equipment-technician/",
+   "evidence": "The catalog's list of 161 degrees and certificates names 'Equipment Technician' as an A.S. degree, and its page is headed 'Associate of Science in Equipment Technician (AS)'. That page prints all 14 courses the state lists, 3 outcomes and a total of 60 units.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52688041637",
+   "record": {
+    "batch": "hand_filed_20261230_missing_18",
+    "file": "kb/program_requirements_college/college_of_the_sequoias/records/45497.json",
+    "confidence": 90
+   }
+  }
+ ]
+}
