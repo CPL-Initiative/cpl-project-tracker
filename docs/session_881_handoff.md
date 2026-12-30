@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 697 (Dec 30, 04:56Z)
+
+- **Checkpoint 18 is #5836** (head `ac8a0e181f`, not a draft, low risk: it merges by itself once `test` is green). 58 test files and `check_generated.sh` passed.
+- **The 37 subjects are #5837** (draft, head `1c93146200`, branch `claude/disciplines-dec29-s880`, worktree `verify`): add-only file, undo, receipt, a test of 7 checks; a rehearsal of the runner is clean. **It waits for Sam's yes** (asked 04:50Z). On the yes: record Sam's words in `cpl_memory`, read the 37 live again (`course_id` in the csv, fields `discipline`, `discipline_bulk_confirm`: 0 rows at 04:54Z), mark ready, COBIx, merge, the `.apply` pull request, the live read on the receipt.
+- **#5835 (second wrong-page round):** its text and lists read, the sample not yet. The verdict file is `kb/reference/programs/wrong_page_round_s880b_2026-12-30.json` (key `programs`); I meant to read 4 or 5 of the 11 mended against `tests/fixtures/program_records_wrong_page_2_pages.json` and about eight of the 58 emptied (Long Beach 08810, 11311, 20897; Saddleback 04054, 31469; Coastline 18217, 23049; College of the Desert 41319).
+- The 77th line for COBIx is posted (8210382656). Rule 9's count starts again at #5836.
+- **After that:** the two faults of block 693 (11 programs above their total; three noncredit programs with hours as units).
+
 ## NEWEST STATE, 696 (Dec 30, 04:53Z; the 77th compact is behind)
 
 - **Asked of Sam at 04:50Z, not answered yet:** save the 37 course subjects ruled in another chat (task 63)? Buttons *Save the 37 subjects* and *Save these & later ones* (the second also covers later batches of the same kind that COBIx passes on). Nothing written before the yes. Told in the same message: all 20,533 records show their CPL figures.
