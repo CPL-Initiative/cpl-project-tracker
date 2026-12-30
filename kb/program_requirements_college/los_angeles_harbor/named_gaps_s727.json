@@ -1,5 +1,5 @@
 {
- "_readme": "S727 (plan s727f, lane 2): 1 program(s) of Los Angeles Harbor College held for a person, collected as named gaps with no record (COBIx's brief of 2026-11-25 on Sam's collect-with-gaps ruling). Each has no live row and a record that places none of its courses, or no record at all, so no load posts it; the reason names what the page leaves open. No model call, no Supabase write. Built by kb/_program_piles_s727_persons.py.",
+ "_readme": "S727 (plan s727f, lane 2): 1 program(s) of Los Angeles Harbor College held for a person, collected as named gaps with no record (COBIx's brief of 2026-11-25 on Sam's collect-with-gaps ruling). Each has no live row and a record that places none of its courses, or no record at all, so no load posts it; the reason names what the page leaves open. No model call, no Supabase write. Built by kb/_program_piles_s727_persons.py. S880 (2026-12-29): 44947 left this file, which names no program now. The 2026-27 catalog prints the certificate on PDF p.68, and its addendum of September 10, 2026 prints the 2026-27 Cal-GETC pattern on pp.18-20 (college-page-read runs 52608072813 and 52615876973); it has a record of both (kb/program_requirements_college/hand_filed_20261229_missing_13.json). PDF pp.119-122, which the re-read of November took, print other programs' sections, so the read held for a person is retired; git keeps it.",
  "college": "Los Angeles Harbor College",
  "written": "2026-11-25T08:27:36Z",
  "capture": "44687664966",
@@ -7,13 +7,5 @@
  "reasons": {
   "no_own_page_found": "The capture found no page that prints the program's own section: the page it read prints a generic or another program's heading, and its read places none of the state's listed courses. Which page holds the program, or whether the catalog prints it, is the college's to say."
  },
- "programs": [
-  {
-   "control_number": "44947",
-   "title": "California General Education Transfer Curriculum (Cal-GETC)",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "reason": "no_own_page_found",
-   "note": "The re-read 44687664966 took PDF p.119, which prints no heading, and placed 0 of the 195 listed courses."
-  }
- ]
+ "programs": []
 }

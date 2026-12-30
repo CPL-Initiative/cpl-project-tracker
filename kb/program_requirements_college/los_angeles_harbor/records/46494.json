@@ -1,0 +1,222 @@
+{
+ "college": "Los Angeles Harbor College",
+ "control_number": "46494",
+ "shape": "certificate",
+ "title": "Banking and Finance",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=4",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 11,
+   "listed": 11,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    16.0,
+    18.0
+   ],
+   "stated": [
+    16.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Banking and Finance – Certificate of Achievement (CA)",
+   "measure": "units",
+   "total_units": {
+    "min": 16,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Communication: Students will effectively communicate financial concepts, banking procedures, and regulatory information using appropriate industry terminology in both written and oral formats.",
+    "Cognition: Students will analyze financial data and apply economic principles to make informed decisions in banking and financial service environments.",
+    "Information Literacy and Technological Competency: Students will demonstrate the ability to locate, evaluate, and use financial tools and technologies to process transactions, manage accounts, and interpret financial reports.",
+    "Social Responsibility and Ethics: Students will evaluate ethical considerations and regulatory standards in financial decision-making and demonstrate professional responsibility in banking and finance practices."
+   ],
+   "careers": [
+    "loan interviewers and clerks",
+    "new accounts clerks",
+    "tellers"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "BUS 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 005",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 185",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FINANCE 008",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "FINANCE 015",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BUS 038",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS 015",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "MATH 236",
+        "units": 5,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "STAT 001",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "STAT C1000",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "STAT C1000E",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The program is one of the ten the catalog's addendum of September 10, 2026 adds ('Degree and Certificate Additions'); 'Effective Summer 2026'.",
+   "The last requirement is one course of six: BUS 038, BUS 015, MATH 236, STAT 001, STAT C1000 or STAT C1000E."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_13",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=4",
+  "retrieved": "2026-12-29 13:18-13:24 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement), and the section prints the state's own number, 46494; all 11 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-13-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52608072813, 52615876973",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "47dac4ec7a679985496ff8681dfc1c7e9f27cf855c8c2f24894c1c23aa366904",
+  "parser_notes": [
+   "1 list, 6 course rows, addendum PDF pages 4 and 5"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
+}
