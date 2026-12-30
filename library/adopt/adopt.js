@@ -1039,24 +1039,26 @@
   // A source opens in a bottom bar on this page (2026-12-02), with the address, a Copy link control and a plain
   // link for a reader whose browser will not frame the issuer's site. A PDF source shows no frame: many browsers
   // will not show a PDF inside another page.
-  function openSourceBar(u, back) {
+  // ours: the title of a page of this library, in place of an issuer's page and its address (evidence.js).
+  function openSourceBar(u, back, ours) {
     var bar = $("sk-bar");
     if (!bar) {
       bar = document.createElement("div");
-      bar.id = "sk-bar"; bar.className = "sk-bar"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Source page");
-      document.body.appendChild(bar);
+      bar.id = "sk-bar"; bar.className = "sk-bar"; bar.setAttribute("role", "dialog"); document.body.appendChild(bar);
     }
+    bar.setAttribute("aria-label", ours || "Source page"); bar.classList.toggle("ours", !!ours);   // evidence.js sizes a page of ours
     state.skBack = back || null;
-    bar.innerHTML = '<div class="sk-bar-top"><span class="sk-bar-title">Source: ' + esc(sourceHost(u)) + '</span>'
-      + '<span class="sk-bar-url">' + esc(u) + '</span>'
+    bar.innerHTML = '<div class="sk-bar-top"><span class="sk-bar-title">' + (ours ? esc(ours) : "Source: " + esc(sourceHost(u))) + '</span>'
+      + '<span class="sk-bar-url">' + (ours ? "" : esc(u)) + '</span>'
       + '<button type="button" class="word" id="sk-copy">Copy link</button><span class="sk-copied" id="sk-copied" role="status" aria-live="polite"></span>'
       + '<a href="' + esc(u) + '" target="_blank" rel="noopener">Open in new tab</a>'
       + '<button type="button" class="word" id="sk-bar-close">Close</button></div>'
       + (isPdf(u) ? '<p class="sk-bar-pdf">This is a PDF. Open it in a new tab.</p>'
-        : '<iframe class="sk-bar-frame" title="Source page on ' + esc(sourceHost(u)) + '" src="' + esc(u) + '" referrerpolicy="no-referrer"></iframe>'
-        + '<p class="sk-note sk-bar-foot">If the page is blank, open it in a new tab.</p>');
+        : '<iframe class="sk-bar-frame" title="' + (ours ? esc(ours) : "Source page on " + esc(sourceHost(u))) + '" src="' + esc(u) + '" referrerpolicy="no-referrer"></iframe>'
+        + (ours ? "" : '<p class="sk-note sk-bar-foot">If the page is blank, open it in a new tab.</p>'));
     bar.classList.add("open"); document.body.classList.add("sk-bar-open");
     $("sk-copy").onclick = function () {
+      if (ours) { window.CPL_EVIDENCE.copy(u, $("sk-copied")); return; }   // no address shows above for a page of ours
       var done = function () { $("sk-copied").textContent = "Link copied"; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { $("sk-copied").textContent = "Not copied. Select the address."; });
       else $("sk-copied").textContent = "Not copied. Select the address.";
@@ -1164,7 +1166,7 @@
   }
 
   /* ── A credential named in the address ──
-     ?credential=<title>&issuer=<issuer>[&college=<name>] opens that credential on its request: Request review, or,
+     ?credential=<title>&issuer=<issuer>[&college=<name>[&course=<code>]] opens that credential on its request: Request review, or,
      where a college already credits it, Request Quick Adopt. The credentials arrive in three reads. The first opens
      only the same title from the same issuer; once the Catalog's own two files are in, the one credential of that title
      will do; and one it does not hold, when every read is in, opens Add a credential with its name filled in. The address
