@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 682 (Dec 30, 03:21Z)
+
+- **The whole display run goes well:** 4,501 fingerprints at 03:10Z, 12,082 at 03:17Z, 16,728 at 03:21Z, one active session each time.
+- **COBIx: No blockers on #5819** (`136db4ff3e`, comment 8208274099). **Its `suite (2)` is red** (job 162992754527): one check of `tests/commons_data_controls.test.js`, *bases 5: a program the live list does not hold says the database count does not list it as still to pass* (it opens `#collect/college/<slug>/program/00000` and reads the panel after a fixed wait). The pull request touches neither that test nor `commons_data.js`. I run the test on `main` (worktree `verify`, log `$S/check/cdc_main.log`). If `main` is red too, mend the test's wait there (label `fixes-main`); if `main` is green, find what in the merged tree differs, else one re-run of the job.
+
 ## NEWEST STATE, 681 (Dec 30, 03:06Z)
 
 - **#5819 (round 14, 22 records) holds today's `main` and is ready:** head `136db4ff3e67a9048287279a415c7256b8ed0813`, by its helper (nothing refused, no test failed here, `check_generated.sh` 0). A background job asks COBIx once `test` is green (a new verdict is needed: 12 shared files differ). After its merge: `load_seq.sh` with `hand_filed_20261229_missing_14.json` (22 records), and message round 16's helper (`a8170a6100ff0ef2d`) to take `main` into #5827 with `join.py`.
