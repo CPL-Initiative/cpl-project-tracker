@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 818 (Dec 30, 13:58Z)
+
+- **After the 86th compact:** re-grounded; line on #3358 is comment 8223199350 (13:58:32Z). 18 queued notifications read, 0 left. A check-in stands about 14:55Z.
+- **COBIx cleared all three:** #5864 (`45de593847`), #5865 (`b8041aa72d`), #5866 (`ced4be82ab`). Their Ready jobs are stopped on purpose; the workflow merges each when `test` is green. COBIx's follow-up idea on #5866, not blocking: one read per credential, so a broad short name (*rn*, 808 rows) cannot cut off another credential's rows.
+- **#5861:** `check_generated.sh` (job `b3kwf7sbz`) is in its last part; then the one push (text `$S/posts/pr_5861_new.md`), the comment that answers the blocker, `ready2.sh`. `btvymc1kl` then measures the 507 courses' gain; `bfyo096v1` runs step 2's 14 test files.
+
 ## NEWEST STATE, 817 (Dec 30, 13:57Z)
 
 - **Step 2 of the missing courses stands on today's main as one commit:** branch `claude/missing-courses-507-s880`, head `329948c6f4` (worktree `paths`), with the plan's new section (the four kinds, what is left out and why, COBIx's 18). No pull request yet. The maker's `--check` passes; 46 lines of every kind read by hand again: all right. **To do:** `$S/engl/gain2.py` again on #5861's mended rule (worktree `plan`; expect no program that loses a chip), `check_generated.sh` in `paths` (`$S/check/builder_readers.txt` too), then the pull request with `cobix-review`, ready after #5861 is in.
