@@ -1,0 +1,63 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): San Diego Miramar College's 9 active programs with no catalog record, the sixth and last read of its 2026-2027 curriQunet catalog (catalog 71). The fifth read (run 52702033382) printed the numbers of the six areas of the Cal-GETC pattern (44740). This read opens the four areas whose courses stand on pages of their own, and the transfer guide's page of other general education options, for what it says of the CSU General Education pattern (18022). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "San Diego Miramar College",
+ "questions": {
+  "ge_pattern": "The general education pattern the catalog prints, area by area with its courses, and whether it names a certificate."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "San Diego Miramar College (sdccd.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21949",
+   "why": "Cal-GETC, Area 1 (44740)",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21955",
+   "why": "Cal-GETC, Area 3 (44740)",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21960",
+   "why": "Cal-GETC, Area 5 (44740)",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/21948/21965",
+   "why": "Cal-GETC, Area 6 (44740)",
+   "cq_view": true,
+   "cq_catalog": 71
+  },
+  {
+   "answers": [
+    "ge_pattern"
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20805/20959/20985",
+   "why": "Other Transfer General Education Options: what the guide says of the CSU General Education pattern (18022)",
+   "cq_view": true,
+   "cq_catalog": 71
+  }
+ ]
+}
