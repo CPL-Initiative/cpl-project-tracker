@@ -2,6 +2,8 @@
 heading, and the page's own words (its button, another section's lines, the mark of an empty field, its approvals); and
 the end of a sentence its page broke off, which joins the line above. The label an outline prints before an outcome
 ("ACCT 120 SLO1 -", "CSLO 2:") leaves its line, and the outcome's own words stay. Letters a page broke are made whole.
+The outline form's own words leave too (S881): its help text, the number of a part of the form ("PART 2:"), and the
+lead-in ("Upon completion of the course, students will be able to:"), which becomes the list's lead where it has none.
 settle_lists runs the rules. One copy, used by
 the reader (kb/_course_outcomes_read.py settle_row and its reparses), the LA and Ventura districts' readers
 (kb/_laccd_elumen_read.py, kb/_vcccd_course_search_read.py) and the loader (kb/_course_outcomes_load.py, for the reads
@@ -38,6 +40,18 @@ Where the page's own words came from (the same table):
 - Two objective lists of Moorpark College close with "DELETE" twice, an editor's note on two lines that were to go.
 - Four objective lists hold "outcome." or "outcomes." alone, the end of the sentence above (FTV 67 at Riverside City,
   Moreno Valley and Norco: "... to achieve a desired" / "outcome."; Cerro Coso's NURS C154).
+
+Where the form's own words came from (the committed reads and the same table, 2026-12-30):
+- Shasta College's form prints its help text in the SLO field. All 867 of its SLO lists opened with it, and the lists of
+  three chemistry courses end with a scoring rubric.
+- Crafton Hills College prints its lead-in inside the list: 541 SLO lists and 550 objective lists opened with it.
+  Reedley College's objective lists do the same (691), and 32 more colleges print one in some lists; 97 wordings.
+- The outline of a common course has two parts, the template's and the college's own. The part's number stood as a line
+  in 61 SLO lists, 59 of them at Santa Ana and Santiago Canyon colleges, and in 175 objective lists of 15 colleges.
+- Crafton Hills College marks the course that has an honors version: "Base Course: Course Objectives" (40 lists).
+- Ventura College prints "Effective Fall 2018" between its earlier outcomes and the later ones (14 lists); both stay.
+- Madera College's form goes on with "Specifications" after 6 SLO lists, and College of the Canyons parts 3 short SLO
+  lists with "Lecture" and "Lab".
 
 Where the labels came from (the committed reads and the same table):
 - Santa Barbara City, Allan Hancock and Lemoore colleges print the course's code and the outcome's number before each
@@ -82,7 +96,7 @@ NEXT_SECTION = re.compile(r"Method\(s\) of Instruction|\u00a9 ?\d{4}\b.*|Back to
 # The first line of the section after a host's outcomes, for its SLO lists alone: "Description" can be an art course's
 # objective, and on another host's page an item of its own.
 NEXT_SECTION_BY_HOST = {"catalog.foothill.edu": re.compile(r"Description"),
-                        "madera.curriqunet.com": re.compile(r"Course Development Options")}
+                        "madera.curriqunet.com": re.compile(r"Course Development Options|Specifications")}
 # An eLumen course page's approvals: an area of general education, or any name right above a status. Only a list that
 # holds nothing else is one.
 APPROVAL_STATUS = re.compile(r"Approved|Pending")
@@ -102,6 +116,35 @@ CLOSED = re.compile(r"[.;:?!][\"'\u201d\u2019)\]]?$")
 ONE_WORD_END = re.compile(r"[a-z]+\.")
 OUTCOME_END = re.compile(r"outcomes?\.")
 ASSESSMENT = re.compile(r"assessment\b", re.I)
+# The outline form's own words, each the whole line. Its help text, as Shasta College's form prints it.
+HELP_TEXT = ("Broader than Objectives, SLOs are often comprised of what the student can do as a result of combining "
+             "several course objectives.")
+# The number of a part of the form, which says nothing about the lines under it: "PART 2:", "Part # 1:", "I Part 1:". The
+# note after it is the common course template's. A part with a name ("Part 2: Local Course Objectives") says something.
+_NOTE = r" ?\(identical and required\)"
+_PART = r"(?:I )?part ?(?:# ?)?(?:\d|[ivx]{1,3}|one|two|three|four)\b(?:" + _NOTE + r")?"
+PART_NUMBER = re.compile(_PART + r" ?[:.]?", re.I)
+# A lead-in and nothing else: when, who, and "will" or "be able to". Any other word stands for something: an outcome
+# ("... students will be able to develop an understanding of the ..."), a part of the course ("In addition to the
+# objectives above, the 2-unit student will be able to:") or its rank ("Additional Course Objectives: At the ..."), and
+# the line stays. `lead` is the lead-in's own words, without the part's number or the section's name before them.
+_COURSE = r"(?:this|the) (?:course|class|semester)"
+_WHEN = (r"(?:(?:up)?on|after|as a result of)(?: the)?(?: successful(?:ly)?| satisfactory)? (?:completion of|completing) "
+         + _COURSE + r"|(?:at|by) the (?:completion|conclusion|end) of " + _COURSE + r"|as a result of this (?:course|learning"
+         r" experience)|in the process of completing " + _COURSE
+         + r"|in an applied setting, given instructions? and/or demonstrations")
+LEAD_IN = re.compile(r"(?:I )?(?:" + _PART + r" ?[:.-]? ?)?(?:(?:course )?(?:student learning )?(?:outcomes|objectives):? )?"
+                     r"(?P<lead>(?:(?:" + _WHEN + r") ?,? ?)?(?:(?:a|the|successful) ){0,2}students? (?:will|should|shall|can)"
+                     r"(?: be able to)?(?: ?:)?)(?:" + _NOTE + r"|[ :\u2013\u2026-]|\.{3,})*", re.I)
+# The form's mark of a course that has an honors version (Crafton Hills College).
+BASE_COURSE = re.compile(r"Base Course: Course (?:Student Learning Outcomes|Objectives):?")
+# The term from which the outcomes under it stand (Ventura College).
+TERM_OF_EFFECT = re.compile(r"Effective (?:Fall|Winter|Spring|Summer) \d{4}:?")
+# "Lecture" or "Lab" alone, in an SLO list. An objective list is long and its headings part it, so they stay there.
+LECTURE_LAB = re.compile(r"(?:Lecture|Lab):?", re.I)
+# A scoring rubric: its name alone, and the lines under it that read as one (Shasta College's chemistry courses).
+RUBRIC_NAME = "Rubric"
+RUBRIC_LINE = re.compile(r"Student Action: .+|\d points? - .+|Scoring \d+ points .+")
 
 # What happened to the lines after an outcomes heading in an objective list, and the words the counts print.
 SAME, MOVED, LEFT = "same", "moved", "left"
@@ -111,10 +154,15 @@ AFTER_WORDS = {SAME: "the lines after it left too, for the course's SLO row hold
 # Why a page's own word left a list, and the words the counts print.
 BUTTON, SECTION, EMPTY, LABEL = "button", "section", "empty", "label"
 APPROVALS, EDITOR = "approvals", "editor"
+HELP, LEAD, PART, BASE, TERM, HALF, RUBRIC = "help", "lead_in", "part", "base_course", "term", "lecture_lab", "rubric"
 PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's next section",
                   EMPTY: "the mark of an empty field", LABEL: "the label of an empty field",
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
-                  EDITOR: "an editor's note to delete the line"}
+                  EDITOR: "an editor's note to delete the line",
+                  HELP: "the form's help text", LEAD: "a lead-in, kept as the list's lead where it had none",
+                  PART: "the number of a part of the form", BASE: "the form's mark of a base course",
+                  TERM: "the term the outcomes under it took effect", HALF: "\"Lecture\" or \"Lab\" alone on a line",
+                  RUBRIC: "a scoring rubric"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
 RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels", "letters_mended")
 # The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
@@ -392,6 +440,47 @@ def _words_out(row: dict, find) -> dict:
     return new
 
 
+def lead_in(line: str | None) -> str | None:
+    """The lead-in that a line is, in its own words, and None for every other line. It opens with a capital: a small
+    "student will be able to:" is the end of a line its page broke, and stays beside the start."""
+    said = " ".join((line or "").split())
+    m = LEAD_IN.fullmatch(said) if said[:1].isupper() else None
+    return m["lead"] if m else None
+
+
+def form_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
+    """{place: why} for the lines of a list that are the outline form's own words."""
+    out: dict[int, str] = {}
+    whole = ((PART_NUMBER, PART), (BASE_COURSE, BASE), (TERM_OF_EFFECT, TERM)) + (
+        ((LECTURE_LAB, HALF),) if kind == "slo" else ())
+    for i, line in enumerate(_said(lines)):
+        if line == HELP_TEXT:
+            out[i] = HELP
+        elif lead_in(line):
+            out[i] = LEAD
+        elif line == RUBRIC_NAME or (out.get(i - 1) == RUBRIC and RUBRIC_LINE.fullmatch(line)):
+            out[i] = RUBRIC
+        else:
+            out.update({i: why for pattern, why in whole if pattern.fullmatch(line)})
+    return out
+
+
+def _form_out(row: dict) -> dict:
+    """The row without the form's own words (form_lines); the row itself when it holds none. A list with no lead takes
+    its first lead-in as its own, wherever in the list it stood; a lead the row carries stays."""
+    new = _words_out(row, form_lines)
+
+    def led(block: dict, kind: str, key: str, items: str) -> dict:
+        words = ((block.get("page_words") or {}).get(kind) or {}).get(LEAD)
+        return {**block, key: lead_in(words[0])} if words and block.get(items) and not block.get(key) else block
+    if new is row:
+        return row
+    new = led(led(new, "slo", "lead", "outcomes"), "objective", "objectives_lead", "objectives")
+    if new.get("groups"):
+        new = {**new, "groups": [led(g, "slo", "lead", "outcomes") for g in new["groups"]]}
+    return new
+
+
 def sentence_ends(lines: list[str]) -> list[int]:
     """The places of the one-word lines that end the sentence above them, in a list where one reads "outcome." or
     "outcomes.". A line that closes with a mark is a whole sentence, and nothing joins it."""
@@ -534,5 +623,5 @@ def settle_lists(row: dict, slos_read: bool = True) -> dict:
     leave first (foreign_lines), then every heading (settle_headings, which looks for the button), then the button; the
     ends of broken sentences are joined when nothing stands between a line and its end, the labels leave, and the
     letters a page broke are made whole last."""
-    return _letters_mended(_labels_off(_ends_joined(
-        _words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons))))
+    return _letters_mended(_labels_off(_ends_joined(_form_out(
+        _words_out(settle_headings(_words_out(row, foreign_lines), slos_read), buttons)))))

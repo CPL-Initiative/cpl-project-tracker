@@ -1538,9 +1538,13 @@ def _():
         assert (got["outcomes"], got["shape"], got["heading"]) == ([], "none", None), (r["code"], got["outcomes"][:3])
         assert r["outcomes"][0] == "Course Development Options" and len(got["page_words"]["slo"]["section"]) == len(r["outcomes"])
     others = [(r, reader.settle_lists(r)) for r in rows if r not in form]
-    # VESL 312V's title prints a broken dash; every other course is the row it was.
-    assert [r["code"] for r, got in others if got is not r] == ["VESL 312V"], [r["code"] for r, got in others if got is not r]
-    assert all(got["outcomes"] == r["outcomes"] for r, got in others)
+    # Six lists end with the name of another section of the form (S881), two courses' objectives hold the number of a part,
+    # and VESL 312V's title prints a broken dash; every other course is the row it was.
+    ends = [r["code"] for r, got in others if r["outcomes"][-1] == "Specifications"]
+    assert ends == ["CRIM 12", "CRIM 15", "CRIM 20", "CRIM 28", "CRIM 5", "SOCI 32"], ends
+    changed = [r["code"] for r, got in others if got is not r and r["code"] not in ends]
+    assert changed == ["BIOL C1001", "PSYC C1000", "VESL 312V"], changed
+    assert all(got["outcomes"] == (r["outcomes"][:-1] if r["code"] in ends else r["outcomes"]) for r, got in others)
     moorpark = [r for r in filed_rows("vcccd_moorpark", "52129237815") if "DELETE" in (r.get("objectives") or [])]
     assert sorted(r["code"] for r in moorpark) == ["DES M126", "PHTC M33"], [r["code"] for r in moorpark]
     for r in moorpark:

@@ -118,11 +118,13 @@ def _():
     assert conv.record_codes(ROOT, "20261229") == now and conv.record_codes(ROOT, "20261209") == conv.record_codes(ROOT, "20261228")
 
 
-@check("the loader takes the read: 1,469 SLO rows, 3,775 items, confidence 90, the flag on every row, no skip")
+@check("the loader takes the read: 1,469 SLO rows, 3,773 of the 3,775 items (HIST C1001's list ends with the lines "
+       "'Part 1' and 'Part 2', which say nothing), confidence 90, the flag on every row, no skip")
 def _():
     rows, skipped = load.rows_from(READS, conv.HOST)
     assert skipped == [] and len(rows) == 1469
-    assert sum(len(r["outcomes"]) for r in rows) == 3775
+    assert sum(len(r["outcomes"]) for r in rows) == 3773
+    assert load.PAGE_WORDS == {("San Joaquin Delta College", "slo", "part"): [1, 2]}, load.PAGE_WORDS
     assert {r["kind"] for r in rows} == {"slo"} and {r["confidence"] for r in rows} == {90}
     assert all(conv.FLAG in r["flags"] for r in rows)
     assert {r["college"] for r in rows} == {"San Joaquin Delta College"}
