@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 695 (Dec 30, 04:42Z)
+
+- **A handover of COBIx's that I had missed (#3358, comment 8205860948, 01:16Z):** 37 *Disciplines to confirm* cards that Sam ruled on in another chat on December 29 (*"y all"* at 3:38 PM PT, *"y all but keep 21 weld"* at 3:41 PM PT; filed by COBIx in `docs/reference/sam_rulings.md`, #5829). 35 bulk confirms and 2 single saves (KINE M1864 to Sociology, ENVR M1027 to Ecology); WELD M1137 stays in Welding. **It reached me through COBIx, so the write waits for Sam's own yes in this session** (as the Courses rulings did on December 27). Meanwhile: prepare the add-only migration, its undo and its receipt as a draft pull request (rows in `$S/disc37/rows.json`, the whole comment beside it), nothing applied; ask Sam in one line. COBIx's other facts there: AUTO 220 (CCC000399194) and AUTO 89.4 (CCC000586439) still fold into ALTF 100 X.
+- Checkpoint 18's tests run (`bimghphfm`); its text is `$S/posts/pr_cp18.md`.
+
 ## NEWEST STATE, 694 (Dec 30, 04:41Z)
 
 - **Checkpoint 18 is being written** in worktree `plan`, branch `claude/checkpoint-18-s880`: `$S/cp18.py` has run (handoff, two lanes, lessons, one new note *index the text a search works out*, one updated, the index history, the progress file; headline 20,282 / 16,088 / 118, read live 04:40:26Z). **Left:** the 58 test files (`$S/cp14_py.txt`, `$S/cp14_js.txt`), `check_generated.sh`, commit, the pull request (`$S/posts/pr_cp18.md`), then `cpl_memory` rows for what is new.
