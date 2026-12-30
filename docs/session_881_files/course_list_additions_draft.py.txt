@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Make kb/reference/course_list_additions.csv: the courses active programs name that MAP's export leaves out.
+
+    python3 kb/_course_list_additions.py --build      write the file
+    python3 kb/_course_list_additions.py --check      fail when the committed file is not what this writes
+    python3 kb/_course_list_additions.py --report     the counts, and every course left out with its reason
+
+Plan: docs/plans/missing_courses_plan.md (cleared by COBIx, December 30, 2026). Sources, all committed: the Chancellor's
+Office Program Course File of July 16, 2026 (which programs name which courses, the code, the title, the TOP), the
+state's course file of Fall 2025 (units and credit status), and the export itself (kb/reference/coci_course_list.xlsx).
+
+Two kinds of line so far, each read from the college's own courses:
+  common course number         its code is a common course number (HIST C1001): it carries that number
+  same course under a new code the college's list holds one course of that very title under another code (AHIS 10
+                              became ARTH 10): `beside` names that course, and the new number stands wherever it stands
+A number the export holds, and a code the export holds at the college, need no line: the pages find their card today.
+"""
+import argparse
+import collections
+import csv
+import gzip
+import io
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import course_list as L                                                        # noqa: E402
+from common_title import tidy                                                  # noqa: E402
+
+PROGRAM_FILE = os.path.join(HERE, "reference", "coci_program_course_file.csv.gz")
+FALL_FILE = os.path.join(HERE, "reference", "cb_course_basic_fall2025.csv")
+COMMON = os.path.join(HERE, "reference", "ccn_courses.json")
+SOURCE = "Chancellor's Office Program Course File, July 16, 2026"
+CREDIT = {"D": "Credit Course", "C": "Credit Course"}
+fold = lambda t: re.sub(r"[^a-z0-9]+", " ", str(t or "").lower()).strip()      # noqa: E731
+
+
+def code_key(text):
+    """A code as the pages compare it: no space, hyphen, slash or leading zero; the decimal point stays."""
+    s = re.sub(r"[\s\-/&]+", "", str(text or "")).upper()
+    return re.sub(r"(^|[^0-9.])0+([0-9])", r"\1\2", s)
+
+
+def digits(text):
+    return re.sub(r"^[A-Z&/ \-]+", "", str(text or "").upper()).lstrip("0")
+
+
+def split_code(crs, subjects):
+    """CDEVC1000 is CDEV C1000 and ARTHV02F is ARTH V02F: the longest subject the college uses, then the number."""
+    m = re.match(r"^([A-Z]{2,5})(C[12]\d{3}[A-Z]?)$", crs)
+    if m:
+        return m.group(1), m.group(2)
+    for n in range(len(crs) - 1, 0, -1):
+        if crs[:n] in subjects and re.search(r"\d", crs[n:]):
+            return crs[:n], crs[n:]
+    m = re.match(r"^([A-Z&/]+)[ \-]?(.*\d.*)$", crs)
+    return (m.group(1), m.group(2)) if m else (crs, "")
+
+
+def read_export():
+    """The export by control number, and each college's codes, titles, subjects and spelling of its name."""
+    held, by_code, by_title, subjects, tops = {}, {}, {}, {}, {}
+    for row, extra in L.rows(path=""):                                          # the export alone
+        number = " ".join(str(row[1] or "").split()).upper()
+        college, code = str(row[0] or ""), ("%s %s" % (row[2] or "", row[3] if row[3] is not None else "")).strip()
+        one = {"number": number, "college": college, "code": code, "title": str(row[4] or ""), "credit": row[6]}
+        held.setdefault(number, one)
+        by_code.setdefault((college, code_key(code)), []).append(one)
+        by_title.setdefault((college, fold(row[4])), []).append(one)
+        subjects.setdefault(college, set()).add(str(row[2] or "").upper().strip())
+        top = str(row[8] or "")
+        if ":" in top:
+            tops.setdefault(top.partition(":")[0].replace(".", ""), top)
+    return held, by_code, by_title, subjects, tops
+
+
+def college_names(held):
+    """The state's college code to the name the export uses, settled by the courses both files hold."""
+    votes = collections.defaultdict(collections.Counter)
+    for r in program_rows():
+        one = held.get(r["CourseControlNumber"].strip().upper())
+        if one:
+            votes[r["CollegeCode"]][one["college"]] += 1
+    return {k: c.most_common(1)[0][0] for k, c in votes.items()}
+
+
+def program_rows():
+    with gzip.open(PROGRAM_FILE) as raw:
+        for r in csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace", newline="")):
+            yield r
+
+
+def fall_rows():
+    out = {}
+    with open(FALL_FILE, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        for r in csv.DictReader(fh):
+            out[r["CB_CONTROL_NUMBER"].strip().upper()] = r
+    return out
+
+
+def make():
+    """(lines, why): the lines of the file in order, and every course an active program names that gets none."""
+    held, by_code, by_title, subjects, tops = read_export()
+    names, fall = college_names(held), fall_rows()
+    common = {c["ccn"]: c for c in json.load(open(COMMON, encoding="utf-8"))["courses"]}
+    want = {}
+    for r in program_rows():
+        number = r["CourseControlNumber"].strip().upper()
+        if r["ProgramStatus"] == "Active" and r["CourseStatus"] in ("Active", "Approved") and number and number not in held:
+            want.setdefault(number, r)
+    lines, why = [], collections.defaultdict(list)
+    for number, r in sorted(want.items()):
+        college, crs, title = names.get(r["CollegeCode"], ""), r["CrsId"].strip().upper(), " ".join(r["Title"].split())
+        row = {k: "" for k in L.COLUMNS + L.EXTRA}
+        subject, num = split_code(crs, subjects.get(college, ()))
+        row.update(College=college, CourseControlNumber=number, Subject=subject, Course_Number=num, CourseTitle=tidy(title),
+                   TopCode=tops.get(r["TopCode"], r["TopCode"]), source=SOURCE)
+        f = fall.get(number)
+        if f:
+            units = f["CB_UNITS_MAXIMUM"].strip()
+            row.update(UnitValue=units, CreditType=CREDIT.get(f["CB_CREDIT_STATUS"].strip(), ""),
+                       source=SOURCE + "; units from the state's course file, Fall 2025")
+        ccn = "%s %s" % (subject, num)
+        same = by_title.get((college, fold(title)), []) if fold(title) else []
+        if not college:
+            why["the college's code is in no course we hold"].append((number, crs, title))
+        elif by_code.get((college, code_key(crs))):
+            why["the college's list holds that code: its card is found today"].append((number, crs, title))
+        elif ccn in common:
+            row.update(CommonCourseNumber=ccn, card=ccn, evidence="common course number", confidence="95")
+            lines.append(row)
+        elif same:
+            alike = [o for o in same if digits(o["code"]) == digits(num)]
+            one = same[0] if len({o["number"] for o in same}) == 1 else alike[0] if len({o["number"] for o in alike}) == 1 else None
+            if not one:
+                why["several courses of that title at the college, none with its number"].append((number, crs, title))
+                continue
+            row.update(CourseTitle=one["title"] or row["CourseTitle"], CreditType=row["CreditType"] or one["credit"] or "",
+                       beside=one["number"], evidence="same course under a new code",
+                       confidence="90" if len({o["number"] for o in same}) == 1 else "85", flag="continues %s" % one["code"])
+            lines.append(row)
+        else:
+            why["no course of that title at the college: the next step's"].append((number, crs, title))
+    return lines, why
+
+
+def text(lines):
+    out = io.StringIO()
+    w = csv.DictWriter(out, fieldnames=L.COLUMNS + L.EXTRA, lineterminator="\n")
+    w.writeheader()
+    for r in sorted(lines, key=lambda r: (r["College"], r["Subject"], r["Course_Number"], r["CourseControlNumber"])):
+        w.writerow(r)
+    return out.getvalue()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    for a in ("build", "check", "report"):
+        ap.add_argument("--" + a, action="store_true")
+    o = ap.parse_args()
+    lines, why = make()
+    print("lines:", len(lines), dict(collections.Counter(r["evidence"] for r in lines)))
+    for k, v in sorted(why.items(), key=lambda x: -len(x[1])):
+        print("  no line, %s: %d" % (k, len(v)))
+        for x in v[:20] if o.report and len(v) < 60 else ():
+            print("     ", *x)
+    if o.build:
+        with open(L.ADDITIONS, "w", encoding="utf-8", newline="") as fh:
+            fh.write(text(lines))
+    if o.check and open(L.ADDITIONS, encoding="utf-8", newline="").read() != text(lines):
+        raise SystemExit("kb/reference/course_list_additions.csv is not what kb/_course_list_additions.py --build writes")
+
+
+if __name__ == "__main__":
+    main()
