@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 670 (Dec 30, 02:11Z)
+
+- **The rereads work:** Coastline's 3 and Golden West's 3 stand live with their new run id, no course and no other program's heading (read 02:10:48Z). The job goes on by itself (output `tasks/bybm4jk1l.output`; it ends with *ALL DONE*).
+- **Golden West 18419** (*Criminal Justice: Corrections*, not in the catalog) has no live row, and a reread adds none. After the job ends: `step=load`, `college=Golden West College`, `only=18419`, so its plain reason stands live too.
+- **One check-in stands:** 03:06Z (`trig_01WDwQgy6reaBf4dqkfmF4Dt`). The 02:10Z one fired and is answered.
+
 ## NEWEST STATE, 669 (Dec 30, 02:08Z)
 
 - **COBIx: No blockers on #5826** (`8479acfd4f`, comment 8206810823); it merges on a green `test`, then the column is applied by itself. **Then the first small display run:** `gh api -X POST repos/cpl-initiative/cpl-project-tracker/actions/workflows/program-requirements-college.yml/dispatches -f ref=main -f "inputs[step]=display" -f "inputs[extract]=0" -f "inputs[display_college]=Diablo Valley College"`. A good log: *242 rows hold none yet … confirmed: written 2 of 2 … errors 0*.
