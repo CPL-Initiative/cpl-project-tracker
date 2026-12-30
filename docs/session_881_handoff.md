@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 869 (Dec 30, 19:18Z): THE CLOSING HANDOFF IS #5885 (DRAFT), #5884 IN ITS TESTS
+
+- **Sam, about 11:17 AM PT, on the pictures:** *"mocks look amazing!"*
+- **#5885** (branch `claude/checkpoint-21-s880`, head 892f58768e, worktree `ladders`): opened as a draft at 19:18Z. 57 of the 58 test files pass; the last, `tests/course_outcomes_objectives_standing_test.py`, runs alone. When it passes: `gh api -X POST $R/pulls/5885/ccr/ready_for_review`. Push nothing more to it.
+- **#5884** (nested bars, averages, smaller names): ready, `fast` running since 19:12Z. The background job `$S/front_check/live_nested.sh` waits for the live site and looks at three screens (picture `$S/stud/live_nested.png`).
+- **Counts read at 11:14 AM PT:** 16,156 pass every check at 118 colleges; 18,140 name careers.
+- **Left to close, in order:** both merged and the bars seen live · the end line on #3358 · subscriptions dropped (#5884, #5885), the mock's page watch, jobs · the last reply with *Ending now* and the opening line.
+
 ## NEWEST STATE, 868 (Dec 30, 19:12Z): THE LAST FRONT PAGE CHANGE IS #5884; SAM WAITS FOR THE HANDOFF
 
 - **Sam, about 11:08 AM PT:** *"i've got a new session queue up and ready for your handoff..."* So: write the closing checkpoint now, beside #5884's tests.
