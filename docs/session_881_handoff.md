@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 685 (Dec 30, 03:27Z)
+
+- **The whole display step is done, and every record shows its figures:** run 52667758893, build `5b931a706a47`: *185 to write, 20310 already hold …; written 185 of 185; errors 0; not confirmed 0; 1 record stored in the bucket*. Live at 03:26:36Z: 0 of 20,511 records without a display (87 before), the database at rest all the way. Sam is told that the last 87 are filled; **owed: the live look and one closing line.**
+- The fix for `main`: the address of a program at a college with nothing left to pass was *repaired* to the college's own panel (`PANE_OK`, `commons_data.js` 1304). Now it is allowed, and the count answers (`allPass(c)`). Its test runs again.
+
 ## NEWEST STATE, 684 (Dec 30, 03:26Z)
 
 - **The 76th compact is behind me; re-grounded** (shared memory, rulings to Dec 29, COBIx's newest: *No blockers* on #5819, the nightly brief on #3358 and its source issue #5830). Sam has typed nothing since *Great! Thanks:)* (Dec 29, about 4:31 PM PT).
