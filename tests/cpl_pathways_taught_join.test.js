@@ -80,6 +80,17 @@ rule("the rest of a series comes with one of it", "ASE automotive certifications
   { builders: [["Bakersfield", "Central Valley/Mother Lode", "", "ASE A1 \u2014 Engine Repair", "MAPICI-ASE1-1-001"]] });
 rule("a group that names no one certification takes none", "IT support (no single CompTIA certification named)", ["Google IT Support Professional Certificate", "CompTIA A+"], "");
 
+// Where each group opens on CPL Pathways, as the Adult Ed page's own links name it (Sam, 2026-12-30: "pick the best features
+// from each view and make sure a version of those are on our views").
+const opensAt = box.window.CPL_PATHWAYS_TAUGHT.opensAt, held = {}, UNNAMED = /not named|no single/i;
+LIST.forEach((c) => { held[c.t] = (c.a || []).length; });
+const spots = FAMS.map((f) => [f.name, opensAt(f.name, Array.from(got[f.id]), held, !UNNAMED.test(f.name))]);
+const spot = (n) => JSON.stringify((spots.find((x) => x[0] === n) || [])[1]);
+check("⭐ every group opens a credential the list holds, or words that find two of them; only one that names no certification opens nothing",
+  spots.every(([n, to]) => (to ? (to.cred ? listed.has(to.cred) || to.cred === n : LIST.filter((c) => to.words.toLowerCase().split(" ").every((w) => c.t.toLowerCase().includes(w))).length > 1) : UNNAMED.test(n))),
+  spots.filter(([n, to]) => !to || to.cred && !listed.has(to.cred) && to.cred !== n).map((x) => x[0]).join("; "));
+check("⭐ EMT opens its credential, and ASE, which is many, opens the list of them", spot("EMT certification") === '{"cred":"Emergency Medical Technician"}' && spot("ASE automotive certifications") === '{"words":"ASE"}', spot("EMT certification") + spot("ASE automotive certifications"));
+
 let pass = 0;
 results.forEach(([n, ok, why]) => { console.log((ok ? "PASS" : "FAIL") + "  " + n + (!ok && why ? "  (" + why + ")" : "")); if (ok) pass++; });
 console.log("\n" + pass + "/" + results.length + " checks passed: the join behind Also taught in");
