@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 652 (Dec 30, 01:19Z)
+
+- **COBIx: Blockers on #5821** (the refresh, head `721d141f0c`, comment 8205900070): a fill whose response is lost leaves rows without a fingerprint, and the undo record would then erase their displays. Sent to its helper (`a121a83432dac7522`), with the asks for its report: the fill's pace on 20,433 large values, the order of steps after the merge, the undo of each, the SQL proof's result.
+- #5819's suites are green (round 14, a draft; its helper has not reported). The 01:13Z check-in fired; the next one is to be armed.
+
 ## NEWEST STATE, 651 (Dec 30, 01:19Z)
 
 - **Live and looked at:** Sierra's *Try again* on the site (a refused answer reads *I couldn't answer just now.*, one **Try again**); the lists' new words are in the live file. **Her answer to Sam's POST sentence agrees with the page:** no credit at Fresno City College yet, 37 colleges award it (run 52652819693). **Sam is told of these in this turn's closing.**
