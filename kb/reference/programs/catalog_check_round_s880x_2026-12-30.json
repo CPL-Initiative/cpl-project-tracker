@@ -1,0 +1,2269 @@
+{
+ "round": "catalog-check-s880x-2026-12-30",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Los Angeles City College (6), San Diego Mesa College (6), West Valley College (6), Chabot College (5), Moorpark College (5), Ventura College (5), College of the Siskiyous (5) and Taft College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way)."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "C": "Not in the parts of the catalog that could be read: another part could not, and the tracked row that unread names waits on it (not_in_current_catalog_verify); it stays in the count.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or not to be read, or named by the college's own gap file, which counts it (counted_by)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements, or a part of the catalog could not be read (letter C). 90 also stands for a printed title that adds the words 'Area of Emphasis' to the state's, and for a program whose pages could not be read. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Los Angeles City College prints the state's own number under every program's heading, and all six programs stand there. The Essential Skills certificate ends with one or two courses of any other Cal-GETC area; its record holds the courses the catalog's pattern prints for those areas. San Diego Mesa College's catalog names all six programs. Elementary Teacher Education: Integrated Programs (45826) prints outcomes and no list of courses on its page, so its record holds none and is marked courses_not_read. The Cal-GETC pattern is shared with City and Miramar: the record keeps the courses it marks for Mesa, with those the addendum of June to October 2026 adds, which the pattern's page prints already. West Valley College's robots.txt disallows automated reads, so no page of it was opened in this round, and its six verdicts rest on the November and December reads on file. Its Cal-GETC certificate (45363) is in the catalog and could not be read, so it waits for a person to supply the catalog's PDF. Chabot College's list still names its three Spanish awards, and each entry is empty: a title and nothing under it. They have no record until the college fills them. Technical Theater prints the state's control number, 12 units and 3 of the 11 courses the state lists. Moorpark College prints the chemistry degree for UC transfer under a title of its own words, so its record is a close match at 75, with all 16 of the state's courses. Ventura College prints all five of its programs. Its Cal-GETC certificate had no record because an earlier read took another page; its own page prints the areas with their courses. The catalog heads the state's 'Chicana/o Studies' transfer degree 'Chicana/o Studies, Latina/o Studies', so that record is a close match at 75. College of the Siskiyous prints none of its five programs. It offers the two music awards as degrees alone, each with its record here, and its one certificate of a general education pattern is Cal-GETC. Taft College prints both liberal arts emphases, each on its own page with 18 units and no learning outcomes. Two newer degrees, Environmental Health and Safety and the Pre-Nursing emphasis, stand in no part of the catalog that could be read; they stay in the count until the addendum is read.",
+ "colleges": {
+  "Los Angeles City College": {
+   "slug": "los_angeles_city",
+   "programs": 6,
+   "catalog": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 367 pages updated on October 30, 2026: each program's own section, which prints the state's number under its heading, and the Cal-GETC pattern (PDF pp.60-61). The college's page of catalogs links no addendum to it"
+  },
+  "San Diego Mesa College": {
+   "slug": "san_diego_mesa",
+   "programs": 6,
+   "catalog": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541",
+   "index_read": "the college's 2026-2027 catalog (catalog 70): its list of 200 programs, its addendum, the entries of the six programs, and the Transfer Guide's Cal-GETC pattern with its areas"
+  },
+  "West Valley College": {
+   "slug": "west_valley",
+   "programs": 6,
+   "catalog": "https://www.westvalley.edu/catalog/",
+   "index_read": "nothing on December 30: the college's robots.txt disallows automated reads of its site. The verdicts rest on what is on file: 147 program pages of the 2026-2027 online catalog, read on November 25 and 29, 2026, and the check of the catalog's PDF of December 15"
+  },
+  "Chabot College": {
+   "slug": "chabot",
+   "programs": 5,
+   "catalog": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084",
+   "index_read": "the college's 2026-2027 catalog (catalog 2114): its list of 247 degrees and certificates and its 25 noncredit certificates, the entries of the four programs it names, the two automotive entries nearest to the fifth, and its page of addenda, which prints no entry"
+  },
+  "Moorpark College": {
+   "slug": "moorpark",
+   "programs": 5,
+   "catalog": "https://catalog.vcccd.edu/moorpark/",
+   "index_read": "the college's 2026-2027 online catalog: its list of 151 programs, the pages of the three programs it names, the mathematics, noncredit and communication studies pages, where the other two could stand, and its addendum, which names 5 changes (Summer 2026 to Spring 2027)"
+  },
+  "Ventura College": {
+   "slug": "ventura",
+   "programs": 5,
+   "catalog": "https://catalog.vcccd.edu/ventura/",
+   "index_read": "the college's 2026-2027 online catalog: its A to Z list of 270 names, programs and departments together, the pages of the five programs, all of which it names, and its addendum, which names 18 changes for Fall 2026"
+  },
+  "College of the Siskiyous": {
+   "slug": "college_of_the_siskiyous",
+   "programs": 5,
+   "catalog": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/2026-27cataloghomepage",
+   "index_read": "the college's 2026-2027 online catalog: its list of 85 degrees and certificates, its lists of 20 A.A. degrees, 13 certificates of achievement and 8 local certificates, the two music degrees, the Cal-GETC certificate, the page of general education, and the change log, whose newest entry is of November 10, 2026"
+  },
+  "Taft College": {
+   "slug": "taft",
+   "programs": 5,
+   "catalog": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog",
+   "index_read": "the 2026-2027 online catalog's list of 52 degrees and certificates, its page of 8 liberal arts emphases with the two these programs name, and the pages of Occupational Safety and Health and of the Cal-GETC certificate; its menu names an addendum and gives no address for it, so the addendum was not read"
+  }
+ },
+ "reads": [
+  {
+   "run": "52748676871",
+   "plan": "kb/college_reads/los_angeles_city_missing_programs_s880.json",
+   "college": "Los Angeles City College",
+   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf",
+   "sha256": "0153666646617ccf",
+   "pages": 2,
+   "how": "one PDF, 332 of its 367 pages printed (a page that lists staff is left out), and the college's front page, read for the catalog's address."
+  },
+  {
+   "run": "52751156582",
+   "plan": "kb/college_reads/los_angeles_city_missing_programs_s880_2.json",
+   "college": "Los Angeles City College",
+   "url": "https://www.lacc.edu/academic-resources/college-catalog",
+   "sha256": "ef65eedd7ff6c3c4",
+   "pages": 2,
+   "how": "the page of catalogs, which names this PDF as the complete 2026-2027 catalog, and the addendum it links, of 2025-2026, an older edition that no verdict uses."
+  },
+  {
+   "run": "52748676871",
+   "plan": "kb/college_reads/san_diego_mesa_missing_programs_s880.json",
+   "college": "San Diego Mesa College",
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17541",
+   "sha256": "273fd485a3dcd4e4",
+   "pages": 5,
+   "how": "5 pages: the list of catalogs, the 2026-2027 catalog's sections, its list of programs with their numbers, and its addendum."
+  },
+  {
+   "run": "52751156582",
+   "plan": "kb/college_reads/san_diego_mesa_missing_programs_s880_2.json",
+   "college": "San Diego Mesa College",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17555",
+   "sha256": "4fe304171976d96f",
+   "pages": 11,
+   "how": "11 pages: the six entries, two entries opened for the outcomes question, the parts of the Transfer Guide and of the academic requirements, and the page that offers the catalog as a file."
+  },
+  {
+   "run": "52752921092",
+   "plan": "kb/college_reads/san_diego_mesa_missing_programs_s880_3.json",
+   "college": "San Diego Mesa College",
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17787",
+   "sha256": "08c51f2bfb61ea67",
+   "pages": 4,
+   "how": "4 pages: the parts of two sections, by name and number, and the lists of the entry that prints none."
+  },
+  {
+   "run": "52753285041",
+   "plan": "kb/college_reads/san_diego_mesa_missing_programs_s880_4.json",
+   "college": "San Diego Mesa College",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/18510/18613/18651",
+   "sha256": "87bf2b4ce32a0f38",
+   "pages": 4,
+   "how": "4 pages: the Cal-GETC pattern, with the courses of areas 2 and 4, and its parts; and two parts of one entry that the catalog marks to stay off its web page, which no record uses."
+  },
+  {
+   "run": "52754056426",
+   "plan": "kb/college_reads/san_diego_mesa_missing_programs_s880_5.json",
+   "college": "San Diego Mesa College",
+   "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=19724",
+   "sha256": "a642de7ea775eba7",
+   "pages": 1,
+   "how": "1 page: the six areas of the pattern, by name and number."
+  },
+  {
+   "run": "52754379047",
+   "plan": "kb/college_reads/san_diego_mesa_missing_programs_s880_6.json",
+   "college": "San Diego Mesa College",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/18510/19724/19725",
+   "sha256": "6a1db96c9c3cd4c5",
+   "pages": 4,
+   "how": "4 pages: areas 1, 3, 5 and 6 with their courses."
+  },
+  {
+   "run": "45602612349",
+   "plan": "kb/program_requirements_college/west_valley/capture.json",
+   "college": "West Valley College",
+   "url": "https://www.westvalley.edu/catalog/",
+   "pages": 147,
+   "how": "147 pages, read on November 25, 2026 by the program harvest: every program page of the 2026-2027 online catalog. Its file on hand names each program it found and each it did not."
+  },
+  {
+   "run": "46234851409",
+   "plan": "kb/program_requirements_college/west_valley/capture_preview.json",
+   "college": "West Valley College",
+   "url": "https://www.westvalley.edu/catalog/",
+   "pages": 147,
+   "how": "147 pages, read on November 29, 2026 by the program harvest: every program page of the 2026-2027 online catalog. Its file on hand names each program it found and each it did not."
+  },
+  {
+   "run": "52661959053",
+   "plan": "kb/college_reads/chabot_wrong_page_2_s880.json",
+   "college": "Chabot College",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+   "sha256": "580647005b61f4bc",
+   "pages": 2,
+   "how": "2 pages: the catalog's list of 247 degrees and certificates and its list of noncredit certificates, read by the round on records that cited the wrong page."
+  },
+  {
+   "run": "52748676871",
+   "plan": "kb/college_reads/chabot_missing_programs_s880.json",
+   "college": "Chabot College",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6544",
+   "sha256": "cc236a9ba943fcd4",
+   "pages": 10,
+   "how": "10 pages: the list of catalogs, the 2026-2027 catalog's sections, the entries of four programs, the two automotive entries, and two entries opened for the outcomes question."
+  },
+  {
+   "run": "52751156582",
+   "plan": "kb/college_reads/chabot_missing_programs_s880_2.json",
+   "college": "Chabot College",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/7214/7214/7214",
+   "sha256": "8f10b526672c97bf",
+   "pages": 9,
+   "how": "9 pages: each of the three empty Spanish entries again, by its number and by its parts, the page of addenda twice, and the page that offers the catalog as a file."
+  },
+  {
+   "run": "52501038755",
+   "plan": "kb/college_reads/moorpark_empty_records_s880.json",
+   "college": "Moorpark College",
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+   "sha256": "6cbf8538c9f210e9",
+   "pages": 1,
+   "how": "the catalog's list of programs, read on December 29 by the round on records with no course."
+  },
+  {
+   "run": "52748676871",
+   "plan": "kb/college_reads/moorpark_missing_programs_s880.json",
+   "college": "Moorpark College",
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-history-aat/",
+   "sha256": "2dd2f035338d5e77",
+   "pages": 7,
+   "how": "7 pages: the three printed programs, three department pages and the addendum."
+  },
+  {
+   "run": "52748676871",
+   "plan": "kb/college_reads/ventura_missing_programs_s880.json",
+   "college": "Ventura College",
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/",
+   "sha256": "28d0e8e7dabc0241",
+   "pages": 10,
+   "how": "10 addresses: the A to Z list, the addendum and seven department pages, read for the addresses of the five programs, and an address tried for the Cal-GETC pattern, which answered 404."
+  },
+  {
+   "run": "52751156582",
+   "plan": "kb/college_reads/ventura_missing_programs_s880_2.json",
+   "college": "Ventura College",
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/ican-job-cocn/",
+   "sha256": "926e277f859bc5d6",
+   "pages": 6,
+   "how": "6 pages: the five programs' own pages and the Cal-GETC pattern in the transfer section, whose lists hold the same courses area by area."
+  },
+  {
+   "run": "52748676871",
+   "plan": "kb/college_reads/siskiyous_missing_programs_s880.json",
+   "college": "College of the Siskiyous",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,cal-getc-california-general-education-transfer-curriculum-coa-fall-2026?tenant=siskiyous.elumenapp.com",
+   "sha256": "548ea5656af8c4f1",
+   "pages": 8,
+   "how": "8 pages: the catalog's home page, the two music degrees, each read twice, the Cal-GETC certificate, and two noncredit certificates opened for the outcomes question."
+  },
+  {
+   "run": "52751156582",
+   "plan": "kb/college_reads/siskiyous_missing_programs_s880_2.json",
+   "college": "College of the Siskiyous",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,degreesandcertificatesa-z?tenant=siskiyous.elumenapp.com",
+   "sha256": "198f335770ae0602",
+   "pages": 10,
+   "how": "10 pages: the list of degrees and certificates and the change log, each read twice, and the lists by kind of award, the new programs and the page of general education."
+  },
+  {
+   "run": "52629540480",
+   "plan": "kb/college_reads/taft_wrong_page_s880.json",
+   "college": "Taft College",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+   "sha256": "d8f45a92ae310906",
+   "pages": 5,
+   "how": "5 pages, read December 29 for the wrong-page round: the list of degrees and certificates, two pages of another program, the certification process and the Cal-GETC program."
+  },
+  {
+   "run": "52748676871",
+   "plan": "kb/college_reads/taft_missing_programs_s880.json",
+   "college": "Taft College",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis",
+   "sha256": "48e63fb7f4572a85",
+   "pages": 7,
+   "how": "7 pages: the liberal arts page and its health and physical education emphasis, the department pages of Physical Education and of Occupational Safety and Health, the Cal-GETC certificate, and two programs opened for the outcomes question."
+  },
+  {
+   "run": "52751156582",
+   "plan": "kb/college_reads/taft_missing_programs_s880_2.json",
+   "college": "Taft College",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-business-and-technology-associate-in-arts",
+   "sha256": "5ee89aa0d3a6161b",
+   "pages": 2,
+   "how": "2 pages: the business and technology emphasis, and the Physical Education degree's own page."
+  }
+ ],
+ "totals": {
+  "programs": 43,
+  "answers": {
+   "a": 23,
+   "c": 19,
+   "d": 1
+  },
+  "verdicts": {
+   "CLOSE": 2,
+   "EXACT": 21,
+   "NOT LISTED": 16,
+   "NOT READ": 1,
+   "RETIRED": 3
+  },
+  "letters": {
+   "C": 2,
+   "D": 14,
+   "R": 2,
+   "none": 25
+  },
+  "records_filed": 23,
+  "held_by_ruling": 0,
+  "found_page_empty": 3,
+  "colleges": {
+   "Los Angeles City College": {
+    "programs": 6,
+    "answers": {
+     "a": 6
+    },
+    "verdicts": {
+     "EXACT": 6
+    },
+    "letters": {
+     "none": 6
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "San Diego Mesa College": {
+    "programs": 6,
+    "answers": {
+     "a": 6
+    },
+    "verdicts": {
+     "EXACT": 6
+    },
+    "letters": {
+     "none": 6
+    },
+    "records_filed": 6,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "West Valley College": {
+    "programs": 6,
+    "answers": {
+     "c": 5,
+     "d": 1
+    },
+    "verdicts": {
+     "NOT LISTED": 5,
+     "NOT READ": 1
+    },
+    "letters": {
+     "D": 5,
+     "none": 1
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Chabot College": {
+    "programs": 5,
+    "answers": {
+     "a": 1,
+     "c": 4
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 4
+    },
+    "letters": {
+     "D": 4,
+     "none": 1
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 3
+   },
+   "Moorpark College": {
+    "programs": 5,
+    "answers": {
+     "a": 3,
+     "c": 2
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 2,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "R": 1,
+     "none": 2
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Ventura College": {
+    "programs": 5,
+    "answers": {
+     "a": 5
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 4
+    },
+    "letters": {
+     "R": 1,
+     "none": 4
+    },
+    "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "College of the Siskiyous": {
+    "programs": 5,
+    "answers": {
+     "c": 5
+    },
+    "verdicts": {
+     "NOT LISTED": 3,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 3,
+     "none": 2
+    },
+    "records_filed": 0,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Taft College": {
+    "programs": 5,
+    "answers": {
+     "a": 2,
+     "c": 3
+    },
+    "verdicts": {
+     "EXACT": 2,
+     "NOT LISTED": 2,
+     "RETIRED": 1
+    },
+    "letters": {
+     "C": 2,
+     "none": 3
+    },
+    "records_filed": 2,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Los Angeles City College",
+   "slug": "los_angeles_city",
+   "cn": "37221",
+   "title": "FILM, TELEVISION, AND ELECTRONIC MEDIA",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=184",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    },
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=185",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    }
+   ],
+   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=184",
+   "evidence": "The catalog prints the program under its own title and award, 'Film, Television, and Electronic Media Associate in Science (AS-T) Degree', with the state's own number, 37221 (PDF pp.184-185): five lists, 18 to 20 units in the major and three outcomes. It prints 45 of the 178 courses the state lists. Most of the others are arts and humanities courses, which the page's List C admits by their Cal-GETC area without naming them.",
+   "state_courses": {
+    "listed": 178,
+    "active": 156
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/los_angeles_city/records/37221.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles City College",
+   "slug": "los_angeles_city",
+   "cn": "38651",
+   "title": "DIGITAL PROSTHETIC DENTISTRY",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=96",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    }
+   ],
+   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=96",
+   "evidence": "The catalog prints the program under its own title and award, 'Digital Prosthetic Dentistry Certificate of Achievement', with the state's own number, 38651 (PDF p.96): one list of two courses, 16 units and nine outcomes. Both are the courses the state lists, though the state's file marks both inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/los_angeles_city/records/38651.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles City College",
+   "slug": "los_angeles_city",
+   "cn": "40566",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=77",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    }
+   ],
+   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=77",
+   "evidence": "The catalog prints the program under its own title and award, 'Economics Associate in Arts (AA-T) Degree', with the state's own number, 40566 (PDF p.77): three lists, 20 to 25 units in the major and seven outcomes. It prints 23 of the 80 courses the state lists. Most of the others are social science courses, and the page's List B no longer takes them.",
+   "state_courses": {
+    "listed": 80,
+    "active": 74
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/los_angeles_city/records/40566.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles City College",
+   "slug": "los_angeles_city",
+   "cn": "41271",
+   "title": "LAW AND ETHICS IN BUSINESS",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=227",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    }
+   ],
+   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=227",
+   "evidence": "The catalog prints the program under its own title and award, 'Law and Ethics in Business Certificate of Completion', with the state's own number, 41271 (PDF p.227): one list of two courses, 72 hours and two outcomes. Both are the courses the state lists, though the state's file marks both inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/los_angeles_city/records/41271.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles City College",
+   "slug": "los_angeles_city",
+   "cn": "44630",
+   "title": "Community Health Worker",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=220",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    }
+   ],
+   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=220",
+   "evidence": "The catalog prints the program under its own title and award, 'Community Health Worker Certificate of Completion', with the state's own number, 44630 (PDF p.220): two lists, 72 to 108 hours and three outcomes. They hold all five courses the state lists.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/los_angeles_city/records/44630.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles City College",
+   "slug": "los_angeles_city",
+   "cn": "45008",
+   "title": "Essential Skills",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=215",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    },
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=216",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    },
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=60",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    },
+    {
+     "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=61",
+     "status": 200,
+     "sha256": "0153666646617ccf"
+    }
+   ],
+   "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=215",
+   "evidence": "The catalog prints the program under its own title and award, 'Essential Skills Certificate of Achievement', with the state's own number, 45008 (PDF pp.215-216): five lists, 16 to 20 units and ten outcomes. The last list takes one or two courses of any other Cal-GETC area, and the pattern names them (PDF pp.60-61). They hold 209 of the 212 courses the state lists.",
+   "state_courses": {
+    "listed": 212,
+    "active": 206
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/los_angeles_city/records/45008.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "San Diego Mesa College",
+   "slug": "san_diego_mesa",
+   "cn": "11726",
+   "title": "Architecture: University Track",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17541",
+     "status": 200,
+     "sha256": "273fd485a3dcd4e4"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17555",
+     "status": 200,
+     "sha256": "4fe304171976d96f"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17555",
+   "evidence": "The catalog's list of 200 programs names 'Architecture: University Track - Associate of Science Degree'. Its entry prints 10 courses, 35 units and 11 outcomes. Of the 10 courses the state lists, on construction and drafting, it prints one (ARCH 130); no other entry carries this title.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/san_diego_mesa/records/11726.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "San Diego Mesa College",
+   "slug": "san_diego_mesa",
+   "cn": "18281",
+   "title": "Liberal Arts & Sciences: Soc & Beh Sciences-Human Developmen",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17541",
+     "status": 200,
+     "sha256": "273fd485a3dcd4e4"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17666",
+     "status": 200,
+     "sha256": "c9a596966c759bbf"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17666",
+   "evidence": "The catalog's list of 200 programs names 'Liberal Arts and Sciences: Social and Behavioral Sciences-Human Development - Associate of Arts Degree'. Its entry prints 21 courses, 18 units and 4 outcomes. The state's file cuts the title short and lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/san_diego_mesa/records/18281.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "San Diego Mesa College",
+   "slug": "san_diego_mesa",
+   "cn": "18283",
+   "title": "Liberal Arts & Sciences: Soc & Beh Sciences-Political Scienc",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17541",
+     "status": 200,
+     "sha256": "273fd485a3dcd4e4"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17667",
+     "status": 200,
+     "sha256": "aa6e720f60c75547"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17667",
+   "evidence": "The catalog's list of 200 programs names 'Liberal Arts and Sciences: Social and Behavioral Sciences-Political Science - Associate of Arts Degree'. Its entry prints 6 courses, 18 units and 4 outcomes. The state's file cuts the title short and lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/san_diego_mesa/records/18283.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego Mesa College",
+   "slug": "san_diego_mesa",
+   "cn": "18285",
+   "title": "Liberal Arts & Sciences: Soc & Beh Sciences-Social Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17541",
+     "status": 200,
+     "sha256": "273fd485a3dcd4e4"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17668",
+     "status": 200,
+     "sha256": "c27e83ef6771a51c"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17668",
+   "evidence": "The catalog's list of 200 programs names 'Liberal Arts and Sciences: Social and Behavioral Sciences-Social Sciences - Associate of Arts Degree'. Its entry prints 22 courses, 18 units and 4 outcomes. The state's file shortens the title and lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/san_diego_mesa/records/18285.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "San Diego Mesa College",
+   "slug": "san_diego_mesa",
+   "cn": "44739",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17541",
+     "status": 200,
+     "sha256": "273fd485a3dcd4e4"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/19639",
+     "status": 200,
+     "sha256": "36f3405ce469b629"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/18510/18613/18651",
+     "status": 200,
+     "sha256": "87bf2b4ce32a0f38"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/18510/19724/19725",
+     "status": 200,
+     "sha256": "6a1db96c9c3cd4c5"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/18510/19724/19731",
+     "status": 200,
+     "sha256": "ab0a1c4f60356727"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/18510/19724/19736",
+     "status": 200,
+     "sha256": "6df614f4563b58d7"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/18510/19724/19741",
+     "status": 200,
+     "sha256": "a37bf92f9bfdba3b"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/19639",
+   "evidence": "The catalog's list of 200 programs names 'California General Education Transfer Curriculum (CAL-GETC) - Certificate of Achievement'. Its entry prints 34 units and 7 outcomes, and sends the student to the Cal-GETC pattern of the same catalog, whose six areas print the courses, 304 of them approved at Mesa. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582, 52753285041, 52754379047",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/san_diego_mesa/records/44739.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "San Diego Mesa College",
+   "slug": "san_diego_mesa",
+   "cn": "45826",
+   "title": "Elementary Teacher Education: Integrated Programs",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://sdccd.curriqunet.com/Catalog/_getNavigation?id=70&parentId=17541",
+     "status": 200,
+     "sha256": "273fd485a3dcd4e4"
+    },
+    {
+     "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17595",
+     "status": 200,
+     "sha256": "01c8b26a7c15295d"
+    }
+   ],
+   "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17595",
+   "evidence": "The catalog's list of 200 programs names 'Elementary Teacher Education: Integrated Programs - Associate in Arts for Transfer Degree'. Its page prints a summary, the rules of every associate degree for transfer and 4 outcomes, and no list of courses, so the record holds none of the 27 the state lists.",
+   "state_courses": {
+    "listed": 27,
+    "active": 27
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/san_diego_mesa/records/45826.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "West Valley College",
+   "slug": "west_valley",
+   "cn": "40699",
+   "title": "Theater Arts: Stage Technology",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.westvalley.edu/catalog/programs/theater-arts-associate-in-arts-degree.html",
+     "status": 200
+    }
+   ],
+   "url": "https://www.westvalley.edu/catalog/",
+   "evidence": "The 147 program pages of the college's 2026-2027 online catalog, read on November 25 and again on November 29, 2026, name no 'Theater Arts: Stage Technology'. The two theater programs there are degrees, and the A.A. (06257) prints all 9 courses the state lists for this certificate. A check of the catalog's PDF (463 pages, supplied by a person) on December 15, 2026 found no program of this title under any award. The college's robots.txt disallows automated reads, so nothing was read again.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-15",
+   "reader": "missing-records worker (S880)",
+   "run": "45602612349, 46234851409",
+   "nearest": {
+    "cn": "06257",
+    "title": "Theater Arts",
+    "award": "A.A. Degree",
+    "url": "https://www.westvalley.edu/catalog/programs/theater-arts-associate-in-arts-degree.html",
+    "shared_courses": 9,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "West Valley College",
+   "slug": "west_valley",
+   "cn": "40773",
+   "title": "Communication, Digital Skills and Leadership for the Workplace",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.westvalley.edu/catalog/programs/professional-and-workplace-communication-certificate-of-achievement.html",
+     "status": 200
+    }
+   ],
+   "url": "https://www.westvalley.edu/catalog/",
+   "evidence": "The 147 program pages of the college's 2026-2027 online catalog, read on November 25 and again on November 29, 2026, name no 'Communication, Digital Skills and Leadership for the Workplace'. The nearest title is 'Professional and Workplace Communication' (39654), a certificate for credit, and it prints none of the 3 noncredit courses the state lists for this one. The college's robots.txt disallows automated reads, so nothing was read again.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-11-29",
+   "reader": "missing-records worker (S880)",
+   "run": "45602612349, 46234851409",
+   "nearest": {
+    "cn": "39654",
+    "title": "Professional and Workplace Communication",
+    "award": "Certificate of Achievement",
+    "url": "https://www.westvalley.edu/catalog/programs/professional-and-workplace-communication-certificate-of-achievement.html",
+    "shared_courses": 0,
+    "listed_courses": 3
+   }
+  },
+  {
+   "college": "West Valley College",
+   "slug": "west_valley",
+   "cn": "41133",
+   "title": "UCTP Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.westvalley.edu/catalog/programs/physics-2-0-associate-in-science-degree-for-transfer.html",
+     "status": 200
+    }
+   ],
+   "url": "https://www.westvalley.edu/catalog/",
+   "evidence": "The 147 program pages of the college's 2026-2027 online catalog, read on November 25 and again on November 29, 2026, name no 'UCTP Physics' and no other physics degree for UC transfer. The one UC transfer degree there is Chemistry (41134). The physics degree for transfer is 'Physics 2.0 Associate in Science Degree for Transfer' (32435), another program, which prints 10 of the 12 courses the state lists for this one. The college's robots.txt disallows automated reads, so nothing was read again.",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-11-29",
+   "reader": "missing-records worker (S880)",
+   "run": "45602612349, 46234851409",
+   "nearest": {
+    "cn": "32435",
+    "title": "Physics",
+    "award": "A.S.-T",
+    "url": "https://www.westvalley.edu/catalog/programs/physics-2-0-associate-in-science-degree-for-transfer.html",
+    "shared_courses": 10,
+    "listed_courses": 12
+   }
+  },
+  {
+   "college": "West Valley College",
+   "slug": "west_valley",
+   "cn": "44070",
+   "title": "iOS App Development with Swift",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.westvalley.edu/catalog/",
+   "evidence": "The 147 program pages of the college's 2026-2027 online catalog, read on November 25 and again on November 29, 2026, name no 'iOS App Development with Swift'. A check of the catalog's PDF (463 pages, supplied by a person) on December 15, 2026 found no program of this title under any award. The college's robots.txt disallows automated reads, so nothing was read again.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-15",
+   "reader": "missing-records worker (S880)",
+   "run": "45602612349, 46234851409"
+  },
+  {
+   "college": "West Valley College",
+   "slug": "west_valley",
+   "cn": "44126",
+   "title": "Web Programming",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [],
+   "url": "https://www.westvalley.edu/catalog/",
+   "evidence": "The 147 program pages of the college's 2026-2027 online catalog, read on November 25 and again on November 29, 2026, name no 'Web Programming'. A check of the catalog's PDF (463 pages, supplied by a person) on December 15, 2026 found no program of this title under any award. The college's robots.txt disallows automated reads, so nothing was read again.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-15",
+   "reader": "missing-records worker (S880)",
+   "run": "45602612349, 46234851409"
+  },
+  {
+   "college": "West Valley College",
+   "slug": "west_valley",
+   "cn": "45363",
+   "title": "Transfer Studies: Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "d",
+   "verdict": "NOT READ",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.westvalley.edu/catalog/programs/transfer-studies-cal-getc-certificate-of-achievement.html",
+     "status": 200
+    }
+   ],
+   "url": "https://www.westvalley.edu/catalog/programs/transfer-studies-cal-getc-certificate-of-achievement.html",
+   "evidence": "The 147 program pages of the college's 2026-2027 online catalog, read on November 25 and again on November 29, 2026, include one titled 'Transfer Studies: Cal-GETC', a Certificate of Achievement. Those reads left the page unfiled as a general education page and kept none of its text. The college's robots.txt disallows automated reads, so its requirements wait for a person to supply the catalog's PDF (hunt-programs-west-valley-cal-getc-s880).",
+   "state_courses": null,
+   "read_on": "2026-11-29",
+   "reader": "missing-records worker (S880)",
+   "run": "45602612349, 46234851409",
+   "why": "The college's robots.txt disallows automated reads of its site, and the reads of November kept no text of this page."
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "cn": "09661",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+     "status": 200,
+     "sha256": "580647005b61f4bc"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6212",
+     "status": 200,
+     "sha256": "c78f7940d8e1ec2e"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/Catalog/_getPage?catalogId=2114&id=6212",
+     "status": 200,
+     "sha256": "4c56afbd9b2c74af"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/Catalog/_getNavigation?id=2114&parentId=6212",
+     "status": 200,
+     "sha256": "f9bd77fabf0a6002"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/7214/7214/7214",
+     "status": 200,
+     "sha256": "8f10b526672c97bf"
+    }
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6212",
+   "evidence": "The catalog's list of 247 degrees and certificates still names 'Spanish - Associate in Arts', and its entry is empty: the title stands there with no description, no course, no units and no outcome. The entries of the two other Spanish awards are the same, and the addendum prints no entry. The state lists 21 courses for 'Spanish' here, so the award may return (hunt-programs-chabot-spanish-entries-empty-s880).",
+   "state_courses": {
+    "listed": 21,
+    "active": 16
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053, 52748676871, 52751156582",
+   "found_page_empty": true
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "cn": "11259",
+   "title": "Automotive Technology: Maintenance Training",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+     "status": 200,
+     "sha256": "580647005b61f4bc"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/4083",
+     "status": 200,
+     "sha256": "7b4c828797a819e2"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6234",
+     "status": 200,
+     "sha256": "0f81d487f9e53562"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6595",
+     "status": 200,
+     "sha256": "08a8088bb17e1db0"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/7214/7214/7214",
+     "status": 200,
+     "sha256": "8f10b526672c97bf"
+    }
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+   "evidence": "The catalog's list of 247 degrees and certificates has no 'Automotive Technology: Maintenance Training'. Of its 15 automotive awards one is a degree, 'Automotive Technology - Associate in Science', and that entry prints another control number, 01070. The nearest name is a certificate, 'Automotive Maintenance Technology - Certificate of Achievement'. The words 'Maintenance Training' print on none of the 21 pages read, and the addendum prints no entry. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053, 52748676871, 52751156582",
+   "nearest": {
+    "cn": "01070",
+    "title": "Automotive Technology",
+    "award": "A.S. Degree",
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6234"
+   }
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "cn": "32521",
+   "title": "Spanish",
+   "award": "A.A- T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+     "status": 200,
+     "sha256": "580647005b61f4bc"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6213",
+     "status": 200,
+     "sha256": "e89e72d64463ebb7"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/Catalog/_getPage?catalogId=2114&id=6213",
+     "status": 200,
+     "sha256": "2ad791b92ebd3ba3"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/Catalog/_getNavigation?id=2114&parentId=6213",
+     "status": 200,
+     "sha256": "f9bd77fabf0a6002"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/7214/7214/7214",
+     "status": 200,
+     "sha256": "8f10b526672c97bf"
+    }
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6213",
+   "evidence": "The catalog's list of 247 degrees and certificates still names 'Spanish - Associate in Arts for Transfer', and its entry is empty: the title stands there with no description, no course, no units and no outcome. The entries of the two other Spanish awards are the same, and the addendum prints no entry. The state lists 12 courses for 'Spanish' here, so the award may return (hunt-programs-chabot-spanish-entries-empty-s880).",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053, 52748676871, 52751156582",
+   "found_page_empty": true
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "cn": "37697",
+   "title": "Spanish",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+     "status": 200,
+     "sha256": "580647005b61f4bc"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6214",
+     "status": 200,
+     "sha256": "4988c84216b75a3b"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/Catalog/_getPage?catalogId=2114&id=6214",
+     "status": 200,
+     "sha256": "9c4335b4394a1078"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/Catalog/_getNavigation?id=2114&parentId=6214",
+     "status": 200,
+     "sha256": "f9bd77fabf0a6002"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/7214/7214/7214",
+     "status": 200,
+     "sha256": "8f10b526672c97bf"
+    }
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6214",
+   "evidence": "The catalog's list of 247 degrees and certificates still names 'Spanish - Certificate of Achievement', and its entry is empty: the title stands there with no description, no course, no units and no outcome. The entries of the two other Spanish awards are the same, and the addendum prints no entry. The state lists 22 courses for 'Spanish' here, so the award may return (hunt-programs-chabot-spanish-entries-empty-s880).",
+   "state_courses": {
+    "listed": 22,
+    "active": 22
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053, 52748676871, 52751156582",
+   "found_page_empty": true
+  },
+  {
+   "college": "Chabot College",
+   "slug": "chabot",
+   "cn": "40798",
+   "title": "Technical Theater",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4077/6084",
+     "status": 200,
+     "sha256": "580647005b61f4bc"
+    },
+    {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6544",
+     "status": 200,
+     "sha256": "cc236a9ba943fcd4"
+    }
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6544",
+   "evidence": "The catalog's list of 247 degrees and certificates names 'Technical Theater - Certificate of Achievement'. Its entry prints the state's control number, 6 courses, 12 units and 3 outcomes. Of the 11 courses the state lists it prints 3. The state's file files the award at 16 to under 30 units, and the entry prints 12.",
+   "state_courses": {
+    "listed": 11,
+    "active": 6
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52661959053, 52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/chabot/records/40798.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Moorpark College",
+   "slug": "moorpark",
+   "cn": "31900",
+   "title": "Art History",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+     "status": 200,
+     "sha256": "6cbf8538c9f210e9"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-history-aat/",
+     "status": 200,
+     "sha256": "2dd2f035338d5e77"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/addendum/",
+     "status": 200,
+     "sha256": "d3862287e7b95700"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-history-aat/",
+   "evidence": "The catalog's list of 151 programs names 'Art History, Associate in Arts for Transfer'. Its page prints 32 courses in a core and two lists, a third list that names groups of courses, 18 to 20 units for the major, 60 for the degree, and 3 outcomes. The 32 are among the 118 the state lists. The addendum names 5 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 118,
+    "active": 103
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/moorpark/records/31900.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Moorpark College",
+   "slug": "moorpark",
+   "cn": "37450",
+   "title": "Developmental Math Bridge",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+     "status": 200,
+     "sha256": "6cbf8538c9f210e9"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/",
+     "status": 200,
+     "sha256": "3565baeea0ae5791"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/mathematics/",
+     "status": 200,
+     "sha256": "365f1f160d9d2b0a"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/addendum/",
+     "status": 200,
+     "sha256": "d3862287e7b95700"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/",
+   "evidence": "The catalog's list of 151 programs and the noncredit page's list of 13 certificates have no 'Developmental Math Bridge' and no other program of that kind. The mathematics page names one degree and one certificate. Both pages still print 4 of the 6 courses the state lists, MATH M905, MATH M905S, MATH M915 and MATH M915S, as noncredit courses of no program. The addendum names 5 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 6,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52748676871"
+  },
+  {
+   "college": "Moorpark College",
+   "slug": "moorpark",
+   "cn": "39413",
+   "title": "UCTP Chemistry",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+     "status": 200,
+     "sha256": "6cbf8538c9f210e9"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/chemistry/chemistry-uctp/",
+     "status": 200,
+     "sha256": "8015efbf426e0ab4"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/addendum/",
+     "status": 200,
+     "sha256": "d3862287e7b95700"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/chemistry/chemistry-uctp/",
+   "evidence": "The catalog prints the program under another title, 'Chemistry, Associate in Science for UC Transfer'; the state's 'UCTP Chemistry' shortens UC Transfer Pathway. The catalog's list of 151 programs has no other chemistry degree for UC transfer. Its page prints all 16 courses the state lists, 53 units for the major and 2 outcomes. The addendum names 5 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 16,
+    "active": 12
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52748676871",
+   "catalog_title": "Chemistry, Associate in Science for UC Transfer",
+   "our_title": "UCTP Chemistry",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/moorpark/records/39413.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Moorpark College",
+   "slug": "moorpark",
+   "cn": "40636",
+   "title": "Solar Tech",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+     "status": 200,
+     "sha256": "6cbf8538c9f210e9"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/solartech-cocn/",
+     "status": 200,
+     "sha256": "33cbbf780bc9c8b7"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/addendum/",
+     "status": 200,
+     "sha256": "d3862287e7b95700"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/solartech-cocn/",
+   "evidence": "The catalog's list of 151 programs names 'SolarTech, Certificate of Completion', the state's title in one word. Its page prints both courses the state lists, ENSC M901 and ENSC M903, 49.5 hours in all, and 6 outcomes. The addendum names 5 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/moorpark/records/40636.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Moorpark College",
+   "slug": "moorpark",
+   "cn": "42643",
+   "title": "Digital Public Relations",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+     "status": 200,
+     "sha256": "6cbf8538c9f210e9"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/programs-courses/communication-studies/",
+     "status": 200,
+     "sha256": "40d3d36853bc0769"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/moorpark/addendum/",
+     "status": 200,
+     "sha256": "d3862287e7b95700"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/communication-studies/",
+   "evidence": "The catalog's list of 151 programs has no 'Digital Public Relations' and no other award in public relations or journalism. The communication studies page names two programs, a transfer degree and the Organizational Communication certificate, and it does not print COMM M30, the course the state lists under the certificate's own name. The addendum names 5 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 3,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52501038755, 52748676871"
+  },
+  {
+   "college": "Ventura College",
+   "slug": "ventura",
+   "cn": "37831",
+   "title": "Innovative Cognitive Achievement Network/Journey Overcoming Barriers (ICAN-JOB)",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/",
+     "status": 200,
+     "sha256": "28d0e8e7dabc0241"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/ican-job-cocn/",
+     "status": 200,
+     "sha256": "926e277f859bc5d6"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/addendum/",
+     "status": 200,
+     "sha256": "4acbe7e17293c09b"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/ican-job-cocn/",
+   "evidence": "The catalog's A to Z list of 270 names, programs and departments together, has 'Innovative Cognitive Achievement Network/Journey Overcoming Barriers (ICAN-JOB) (Noncredit), Certificate of Completion'. Its page prints all 5 courses the state lists, 140 to 175 hours and 3 outcomes. The addendum says of it: 'Changes for 2026-2027 approved by state', Fall 2026.",
+   "state_courses": {
+    "listed": 5,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/ventura/records/37831.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Ventura College",
+   "slug": "ventura",
+   "cn": "41927",
+   "title": "English as a Second Language - Level 2: Intermediate",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/",
+     "status": 200,
+     "sha256": "28d0e8e7dabc0241"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-intermediate-cocy-noncredit/",
+     "status": 200,
+     "sha256": "4e09173da2a5a07e"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/addendum/",
+     "status": 200,
+     "sha256": "4acbe7e17293c09b"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-intermediate-cocy-noncredit/",
+   "evidence": "The catalog's A to Z list of 270 names, programs and departments together, has 'English as a Second Language—Level 2: Intermediate (Noncredit), Certificate of Competency'. Its page prints both courses the state lists, 175 hours and 3 outcomes. The addendum names 18 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/ventura/records/41927.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Ventura College",
+   "slug": "ventura",
+   "cn": "41990",
+   "title": "English as a Second Language - Level 1: Beginning",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/",
+     "status": 200,
+     "sha256": "28d0e8e7dabc0241"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-beginning-cocy-noncredit/",
+     "status": 200,
+     "sha256": "396c123ec793ec17"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/addendum/",
+     "status": 200,
+     "sha256": "4acbe7e17293c09b"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-beginning-cocy-noncredit/",
+   "evidence": "The catalog's A to Z list of 270 names, programs and departments together, has 'English as a Second Language—Level 1: Beginning (Noncredit), Certificate of Competency'. Its page prints both courses the state lists, 175 hours and 3 outcomes. The addendum names 18 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/ventura/records/41990.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Ventura College",
+   "slug": "ventura",
+   "cn": "45355",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/",
+     "status": 200,
+     "sha256": "28d0e8e7dabc0241"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/general-studies-options/calgetc-coa/",
+     "status": 200,
+     "sha256": "3f5c56a51e064e1e"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/addendum/",
+     "status": 200,
+     "sha256": "4acbe7e17293c09b"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/general-studies-options/calgetc-coa/",
+   "evidence": "The catalog's A to Z list of 270 names, programs and departments together, has 'California General Education Transfer Curriculum (Cal-GETC), Certificate of Achievement'. Its own page prints the certificate, its 34 units, 11 lists of courses, which hold all 240 courses the state lists, and 35 outcomes. The addendum names 18 changes, none of them to this program.",
+   "state_courses": {
+    "listed": 240,
+    "active": 240
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/ventura/records/45355.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Ventura College",
+   "slug": "ventura",
+   "cn": "45741",
+   "title": "Chicana/o Studies",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/",
+     "status": 200,
+     "sha256": "28d0e8e7dabc0241"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/programs-courses/chicano-studies/chicano-studies-aa-t/",
+     "status": 200,
+     "sha256": "3192412b2a3d33dd"
+    },
+    {
+     "url": "https://catalog.vcccd.edu/ventura/addendum/",
+     "status": 200,
+     "sha256": "4acbe7e17293c09b"
+    }
+   ],
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/chicano-studies/chicano-studies-aa-t/",
+   "evidence": "The catalog prints the program under a longer title, 'Chicana/o Studies, Latina/o Studies, Associate in Arts for Transfer', and the page's text also calls it 'Associate in Arts in Chicana/o Studies for Transfer'. The catalog's A to Z list of 270 names, programs and departments together, has no other transfer degree in the field. Its page prints 10 of the 11 courses the state lists, 18 to 22 units for the major and 5 outcomes. The addendum says of it: 'Removed CHST V24 - Course is no longer active', Fall 2026; that is the eleventh course.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "catalog_title": "Chicana/o Studies, Latina/o Studies, Associate in Arts for Transfer",
+   "our_title": "Chicana/o Studies",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/ventura/records/45741.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "cn": "18963",
+   "title": "Music: Vocal Performance",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,degreesandcertificatesa-z?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "198f335770ae0602"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-coa?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "1b28efd7b7c98ece"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-aa?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "d42e65dce27c55fe"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,localcertificates?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "6102f081a609d128"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,music-vocal-performance-aa-fall-2026?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "dce0d13e240f1f71"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,catalogaddendum?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "ae42f2212ab37431"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-coa?tenant=siskiyous.elumenapp.com",
+   "evidence": "The catalog's list of 85 degrees and certificates has 'Music: Vocal Performance' as an A.A. degree alone, and that degree holds its own record (10948). The list of 13 certificates of achievement and the list of 8 local certificates name no music certificate. The degree's page prints 37 to 39 credits and names no certificate. The state lists no course to compare. The catalog's change log, whose newest entry is of November 10, 2026, names no such program.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "nearest": {
+    "cn": "10948",
+    "title": "Music: Vocal Performance",
+    "award": "A.A. Degree",
+    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-vocal-performance-aa-fall-2026"
+   }
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "cn": "18964",
+   "title": "Music: Instrumental Performance",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,degreesandcertificatesa-z?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "198f335770ae0602"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-coa?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "1b28efd7b7c98ece"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-aa?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "d42e65dce27c55fe"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,localcertificates?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "6102f081a609d128"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,music-instrumental-performance-aa-fall-2026?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "9bbc2c6250b1db10"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,catalogaddendum?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "ae42f2212ab37431"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-coa?tenant=siskiyous.elumenapp.com",
+   "evidence": "The catalog's list of 85 degrees and certificates has 'Music: Instrumental Performance' as an A.A. degree alone, and that degree holds its own record (10949). The list of 13 certificates of achievement and the list of 8 local certificates name no music certificate. The degree's page prints 44 to 46 credits and names no certificate. The state lists no course to compare. The catalog's change log, whose newest entry is of November 10, 2026, names no such program.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "nearest": {
+    "cn": "10949",
+    "title": "Music: Instrumental Performance",
+    "award": "A.A. Degree",
+    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/music-instrumental-performance-aa-fall-2026"
+   }
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "cn": "19000",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,degreesandcertificatesa-z?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "198f335770ae0602"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-coa?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "1b28efd7b7c98ece"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,gerequirements?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "7aacc3664b148eb3"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,cal-getc-california-general-education-transfer-curriculum-coa-fall-2026?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "548ea5656af8c4f1"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,catalogaddendum?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "ae42f2212ab37431"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,cal-getc-california-general-education-transfer-curriculum-coa-fall-2026?tenant=siskiyous.elumenapp.com",
+   "evidence": "The catalog's list of 85 degrees and certificates has no 'CSU General Education Breadth'. Its one certificate of a general education pattern is Cal-GETC, which holds its own record (45356), and that certificate's page says the pattern prepares a student 'for transfer to a California State University or University of California campus'. The page of general education names two patterns, Cal-GETC and the college's own. None of the 18 pages read names the CSU pattern or IGETC. The catalog's change log, whose newest entry is of November 10, 2026, names no such program.",
+   "state_courses": {
+    "listed": 130,
+    "active": 102
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "nearest": {
+    "cn": "45356",
+    "title": "Cal-GETC: California General Education Transfer Curriculum",
+    "award": "Certificate of Achievement",
+    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026"
+   }
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "cn": "19001",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,degreesandcertificatesa-z?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "198f335770ae0602"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-coa?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "1b28efd7b7c98ece"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,gerequirements?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "7aacc3664b148eb3"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,cal-getc-california-general-education-transfer-curriculum-coa-fall-2026?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "548ea5656af8c4f1"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,catalogaddendum?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "ae42f2212ab37431"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,program,cal-getc-california-general-education-transfer-curriculum-coa-fall-2026?tenant=siskiyous.elumenapp.com",
+   "evidence": "The catalog's list of 85 degrees and certificates has no 'Intersegmental General Education Transfer Curriculum (IGETC)'. Its one certificate of a general education pattern is Cal-GETC, which holds its own record (45356), and that certificate's page says the pattern prepares a student 'for transfer to a California State University or University of California campus'. The page of general education names two patterns, Cal-GETC and the college's own. None of the 18 pages read names the CSU pattern or IGETC. The catalog's change log, whose newest entry is of November 10, 2026, names no such program.",
+   "state_courses": {
+    "listed": 95,
+    "active": 75
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52748676871, 52751156582",
+   "nearest": {
+    "cn": "45356",
+    "title": "Cal-GETC: California General Education Transfer Curriculum",
+    "award": "Certificate of Achievement",
+    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/cal-getc-california-general-education-transfer-curriculum-coa-fall-2026"
+   }
+  },
+  {
+   "college": "College of the Siskiyous",
+   "slug": "college_of_the_siskiyous",
+   "cn": "19812",
+   "title": "Philosophy",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,degreesandcertificatesa-z?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "198f335770ae0602"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-aa?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "d42e65dce27c55fe"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,catalogaddendum?tenant=siskiyous.elumenapp.com",
+     "status": 200,
+     "sha256": "ae42f2212ab37431"
+    }
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/cos26-27catalog,programtype-aa?tenant=siskiyous.elumenapp.com",
+   "evidence": "The catalog's list of 85 degrees and certificates and its list of 20 A.A. degrees have no 'Philosophy'. The nearest printed degree is Liberal Arts & Sciences: Humanities (18590), which prints 3 of the 14 courses the state lists for this one; 9 of the 14 are inactive in the state's file. The catalog's change log, whose newest entry is of November 10, 2026, names no such program.",
+   "state_courses": {
+    "listed": 14,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52751156582",
+   "nearest": {
+    "cn": "18590",
+    "title": "Liberal Arts & Sciences: Humanities",
+    "award": "A.A. Degree",
+    "url": "https://siskiyous.elumenapp.com/catalog/cos26-27catalog/program/liberal-arts-sciences-las-humanities-aa-fall-2026",
+    "shared_courses": 3,
+    "listed_courses": 14
+   }
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "cn": "30011",
+   "title": "Liberal Arts: Business and Technology",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "status": 200,
+     "sha256": "d8f45a92ae310906"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis",
+     "status": 200,
+     "sha256": "48e63fb7f4572a85"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-business-and-technology-associate-in-arts",
+     "status": 200,
+     "sha256": "5ee89aa0d3a6161b"
+    }
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-business-and-technology-associate-in-arts",
+   "evidence": "The catalog's list of 52 degrees and certificates names 'Liberal Arts with an Area of Emphasis', and that page names eight emphases. One is 'Liberal Arts Area of Emphasis: Business and Technology: Associate of Arts': the state's title and award, with the words 'Area of Emphasis' between. The other six print the same way and hold records here. The emphasis's own page prints 18 units, a minimum of one course from each of four lists, 43 courses in all. It prints no learning outcomes, and the state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52629540480, 52748676871, 52751156582",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/taft/records/30011.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "cn": "30013",
+   "title": "Liberal Arts Health and Physical Education",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "status": 200,
+     "sha256": "d8f45a92ae310906"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis",
+     "status": 200,
+     "sha256": "48e63fb7f4572a85"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-health-and-physical-education-associate-in-arts",
+     "status": 200,
+     "sha256": "1ebc696669d9a402"
+    }
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-health-and-physical-education-associate-in-arts",
+   "evidence": "The catalog's list of 52 degrees and certificates names 'Liberal Arts with an Area of Emphasis', and that page names eight emphases. One is 'Liberal Arts Area of Emphasis: Health and Physical Education: Associate of Arts': the state's title and award, with the words 'Area of Emphasis' between. The other six print the same way and hold records here. The emphasis's own page prints 18 units: 3 required courses of 11 units, and 7 units from a list of 45. It prints no learning outcomes, and the state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52629540480, 52748676871",
+   "record": {
+    "batch": "hand_filed_20261230_missing_22",
+    "file": "kb/program_requirements_college/taft/records/30013.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "cn": "38661",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "status": 200,
+     "sha256": "d8f45a92ae310906"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/transfer-studies-cal-getc/csu-ge-breadth-certificate-of-achievement",
+     "status": 200,
+     "sha256": "d00a7a84c7f939c6"
+    }
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/transfer-studies-cal-getc/csu-ge-breadth-certificate-of-achievement",
+   "evidence": "The catalog's list of 52 degrees and certificates has no 'CSU GE-Breadth'. It names one general education certificate, 'California General Education Transfer Curriculum (Cal-GETC)', which is 45358 and has its own record here. The page whose address still ends in 'csu-ge-breadth-certificate-of-achievement' is headed 'Cal-GETC: Certificate of Achievement'. The college's own gap file already names that successor and counts it (counted_by).",
+   "state_courses": {
+    "listed": 82,
+    "active": 79
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52629540480, 52748676871",
+   "catalog_title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "counted_by": {
+    "file": "kb/program_requirements_college/taft/named_gaps_s739.json",
+    "reason": "successor_printed"
+   }
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "cn": "46197",
+   "title": "Environmental Health and Safety",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "C",
+   "flag": "not_in_current_catalog_verify",
+   "bar": 15,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "status": 200,
+     "sha256": "d8f45a92ae310906"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/occupational-safety-and-health",
+     "status": 200,
+     "sha256": "eb5ce4b47f616ab9"
+    }
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/occupational-safety-and-health",
+   "evidence": "The catalog's list of 52 degrees and certificates has no 'Environmental Health and Safety'. The nearest page, Occupational Safety and Health, names three awards: the A.S. degree (16725), whose record prints 3 of the 8 courses the state lists for this one, and two local certificates. The college's Word copy of this catalog, on file here since December 15, 2026, does not name it either. The catalog's menu names a '2026-2027 Catalog Addendum' and gives no address for it, so the addendum was not read and a later read has to verify this.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52629540480, 52748676871",
+   "unread": "hunt-programs-taft-catalog-addendum-no-address-s880",
+   "nearest": {
+    "cn": "16725",
+    "title": "Occupational Safety and Health",
+    "award": "A.S. Degree",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/occupational-safety-and-health/occupational-safety-and-health-associate-in-science",
+    "shared_courses": 3,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Taft College",
+   "slug": "taft",
+   "cn": "46319",
+   "title": "Liberal Arts Pre-Nursing / Pre-Dental Hygiene",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "C",
+   "flag": "not_in_current_catalog_verify",
+   "bar": 15,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "status": 200,
+     "sha256": "d8f45a92ae310906"
+    },
+    {
+     "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis",
+     "status": 200,
+     "sha256": "48e63fb7f4572a85"
+    }
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis",
+   "evidence": "The catalog's list of 52 degrees and certificates has no 'Liberal Arts Pre-Nursing / Pre-Dental Hygiene', and the liberal arts page names eight emphases, none of them for nursing or dental hygiene. The nearest is Allied Health (30009), whose record prints 9 of the 14 courses the state lists for this one. The college's Word copy of this catalog, on file here since December 15, 2026, does not name it either. The catalog's menu names a '2026-2027 Catalog Addendum' and gives no address for it, so the addendum was not read and a later read has to verify this.",
+   "state_courses": {
+    "listed": 14,
+    "active": 12
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52629540480, 52748676871",
+   "unread": "hunt-programs-taft-catalog-addendum-no-address-s880",
+   "nearest": {
+    "cn": "30009",
+    "title": "Liberal Arts Allied Health",
+    "award": "A.A. Degree",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-allied-health-associate-in-arts",
+    "shared_courses": 9,
+    "listed_courses": 14
+   }
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "college": "San Diego Mesa College",
+ "control_number": "18281",
+ "shape": "degree",
+ "title": "Liberal Arts & Sciences: Soc & Beh Sciences-Human Developmen",
+ "award": "A.A. Degree",
+ "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17666",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 21,
+   "codes": [
+    "ANTH103",
+    "BIOL107",
+    "BIOL210A",
+    "BIOL210B",
+    "BLAS140B",
+    "CHIC110B",
+    "CHIC141B",
+    "CISC182",
+    "CISC190",
+    "CISC192",
+    "HIST123",
+    "MATH121",
+    "MATH122",
+    "MATH150",
+    "MATH151",
+    "MATH252",
+    "PHIL101",
+    "PSYC258",
+    "PSYC260",
+    "SOCO101",
+    "STATC1000"
+   ],
+   "flagged": [
+    "ANTH103",
+    "BIOL107",
+    "BIOL210A",
+    "BIOL210B",
+    "BLAS140B",
+    "CHIC110B",
+    "CHIC141B",
+    "CISC182",
+    "CISC190",
+    "CISC192",
+    "HIST123",
+    "MATH121",
+    "MATH122",
+    "MATH150",
+    "MATH151",
+    "MATH252",
+    "PHIL101",
+    "PSYC258",
+    "PSYC260",
+    "SOCO101",
+    "STATC1000"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    17.0,
+    19.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 17.0-19.0; the catalog states 18.0-18.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts and Sciences: Social and Behavioral Sciences-Human Development - Associate of Arts Degree: Mesa",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Develop critical thinking skills in writing including the ability to frame questions, collect and weigh evidence, develop hypotheses, and derive conclusions.",
+    "Develop critical thinking skills in other modes of communication (spoken and unspoken) including the ability to frame questions, collect and weigh evidence, develop hypotheses and derive conclusions.",
+    "Compare and contrast the different research methods and/or critical assessments methods within the Social and Behavioral Sciences.",
+    "Develop an awareness of civic responsibilities and knowledge of global issues."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR: Core: (14-15) units: Select 7-8 units from the following:",
+    "rule": "choose_units",
+    "minimum": 7,
+    "option_group": null,
+    "stated": {
+     "min": 7,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "BIOL 107",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 210A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 210B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 260",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR: Core: (14-15) units",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CISC 182",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CISC 190",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "CISC 192",
+        "units": 4,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "STAT C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 258",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Select a minimum of 3-4 units to complete 18 units from:",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "MATH 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 150",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 151",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 252",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BLAS 140B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHIC 110B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHIC 141B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOCO 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The entry prints one list for the core, 'Core: (14-15) units', under 'Select 7-8 units from the following:'. Its first four rows are single courses of 3 and 4 units; its last two are choices, a computing course of 4 units and a statistics course of 3. The core reaches 14 to 15 units with 7 to 8 units of the first four and both choices, so the record holds it as two lists.",
+   "The second list prints 'Semester Units: 18.0', which is the degree's running total; its own words ask for 3 to 4 units.",
+   "The core's own line prints 'Semester Units: 0.0'.",
+   "The entry's award note: 'The Associate Degree requires a minimum of 60 degree applicable semester units.' The record holds the major's total alone, as the college's other degrees do."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17666",
+  "retrieved": "2026-12-30 12:36 to 12:44 UTC",
+  "match_confidence": 95,
+  "match_why": "the entry's heading is the state's title, which the state's file cuts short, and its award; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list",
+   "units_dont_add_up"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "3253fd40b13d3f885a56b2c92ea7a7dbd5192d8f91420e426bed7d01347142fa",
+  "parser_notes": [
+   "3 lists, 21 course rows, 4 outcomes, entry 17666"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

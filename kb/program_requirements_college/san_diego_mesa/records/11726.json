@@ -1,0 +1,293 @@
+{
+ "college": "San Diego Mesa College",
+ "control_number": "11726",
+ "shape": "degree",
+ "title": "Architecture: University Track",
+ "award": "A.S. Degree",
+ "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17555",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 1,
+   "listed": 10,
+   "share": 0.1,
+   "missing": [
+    "ARCH100",
+    "ARCH112",
+    "ARCH141",
+    "ARCH205",
+    "BLDC68",
+    "BLDC70",
+    "BLDC75",
+    "BLDC80",
+    "BLDC95"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "ARCH101",
+    "ARCH126",
+    "ARCH127",
+    "ARCH170",
+    "ARCH172",
+    "ARCH175",
+    "ARCH180A",
+    "ARCH220",
+    "ARCH226"
+   ],
+   "flagged": [
+    "ARCH101",
+    "ARCH126",
+    "ARCH127",
+    "ARCH170",
+    "ARCH172",
+    "ARCH175",
+    "ARCH180A",
+    "ARCH220",
+    "ARCH226"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    35.0,
+    35.0
+   ],
+   "stated": [
+    35.0,
+    35.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 11,
+   "courses": 0,
+   "count": 11,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Architecture: University Track - Associate of Science Degree: Mesa",
+   "measure": "units",
+   "total_units": {
+    "min": 35,
+    "max": 35
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Resolve programmatic, spatial, social, political, engineering and sustainable design issues while developing rational, personal, creative and individual problem and design solutions.",
+    "Think independently, creatively, logically and critically in a problem/project based curriculum that requires applying complex problem-solving methods.",
+    "Write about, speak about, and/or graphically articulate solutions to design problems and the processes of arriving at these solutions to faculty, visiting critics, and fellow students.",
+    "Respond appropriately in a variety of methods, including, but not limited to, a combination of written assignments and analysis, programmatic issues, design projects, non-digital and digital assignments, written tests and quizzes.",
+    "Demonstrate the ability to work both independently and collaboratively.",
+    "Develop a greater sense of self-awareness.",
+    "Develop cultural sensitivity and interpersonal skills while participating in team projects, roleplaying, and workplace scenarios.",
+    "Demonstrate knowledge of global issues and an awareness of global, national and local concerns from multiple perspectives.",
+    "Develop an awareness, respect and appreciation for the diversity of individuals through the evaluation and integration of programmatic issues, design issues, historical issues, and political, cultural and social perspectives that are international in scope, including issues of diversity, equity, sustainability and environmental sensitivity.",
+    "Gather, analyze, evaluate and disseminate information using multiple means of expression including, but not limited to written assignments and analysis, design projects, non-digital and digital assignments and presentation techniques.",
+    "Demonstrate an awareness of current technology through the use of state-of-the-art equipment and software including, but not limited to, computers, scanners, plotters, printers, copiers, digital projectors, laser engravers and 3D model making technologies including current editions of software utilized in the profession."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "COURSES REQUIRED FOR THE MAJOR",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 35,
+     "max": 35
+    },
+    "courses": [
+     {
+      "code": "ARCH 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 127",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARCH 170",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 172",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 175",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 180A",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 220",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARCH 226",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "BLDC 95",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "BLDC 80",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "BLDC 75",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "BLDC 70",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "BLDC 68",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ARCH 205",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ARCH 141",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ARCH 112",
+    "why": "not printed in the program's entry"
+   },
+   {
+    "code": "ARCH 100",
+    "why": "not printed in the program's entry"
+   }
+  ],
+  "notes": [
+   "The entry's award note: 'The Associate Degree requires a minimum of 60 degree applicable semester units.' The record holds the major's total alone, as the college's other degrees do."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/17541/17555",
+  "retrieved": "2026-12-30 12:36 to 12:44 UTC",
+  "match_confidence": 95,
+  "match_why": "the entry's heading is the state's title and award; it prints one of the ten courses the state lists, and those ten are of construction and drafting",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "list_incomplete"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "e48c9713a8be12d7d997d217c61bb9ae62b7a1ef5957b474f356550294a7bc58",
+  "parser_notes": [
+   "1 list, 10 course rows, 11 outcomes, entry 17555"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (10 listed)"
+ }
+}

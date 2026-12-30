@@ -1,0 +1,157 @@
+{
+ "college": "Ventura College",
+ "control_number": "41990",
+ "shape": "noncredit",
+ "title": "English as a Second Language - Level 1: Beginning",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-beginning-cocy-noncredit/",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    175.0,
+    175.0
+   ],
+   "stated": [
+    175.0,
+    175.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "English as a Second Language—Level 1: Beginning (Noncredit), Certificate of Competency",
+   "measure": "hours",
+   "total_units": {
+    "min": 175,
+    "max": 175
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Engage in and initiate conversations with native speakers.",
+    "Read, understand, and discuss beginning-level texts.",
+    "Write sentences and basic paragraphs relating to real-world contexts."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 175,
+     "max": 175
+    },
+    "courses": [
+     {
+      "code": "ESL N100A",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL N100B",
+      "units": 87.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The figures are hours of noncredit instruction, as the page's last line says: 'Total Hours for the Certificate'.",
+   "The page's plan of study prints the same two courses again, over one year or in one semester."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-beginning-cocy-noncredit/",
+  "retrieved": "2026-12-30 12:36 to 12:44 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's heading is the state's title, with '(Noncredit)' after it, and its award; both courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "b89611d35773fa36f7b0a3b67441531c1dbd678a93dcdabf7ace2dc858603a0c",
+  "parser_notes": [
+   "1 list, 2 course rows, 3 outcomes"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

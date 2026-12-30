@@ -1,0 +1,166 @@
+{
+ "college": "Los Angeles City College",
+ "control_number": "38651",
+ "shape": "certificate",
+ "title": "DIGITAL PROSTHETIC DENTISTRY",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=96",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    16.0,
+    16.0
+   ],
+   "stated": [
+    16.0,
+    16.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 9,
+   "courses": 0,
+   "count": 9,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Digital Prosthetic Dentistry Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 16,
+    "max": 16
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students will learn to evaluate, plan, scan, design and process complex advanced fixed prosthodontics cases, including multiple units restorations, frames and full contours bridges, implant restorations and combination cases. The students will complete clinically acceptable prosthetic restorations, where the coordination between function and esthetics is fully maximized.",
+    "The student will apply the principles of computer application design (CAD) in the anterior segment reconstruction by using the correct morphology and function in arch integration.",
+    "The student will select the correct materials based on case requirements.",
+    "The student will apply the principles of optical characterization as to achieve natural look.",
+    "Students will learn to evaluate, plan, scan, design and process complex advanced removable prosthodontics cases, including partial dentures, implant over dentures. The students will complete clinically acceptable prosthetic restorations, where the coordination between function and esthetics is fully maximized.",
+    "The student will evaluate and design complex partial denture frameworks restorative cases according to biomechanical principles and clinical standards with the aid of computer applications design (i.e. CAD technologies).",
+    "The student will evaluate, design and fabricate with the aid of CAD/CAM technologies, screw retained bar over multiple units abutments in accordance with clinical standards.",
+    "The student will evaluate, design and fabricate with the aid of CAD/CAM technologies, screw retained bar over multiple units abutments in accordance with clinical standards.",
+    "The students will gain the necessary proficiencies required for the Certified Dental Technologist Ceramic, Crown and Bridge, Implant, Dentures Specialty Practical Exam."
+   ],
+   "careers": [
+    "digital fixed prosthodontics/implants technologist",
+    "digital removable prosthodontics/implants technologist",
+    "dental ceramist"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "REQUIRED COURSES (16 UNITS)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "DEN TEK 304",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "DEN TEK 403",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints outcomes 7 and 8 in the same words."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_22",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=96",
+  "retrieved": "2026-12-30 12:20 to 12:28 UTC",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement), and the section prints the state's own number, 38651; both courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-22-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52748676871, 52751156582, 52752921092, 52753285041, 52754056426, 52754379047",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "023c6a25fd94435297cd1d2373d11576ca7138bf5db093cbf1ff62c2ddcdb72e",
+  "parser_notes": [
+   "1 list, 2 course rows, 9 outcomes, catalog PDF page 96"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}
