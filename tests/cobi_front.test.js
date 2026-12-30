@@ -21,10 +21,14 @@
 //   F. The keyboard and the addresses: the ridges walk by arrow key, Escape gives focus back, each part of Today opens
 //      from a link, and the search box finds every view and every college.
 //   G. The files: both pages alike, the script and the icon in place, every color a token, no word in capitals, no
-//      internal name on the page, and a picture for each place on the wall.
+//      internal name on the page.
 //   H. The first moments: until the scripts have arrived, the sky, the logo and the three figures stand still, with nothing
 //      that acts; the front takes them away as it draws, and so does a failure. That none of it moves is measured in a
 //      browser (tests/cobi_front_still.js).
+//   I. On view: the places the wall shows by default, CPL Pathways in the large window, with SkyView in the menu and the
+//      search box and not here; full rows for any number of places; the picture of every view that has one on file; a line
+//      for every view, a noun phrase; and nothing a site or a person cannot open. A choice saved on the Admin tab takes
+//      the default's place, the wall waits for it unseen, and what that tab's card shows is what is sent and what hangs.
 //   I. How the range is shown: every college's name once, on its rock and clear of its neighbor; bars by district and
 //      college, on even scales from zero, at least a pixel for anything above it; the outline, the details, the arrow
 //      keys and Escape the same in both; back again is today's view, mark for mark; a narrow window swipes inside the
@@ -501,12 +505,86 @@ async function looks() {
   await type("vision"); press(p, "Enter", box); await wait(10);
   check("F Enter opens the view it names", p.w.CPL_TABS.current() === "vision-2030", p.w.CPL_TABS.current());
 
-  const walls = p.$$(".cfr-hang img").map((i) => i.getAttribute("src"));
-  check("G every place on the wall has its picture on file and its view on the menu", walls.length === 5 && walls.every((f) => fs.existsSync(f)) && p.$$(".cfr-hang figcaption a").every((a) => all.some((v) => v.href === a.getAttribute("href"))), walls.join(", "));
+  // ── I. on view ──
+  const items = (q) => q.F.menu().groups.reduce((m, g) => m.concat(g.items), []), wall = (q) => q.$$(".cfr-hang figcaption a").map((n) => (items(q).find((v) => v.href === n.getAttribute("href")) || { key: "not on the menu" }).key);
+  const hangs = (q) => q.$$(".cfr-hang figure").map((n) => n.className.replace("cfr-", ""));
+  check("I ⭐ by default CPL Pathways has the large window, then College Collections, Credential Catalog, CPL Fact Sheet, the Library and Sierra", same(wall(p), ["cpl-pathways", "commons", "credential-catalog", "fact-sheet", "public-library", "sierra"]) && same(hangs(p), ["large", "side", "side", "third", "third", "third"]), wall(p) + " " + hangs(p));
+  {
+  const sky = items(p).find((v) => v.key === "skyview"), found = await type("skyview");
+  check("I ⭐ SkyView is off the wall, and in the menu and the search box", !wall(p).includes("skyview") && sky && sky.name === "SkyView" && sky.href && /^SkyView/.test(found[0] || ""), JSON.stringify([sky, found[0]]));
+  await type("");
+  /* as the browser hangs them: twelve columns filled in order, the large one two rows deep where two stand beside it */
+  const COLUMNS = { wide: 12, large: 7, side: 5, half: 6, third: 4 }, hung = (n) => Array.from({ length: n }, (x, i) => p.F._hangs(i, n).replace("cfr-", ""));
+  const full = (n) => {
+    const at = hung(n), rows = [0]; let r = 0;
+    at.forEach((k) => { if (rows[r] + COLUMNS[k] > 12) { r++; rows[r] = rows[r] || 0; } rows[r] += COLUMNS[k]; if (k === "large" && n > 2) rows[r + 1] = 7; });
+    return rows.every((c) => c === 12) && at.every((k, i) => (k === "large" || k === "wide") === (i === 0));
+  };
+  const short = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => !full(n));
+  check("I ⭐ from one to eight places, the first is the large one and every row is full", !short.length, short.map((n) => n + ": " + hung(n)).join("; "));
+  const pictured = Object.keys(JSON.parse(SOURCE.split("var PICTURES = ")[1].split(";")[0])).sort(), onFile = fs.readdirSync("cobi_front").filter((f) => f.startsWith("wall_")).map((f) => f.slice(5, -5)).sort();
+  check("I the picture of every view that has one is on file, and no picture is left over", same(pictured, onFile) && p.$$(".cfr-hang img").length === 6 && p.$$(".cfr-hang img").every((n) => fs.existsSync(n.getAttribute("src"))), pictured + " / " + onFile);
+  const table = (name) => new Function("return " + SOURCE.split("var " + name + " = ")[1].split("\n  };")[0] + "}")(), said = Object.assign(table("LINES"), table("CAPTIONS"));
+  const silent = items(p).filter((v) => !said[v.key] && v.key !== "made-up-view").map((v) => v.key), asked = Object.keys(said).filter((k) => /^(who|what|which|how|when|where|why|look|take|see|find)\b|[.?!]$/i.test(said[k]));
+  check("I every view has its line, a noun phrase, and the wall shows it", items(p).length > 40 && !silent.length && !asked.length && same(p.$$(".cfr-hang figcaption > span").map(words), wall(p).map((k) => said[k])), silent + " / " + asked);
+  }
   const drawn = p.$$(".cfr,.cfr-bar,.cfr-nav,.cfr-lead,.cfr-how,.cfr-shelf,.cfr-range").map((n) => n.outerHTML).join(" ");
   check("G ⭐ no internal name is on the page", !/\bSky\b|COBIx/.test(drawn));
   check("G every control on it is a word", p.$$(".cfr button,.cfr a,.cfr-bar button,.cfr-bar a,.cfr-nav button,.cfr-nav a,.cfr-lead button,.cfr-lead a,.cfr-how button").every((n) => /[A-Za-z0-9]/.test(n.textContent + (n.getAttribute("aria-label") || "")) || n.getAttribute("aria-hidden") === "true"));
   p.close();
+
+  // ── I again: the choice saved on the Admin tab's Front page card ──
+  {
+  const pick = (views) => row("tab", "front-page", { orgs: views });
+  const c = await open({ nav: [pick(["fact-sheet", "skyview", "gone-from-the-menu", "military-partnerships", "fact-sheet", "cpl-pathways"])] });
+  check("I ⭐ a saved choice is the wall: its order, what it leaves out and what it brings", same(wall(c), ["fact-sheet", "skyview", "military-partnerships", "cpl-pathways"]) && same(hangs(c), ["wide", "third", "third", "third"]) && c.$('.cfr-hang img[src="cobi_front/wall_skyview.webp"]'), wall(c) + " " + hangs(c));
+  check("I a view with no picture hangs as a plate with its name", words(c.$(".cfr-hang .cfr-plate b")) === "Military Partnerships" && c.$$(".cfr-hang .cfr-plate").length === 1 && !c.$(".cfr-hang .cfr-plate > img"));
+  check("I the choice is no item of the menu", !items(c).some((v) => /front/i.test(v.key + v.name)) && !agree(c).length, agree(c).join("; "));
+  c.close();
+
+  const n = await open({ nav: ADMIN.concat(pick(["governance", "budget", "raci", "sierra"])) });
+  check("I ⭐ signed out, a saved view that is now for the team, or off the menu, is skipped, and the first one left is the large one", same(wall(n), ["sierra"]) && same(hangs(n), ["wide"]), wall(n));
+  n.w.localStorage.setItem("cpl_team_pass", "made-up"); n.w.dispatchEvent(new n.w.CustomEvent("cpl-team-pass-unlocked")); await wait(30);
+  check("I ⭐ signed in with the phrase, the view it opens hangs in its place, and the one that needs a link still does not", same(wall(n), ["budget", "sierra"]), wall(n));
+  n.close();
+
+  let answer = null;
+  const late = { before(w) { const real = w.fetch; w.fetch = (u) => /\/cobi_nav\?/.test(String(u)) ? new Promise((ok) => { answer = (list) => ok({ ok: true, status: 200, json: () => Promise.resolve(list) }); }) : real(u); } };
+  const seen = (q) => !q.$(".cfr-hang").classList.contains("cfr-unseen"), h = await open(late);
+  check("I ⭐ until the saved choice arrives the wall keeps its room, unseen", !seen(h) && wall(h).length === 6 && /\.cfr-unseen\{visibility:hidden\}/.test(SOURCE));
+  answer([pick(["sierra", "commons"])]); await wait(20);
+  check("I ⭐ then it is seen, and shows the choice", seen(h) && same(wall(h), ["sierra", "commons"]), wall(h));
+  h.close();
+  const o = await open(late); await wait(1600);
+  check("I ⭐ with no answer in a second and a half, the default is seen", seen(o) && same(wall(o), Array.from(o.F.wall.views)), wall(o));
+  answer([pick(["commons"])]); await wait(20);
+  check("I and a later answer still changes it", same(wall(o), ["commons"]), wall(o));
+  o.close();
+
+  /* the card and the wall together, on one page: what the card shows is what is sent, and what then hangs */
+  const live = [row("tab", "commons", { audience: "signed_in", label: "College Collections" }), row("tab", "first-light", { audience: "magic_link" }), row("tab", "team-phrases", { audience: "magic_link" })];
+  const sent = [], e = await open({ nav: live, before(w) {
+    const real = w.fetch, json = (b) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(b) });
+    w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: JWT }));
+    w.fetch = (u, init) => /cobi_rls_gates/.test(u) ? json([{ tbl: "cobi_nav", rls_enabled: true, select_gate: "true", policy_count: 4 }]) : init && init.method === "POST" && /\/cobi_nav$/.test(u) ? (sent.push(JSON.parse(init.body)), json(JSON.parse(init.body))) : real(u);
+  } });
+  e.$("#tab-admin").innerHTML = '<div id="admin-root"></div>';
+  ["cobi_admin_surface.js", "admin.js"].forEach((f) => e.w.eval(read(f)));
+  e.w.CPL_ADMIN_TAB.activate(); await wait(30);
+  const card = () => e.$$('.adm-front [data-front="hide"]').map((b) => b.getAttribute("data-key")), press = (act, key) => e.$('.adm-front [data-front="' + act + '"]' + (key ? '[data-key="' + key + '"]' : "")).click();
+  const offered = () => e.$$('.adm-front [data-front="show"]').map((b) => b.getAttribute("data-key")), told = (key) => words(e.$('.adm-front [data-key="' + key + '"]').closest("li"));
+  check("I ⭐ the Admin tab's card opens on what hangs now", same(card(), wall(e)) && wall(e).length === 6, card() + " / " + wall(e));
+  check("I ⭐ the card and the wall both use the name saved for a view in the menu", words(e.$('.cfr-hang figcaption a[href="#commons"]')) === "College Collections" && /^College Collections ?Team/.test(told("commons")), told("commons"));
+  press("hide", "commons"); press("more"); press("show", "skyview"); for (let i = 0; i < 5; i++) press("up", "skyview");
+  check("I nothing changes for anyone before Save", !sent.length && !wall(e).includes("skyview"));
+  const want = card(); press("save"); await wait(30);
+  check("I ⭐ Save sends the card's list, and it hangs at once", sent.length === 1 && same(sent[0][0].orgs, want) && want[0] === "skyview" && same(wall(e), want), JSON.stringify(sent) + " / " + wall(e));
+  check("I ⭐ College Collections, hidden and saved, is offered again, marked Team; a view that needs a sign-in link never is", !card().includes("commons") && offered().includes("commons") && /^College Collections ?Team ?Show$/.test(told("commons")) && !offered().includes("first-light") && !offered().includes("team-phrases"), offered().join());
+  press("show", "commons"); press("save"); await wait(30);
+  check("I ⭐ and once shown and saved it hangs again", sent.length === 2 && same(wall(e), want.concat("commons")), wall(e));
+  check("I no page error with the two together", !e.errors.length, e.errors.join(" "));
+  e.close();
+  }
 
   // ── B again: an arrangement from Admin, signed out, then signed in, then a site ──
   const a = await open({ nav: ADMIN });
@@ -523,10 +601,14 @@ async function looks() {
   check("B the Sites panel names each site and what it holds, by the filter's own rule", gr && /^Government Relations ?GR Priorities and TMC Builder$|^Government Relations ?TMC Builder and GR Priorities$/.test(words(gr)), words(gr));
   a.$('[data-cfr-site="gr"]').click(); await wait(30);
   check("B ⭐ a site's own filter holds on the new menu", a.w.CPL_ORGS.current().id === "gr" && words(a.$(".cfr-site")) === "Government Relations" && has("gr-priorities") && has("tmc-builder") && !has("vision-2030") && !agree(a).length, JSON.stringify(a.F.menu().groups.map((g) => g.items.map((v) => v.key))));
+  check("I ⭐ a site's wall shows only what that site opens, and the next place takes the large window", same(wall(a), ["credential-catalog", "fact-sheet", "public-library", "sierra"]) && same(hangs(a), ["wide", "third", "third", "third"]), wall(a) + " " + hangs(a));
   a.$(".cfr-mark").click(); await wait(5);
   check("B on a site the logo goes to its own first view", a.w.CPL_TABS.current() === "gr-priorities", a.w.CPL_TABS.current());
   check("the arrangement draws with no error", !a.errors.length, a.errors.join(" | "));
   a.close();
+  const kept = await open({ nav: [row("tab", "cpl-pathways", { audience: "magic_link" }), row("tab", "fact-sheet", { hidden: true })] });
+  check("I ⭐ a view this person cannot open never hangs, nor one Admin took off the menu", same(wall(kept), ["commons", "credential-catalog", "public-library", "sierra"]), wall(kept).join(", "));
+  kept.close();
 
   // ── D and E again: figures that are missing, and no week ──
   const thin = JSON.parse(JSON.stringify(DATA)); delete thin.kpis.transcripted_units; thin.kpis.statewide_exhibits.value = ""; thin.kpis.veteran_sprint = "TBA"; thin.workplan_goals = thin.workplan_goals.slice(0, 1);

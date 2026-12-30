@@ -35,7 +35,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Reference-data home — committed JSON by default, Supabase only for live curation](../kb-notes/adr-reference-data-committed-json-vs-supabase.md) | adr | published | 2026-06-18 | 2026-06-18 |
 | [Supersede, don't mutate, at the synthetic identity layer](../kb-notes/adr-supersede-dont-mutate-synthetic-layer.md) | adr | published | 2026-05-27 | 2026-05-27 |
 | [Surface, don't edit, a read-only system of record](../kb-notes/adr-surface-dont-edit-readonly-system-of-record.md) | adr | published | 2026-06-30 | 2026-06-30 |
-| [The side menu as a curator overlay over code defaults](../kb-notes/adr-the-side-menu-as-an-overlay-over-code-defaults.md) | adr | published | 2026-08-14 | 2026-08-14 |
+| [The side menu as a curator overlay over code defaults](../kb-notes/adr-the-side-menu-as-an-overlay-over-code-defaults.md) | adr | published | 2026-08-14 | 2026-12-30 |
 | [Unified memory table — one cross-repo store for facts, pitfalls, opportunities, wishlist, and timeline events](../kb-notes/adr-unified-memory-table.md) | adr | published | 2026-07-24 | 2026-07-24 |
 | [The CPL merge lens — the student-repeat test (anchored to Title 5 §55050's "similar" standard)](../kb-notes/glossary-cpl-merge-lens-student-repeat-test.md) | glossary | published | 2026-07-13 | 2026-07-13 |
 | [\"Not signed in\" and \"only these people\" cannot both hold](../kb-notes/methodology-not-signed-in-and-only-these-people-cannot-both-hold.md) | methodology | published | 2026-09-08 | 2026-09-08 |
