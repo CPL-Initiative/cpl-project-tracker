@@ -107,6 +107,11 @@ THE BATCH MISSING_14 (S880, the same ask at four more colleges). It holds the pr
 kb/reference/programs/catalog_check_round_s880p_2026-12-29.json, and tests/missing_records_s880p_test.py reads the records
 again, word for word.
 
+THE BATCH MISSING_16 (S880, the same ask at four more colleges). It holds the programs of San Diego City and College of Alameda (14
+each), and of Palomar (11), that had no record and that their 2026-27 catalogs print. Los Angeles Trade-Technical's catalog prints none
+of its 12. All 51 carry their verdict in kb/reference/programs/catalog_check_round_s880r_2026-12-29.json, and
+tests/missing_records_s880r_test.py reads the records again, word for word.
+
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest
 yet, so its staged folder says both, in DIR/batch.json: {"extracted_run": "20261229", "handoff": {...}}. Where that
@@ -193,6 +198,9 @@ MISSING_13 = "hand_filed_20261229_missing_13"
 MISSING_15 = "hand_filed_20261229_missing_15"
 # The ones of Cerro Coso's 18 missing programs, Santa Ana's and Laney's 17 each, and Hartnell's 16, whose current catalog prints them (S880).
 MISSING_14 = "hand_filed_20261229_missing_14"
+# The ones of San Diego City's and College of Alameda's 14 missing programs each, and Palomar's 11, whose current catalog prints them;
+# Los Angeles Trade-Technical's prints none of its 12 (S880).
+MISSING_16 = "hand_filed_20261229_missing_16"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}
 # A manifest of the same shape that another script files and checks (kb/_program_requirements_staged_rounds.py).

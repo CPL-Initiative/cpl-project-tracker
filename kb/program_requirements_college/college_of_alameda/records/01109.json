@@ -1,0 +1,391 @@
+{
+ "college": "College of Alameda",
+ "control_number": "01109",
+ "shape": "degree",
+ "title": "Apparel Design & Merchandising",
+ "award": "A.A. Degree",
+ "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47566",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 online catalog, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 15,
+   "share": 0.0,
+   "missing": [
+    "ADAM11",
+    "ADAM114",
+    "ADAM115",
+    "ADAM116",
+    "ADAM117",
+    "ADAM12",
+    "ADAM129",
+    "ADAM130",
+    "ADAM2",
+    "ADAM21",
+    "ADAM22",
+    "ADAM24",
+    "ADAM25",
+    "ADAM31",
+    "ADAM32"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 16,
+   "codes": [
+    "ADAM101",
+    "ADAM103",
+    "ADAM111",
+    "ADAM113",
+    "ADAM131",
+    "ADAM132",
+    "ADAM214",
+    "ADAM215",
+    "ADAM216",
+    "ADAM217",
+    "ADAM221",
+    "ADAM222",
+    "ADAM224",
+    "ADAM225",
+    "ADAM229",
+    "ADAM230"
+   ],
+   "flagged": [
+    "ADAM101",
+    "ADAM103",
+    "ADAM111",
+    "ADAM113",
+    "ADAM131",
+    "ADAM132",
+    "ADAM214",
+    "ADAM215",
+    "ADAM216",
+    "ADAM217",
+    "ADAM221",
+    "ADAM222",
+    "ADAM224",
+    "ADAM225",
+    "ADAM229",
+    "ADAM230"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    40.0,
+    40.0
+   ],
+   "stated": [
+    40.0,
+    40.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     60.0,
+     60.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     20.0,
+     20.0
+    ],
+    "why": []
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Apparel Design & Merchandising A.A. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 40,
+    "max": 40
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "General Education requirements for the Associate in Arts Degree",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 20,
+    "max": 20
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Design, sketch, cost and select appropriate fabric and trims for several apparel outfits in various garment and price categories.",
+    "Articulate in a clear written or oral dissertation the steps involved in the production pattern and size grading process.",
+    "Analyze critically the rationale used in applying basic drafting principles, methods and techniques learned in class to the solving of new concepts / ideas",
+    "Develop a portfolio for an original clothing collection."
+   ],
+   "careers": [
+    "fashion industry"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Degree Major/Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 40,
+     "max": 40
+    },
+    "courses": [
+     {
+      "code": "ADAM 101",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 103",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 111",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 113",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 132",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 214",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 215",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 216",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 217",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 221",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 222",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 224",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 225",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 229",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAM 230",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ADAM 12",
+    "why": "printed under its former number, ADAM 113"
+   },
+   {
+    "code": "ADAM 11",
+    "why": "printed under its former number, ADAM 111"
+   },
+   {
+    "code": "ADAM 116",
+    "why": "printed under its former number, ADAM 216"
+   },
+   {
+    "code": "ADAM 117",
+    "why": "printed under its former number, ADAM 217"
+   },
+   {
+    "code": "ADAM 130",
+    "why": "printed under its former number, ADAM 230"
+   },
+   {
+    "code": "ADAM 2",
+    "why": "printed under its former number, ADAM 101"
+   },
+   {
+    "code": "ADAM 129",
+    "why": "printed under its former number, ADAM 229"
+   },
+   {
+    "code": "ADAM 25",
+    "why": "printed under its former number, ADAM 225"
+   },
+   {
+    "code": "ADAM 22",
+    "why": "printed under its former number, ADAM 222"
+   },
+   {
+    "code": "ADAM 24",
+    "why": "printed under its former number, ADAM 224"
+   },
+   {
+    "code": "ADAM 21",
+    "why": "printed under its former number, ADAM 221"
+   },
+   {
+    "code": "ADAM 31",
+    "why": "printed under its former number, ADAM 131"
+   },
+   {
+    "code": "ADAM 32",
+    "why": "printed under its former number, ADAM 132"
+   },
+   {
+    "code": "ADAM 114",
+    "why": "printed under its former number, ADAM 214"
+   },
+   {
+    "code": "ADAM 115",
+    "why": "printed under its former number, ADAM 215"
+   }
+  ],
+  "notes": [
+   "The degree prints its sixteen courses under their former numbers, each marked Historical. The certificate of the same name prints the same sixteen titles under their present numbers: ADAM 101 is now ADAM 002; ADAM 103 is now ADAM 001; ADAM 111 is now ADAM 011; ADAM 113 is now ADAM 012; ADAM 131 is now ADAM 031; ADAM 132 is now ADAM 032; ADAM 214 is now ADAM 114; ADAM 215 is now ADAM 115; ADAM 216 is now ADAM 116; ADAM 217 is now ADAM 117; ADAM 221 is now ADAM 021; ADAM 222 is now ADAM 022; ADAM 224 is now ADAM 024; ADAM 225 is now ADAM 025; ADAM 229 is now ADAM 129; ADAM 230 is now ADAM 130.",
+   "The heading of the general education line reads 'G.E. Units Required (12 or more)', and its figure is 20.00."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_16",
+  "confidence": 80,
+  "public": true,
+  "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47566",
+  "retrieved": "2026-12-29 16:28-16:33 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.); the sixteen courses the state lists, fifteen of them under their former numbers",
+  "machine_bar": 0,
+  "flags": [
+   "course_added",
+   "places_none_of_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-16-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52639257898, 52642965300, 52646024547, 52646854765",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "f58bb8eb2943a4981a56a66292d950cc08509f664ac5759510664bed51d0eb59",
+  "parser_notes": [
+   "1 list, 16 course rows, entry 47566"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (16 listed)"
+ }
+}

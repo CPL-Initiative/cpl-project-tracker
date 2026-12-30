@@ -1,0 +1,74 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Palomar College's 11 active programs with no catalog record (live list 2026-12-29 20:23 UTC). The 2026-2027 catalog is a curriQunet site (catalog 27) whose entries are known by name and not by number. This read prints the catalogs the site lists, its sections, and the two lists of programs, with the numbers the page's own scripts ask for. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Palomar College",
+ "outside_hosts": {
+  "palomar.curriqunet.com": "Palomar College's own 2026-2027 catalog, served on its catalog vendor's domain; the page's own scripts fetch the list of programs from it."
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/Catalog/_getNavigation?id=27&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/CreditPrograms/Alphabetical",
+   "why": "the credit programs, by name",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "palomar.curriqunet.com"
+   ],
+   "network_find": [
+    "WaterTechnologyEducation",
+    "Nursing",
+    "GETC",
+    "Automotive"
+   ]
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/NoncreditPrograms/Alphabetical",
+   "why": "the noncredit programs, by name",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "palomar.curriqunet.com"
+   ]
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://palomar.curriqunet.com/catalog/alias/college/iq/33523/33523/33523",
+   "why": "Automotive Technology A.S., the entry the degree of 22526 holds; whether it names a certificate",
+   "cq_view": true,
+   "cq_catalog": 27
+  }
+ ]
+}
