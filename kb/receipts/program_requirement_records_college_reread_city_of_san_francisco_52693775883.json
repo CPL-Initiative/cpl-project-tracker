@@ -1,0 +1,317 @@
+{
+ "college": "City College of San Francisco",
+ "reread_run": "52693775883",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "20261230",
+ "at": "2026-12-30T06:21:10Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "36399",
+  "36979"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 0,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'City College of San Francisco' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 20261230;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 80
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Choose one course from the following                                                           HOURS 87.5-175.0",
+      "rule": "choose_courses",
+      "stated": {
+       "max": 1,
+       "min": 1
+      },
+      "courses": [
+       {
+        "code": "ESLN 3500",
+        "units": 175,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESLN 3505",
+        "units": 87.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 1,
+      "option_group": null
+     },
+     {
+      "name": "Choose one course from the following                                                           HOURS 87.5-175.0",
+      "rule": "choose_courses",
+      "stated": {
+       "max": 1,
+       "min": 1
+      },
+      "courses": [
+       {
+        "code": "ESLN 3560",
+        "units": 175,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESLN 3600",
+        "units": 175,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESLN 3605",
+        "units": 87.5,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 1,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Identify key points and supporting ideas in spoken English in familiar and some unfamiliar contexts.",
+      "Employ low intermediate language structures and word choice to communicate in extended formal and informal conversations.",
+      "Interpret adapted and short authentic informational and literary texts on a variety of topics.",
+      "Write one or two organized paragraphs containing related ideas and appropriate details. Program Requirements and Completion Time The minimum time for completion of this certificate is 2 semesters. Completion time will vary based on student preparation and number of classes completed per semester."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 350,
+      "min": 175
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "ESL Intermediate Low – Certificate of Competency",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 350,
+   "total_min": 175,
+   "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=167",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "ESL Intermediate Low 5",
+   "control_number": "36399"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "unequal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 60
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 35,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required Courses",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "ESLA 3180",
+        "units": 175,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "ESLA 3165",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESLA 3175",
+        "units": 85,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     },
+     {
+      "name": "Choose one course from the following                                                             HOURS 175.0",
+      "rule": "choose_courses",
+      "stated": {
+       "max": 1,
+       "min": 1
+      },
+      "courses": [
+       {
+        "code": "ESLN 3500",
+        "units": 175,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESLN 3560",
+        "units": 175,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESLN 3580",
+        "units": 175,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "ESLN 3600",
+        "units": 175,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 1,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Use analytic strategies to interpret meaning of pre-academic spoken and written texts.",
+      "Use learned language structures, vocabulary, and strategies to produce written and spoken texts on pre-"
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 350,
+      "min": 345
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "ESL Pre-Academic – Certificate of Competency",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 350,
+   "total_min": 345,
+   "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=171",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "ESL Pre-Academic",
+   "control_number": "36979"
+  }
+ ]
+}
