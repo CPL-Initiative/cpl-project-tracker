@@ -12,6 +12,8 @@
 -- unmodified. The Edge Function tries v2 first and falls back to v1, so a
 -- rollback is removing the v2 call site — no migration required.
 --
+-- Its three indexes (2026-12-30, kb/migrations/2026-12-30_s880_exhibit_search_indexes.sql) are this function's own search
+-- expressions. Change one here and the index no longer fits: the search then takes seconds again. A test holds them together.
 --
 -- WHY THIS EXISTS: the CPR question, broken twice
 -- ------------------------------------------------------------------
