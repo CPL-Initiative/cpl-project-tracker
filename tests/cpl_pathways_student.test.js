@@ -25,8 +25,8 @@ const COUNTS = [
 ];
 // Programs of Santa Ana College's that list CNST 1, the course OSHA 30 could earn there, and one that lists another course.
 const LISTS = [
-  { control_number: "51001", program_title: "Construction Technology", award: "A.S. Degree", courses: { "CNST 1": {}, "CNST 2": {} } },
-  { control_number: "51002", program_title: "Carpentry", award: "Certificate of Achievement requiring 30 semester units", courses: { "CNST 10": {} } }
+  { control_number: "51001", program_title: "Construction Technology", award: "A.S. Degree", courses: { "CNST 10": {}, "CNST 2": {}, "CNST 1": {} } },
+  { control_number: "51002", program_title: "Carpentry", award: "Certificate of Achievement requiring 30 semester units", courses: { "CNST 11": {} } }
 ];
 
 (async () => {
@@ -90,6 +90,10 @@ const LISTS = [
   p.w.CPL_ADOPT_PANEL = Object.assign({}, p.w.CPL_ADOPT_PANEL, { model: (x) => ({ items: x }), open: (opener, m, o) => requests.push([txt(opener), m.items[0].title, o.adopterCollege]) });
   p.root.querySelector(".cplps .cplpf-go:not(.second)").click();
   check("⭐ (g) the request opens for this credential at this college, and sends nothing", requests.length === 1 && requests[0].join("|") === "Request Adopt|OSHA 30|Santa Ana College", requests);
+  p.w.close();
+  p = await open({ hash: "#cpl-pathways/college/Santa%20Ana%20College/search/zebra", credentials: creds([{ t: "Zebra Academy", i: "ZZ", a: [[1, 1, "ZZ 5"]], c: [[2, "CNST 1, CNST 10, CNST 2"]] }]) });
+  await p.settle(); await p.settle();
+  check("(g) the courses read in number order, there and in the programs", /Could earn 3 courses: CNST 1, CNST 2 and CNST 10/.test(txt(blocks()[0])) && /Could count in 1 program ?Construction Technology ?A\.S\. ?3 courses: CNST 1, CNST 2 and CNST 10/.test(txt(blocks()[0])), txt(blocks()[0]));
   p.w.close();
   p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/search/welding", credentials: creds([{ t: "Welding Certification", i: "AWS", a: [[1, 1, "WEL 5"]], c: [[0, "WELD 10"]] }]) });
   check("⭐ (g) a word that names a program there keeps the programs first", !/no credit at/.test(p.lead()) && !/Could earn/.test(txt(p.root)) && /^Welding/.test(txt(blocks()[0])), [p.lead(), txt(blocks()[0]).slice(0, 80)]);

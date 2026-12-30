@@ -5108,13 +5108,12 @@
   /* The college's programs that hold any of these courses, most courses first: where a credential the college could adopt
      would count (Sam, 2026-12-29, a POST certificate at Fresno City College). */
   function programsListing(college, codes) {
-    var k = college + "||" + codes.join("|"), own = {};
+    var k = college + "||" + codes.join("|");
     if (countsRead[k]) return countsRead[k];
-    codes.forEach(function (c) { own[c] = true; });
     countsRead[k] = roepGet("/program_requirement_records?select=control_number,program_title,award,courses:display->courses&college=eq." + encodeURIComponent(college) +
       "&display->>courses=match." + encodeURIComponent('"(' + codes.map(function (c) { return c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ')":')).then(function (rows) {
       return rows.map(function (r) {
-        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), codes: Object.keys(r.courses || {}).filter(function (c) { return own[c]; }) };
+        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), codes: codes.filter(function (c) { return (r.courses || {})[c]; }) };
       }).filter(function (p) { return p.codes.length; }).sort(function (a, b) { return b.codes.length - a.codes.length || a.title.localeCompare(b.title); });
     });
     countsRead[k].catch(function () { delete countsRead[k]; });

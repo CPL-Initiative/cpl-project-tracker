@@ -379,19 +379,19 @@
   /* The credential that leads where the college awards no credit for it yet: the courses it could earn there, the programs
      that list them, the request, and the colleges that award it now. */
   function couldEarn(c, ctx, by) {
-    var F = kit(), W = words(), codes = String(c.course).split(/\s*,\s*/).filter(Boolean), box = F.el("div", "cplps-in"), ask = F.next("Request Adopt", function () { ctx.adopt(c, ask); });
+    var F = kit(), W = words(), codes = String(c.course).split(/\s*,\s*/).filter(Boolean).sort(function (a, b) { return a.localeCompare(b, "en", { numeric: true }); }), box = F.el("div", "cplps-in"), ask = F.next("Request Adopt", function () { ctx.adopt(c, ask); });
     ask.setAttribute("aria-label", "Request Adopt: " + c.t + " at " + ctx.college);
     fill(box, [F.el("p", "cplpf-quiet", "Reading the programs\u2026")]);
-    ctx.listing(codes).then(function (list) { fill(box, list.length ? programsList(list, ctx, false) : []); },
+    ctx.listing(codes).then(function (list) { fill(box, list.length ? programsList(list, ctx, false, "Could count in " + W.many(list.length, "program")) : []); },
       function () { fill(box, [F.el("p", null, "The programs did not load. Reload to try again.")]); });
     return F.el("li", "cplps-here", [F.el("div", null, [F.el("span", "cplps-t", c.t), c.i ? F.el("p", null, c.i) : null]),
       F.el("p", null, [F.el("b", null, "Could earn " + W.many(codes.length, "course")), ": " + W.said(codes.length > 6 ? codes.slice(0, 5).concat(num(codes.length - 5) + " more") : codes)]),
       F.el("p", "cplps-acts", [ask, by.see]), by.names, box]);
   }
   // The programs of the college on screen that hold some courses, each with the way into its pathway.
-  function programsList(list, ctx, first) {
+  function programsList(list, ctx, first, says) {
     var F = kit(), W = words();
-    return [F.el("p", null, W.many(list.length, "program") + " at " + ctx.college), F.el("ul", null, list.map(function (p, i) {
+    return [F.el("p", null, says || W.many(list.length, "program") + " at " + ctx.college), F.el("ul", null, list.map(function (p, i) {
       var go = function () { ctx.go({ college: ctx.college, control: p.control }); }, way = first && !i ? F.next("Open the pathway", go) : F.word("Open the pathway", go);
       way.setAttribute("aria-label", "Open the pathway: " + p.title + ", " + p.award);
       return F.el("li", null, [F.el("div", null, [F.el("b", null, p.title), F.el("p", null, W.award(p.award) || p.award)]), F.el("p", null, [F.el("b", null, W.many(p.codes.length, "course") + ": "), W.said(p.codes)]), way]);
