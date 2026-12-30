@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 739 (Dec 30, 08:05Z)
+
+- **Checkpoint 19 is #5849,** ready, head `802543091c`, its 58 tests pass here; it merges when `test` is green.
+- **Round 18 (#5848)** waits for its helper's report (`aced2d20c7c3a3a65`), then ready and COBIx.
+- Next check-in 08:12Z (`trig_01NGbrgFymF6C6Vt3NbivSb7`); re-arm one after it.
+
 ## NEWEST STATE, 738 (Dec 30, 07:58Z)
 
 - **The recount (run 52706388404, 07:56Z):** 16,102 of 20,282 active programs pass every check at 118 colleges, gap 273 (310 before), 3,024 with gaps named, 883 set aside. The split by piece, read 07:58Z: 19,000 programs with a record, figures and outcomes field, careers on 18,035, outcomes on 71,908 of 88,735 courses.
