@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 783 (Dec 30, 12:06Z)
+
+- **Round 22 has started** with a fourth helper (worktree `front`, branch `claude/missing-records-22-s880`, brief `$S/briefs/missing_records_22.md`, mark `s880x`, batch ending `_missing_22`, list `$S/missing22/live_list.tsv`): 43 programs at Los Angeles City, San Diego Mesa and West Valley (6 each), Chabot, Moorpark, Ventura, the Siskiyous and Taft (5 each). It builds the page file only after my word that round 21 has merged. **All four places are taken.**
+- **After it 75 are left for round 23** (`$S/missing17/left22.json`, 118 less these 43): Coalinga, De Anza, Foothill, Madera and Moreno Valley (5 each), American River, Compton, Reedley, San Bernardino Valley, Santiago Canyon and Woodland (4 each), then 3s and under.
+- **The 22 machine-read records that show a confidence of 9 or 10** are not in round 22: a hand-filed batch never takes the place of a file an earlier read filled with courses, so they need a way of their own (decide first: a verdict that lifts the cap where the page's own heading names the program).
+- Subscribed: #5856, #5857 (each ends at its merge).
+
 ## NEWEST STATE, 782 (Dec 30, 12:05Z)
 
 - **Task 68, the second warning (quick test 18) is a real fault, cause found:** asked about CompTIA Security+ at Sacramento City, Sierra gave CPL-AI's ratings for CompTIA A+. `askedTitlePick` in her service drops words under three letters, so *CompTIA A+* scores 1 of 1 on any CompTIA question and ties with *CompTIA Security+* (2 of 2); a tie kept the routes' order, and the exhibit search's new order (Dec 29) can put A+ first. It feeds Route ALIGN's worklist too. **The fix went to the rows helper `a6b72e3fd9ff0b526` for the same branch** (more matched words win a tie, four pinned cases), with a look at 7c (Chaffey's NURVN 414). One deploy carries both.
