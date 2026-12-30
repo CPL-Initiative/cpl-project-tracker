@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 862 (Dec 30, 17:59Z): TWO MORE ASKS FROM SAM ON THE FRONT PAGE
+
+- **Sam, about 9:56 AM PT, on the picture of the bars:** *"can we nest the bars in each other the way the mountains are? so there's just one row of bars"* (`r-front-page-bars-nested-in-one-row-sam-2026-12-30`).
+- **Sam, about 9:58 AM PT:** *"smallest a11y font allowable for the college names when they're all showing"* (`r-front-page-college-names-smallest-size-sam-2026-12-30`).
+- **Both go to helper 1** (`a908d5a8df23a6e1a`, worktree `links`, new local branch `claude/front-bars-nested-s880` cut from ebdcdd6a57; pushed only after #5882 merges, then moved onto `main`). Design given: one zero line; three nested bars a college, transcribed at the back and widest, applied, students in front; units share one scale (so the pale against the brown shows how much applied credit is transcribed), students their own; one white outline; the figures' small marks become bars; names exactly 10 px, 11 px on a phone (WCAG sets no smallest size; Apple's published minimums). It sends a first picture (`$S/walk_mock/20261230_Front_bars_nested.png`).
+- **Helper 2 is done:** head 7c2721ca56, the card offers team places marked *Team*; both pictures looked at and good (six places signed in, five signed out). **After #5882 merges:** merge `main` into `claude/front-highlights-admin-s880` with `$S/fh/cobi_front_both.test.js` as the settled test file (158 of 158), then its pull request, pictures to Sam.
+- **Order:** #5882 (names, three rows of bars) → the wall and the Admin card → nested bars and the names' size. Then the close.
+
 ## NEWEST STATE, 861 (Dec 30, 17:50Z): RE-GROUNDED AFTER THE 92ND COMPACT; THE WALL AND THE ADMIN CARD ARE BUILT
 
 - **Re-read:** the ten memories, the shared page, the rulings of Dec 28 to 30, COBIx's newest comments (no blocker of ours).
