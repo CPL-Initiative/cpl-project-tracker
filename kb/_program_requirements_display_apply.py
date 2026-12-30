@@ -427,14 +427,15 @@ def read_keys(ask, rows: list, name: str, what: str, only: str = "") -> dict:
             for r in ask("GET", "%s?select=college,control_number,%s:%s&%s%s" % (TABLE, name, what, where, only))}
 
 
-def fill_facts(ask, rows: list, log=print) -> dict:
-    """{key: fingerprint} of every row here that holds a display. The body names the column alone: its trigger works
-    the value out from the display the row holds, and the display is not written.
+def fill_facts(ask, rows: list, out: dict, log=print) -> None:
+    """Into `out`, {key: fingerprint} of every row here that holds a display; a run stopped part way keeps what it has
+    filled. The body names the column alone: its trigger works the value out from the display the row holds, and
+    the display is not written.
 
     A fill whose answer was lost has landed, and asking again matches no row (COBIx on #5821), so each row no answer
     named is read by key. A row that holds a display and still has no fingerprint stops the run: its trigger is
     gone, and a plan made without fingerprints is every row."""
-    batches, out = _batches(rows, FILL_ROWS), {}
+    batches = _batches(rows, FILL_ROWS)
 
     def take(got: dict) -> None:
         none = [k for k, v in got.items() if v is None]
@@ -450,7 +451,6 @@ def fill_facts(ask, rows: list, log=print) -> dict:
         if i % 100 == 0:
             log("  fingerprints: %d of %d requests" % (i, len(batches)))
     take(read_keys(ask, [r for r in rows if _key(r["college"], r["control_number"]) not in out], "facts", FACTS, HOLDS))
-    return out
 
 
 def _rollback(before: dict, keys: list) -> dict:
@@ -509,6 +509,7 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
         return [by_key[k] for k in keys]
 
     # 1. The fingerprints, in pages; a key the pages lack is read again by key, and a missing fingerprint is filled.
+    filled = {}
     try:
         held = read_facts(pace.ask, college)
         missing = [k for k in by_key if k not in held]
@@ -517,8 +518,7 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
         bare = [k for k in by_key if k in held and held[k] is None]
         if bare:
             log("fingerprints: %d rows hold none yet; filled %d a request, a rest after each" % (len(bare), FILL_ROWS))
-            filled = fill_facts(pace.ask, named(bare), log)
-            rec["filled"] = len(filled)
+            fill_facts(pace.ask, named(bare), filled, log)
             held.update(filled)
         # 2. The plan, by facts. What each of its rows holds is read from the row itself, for the rollback: a row goes
         #    back to null only when that read finds no display, never because a fingerprint is not known.
@@ -530,11 +530,12 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
         why = _first(exc)
         if FACTS in why and isinstance(exc, urllib.error.HTTPError):
             why = "%s has no %s column yet: apply %s first (%s)" % (TABLE, FACTS, MIGRATION, why)
-        rec["state"] = "not started"
+        rec["state"], rec["filled"] = "not started", len(filled)
         rec["errors"].append({"key": None, "error": "the before-read: " + why})
         _file(rec, out)
         return rec
     before = {k: builds.get(k) for k in plan}
+    rec["filled"] = len(filled)
     rec["missing"] = [k for k in by_key if k not in held]
     rec["already"] = len(by_key) - len(rec["missing"]) - len(plan) - len(unmarked)
     rec["planned"], rec["before"], rec["rollback"] = len(plan), before, _rollback(before, plan)
@@ -766,6 +767,9 @@ def main(argv: list[str] | None = None, request=None, sleep=time.sleep, fetch=No
                                 sum(1 for e in rec["errors"] if e.get("confirmed")), len(rec["unconfirmed"])))
     for e in rec["errors"][:SHOW]:
         print("  error %s: %s" % (e["key"], e["error"]))
+    if rec["state"] == "not started":
+        print("NOT STARTED: no display was written. Fingerprints known to be filled: %d; they stay. Run the step again "
+              "when the cause above is gone." % rec["filled"])
     if rec["state"] == "stopped":
         print("STOPPED: %d of the %d planned rows were sent a write. Run the step again when the database answers: "
               "it writes only what is left." % (rec["sent"], rec["planned"]))

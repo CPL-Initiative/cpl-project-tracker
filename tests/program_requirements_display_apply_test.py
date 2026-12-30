@@ -437,6 +437,17 @@ try:
           and rec["rollback"]["to_null"] == [keys[3]] and rec["rollback"]["reapply"] == {} and "1 left alone" in "".join(lines),
           "a display that names no build is not written over: it is an error by name, and the run exits 1 with the rest written")
 
+    # The first fill, stopped by a database that no longer answers: what it filled stays and is counted, and the next run fills the rest.
+    t = same(bare=True)
+    t.down = lambda t: len(t.calls) > 23
+    rec = t.run(many, "205f", out=out)
+    done = sum(f is not None for f in t.facts.values())
+    check(rec["state"] == "not started" and not t.patches and rec["filled"] == done > 900 and A.exit_code(rec) == 1
+          and len(t.calls) == 23 + A.TRIES and json.load(open(out)) == rec, "a fill that is stopped writes no display and its record counts what it filled (%d)" % done)
+    t.down = None
+    rec = t.run(many, "205g")
+    check(rec["filled"] == 2350 - done and rec["already"] == 2350 and not t.patches and A.exit_code(rec) == 0, "the next run fills the rest and no row twice")
+
     # The column without its trigger: a fill sets nothing, and a plan made from that would be every row.
     t = same(bare=True)
     t.trigger = False
@@ -677,6 +688,14 @@ try:
             code = A.main(["--apply", "--run", "303", "--attempt", "1"], request=t, sleep=t.clock.sleep, clock=t.clock)
         check(code == 1 and "STOPPED: " in said.getvalue() and "it writes only what is left" in said.getvalue(),
               "main says the run stopped, how many rows it sent, and to run the step again; exit 1")
+        t = same(bare=True)
+        t.down = lambda t: len(t.calls) > 5
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = A.main(["--apply", "--run", "304", "--attempt", "1"], request=t, sleep=t.clock.sleep, clock=t.clock)
+        done = sum(f is not None for f in t.facts.values())
+        check(code == 1 and done and "NOT STARTED: no display was written. Fingerprints known to be filled: %d; they stay." % done in said.getvalue(),
+              "main says a run stopped in its first fill wrote no display, and how many fingerprints stay (%d)" % done)
         check(A.main(["--dry-run", "--college", "College Z"]) == 1, "a college no statement names is refused")
         t = gone(31)
         check(A.main(["--apply", "--run", "301", "--attempt", "1"], request=t, sleep=t.clock.sleep, clock=t.clock) == 1
