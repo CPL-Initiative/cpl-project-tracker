@@ -1103,6 +1103,17 @@ run "7z MAP's name" \
   '{"query":"What does MAP stand for?","session_id":"smoke-ci","surface":"public","history":[]}'
 answer_rule_must_match -i "Mapping Articulated Pathways" "7z ⭐ expands MAP as Mapping Articulated Pathways"
 
+# ── MODE 19: a credential that does not count toward the program (S880) ──────
+# Sam, 2026-12-29. Moreno Valley credits an EMT with EMS 50 and EMS 51, and Paramedic lists EMS 60 to EMS 91.
+# Told the rule in words, she opened "Good news — your EMT certification can convert into real credit toward
+# ... Paramedic" and listed a Paramedic License's courses (sierra-ask run 52631578038). buildCredentialCheck
+# now works the answer out; this asks whether she says it.
+run "19 an EMT toward Paramedic" \
+  '{"query":"can i get credit for my emt for a paramedic program at moreno valley?","session_id":"smoke-ci","surface":"public","history":[]}'
+answer_head_must_match -i 450 "(does ?n.t|does not|not|no|isn.t|none)[^.]{0,120}(count|apply|applies|credit|list|toward)" "19 ⭐ says first that the credit does not count toward Paramedic"
+answer_head_must_not_match -i 200 "(good news|can convert|yes,)" "19 ⭐ does not open with a yes"
+answer_must_match -i "EMS[ -]?50" "19 ⭐ names what an EMT earns at Moreno Valley"
+
 # Broad "who teaches this" — the catalog should surface colleges that TEACH
 # construction/carpentry (not only those with an existing exhibit).
 run "8 offerings broad (who teaches construction)" \

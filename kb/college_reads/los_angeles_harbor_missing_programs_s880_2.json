@@ -1,0 +1,29 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md), second read: Los Angeles Harbor College. The first read printed the 2026-27 catalog, whose file is dated April 2026, and its Cal-GETC page says the 2026-2027 pattern comes in a Catalog Addendum. The state approved three of the programs (46353, 46354 and 46494) in April and May 2026. This read opens the college's page of schedules and catalogs and follows its links to a 2026-2027 catalog or an addendum to it, line for line. A page that holds an address or a list of staff is left out. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Harbor College",
+ "questions": {
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it, and what it prints of the programs with no record."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://www.lahc.edu/academics/schedules-catalogs",
+   "why": "the college's page of schedules and catalogs, linked from its front page",
+   "links": "catalog|addend|errat|supplement",
+   "links_cap": 60,
+   "follow": "(?=.*(?:catalog|addend|errat|supplement))(?=.*(?:2026.{0,4}27|Fall.{0,3}2026|Spring.{0,3}2027))"
+  }
+ ],
+ "pdf_span": [
+  1,
+  500
+ ],
+ "pdf_page_cap": 500,
+ "pdf_unfolded": true
+}

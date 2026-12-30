@@ -1,0 +1,156 @@
+{
+ "college": "Los Angeles Pierce College",
+ "control_number": "36038",
+ "shape": "noncredit",
+ "title": "Workplace Success",
+ "award": "Noncredit program",
+ "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=168",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    48.0,
+    48.0
+   ],
+   "stated": [
+    48.0,
+    48.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "WORKPLACE SUCCESS Certificate of Completion (STATE CODE 36038)",
+   "measure": "hours",
+   "total_units": {
+    "min": 48,
+    "max": 48
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Distinguish past success through a self-inventory, leading to creating a list of short-term and long-term goals for job search and personal plans.",
+    "Prepare job application packets and develop interviewing skills.",
+    "Develop effective time management and stress management techniques.",
+    "Define workplace goals and methods to achieve them based on understanding employer culture and expectations.",
+    "Develop a list of tools to handle change."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "CERTIFICATE - REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "VOC ED 096CE",
+      "units": 36,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "VOC ED 098CE",
+      "units": 12,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_13",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=168",
+  "retrieved": "2026-12-29 12:34-12:38 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (noncredit Certificate of Completion), and the section prints the state's own code, 36038; all 2 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-13-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52608072813, 52615876973",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "8e2a66a0ef0599df0e4104d6c6b2c3063d080cfd94b3f4491a6772e0b2e091cc",
+  "parser_notes": [
+   "1 list, 2 course rows, catalog PDF page 168"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

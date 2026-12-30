@@ -894,6 +894,9 @@
       '.cplchat-fb-copy { border:0; background:none; border-radius:0; padding:2px 0; cursor:pointer; font-size:.78rem; font-family:inherit; line-height:1.4; min-height:24px; color:inherit; white-space:nowrap; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }',
       '.cplchat-fb-copy:hover { color:var(--text-strong, #1C1C1A); text-decoration-thickness:2px; }',
       '.cplchat-fb-copy.on { color:var(--text-strong, #1C1C1A); font-weight:700; }',
+      // The way back when a question got no whole answer.
+      '.cplchat-again { display:block; border:0; background:none; padding:2px 0; min-height:24px; cursor:pointer; font:inherit; font-weight:600; color:var(--cobalt, #0047AB); text-decoration:none; text-underline-offset:3px; }',
+      '.cplchat-again:is(:hover, :focus-visible) { text-decoration:underline; }',
       // THE ROOT DEFECT. An author `display` rule beats the UA stylesheet's
       // `[hidden] { display:none }`, so `noteWrap.hidden = true` was INERT:
       // the composer never closed on success, and it was on screen from the
@@ -1172,17 +1175,38 @@
   // `b` is the box the question was asked in; `live(b)` is the box that holds
   // its conversation NOW (a tab repainting under an answer hands the turns to a
   // new box, see mountInto), so everything after the first await asks for it.
+  // The wait has a limit, as on Sierra's own page (sierra/sierra.js, where the figures behind it stand): 45 seconds for her
+  // first word, 30 for each later one, then the bubble says so and Try again asks the same question once more.
+  var FIRST_WORD_MS = 45000, NEXT_WORD_MS = 30000;
+  function inTime(p, ms) {
+    var t;
+    return Promise.race([p, new Promise(function (_, no) {
+      t = setTimeout(function () { no(new Error('late')); }, Math.max(1, ms));
+    })]).finally(function () { clearTimeout(t); });
+  }
+
   async function ask(b, query) {
     var msg = addAssistantMsg(b);
     var bubble = msg.bubble;
     // The question goes out with ITS box's context, read here, at send time.
     var hostScope = b.scope, hostSurface = b.surface;
     bubble.innerHTML = '<span class="cplchat-typing">●●●</span>';
-    var full = '';
+    var full = '', broke = false, until = Date.now() + FIRST_WORD_MS;
+    var stop = typeof AbortController === 'function' ? new AbortController() : null;
+    // One way back for every question that got no whole answer. What did arrive stays; the turn is not kept for the next question.
+    function unanswered(words) {
+      if (stop) stop.abort();
+      bubble.innerHTML = renderMarkdown(full ? full + '\n\n' + words : words);
+      bubble.appendChild(el('button', { type: 'button', className: 'cplchat-again', onclick: function () {
+        var cur = live(b);
+        if (!cur.busy) { msg.row.remove(); send(cur, query); }
+      } }, 'Try again'));
+      scrollDown(live(b));
+    }
 
     var resp;
     try {
-      resp = await fetch(CHAT_URL, {
+      resp = await inTime(fetch(CHAT_URL, {
         method: 'POST',
         headers: credentialHeaders(),
         // Send the PRIOR turns; the function appends this query as the final
@@ -1198,20 +1222,22 @@
           query: query, session_id: sessionId(), history: convo.slice(),
           audience: audience, scope: hostScope, surface: hostSurface,
         }),
-      });
+        signal: stop ? stop.signal : undefined,
+      }), FIRST_WORD_MS);
     } catch (e) {
-      bubble.innerHTML = renderMarkdown('Sorry — I couldn\'t reach the assistant. Please check your connection and try again.');
+      unanswered(e && e.message === 'late' ? 'I couldn\'t answer in time.' : 'I couldn\'t reach COBI. Check your connection.');
       return;
     }
 
+    if (resp.status === 429) {
+      var says = 'I\'m getting a lot of questions right now. Please wait a minute and try again.';
+      // The daily quota answers with its own words and code "daily_ip" or "daily_global" (#4439).
+      try { var eb = await resp.json(); if (eb && /^daily_/.test(eb.code || '') && eb.error) says = eb.error; } catch (e) { /* keep the minute message */ }
+      bubble.innerHTML = renderMarkdown(says);
+      return;
+    }
     if (!resp.ok) {
-      var msg = 'Sorry — something went wrong (error ' + resp.status + ').';
-      if (resp.status === 429) {
-        msg = 'I\'m getting a lot of questions right now. Please wait a minute and try again.';
-        // The daily quota answers with its own words and code "daily_ip" or "daily_global" (#4439).
-        try { var eb = await resp.json(); if (eb && /^daily_/.test(eb.code || '') && eb.error) msg = eb.error; } catch (e) { /* keep the minute message */ }
-      }
-      bubble.innerHTML = renderMarkdown(msg);
+      unanswered('I couldn\'t answer just now.');
       return;
     }
     if (!resp.body || !resp.body.getReader) {
@@ -1227,7 +1253,7 @@
     var firstToken = true;
     try {
       while (true) {
-        var chunk = await reader.read();
+        var chunk = await inTime(reader.read(), full ? NEXT_WORD_MS : until - Date.now());
         if (chunk.done) break;
         buffer += decoder.decode(chunk.value, { stream: true });
         var rawEvents = buffer.split('\n\n');
@@ -1248,14 +1274,23 @@
           } else if (evt.event === 'meta') {
             // Who the FUNCTION took us to be — see noteViewer().
             try { noteViewer(JSON.parse(evt.data), live(b)); } catch (e) { /* skip malformed meta */ }
+          } else if (evt.event === 'error') {
+            broke = !/empty_answer/.test(evt.data || '');
           } else if (evt.event === 'done') {
             // stream complete
           }
           // evt.event === 'sources' is available but not surfaced in Phase 1.
         }
       }
+    } catch (e) {
+      broke = true;
+      if (!full) { unanswered(e && e.message === 'late' ? 'I couldn\'t answer in time.' : 'I couldn\'t answer just now.'); return; }
     } finally {
-      reader.releaseLock();
+      try { reader.releaseLock(); } catch (e) { /* a read is still open: the abort ends it */ }
+    }
+    if (broke) {
+      unanswered(full ? 'The answer stopped here.' : 'I couldn\'t answer just now.');
+      return;
     }
     if (!full) {
       bubble.innerHTML = renderMarkdown('I don\'t have an answer for that yet. Try rephrasing, or email MAP@rccd.edu.');
@@ -1431,14 +1466,11 @@
     } else if (b.dock && !b.wentBack && fullBox !== b && b.wrap.contains(inputEl)) {
       expandDock(b);
     }
-    b.busy = true;
     // Asking is an explicit "show me the answer", so re-arm page-follow even if
     // the reader had scrolled up to look at an earlier turn.
     b.stick = true;
-    b.send.disabled = true; inputEl.disabled = true;
     addUserMsg(b, q);
     inputEl.value = '';
-    setStatus(b, 'Thinking…', 'pending');
     // Hide the starter chips after the first question — THIS box's chips.
     // ⚠ This was getElementById('cplchat-suggest'), and two boxes can hold a row
     // at once (My College's and the COBI-wide one). The id lookup returns
@@ -1446,6 +1478,12 @@
     // box's chips and left its own on screen. By reference: `b.chips` belongs to
     // the box the question was asked in.
     if (b.chips) { b.chips.remove(); b.chips = null; }
+    await send(b, q);
+  }
+  async function send(b, q) {
+    b.busy = true;
+    b.send.disabled = true; b.input.disabled = true;
+    setStatus(b, 'Thinking…', 'pending');
     var cur = b;
     try {
       await ask(b, q);

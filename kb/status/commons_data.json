@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-29T23:06:28Z",
+ "written_at": "2026-12-30T00:45:17Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -179,9 +179,9 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 21332,
-  "gap": 1003,
-  "with_gap": 107,
+  "passing": 21441,
+  "gap": 894,
+  "with_gap": 105,
   "cost_usd": 1375.58,
   "passed_at_read": 16884,
   "cost_receipts": 118,
@@ -200,19 +200,19 @@
  },
  "census_check": {
   "universe": 22335,
-  "passing": 17338,
-  "gap": 1003,
-  "collected_with_gaps": 3282,
+  "passing": 17379,
+  "gap": 894,
+  "collected_with_gaps": 3290,
   "discontinued": 0,
-  "set_aside": 712
+  "set_aside": 772
  },
  "census_live": {
   "basis": "live",
-  "at": "2026-12-29 23:04Z",
+  "at": "2026-12-30 00:43Z",
   "colleges": 118,
   "programs": 20282,
-  "passing": 19728,
-  "gap": 554
+  "passing": 19790,
+  "gap": 492
  },
  "catalog_coverage": {
   "rule": "Four fields pooled, every item statewide (ruling, 2026-12-06): programs complete or with a gap noted, of the offered programs, which are the programs active in COCI less those flagged not in catalog (set aside, college to confirm; ruling, 2026-12-09: letters A and D of the not-in-catalog rounds) and those flagged duplicate in COCI (a second listing of a loaded program; ruling, 2026-12-16). Progress counts against offered programs (ruling, 2026-12-15), so the programs still to collect stay in the count; program outcomes, of the offered programs; course SLOs and course objectives, each of the courses on programs active in COCI (catalog not checked at most colleges). Each college's row is its own four fields and the rows sum to the headline. The headline splits into catalog items and course outline items (ruling, 2026-12-09). kb/_catalog_coverage.py.",
@@ -228,8 +228,8 @@
    "progress_denominator": "offered"
   },
   "basis": "live",
-  "read_at": "2026-12-29T20:08:55Z",
-  "census_at": "2026-12-29 23:04Z",
+  "read_at": "2026-12-30T00:41:15Z",
+  "census_at": "2026-12-30 00:43Z",
   "words": {
    "programs": "programs (complete, or with a gap noted)",
    "plos": "program outcomes",
@@ -241,14 +241,14 @@
    "outlines": "Course outline items (course SLOs and objectives)"
   },
   "statewide": {
-   "needed": 216580,
-   "collected": 166188,
-   "share": 0.7673,
-   "set_aside": 727,
+   "needed": 216460,
+   "collected": 166252,
+   "share": 0.768,
+   "set_aside": 787,
    "tail": 0,
    "tail_ruling": null,
    "coci_active": 20282,
-   "not_in_catalog": 706,
+   "not_in_catalog": 766,
    "duplicate_in_coci": 21,
    "courses_catalog_checked": {
     "colleges": 19,
@@ -256,40 +256,40 @@
    },
    "split": {
     "catalog": {
-     "needed": 39110,
-     "collected": 36833
+     "needed": 38990,
+     "collected": 36895
     },
     "outlines": {
      "needed": 177470,
-     "collected": 129355
+     "collected": 129357
     }
    },
    "fields": {
     "programs": {
-     "needed": 19555,
-     "collected": 19001,
-     "complete": 16015,
-     "gaps_noted": 2986,
-     "set_aside": 727,
+     "needed": 19495,
+     "collected": 19003,
+     "complete": 16019,
+     "gaps_noted": 2984,
+     "set_aside": 787,
      "tail": 0,
      "denominator_bucket": "offered",
      "flagged": {
-      "not_in_catalog": 706,
+      "not_in_catalog": 766,
       "duplicate_in_coci": 21
      }
     },
     "plos": {
-     "needed": 19555,
-     "collected": 17832,
+     "needed": 19495,
+     "collected": 17892,
      "denominator_bucket": "offered",
      "flagged": {
-      "not_in_catalog": 706,
+      "not_in_catalog": 766,
       "duplicate_in_coci": 21
      }
     },
     "slos": {
      "needed": 88735,
-     "collected": 71907,
+     "collected": 71908,
      "denominator_bucket": "catalog_unchecked",
      "catalog_checked": {
       "colleges": 19,
@@ -298,7 +298,7 @@
     },
     "objectives": {
      "needed": 88735,
-     "collected": 57448,
+     "collected": 57449,
      "denominator_bucket": "catalog_unchecked",
      "catalog_checked": {
       "colleges": 19,
@@ -1500,47 +1500,6 @@
     }
    },
    {
-    "id": 48,
-    "name": "Diablo Valley College",
-    "needed": 2494,
-    "collected": 1421,
-    "share": 0.5698,
-    "fields": {
-     "programs": {
-      "needed": 260,
-      "collected": 245,
-      "complete": 206,
-      "gaps_noted": 39,
-      "set_aside": 0,
-      "tail": 0,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "plos": {
-      "needed": 260,
-      "collected": 241,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "slos": {
-      "needed": 987,
-      "collected": 935,
-      "denominator_bucket": "catalog_unchecked"
-     },
-     "objectives": {
-      "needed": 987,
-      "collected": 0,
-      "denominator_bucket": "catalog_unchecked"
-     }
-    }
-   },
-   {
     "id": 83,
     "name": "Modesto Junior College",
     "needed": 2128,
@@ -1576,6 +1535,47 @@
      },
      "objectives": {
       "needed": 872,
+      "collected": 0,
+      "denominator_bucket": "catalog_unchecked"
+     }
+    }
+   },
+   {
+    "id": 48,
+    "name": "Diablo Valley College",
+    "needed": 2458,
+    "collected": 1419,
+    "share": 0.5773,
+    "fields": {
+     "programs": {
+      "needed": 242,
+      "collected": 242,
+      "complete": 206,
+      "gaps_noted": 36,
+      "set_aside": 18,
+      "tail": 0,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 18,
+       "duplicate_in_coci": 0
+      }
+     },
+     "plos": {
+      "needed": 242,
+      "collected": 242,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 18,
+       "duplicate_in_coci": 0
+      }
+     },
+     "slos": {
+      "needed": 987,
+      "collected": 935,
+      "denominator_bucket": "catalog_unchecked"
+     },
+     "objectives": {
+      "needed": 987,
       "collected": 0,
       "denominator_bucket": "catalog_unchecked"
      }
@@ -1831,8 +1831,8 @@
     "id": 35,
     "name": "College of San Mateo",
     "needed": 1456,
-    "collected": 897,
-    "share": 0.6161,
+    "collected": 918,
+    "share": 0.6305,
     "fields": {
      "programs": {
       "needed": 96,
@@ -1849,7 +1849,7 @@
      },
      "plos": {
       "needed": 96,
-      "collected": 60,
+      "collected": 81,
       "denominator_bucket": "offered",
       "flagged": {
        "not_in_catalog": 2,
@@ -2077,8 +2077,8 @@
     "id": 6,
     "name": "Mt. San Jacinto College",
     "needed": 1856,
-    "collected": 1455,
-    "share": 0.7839,
+    "collected": 1459,
+    "share": 0.7861,
     "fields": {
      "programs": {
       "needed": 122,
@@ -2095,7 +2095,7 @@
      },
      "plos": {
       "needed": 122,
-      "collected": 109,
+      "collected": 113,
       "denominator_bucket": "offered",
       "flagged": {
        "not_in_catalog": 12,
@@ -2200,8 +2200,8 @@
     "id": 50,
     "name": "El Camino College",
     "needed": 2272,
-    "collected": 1935,
-    "share": 0.8517,
+    "collected": 1937,
+    "share": 0.8526,
     "fields": {
      "programs": {
       "needed": 175,
@@ -2227,12 +2227,12 @@
      },
      "slos": {
       "needed": 961,
-      "collected": 805,
+      "collected": 806,
       "denominator_bucket": "catalog_unchecked"
      },
      "objectives": {
       "needed": 961,
-      "collected": 810,
+      "collected": 811,
       "denominator_bucket": "catalog_unchecked"
      }
     }
@@ -2648,47 +2648,6 @@
     }
    },
    {
-    "id": 44,
-    "name": "Cuesta College",
-    "needed": 1930,
-    "collected": 1699,
-    "share": 0.8803,
-    "fields": {
-     "programs": {
-      "needed": 200,
-      "collected": 185,
-      "complete": 164,
-      "gaps_noted": 21,
-      "set_aside": 0,
-      "tail": 0,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "plos": {
-      "needed": 200,
-      "collected": 182,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "slos": {
-      "needed": 765,
-      "collected": 665,
-      "denominator_bucket": "catalog_unchecked"
-     },
-     "objectives": {
-      "needed": 765,
-      "collected": 667,
-      "denominator_bucket": "catalog_unchecked"
-     }
-    }
-   },
-   {
     "id": 94,
     "name": "Rio Hondo College",
     "needed": 2628,
@@ -2732,29 +2691,29 @@
    {
     "id": 62,
     "name": "Imperial Valley College",
-    "needed": 1388,
-    "collected": 1232,
-    "share": 0.8876,
+    "needed": 1380,
+    "collected": 1231,
+    "share": 0.892,
     "fields": {
      "programs": {
-      "needed": 134,
-      "collected": 119,
+      "needed": 130,
+      "collected": 118,
       "complete": 107,
-      "gaps_noted": 12,
-      "set_aside": 0,
+      "gaps_noted": 11,
+      "set_aside": 4,
       "tail": 0,
       "denominator_bucket": "offered",
       "flagged": {
-       "not_in_catalog": 0,
+       "not_in_catalog": 4,
        "duplicate_in_coci": 0
       }
      },
      "plos": {
-      "needed": 134,
+      "needed": 130,
       "collected": 113,
       "denominator_bucket": "offered",
       "flagged": {
-       "not_in_catalog": 0,
+       "not_in_catalog": 4,
        "duplicate_in_coci": 0
       }
      },
@@ -2848,6 +2807,47 @@
      "objectives": {
       "needed": 471,
       "collected": 409,
+      "denominator_bucket": "catalog_unchecked"
+     }
+    }
+   },
+   {
+    "id": 44,
+    "name": "Cuesta College",
+    "needed": 1902,
+    "collected": 1701,
+    "share": 0.8943,
+    "fields": {
+     "programs": {
+      "needed": 186,
+      "collected": 186,
+      "complete": 165,
+      "gaps_noted": 21,
+      "set_aside": 14,
+      "tail": 0,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 14,
+       "duplicate_in_coci": 0
+      }
+     },
+     "plos": {
+      "needed": 186,
+      "collected": 183,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 14,
+       "duplicate_in_coci": 0
+      }
+     },
+     "slos": {
+      "needed": 765,
+      "collected": 665,
+      "denominator_bucket": "catalog_unchecked"
+     },
+     "objectives": {
+      "needed": 765,
+      "collected": 667,
       "denominator_bucket": "catalog_unchecked"
      }
     }
@@ -3099,47 +3099,6 @@
     }
    },
    {
-    "id": 70,
-    "name": "Los Angeles Harbor College",
-    "needed": 1494,
-    "collected": 1372,
-    "share": 0.9183,
-    "fields": {
-     "programs": {
-      "needed": 121,
-      "collected": 109,
-      "complete": 94,
-      "gaps_noted": 15,
-      "set_aside": 0,
-      "tail": 0,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "plos": {
-      "needed": 121,
-      "collected": 105,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "slos": {
-      "needed": 626,
-      "collected": 574,
-      "denominator_bucket": "catalog_unchecked"
-     },
-     "objectives": {
-      "needed": 626,
-      "collected": 584,
-      "denominator_bucket": "catalog_unchecked"
-     }
-    }
-   },
-   {
     "id": 2,
     "name": "Riverside City College",
     "needed": 2606,
@@ -3176,6 +3135,47 @@
      "objectives": {
       "needed": 1098,
       "collected": 991,
+      "denominator_bucket": "catalog_unchecked"
+     }
+    }
+   },
+   {
+    "id": 70,
+    "name": "Los Angeles Harbor College",
+    "needed": 1484,
+    "collected": 1371,
+    "share": 0.9239,
+    "fields": {
+     "programs": {
+      "needed": 116,
+      "collected": 108,
+      "complete": 94,
+      "gaps_noted": 14,
+      "set_aside": 5,
+      "tail": 0,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 5,
+       "duplicate_in_coci": 0
+      }
+     },
+     "plos": {
+      "needed": 116,
+      "collected": 105,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 5,
+       "duplicate_in_coci": 0
+      }
+     },
+     "slos": {
+      "needed": 626,
+      "collected": 574,
+      "denominator_bucket": "catalog_unchecked"
+     },
+     "objectives": {
+      "needed": 626,
+      "collected": 584,
       "denominator_bucket": "catalog_unchecked"
      }
     }
@@ -3224,29 +3224,29 @@
    {
     "id": 72,
     "name": "Los Angeles Pierce College",
-    "needed": 2272,
-    "collected": 2116,
-    "share": 0.9313,
+    "needed": 2268,
+    "collected": 2115,
+    "share": 0.9325,
     "fields": {
      "programs": {
-      "needed": 201,
-      "collected": 181,
+      "needed": 199,
+      "collected": 180,
       "complete": 171,
-      "gaps_noted": 10,
-      "set_aside": 0,
+      "gaps_noted": 9,
+      "set_aside": 2,
       "tail": 0,
       "denominator_bucket": "offered",
       "flagged": {
-       "not_in_catalog": 0,
+       "not_in_catalog": 2,
        "duplicate_in_coci": 0
       }
      },
      "plos": {
-      "needed": 201,
+      "needed": 199,
       "collected": 163,
       "denominator_bucket": "offered",
       "flagged": {
-       "not_in_catalog": 0,
+       "not_in_catalog": 2,
        "duplicate_in_coci": 0
       }
      },
@@ -3422,47 +3422,6 @@
      "objectives": {
       "needed": 904,
       "collected": 841,
-      "denominator_bucket": "catalog_unchecked"
-     }
-    }
-   },
-   {
-    "id": 87,
-    "name": "Napa Valley College",
-    "needed": 1136,
-    "collected": 1066,
-    "share": 0.9384,
-    "fields": {
-     "programs": {
-      "needed": 123,
-      "collected": 111,
-      "complete": 89,
-      "gaps_noted": 22,
-      "set_aside": 0,
-      "tail": 0,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "plos": {
-      "needed": 123,
-      "collected": 103,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "slos": {
-      "needed": 445,
-      "collected": 426,
-      "denominator_bucket": "catalog_unchecked"
-     },
-     "objectives": {
-      "needed": 445,
-      "collected": 426,
       "denominator_bucket": "catalog_unchecked"
      }
     }
@@ -4004,14 +3963,14 @@
     "id": 115,
     "name": "West Los Angeles College",
     "needed": 1774,
-    "collected": 1693,
-    "share": 0.9543,
+    "collected": 1692,
+    "share": 0.9538,
     "fields": {
      "programs": {
       "needed": 220,
-      "collected": 217,
+      "collected": 216,
       "complete": 181,
-      "gaps_noted": 36,
+      "gaps_noted": 35,
       "set_aside": 13,
       "tail": 0,
       "denominator_bucket": "offered",
@@ -4247,6 +4206,47 @@
     }
    },
    {
+    "id": 87,
+    "name": "Napa Valley College",
+    "needed": 1120,
+    "collected": 1075,
+    "share": 0.9598,
+    "fields": {
+     "programs": {
+      "needed": 115,
+      "collected": 115,
+      "complete": 89,
+      "gaps_noted": 26,
+      "set_aside": 8,
+      "tail": 0,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 8,
+       "duplicate_in_coci": 0
+      }
+     },
+     "plos": {
+      "needed": 115,
+      "collected": 108,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 8,
+       "duplicate_in_coci": 0
+      }
+     },
+     "slos": {
+      "needed": 445,
+      "collected": 426,
+      "denominator_bucket": "catalog_unchecked"
+     },
+     "objectives": {
+      "needed": 445,
+      "collected": 426,
+      "denominator_bucket": "catalog_unchecked"
+     }
+    }
+   },
+   {
     "id": 117,
     "name": "Woodland Community College",
     "needed": 622,
@@ -4447,47 +4447,6 @@
      "objectives": {
       "needed": 443,
       "collected": 434,
-      "denominator_bucket": "catalog_unchecked"
-     }
-    }
-   },
-   {
-    "id": 71,
-    "name": "Los Angeles Mission College",
-    "needed": 1382,
-    "collected": 1334,
-    "share": 0.9653,
-    "fields": {
-     "programs": {
-      "needed": 148,
-      "collected": 148,
-      "complete": 130,
-      "gaps_noted": 18,
-      "set_aside": 0,
-      "tail": 0,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "plos": {
-      "needed": 148,
-      "collected": 123,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 0,
-       "duplicate_in_coci": 0
-      }
-     },
-     "slos": {
-      "needed": 543,
-      "collected": 531,
-      "denominator_bucket": "catalog_unchecked"
-     },
-     "objectives": {
-      "needed": 543,
-      "collected": 532,
       "denominator_bucket": "catalog_unchecked"
      }
     }
@@ -4821,6 +4780,47 @@
     }
    },
    {
+    "id": 71,
+    "name": "Los Angeles Mission College",
+    "needed": 1382,
+    "collected": 1357,
+    "share": 0.9819,
+    "fields": {
+     "programs": {
+      "needed": 148,
+      "collected": 148,
+      "complete": 130,
+      "gaps_noted": 18,
+      "set_aside": 0,
+      "tail": 0,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 0,
+       "duplicate_in_coci": 0
+      }
+     },
+     "plos": {
+      "needed": 148,
+      "collected": 146,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 0,
+       "duplicate_in_coci": 0
+      }
+     },
+     "slos": {
+      "needed": 543,
+      "collected": 531,
+      "denominator_bucket": "catalog_unchecked"
+     },
+     "objectives": {
+      "needed": 543,
+      "collected": 532,
+      "denominator_bucket": "catalog_unchecked"
+     }
+    }
+   },
+   {
     "id": 89,
     "name": "Orange Coast College",
     "needed": 3552,
@@ -4857,47 +4857,6 @@
      "objectives": {
       "needed": 1489,
       "collected": 1468,
-      "denominator_bucket": "catalog_unchecked"
-     }
-    }
-   },
-   {
-    "id": 104,
-    "name": "Santa Rosa Junior College",
-    "needed": 3620,
-    "collected": 3571,
-    "share": 0.9865,
-    "fields": {
-     "programs": {
-      "needed": 270,
-      "collected": 257,
-      "complete": 232,
-      "gaps_noted": 25,
-      "set_aside": 10,
-      "tail": 0,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 10,
-       "duplicate_in_coci": 0
-      }
-     },
-     "plos": {
-      "needed": 270,
-      "collected": 246,
-      "denominator_bucket": "offered",
-      "flagged": {
-       "not_in_catalog": 10,
-       "duplicate_in_coci": 0
-      }
-     },
-     "slos": {
-      "needed": 1540,
-      "collected": 1534,
-      "denominator_bucket": "catalog_unchecked"
-     },
-     "objectives": {
-      "needed": 1540,
-      "collected": 1534,
       "denominator_bucket": "catalog_unchecked"
      }
     }
@@ -5147,6 +5106,47 @@
       "denominator_bucket": "catalog_unchecked"
      }
     }
+   },
+   {
+    "id": 104,
+    "name": "Santa Rosa Junior College",
+    "needed": 3602,
+    "collected": 3580,
+    "share": 0.9939,
+    "fields": {
+     "programs": {
+      "needed": 261,
+      "collected": 261,
+      "complete": 235,
+      "gaps_noted": 26,
+      "set_aside": 19,
+      "tail": 0,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 19,
+       "duplicate_in_coci": 0
+      }
+     },
+     "plos": {
+      "needed": 261,
+      "collected": 251,
+      "denominator_bucket": "offered",
+      "flagged": {
+       "not_in_catalog": 19,
+       "duplicate_in_coci": 0
+      }
+     },
+     "slos": {
+      "needed": 1540,
+      "collected": 1534,
+      "denominator_bucket": "catalog_unchecked"
+     },
+     "objectives": {
+      "needed": 1540,
+      "collected": 1534,
+      "denominator_bucket": "catalog_unchecked"
+     }
+    }
    }
   ]
  },
@@ -5177,7 +5177,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/allan_hancock.json",
    "outcomes_file": "kb/status/commons_data_programs/allan_hancock.outcomes.json",
@@ -5257,7 +5257,7 @@
    "census_set_aside": 8,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 834 of 875 Active-program courses, 41 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 8 courses (index 43566318943 of 2026-11-14 holds an outline for 990 of its record courses and the filed reads from hancockcollege.curriqunet.com hold SLOs for 982); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 52529864175: 8); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 834 of 875 Active-program courses, 41 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 8 courses (index 43566318943 of 2026-11-14 holds an outline for 990 of its record courses and the filed reads from hancockcollege.curriqunet.com hold SLOs for 982); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 52529864175: 8); it ranks behind the colleges with an outline not opened yet",
     "runnable": true
    }
   },
@@ -5283,7 +5283,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/american_river.json",
    "outcomes_file": "kb/status/commons_data_programs/american_river.outcomes.json",
@@ -5370,7 +5370,7 @@
    "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1447 of 1549 Active-program courses, 102 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 1447 of 1549 Active-program courses, 102 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -5391,7 +5391,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/antelope_valley.outcomes.json",
@@ -5474,7 +5474,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 612 of 620 Active-program courses, 8 left (live count 2026-12-29T20:08:55Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_avc), which a catalog reread does not count, so it would ask for all 958 record courses; the catalog's recorded verdict is held (S680, 2026-11-18); the reread is a full guest read of tenant avc (course-outcomes-read.yml, road guest)",
+    "why": "loaded: SLOs on 612 of 620 Active-program courses, 8 left (live count 2026-12-30T00:41:15Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_avc), which a catalog reread does not count, so it would ask for all 958 record courses; the catalog's recorded verdict is held (S680, 2026-11-18); the reread is a full guest read of tenant avc (course-outcomes-read.yml, road guest)",
     "runnable": false
    }
   },
@@ -5495,7 +5495,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/bakersfield.outcomes.json",
@@ -5577,7 +5577,7 @@
    "census_set_aside": 3,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 934 of 945 Active-program courses, 11 left (live count 2026-12-29T20:08:55Z); no reread to offer: its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1373 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
+    "why": "loaded: SLOs on 934 of 945 Active-program courses, 11 left (live count 2026-12-30T00:41:15Z); no reread to offer: its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1373 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
     "runnable": false
    }
   },
@@ -5598,7 +5598,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/barstow_community.outcomes.json",
@@ -5676,7 +5676,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 282 of 302 Active-program courses, 20 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 282 of 302 Active-program courses, 20 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -5701,7 +5701,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/berkeley_city.json",
    "outcomes_file": "kb/status/commons_data_programs/berkeley_city.outcomes.json",
@@ -5781,7 +5781,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 320 of 346 Active-program courses, 26 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 2 courses (index 52238075606 of 2026-12-28 holds an outline for 374 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 372); the filed reads outrank the census here (the census's bcc.curriqunet.com outline printed no SLO heading)",
+    "why": "loaded: SLOs on 320 of 346 Active-program courses, 26 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 2 courses (index 52238075606 of 2026-12-28 holds an outline for 374 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 372); the filed reads outrank the census here (the census's bcc.curriqunet.com outline printed no SLO heading)",
     "runnable": true
    }
   },
@@ -5800,7 +5800,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/butte.outcomes.json",
@@ -5876,7 +5876,7 @@
    "census_set_aside": 5,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 600 of 623 Active-program courses, 23 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census's butte.curriqunet.com outline printed no SLO heading; index 48487009175 of 2026-12-10 holds an outline for 662 of its record courses and the filed reads from butte.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
+    "why": "loaded: SLOs on 600 of 623 Active-program courses, 23 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census's butte.curriqunet.com outline printed no SLO heading; index 48487009175 of 2026-12-10 holds an outline for 662 of its record courses and the filed reads from butte.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
     "runnable": false
    }
   },
@@ -5901,7 +5901,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/cabrillo.json",
    "outcomes_file": "kb/status/commons_data_programs/cabrillo.outcomes.json",
@@ -5978,7 +5978,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1086 of 1127 Active-program courses, 41 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 16 courses (the records name 1190 courses and the filed reads under kb/course_outcomes/cabrillo hold SLOs for 1174)",
+    "why": "loaded: SLOs on 1086 of 1127 Active-program courses, 41 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 16 courses (the records name 1190 courses and the filed reads under kb/course_outcomes/cabrillo hold SLOs for 1174)",
     "runnable": true
    }
   },
@@ -5999,7 +5999,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/calbright_credit.outcomes.json",
@@ -6087,7 +6087,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/ca_ada.outcomes.json",
@@ -6184,7 +6184,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/cerritos.json",
    "outcomes_file": "kb/status/commons_data_programs/cerritos.outcomes.json",
@@ -6267,7 +6267,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1151 of 1345 Active-program courses, 194 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 1151 of 1345 Active-program courses, 194 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -6298,7 +6298,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/cerro_coso_community.json",
    "outcomes_file": "kb/status/commons_data_programs/cerro_coso_community.outcomes.json",
@@ -6377,7 +6377,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 252 of 340 Active-program courses, 88 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 252 of 340 Active-program courses, 88 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -6405,7 +6405,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/chabot.json",
    "outcomes_file": "kb/status/commons_data_programs/chabot.outcomes.json",
@@ -6486,7 +6486,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 871 of 878 Active-program courses, 7 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 1 courses (index 44253437890 of 2026-11-18 holds an outline for 1014 of its record courses and the filed reads from chabot.curriqunet.com hold SLOs for 1013); the filed reads outrank the census here (the census's chabot.curriqunet.com outline printed no SLO heading)",
+    "why": "loaded: SLOs on 871 of 878 Active-program courses, 7 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 1 courses (index 44253437890 of 2026-11-18 holds an outline for 1014 of its record courses and the filed reads from chabot.curriqunet.com hold SLOs for 1013); the filed reads outrank the census here (the census's chabot.curriqunet.com outline printed no SLO heading)",
     "runnable": true
    }
   },
@@ -6511,7 +6511,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/chaffey.json",
    "outcomes_file": "kb/status/commons_data_programs/chaffey.outcomes.json",
@@ -6591,7 +6591,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 727 of 887 Active-program courses, 160 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census's chaffey.curriqunet.com outline printed no SLO heading",
+    "why": "loaded: SLOs on 727 of 887 Active-program courses, 160 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census's chaffey.curriqunet.com outline printed no SLO heading",
     "runnable": false
    }
   },
@@ -6619,7 +6619,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/citrus.json",
    "outcomes_file": "kb/status/commons_data_programs/citrus.outcomes.json",
@@ -6727,7 +6727,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/city_of_san_francisco.json",
    "outcomes_file": "kb/status/commons_data_programs/city_of_san_francisco.outcomes.json",
@@ -6814,7 +6814,7 @@
    "census_set_aside": 84,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1446 of 1563 Active-program courses, 117 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 1 courses (index 51527791427 of 2026-12-24 holds an outline for 1564 of its record courses and the filed reads from ccsf.curricunet.com hold SLOs for 1563); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 52535582937: 1); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 1446 of 1563 Active-program courses, 117 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 1 courses (index 51527791427 of 2026-12-24 holds an outline for 1564 of its record courses and the filed reads from ccsf.curricunet.com hold SLOs for 1563); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 52535582937: 1); it ranks behind the colleges with an outline not opened yet",
     "runnable": true
    }
   },
@@ -6842,7 +6842,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/clovis_community.json",
    "outcomes_file": "kb/status/commons_data_programs/clovis_community.outcomes.json",
@@ -6923,7 +6923,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 399 of 437 Active-program courses, 38 left (live count 2026-12-29T20:08:55Z); no reread to offer: index 52067596634 of 2026-12-27 holds an outline for 428 of its record courses and the filed reads from clovis.curriqunet.com hold SLOs for 428, and the index is newer than the newest read (run 49963280626), so a fresh index has nothing to add yet",
+    "why": "loaded: SLOs on 399 of 437 Active-program courses, 38 left (live count 2026-12-30T00:41:15Z); no reread to offer: index 52067596634 of 2026-12-27 holds an outline for 428 of its record courses and the filed reads from clovis.curriqunet.com hold SLOs for 428, and the index is newer than the newest read (run 49963280626), so a fresh index has nothing to add yet",
     "runnable": false
    }
   },
@@ -6951,7 +6951,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/coalinga.json",
    "outcomes_file": "kb/status/commons_data_programs/coalinga.outcomes.json",
@@ -7042,7 +7042,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 260 of 271 Active-program courses, 11 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 260 of 271 Active-program courses, 11 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -7071,7 +7071,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/coastline_community.json",
    "outcomes_file": "kb/status/commons_data_programs/coastline_community.outcomes.json",
@@ -7153,7 +7153,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 478 of 502 Active-program courses, 24 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 19 courses (the records name 571 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 552); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
+    "why": "loaded: SLOs on 478 of 502 Active-program courses, 24 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 19 courses (the records name 571 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 552); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
     "runnable": true
    }
   },
@@ -7181,7 +7181,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_alameda.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_alameda.outcomes.json",
@@ -7259,7 +7259,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 350 of 402 Active-program courses, 52 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 29 courses (index 52238075606 of 2026-12-28 holds an outline for 390 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 361); the filed reads outrank the census here (the census's coa.curriqunet.com outline printed no SLO heading)",
+    "why": "loaded: SLOs on 350 of 402 Active-program courses, 52 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 29 courses (index 52238075606 of 2026-12-28 holds an outline for 390 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 361); the filed reads outrank the census here (the census's coa.curriqunet.com outline printed no SLO heading)",
     "runnable": true
    }
   },
@@ -7280,7 +7280,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/college_of_marin.outcomes.json",
@@ -7365,7 +7365,7 @@
    "census_set_aside": 21,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 670 of 676 Active-program courses, 6 left (live count 2026-12-29T20:08:55Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 833 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
+    "why": "loaded: SLOs on 670 of 676 Active-program courses, 6 left (live count 2026-12-30T00:41:15Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_marin), which a catalog reread does not count, so it would ask for all 833 record courses; the catalog's recorded verdict is held (S647, 2026-11-13); the reread is a full guest read of tenant marin (course-outcomes-read.yml, road guest)",
     "runnable": false
    }
   },
@@ -7384,7 +7384,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/college_of_san_mateo.outcomes.json",
@@ -7465,7 +7465,7 @@
    "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 373 of 632 Active-program courses, 259 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 373 of 632 Active-program courses, 259 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -7486,7 +7486,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_canyons.outcomes.json",
@@ -7576,7 +7576,7 @@
    "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1149 of 1188 Active-program courses, 39 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 1149 of 1188 Active-program courses, 39 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -7597,7 +7597,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_desert.outcomes.json",
@@ -7683,7 +7683,7 @@
    "census_set_aside": 21,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 768 of 898 Active-program courses, 130 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 768 of 898 Active-program courses, 130 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -7708,7 +7708,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_redwoods.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_redwoods.outcomes.json",
@@ -7785,7 +7785,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 363 of 397 Active-program courses, 34 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 49 courses (the records name 444 courses and the filed reads under kb/course_outcomes/redwoods hold SLOs for 395)",
+    "why": "loaded: SLOs on 363 of 397 Active-program courses, 34 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 49 courses (the records name 444 courses and the filed reads under kb/course_outcomes/redwoods hold SLOs for 395)",
     "runnable": true
    }
   },
@@ -7810,7 +7810,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_sequoias.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_sequoias.outcomes.json",
@@ -7887,7 +7887,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 648 of 695 Active-program courses, 47 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 648 of 695 Active-program courses, 47 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -7915,7 +7915,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/college_of_the_siskiyous.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_the_siskiyous.outcomes.json",
@@ -7993,7 +7993,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 280 of 282 Active-program courses, 2 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 3 courses (the records name 315 courses and the filed reads under kb/course_outcomes/siskiyous hold SLOs for 312)",
+    "why": "loaded: SLOs on 280 of 282 Active-program courses, 2 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 3 courses (the records name 315 courses and the filed reads under kb/course_outcomes/siskiyous hold SLOs for 312)",
     "runnable": true
    }
   },
@@ -8012,7 +8012,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/columbia.outcomes.json",
@@ -8112,7 +8112,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/compton.json",
    "outcomes_file": "kb/status/commons_data_programs/compton.outcomes.json",
@@ -8206,7 +8206,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/contra_costa.outcomes.json",
@@ -8288,7 +8288,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 401 of 424 Active-program courses, 23 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 61 courses (the records name 542 courses and the filed reads under kb/course_outcomes/ccc hold SLOs for 481)",
+    "why": "loaded: SLOs on 401 of 424 Active-program courses, 23 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 61 courses (the records name 542 courses and the filed reads under kb/course_outcomes/ccc hold SLOs for 481)",
     "runnable": true
    }
   },
@@ -8313,7 +8313,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/copper_mountain.json",
    "outcomes_file": "kb/status/commons_data_programs/copper_mountain.outcomes.json",
@@ -8410,7 +8410,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/cosumnes_river.json",
    "outcomes_file": "kb/status/commons_data_programs/cosumnes_river.outcomes.json",
@@ -8496,7 +8496,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 847 of 956 Active-program courses, 109 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 847 of 956 Active-program courses, 109 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -8517,7 +8517,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/crafton_hills.outcomes.json",
@@ -8595,7 +8595,7 @@
    "census_set_aside": 8,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 492 of 534 Active-program courses, 42 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 10 courses (index 44477383894 of 2026-11-19 holds an outline for 633 of its record courses and the filed reads from craftonhills.curriqunet.com hold SLOs for 623); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 52067593461: 10); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 492 of 534 Active-program courses, 42 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 10 courses (index 44477383894 of 2026-11-19 holds an outline for 633 of its record courses and the filed reads from craftonhills.curriqunet.com hold SLOs for 623); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 52067593461: 10); it ranks behind the colleges with an outline not opened yet",
     "runnable": true
    }
   },
@@ -8607,23 +8607,18 @@
    "harvested": true,
    "slug": "cuesta",
    "programs": 206,
-   "passing": 189,
-   "gap": 17,
+   "passing": 204,
+   "gap": 2,
    "causes": {
-    "no_closed_list": 2,
-    "page_not_found": 15
+    "no_closed_list": 2
    },
-   "census_causes": {
-    "page_not_found": 15
-   },
-   "census_levers": {
-    "reader_page_search": 15
-   },
+   "census_causes": {},
+   "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
-   "programs_file": "kb/status/commons_data_programs/cuesta.json",
+   "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/cuesta.outcomes.json",
    "outline_system": [
     "curriqunet"
@@ -8660,14 +8655,14 @@
    "read_seconds": 4550.9,
    "run": "48269383757",
    "levers": {
-    "reader_page_search": 15,
     "capture_title_lookup": 2
    },
    "collection": {
     "program_reader": {
-     "records": 186,
+     "records": 188,
      "models": {
-      "claude-opus-5-5": 186
+      "claude-opus-5-5": 186,
+      "none (deterministic parse of the 2026-27 catalog's entries and pages, staged 2026-12-29; not an extraction run)": 2
      },
      "run": "48269383757",
      "at": "2026-12-09T06:38:53Z",
@@ -8681,7 +8676,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/cuesta/read_49320820407_p1of1.json"
     },
-    "plo_programs": 186,
+    "plo_programs": 187,
     "ppm_member": {
      "host": "programmap.cuesta.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -8696,13 +8691,13 @@
     }
    },
    "census_programs": 200,
-   "census_gap": 15,
-   "census_passing": 185,
+   "census_gap": 0,
+   "census_passing": 200,
    "census_collected": 21,
-   "census_set_aside": 0,
+   "census_set_aside": 14,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 665 of 765 Active-program courses, 100 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 2 courses (index 42434939730 of 2026-11-08 holds an outline for 681 of its record courses and the filed reads from cuesta.curriqunet.com hold SLOs for 679); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 49320820407: 2); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 665 of 765 Active-program courses, 100 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 8 courses (index 42434939730 of 2026-11-08 holds an outline for 687 of its record courses and the filed reads from cuesta.curriqunet.com hold SLOs for 679)",
     "runnable": true
    }
   },
@@ -8727,7 +8722,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/cuyamaca.json",
    "outcomes_file": "kb/status/commons_data_programs/cuyamaca.outcomes.json",
@@ -8805,7 +8800,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 711 of 717 Active-program courses, 6 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 711 of 717 Active-program courses, 6 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -8830,7 +8825,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/cypress.json",
    "outcomes_file": "kb/status/commons_data_programs/cypress.outcomes.json",
@@ -8927,7 +8922,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/de_anza.json",
    "outcomes_file": "kb/status/commons_data_programs/de_anza.outcomes.json",
@@ -9012,7 +9007,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 743 of 803 Active-program courses, 60 left (live count 2026-12-29T20:08:55Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_deanza), which a catalog reread does not count, so it would ask for all 1346 record courses; the catalog's recorded verdict is held (S641, 2026-11-12); the reread is a full guest read of tenant deanza (course-outcomes-read.yml, road guest)",
+    "why": "loaded: SLOs on 743 of 803 Active-program courses, 60 left (live count 2026-12-30T00:41:15Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_deanza), which a catalog reread does not count, so it would ask for all 1346 record courses; the catalog's recorded verdict is held (S641, 2026-11-12); the reread is a full guest read of tenant deanza (course-outcomes-read.yml, road guest)",
     "runnable": false
    }
   },
@@ -9024,25 +9019,18 @@
    "harvested": true,
    "slug": "diablo_valley",
    "programs": 267,
-   "passing": 247,
-   "gap": 20,
+   "passing": 262,
+   "gap": 5,
    "causes": {
-    "no_closed_list": 2,
-    "page_not_found": 18
+    "page_not_found": 5
    },
-   "census_causes": {
-    "no_closed_list": 2,
-    "page_not_found": 13
-   },
-   "census_levers": {
-    "reader_page_search": 13,
-    "reader_title_lookup": 2
-   },
+   "census_causes": {},
+   "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
-   "programs_file": "kb/status/commons_data_programs/diablo_valley.json",
+   "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/diablo_valley.outcomes.json",
    "outline_system": [
     "elumen",
@@ -9090,14 +9078,14 @@
    "read_seconds": 1576.4,
    "run": "51741922844",
    "levers": {
-    "reader_page_search": 18,
-    "reader_title_lookup": 2
+    "reader_page_search": 5
    },
    "collection": {
     "program_reader": {
-     "records": 241,
+     "records": 242,
      "models": {
-      "claude-opus-5-5": 241
+      "claude-opus-5-5": 241,
+      "none (deterministic parse of the 2026-27 catalog's program page, staged 2026-12-29; not an extraction run)": 1
      },
      "run": "51741922844",
      "at": "2026-12-25T06:18:13Z",
@@ -9111,7 +9099,7 @@
      "source_kind": "catalog",
      "file": "kb/course_outcomes/dvc/read_52534414094_p1of1.json"
     },
-    "plo_programs": 241,
+    "plo_programs": 242,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -9123,13 +9111,13 @@
     }
    },
    "census_programs": 260,
-   "census_gap": 15,
-   "census_passing": 245,
-   "census_collected": 39,
-   "census_set_aside": 0,
+   "census_gap": 0,
+   "census_passing": 260,
+   "census_collected": 36,
+   "census_set_aside": 18,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 935 of 987 Active-program courses, 52 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 19 courses (the records name 1018 courses and the filed reads under kb/course_outcomes/dvc hold SLOs for 999)",
+    "why": "loaded: SLOs on 935 of 987 Active-program courses, 52 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 25 courses (the records name 1024 courses and the filed reads under kb/course_outcomes/dvc hold SLOs for 999)",
     "runnable": true
    }
   },
@@ -9150,7 +9138,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/east_los_angeles.outcomes.json",
@@ -9247,7 +9235,7 @@
    "census_set_aside": 8,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 765 of 816 Active-program courses, 51 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 765 of 816 Active-program courses, 51 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -9272,7 +9260,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/el_camino.json",
    "outcomes_file": "kb/status/commons_data_programs/el_camino.outcomes.json",
@@ -9356,7 +9344,7 @@
    "census_set_aside": 12,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 805 of 961 Active-program courses, 156 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 806 of 961 Active-program courses, 155 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -9378,7 +9366,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/evergreen_valley.outcomes.json",
@@ -9459,7 +9447,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 390 of 403 Active-program courses, 13 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census's evc.curriqunet.com outline printed no SLO heading",
+    "why": "loaded: SLOs on 390 of 403 Active-program courses, 13 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census's evc.curriqunet.com outline printed no SLO heading",
     "runnable": false
    }
   },
@@ -9487,7 +9475,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/feather_river.json",
    "outcomes_file": "kb/status/commons_data_programs/feather_river.outcomes.json",
@@ -9566,7 +9554,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 274 of 317 Active-program courses, 43 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 27 courses (index 44531705083 of 2026-11-19 holds an outline for 363 of its record courses and the filed reads from frc.curriqunet.com hold SLOs for 336)",
+    "why": "loaded: SLOs on 274 of 317 Active-program courses, 43 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 27 courses (index 44531705083 of 2026-11-19 holds an outline for 363 of its record courses and the filed reads from frc.curriqunet.com hold SLOs for 336)",
     "runnable": true
    }
   },
@@ -9591,7 +9579,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/folsom_lake.json",
    "outcomes_file": "kb/status/commons_data_programs/folsom_lake.outcomes.json",
@@ -9668,7 +9656,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 592 of 601 Active-program courses, 9 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 592 of 601 Active-program courses, 9 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -9687,7 +9675,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/foothill.outcomes.json",
@@ -9767,7 +9755,7 @@
    "census_set_aside": 4,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 913 of 1080 Active-program courses, 167 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 114 courses (the records name 1317 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1203); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
+    "why": "loaded: SLOs on 913 of 1080 Active-program courses, 167 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 114 courses (the records name 1317 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1203); its newest read (run 49742113829) shows a read fault, 20 pages not HTTP 200: look at the read; it is not ranked lower",
     "runnable": true
    }
   },
@@ -9786,7 +9774,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/fresno_city.outcomes.json",
@@ -9870,7 +9858,7 @@
    "census_set_aside": 24,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 885 of 1122 Active-program courses, 237 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census's fresno.curriqunet.com outline printed no SLO heading",
+    "why": "loaded: SLOs on 885 of 1122 Active-program courses, 237 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census's fresno.curriqunet.com outline printed no SLO heading",
     "runnable": false
    }
   },
@@ -9895,7 +9883,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/fullerton.json",
    "outcomes_file": "kb/status/commons_data_programs/fullerton.outcomes.json",
@@ -9986,7 +9974,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/gavilan.outcomes.json",
@@ -10065,7 +10053,7 @@
    "census_set_aside": 4,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 499 of 552 Active-program courses, 53 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census recorded sign_in at gavilan.curriqunet.com",
+    "why": "loaded: SLOs on 499 of 552 Active-program courses, 53 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census recorded sign_in at gavilan.curriqunet.com",
     "runnable": false
    }
   },
@@ -10087,7 +10075,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/glendale_community.outcomes.json",
@@ -10176,7 +10164,7 @@
    "census_set_aside": 41,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 952 of 1004 Active-program courses, 52 left (live count 2026-12-29T20:08:55Z); no reread to offer: the read has no reader for coursedog (list_only)",
+    "why": "loaded: SLOs on 952 of 1004 Active-program courses, 52 left (live count 2026-12-30T00:41:15Z); no reread to offer: the read has no reader for coursedog (list_only)",
     "runnable": false
    }
   },
@@ -10197,7 +10185,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/golden_west.outcomes.json",
@@ -10279,7 +10267,7 @@
    "census_set_aside": 35,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 545 of 620 Active-program courses, 75 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 65 courses (the records name 664 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 599); its newest read (run 52527816898) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
+    "why": "loaded: SLOs on 545 of 620 Active-program courses, 75 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 65 courses (the records name 664 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 599); its newest read (run 52527816898) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
     "runnable": true
    }
   },
@@ -10304,7 +10292,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/grossmont.json",
    "outcomes_file": "kb/status/commons_data_programs/grossmont.outcomes.json",
@@ -10395,7 +10383,7 @@
    "census_set_aside": 8,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 651 of 973 Active-program courses, 322 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 651 of 973 Active-program courses, 322 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -10423,7 +10411,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/hartnell.json",
    "outcomes_file": "kb/status/commons_data_programs/hartnell.outcomes.json",
@@ -10504,7 +10492,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 448 of 533 Active-program courses, 85 left (live count 2026-12-29T20:08:55Z); no reread to offer: the read has no reader for coursedog (list_only)",
+    "why": "loaded: SLOs on 448 of 533 Active-program courses, 85 left (live count 2026-12-30T00:41:15Z); no reread to offer: the read has no reader for coursedog (list_only)",
     "runnable": false
    }
   },
@@ -10516,23 +10504,21 @@
    "harvested": true,
    "slug": "imperial_valley",
    "programs": 149,
-   "passing": 128,
-   "gap": 21,
+   "passing": 143,
+   "gap": 6,
    "causes": {
-    "no_closed_list": 4,
-    "page_not_found": 17
+    "page_not_found": 6
    },
    "census_causes": {
-    "no_closed_list": 4,
-    "page_not_found": 11
+    "not_loaded": 12
    },
    "census_levers": {
-    "reader_page_search": 11,
-    "reader_title_lookup": 4
+    "load": 8,
+    "reconcile_then_load": 4
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/imperial_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/imperial_valley.outcomes.json",
@@ -10571,14 +10557,14 @@
    "read_seconds": 820.5,
    "run": "44545048735",
    "levers": {
-    "reader_page_search": 17,
-    "reader_title_lookup": 4
+    "reader_page_search": 6
    },
    "collection": {
     "program_reader": {
-     "records": 125,
+     "records": 137,
      "models": {
-      "claude-opus-5-5": 125
+      "claude-opus-5-5": 125,
+      "none (deterministic parse of the 2026-27 online catalog, staged 2026-12-29; not an extraction run)": 12
      },
      "run": "44545048735",
      "at": "2026-11-19T14:12:35Z",
@@ -10592,7 +10578,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/imperial/read_52118488036_p1of1.json"
     },
-    "plo_programs": 121,
+    "plo_programs": 129,
     "ppm_member": {
      "host": "programmap.imperial.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -10607,13 +10593,13 @@
     }
    },
    "census_programs": 134,
-   "census_gap": 15,
-   "census_passing": 119,
-   "census_collected": 12,
-   "census_set_aside": 0,
+   "census_gap": 12,
+   "census_passing": 122,
+   "census_collected": 11,
+   "census_set_aside": 4,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 500 of 560 Active-program courses, 60 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census's imperial.curriqunet.com outline printed no SLO heading",
+    "why": "loaded: SLOs on 500 of 560 Active-program courses, 60 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census's imperial.curriqunet.com outline printed no SLO heading",
     "runnable": false
    }
   },
@@ -10641,7 +10627,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/irvine_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/irvine_valley.outcomes.json",
@@ -10721,7 +10707,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 708 of 814 Active-program courses, 106 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 11 courses (index 44908824732 of 2026-11-21 holds an outline for 877 of its record courses and the filed reads from saddleback.curriqunet.com hold SLOs for 866); the filed reads outrank the census here (the census's irvine.curriqunet.com outline printed no SLO heading)",
+    "why": "loaded: SLOs on 708 of 814 Active-program courses, 106 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 11 courses (index 44908824732 of 2026-11-21 holds an outline for 877 of its record courses and the filed reads from saddleback.curriqunet.com hold SLOs for 866); the filed reads outrank the census here (the census's irvine.curriqunet.com outline printed no SLO heading)",
     "runnable": true
    }
   },
@@ -10749,7 +10735,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/lake_tahoe_community.json",
    "outcomes_file": "kb/status/commons_data_programs/lake_tahoe_community.outcomes.json",
@@ -10830,7 +10816,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 425 of 449 Active-program courses, 24 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 11 courses (the records name 450 courses and the filed reads under kb/course_outcomes/ltcc hold SLOs for 439)",
+    "why": "loaded: SLOs on 425 of 449 Active-program courses, 24 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 11 courses (the records name 450 courses and the filed reads under kb/course_outcomes/ltcc hold SLOs for 439)",
     "runnable": true
    }
   },
@@ -10855,7 +10841,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/laney.json",
    "outcomes_file": "kb/status/commons_data_programs/laney.outcomes.json",
@@ -10935,7 +10921,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 653 of 763 Active-program courses, 110 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 16 courses (index 52238075606 of 2026-12-28 holds an outline for 679 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 663)",
+    "why": "loaded: SLOs on 653 of 763 Active-program courses, 110 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 16 courses (index 52238075606 of 2026-12-28 holds an outline for 679 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 663)",
     "runnable": true
    }
   },
@@ -10960,7 +10946,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/las_positas.json",
    "outcomes_file": "kb/status/commons_data_programs/las_positas.outcomes.json",
@@ -11040,7 +11026,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 573 of 613 Active-program courses, 40 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 26 courses (index 41589640082 of 2026-11-03 holds an outline for 776 of its record courses and the filed reads from laspositas.curriqunet.com hold SLOs for 750); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 43816095571: 26); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 573 of 613 Active-program courses, 40 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 26 courses (index 41589640082 of 2026-11-03 holds an outline for 776 of its record courses and the filed reads from laspositas.curriqunet.com hold SLOs for 750); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 43816095571: 26); it ranks behind the colleges with an outline not opened yet",
     "runnable": true
    }
   },
@@ -11069,7 +11055,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/lassen.json",
    "outcomes_file": "kb/status/commons_data_programs/lassen.outcomes.json",
@@ -11148,7 +11134,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 164 of 205 Active-program courses, 41 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 164 of 205 Active-program courses, 41 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -11176,7 +11162,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/lemoore.json",
    "outcomes_file": "kb/status/commons_data_programs/lemoore.outcomes.json",
@@ -11262,7 +11248,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 274 of 288 Active-program courses, 14 left (live count 2026-12-29T20:08:55Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 312 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
+    "why": "loaded: SLOs on 274 of 288 Active-program courses, 14 left (live count 2026-12-30T00:41:15Z); no reread to offer: its SLOs came from the eLumen guest read 50883119244 (kb/course_outcomes/elumen_westhillslemoore), which a catalog reread does not count, so it would ask for all 312 record courses; the catalog's recorded verdict is none (S627, 2026-11-10); the reread is a full guest read of tenant westhillslemoore (course-outcomes-read.yml, road guest)",
     "runnable": false
    }
   },
@@ -11293,7 +11279,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/long_beach_city.json",
    "outcomes_file": "kb/status/commons_data_programs/long_beach_city.outcomes.json",
@@ -11381,7 +11367,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1158 of 1188 Active-program courses, 30 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 26 courses (the records name 1381 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1355); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
+    "why": "loaded: SLOs on 1158 of 1188 Active-program courses, 30 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 26 courses (the records name 1381 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1355); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
     "runnable": true
    }
   },
@@ -11409,7 +11395,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_city.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_city.outcomes.json",
@@ -11490,7 +11476,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 854 of 955 Active-program courses, 101 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 854 of 955 Active-program courses, 101 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -11502,24 +11488,18 @@
    "harvested": true,
    "slug": "los_angeles_harbor",
    "programs": 124,
-   "passing": 111,
-   "gap": 13,
-   "causes": {
-    "found_not_extracted": 1,
-    "no_closed_list": 3,
-    "page_not_found": 9
-   },
+   "passing": 124,
+   "gap": 0,
+   "causes": {},
    "census_causes": {
-    "no_closed_list": 3,
-    "page_not_found": 9
+    "not_loaded": 8
    },
    "census_levers": {
-    "reader_page_search": 9,
-    "capture_title_lookup": 3
+    "load": 8
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_harbor.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_harbor.outcomes.json",
@@ -11557,16 +11537,13 @@
    "catalog_checks": null,
    "read_seconds": 113.3,
    "run": "44687664966",
-   "levers": {
-    "reader_page_search": 9,
-    "capture_title_lookup": 3,
-    "paid_read": 1
-   },
+   "levers": {},
    "collection": {
     "program_reader": {
-     "records": 110,
+     "records": 118,
      "models": {
-      "claude-opus-5-5": 110
+      "claude-opus-5-5": 110,
+      "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 8
      },
      "run": "44687664966",
      "at": "2026-11-20T06:26:12Z",
@@ -11580,7 +11557,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
     },
-    "plo_programs": 108,
+    "plo_programs": 116,
     "ppm_member": {
      "host": "programmapper.lahc.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -11595,13 +11572,13 @@
     }
    },
    "census_programs": 121,
-   "census_gap": 12,
-   "census_passing": 109,
-   "census_collected": 15,
-   "census_set_aside": 0,
+   "census_gap": 8,
+   "census_passing": 113,
+   "census_collected": 14,
+   "census_set_aside": 5,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 574 of 626 Active-program courses, 52 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 574 of 626 Active-program courses, 52 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -11623,7 +11600,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_mission.outcomes.json",
@@ -11706,7 +11683,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 531 of 543 Active-program courses, 12 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 531 of 543 Active-program courses, 12 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -11718,24 +11695,18 @@
    "harvested": true,
    "slug": "los_angeles_pierce",
    "programs": 208,
-   "passing": 187,
-   "gap": 21,
-   "causes": {
-    "extraction_error": 1,
-    "no_closed_list": 12,
-    "page_not_found": 8
-   },
+   "passing": 208,
+   "gap": 0,
+   "causes": {},
    "census_causes": {
-    "no_closed_list": 12,
-    "page_not_found": 8
+    "not_loaded": 19
    },
    "census_levers": {
-    "capture_title_lookup": 12,
-    "reader_page_search": 8
+    "load": 19
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_pierce.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_pierce.outcomes.json",
@@ -11773,16 +11744,13 @@
    "catalog_checks": null,
    "read_seconds": 139.4,
    "run": "44475498778",
-   "levers": {
-    "capture_title_lookup": 12,
-    "reader_page_search": 8,
-    "paid_read": 1
-   },
+   "levers": {},
    "collection": {
     "program_reader": {
-     "records": 188,
+     "records": 206,
      "models": {
-      "claude-opus-5-5": 187,
+      "claude-opus-5-5": 186,
+      "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 19,
       "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
      },
      "run": "44475498778",
@@ -11797,7 +11765,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
     },
-    "plo_programs": 168,
+    "plo_programs": 187,
     "ppm_member": {
      "host": "programmapper.piercecollege.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -11812,13 +11780,13 @@
     }
    },
    "census_programs": 201,
-   "census_gap": 20,
-   "census_passing": 181,
-   "census_collected": 10,
-   "census_set_aside": 0,
+   "census_gap": 19,
+   "census_passing": 182,
+   "census_collected": 9,
+   "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 883 of 935 Active-program courses, 52 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 883 of 935 Active-program courses, 52 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -11837,7 +11805,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_southwest.outcomes.json",
@@ -11917,7 +11885,7 @@
    "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 226 of 314 Active-program courses, 88 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 226 of 314 Active-program courses, 88 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -11942,7 +11910,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_trade_technical.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_trade_technical.outcomes.json",
@@ -12024,7 +11992,7 @@
    "census_set_aside": 10,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 948 of 1037 Active-program courses, 89 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 948 of 1037 Active-program courses, 89 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -12052,7 +12020,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_valley.outcomes.json",
@@ -12134,7 +12102,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 651 of 665 Active-program courses, 14 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 651 of 665 Active-program courses, 14 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -12159,7 +12127,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/los_medanos.json",
    "outcomes_file": "kb/status/commons_data_programs/los_medanos.outcomes.json",
@@ -12236,7 +12204,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 471 of 491 Active-program courses, 20 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 42 courses (the records name 558 courses and the filed reads under kb/course_outcomes/lmc hold SLOs for 516)",
+    "why": "loaded: SLOs on 471 of 491 Active-program courses, 20 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 42 courses (the records name 558 courses and the filed reads under kb/course_outcomes/lmc hold SLOs for 516)",
     "runnable": true
    }
   },
@@ -12261,7 +12229,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/madera.json",
    "outcomes_file": "kb/status/commons_data_programs/madera.outcomes.json",
@@ -12341,7 +12309,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 417 of 471 Active-program courses, 54 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census's madera.curriqunet.com outline printed no SLO heading",
+    "why": "loaded: SLOs on 417 of 471 Active-program courses, 54 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census's madera.curriqunet.com outline printed no SLO heading",
     "runnable": false
    }
   },
@@ -12369,7 +12337,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/mendocino.json",
    "outcomes_file": "kb/status/commons_data_programs/mendocino.outcomes.json",
@@ -12447,7 +12415,7 @@
    "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 521 of 537 Active-program courses, 16 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 521 of 537 Active-program courses, 16 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -12469,7 +12437,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/merced.outcomes.json",
@@ -12550,7 +12518,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 612 of 618 Active-program courses, 6 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 612 of 618 Active-program courses, 6 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -12575,7 +12543,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/merritt.json",
    "outcomes_file": "kb/status/commons_data_programs/merritt.outcomes.json",
@@ -12652,7 +12620,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 454 of 474 Active-program courses, 20 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 3 courses (index 52238075606 of 2026-12-28 holds an outline for 466 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 463); the filed reads outrank the census here (the census's mc.curriqunet.com outline printed no SLO heading)",
+    "why": "loaded: SLOs on 454 of 474 Active-program courses, 20 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 3 courses (index 52238075606 of 2026-12-28 holds an outline for 466 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 463); the filed reads outrank the census here (the census's mc.curriqunet.com outline printed no SLO heading)",
     "runnable": true
    }
   },
@@ -12678,7 +12646,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/miracosta.json",
    "outcomes_file": "kb/status/commons_data_programs/miracosta.outcomes.json",
@@ -12779,7 +12747,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/mission.json",
    "outcomes_file": "kb/status/commons_data_programs/mission.outcomes.json",
@@ -12861,7 +12829,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 519 of 541 Active-program courses, 22 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 38 courses (the records name 731 courses and the filed reads under kb/course_outcomes/mission hold SLOs for 693); its newest read (run 52539516426) shows a read fault, no SLO or objective parsed from 38 pages: look at the read; it is not ranked lower",
+    "why": "loaded: SLOs on 519 of 541 Active-program courses, 22 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 38 courses (the records name 731 courses and the filed reads under kb/course_outcomes/mission hold SLOs for 693); its newest read (run 52539516426) shows a read fault, no SLO or objective parsed from 38 pages: look at the read; it is not ranked lower",
     "runnable": true
    }
   },
@@ -12887,7 +12855,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/modesto_junior.json",
    "outcomes_file": "kb/status/commons_data_programs/modesto_junior.outcomes.json",
@@ -12968,7 +12936,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 842 of 872 Active-program courses, 30 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 24 courses (the records name 934 courses and the filed reads under kb/course_outcomes/mjc hold SLOs for 910)",
+    "why": "loaded: SLOs on 842 of 872 Active-program courses, 30 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 24 courses (the records name 934 courses and the filed reads under kb/course_outcomes/mjc hold SLOs for 910)",
     "runnable": true
    }
   },
@@ -12993,7 +12961,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/monterey_peninsula.json",
    "outcomes_file": "kb/status/commons_data_programs/monterey_peninsula.outcomes.json",
@@ -13070,7 +13038,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 928 of 962 Active-program courses, 34 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 928 of 962 Active-program courses, 34 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -13095,7 +13063,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/moorpark.json",
    "outcomes_file": "kb/status/commons_data_programs/moorpark.outcomes.json",
@@ -13176,7 +13144,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 828 of 845 Active-program courses, 17 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 828 of 845 Active-program courses, 17 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -13204,7 +13172,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/moreno_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/moreno_valley.outcomes.json",
@@ -13282,7 +13250,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 956 of 992 Active-program courses, 36 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 15 courses (index 38313849383 of 2026-10-12 holds an outline for 1075 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1060)",
+    "why": "loaded: SLOs on 956 of 992 Active-program courses, 36 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 15 courses (index 38313849383 of 2026-10-12 holds an outline for 1075 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1060)",
     "runnable": true
    }
   },
@@ -13311,7 +13279,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/mt_san_antonio.json",
    "outcomes_file": "kb/status/commons_data_programs/mt_san_antonio.outcomes.json",
@@ -13395,7 +13363,7 @@
    "census_set_aside": 31,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1165 of 1458 Active-program courses, 293 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 1165 of 1458 Active-program courses, 293 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -13417,7 +13385,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/mt_san_jacinto.outcomes.json",
@@ -13496,7 +13464,7 @@
    "census_set_aside": 12,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 514 of 806 Active-program courses, 292 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 514 of 806 Active-program courses, 292 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -13508,26 +13476,18 @@
    "harvested": true,
    "slug": "napa_valley",
    "programs": 127,
-   "passing": 112,
-   "gap": 15,
+   "passing": 124,
+   "gap": 3,
    "causes": {
-    "found_not_extracted": 3,
-    "no_closed_list": 7,
-    "page_not_found": 5
+    "found_not_extracted": 3
    },
-   "census_causes": {
-    "no_closed_list": 7,
-    "page_not_found": 5
-   },
-   "census_levers": {
-    "reader_title_lookup": 7,
-    "reader_page_search": 5
-   },
+   "census_causes": {},
+   "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
-   "programs_file": "kb/status/commons_data_programs/napa_valley.json",
+   "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/napa_valley.outcomes.json",
    "outline_system": [
     "elumen",
@@ -13565,15 +13525,14 @@
    "read_seconds": 911.3,
    "run": "47059689995",
    "levers": {
-    "reader_title_lookup": 7,
-    "reader_page_search": 5,
     "paid_read": 3
    },
    "collection": {
     "program_reader": {
-     "records": 108,
+     "records": 114,
      "models": {
-      "claude-opus-5-5": 108
+      "claude-opus-5-5": 108,
+      "none (deterministic parse of the 2026-27 catalog's program page, staged 2026-12-29; not an extraction run)": 6
      },
      "run": "47059689995",
      "at": "2026-12-03T07:12:51Z",
@@ -13587,7 +13546,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/napa_valley/read_50456744835_p1of1.json"
     },
-    "plo_programs": 107,
+    "plo_programs": 112,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -13599,13 +13558,13 @@
     }
    },
    "census_programs": 123,
-   "census_gap": 12,
-   "census_passing": 111,
-   "census_collected": 22,
-   "census_set_aside": 0,
+   "census_gap": 0,
+   "census_passing": 123,
+   "census_collected": 26,
+   "census_set_aside": 8,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 426 of 445 Active-program courses, 19 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census recorded refused at nextcat.napavalley.edu",
+    "why": "loaded: SLOs on 426 of 445 Active-program courses, 19 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census recorded refused at nextcat.napavalley.edu",
     "runnable": false
    }
   },
@@ -13633,7 +13592,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/norco.json",
    "outcomes_file": "kb/status/commons_data_programs/norco.outcomes.json",
@@ -13711,7 +13670,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1056 of 1080 Active-program courses, 24 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 6 courses (index 38313849383 of 2026-10-12 holds an outline for 1137 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1131)",
+    "why": "loaded: SLOs on 1056 of 1080 Active-program courses, 24 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 6 courses (index 38313849383 of 2026-10-12 holds an outline for 1137 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1131)",
     "runnable": true
    }
   },
@@ -13740,7 +13699,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/north_orange_continuing_education.json",
    "outcomes_file": null,
@@ -13832,7 +13791,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/ohlone.outcomes.json",
@@ -13925,7 +13884,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/orange_coast.outcomes.json",
@@ -14007,7 +13966,7 @@
    "census_set_aside": 30,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1465 of 1489 Active-program courses, 24 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 56 courses (the records name 1607 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1551); its newest read (run 52531386556) shows a read fault, 54 pages not HTTP 200: look at the read; it is not ranked lower",
+    "why": "loaded: SLOs on 1465 of 1489 Active-program courses, 24 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 56 courses (the records name 1607 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1551); its newest read (run 52531386556) shows a read fault, 54 pages not HTTP 200: look at the read; it is not ranked lower",
     "runnable": true
    }
   },
@@ -14030,7 +13989,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/oxnard.outcomes.json",
@@ -14112,7 +14071,7 @@
    "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 472 of 510 Active-program courses, 38 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 472 of 510 Active-program courses, 38 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -14131,7 +14090,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/palo_verde.outcomes.json",
@@ -14211,7 +14170,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 340 of 342 Active-program courses, 2 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 340 of 342 Active-program courses, 2 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -14239,7 +14198,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/palomar.json",
    "outcomes_file": "kb/status/commons_data_programs/palomar.outcomes.json",
@@ -14320,7 +14279,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 921 of 1093 Active-program courses, 172 left (live count 2026-12-29T20:08:55Z); no reread to offer: index 51263994726 of 2026-12-23 holds an outline for 1118 of its record courses and the filed reads from palomar.curriqunet.com hold SLOs for 1118, and the index is newer than the newest read (run 50750366432), so a fresh index has nothing to add yet",
+    "why": "loaded: SLOs on 921 of 1093 Active-program courses, 172 left (live count 2026-12-30T00:41:15Z); no reread to offer: index 51263994726 of 2026-12-23 holds an outline for 1118 of its record courses and the filed reads from palomar.curriqunet.com hold SLOs for 1118, and the index is newer than the newest read (run 50750366432), so a fresh index has nothing to add yet",
     "runnable": false
    }
   },
@@ -14348,7 +14307,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/pasadena_city.json",
    "outcomes_file": "kb/status/commons_data_programs/pasadena_city.outcomes.json",
@@ -14460,7 +14419,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/porterville.json",
    "outcomes_file": "kb/status/commons_data_programs/porterville.outcomes.json",
@@ -14541,7 +14500,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 355 of 357 Active-program courses, 2 left (live count 2026-12-29T20:08:55Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
+    "why": "loaded: SLOs on 355 of 357 Active-program courses, 2 left (live count 2026-12-30T00:41:15Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
     "runnable": false
    }
   },
@@ -14566,7 +14525,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/reedley.json",
    "outcomes_file": "kb/status/commons_data_programs/reedley.outcomes.json",
@@ -14647,7 +14606,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 663 of 689 Active-program courses, 26 left (live count 2026-12-29T20:08:55Z); a new-only reread would ask for 0 courses (index 47301412578 of 2026-12-04 holds an outline for 722 of its record courses and the filed reads from reedley.curriqunet.com hold SLOs for 722): a fresh index first (the preparation run; the filed index holds no outline for 26 of its record courses), then the reread",
+    "why": "loaded: SLOs on 663 of 689 Active-program courses, 26 left (live count 2026-12-30T00:41:15Z); a new-only reread would ask for 0 courses (index 47301412578 of 2026-12-04 holds an outline for 722 of its record courses and the filed reads from reedley.curriqunet.com hold SLOs for 722): a fresh index first (the preparation run; the filed index holds no outline for 26 of its record courses), then the reread",
     "runnable": true
    }
   },
@@ -14666,7 +14625,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/rio_hondo.outcomes.json",
@@ -14742,7 +14701,7 @@
    "census_set_aside": 19,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 907 of 1012 Active-program courses, 105 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 49 courses (index 44882239715 of 2026-11-21 holds an outline for 994 of its record courses and the filed reads from riohondo.curriqunet.com hold SLOs for 945)",
+    "why": "loaded: SLOs on 907 of 1012 Active-program courses, 105 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 49 courses (index 44882239715 of 2026-11-21 holds an outline for 994 of its record courses and the filed reads from riohondo.curriqunet.com hold SLOs for 945)",
     "runnable": true
    }
   },
@@ -14770,7 +14729,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/riverside_city.json",
    "outcomes_file": "kb/status/commons_data_programs/riverside_city.outcomes.json",
@@ -14848,7 +14807,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1021 of 1098 Active-program courses, 77 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 2 courses (index 38313849383 of 2026-10-12 holds an outline for 1192 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1190)",
+    "why": "loaded: SLOs on 1021 of 1098 Active-program courses, 77 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 2 courses (index 38313849383 of 2026-10-12 holds an outline for 1192 of its record courses and the filed reads from rccd.curriqunet.com hold SLOs for 1190)",
     "runnable": true
    }
   },
@@ -14869,7 +14828,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/sacramento_city.outcomes.json",
@@ -14947,7 +14906,7 @@
    "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1048 of 1143 Active-program courses, 95 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 1048 of 1143 Active-program courses, 95 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -14970,7 +14929,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/saddleback.outcomes.json",
@@ -15053,7 +15012,7 @@
    "census_set_aside": 27,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 927 of 1015 Active-program courses, 88 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 26 courses (index 44887971233 of 2026-11-21 holds an outline for 1306 of its record courses and the filed reads from saddleback.curriqunet.com hold SLOs for 1280)",
+    "why": "loaded: SLOs on 927 of 1015 Active-program courses, 88 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 26 courses (index 44887971233 of 2026-11-21 holds an outline for 1306 of its record courses and the filed reads from saddleback.curriqunet.com hold SLOs for 1280)",
     "runnable": true
    }
   },
@@ -15080,7 +15039,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_bernardino_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/san_bernardino_valley.outcomes.json",
@@ -15169,7 +15128,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 809 of 968 Active-program courses, 159 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 809 of 968 Active-program courses, 159 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -15200,7 +15159,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_diego_city.json",
    "outcomes_file": "kb/status/commons_data_programs/san_diego_city.outcomes.json",
@@ -15279,7 +15238,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 570 of 870 Active-program courses, 300 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 284 courses (index 38350560193 of 2026-10-13 holds an outline for 864 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 580); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 43566273142: 284); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 570 of 870 Active-program courses, 300 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 284 courses (index 38350560193 of 2026-10-13 holds an outline for 864 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 580); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 43566273142: 284); it ranks behind the colleges with an outline not opened yet",
     "runnable": true
    }
   },
@@ -15300,7 +15259,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/san_diego_of_continuing_education.outcomes.json",
@@ -15409,7 +15368,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_diego_mesa.json",
    "outcomes_file": "kb/status/commons_data_programs/san_diego_mesa.outcomes.json",
@@ -15488,7 +15447,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1081 of 1139 Active-program courses, 58 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 49 courses (index 38350560193 of 2026-10-13 holds an outline for 1145 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 1096); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 43566273142: 49); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 1081 of 1139 Active-program courses, 58 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 49 courses (index 38350560193 of 2026-10-13 holds an outline for 1145 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 1096); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 43566273142: 49); it ranks behind the colleges with an outline not opened yet",
     "runnable": true
    }
   },
@@ -15516,7 +15475,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/san_diego_miramar.json",
    "outcomes_file": "kb/status/commons_data_programs/san_diego_miramar.outcomes.json",
@@ -15597,7 +15556,7 @@
    "census_set_aside": 2,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 468 of 513 Active-program courses, 45 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 58 courses (index 38350560193 of 2026-10-13 holds an outline for 631 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 573); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
+    "why": "loaded: SLOs on 468 of 513 Active-program courses, 45 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 58 courses (index 38350560193 of 2026-10-13 holds an outline for 631 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 573); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
     "runnable": true
    }
   },
@@ -15618,7 +15577,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/san_joaquin_delta.outcomes.json",
@@ -15699,7 +15658,7 @@
    "census_set_aside": 7,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 874 of 969 Active-program courses, 95 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 874 of 969 Active-program courses, 95 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -15721,7 +15680,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/san_jose_city.outcomes.json",
@@ -15813,7 +15772,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 342 of 354 Active-program courses, 12 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 23 courses (index 51737901036 of 2026-12-25 holds an outline for 625 of its record courses and the filed reads from sjcc.curriqunet.com hold SLOs for 602); the filed reads outrank the census here (the census recorded unreached at sjcc.curricunet.com)",
+    "why": "loaded: SLOs on 342 of 354 Active-program courses, 12 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 23 courses (index 51737901036 of 2026-12-25 holds an outline for 625 of its record courses and the filed reads from sjcc.curriqunet.com hold SLOs for 602); the filed reads outrank the census here (the census recorded unreached at sjcc.curricunet.com)",
     "runnable": true
    }
   },
@@ -15841,7 +15800,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/santa_ana.json",
    "outcomes_file": "kb/status/commons_data_programs/santa_ana.outcomes.json",
@@ -15919,7 +15878,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1327 of 1545 Active-program courses, 218 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 18 courses (index 41399078640 of 2026-11-02 holds an outline for 1383 of its record courses and the filed reads from sac.curriqunet.com hold SLOs for 1365)",
+    "why": "loaded: SLOs on 1327 of 1545 Active-program courses, 218 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 18 courses (index 41399078640 of 2026-11-02 holds an outline for 1383 of its record courses and the filed reads from sac.curriqunet.com hold SLOs for 1365)",
     "runnable": true
    }
   },
@@ -15941,7 +15900,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/santa_barbara_city.outcomes.json",
@@ -16024,7 +15983,7 @@
    "census_set_aside": 19,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1326 of 1397 Active-program courses, 71 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 2 courses (index 48525017120 of 2026-12-10 holds an outline for 1433 of its record courses and the filed reads from sbcc.curriqunet.com hold SLOs for 1431); the filed reads outrank the census here (the census found no course outline system); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 52522827033: 2); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 1326 of 1397 Active-program courses, 71 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 2 courses (index 48525017120 of 2026-12-10 holds an outline for 1433 of its record courses and the filed reads from sbcc.curriqunet.com hold SLOs for 1431); the filed reads outrank the census here (the census found no course outline system); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 52522827033: 2); it ranks behind the colleges with an outline not opened yet",
     "runnable": true
    }
   },
@@ -16052,7 +16011,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/santa_monica.json",
    "outcomes_file": "kb/status/commons_data_programs/santa_monica.outcomes.json",
@@ -16136,29 +16095,18 @@
    "harvested": true,
    "slug": "santa_rosa_junior",
    "programs": 283,
-   "passing": 268,
-   "gap": 15,
+   "passing": 282,
+   "gap": 1,
    "causes": {
-    "extraction_error": 1,
-    "found_not_extracted": 1,
-    "no_closed_list": 4,
-    "page_not_found": 9
+    "page_not_found": 1
    },
-   "census_causes": {
-    "found_not_extracted": 1,
-    "no_closed_list": 4,
-    "page_not_found": 8
-   },
-   "census_levers": {
-    "reader_page_search": 8,
-    "capture_title_lookup": 4,
-    "paid_read": 1
-   },
+   "census_causes": {},
+   "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
-   "programs_file": "kb/status/commons_data_programs/santa_rosa_junior.json",
+   "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/santa_rosa_junior.outcomes.json",
    "outline_system": [
     "srweb"
@@ -16203,15 +16151,14 @@
    "read_seconds": 258.7,
    "run": "44701011374",
    "levers": {
-    "reader_page_search": 9,
-    "capture_title_lookup": 4,
-    "paid_read": 2
+    "reader_page_search": 1
    },
    "collection": {
     "program_reader": {
-     "records": 258,
+     "records": 262,
      "models": {
-      "claude-opus-5-5": 258
+      "claude-opus-5-5": 257,
+      "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 5
      },
      "run": "44701011374",
      "at": "2026-11-20T08:15:45Z",
@@ -16225,7 +16172,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/santarosa/read_52532535870_p2of2.json"
     },
-    "plo_programs": 248,
+    "plo_programs": 253,
     "ppm_member": {
      "host": "programmap.santarosa.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -16240,13 +16187,13 @@
     }
    },
    "census_programs": 280,
-   "census_gap": 13,
-   "census_passing": 267,
-   "census_collected": 25,
-   "census_set_aside": 10,
+   "census_gap": 0,
+   "census_passing": 280,
+   "census_collected": 26,
+   "census_set_aside": 19,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 1534 of 1540 Active-program courses, 6 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 11 courses (the records name 1596 courses and the filed reads under kb/course_outcomes/santarosa hold SLOs for 1585)",
+    "why": "loaded: SLOs on 1534 of 1540 Active-program courses, 6 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 41 courses (the records name 1627 courses and the filed reads under kb/course_outcomes/santarosa hold SLOs for 1586)",
     "runnable": true
    }
   },
@@ -16272,7 +16219,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/santiago_canyon.json",
    "outcomes_file": "kb/status/commons_data_programs/santiago_canyon.outcomes.json",
@@ -16363,7 +16310,7 @@
    "census_set_aside": 3,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 900 of 943 Active-program courses, 43 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 1 courses (index 44253588454 of 2026-11-18 holds an outline for 251 of its record courses and the filed reads from sac.curriqunet.com hold SLOs for 250); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 44258693099: 1); it ranks behind the colleges with an outline not opened yet",
+    "why": "loaded: SLOs on 900 of 943 Active-program courses, 43 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 1 courses (index 44253588454 of 2026-11-18 holds an outline for 251 of its record courses and the filed reads from sac.curriqunet.com hold SLOs for 250); a read has opened every one of those outlines since the index was filed, and none printed an SLO for the college (run 44258693099: 1); it ranks behind the colleges with an outline not opened yet",
     "runnable": true
    }
   },
@@ -16386,7 +16333,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/shasta.outcomes.json",
@@ -16466,7 +16413,7 @@
    "census_set_aside": 15,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 856 of 872 Active-program courses, 16 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 1 courses (index 42972399224 of 2026-11-11 holds an outline for 864 of its record courses and the filed reads from shasta.curriqunet.com hold SLOs for 863)",
+    "why": "loaded: SLOs on 856 of 872 Active-program courses, 16 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 1 courses (index 42972399224 of 2026-11-11 holds an outline for 864 of its record courses and the filed reads from shasta.curriqunet.com hold SLOs for 863)",
     "runnable": true
    }
   },
@@ -16485,7 +16432,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/sierra.outcomes.json",
@@ -16575,7 +16522,7 @@
    "census_set_aside": 16,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 560 of 597 Active-program courses, 37 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 560 of 597 Active-program courses, 37 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -16597,7 +16544,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/skyline.outcomes.json",
@@ -16709,7 +16656,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/solano_community.json",
    "outcomes_file": "kb/status/commons_data_programs/solano_community.outcomes.json",
@@ -16797,7 +16744,7 @@
    "census_set_aside": 1,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 640 of 673 Active-program courses, 33 left (live count 2026-12-29T20:08:55Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
+    "why": "loaded: SLOs on 640 of 673 Active-program courses, 33 left (live count 2026-12-30T00:41:15Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
     "runnable": false
    }
   },
@@ -16825,7 +16772,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/southwestern.json",
    "outcomes_file": "kb/status/commons_data_programs/southwestern.outcomes.json",
@@ -16913,7 +16860,7 @@
    "census_set_aside": 27,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 713 of 999 Active-program courses, 286 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 713 of 999 Active-program courses, 286 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -16942,7 +16889,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/taft.json",
    "outcomes_file": "kb/status/commons_data_programs/taft.outcomes.json",
@@ -17036,7 +16983,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/ventura.outcomes.json",
@@ -17118,7 +17065,7 @@
    "census_set_aside": 4,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 858 of 867 Active-program courses, 9 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 858 of 867 Active-program courses, 9 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -17140,7 +17087,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/victor_valley.outcomes.json",
@@ -17220,7 +17167,7 @@
    "census_set_aside": 16,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 747 of 842 Active-program courses, 95 left (live count 2026-12-29T20:08:55Z); a new-only reread asks for 24 courses (index 50931905814 of 2026-12-22 holds an outline for 869 of its record courses and the filed reads from victorvalley.curriqunet.com hold SLOs for 845); the filed reads outrank the census here (the census's victorvalley.curriqunet.com outline printed no SLO heading)",
+    "why": "loaded: SLOs on 747 of 842 Active-program courses, 95 left (live count 2026-12-30T00:41:15Z); a new-only reread asks for 24 courses (index 50931905814 of 2026-12-22 holds an outline for 869 of its record courses and the filed reads from victorvalley.curriqunet.com hold SLOs for 845); the filed reads outrank the census here (the census's victorvalley.curriqunet.com outline printed no SLO heading)",
     "runnable": true
    }
   },
@@ -17232,24 +17179,22 @@
    "harvested": true,
    "slug": "west_los_angeles",
    "programs": 245,
-   "passing": 237,
-   "gap": 8,
+   "passing": 241,
+   "gap": 4,
    "causes": {
-    "found_not_extracted": 1,
-    "no_closed_list": 5,
-    "page_not_found": 2
-   },
-   "census_causes": {
-    "no_closed_list": 2,
+    "no_closed_list": 3,
     "page_not_found": 1
    },
+   "census_causes": {
+    "not_loaded": 4
+   },
    "census_levers": {
-    "capture_title_lookup": 2,
-    "reader_page_search": 1
+    "load": 2,
+    "reconcile_then_load": 2
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/west_los_angeles.json",
    "outcomes_file": "kb/status/commons_data_programs/west_los_angeles.outcomes.json",
@@ -17288,16 +17233,16 @@
    "read_seconds": 177.4,
    "run": "44883863572",
    "levers": {
-    "capture_title_lookup": 5,
-    "reader_page_search": 2,
-    "paid_read": 1
+    "capture_title_lookup": 3,
+    "reader_page_search": 1
    },
    "collection": {
     "program_reader": {
-     "records": 224,
+     "records": 228,
      "models": {
       "claude-opus-5-5": 202,
       "none (deterministic layout-aware parse of the 2026-27 WLAC catalog PDF, two columns read separately; staged 2026-12-14; not an extraction run)": 21,
+      "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)": 4,
       "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)": 1
      },
      "run": "44883863572",
@@ -17312,7 +17257,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
     },
-    "plo_programs": 220,
+    "plo_programs": 224,
     "ppm_member": {
      "host": "programmap.wlac.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -17327,13 +17272,13 @@
     }
    },
    "census_programs": 233,
-   "census_gap": 3,
-   "census_passing": 230,
-   "census_collected": 36,
+   "census_gap": 4,
+   "census_passing": 229,
+   "census_collected": 35,
    "census_set_aside": 13,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 631 of 667 Active-program courses, 36 left (live count 2026-12-29T20:08:55Z); no reread to offer: the census found no course outline system",
+    "why": "loaded: SLOs on 631 of 667 Active-program courses, 36 left (live count 2026-12-30T00:41:15Z); no reread to offer: the census found no course outline system",
     "runnable": false
    }
   },
@@ -17354,7 +17299,7 @@
    "census_levers": {},
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": null,
    "outcomes_file": "kb/status/commons_data_programs/west_valley.outcomes.json",
@@ -17435,7 +17380,7 @@
    "census_set_aside": 3,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 841 of 904 Active-program courses, 63 left (live count 2026-12-29T20:08:55Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
+    "why": "loaded: SLOs on 841 of 904 Active-program courses, 63 left (live count 2026-12-30T00:41:15Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
     "runnable": false
    }
   },
@@ -17460,7 +17405,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/woodland_community.json",
    "outcomes_file": "kb/status/commons_data_programs/woodland_community.outcomes.json",
@@ -17537,7 +17482,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 234 of 242 Active-program courses, 8 left (live count 2026-12-29T20:08:55Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
+    "why": "loaded: SLOs on 234 of 242 Active-program courses, 8 left (live count 2026-12-30T00:41:15Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
     "runnable": false
    }
   },
@@ -17562,7 +17507,7 @@
    },
    "census_basis": {
     "basis": "live",
-    "at": "2026-12-29 23:04Z"
+    "at": "2026-12-30 00:43Z"
    },
    "programs_file": "kb/status/commons_data_programs/yuba.json",
    "outcomes_file": "kb/status/commons_data_programs/yuba.outcomes.json",
@@ -17639,7 +17584,7 @@
    "census_set_aside": 0,
    "slo_next": {
     "state": "gap",
-    "why": "loaded: SLOs on 435 of 443 Active-program courses, 8 left (live count 2026-12-29T20:08:55Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
+    "why": "loaded: SLOs on 435 of 443 Active-program courses, 8 left (live count 2026-12-30T00:41:15Z); no reread to offer: its eLumen catalog is not the catalog its harvest capture names",
     "runnable": false
    }
   }
@@ -17647,8 +17592,8 @@
  "live": {
   "basis": "live",
   "state": "read",
-  "read_at": "2026-12-29T20:08:55Z",
-  "run_id": "52600315471",
+  "read_at": "2026-12-30T00:41:15Z",
+  "run_id": "52647724817",
   "source": "kb/_commons_data_live.py in the live-counts job of harvest-gap-census.yml (the live-counts environment)",
   "tables": {
    "programs": "coci_college_programs (status Active, Active - Teachout Only, Approved; distinct control numbers)",
@@ -17676,11 +17621,11 @@
     "approved": 1423
    },
    "records": {
-    "total": 20356,
+    "total": 20431,
     "checked": 33,
-    "active": 18765,
-    "active_passing": 15987,
-    "active_with_plos": 17832,
+    "active": 18840,
+    "active_passing": 16019,
+    "active_with_plos": 17892,
     "teachout": 263,
     "teachout_passing": 170,
     "teachout_with_plos": 197,
@@ -17694,10 +17639,10 @@
     "key_collisions": 122
    },
    "outcomes": {
-    "slo_courses": 90561,
-    "slo_courses_on_active": 71907,
-    "objective_courses": 73874,
-    "objective_courses_on_active": 57448,
+    "slo_courses": 90522,
+    "slo_courses_on_active": 71908,
+    "objective_courses": 73835,
+    "objective_courses_on_active": 57449,
     "slo_renamed_credited": 20,
     "objective_renamed_credited": 0
    },
@@ -17710,15 +17655,15 @@
    },
    "totals": {
     "local_courses": 141696,
-    "slo_statements": 304019,
-    "slo_courses": 91353,
+    "slo_statements": 303901,
+    "slo_courses": 91314,
     "slo_colleges": 104,
-    "slo_wordings": 249880,
-    "plo_statements": 73592,
-    "plo_programs": 19313,
+    "slo_wordings": 249832,
+    "plo_statements": 73647,
+    "plo_programs": 19325,
     "plo_colleges": 117,
-    "plo_wordings": 49023,
-    "read_at": "2026-12-29T20:12:23Z"
+    "plo_wordings": 49067,
+    "read_at": "2026-12-30T00:43:00Z"
    }
   },
   "unmatched": [],
@@ -17868,11 +17813,11 @@
      "approved": 1
     },
     "records": {
-     "total": 116,
+     "total": 127,
      "checked": 0,
-     "active": 109,
-     "active_passing": 97,
-     "active_with_plos": 109,
+     "active": 120,
+     "active_passing": 108,
+     "active_with_plos": 113,
      "teachout": 7,
      "teachout_passing": 3,
      "teachout_with_plos": 6,
@@ -18228,10 +18173,10 @@
      "approved": 9
     },
     "records": {
-     "total": 186,
+     "total": 192,
      "checked": 0,
-     "active": 174,
-     "active_passing": 135,
+     "active": 180,
+     "active_passing": 138,
      "active_with_plos": 173,
      "teachout": 3,
      "teachout_passing": 3,
@@ -19173,11 +19118,11 @@
      "approved": 0
     },
     "records": {
-     "total": 75,
+     "total": 96,
      "checked": 0,
-     "active": 75,
+     "active": 96,
      "active_passing": 55,
-     "active_with_plos": 60,
+     "active_with_plos": 81,
      "teachout": 0,
      "teachout_passing": 0,
      "teachout_with_plos": 0,
@@ -19578,11 +19523,11 @@
      "approved": 1
     },
     "records": {
-     "total": 186,
+     "total": 188,
      "checked": 0,
-     "active": 182,
-     "active_passing": 164,
-     "active_with_plos": 182,
+     "active": 184,
+     "active_passing": 165,
+     "active_with_plos": 183,
      "teachout": 3,
      "teachout_passing": 3,
      "teachout_with_plos": 3,
@@ -19758,11 +19703,11 @@
      "approved": 0
     },
     "records": {
-     "total": 241,
+     "total": 242,
      "checked": 0,
-     "active": 241,
+     "active": 242,
      "active_passing": 206,
-     "active_with_plos": 241,
+     "active_with_plos": 242,
      "teachout": 0,
      "teachout_passing": 0,
      "teachout_with_plos": 0,
@@ -19866,11 +19811,11 @@
      "key_collisions": 0
     },
     "outcomes": {
-     "slo_courses": 994,
-     "slo_courses_on_active": 805,
+     "slo_courses": 955,
+     "slo_courses_on_active": 806,
      "slo_loaded_at": "2026-12-29T19:40:06.082708+00:00",
-     "objective_courses": 1003,
-     "objective_courses_on_active": 810,
+     "objective_courses": 964,
+     "objective_courses_on_active": 811,
      "objective_loaded_at": "2026-12-29T19:40:05.729711+00:00",
      "slo_renamed_credited": 0,
      "objective_renamed_credited": 0
@@ -20793,11 +20738,11 @@
      "approved": 0
     },
     "records": {
-     "total": 127,
+     "total": 150,
      "checked": 0,
-     "active": 125,
-     "active_passing": 116,
-     "active_with_plos": 123,
+     "active": 148,
+     "active_passing": 130,
+     "active_with_plos": 146,
      "teachout": 2,
      "teachout_passing": 2,
      "teachout_with_plos": 1,
@@ -21513,11 +21458,11 @@
      "approved": 3
     },
     "records": {
-     "total": 108,
+     "total": 114,
      "checked": 0,
-     "active": 104,
+     "active": 110,
      "active_passing": 89,
-     "active_with_plos": 103,
+     "active_with_plos": 108,
      "teachout": 1,
      "teachout_passing": 1,
      "teachout_with_plos": 1,
@@ -22278,11 +22223,11 @@
      "approved": 1
     },
     "records": {
-     "total": 257,
+     "total": 262,
      "checked": 0,
-     "active": 255,
-     "active_passing": 232,
-     "active_with_plos": 246,
+     "active": 260,
+     "active_passing": 235,
+     "active_with_plos": 251,
      "teachout": 1,
      "teachout_passing": 1,
      "teachout_with_plos": 1,
@@ -23046,7 +22991,7 @@
     "2026-12-08": 1001,
     "2026-12-09": 7697,
     "2026-12-10": 5935,
-    "2026-12-11": 12553,
+    "2026-12-11": 12474,
     "2026-12-12": 1434,
     "2026-12-13": 2266,
     "2026-12-14": 329,
@@ -23065,7 +23010,6 @@
     "2026-12-29": 4160
    },
    "program_records": {
-    "2026-11-24": 46,
     "2026-11-25": 16,
     "2026-11-26": 19,
     "2026-11-27": 5,
@@ -23086,28 +23030,29 @@
     "2026-12-17": 5,
     "2026-12-25": 14,
     "2026-12-28": 8,
-    "2026-12-29": 347
+    "2026-12-29": 382
    }
   },
   "override": null,
   "last_attempt": {
-   "at": "2026-12-29T23:01:23Z",
-   "run_id": "52631037965",
-   "ok": false,
-   "error_class": "upstream 5xx",
-   "http_status": 500,
-   "counts": null
+   "at": "2026-12-30T00:41:15Z",
+   "run_id": "52647724817",
+   "ok": true,
+   "error_class": null,
+   "http_status": null,
+   "counts": null,
+   "accepted_by_override": false
   },
   "flag": "internal"
  },
  "overall": {
   "basis": "live",
   "state": "read",
-  "read_at": "2026-12-29T20:08:55Z",
+  "read_at": "2026-12-30T00:41:15Z",
   "rule": "the average of three parts: catalog source, program requirements passing, and the mean of course student learning outcomes (SLOs) and program learning outcomes (PLOs), from the nightly database count; a part not read yet counts as zero",
   "flag": "shareable",
   "statewide": {
-   "mean": 0.7886,
+   "mean": 0.7898,
    "colleges": 118
   },
   "colleges": {
@@ -23139,12 +23084,12 @@
     }
    },
    "6": {
-    "value": 0.7054,
+    "value": 0.7377,
     "parts": {
      "catalog": 0.6667,
-     "requirements": 0.7239,
+     "requirements": 0.806,
      "slos": 0.6377,
-     "plos": 0.8134
+     "plos": 0.8433
     }
    },
    "7": {
@@ -23211,10 +23156,10 @@
     }
    },
    "14": {
-    "value": 0.856,
+    "value": 0.8611,
     "parts": {
      "catalog": 1.0,
-     "requirements": 0.6853,
+     "requirements": 0.7005,
      "slos": 0.8872,
      "plos": 0.8782
     }
@@ -23400,12 +23345,12 @@
     }
    },
    "35": {
-    "value": 0.6097,
+    "value": 0.6454,
     "parts": {
      "catalog": 0.6667,
      "requirements": 0.5612,
      "slos": 0.5902,
-     "plos": 0.6122
+     "plos": 0.8265
     }
    },
    "36": {
@@ -23481,12 +23426,12 @@
     }
    },
    "44": {
-    "value": 0.7921,
+    "value": 0.7946,
     "parts": {
      "catalog": 0.6667,
-     "requirements": 0.82,
+     "requirements": 0.825,
      "slos": 0.8693,
-     "plos": 0.91
+     "plos": 0.915
     }
    },
    "45": {
@@ -23517,12 +23462,12 @@
     }
    },
    "48": {
-    "value": 0.9098,
+    "value": 0.9104,
     "parts": {
      "catalog": 1.0,
      "requirements": 0.7923,
      "slos": 0.9473,
-     "plos": 0.9269
+     "plos": 0.9308
     }
    },
    "49": {
@@ -23535,11 +23480,11 @@
     }
    },
    "50": {
-    "value": 0.6747,
+    "value": 0.6749,
     "parts": {
      "catalog": 0.6667,
      "requirements": 0.5455,
-     "slos": 0.8377,
+     "slos": 0.8387,
      "plos": 0.7861
     }
    },
@@ -23724,12 +23669,12 @@
     }
    },
    "71": {
-    "value": 0.6739,
+    "value": 0.7313,
     "parts": {
      "catalog": 0.3333,
-     "requirements": 0.7838,
+     "requirements": 0.8784,
      "slos": 0.9779,
-     "plos": 0.8311
+     "plos": 0.9865
     }
    },
    "72": {
@@ -23868,12 +23813,12 @@
     }
    },
    "87": {
-    "value": 0.7626,
+    "value": 0.7693,
     "parts": {
      "catalog": 0.6667,
      "requirements": 0.7236,
      "slos": 0.9573,
-     "plos": 0.8374
+     "plos": 0.878
     }
    },
    "88": {
@@ -24021,12 +23966,12 @@
     }
    },
    "104": {
-    "value": 0.8109,
+    "value": 0.8174,
     "parts": {
      "catalog": 0.6667,
-     "requirements": 0.8286,
+     "requirements": 0.8393,
      "slos": 0.9961,
-     "plos": 0.8786
+     "plos": 0.8964
     }
    },
    "105": {
@@ -25236,8 +25181,8 @@
   "source": "kb/cor_routes.json for the curated groups; the course outline census, each college's outcomes file and the live registry counts for the rest",
   "updated": "2026-12-29",
   "headline": {
-   "slo_on_active": 71907,
-   "obj_on_active": 57448,
+   "slo_on_active": 71908,
+   "obj_on_active": 57449,
    "active": 88735,
    "slo_colleges": 103,
    "obj_colleges": 87,
@@ -25738,13 +25683,13 @@
       "id": 50,
       "slug": "el_camino",
       "courses": 961,
-      "slo": 805,
-      "obj": 810,
+      "slo": 806,
+      "obj": 811,
       "link": false,
       "system": null,
-      "gap": 156,
+      "gap": 155,
       "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/",
-      "note": "156 Active-program courses still without SLOs."
+      "note": "155 Active-program courses still without SLOs."
      },
      {
       "college": "Cosumnes River College",

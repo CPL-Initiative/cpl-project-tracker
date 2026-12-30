@@ -1,0 +1,158 @@
+{
+ "college": "Los Angeles Pierce College",
+ "control_number": "42270",
+ "shape": "noncredit",
+ "title": "Level 4 - English as a Second Language for Life Skills",
+ "award": "Noncredit program",
+ "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=159",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    270.0,
+    270.0
+   ],
+   "stated": [
+    270.0,
+    270.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "LEVEL 4 - ESL - BRIDGE TO COLLEGE AND ACADEMIC SUCCESS Certificate of Competency (STATE CODE 42270)",
+   "measure": "hours",
+   "total_units": {
+    "min": 270,
+    "max": 270
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate refined competence in the language domains of listening, speaking, reading, and writing to successfully navigate the complexities of American higher education and professional environments.",
+    "Analyze and Interpret information from diverse media sources to lead small-group discussions, facilitate collaborative team-based activities, and formulate well-supported opinions on community and academic topics.",
+    "Utilize advanced conversation strategies—including clarifying, paraphrasing, and confirming understanding—while integrating complex grammatical structures and idiomatic expressions to communicate with accuracy and fluency.",
+    "Navigate the U.S. higher education system by identifying campus resources, setting career goals, and demonstrating the leadership skills necessary for a seamless transition from noncredit to credit ESL or vocational pathways."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "CERTIFICATE - REQUIRED COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESL NC 015CE",
+      "units": 216,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESL NC 026CE",
+      "units": 54,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": []
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_13",
+  "confidence": 75,
+  "public": false,
+  "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=159",
+  "retrieved": "2026-12-29 12:34-12:38 PT",
+  "match_confidence": 95,
+  "match_why": "the section prints the state's own code, 42270, and the same award (noncredit Certificate of Competency), under the title 'LEVEL 4 - ESL - BRIDGE TO COLLEGE AND ACADEMIC SUCCESS'; all 2 courses the state lists",
+  "machine_bar": 0,
+  "flags": [
+   "close_match_verify"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-13-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52608072813, 52615876973",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "af77fd0f099bb2201288e2d1163e703dd53e67a81289ddf81e930f9c7af72c71",
+  "parser_notes": [
+   "1 list, 2 course rows, catalog PDF page 159 and 160"
+  ],
+  "found_in_catalog_after_all": true,
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

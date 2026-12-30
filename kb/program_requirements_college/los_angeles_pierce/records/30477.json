@@ -1,0 +1,256 @@
+{
+ "college": "Los Angeles Pierce College",
+ "control_number": "30477",
+ "shape": "degree",
+ "title": "General Studies: Gender Studies",
+ "award": "A.A. Degree",
+ "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 15,
+   "listed": 15,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 8,
+   "courses": 0,
+   "count": 8,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "GENERAL STUDIES: GENDER STUDIES (STATE CODE 30477)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Communication: The student will demonstrate proficiency in communication skills, including active listening, textual interpretation and comprehension, and oral and written expression.",
+    "Critical Thinking: The student will demonstrate proficiency in identifying and clarifying issues, problems, questions, and assumptions; analyzing data and relevant information including alternative approaches; differentiating between facts, opinions, and biases; synthesizing and generating solutions and possible outcomes; and using evidence and reasoning to support conclusions.",
+    "Research and Information Literacy: The student will demonstrate proficiency in modes of inquiry specific to their discipline, including the effective and ethical use of artificial intelligence tools, and will exercise discernment in identifying relevant, credible, and contextually appropriate sources of information.",
+    "Civic Responsibility and Ethical Reasoning in a Diverse Society: The student will demonstrate proficiency in understanding, and engaging with, contemporary notions of the public good in a democratic and diverse society and the relevant principles, concepts, and arguments that guide ethical decision-making.",
+    "Quantitative Analysis and Scientific Reasoning: The student will demonstrate proficiency in the interpretation and description of quantitative data and situations and relevant graphs, symbols, or mathematical relationships and concepts to solve problems.",
+    "Arts and Cultural Awareness: The student will demonstrate proficiency in the identification, recognition, description, and explanation of his or her interaction with, and understanding of, cultural practices and social structures.",
+    "Occupational and Professional Readiness: The student will demonstrate technical and professional skills that meet industry and/or employment standards.",
+    "Global Awareness: The College recognizes that we are part of an interconnected world that necessitates global competencies. Students are encouraged and supported in pursuing an international education that prepares them to succeed outside of their home country, via a multidisciplinary approach designed to educate and hone skills required for the global citizen."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Complete 18 units in one of the areas of emphasis listed below",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": [
+     {
+      "code": "ANTHRO 109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 116",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CHICANO 047",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 239",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ENGLISH 245",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HEALTH 008",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HEALTH 043",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "HISTORY 052",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POL SCI 019",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 016",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 032",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYCH 052",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 021",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 028",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOC 031",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The outcomes are printed once for the General Studies degree and all of its areas of emphasis.",
+   "The general education is by either pattern: Cal-GETC (34 units) or LACCD GE (21 units)."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261229",
+ "hand_filed": {
+  "batch": "hand_filed_20261229_missing_13",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+  "retrieved": "2026-12-29 12:34-12:38 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (A.A.), and the section prints the state's own code, 30477; all 15 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-13-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52608072813, 52615876973",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "68e9dffe756858da82cefbd5bfd529cdf9095bcfbb1a3120628be61d7d5cc59a",
+  "parser_notes": [
+   "1 list, 15 course rows, catalog PDF page 119 and 118"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (15 listed)"
+ }
+}

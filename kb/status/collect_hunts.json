@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 331,
-    "frees": 18611,
+    "frees": 18610,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 18611,
+      "courses": 18610,
       "credentials": 847,
       "other": 5003,
       "programs": 2537
@@ -52,7 +52,7 @@
       },
       "outline_reread": {
         "rows": 60,
-        "frees": 4586
+        "frees": 4585
       },
       "programs_lookup_held": {
         "rows": 1,
@@ -1748,7 +1748,7 @@
       "reason": "156 courses on El Camino College's Active programs still hold no outcome. Every outline the college links for them was asked for on 2026-12-29, and each one that gave no outcome was asked for once more. The links of 57 answer 404. 46 stand on none of the ten lists (ANTH 12, BUS 2A, HIST 145). 25 have their title on the lists under another number (BUS 1A is printed as BUS 150) and were left out, because no source says the two are one course. 8 outlines of cooperative work and independent study print a note where the outcomes belong. 5 print none (ARCH 199, ASTR 20, LAW 95, PE 57ABC, PE 58ABC). 9 PDFs hold no text a reader can decode: the fonts of 7 name no letters and 2 are scans. Those 9 need character recognition from the page image, and this repository has no route for it. 3 links open another course's outline (CHEM 21A, ECHT 142, RE 13), 2 open no file (HDEV 506, PHYS 1A), and CIS 11 is a Word document the reader does not open.",
       "found_on": "2026-12-29",
       "frees": {
-        "n": 156,
+        "n": 155,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",

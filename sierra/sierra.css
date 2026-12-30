@@ -95,7 +95,7 @@ button { font: inherit; color: inherit; }
 /* A link or a control is a blue word with no line at rest; the line returns under the pointer and at keyboard focus (Sam, 2026-12-27: "take off
    the underlines on the links and just rely on the blue to indicate clickable"). A word that says what is chosen or open keeps its line. */
 a { text-decoration: none; text-underline-offset: 3px; }
-:is(a, .s-fb-btn, .s-fb-copy, .s-fb-note button, .s-about, .s-theme-btn):is(:hover, :focus-visible) { text-decoration-line: underline; }
+:is(a, .s-fb-btn, .s-fb-copy, .s-fb-note button, .s-again, .s-about, .s-theme-btn):is(:hover, :focus-visible) { text-decoration-line: underline; }
 
 /* Visually hidden, still announced. Carries the "(opens in a new tab)" cue —
    clipped rather than display:none, because display:none and visibility:hidden
@@ -298,6 +298,12 @@ body[data-view="arriving"] .s-log, body[data-view="arriving"] .s-dock { display:
   text-decoration: none; text-underline-offset: 3px;
 }
 .s-fb-copy.on { color: var(--sierra-ink); font-weight: 700; }
+/* The way back when a question got no whole answer. */
+.s-again {
+  display: block; border: 0; background: none; padding: 2px 0; min-height: 24px; cursor: pointer;
+  font-family: inherit; font-size: inherit; font-weight: 600; color: var(--sierra-cobalt);
+  text-decoration: none; text-underline-offset: 3px;
+}
 /* An author `display` rule beats the UA stylesheet's [hidden], so the note
    composer needs this companion (the 2026-08-14 root defect). */
 .s-fb-note { display: flex; flex: 1 1 100%; gap: 6px; margin-top: 4px; }

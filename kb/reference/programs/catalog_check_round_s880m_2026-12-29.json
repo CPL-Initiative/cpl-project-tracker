@@ -1,0 +1,2879 @@
+{
+ "round": "catalog-check-s880m-2026-12-29",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Los Angeles Pierce College (21), West Los Angeles College (17), Los Angeles Harbor College (14) and Imperial Valley College (18) that held no catalog record on 2026-12-29 (the database's list, read at 20:23 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Los Angeles Pierce College's 45035 held an empty read, which the batch replaces; its batch closes no other tracked row. West Los Angeles College's 46261 was held for a person because its earlier reading saw the course description alone; the batch files its record from the program's own section. Los Angeles Harbor College's 44947 was held for a person because its earlier reading saw pages of other programs (PDF pp.119-122); the batch files its record from the certificate's own section and the pattern in the catalog's addendum. The addendum also adds 46494, 46353, 46354 and 46276, which the catalog's own file of April 2026 does not print. Imperial Valley College prints a specialization certificate as the major plus its own courses, so 08995, 15727, 35191, 30263 and 30445 hold the lists of two entries. Its University Studies degree is one entry for 19060, 19061 and 19062. Its University Studies and Cal-GETC entries print no learning outcomes.",
+ "colleges": {
+  "Los Angeles Pierce College": {
+   "slug": "los_angeles_pierce",
+   "programs": 21,
+   "catalog": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
+   "index_read": "the catalog's list of degrees and certificates (PDF pp.36-38), its table of contents (PDF pp.4-6), the 208 program sections that print the state's control number, and its Cal-GETC pattern (PDF p.32); of the PDF's 363 pages the reader left out 26 that name staff or print an address, one of them (PDF p.153) among the program sections"
+  },
+  "West Los Angeles College": {
+   "slug": "west_los_angeles",
+   "programs": 17,
+   "catalog": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf",
+   "index_read": "the catalog's table of contents (PDF pp.4-5), its list of transfer degrees (PDF p.40), its list of credit programs (PDF pp.42-45), its list of noncredit programs (PDF pp.224-225), its page of career and academic pathways (PDF p.59), and the program sections, which print 227 of the state's control numbers; of the PDF's 358 pages the reader left out 34 that name staff or print an address, one of them (PDF p.46) the first page of an earlier list of noncredit programs"
+  },
+  "Los Angeles Harbor College": {
+   "slug": "los_angeles_harbor",
+   "programs": 14,
+   "catalog": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf",
+   "index_read": "the catalog's index of its 131 degrees and certificates by name (PDF pp.18-19) and by type (PDF pp.20-21), and its program sections (PDF pp.28-165), which print 127 of the state's control numbers; of the PDF's 454 pages the reader left out 38 that name staff or print an address, none of them a program page; and the catalog's addendum, last updated September 10, 2026, which adds ten programs and deletes one (addendum PDF pp.1-2)"
+  },
+  "Imperial Valley College": {
+   "slug": "imperial_valley",
+   "programs": 18,
+   "catalog": "https://imperial.curriqunet.com/catalog/iq/8518",
+   "index_read": "the college's catalogs, of which '2026-2027 IVC Catalog' is the newest; that catalog's five lists of programs (66 associate degrees, 47 certificates, 4 noncredit certificates, 7 apprenticeship degrees and 11 apprenticeship certificates); its section on degrees, certificates and transfer planning; and the entries of the programs printed here, with those of the three majors that five of the certificates build on"
+  }
+ },
+ "reads": [
+  {
+   "run": "52608072813",
+   "plan": "kb/college_reads/los_angeles_pierce_missing_programs_s880.json",
+   "college": "Los Angeles Pierce College",
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
+   "sha256": "cf26b05bb8e5e72b",
+   "pages": 337,
+   "how": "The 2026-2027 catalog's PDF, every page but the 26 that name staff or print an address."
+  },
+  {
+   "run": "52608072813",
+   "plan": "kb/college_reads/west_los_angeles_missing_programs_s880.json",
+   "college": "West Los Angeles College",
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf",
+   "sha256": "f3322f53c0287d9a",
+   "pages": 324,
+   "how": "The 2026-2027 catalog's PDF, every page but the 34 that name staff or print an address."
+  },
+  {
+   "run": "52608072813",
+   "plan": "kb/college_reads/los_angeles_harbor_missing_programs_s880.json",
+   "college": "Los Angeles Harbor College",
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf",
+   "sha256": "b9de9a88865b7df7",
+   "pages": 416,
+   "how": "The 2026-2027 catalog's PDF, every page but the 38 that name staff or print an address."
+  },
+  {
+   "run": "52615876973",
+   "plan": "kb/college_reads/los_angeles_harbor_missing_programs_s880_2.json",
+   "college": "Los Angeles Harbor College",
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf",
+   "sha256": "7d6ea13ddc9844f4",
+   "pages": 40,
+   "how": "The college's page of catalogs (https://www.lahc.edu/academics/schedules-catalogs) and the two files it links for 2026-2027: the same catalog and its addendum, every page but PDF p.37."
+  },
+  {
+   "run": "52608072813",
+   "plan": "kb/college_reads/imperial_valley_missing_programs_s880.json",
+   "college": "Imperial Valley College",
+   "url": "https://imperial.curriqunet.com/catalog/_getCatalogs",
+   "sha256": "235e0fd359fabcc3",
+   "pages": 15,
+   "how": "15 pages: the college's list of catalogs, the 2026-2027 catalog's sections and lists, and six program entries."
+  },
+  {
+   "run": "52615876973",
+   "plan": "kb/college_reads/imperial_valley_missing_programs_s880_2.json",
+   "college": "Imperial Valley College",
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+   "sha256": "dce3be4860e8f14e",
+   "pages": 26,
+   "how": "26 pages: the catalog's five lists of programs in full, its section on degrees, certificates and transfer planning, its download page and the program entries the 18 could be, or build on. Two entry numbers that no list names (8580/8322 and 8606/8634) answer with no text."
+  }
+ ],
+ "totals": {
+  "programs": 70,
+  "answers": {
+   "a": 43,
+   "b": 2,
+   "c": 25
+  },
+  "verdicts": {
+   "CLOSE": 5,
+   "EXACT": 38,
+   "NOT LISTED": 24,
+   "RETIRED": 3
+  },
+  "letters": {
+   "D": 24,
+   "R": 5,
+   "none": 41
+  },
+  "records_filed": 43,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Los Angeles Pierce College": {
+    "programs": 21,
+    "answers": {
+     "a": 19,
+     "b": 1,
+     "c": 1
+    },
+    "verdicts": {
+     "CLOSE": 3,
+     "EXACT": 16,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "R": 3,
+     "none": 16
+    },
+    "records_filed": 19,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "West Los Angeles College": {
+    "programs": 17,
+    "answers": {
+     "a": 4,
+     "c": 13
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 3,
+     "NOT LISTED": 13
+    },
+    "letters": {
+     "D": 13,
+     "R": 1,
+     "none": 3
+    },
+    "records_filed": 4,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Los Angeles Harbor College": {
+    "programs": 14,
+    "answers": {
+     "a": 8,
+     "b": 1,
+     "c": 5
+    },
+    "verdicts": {
+     "EXACT": 8,
+     "NOT LISTED": 5,
+     "RETIRED": 1
+    },
+    "letters": {
+     "D": 5,
+     "none": 9
+    },
+    "records_filed": 8,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Imperial Valley College": {
+    "programs": 18,
+    "answers": {
+     "a": 12,
+     "c": 6
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 11,
+     "NOT LISTED": 4,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 4,
+     "R": 1,
+     "none": 13
+    },
+    "records_filed": 12,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "19182",
+   "title": "General Studies: Science, Technology, Engineering & Mathematics",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    37,
+    118,
+    119
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'GENERAL STUDIES: SCIENCE, TECHNOLOGY, ENGINEERING & MATHEMATICS (STATE CODE 19182)' (PDF p.119), and its list of programs names it on PDF p.37. The degree itself prints on PDF p.118. It prints all 107 courses the state lists.",
+   "state_courses": {
+    "listed": 107,
+    "active": 106
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/19182.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "19183",
+   "title": "General Studies: Social and Behavioral Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    37,
+    118,
+    119,
+    120
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'GENERAL STUDIES: SOCIAL AND BEHAVIORAL SCIENCES (STATE CODE 19183)' (PDF p.119), and its list of programs names it on PDF p.37. The degree itself prints on PDF p.118. It prints 146 of the 151 courses the state lists. The other five print under their common course numbers: ECON C2001 for ECON 1, ECON C2002 for ECON 2, HIST C1002 for HISTORY 12, ARTH C1100 for ART 101, ARTH C1200 for ART 102 (PDF p.32).",
+   "state_courses": {
+    "listed": 151,
+    "active": 150
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/19183.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "30477",
+   "title": "General Studies: Gender Studies",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    37,
+    118,
+    119
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=119",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'GENERAL STUDIES: GENDER STUDIES (STATE CODE 30477)' (PDF p.119), and its list of programs names it on PDF p.37. The degree itself prints on PDF p.118. It prints all 15 courses the state lists.",
+   "state_courses": {
+    "listed": 15,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/30477.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "30908",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    62,
+    63
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=62",
+   "evidence": "The catalog's list of 39 transfer degrees (PDF p.36) names one in mathematics, 'Mathematics 2.0 AS-T', and no 'Mathematics' as an A.S.-T Degree. Its section prints the state code 46088 (PDF p.62), which holds its own record, and 8 of the 11 courses the state lists for this one.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "printed_under": [
+    {
+     "cn": "46088",
+     "title": "Mathematics 2.0",
+     "award": "A.S.-T",
+     "page": 62
+    }
+   ]
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "32484",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    72,
+    73
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=72",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'STUDIO ARTS Associate in Arts for Transfer Degree (AA-T) (STATE CODE 32484)' (PDF p.72), and its list of programs names it on PDF p.36. It prints all 22 courses the state lists.",
+   "state_courses": {
+    "listed": 22,
+    "active": 21
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/32484.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "32520",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    65,
+    66
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=65",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'POLITICAL SCIENCE Associate in Arts for Transfer Degree (AA-T) (STATE CODE 32520)' (PDF p.65), and its list of programs names it on PDF p.36. It prints all 19 courses the state lists.",
+   "state_courses": {
+    "listed": 19,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/32520.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "32621",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    59
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=59",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'JOURNALISM Associate in Arts for Transfer Degree (AA-T) (STATE CODE 32621)' (PDF p.59), and its list of programs names it on PDF p.36. It prints 25 of the 27 courses the state lists. The other two print under their common course numbers: ECON C2001 for ECON 1, ECON C2002 for ECON 2 (PDF p.32).",
+   "state_courses": {
+    "listed": 27,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/32621.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "33055",
+   "title": "Music",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    63
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=63",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'MUSIC Associate in Arts for Transfer Degree (AA-T) (STATE CODE 33055)' (PDF p.63), and its list of programs names it on PDF p.36. It prints all 20 courses the state lists.",
+   "state_courses": {
+    "listed": 20,
+    "active": 20
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/33055.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "33721",
+   "title": "History",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    57,
+    58
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=57",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'HISTORY Associate in Arts for Transfer Degree (AA-T) (STATE CODE 33721)' (PDF p.57), and its list of programs names it on PDF p.36. It prints 22 of the 24 courses the state lists.",
+   "state_courses": {
+    "listed": 24,
+    "active": 23
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/33721.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "33773",
+   "title": "Economics",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    51
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=51",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'ECONOMICS Associate in Arts for Transfer Degree (AA-T) (STATE CODE 33773)' (PDF p.51), and its list of programs names it on PDF p.36. It prints 9 of the 11 courses the state lists. The other two print under their common course numbers: ECON C2001 for ECON 1, ECON C2002 for ECON 2 (PDF p.32).",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/33773.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "35979",
+   "title": "Biology",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    46
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=46",
+   "evidence": "The catalog prints the program under another title, 'BIOLOGY 2.0 Associate in Science for Transfer Degree (AS-T) (STATE CODE 46751)' (PDF p.46), with the state code 46751 in place of 35979; it prints no other transfer degree in biology, and its list names none (PDF p.36). It prints 5 of the 11 courses the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "BIOLOGY 2.0",
+   "catalog_heading": "BIOLOGY 2.0 Associate in Science for Transfer Degree (AS-T) (STATE CODE 46751)",
+   "our_title": "Biology",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/35979.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "36027",
+   "title": "Social Justice: General",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    69,
+    70
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=69",
+   "evidence": "The catalog prints the program under another title, 'SOCIAL JUSTICE STUDIES: GENERAL Associate in Arts for Transfer Degree (AA-T) (STATE CODE 36027)' (PDF p.69), with the state's own code, 36027; its list of programs names it so too (PDF p.36). It prints 49 of the 50 courses the state lists. The other prints under its common course number: HIST C1002 for HISTORY 12 (PDF p.32).",
+   "state_courses": {
+    "listed": 50,
+    "active": 50
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "SOCIAL JUSTICE STUDIES: GENERAL",
+   "catalog_heading": "SOCIAL JUSTICE STUDIES: GENERAL Associate in Arts for Transfer Degree (AA-T) (STATE CODE 36027)",
+   "our_title": "Social Justice: General",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/36027.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "36038",
+   "title": "Workplace Success",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    38,
+    168
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=168",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'WORKPLACE SUCCESS Certificate of Completion (STATE CODE 36038)' (PDF p.168), and its list of programs names it on PDF p.38. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/36038.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "36587",
+   "title": "Custodial Technician Preparation",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    38,
+    162,
+    163
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=162",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'CUSTODIAL TECHNICIAN PREPARATION Certificate of Completion (STATE CODE 36587)' (PDF p.162), and its list of programs names it on PDF p.38. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/36587.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "41780",
+   "title": "Law, Public Policy, and Society",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    61,
+    62
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=61",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'LAW, PUBLIC POLICY, AND SOCIETY Associate in Arts for Transfer Degree (AA-T) (STATE CODE 41780)' (PDF p.61), and its list of programs names it on PDF p.36. It prints all 52 courses the state lists.",
+   "state_courses": {
+    "listed": 52,
+    "active": 52
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/41780.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "41935",
+   "title": "Financial Literacy",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    38,
+    157
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=157",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'FINANCIAL LITERACY Certificate of Competency (STATE CODE 41935)' (PDF p.157), and its list of programs names it on PDF p.38. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/41935.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "42270",
+   "title": "Level 4 - English as a Second Language for Life Skills",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    38,
+    159,
+    160
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=159",
+   "evidence": "The catalog prints the program under another title, 'LEVEL 4 - ESL - BRIDGE TO COLLEGE AND ACADEMIC SUCCESS Certificate of Competency (STATE CODE 42270)' (PDF p.159), with the state's own code, 42270; its list of programs names it so too (PDF p.38). It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "LEVEL 4 - ESL - BRIDGE TO COLLEGE AND ACADEMIC SUCCESS",
+   "catalog_heading": "LEVEL 4 - ESL - BRIDGE TO COLLEGE AND ACADEMIC SUCCESS Certificate of Competency (STATE CODE 42270)",
+   "our_title": "Level 4 - English as a Second Language for Life Skills",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/42270.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "42533",
+   "title": "UCTP Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    64,
+    65,
+    74
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=36",
+   "evidence": "The catalog's list of programs (PDF p.36) names one University of California Transfer Pathway, 'Chemistry UCTP', whose section prints the state code 42512 (PDF p.74) and holds its own record. No page of the catalog prints 'UCTP Physics'. The nearest printed program is Physics 2.0 (A.S.-T Degree, 46089, PDF p.64), which prints 8 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "46089",
+    "title": "Physics 2.0",
+    "award": "A.S.-T",
+    "page": 64,
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "44232",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    36,
+    53,
+    54
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=53",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'ENVIRONMENTAL SCIENCE Associate in Science for Transfer Degree (AS-T) (STATE CODE 44232)' (PDF p.53), and its list of programs names it on PDF p.36. It prints 12 of the 13 courses the state lists. The other prints under its common course number: ECON C2001 for ECON 1 (PDF p.32).",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/44232.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "45035",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    32,
+    37,
+    117
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=117",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'CAL-GETC Certificate of Achievement (STATE CODE 45035)' (PDF p.117), and its list of programs names it on PDF p.37. The certificate sends the reader to the catalog's pattern on PDF p.32. It prints 259 of the 275 courses the state lists. Five of the others print under their common course numbers: ECON C2001 for ECON 1, ECON C2002 for ECON 2, HIST C1002 for HISTORY 12, ARTH C1100 for ART 101, ARTH C1200 for ART 102 (PDF p.32).",
+   "state_courses": {
+    "listed": 275,
+    "active": 272
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/45035.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Pierce College",
+   "slug": "los_angeles_pierce",
+   "cn": "45479",
+   "title": "Health Science",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    37,
+    126,
+    127,
+    235,
+    243,
+    244,
+    245,
+    246
+   ],
+   "url": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=126",
+   "evidence": "The catalog prints the program under its own title, award and state code, 'HEALTH SCIENCE Associate of Science Degree (STATE CODE 45479)' (PDF p.126), and its list of programs names it on PDF p.37. It asks for 'Any HEALTH course' and 'Any KIN Activity course'; those courses print in the catalog's course descriptions (PDF p.235 and pp.243-246). It prints 52 of the 54 courses the state lists.",
+   "state_courses": {
+    "listed": 54,
+    "active": 54
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_pierce/records/45479.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19432",
+   "title": "Liberal Arts & Sciences Behavioral & Social Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    5,
+    41,
+    126
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=126",
+   "evidence": "The catalog prints the program under its own title and award, 'LIBERAL ARTS & SCIENCES: BEHAVIORAL & SOCIAL SCIENCES (AA)' (PDF p.126), with the state's own number, W019432, and its table of contents names it on PDF p.5. The state lists no course to compare. The page asks for 'Total Units 60'; the catalog's rule for every A.A. degree, a minimum of 60 units, prints on PDF p.41.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/west_los_angeles/records/19432.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19434",
+   "title": "Liberal Arts & Science Math, Sciences & Computer Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    5,
+    41,
+    127
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=127",
+   "evidence": "The catalog prints the program under another title, 'LIBERAL ARTS & SCIENCES: MATH, SCIENCE & COMPUTER SCIENCE (AA)' (PDF p.127), with the state's own number, W019434; its table of contents names it so too (PDF p.5). The state lists no course to compare. The page asks for 'Total Units 60'; the catalog's rule for every A.A. degree, a minimum of 60 units, prints on PDF p.41.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "LIBERAL ARTS & SCIENCES: MATH, SCIENCE & COMPUTER SCIENCE",
+   "catalog_heading": "LIBERAL ARTS & SCIENCES: MATH, SCIENCE & COMPUTER SCIENCE (AA)",
+   "our_title": "Liberal Arts & Science Math, Sciences & Computer Science",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/west_los_angeles/records/19434.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19524",
+   "title": "Business Application & Database Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Business Application & Database Management' among its certificates of achievement. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 11 of the 13 active courses the state lists.",
+   "state_courses": {
+    "listed": 13,
+    "active": 13
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19526",
+   "title": "Web Support & Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Web Support & Administration' among its certificates of achievement. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 13 of the 14 active courses the state lists.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19847",
+   "title": "Computer Web Support & Database Administration",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Computer Web Support and Database Administration' among its certificates of achievement, the state's 'Computer Web Support & Database Administration'. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 15 of the 17 active courses the state lists.",
+   "state_courses": {
+    "listed": 18,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "19848",
+   "title": "Computer Web Support & Database Administration",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Computer Web Support and Database Administration' among its associate degrees, the state's 'Computer Web Support & Database Administration'. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 14 of the 16 active courses the state lists.",
+   "state_courses": {
+    "listed": 17,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "35058",
+   "title": "International Area Studies - Africa",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59,
+    113
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'International Area Studies - Africa, Asia, Latin America, or Middle East' among its associate degrees, the state's 'International Area Studies - Africa' with them. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 7 of the 8 active courses the state lists. The nearest printed program is Global Studies (A.A.-T Degree, 42249, PDF p.113), which prints 7 of them and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "42249",
+    "title": "Global Studies",
+    "award": "A.A.-T",
+    "page": 113,
+    "shared_courses": 7,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "35064",
+   "title": "International Area Studies - Middle East",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59,
+    113
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'International Area Studies - Africa, Asia, Latin America, or Middle East' among its associate degrees, the state's 'International Area Studies - Middle East' with them. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print all 7 active courses the state lists. The nearest printed program is Global Studies (A.A.-T Degree, 42249, PDF p.113), which prints 7 of them and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "42249",
+    "title": "Global Studies",
+    "award": "A.A.-T",
+    "page": 113,
+    "shared_courses": 7,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "35079",
+   "title": "International Area Studies - Latin America",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59,
+    113
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'International Area Studies - Africa, Asia, Latin America, or Middle East' among its associate degrees, the state's 'International Area Studies - Latin America' with them. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print all 8 active courses the state lists. The nearest printed program is Global Studies (A.A.-T Degree, 42249, PDF p.113), which prints 7 of them and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "42249",
+    "title": "Global Studies",
+    "award": "A.A.-T",
+    "page": 113,
+    "shared_courses": 7,
+    "listed_courses": 9
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "35203",
+   "title": "International Area Studies - Asia",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'International Area Studies - Africa, Asia, Latin America, or Middle East' among its associate degrees, the state's 'International Area Studies - Asia' with them. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "36683",
+   "title": "Pre-Algebra Fundamentals",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    224,
+    225,
+    252,
+    253
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=224",
+   "evidence": "The catalog's list of noncredit programs (PDF pp.224-225) names eight certificates in academic preparation, 'Liberal Arts Math Preparation' and 'STEM Math Preparation' with them, and no 'Pre-Algebra Fundamentals'. The courses BSICSKL 058CE and BSICSKL 059CE still print in its course descriptions (PDF pp.252-253); no certificate asks for them.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "36685",
+   "title": "Arithmetic Fundamentals",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    224,
+    225,
+    252
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=224",
+   "evidence": "The catalog's list of noncredit programs (PDF pp.224-225) names eight certificates in academic preparation, 'Liberal Arts Math Preparation' and 'STEM Math Preparation' with them, and no 'Arithmetic Fundamentals'. The courses BSICSKL 056CE and BSICSKL 057CE still print in its course descriptions (PDF p.252); no certificate asks for them.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "38647",
+   "title": "Mobile Application Development Essentials",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Mobile Application Development Essentials' among its certificates of achievement. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 1 of the 2 active courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "39510",
+   "title": "21st Century Employability Skills: Empathy and Adaptability",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    224,
+    226,
+    227
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=226",
+   "evidence": "The catalog prints the program under its own title and award, '21ST CENTURY EMPLOYABILITY SKILLS: EMPATHY & ADAPTABILITY (CN)' (PDF pp.226-227), with the state's own number, W039510, and its list of noncredit programs names it on PDF p.224. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/west_los_angeles/records/39510.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "40106",
+   "title": "Environmental Science",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    40,
+    42,
+    43,
+    44,
+    45
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=40",
+   "evidence": "The catalog's list of 31 transfer degrees (PDF p.40) names no 'Environmental Science', and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print all 12 courses the state lists. The contents name one program in the field, Climate Change and Environmental Studies (A.A.).",
+   "state_courses": {
+    "listed": 12,
+    "active": 12
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "43074",
+   "title": "Interactive Design II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    4,
+    5,
+    42,
+    43,
+    44,
+    45,
+    59,
+    122
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=59",
+   "evidence": "The catalog's page of career and academic pathways (PDF p.59) still names 'Interactive Design II' among its certificates of achievement. No section prints its requirements, and neither the table of contents (PDF pp.4-5) nor the list of credit programs (PDF pp.42-45) names it. Its course descriptions still print 6 of the 10 active courses the state lists. The nearest printed program is Interactive Design I (Certificate of Achievement, 43067, PDF p.122), which prints 6 of them and holds its own record.",
+   "state_courses": {
+    "listed": 11,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "43067",
+    "title": "Interactive Design I",
+    "award": "Certificate of Achievement",
+    "page": 122,
+    "shared_courses": 6,
+    "listed_courses": 11
+   }
+  },
+  {
+   "college": "West Los Angeles College",
+   "slug": "west_los_angeles",
+   "cn": "46261",
+   "title": "Spanish for the Workplace Fundamentals",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    225,
+    247,
+    248
+   ],
+   "url": "https://www.wlac.edu/sites/wlac.edu/files/2026-08/2026_2027%20catalog.pdf#page=247",
+   "evidence": "The catalog prints the program under its own title and award, 'SPANISH FOR THE WORKPLACE FUNDAMENTALS (CN)' (PDF pp.247-248), with the state's own number, W046261, and its list of noncredit programs names it on PDF p.225. It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/west_los_angeles/records/46261.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "08305",
+   "title": "Child Development",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=76",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=76",
+   "evidence": "The catalog prints the program under its own title and award, 'Child Development - Associate in Science (AS) Degree' (PDF p.76), with the state's own number, H008305, and its index of programs names it (PDF p.18). It prints 20 of the 25 courses the state lists.",
+   "state_courses": {
+    "listed": 25,
+    "active": 25
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_harbor/records/08305.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "32810",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=19",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=20",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=149",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=3",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=149",
+   "evidence": "The catalog prints one transfer degree in physics, 'Physics - Associate in Science for Transfer (AS-T) Degree 2.0' (PDF p.149), under the newer number H046129; its lists name it 'Physics - AST (H046129H)' (PDF pp.19-20), and the addendum corrects its units under the same number (addendum PDF p.3). It prints all 6 courses the state lists for 32810, 'Physics' (A.S.-T), and holds its own record. The number 32810 prints nowhere in the catalog or its addendum.",
+   "state_courses": {
+    "listed": 6,
+    "active": 6
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "printed_under": [
+    {
+     "cn": "46129",
+     "title": "Physics 2.0",
+     "award": "A.S.-T",
+     "page": 149
+    }
+   ]
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "33509",
+   "title": "Intersegmental General Education Transfer Curriculum",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=19",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=68",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=178",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=178",
+   "evidence": "The catalog's index of its 131 degrees and certificates (PDF pp.18-19) names no 'Intersegmental General Education Transfer Curriculum'. Its one general education certificate is 'California General Education Transfer Curriculum (Cal-GETC)' (44947, PDF p.68), which this batch files. Its questions about Cal-GETC say: 'New students attending College for the first time in Fall 2025 must use the Cal-GETC pattern.' Students with older catalog rights are sent to the catalog archives for the IGETC pattern (PDF p.178).",
+   "state_courses": {
+    "listed": 128,
+    "active": 125
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "36908",
+   "title": "College Readiness: Math Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=19",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=21",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=1",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+   "evidence": "The catalog's index of its 131 degrees and certificates by name (PDF pp.18-19) and the addendum's list of the ten it adds (addendum PDF p.1) name no 'College Readiness: Math Skills'. Its list of noncredit certificates of competency has five: ESL Civics, ESL I, ESL II, ESL III and GED (PDF p.21). The three courses the state lists, BSICSKL 200CE, 201CE and 202CE, are inactive there and print nowhere in the catalog or its addendum.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "36972",
+   "title": "ESL I - Beginning",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=100",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=100",
+   "evidence": "The catalog prints the program under its own title and award, 'ESL I – Beginning - Certificate of Competency (CY)' (PDF p.100), with the state's own number, H036972, and its index of programs names it (PDF p.18). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_harbor/records/36972.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "38718",
+   "title": "ESL Civics",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=100",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=100",
+   "evidence": "The catalog prints the program under its own title and award, 'ESL Civics - Certificate of Competency (CY)' (PDF p.100), with the state's own number, H038718, and its index of programs names it (PDF p.18). It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_harbor/records/38718.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "41102",
+   "title": "UCTP Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=19",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=20",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=149",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=1",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+   "evidence": "The catalog's index of its 131 degrees and certificates by name (PDF pp.18-19) and the addendum's list of the ten it adds (addendum PDF p.1) name no 'UCTP Physics'. Its list of degrees by type has one 'Associate in Science Degree for UC Transfer (UCTP)', Chemistry (41129, PDF p.20). The nearest printed program is Physics 2.0 (A.S.-T, 46129, PDF p.149), which prints 8 of the 10 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "nearest": {
+    "cn": "46129",
+    "title": "Physics 2.0",
+    "award": "A.S.-T",
+    "page": 149,
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "41253",
+   "title": "COLLEGE READINESS:  READING SKILLS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=19",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=21",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=204",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=1",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+   "evidence": "The catalog's index of its 131 degrees and certificates by name (PDF pp.18-19) and the addendum's list of the ten it adds (addendum PDF p.1) name no 'COLLEGE READINESS: READING SKILLS'. Its list of noncredit certificates of competency has five: ESL Civics, ESL I, ESL II, ESL III and GED (PDF p.21). The three courses the state lists, BSICSKL 208CE, 209CE and 210CE, print among the course descriptions (PDF p.204), and no certificate there or elsewhere asks for them.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "41254",
+   "title": "COLLEGE READINESS:  WRITING SKILLS",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=19",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=21",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=203",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=1",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+   "evidence": "The catalog's index of its 131 degrees and certificates by name (PDF pp.18-19) and the addendum's list of the ten it adds (addendum PDF p.1) name no 'COLLEGE READINESS: WRITING SKILLS'. Its list of noncredit certificates of competency has five: ESL Civics, ESL I, ESL II, ESL III and GED (PDF p.21). The three courses the state lists, BSICSKL 204CE, 205CE and 206CE, print among the course descriptions (PDF p.203), and no certificate there or elsewhere asks for them.",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813"
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "44947",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=68",
+     "status": 200,
+     "sha256": "b9de9a88865b7df7"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=18",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=19",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=20",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=68",
+   "evidence": "The catalog prints the program under its own title and award, 'California General Education Transfer Curriculum (Cal-GETC) - Certificate of Achievement (CA)' (PDF p.68), with the state's own number, H044947, and its index of programs names it (PDF p.18). The section asks for 34 units of the Cal-GETC pattern; the addendum of September 10, 2026 prints that pattern for 2026-2027 (addendum PDF pp.18-20). It prints 192 of the 198 courses the state lists.",
+   "state_courses": {
+    "listed": 198,
+    "active": 195
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_harbor/records/44947.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "46276",
+   "title": "Library Technical Services",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=1",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=11",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=12",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=11",
+   "evidence": "The catalog's addendum of September 10, 2026 adds the program under its own title and award, 'Library Technical Services – Certificate of Completion (CN)' (addendum PDF p.11), with the state's own number, H046276; its list of additions names 'Library Technical Services (CN) H046276E' (addendum PDF p.1). It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_harbor/records/46276.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "46353",
+   "title": "Business Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=1",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=7",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=8",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=7",
+   "evidence": "The catalog's addendum of September 10, 2026 adds the program under its own title and award, 'Business Management – Certificate of Achievement (CA)' (addendum PDF p.7), with the state's own number, H046353; its list of additions names 'Business Management (CA) H046353D' (addendum PDF p.1). It prints all 5 courses the state lists.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_harbor/records/46353.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "46354",
+   "title": "Entrepreneurial Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=1",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=9",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=10",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=9",
+   "evidence": "The catalog's addendum of September 10, 2026 adds the program under its own title and award, 'Entrepreneurial Management – Certificate of Achievement (CA)' (addendum PDF p.9), with the state's own number, H046354; its list of additions names 'Entrepreneurial Management (CA) H046354D' (addendum PDF p.1). It prints all 7 courses the state lists.",
+   "state_courses": {
+    "listed": 7,
+    "active": 7
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_harbor/records/46354.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Harbor College",
+   "slug": "los_angeles_harbor",
+   "cn": "46494",
+   "title": "Banking and Finance",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=1",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=4",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    },
+    {
+     "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=5",
+     "status": 200,
+     "sha256": "7d6ea13ddc9844f4"
+    }
+   ],
+   "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-09/LAHC%20Catalog%202026-2027%20Addendum%202.pdf#page=4",
+   "evidence": "The catalog's addendum of September 10, 2026 adds the program under its own title and award, 'Banking and Finance – Certificate of Achievement (CA)' (addendum PDF p.4), with the state's own number, H046494; its list of additions names 'Banking and Finance (CA) H046494D' (addendum PDF p.1). It prints all 11 courses the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/los_angeles_harbor/records/46494.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "08995",
+   "title": "Child Development - Infant/Toddler Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8625",
+     "status": 200,
+     "sha256": "cd093e6d09388937"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8312",
+     "status": 200,
+     "sha256": "cb444a27cddcc557"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8625",
+   "evidence": "The catalog prints the program under its own title and award, 'CHILD DEVELOPMENT INFANT/TODDLER SPECIALIZATION (CERTIFICATE)', in an entry of its own; its list of 47 certificates names it. The entry asks for the major's courses and its own, and the major's entry prints the first. It prints 15 of the 17 courses the state lists.",
+   "state_courses": {
+    "listed": 17,
+    "active": 15
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/08995.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "15727",
+   "title": "Child Development - Administration: Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8623",
+     "status": 200,
+     "sha256": "ae332e7fb8b5acee"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8312",
+     "status": 200,
+     "sha256": "cb444a27cddcc557"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8623",
+   "evidence": "The catalog prints the program under its own title and award, 'CHILD DEVELOPMENT ADMINISTRATION SPECIALIZATION (CERTIFICATE)', in an entry of its own; its list of 47 certificates names it. The entry asks for the major's courses and its own, and the major's entry prints the first. It prints 16 of the 18 courses the state lists.",
+   "state_courses": {
+    "listed": 18,
+    "active": 17
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/15727.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "18538",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8532/8532/8532",
+     "status": 200,
+     "sha256": "edb46852a49ce16a"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8532/8532/8532",
+   "evidence": "The catalog's list of 47 certificates names no 'CSU General Education Breadth'. Its one general education certificate is 'CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (CALGETC)' (45036), which this batch files. Its General Education page says: 'Students pursuing AA/AS degrees must select one of the two IVC General Education Plans'; 'Plan 1 - Imperial Valley College General Education and Institutional Requirements.' 'Plan 2 - California General Education Transfer Curriculum (Cal GETC).'",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973"
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "18539",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8532/8532/8532",
+     "status": 200,
+     "sha256": "edb46852a49ce16a"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8532/8532/8532",
+   "evidence": "The catalog's list of 47 certificates names no 'IGETC'. Its one general education certificate is 'CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (CALGETC)' (45036), which this batch files. Its General Education page says: 'Students pursuing AA/AS degrees must select one of the two IVC General Education Plans'; 'Plan 1 - Imperial Valley College General Education and Institutional Requirements.' 'Plan 2 - California General Education Transfer Curriculum (Cal GETC).'",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973"
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "19060",
+   "title": "University Studies: Arts and Humanities",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+     "status": 200,
+     "sha256": "4034328f471e3288"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+   "evidence": "The catalog prints one entry, 'UNIVERSITY STUDIES (MAJOR - A.A.)', with three areas of emphasis, and the program is one of them under its own title and award: 'Emphasis in Arts and Humanities', which asks for a minimum of 18 units from its own list of courses; its list of 66 associate degrees names it.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/19060.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "19061",
+   "title": "University Studies: Behavioral and Social Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+     "status": 200,
+     "sha256": "4034328f471e3288"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+   "evidence": "The catalog prints one entry, 'UNIVERSITY STUDIES (MAJOR - A.A.)', with three areas of emphasis, and the program is one of them under its own title and award: 'Emphasis in Behavioral and Social Sciences', which asks for a minimum of 18 units from its own list of courses; its list of 66 associate degrees names it.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/19061.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "19062",
+   "title": "University Studies: Science and Mathematics",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+     "status": 200,
+     "sha256": "4034328f471e3288"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8350",
+   "evidence": "The catalog prints one entry, 'UNIVERSITY STUDIES (MAJOR - A.A.)', with three areas of emphasis, and the program is one of them under its own title and award: 'Emphasis in Science and Mathematics', which asks for a minimum of 18 units from its own list of courses; its list of 66 associate degrees names it.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/19062.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "24051",
+   "title": "ESL Civics",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8582",
+     "status": 200,
+     "sha256": "520f2447bd0824dd"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8276",
+     "status": 200,
+     "sha256": "244be7bac1f87373"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8279",
+     "status": 200,
+     "sha256": "32f3b2022fbc2e76"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8582",
+   "evidence": "The catalog's five lists of programs (66 associate degrees, 47 certificates, 4 noncredit certificates, 7 apprenticeship degrees and 11 apprenticeship certificates) name no 'ESL Civics'. The four noncredit certificates are Academic Preparedness in English, Computer Fundamentals for ESL Students, Fundamentals of English II and Fundamentals of English III. None of the 2 courses the state lists for this program stands in a program record of the college.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973"
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "24098",
+   "title": "English as a Second Language- Advanced Fluency",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8582",
+     "status": 200,
+     "sha256": "520f2447bd0824dd"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8276",
+     "status": 200,
+     "sha256": "244be7bac1f87373"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8279",
+     "status": 200,
+     "sha256": "32f3b2022fbc2e76"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8582",
+   "evidence": "The catalog's five lists of programs (66 associate degrees, 47 certificates, 4 noncredit certificates, 7 apprenticeship degrees and 11 apprenticeship certificates) name no 'English as a Second Language- Advanced Fluency'. The four noncredit certificates are Academic Preparedness in English, Computer Fundamentals for ESL Students, Fundamentals of English II and Fundamentals of English III. None of the 9 courses the state lists for this program stands in a program record of the college.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973"
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "24435",
+   "title": "ESL Survival Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8582",
+     "status": 200,
+     "sha256": "520f2447bd0824dd"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8276",
+     "status": 200,
+     "sha256": "244be7bac1f87373"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8279",
+     "status": 200,
+     "sha256": "32f3b2022fbc2e76"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8582",
+   "evidence": "The catalog's five lists of programs (66 associate degrees, 47 certificates, 4 noncredit certificates, 7 apprenticeship degrees and 11 apprenticeship certificates) name no 'ESL Survival Skills'. The four noncredit certificates are Academic Preparedness in English, Computer Fundamentals for ESL Students, Fundamentals of English II and Fundamentals of English III. None of the 4 courses the state lists for this program stands in a program record of the college.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973"
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "30263",
+   "title": "Building Construction Technology: Carpentry Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8647",
+     "status": 200,
+     "sha256": "306d9b25a39f3e45"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8305",
+     "status": 200,
+     "sha256": "2517c3d30a7edaec"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8647",
+   "evidence": "The catalog prints the program under its own title and award, 'BUILDING CONSTRUCTION TECHNOLOGY: CARPENTRY SPECIALIZATION (CERTIFICATE)', in an entry of its own; its list of 47 certificates names it. The entry asks for the major's courses and its own, and the major's entry prints the first. It prints all 10 courses the state lists.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/30263.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "30445",
+   "title": "Water Treatment Systems Technology: Wastewater Treatment Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8645",
+     "status": 200,
+     "sha256": "72c9c8a944c47ab5"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8351",
+     "status": 200,
+     "sha256": "607e6e213647f36c"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8645",
+   "evidence": "The catalog prints the program under its own title and award, 'WATER TREATMENT SYSTEMS TECHNOLOGY: WASTEWATER TREATMENT SPECIALIZATION (CERTIFICATE)', in an entry of its own; its list of 47 certificates names it. The entry asks for the major's courses and its own, and the major's entry prints the first. It prints all 8 courses the state lists.",
+   "state_courses": {
+    "listed": 8,
+    "active": 8
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/30445.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "31442",
+   "title": "Mathematics",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336",
+     "status": 200,
+     "sha256": "a5fde1c18c96bde3"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8336",
+   "evidence": "The catalog prints the program under another title, 'MATHEMATICS FOR TRANSFER 2.0 (MAJOR - A.S.-T)'; its list of 66 associate degrees names it, and it is the one transfer degree in mathematics there. The entry prints no state number. The state's program list of June 17, 2026 has 31442 active and a newer 'Mathematics 2.0' (46562, A.S.-T) submitted; its program-course file of July 16, 2026 has 31442 inactive and 46562 in revision. It prints 5 of the 11 courses the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52608072813",
+   "catalog_title": "MATHEMATICS FOR TRANSFER 2.0",
+   "catalog_heading": "MATHEMATICS FOR TRANSFER 2.0 (MAJOR - A.S.-T)",
+   "our_title": "Mathematics",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/31442.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "35191",
+   "title": "Child Development Children with Special Needs Specialization",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8624",
+     "status": 200,
+     "sha256": "a88bd66ccc5a7540"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8312",
+     "status": 200,
+     "sha256": "cb444a27cddcc557"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8624",
+   "evidence": "The catalog prints the program under its own title and award, 'CHILD DEVELOPMENT CHILDREN WITH SPECIAL NEEDS SPECIALIZATION (CERTIFICATE)', in an entry of its own; its list of 47 certificates names it. The entry asks for the major's courses and its own, and the major's entry prints the first. It prints 15 of the 16 courses the state lists.",
+   "state_courses": {
+    "listed": 16,
+    "active": 16
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/35191.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "38199",
+   "title": "Low Voltage Systems Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8582",
+     "status": 200,
+     "sha256": "520f2447bd0824dd"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8276",
+     "status": 200,
+     "sha256": "244be7bac1f87373"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8279",
+     "status": 200,
+     "sha256": "32f3b2022fbc2e76"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+   "evidence": "The catalog's five lists of programs (66 associate degrees, 47 certificates, 4 noncredit certificates, 7 apprenticeship degrees and 11 apprenticeship certificates) name no 'Low Voltage Systems Technician'. None of the names has the words 'low voltage'. The nearest printed program is Electrical Technology: General Electrician (Certificate of Achievement, 41193), which prints 3 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 4
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "nearest": {
+    "cn": "41193",
+    "title": "Electrical Technology: General Electrician",
+    "award": "Certificate of Achievement",
+    "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8633",
+    "shared_courses": 3,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "39802",
+   "title": "Chicana/o Studies",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8311",
+     "status": 200,
+     "sha256": "a50cb009506432ce"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8311",
+   "evidence": "The catalog prints the program under its own title and award, 'CHICANA/O STUDIES (MAJOR A.A.)', in an entry of its own; its list of 66 associate degrees names it. It prints 16 of the 19 courses the state lists.",
+   "state_courses": {
+    "listed": 19,
+    "active": 19
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/39802.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "40055",
+   "title": "Nutrition and Dietetics",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8584",
+     "status": 200,
+     "sha256": "9c9d7788155c1f5b"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8340",
+     "status": 200,
+     "sha256": "eb304eb6e64d0b81"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8580/8340",
+   "evidence": "The catalog prints the program under its own title and award, 'NUTRITION AND DIETETICS FOR TRANSFER (MAJOR A.S.-T)', in an entry of its own; its list of 66 associate degrees names it. It prints 13 of the 14 courses the state lists.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/40055.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Imperial Valley College",
+   "slug": "imperial_valley",
+   "cn": "45036",
+   "title": "California General Education Transfer Curriculum",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://imperial.curriqunet.com/Catalog/_getNavigation?id=15&parentId=8607",
+     "status": 200,
+     "sha256": "dce3be4860e8f14e"
+    },
+    {
+     "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8639",
+     "status": 200,
+     "sha256": "995f16d06edcebc6"
+    }
+   ],
+   "url": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8639",
+   "evidence": "The catalog prints the program under its own title and award, 'CALIFORNIA GENERAL EDUCATION TRANSFER CURRICULUM (CALGETC) (CERTIFICATE)', in an entry of its own; its list of 47 certificates names it.",
+   "state_courses": null,
+   "read_on": "2026-12-29",
+   "reader": "missing-records worker (S880)",
+   "run": "52615876973",
+   "record": {
+    "batch": "hand_filed_20261229_missing_13",
+    "file": "kb/program_requirements_college/imperial_valley/records/45036.json",
+    "confidence": 80
+   }
+  }
+ ]
+}
