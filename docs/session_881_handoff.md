@@ -138,6 +138,17 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 777 (Dec 30, 11:56Z)
+
+- **THE FIGURE 3,557 IS WRONG; blocks 764 to 776 and what Sam was told at 3:11 AM PT carry it.** The count compared with our CARDS (`courses.json`, 134,416 courses), not with the list itself (141,738 rows), and compared codes without dropping leading zeros. **The true split of the 5,124 courses that active programs name and no card holds** (script `docs/session_881_files/missing_courses_split.py`, rows in `…_split_20261230.json.gz`):
+  - **1,419** same code and same title at the same college, held under another control number (1,390 of them on a card).
+  - **338** same code, another title (*Cultural Foods* became *Food and Culture*; some are another course): to be read.
+  - **223** another code, same title at the college (AHIS 10 became ARTH 10); 217 on a card.
+  - **1,604** in our list and on no card: practicums, internships, field work, independent study, special topics, apprenticeships. Look for the rule that left them off (`kb/_seed_coci_minted_mids.py`).
+  - **1,540** not in our list at all: 289 carry a common number; 931 stood in the state's Fall 2025 course file already, so the May export left them out and its date explains only the rest. Most: Moreno Valley 103, Los Angeles Mission 77, Santiago Canyon 70, Los Angeles Southwest 65, Cypress 51.
+- **Checkpoint 20 was stopped before its push** (job `btp9bocpg`): its documents, title and PR text carry the wrong figure and cause. **To mend:** the handoff's item 17 and header, the harvest lane's NEXT, `data_sources.md`, the lessons, the section in `methodology-ask-whether-the-list-can-contain-what-you-are-counting`, `docs/INDEX.md`, `$S/posts/pr_cp20.md`, the title in `$S/ship_cp20.sh`, the `cpl_memory` row `f-course-list-is-a-map-export-of-may-21-s880`, the commit's subject (amend: it is not pushed). Earlier rows on the same list: `f-state-course-list-stale-2026-11-21`, `course-list-misfiles-desert-under-citrus-2026-10-02`, and Sam, Dec 25: *"We do periodical refreshes of Coci courses and programs on map."*
+- **Then tell Sam plainly.** The question about a fresh MAP export still stands; its reason is now the 1,540.
+
 ## NEWEST STATE, 776 (Dec 30, 11:53Z)
 
 - **Checkpoint 20 is committed (`5ab53f8c3a`, branch `claude/checkpoint-20-s880`, worktree `links`); job `btp9bocpg` (`$S/ship_cp20.sh`) runs its 58 tests, then pushes, opens the pull request and marks it ready.** Three `cpl_memory` rows added (proposed): `f-course-list-is-a-map-export-of-may-21-s880`, `p-page-file-one-build-behind-after-nightly-s880`, `p-program-search-150-rows-hides-the-state-s880`. The line for the 82nd compact is on #3358 (8219940046, 11:51:14Z).
