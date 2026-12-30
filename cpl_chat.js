@@ -1237,7 +1237,10 @@
       return;
     }
     if (!resp.ok) {
-      unanswered('I couldn\'t answer just now.');
+      // 503 "database_unavailable": no read of the database answered, so asking again at once would wait again (#5820).
+      var silent = false;
+      if (resp.status === 503) { try { silent = (await resp.json()).error === 'database_unavailable'; } catch (e) { /* the plain words */ } }
+      unanswered(silent ? 'I can\'t reach COBI\'s records right now. Give it a few minutes.' : 'I couldn\'t answer just now.');
       return;
     }
     if (!resp.body || !resp.body.getReader) {
