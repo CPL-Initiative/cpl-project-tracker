@@ -31,7 +31,7 @@
    "slug": "college_of_alameda",
    "programs": 14,
    "catalog": "https://coa.curriqunet.com/catalog/iq/47221",
-   "index_read": "the 2026-2027 online catalog's lists of 93 programs, one list for each of 33 departments; its table of degrees and certificates; the entries of the programs it prints; and its supplement, which holds no text"
+   "index_read": "the 2026-2027 online catalog's lists of 95 programs, one list for each of 35 departments; its table of degrees and certificates; the entries of the programs it prints; and its supplement, which holds no text"
   },
   "Los Angeles Trade Technical College": {
    "slug": "los_angeles_trade_technical",
@@ -81,7 +81,7 @@
    "url": "https://coa.curriqunet.com/catalog/iq/47262/47262/47262",
    "sha256": "fc6a5277509ade0e",
    "pages": 42,
-   "how": "42 pages: the list of departments, the list of programs of each department that has one, the page that holds the table of degrees and certificates, the degree requirements, the supplement and the download page."
+   "how": "42 pages: the list of departments, the list of programs of every department that has one but Violence Prevention and Modern Making, the page that holds the table of degrees and certificates, the degree requirements, the supplement and the download page."
   },
   {
    "run": "52646024547",
@@ -91,6 +91,42 @@
    "sha256": "bc725a1ff7d15473",
    "pages": 14,
    "how": "14 pages: the entries of the programs the lists print, the numbers of the pages on transfer, and two pages nearest to a program they do not name."
+  },
+  {
+   "run": "52655573518",
+   "plan": "kb/college_reads/college_of_alameda_missing_programs_s880_4.json",
+   "college": "College of Alameda",
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47596",
+   "sha256": "edfeec2a96e0c613",
+   "pages": 1,
+   "how": "1 page: the number of the Violence Prevention department's list."
+  },
+  {
+   "run": "52655830516",
+   "plan": "kb/college_reads/college_of_alameda_missing_programs_s880_5.json",
+   "college": "College of Alameda",
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47584",
+   "sha256": "c56b2d445356fef2",
+   "pages": 1,
+   "how": "1 page: that list, which names one program, a Certificate of Proficiency."
+  },
+  {
+   "run": "52656332837",
+   "plan": "kb/college_reads/college_of_alameda_missing_programs_s880_6.json",
+   "college": "College of Alameda",
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47545",
+   "sha256": "1e134881eda26cd5",
+   "pages": 1,
+   "how": "1 page: the number of the Modern Making department's list."
+  },
+  {
+   "run": "52656581761",
+   "plan": "kb/college_reads/college_of_alameda_missing_programs_s880_7.json",
+   "college": "College of Alameda",
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47550",
+   "sha256": "08601cf81b8eeffa",
+   "pages": 1,
+   "how": "1 page: that list, which names one program, an A.S. degree."
   },
   {
    "run": "52639257898",
@@ -1153,14 +1189,14 @@
     }
    ],
    "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47386",
-   "evidence": "The catalog's lists of 93 programs, one list for each of 33 departments, name no 'Research Skills', and neither does its table of degrees and certificates. Library Information Studies names one program, 'LIS: Digital Literacy and Critical Inquiry - Certificate of Achievement' (45995), a credit certificate that prints none of the 3 courses the state lists for this one and holds its own record. The state lists all three as inactive.",
+   "evidence": "The catalog's lists of 95 programs, one list for each of 35 departments, name no 'Research Skills', and neither does its table of degrees and certificates. Library Information Studies names one program, 'LIS: Digital Literacy and Critical Inquiry - Certificate of Achievement' (45995), a credit certificate that prints none of the 3 courses the state lists for this one and holds its own record. The state lists all three as inactive.",
    "state_courses": {
     "listed": 3,
     "active": 0
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52642965300, 52646024547",
+   "run": "52642965300, 52646024547, 52655830516, 52656581761",
    "nearest": {
     "cn": "45995",
     "title": "Digital Literacy and Critical Inquiry",
@@ -1333,14 +1369,14 @@
     }
    ],
    "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47467",
-   "evidence": "The catalog's lists of 93 programs, one list for each of 33 departments, name no 'Business Information Worker- Quick Start'. The catalog's table of degrees and certificates still prints 'Business Information Worker' as a Certificate of Achievement under Computer Information Systems, but the list of that department names four other programs, the Business list names none by that name, and no page read prints its requirements.",
+   "evidence": "The catalog's lists of 95 programs, one list for each of 35 departments, name no 'Business Information Worker- Quick Start'. The catalog's table of degrees and certificates still prints 'Business Information Worker' as a Certificate of Achievement under Computer Information Systems, but the list of that department names four other programs, the Business list names none by that name, and no page read prints its requirements.",
    "state_courses": {
     "listed": 9,
     "active": 9
    },
    "read_on": "2026-12-29",
    "reader": "missing-records worker (S880)",
-   "run": "52642965300"
+   "run": "52642965300, 52655830516, 52656581761"
   },
   {
    "college": "College of Alameda",
