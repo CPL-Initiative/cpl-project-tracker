@@ -783,3 +783,7 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from INDEX.md, *Update history* (S880, twentieth checkpoint)
 
 - **2026-12-29 (Sky 880, a twelfth checkpoint, full, that saves):** 31 more catalog records and 38 mended ones are live, so 18,668 of 20,282 active programs hold one; 1,555 outcome lists at Foothill, Lake Tahoe and Madera read clean; 400 courses' outcomes read in November and held back by a one-kind load are live, so 70,329 of 88,735 courses show outcomes; and where a college prints none, a sister college's stand ready to show, labeled, on Sam's yes ([note](kb-notes/methodology-measure-agreement-before-a-sister-record-stands-in.md)).
+
+## Moved from INDEX.md, *Update history* (S880, twenty-first checkpoint)
+
+- **2026-12-29 (Sky 880, a thirteenth checkpoint, full, that saves):** outcomes stand on 71,607 of 88,735 courses after loads at thirteen more colleges, Santa Rosa and Cerritos last; 56 more catalog records are live, so 18,724 of 20,282 active programs hold one; 132 courses show the labeled outcomes of a college in their district; and the Exhibits list takes Sam's six changes, with past names that read as a record.

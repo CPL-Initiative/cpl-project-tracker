@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-639 document(s).
+640 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -428,6 +428,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Methodology — build a packaging dry-run: title-primary carve-outs, safe-default under-claim, review-bucket when no authoritative flag](../kb-notes/methodology-packaging-dryrun-classification.md) | methodology | published | 2026-07-15 | 2026-07-15 |
 | [Methodology — Commit the test harness; don't let verification evaporate](../kb-notes/methodology-commit-the-test-harness.md) | methodology | published | 2026-06-04 | 2026-06-04 |
 | [Methodology — Cosmetic relabel via a display-label map, not a stored-value rename](../kb-notes/methodology-display-label-map-vs-data-rename.md) | methodology | published | 2026-05-31 | 2026-05-31 |
+| [Methodology — count what a change takes as well as what it gives](../kb-notes/methodology-count-what-a-change-takes-as-well-as-what-it-gives.md) | methodology | published | 2026-12-30 | 2026-12-30 |
 | [Methodology — derive pathway check-offs from live articulation data, never bake them](../kb-notes/methodology-live-derived-pathway-checkoffs.md) | methodology | published | 2026-07-10 | 2026-07-10 |
 | [Methodology — Derive whitelists from rendered DOM, not hardcoded lists](../kb-notes/methodology-derive-from-dom.md) | methodology | published | 2026-05-27 | 2026-05-27 |
 | [Methodology — elicit curation doctrine with small, grounded, curated scenario batches (not the firehose)](../kb-notes/methodology-curated-scenario-batches-doctrine-elicitation.md) | methodology | published | 2026-07-14 | 2026-07-14 |

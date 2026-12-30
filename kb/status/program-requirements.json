@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-30T11:52:49Z",
+  "written_at": "2026-12-30T19:14:26Z",
   "session": 880,
   "moniker": "Sky 880",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_881_handoff.md",
   "next_step": {
     "title": "The next catalog records, one college at a time",
-    "text": "A round is being read at six colleges, from Las Positas to Porterville. Beside it, program pages are read for the outcomes our records do not hold yet, and a plan follows for the courses that programs name and our course list lacks."
+    "text": "Rounds 23 and 24 of the missing catalog records, then the outcomes that catalogs print and our records lack."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,18 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-30T15:47:00Z",
+      "text": "23 programs at Chabot, Los Angeles City, Moorpark, San Diego Mesa, Taft and Ventura gained a catalog record (PR 5871)."
+    },
+    {
+      "at": "2026-12-30T14:39:00Z",
+      "text": "A common course number printed in a program now finds its card at every college, so 1,729 program pages show more credit another college already awards (PR 5861)."
+    },
+    {
+      "at": "2026-12-30T13:50:00Z",
+      "text": "21 programs at Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced and Porterville gained a catalog record, and two lists at Las Positas were mended (PR 5858)."
+    },
     {
       "at": "2026-12-30T11:41:00Z",
       "text": "16 programs at Bakersfield, Chaffey, Coastline, Lake Tahoe and Lassen gained a catalog record, and four at Grossmont were mended (PR 5855)."
@@ -2128,7 +2140,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-30T12:12:00Z"
+    "at": "2026-12-31T06:12:00Z"
   },
   "harvest": {
     "day": "2026-12-30",
@@ -2153,7 +2165,7 @@
         20282
       ],
       "coci": [
-        19061,
+        19105,
         20282
       ],
       "outcomes": {
@@ -2162,12 +2174,12 @@
           88735
         ],
         "plo": [
-          19061,
+          19105,
           20282
         ]
       },
       "careers": [
-        18096,
+        18140,
         20282
       ]
     }
