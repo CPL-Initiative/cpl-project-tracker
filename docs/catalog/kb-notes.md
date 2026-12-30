@@ -337,7 +337,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [An ETA needs a burndown and a ratchet](../kb-notes/methodology-an-eta-needs-a-burndown-and-a-ratchet.md) | methodology | published | 2026-12-15 | 2026-12-15 |
 | [An idle session still holds wakes, so a signed-off session lets go of them](../kb-notes/methodology-an-idle-session-still-holds-wakes.md) | methodology | published | 2026-10-05 | 2026-10-05 |
 | [An incentive teaches where the finish line is](../kb-notes/methodology-an-incentive-teaches-where-the-finish-line-is.md) | methodology | published | 2026-08-06 | 2026-08-06 |
-| [An index is a write-path cost until a measurement says otherwise](../kb-notes/methodology-an-index-is-a-write-path-cost-until-measured.md) | methodology | published | 2026-09-17 | 2026-10-02 |
+| [An index is a write-path cost until a measurement says otherwise](../kb-notes/methodology-an-index-is-a-write-path-cost-until-measured.md) | methodology | published | 2026-09-17 | 2026-12-29 |
 | [An inline placeholder style outranks the CSS your module injects](../kb-notes/methodology-an-inline-placeholder-style-outranks-the-css-you-inject.md) | methodology | published | 2026-08-21 | 2026-08-21 |
 | [An input read outside the repo carries its text, and its gaps](../kb-notes/methodology-an-input-read-outside-the-repo-carries-its-text-and-its-gaps.md) | methodology | published | 2026-10-02 | 2026-10-02 |
 | [An inside term leaks through the context, never through the prose rules](../kb-notes/methodology-an-inside-term-leaks-through-the-context-not-the-prose.md) | methodology | published | 2026-09-18 | 2026-09-18 |

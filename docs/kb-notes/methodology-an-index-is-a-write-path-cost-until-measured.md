@@ -1,7 +1,7 @@
 ---
 title: An index is a write-path cost until a measurement says otherwise
 created: 2026-09-17
-updated: 2026-10-02
+updated: 2026-12-29
 tags: [methodology, supabase, postgres, performance, pipeline-safety]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -102,12 +102,29 @@ table's `college` btree answered a lookup of similar selectivity in 28 ms. A
 selective predicate, a batched write path, and a timing on both sides: the
 index earned its place (migration `chatbox_college_courses_top_code_idx`).
 
+### The same table, once the conditions had changed (2026-12-29)
+
+`coci_college_programs` carries four GIN indexes now (migration
+`s880_program_search_indexes`), one on each stored vector. What sank the first
+three had gone: the loader sends **1,000 rows a statement** since 2026-09-18,
+and a count tests a bare stored column, so it reads only the programs that hold
+the word. Both sides were timed before the change, on a private copy of the
+live rows:
+
+| | without the four | with them |
+|---|---:|---:|
+| the loader's own function, each 1,000-row chunk | 30.5 ms | 34.2 ms |
+| ten typical questions, the average search | 153.3 ms | **26.9 ms** |
+
+A verdict against an index is dated like any other measurement: when the write
+path or the predicate changes, take both timings again.
+
 ## See also
 
 - `[[docs/cpl_assistant_lessons]]` — the workstream
 - PR `#1602` — the revert and its measurement
 - `chatbox/supabase_search_college_programs.sql` — the header records why the
-  file creates no indexes
+  first three indexes went and the four of 2026-12-29 stand
 
 ---
 
