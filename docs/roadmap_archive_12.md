@@ -771,3 +771,7 @@ From the catalog records of rounds one and two (San Francisco, Skyline, Mt. San 
 ## Moved from INDEX.md, *Update history* (S880, seventeenth checkpoint)
 
 - **2026-12-29 (Sky 880, a ninth checkpoint, full, that saves):** 44 catalog records are live at Golden West and Los Angeles Southwest, and Glendale and San Diego College of Continuing Education are read; a certification that needs a graduate degree first is off *Request* in CPL Pathways and says so in the Credential Catalog; SkyView's map holds the 278 moved courses, and the 291 surest groups left are read by hand, 277 of them ready for Sam's yes; closing a course's details keeps the reader's place; and two checks run on every pull request where the short run had skipped them ([handoff](session_881_handoff.md)).
+
+## Moved from INDEX.md, *Update history* (S880, eighteenth checkpoint)
+
+- **2026-12-29 (Sky 880, a tenth checkpoint, full, that saves):** printed headings left the outcome lists of 700 course outlines at 13 colleges and 41 courses have their own list back; San Diego College of Continuing Education's 13 catalog records are live and all 57 of the night's show on the program pages; 78 drafted descriptions follow the moved courses; and five small faults in CPL Pathways are mended ([handoff](session_881_handoff.md)).
