@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 633 (Dec 30, 00:47Z)
+
+- 73rd compact at 00:43Z; re-grounded; the line on #3358 is posted.
+- **The lists: head `51bb9a728a`** (worktree `verify`, branch `claude/lists-slow-database-s880`). Words: *The database did not answer in time.* (our 20 seconds), *This list took too long to read. Choose a college.* (the database cut the read itself), *This list could not be read.*; `#ccol-again` *Try again* under each; *All*, *Curate*, the filter buttons and *All colleges* show no count until the list is read. New `tests/cc_list_slow_database.test.js` 12/12. The 55 list tests run (job `b06nl2p3x`, log `$S/check/lists_tests.log`). **Then:** guards (mutations), a picture, `node scripts/a11y.js commons-lists commons-lists-dark`, the pull request (low-risk), a live look, one line to Sam.
+- **Then her service** (block 624): the retry of a slow read, one total limit, a code the page reads.
+
 ## NEWEST STATE, 632 (Dec 30, 00:41Z)
 
 - **Sierra's Try again is [#5816](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5816)** (head `8c71b9c863`, ready, low-risk; nine accessibility views pass, exit 0). It merges by itself on a green `fast` job. Then: a live look, one line to Sam.
