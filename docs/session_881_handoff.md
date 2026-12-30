@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 687 (Dec 30, 03:32Z)
+
+- **Round 17's helper is at work** (`ae6a83d1f80e82b65`, worktree `ladders`, branch `claude/missing-records-17-s880`, 53 programs at Copper Mountain, Grossmont, Mendocino, Solano and Yuba; brief `$S/briefs/missing_records_17.md`, made by `make17.py`). The wrong-page round 2 helper (`ae9e259318110a6d5`, worktree `front`) has not reported yet.
+- **One check-in stands, about 04:27Z** (*See the record batches through*).
+
 ## NEWEST STATE, 686 (Dec 30, 03:31Z)
 
 - **#5833** (https://github.com/CPL-Initiative/cpl-project-tracker/pull/5833, head `c1a8f8bbf6`, label `fixes-main`, low-risk, ready) mends `main`: its run 52671470522 is on. `main`'s red jobs (`suite (2)`, `lints (2)`) are this one check. The 60 other test files that read `commons_data.js` run here (`$S/check/cdc_js.log`, `cdc_py.log`; job `bv9ogucbi`). When it is merged the merge workflow brings `main` into #5819, whose `test` failed behind it; if it does not within half an hour, merge `main` into it once.
