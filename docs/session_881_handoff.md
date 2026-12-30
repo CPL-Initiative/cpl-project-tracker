@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 855 (Dec 30, 16:37Z): AFTER THE 91ST COMPACT; THE OUTCOMES' WRITE IS WITH COBIx
+
+- **Re-grounded after the 91st compact:** the project rules, the shared page, Sam's memory notes, the rulings of Dec 28 to 30, COBIx's newest comments (no blockers anywhere).
+- **#5872 merged 16:36:23Z.** All 151 programs read live at 16:36:39Z: found 151, still empty 151. **The write is #5880** (`.apply` only, `cobix-review`, head 887554d1b6): its background job posts the Ready line, waits for the merge and prints the migrate run. **Then:** the live read by batch (741 outcomes), the counts on the 16 receipts (`applied`), page file and display, one line to Sam.
+- **The two front page helpers were still building at 16:36Z** (`links`: `cobi_front.js` and both HTMLs changed; `fold`: the wall and two new pictures).
+
 ## NEWEST STATE, 854 (Dec 30, 16:22Z): SAM'S FOUR ASKS ARE ALL DONE
 
 - **The count call is LIVE:** deployed from 6bcb22cc19, run 52788436036 ended 16:22:16Z, the quick test passed. Told to Sam. The deploy command was used an eighth time.
