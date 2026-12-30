@@ -1,5 +1,5 @@
 {
- "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261229_missing_14.json (run names the reader's runs of 2026-12-29 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else. aside holds the lines of the one record that stands beside the batch, in held_for_person/. Read by tests/missing_records_s880p_test.py.",
+ "_what": "The lines the page reader printed for each program of kb/program_requirements_college/hand_filed_20261229_missing_14.json (run names the reader's runs of 2026-12-29 UTC; sha256 is the page's own). Each entry keeps its program's section of the page and nothing else. aside holds the lines of the one record filed after the round (31590), by batch hand_filed_20261230_held_3. Read by tests/missing_records_s880p_test.py.",
  "programs": {
   "01957": {
    "slug": "cerro_coso_community",

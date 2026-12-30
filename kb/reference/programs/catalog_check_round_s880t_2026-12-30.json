@@ -4,7 +4,7 @@
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
  "what": "One verdict for each active COCI program of MiraCosta College (10), Feather River College (10), East Los Angeles College (10), Crafton Hills College (10) and College of the Sequoias (10) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
  "answers": {
-  "a": "Printed in the current catalog: its record is filed. The loader leaves MiraCosta's 15183 and MiraCosta's 22006 out: held or kept names its file, its rule and the tracked row.",
+  "a": "Printed in the current catalog: its record is filed. MiraCosta's 15183 was filed after the round, by batch hand_filed_20261230_held_3, and MiraCosta's 22006 keeps the file an earlier read made (kept).",
   "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
   "c": "Not in the college's current catalog.",
   "d": "Could not be read (why says what stood in the way). No program here."
@@ -14,12 +14,12 @@
   "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
   "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
   "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads). Or one of the one Sam's ruling of 2026-12-16 keeps as a probable rename, in the count until a person checks it.",
-  "none": "Printed under its own title, or named by the college's own gap file, which counts it (counted_by)."
+  "none": "Printed under its own title, or a general education certificate retired for Cal-GETC (bar 0)."
  },
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "MiraCosta College prints four of its ten programs, two titles as a certificate and as a degree. Two of them get a record here, one keeps the file an earlier read made, and one waits because of the loader's own rule. One is printed as a lower certificate, two are retired for Cal-GETC, and three are not named. Feather River College prints six of its ten programs, four under the state's own titles and two under close ones. Three older degrees, Social Science and two areas of Equine Studies, are not named, nor is English as a Second Language. East Los Angeles College prints none of its ten programs. For seven it prints other programs of the same field, each with its own number and record. One was a noncredit certificate built on a course the catalog does not print, and two are retired for Cal-GETC. Crafton Hills College prints none of its ten programs. Seven are older A.A. and A.S. degrees in fields where the catalog now prints other degrees, most of them for transfer, each with its own number and record; one is a programming degree it does not name; and two are retired for Cal-GETC. College of the Sequoias prints seven of its ten programs, each on a page of its own, and each gets a record here: five A.S. degrees under their exact titles and two design certificates under new ones. Three are not named, two in Administration of Justice and one in agriculture.",
+ "when_loaded": "MiraCosta College prints four of its ten programs, two titles as a certificate and as a degree. Two of them get a record here, one keeps the file an earlier read made, and one got its record after the round (batch hand_filed_20261230_held_3). The loader's own rule had left those two out, and hunt-programs-miracosta-child-development-teacher-loader-places-none-s880 stays until both are live. One is printed as a lower certificate, two are retired for Cal-GETC, and three are not named. Feather River College prints six of its ten programs, four under the state's own titles and two under close ones. Three older degrees, Social Science and two areas of Equine Studies, are not named, nor is English as a Second Language. East Los Angeles College prints none of its ten programs. For seven it prints other programs of the same field, each with its own number and record. One was a noncredit certificate built on a course the catalog does not print, and two are retired for Cal-GETC. Crafton Hills College prints none of its ten programs. Seven are older A.A. and A.S. degrees in fields where the catalog now prints other degrees, most of them for transfer, each with its own number and record; one is a programming degree it does not name; and two are retired for Cal-GETC. College of the Sequoias prints seven of its ten programs, each on a page of its own, and each gets a record here: five A.S. degrees under their exact titles and two design certificates under new ones. Three are not named, two in Administration of Justice and one in agriculture.",
  "colleges": {
   "MiraCosta College": {
    "slug": "miracosta",
@@ -863,8 +863,8 @@
    "R": 5,
    "none": 19
   },
-  "records_filed": 15,
-  "held_by_ruling": 1,
+  "records_filed": 16,
+  "held_by_ruling": 0,
   "found_page_empty": 0,
   "earlier_read_kept": 1,
   "colleges": {
@@ -884,8 +884,8 @@
      "R": 1,
      "none": 6
     },
-    "records_filed": 2,
-    "held_by_ruling": 1,
+    "records_filed": 3,
+    "held_by_ruling": 0,
     "found_page_empty": 0,
     "earlier_read_kept": 1
    },
@@ -991,7 +991,7 @@
     }
    ],
    "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
-   "evidence": "The catalog's list of 171 credit programs marks 'Child Development Teacher' as a Certificate of Achievement and as an Associate Degree. The page Child Development names it among its Associate in Arts degrees, and says a student earns one 'by completing a certificate of achievement and the general education courses'. That certificate's section prints two lists, 43 units and one outcome. The state lists one course for it, CDEV 212, which the page prints for two other certificates. No record is filed, for the loader would leave it out. The record read here waits in held_for_person/.",
+   "evidence": "The catalog's list of 171 credit programs marks 'Child Development Teacher' as a Certificate of Achievement and as an Associate Degree. The page Child Development names it among its Associate in Arts degrees, and says a student earns one 'by completing a certificate of achievement and the general education courses'. That certificate's section prints two lists, 43 units and one outcome. The state lists one course for it, CDEV 212, which the page prints for two other certificates. The loader left such a record out at first. It reads the record's own heading now, so the record read here was filed after the round, on December 30, 2026.",
    "state_courses": {
     "listed": 1,
     "active": 0
@@ -999,15 +999,10 @@
    "read_on": "2026-12-30",
    "reader": "missing-records worker (S880)",
    "run": "52685684387, 52688041637",
-   "counted_by": {
-    "file": "kb/program_requirements_college/miracosta/named_gaps_s721.json",
-    "reason": "catalog_list_differs"
-   },
-   "held": {
-    "ruling": "the loader's hard rule held_by_other_program (refusal in kb/_program_confidence_bar.py)",
-    "words": "A record that places none of the courses the state lists is left out when a program of another title was read from the same page. The state lists CDEV 212 alone. One page prints all nine of the college's Child Development programs, and the rule does not look at the record's own heading, which is this program's title.",
-    "file": "kb/program_requirements_college/miracosta/held_for_person/15183.json",
-    "hunt_row": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880"
+   "record": {
+    "batch": "hand_filed_20261230_held_3",
+    "file": "kb/program_requirements_college/miracosta/records/15183.json",
+    "confidence": 85
    }
   },
   {
@@ -1080,7 +1075,7 @@
     }
    ],
    "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
-   "evidence": "The catalog's list of 171 credit programs marks 'Child Development Teacher' as a Certificate of Achievement and as an Associate Degree. The certificate's section on the page Child Development prints eight required courses, eight electives, 16 units of general education, 43 units in all and one outcome. The state lists one course for it, CDEV 212, which the page prints for two other certificates. The file of an earlier read holds those same lists and that outcome, so no new record is filed, and the loader leaves the file out.",
+   "evidence": "The catalog's list of 171 credit programs marks 'Child Development Teacher' as a Certificate of Achievement and as an Associate Degree. The certificate's section on the page Child Development prints eight required courses, eight electives, 16 units of general education, 43 units in all and one outcome. The state lists one course for it, CDEV 212, which the page prints for two other certificates. The file of an earlier read holds those same lists and that outcome, so no new record is filed. The loader left that file out at first, and lets it in now that it reads the record's own heading.",
    "state_courses": {
     "listed": 1,
     "active": 0
@@ -1088,10 +1083,6 @@
    "read_on": "2026-12-30",
    "reader": "missing-records worker (S880)",
    "run": "52685684387, 52688041637",
-   "counted_by": {
-    "file": "kb/program_requirements_college/miracosta/named_gaps_s721.json",
-    "reason": "catalog_list_differs"
-   },
    "kept": {
     "file": "kb/program_requirements_college/miracosta/records/22006.json",
     "holds": {
@@ -1099,8 +1090,7 @@
      "outcomes": 1,
      "careers": 0
     },
-    "ruling": "the loader's hard rule held_by_other_program (refusal in kb/_program_confidence_bar.py)",
-    "words": "A record that places none of the courses the state lists is left out when a program of another title was read from the same page. The state lists CDEV 212 alone. One page prints all nine of the college's Child Development programs, and the rule does not look at the record's own heading, which is this program's title.",
+    "words": "An earlier read filed it with its course lists and its outcome, and a batch takes the place only of a file that holds nothing. It places none of the courses the state lists, and programs of other titles were read from the same page, so the loader left it out at first (held_by_other_program). Its heading is its own title, so the loader lets it in now (own_section in kb/_program_confidence_bar.py).",
     "hunt_row": "hunt-programs-miracosta-child-development-teacher-loader-places-none-s880"
    }
   },

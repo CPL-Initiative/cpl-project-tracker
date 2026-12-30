@@ -8301,11 +8301,23 @@ TAB_NAMES_ANOTHER = "the tab prints another listed program (tab_names_another)"
 TAB_OWNED_BY_ANOTHER = "the tab's own program data names another listed program's control number (tab_control_owner)"
 
 
+def namesakes_have_their_own(award: str | None, code: str | None, namesakes: list[dict], tab_of) -> bool:
+    """Whether every program a tab's title names has another kind of award and a record read from a tab of its own, so
+    this tab is not theirs (S880). Hartnell prints two tabs named Respiratory Care: BS.RC, the bachelor's degree's
+    (44537), and AS.RCP, the A.S. the state calls Respiratory Care Practitioner (31590). tab_of(control number) gives
+    the tab a program's record was read from, or None."""
+    from _program_requirements_score import award_type
+    kind = award_type(award)
+    return bool(kind and code and namesakes) and all(
+        award_type(o.get("award")) not in (None, kind) and tab_of(o["control_number"]) not in (None, code) for o in namesakes)
+
+
 def wrong_tabs(dest: str, report: dict, owners: dict | None = None, records_dir: str | None = None) -> list[dict]:
     """The filed records read from a Coursedog tab that belongs to another listed program, from the filing's own
     account: first the control number the tab's own program data names (capture.json's coursedog catalog, or
     `owners`, {code: control number} from a page read's account, tab_owners_file), then the tab's catalog name
-    against the titles of the programs sources.json lists (tab_names_another). records_dir reads another filing's
+    against the titles of the programs sources.json lists (tab_names_another), unless each program it names has
+    another award and a tab of its own (namesakes_have_their_own). records_dir reads another filing's
     records against the same account (main's, so a hold can tell whether main's copy read a refused tab too)."""
     cd = report.get("coursedog") or {}
     names = {e.get("code"): e.get("name") for e in cd.get("catalog") or []}
@@ -8321,13 +8333,15 @@ def wrong_tabs(dest: str, report: dict, owners: dict | None = None, records_dir:
     except (OSError, ValueError):
         return []
     plain = {s["control_number"]: _plain(s.get("title")) for s in srcs}
+
+    def filed_from(k: str) -> tuple[dict | None, str | None]:
+        got = _filed(os.path.join(records_dir or os.path.join(dest, "records"), k + ".json"))
+        url = (got or {}).get("source_url") or ""
+        return got, (cd_href_code(url.rsplit("/", 1)[0], cd.get("root") or "") if got else None)
     out = []
     for s in srcs:
         cn = s["control_number"]
-        path = os.path.join(records_dir or os.path.join(dest, "records"), cn + ".json")
-        rec = _filed(path)
-        url = (rec or {}).get("source_url") or ""
-        code = cd_href_code(url.rsplit("/", 1)[0], cd.get("root") or "") if rec else None
+        rec, code = filed_from(cn)
         owner = tab_control_owner({"one_program": bool(code), "names_control_number": named.get(code)}, plain)
         if owner and owner != cn and not tab_title_link(s.get("title"), names.get(code) or code):
             out.append({"control_number": cn, "title": s.get("title"), "award": s.get("award"), "tab": code,
@@ -8340,6 +8354,8 @@ def wrong_tabs(dest: str, report: dict, owners: dict | None = None, records_dir:
         tab = cd_name_title_kind(name)[0]
         others = {t for k, t in plain.items() if k != cn and t != plain[cn]}
         if plain[cn] not in heading_forms(name) and tab_names_another(s.get("title"), tab, others):
+            if namesakes_have_their_own(s.get("award"), code, [o for o in srcs if plain[o["control_number"]] == tab], lambda k: filed_from(k)[1]):
+                continue
             out.append({"control_number": cn, "title": s.get("title"), "award": s.get("award"), "tab": code,
                         "tab_name": name, "names": sorted(k for k, t in plain.items() if t == tab),
                         "reason": TAB_NAMES_ANOTHER,
