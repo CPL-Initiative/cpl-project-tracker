@@ -121,6 +121,8 @@ for method, table, qs in src.log:
 check("(1) ⭐ over a full run, a person table is only ever counted, and a column read selects only its allowed columns",
       not bad and any(t in L.PEOPLE for _, t, _ in src.log), bad[:3])
 check("(1) the dry-run plan passes the same guard", all(L.guard(*q) is None for q in L.plan()))
+whole = {(m, t, qs) for m, t, qs in src.log if m == "count" and not qs}
+check("(1) every whole-table count of a run stands in the dry-run plan", whole and whole <= set(L.plan()), sorted(whole - set(L.plan())))
 
 # (2) the guard refuses
 for label, call in [
