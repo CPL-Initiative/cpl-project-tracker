@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 751 (Dec 30, 09:07Z)
+
+- **Sierra's count (#5852) is ready,** head `43bba8365ca8d974453130dc2110d03079d7e30d`; its helper has reported and is done. I read the whole change to `index.ts`: it only counts rows the search already returned, changes no search, and says *NO STATEWIDE COUNT* where the question's words do not settle one program. A background job posts the Ready line when `test` is green again. **Then:** COBIx, the merge, the deploy with Sam's exact command from `/home/user`, about 2 minutes, the smoke run (about 15 minutes), one live question (*Which colleges offer an LVN program?*) read to its end: she must say 38.
+- **Follow-up, small:** a question that says *California community colleges* also searches the word *California*, so the rows reach the limit of 150 and the count reads *at least 28*: true, but weaker than 38. Take *california* out of the program search's words, with the other searches measured before and after.
+- A smoke question that asks for a statewide number is missing; one could join when the smoke test is next touched.
+
 ## NEWEST STATE, 750 (Dec 30, 08:59Z)
 
 - **Round 19 is #5853** (draft, head `f5469984d0430b8ddb78b6692d8d7bcc1356bdd5`, branch `claude/missing-records-19-s880`, worktree `front`, 64 files): 27 records at Cosumnes River 8, Long Beach City 3, Mission 6, Norco 6, San Diego Miramar 4 (9 at 90, 10 at 85, 5 at 80, 2 at 75, 1 at 60), 17 of the 45 not in the 2026-27 catalog, one already filed by #5835. Its helper `aa15f452f83d38be2` has not handed back yet. **Then:** a sample (the 60 and the two at 75 first), ready, COBIx, `after19.sh` copied from `$S/door/after18.sh`. **Build the page file on its branch from the newest `main` just before *ready*** (block 746).
