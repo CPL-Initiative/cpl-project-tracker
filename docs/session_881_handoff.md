@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 674 (Dec 30, 02:30Z)
+
+- **I read six of round 16's 20 records beside their pages** (Alameda 40310, 09013; Palomar 08927, 22525, 22549, 05187): none wrong; the three at 60 say plainly why. #5827 stays a draft until #5808 and #5819 are on `main`, then its helper takes `main` in with `join.py`, and it goes ready (one review, not two).
+
 ## NEWEST STATE, 673 (Dec 30, 02:29Z)
 
 - **Round 16's helper reported** (`a8170a6100ff0ef2d`, #5827, draft, head `45ffcc8966`, green, nothing refused, nothing loaded): 51 programs: 20 records (San Diego City 1, Alameda 12, Palomar 7; seven at 85, four at 80, six at 75, three at 60: 40310, 08927, 22525), 3 printed under another number, 28 not in the catalog (all 12 at Los Angeles Trade-Technical). **Mine next:** read the three at 60 and three more against their pages, then ready.
