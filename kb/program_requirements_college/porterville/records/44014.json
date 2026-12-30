@@ -1,0 +1,180 @@
+{
+ "college": "Porterville College",
+ "control_number": "44014",
+ "shape": "certificate",
+ "title": "Entrepreneurship",
+ "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+ "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=27",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF and its addendum of 2026-09-10, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 5,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    15.0,
+    15.0
+   ],
+   "stated": [
+    15.0,
+    15.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Entrepreneurship",
+   "measure": "units",
+   "total_units": {
+    "min": 15,
+    "max": 15
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "analyze business, economic, or financial principles and explain their application in an entrepreneurial setting",
+    "apply written and verbal communication skills in an entrepreneurial business relationship, a teamwork setting and entrepreneurial leadership position",
+    "apply the importance of Ethical behavior in the entrepreneurial business environment",
+    "demonstrate technological competency by using technology effectively in the entrepreneurial business environment."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "ACCT P110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BSAD P160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BSAD P163",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "COMM C1004",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "INFS P100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog (PDF p.110) prints the program too, 'Effective Fall 2023'. The addendum of September 10, 2026 prints it again under 'Revisions', 'Effective Summer 2026', and this record is the addendum's. Both print the same five courses.",
+   "The college also prints a Job Skills Certificate named Entrepreneurship, 6 units (addendum PDF p.32), which is another program and holds its own record.",
+   "The outcomes print as one sentence with semicolons; each part stands here as one outcome."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_21",
+  "confidence": 90,
+  "public": true,
+  "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=27",
+  "retrieved": "2026-12-30 00:24-00:40 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (Certificate of Achievement); all 5 courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-21-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52711273803, 52715673163, 52718546560, 52724827362, 52725793926",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "5793bc1cbb1872b25ccd4b4ea3c7a7f8a6f5c5a2b8d750a901329bd9dc0186af",
+  "parser_notes": [
+   "1 list, 5 course rows, 4 outcomes, addendum PDF pages 27 and 28"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (5 listed)"
+ }
+}
