@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 662 (Dec 30, 01:33Z)
+
+- **COBIx: No blockers on #5825** (the indexes' apply, `adb1283c2e`, comment 8206211722); it merges on a green `test`, then the migration runs by itself. On its receipt go the three `pg_indexes` definitions and the live timing.
+- **#5821's code read:** `Pace` (one request at a time, a rest that doubles to 60 seconds, eight strains or 100 minutes stop it), `read_facts` (keyset pages, no display opened) and `fill_facts` (50 rows a request, a lost answer read again by key) hold. Left: `apply` (lines 477 to 617), after its helper's last push.
+
 ## NEWEST STATE, 661 (Dec 30, 01:33Z)
 
 - **I read #5821's text and its migration, and both hold:** an empty column, a function and a trigger that fires on an insert or an update of `display` alone; no row written; it gives up after 5 seconds behind a busy table. The order after the merge is in its text (the `.apply` pull request; `step=display` with `display_college=Diablo Valley College`, about 240 rows filled; then `step=display` with no college at a quiet time: 465 requests, 25 rows a second at most, then at most 13 programs written). Measured on the real 20,433 displays: 14 rows written instead of 20,411. **Its helper still has three files changed in worktree `plan`:** wait for its last push and its report; COBIx's verdict then needs the new head. Left for me: a read of `fill_facts`, `Pace` and step 2 in `kb/_program_requirements_display_apply.py`.
