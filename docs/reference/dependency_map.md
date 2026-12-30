@@ -151,8 +151,8 @@ columns. Sam curates these LIVE — check who else reads before any bulk write.
 | `cobi_live_session` | tabs: `admin` · pages: `CPL_Dashboard.html` | — |
 | `cobi_nav` | pages: `CPL_Dashboard.html` | tabs: `admin` |
 | `coci_college_offerings` | `edgefn:cpl-chat` | — |
-| `coci_college_programs` | tabs: `cpl-pathways`, `program-requirements` · modules: `kb/_commons_data_live.py` · scripts: `kb/_program_requirements_pilot.py` | — |
-| `coci_program_courses` | tabs: `cpl-pathways` · modules: `kb/_commons_data_live.py` · scripts: `kb/_program_requirements_pilot.py` | — |
+| `coci_college_programs` | tabs: `cpl-pathways`, `program-requirements` · modules: `kb/_commons_data_live.py` · scripts: `kb/_program_requirements_pilot.py` · `edgefn:cpl-chat` | — |
+| `coci_program_courses` | tabs: `cpl-pathways` · modules: `kb/_commons_data_live.py` · scripts: `kb/_program_requirements_pilot.py` · `edgefn:cpl-chat` | — |
 | `code` | scripts: `kb/_build_pathways_index.py` | — |
 | `code4` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_aligned_exhibits.py`, `kb/_build_cpl_by_discipline.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_identities_rebuild.py`, `kb/_test_activity_card_current.py`, `kb/_test_budget_cutover.py`, `kb/_test_light_theme.py`, `kb/_test_progress_bars.py`, `kb/_test_projects_parity.py`, `kb/_test_workplan_current_hybrid.py`, `kb/_validate_projects.py`, `kb/_verify_exhibit_cr_eligible.py`, `kb/_verify_prescriptive_join.py`, `kb/_verify_students_served.py` | — |
 | `cola_rate` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_aligned_exhibits.py`, `kb/_build_cpl_by_discipline.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_identities_rebuild.py`, `kb/_test_activity_card_current.py`, `kb/_test_budget_cutover.py`, `kb/_test_light_theme.py`, `kb/_test_progress_bars.py`, `kb/_test_projects_parity.py`, `kb/_test_workplan_current_hybrid.py`, `kb/_validate_projects.py`, `kb/_verify_exhibit_cr_eligible.py`, `kb/_verify_prescriptive_join.py`, `kb/_verify_students_served.py` | — |
@@ -189,7 +189,7 @@ columns. Sam curates these LIVE — check who else reads before any bulk write.
 | `course_id` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_aligned_exhibits.py`, `kb/_build_cpl_by_discipline.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_identities_rebuild.py`, `kb/_test_activity_card_current.py`, `kb/_test_budget_cutover.py`, `kb/_test_light_theme.py`, `kb/_test_progress_bars.py`, `kb/_test_projects_parity.py`, `kb/_test_workplan_current_hybrid.py`, `kb/_validate_projects.py`, `kb/_verify_exhibit_cr_eligible.py`, `kb/_verify_prescriptive_join.py`, `kb/_verify_students_served.py` | — |
 | `course_number` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_aligned_exhibits.py`, `kb/_build_cpl_by_discipline.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_identities_rebuild.py`, `kb/_test_activity_card_current.py`, `kb/_test_budget_cutover.py`, `kb/_test_light_theme.py`, `kb/_test_progress_bars.py`, `kb/_test_projects_parity.py`, `kb/_test_workplan_current_hybrid.py`, `kb/_validate_projects.py`, `kb/_verify_exhibit_cr_eligible.py`, `kb/_verify_prescriptive_join.py`, `kb/_verify_students_served.py` | — |
 | `course_outcomes` | tabs: `coci-lookup`, `commons`, `cpl-pathways`, `program-requirements` · modules: `commons_canonical_lists.js`, `kb/_commons_data_live.py` · scripts: `kb/_build_adopt_align.py`, `kb/_build_exhibit_slo_neighbors.py`, `kb/_mid_outcomes_compare.py` | — |
-| `courses` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_aligned_exhibits.py`, `kb/_build_cpl_by_discipline.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_identities_rebuild.py`, `kb/_test_activity_card_current.py`, `kb/_test_budget_cutover.py`, `kb/_test_light_theme.py`, `kb/_test_progress_bars.py`, `kb/_test_projects_parity.py`, `kb/_test_workplan_current_hybrid.py`, `kb/_validate_projects.py`, `kb/_verify_exhibit_cr_eligible.py`, `kb/_verify_prescriptive_join.py`, `kb/_verify_students_served.py` | — |
+| `courses` | scripts: `excel_to_dashboard.py`, `fact-sheet/_build_statewide_catalog.py`, `kb/_build_aligned_exhibits.py`, `kb/_build_cpl_by_discipline.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_build_pathways_index.py`, `kb/_identities_rebuild.py`, `kb/_test_activity_card_current.py`, `kb/_test_budget_cutover.py`, `kb/_test_light_theme.py`, `kb/_test_progress_bars.py`, `kb/_test_projects_parity.py`, `kb/_test_workplan_current_hybrid.py`, `kb/_validate_projects.py`, `kb/_verify_exhibit_cr_eligible.py`, `kb/_verify_prescriptive_join.py`, `kb/_verify_students_served.py` | — |
 | `cpl_adoption_interest` | pages: `CPL_Dashboard.html`, `library/cpl-opportunity/index.html` | pages: `CPL_Dashboard.html`, `library/cpl-opportunity/index.html` |
 | `cpl_comms` | tabs: `letters` | — |
 | `cpl_contract_deliverables` | tabs: `contracts` | — |
@@ -2371,6 +2371,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_course_graph_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_courses_build_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_discontinued_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_display_facts_sql_proof.py` | workflows: `js-tests.yml` | — |
 | `tests/program_ge_other_pattern_s727v_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_ge_steps_s713_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_ge_units_not_read_s703_test.py` | workflows: `js-tests.yml` | — |
@@ -2682,6 +2683,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `veteran_jst.json` | tabs: `letters` · scripts: `excel_to_dashboard.py`, `fetch_veteran_jst.py`, `funding/_build_funding_performance.py`, `scripts/innovation_showcase/build.py` | scripts: `fetch_veteran_jst.py` · committed by: `daily-dashboard.yml` |
 | `wave*_manifest.json` | scripts: `kb/_ccr_trail.py` | — |
 | `workplan_goals.js` | pages: `CPL_Dashboard.html` | — |
+| `wrong_page_round_s880_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
 
 ## External services
 
@@ -2955,5 +2957,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 555 Supabase tables · 74 RPCs · 16 edge functions · 1903 file
+Coverage: 555 Supabase tables · 74 RPCs · 16 edge functions · 1905 file
 datasets · 234 external services · 925 consumers · 88 workflows · 38 tabs.

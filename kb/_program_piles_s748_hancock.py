@@ -28,7 +28,9 @@ COLLECTED WITH A NAMED GAP (7, REVIEWED below):
 HELD (10), each reason in HAND: eight whose notes describe a nested or cross-counted list no filed kind's own check
 reads from the record (a free page read is their next step), and Viticulture Levels 2 and 3, which place none of
 their courses (the capture handed each another award's entry; kb/program_requirements_college/allan_hancock/
-named_gaps_s730.json).
+named_gaps_s730.json). Since S880 the two have a record of their own entries and have left that file: the hand reading
+stays as it was written, and the manifest of the batch that filed them (hand_filed_20261229_missing_15.json) keeps the
+reads it tells of.
 
     python3 kb/_program_piles_s748g1.py --dry-run     # the batch this pile is in
 

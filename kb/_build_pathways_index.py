@@ -24,7 +24,8 @@ Three lists beside the rows say what a row cannot (Sam, 2026-11-28), so no page 
           confidence, with what the record's checks found, as places in `flags`. A record that carries one of low_codes is
           low whatever its bar: one filed by hand at a confidence under 80 shows its bar and its flag (Sam, 2026-12-28).
   absent  [college, control number, title, award, bar, flag] for each program the college's current catalog does not print.
-          It has no record, so it is in no count; it is shown with its low bar. kb/_program_confidence_bar.py holds them.
+          It has no record, or one a later read emptied of another program's courses (S880), so it is in no count; it is
+          shown with its low bar. kb/_program_confidence_bar.py holds them.
 
 It also cuts unified_courses_members.js (14 MB, every college's course on each shared ID) into one small file per subject
 code, beside the list: shared_courses/INDT.json. A course page reads the one it needs for "the same course at other
@@ -139,6 +140,10 @@ def absent_programs() -> list[dict]:
 
 
 def pack(rows: list[dict], platforms: list[dict], at: str, absent: list[dict] | None = None) -> dict:
+    # A row with no course, of a program the current catalog does not print, is that finding and no record of a program
+    # (S880): it is shown among the absent, as a program with no row is. A row whose courses are not counted yet stays.
+    out_of_print = {(p["college"], p["control_number"]) for p in absent or [] if p["program_title"]}
+    rows = [r for r in rows if (r.get("counts") or {}).get("courses") != 0 or (r["college"], r["control_number"]) not in out_of_print]
     here = {(r["college"], r["control_number"]) for r in rows}
     # One with no title in any round cannot be shown; main says how many.
     gone = sorted((p for p in absent or [] if p["program_title"] and (p["college"], p["control_number"]) not in here),

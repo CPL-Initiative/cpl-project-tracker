@@ -7,6 +7,9 @@
 //   (c) at every step her line has a field: the page stays, she hears what is on screen, and the page that fits is one
 //       press away; Hide holds for the visit;
 //   (d) what the reader holds comes first on that page, with its units, its courses and the programs they count toward;
+//   (g) a credential the college awards no credit for yet gets an answer too: that it earns none there, who awards it, the
+//       courses it could earn, the programs that list them, and the request (Sam, 2026-12-29: "i have a post cert and I want
+//       to go to fresno city college" opened on "No program at Fresno City College is named post");
 //   (f) a school's agreement stands on that school's own card, once, and a tick leads to its credit;
 //   (e) on a narrow window, where her answer covers the page, her line says the sentence back and offers the answer.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_student.test.js`).
@@ -20,13 +23,18 @@ const COUNTS = [
   { control_number: "42158", program_title: "Field Ironworkers", award: "A.S. Degree", courses: { "WELD 10": EX("OSHA 30"), "IWAP 41": EX("osha 30") } },
   { control_number: "49999", program_title: "Machining", award: "A.S. Degree", courses: { "MTT 1": { here: { exhibits: [] }, adopt: [{ title: "OSHA 30" }] } } }
 ];
+// Programs of Santa Ana College's that list CNST 1, the course OSHA 30 could earn there, and one that lists another course.
+const LISTS = [
+  { control_number: "51001", program_title: "Construction Technology", award: "A.S. Degree", courses: { "CNST 10": {}, "CNST 2": {}, "CNST 1": {} } },
+  { control_number: "51002", program_title: "Carpentry", award: "Certificate of Achievement requiring 30 semester units", courses: { "CNST 11": {} } }
+];
 
 (async () => {
   async function open(o, wide) {
     const p = await V.open(o), asks = [], was = p.w.fetch, reads = [];
     p.w.CPL_SIERRA_BAR = { setChip() {}, ask: (q, from) => asks.push([q, from]), isOpen: () => false, close() {} };
     p.w.matchMedia = (q) => ({ matches: wide !== false && /min-width/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
-    p.w.fetch = (url, x) => { const u = decodeURIComponent(String(url)); if (!/courses:display->courses/.test(u)) return was(url, x); reads.push(u); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(COUNTS))) }); };
+    p.w.fetch = (url, x) => { const u = decodeURIComponent(String(url)); if (!/courses:display->courses/.test(u)) return was(url, x); reads.push(u); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(/courses=match\./.test(u) ? LISTS : COUNTS))) }); };
     const send = async (form, words) => { form.querySelector("input").value = words; form.dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true })); await p.settle(); await p.settle(); };
     return Object.assign(p, { asks, reads, strip: () => p.root.querySelector(".cplpf-guide"), tell: (words) => send(p.root.querySelector(".cplpf-doors form"), words), ask: (words) => send(p.root.querySelector(".cplpf-gask"), words) });
   }
@@ -61,6 +69,40 @@ const COUNTS = [
   shut.click();
   first.querySelector(".cplps-in .cplpf-go").click(); await p.settle();
   check("⭐ (d) which opens that program's pathway", p.at().startsWith("#cpl-pathways/college/Cerritos%20College/record/42158"), p.at());
+  p.w.close();
+
+  // ── (g) a credential the college awards no credit for yet ──
+  const creds = (list) => ({ colleges: V.CREDENTIALS.colleges, sectors: V.CREDENTIALS.sectors, credentials: list });
+  const filled = () => [...p.root.querySelectorAll(".cplps .cplpf-go:not(.second)")].map(txt).join(), blocks = () => [...p.root.querySelectorAll(".cplps > .cplpf-box")].filter((b) => txt(b));
+  p = await open();
+  const requests = [];
+  await p.tell("I have an OSHA 30 card and want to go to Santa Ana College");
+  check("⭐ (g) the header answers: none there yet, and how many colleges award it", p.at() === "#cpl-pathways/college/Santa%20Ana%20College/search/OSHA%2030" && p.lead() === "OSHA 30 earns no credit at Santa Ana College yet. 2 colleges award it.", [p.at(), p.lead()]);
+  check("⭐ (g) the credential is the first box, with the course it could earn", /^Credentials ?OSHA 30 ?OSHA ?Could earn 1 course: CNST 1/.test(txt(blocks()[0])), blocks().map((b) => txt(b).slice(0, 90)));
+  check("⭐ (g) no line says that no program has the name", !/No program at/.test(txt(p.root)), txt(p.root).slice(0, 300));
+  check("⭐ (g) one filled button, the request", filled() === "Request Adopt", filled());
+  const lists = [...blocks()[0].querySelectorAll(".cplps-in li")].map(txt);
+  check("⭐ (g) the programs that list the course, and none that lists only another", lists.length === 1 && /^Construction Technology ?A\.S\. ?1 course: CNST 1 ?Open the pathway$/.test(lists[0]), lists);
+  check("(g) read for that college alone, by the whole course code", p.reads.length === 1 && /college=eq\.Santa Ana College/.test(p.reads[0]) && p.reads[0].endsWith('courses=match."(CNST 1)":'), p.reads);
+  const who = [...blocks()[0].querySelectorAll("button")].find((b) => txt(b) === "See the colleges");
+  who.click();
+  check("(g) the colleges that award it are one press away", who.getAttribute("aria-expanded") === "true" && [...blocks()[0].querySelectorAll(".cplps-names button")].map(txt).join() === "Cerritos College,Norco College", txt(blocks()[0]));
+  p.w.CPL_ADOPT_PANEL = Object.assign({}, p.w.CPL_ADOPT_PANEL, { model: (x) => ({ items: x }), open: (opener, m, o) => requests.push([txt(opener), m.items[0].title, o.adopterCollege]) });
+  p.root.querySelector(".cplps .cplpf-go:not(.second)").click();
+  check("⭐ (g) the request opens for this credential at this college, and sends nothing", requests.length === 1 && requests[0].join("|") === "Request Adopt|OSHA 30|Santa Ana College", requests);
+  p.w.close();
+  p = await open({ credentials: creds([{ t: "Zebra Academy", i: "ZZ", a: [[1, 1, "ZZ 5"]], c: [[2, "CNST 1, CNST 10, CNST 2"]] }]) });
+  await p.tell("I have a Zebra Academy certificate and want to go to Santa Ana College");
+  check("(g) the courses read in number order, there and in the programs", /Could earn 3 courses: CNST 1, CNST 2 and CNST 10/.test(txt(blocks()[0])) && /Could count in 1 program ?Construction Technology ?A\.S\. ?3 courses: CNST 1, CNST 2 and CNST 10/.test(txt(blocks()[0])), txt(blocks()[0]));
+  p.w.close();
+  p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/search/welding", credentials: creds([{ t: "Welding Certification", i: "AWS", a: [[1, 1, "WEL 5"]], c: [[0, "WELD 10"]] }]) });
+  check("⭐ (g) a word that names a program there keeps the programs first", !/no credit at/.test(p.lead()) && !/Could earn/.test(txt(p.root)) && /^Welding/.test(txt(blocks()[0])), [p.lead(), txt(blocks()[0]).slice(0, 80)]);
+  p.w.close();
+  p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/search/zebra%20card", credentials: creds([{ t: "Zebra Card", i: "ZZ", a: [[1, 1, "ZZ 5"]], c: [[0, ""]] }]) });
+  check("⭐ (g) with no course to earn, nothing is promised and no request is offered", /No program at Cerritos College is named/.test(txt(p.root)) && !/Request Adopt|Could earn/.test(txt(p.root)), txt(p.root).slice(0, 300));
+  p.w.close();
+  p = await open({ hash: "#cpl-pathways/college/Cerritos%20College/search/zebra", credentials: creds([{ t: "Zebra Academy", i: "ZZ", a: [[1, 1, "ZZ 5"], [2, 1, "ZZ 6"]], c: [[0, "ZZ 1"]] }, { t: "Zebra Dispatcher", i: "ZZ", a: [[0, 3, "ZZ 9"]], c: [] }]) });
+  check("⭐ (g) what earns credit there comes before what could, whatever its count", p.lead() === "Zebra Dispatcher earns up to 3 units at Cerritos College." && /^Credentials that earn credit ?Zebra Dispatcher/.test(txt(blocks()[0])), [p.lead(), txt(blocks()[0]).slice(0, 90)]);
   p.w.close();
 
   // ── (c) a question at a step ──

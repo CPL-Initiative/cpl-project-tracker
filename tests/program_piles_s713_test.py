@@ -35,6 +35,7 @@ RECEIPT = os.path.join(ROOT, "kb", "receipts", "program_requirement_records_pile
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s713 as P  # noqa: E402
+import _program_records_read_again as RA  # noqa: E402
 import _program_requirements_score as S  # noqa: E402
 
 checks, failures = [0], []
@@ -187,6 +188,10 @@ REFUSED_FILL_S720 = frozenset({
     ("folsom_lake", "15368"), ("folsom_lake", "39574"), ("folsom_lake", "42612"),
     ("sacramento_city", "04656"), ("sacramento_city", "04688"), ("sacramento_city", "07350"),
     ("sacramento_city", "21418")})
+# Less a record that a later read of the whole section replaced (S880, kb/_program_records_read_again.py): Sacramento City's
+# Registered Nursing now opens on page 562 and holds the two rows it lacked, so its courses meet the printed total.
+READ_WHOLE = {("sacramento_city", "04688")}
+check(all(RA.replaced(*k) for k in READ_WHOLE) and READ_WHOLE < REFUSED_FILL_S720, "each record left out of the ten was replaced by a later read: %r" % READ_WHOLE)
 
 
 def cut_off_route(sc: dict) -> str | None:
@@ -219,10 +224,11 @@ for p in glob.glob(os.path.join(ROOT, "kb", "program_requirements_college", "*",
         refused_seen.add((os.path.basename(os.path.dirname(os.path.dirname(p))), os.path.basename(p)[:-len(".json")]))
     elif route == "other":
         failures.append("%s carries section_cut_off with no refused fill" % os.path.relpath(p, ROOT))
-check(refused_seen == REFUSED_FILL_S720,
-      "outside Santa Rosa Junior, the refused fill's section_cut_off is on the ten S720 records (%s); off the pins: %s"
-      % (", ".join("%s %s" % k for k in sorted(REFUSED_FILL_S720)),
-         ", ".join("%s %s" % k for k in sorted(refused_seen ^ REFUSED_FILL_S720)) or "none"))
+STILL_CUT = REFUSED_FILL_S720 - READ_WHOLE
+check(refused_seen == STILL_CUT,
+      "outside Santa Rosa Junior, the refused fill's section_cut_off is on the ten S720 records less the one read whole (%s); "
+      "off the pins: %s" % (", ".join("%s %s" % k for k in sorted(STILL_CUT)),
+                            ", ".join("%s %s" % k for k in sorted(refused_seen ^ STILL_CUT)) or "none"))
 
 if failures:
     for m in failures:

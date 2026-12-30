@@ -1,0 +1,2769 @@
+{
+ "what": "One verdict for each of 59 program records that looked wrong, and a new record where one was",
+ "batch": "reread_20261229_wrong_page_1",
+ "handoff": {
+  "branch": "claude/wrong-page-records-s880",
+  "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+  "filed_by": "S880, 2026-12-29"
+ },
+ "public_at": 80,
+ "programs": 59,
+ "filed": 48,
+ "by_verdict": {
+  "right": 11,
+  "filed": 12,
+  "letters_mended": 10,
+  "not_in_catalog": 26
+ },
+ "verdicts": {
+  "right": "the record is the program's own, and it stays as it is",
+  "filed": "the current catalog prints the program, and the new record stands in the old one's place",
+  "letters_mended": "the record is the program's own, and the new one has the letters its PDF's font had broken",
+  "not_in_catalog": "the current catalog prints no such program: the new record holds no course, and its round says why"
+ },
+ "was": {
+  "another_program": "the record holds another program's courses",
+  "another_page": "the record names another program's page and holds no course",
+  "broken_letters": "the record is the program's own, with letters its PDF's font broke",
+  "live_row_alone": "the live record holds one long list of courses, and the repository holds no file of it",
+  "own_page": "the record holds its own page"
+ },
+ "under_80": 26,
+ "undo": "the files: git cat-file blob <before.blob> > <path>, or git rm <path> where before is null or names another file; the rows: the rollback in each receipt, kb/receipts/program_requirement_records_college_reread_<slug>_<run>.json for a re-read and kb/receipts/program_requirement_records_college_<slug>_<run>.json for a load",
+ "colleges": {
+  "coastline_community": {
+   "college": "Coastline Community College",
+   "extracted_run": "52501038755",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Coastline Community College\" -f force=52501038755",
+   "records": [
+    {
+     "control_number": "03724",
+     "title": "Supervision",
+     "award": "A.A. Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the Business (Applied) degree and held no course. The catalog's list of 176 programs has no 'Supervision' as an A.A. Degree, and no line of it prints the word. The nearest printed program is 'Management (Applied), Certificate of Achievement', which holds the record of 20356 and prints 10 of the 16 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/coastline/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/coastline/programs/",
+       "sha256": "29df9b15cefb6524",
+       "run": "52501038755"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coastline_community/records/03724.json",
+     "sha256": "f2a905611cbcba69f3298ad0b025b9fab0b21aa3968f51cdc0a1c0f2af7fa24e",
+     "before": {
+      "path": "kb/program_requirements_college/coastline_community/records/03724.json",
+      "blob": "3a0699cf8367eb820c50c8ce1ae9c2ca5a162b47",
+      "sha256": "0bbfbc2430cad1c11dd4ffd1fc356cc488e65c69b349dea3934a46146114e40c",
+      "filed_sha256": "c91058e5139135614fdf1b6aea1e5cd2a5cfaa7f3a737fec9af531ad46625c60",
+      "extracted_run": "38445051060",
+      "source_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-applied-as/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "20353",
+     "title": "Supervision",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the Business (Applied) degree and held no course. The catalog's list of 176 programs has no 'Supervision' as a Certificate of Achievement, and no line of it prints the word. The nearest printed program is 'Management (Applied), Certificate of Achievement', which holds the record of 20356 and prints 10 of the 16 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/coastline/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/coastline/programs/",
+       "sha256": "29df9b15cefb6524",
+       "run": "52501038755"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coastline_community/records/20353.json",
+     "sha256": "41effcc521f549fa4b32c2f31752b3b392a9e79f1efc518ac8acedfca17307f8",
+     "before": {
+      "path": "kb/program_requirements_college/coastline_community/records/20353.json",
+      "blob": "2f2e9976d522f393f7ec37ada584c2148e42df64",
+      "sha256": "b1a7f9b742cc9aef162a1b0cf6b8efbeb35341a12fd6b1a59d98578cd94e0565",
+      "filed_sha256": "8c0ceb4f21eb354e38a921c2aec895dcc54b8ec3cf8b668172a182bbc44f3fb3",
+      "extracted_run": "38445051060",
+      "source_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-applied-as/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "18054",
+     "title": "Physical Education and Health",
+     "award": "A.A. Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the local general education pattern and held no course. The catalog's list of 176 programs has no 'Physical Education and Health' as an A.A. Degree. It prints 'Kinesiology, Associate in Arts Degree for Transfer' and 'Health Science, Associate of Arts Degree'. The second holds the record of 41762 and prints 5 of the 20 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/coastline/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/coastline/programs/",
+       "sha256": "29df9b15cefb6524",
+       "run": "52501038755"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/coastline_community/records/18054.json",
+     "sha256": "cf3e9bbe3fd39aad6167d250b152d5e1c9ee942b18da96422aaa930aa4afce3f",
+     "before": {
+      "path": "kb/program_requirements_college/coastline_community/records/18054.json",
+      "blob": "1ad8dfde2eb04d90768c3ffb7df1d7c4aa88cdd9",
+      "sha256": "b9f48fd783fc6df804e7a4435810e1ccc744661673f7cb6385f05bf4cb1dc251",
+      "filed_sha256": "cf95d5582c4083c5f434574adce30c8af3c56771d7d21424ad92184a7faa45f5",
+      "extracted_run": "38445051060",
+      "source_url": "https://catalog.cccd.edu/coastline/general-education/associate-degree/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "east_los_angeles": {
+   "college": "East Los Angeles College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "08259",
+     "title": "Word Information Processor",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The catalog prints this program's state number, '(Academic Plan E008259D)', under the title 'Microsoft Office Specialist' (PDF pp.174-175). The record is that section.",
+     "pages": [
+      {
+       "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=174",
+       "sha256": "2a24da3f70426aa7",
+       "run": "52637563193"
+      }
+     ]
+    },
+    {
+     "control_number": "21183",
+     "title": "Supervisor - 3",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The catalog prints this program's state number, '(Academic Plan E021183D)', under the title 'Early Childhood Administrator I' (PDF p.156). The record is that section.",
+     "pages": [
+      {
+       "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=156",
+       "sha256": "2a24da3f70426aa7",
+       "run": "52637563193"
+      }
+     ]
+    },
+    {
+     "control_number": "38090",
+     "title": "Fitness Specialist Certification",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The catalog prints this program's state number, '(Academic Plan E038090D)', under the title 'Personal Trainer' (PDF p.235). The record is that section.",
+     "pages": [
+      {
+       "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=235",
+       "sha256": "2a24da3f70426aa7",
+       "run": "52637563193"
+      }
+     ]
+    },
+    {
+     "control_number": "35720",
+     "title": "Nutrition and Dietetics",
+     "award": "A.S. T Degree",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The section opens on PDF p.160, 'Associate in Science in Nutrition', '(Academic Plan E035720H)', and runs onto p.161, the page the record was read from, whose first line is the department's name.",
+     "pages": [
+      {
+       "url": "https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=160",
+       "sha256": "2a24da3f70426aa7",
+       "run": "52501160566"
+      }
+     ]
+    }
+   ]
+  },
+  "golden_west": {
+   "college": "Golden West College",
+   "extracted_run": "52634205359",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Golden West College\" -f force=52634205359",
+   "records": [
+    {
+     "control_number": "03941",
+     "title": "Police Academy",
+     "award": "A.A. Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the Criminal Justice department's course descriptions and held no course. The catalog's list of 134 programs has no 'Police Academy' as an A.A. Degree. The words print there once, in a department's name, 'Criminal Justice (Police Academy)'. The nearest printed program is 'Law Enforcement, Certificate of Achievement', which holds the record of 19384 and prints both courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/golden-west/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/golden-west/programs/",
+       "sha256": "342ec44cda043fad",
+       "run": "52634205359"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/golden_west/records/03941.json",
+     "sha256": "b2d3968a8b84cb41f2b4d69063ca4aebd454dfb132f476c4e0c2727100ed97c9",
+     "before": {
+      "path": "kb/program_requirements_college/golden_west/records/03941.json",
+      "blob": "fe92bd86ebccd613cf3fed63171c9e51d3c6f9cb",
+      "sha256": "33694dbfbe9dba95184eeccfbcac05f3b659a1d80baa3a2caf6b0bf2212fa248",
+      "filed_sha256": "20f10864fc83cae8d71454e365f60361500d04af13a5e56c1b72d535f7fc8989",
+      "extracted_run": "38748828247",
+      "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "21355",
+     "title": "Graphic Design and Production Option",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the Digital Arts department's page and held no course. The catalog's list of 134 programs has no 'Graphic Design and Production Option' as a Certificate of Achievement. It prints 'Graphic Design Foundation, Certificate of Specialization' and 'Digital Art Production, Certificate of Achievement'. The nearest printed program is 'Digital Arts, Associate in Arts Degree', which holds the record of 03923 and prints 8 of the 10 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/golden-west/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/golden-west/programs/",
+       "sha256": "342ec44cda043fad",
+       "run": "52634205359"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/golden_west/records/21355.json",
+     "sha256": "66d714d80dc655e951619c12799b0d0bdd0ee9174843c46347b13cc1efdcffa6",
+     "before": {
+      "path": "kb/program_requirements_college/golden_west/records/21355.json",
+      "blob": "c9fcf4d11c0d16ad6fff269d3952a61eb4b97d91",
+      "sha256": "3b5daa189daf47ef6b6c8f5b2bb280db9f60334c3da3d9c5a3ca77cb31f6f40e",
+      "filed_sha256": "b1408c6233cd66cb9d60e02c259eda2cfdbf8cb8817652dece394cc293c90f35",
+      "extracted_run": "39688079435",
+      "source_url": "https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "17960",
+     "title": "CSU General Education Breadth",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_program",
+     "verdict": "not_in_catalog",
+     "why": "It held the course list of the college's Local General Education pattern. The catalog's list of 134 programs has no 'CSU General Education Breadth'. Its General Education page offers Local General Education and Cal-GETC, and says that students who complete the second 'are also eligible to receive the Cal-GETC Certificate of Achievement', which is 45476 and has its own record here.",
+     "confidence": 0,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/golden-west/general-education/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/golden-west/programs/",
+       "sha256": "342ec44cda043fad",
+       "run": "52634205359"
+      },
+      {
+       "url": "https://catalog.cccd.edu/golden-west/general-education/",
+       "sha256": "b7ce9f3dfbae5996",
+       "run": "52634205359"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/golden_west/records/17960.json",
+     "sha256": "ae3cd4a87710233e24d84d1c007f0808820f7ce38a27b14a1998c6ea7f16c7a2",
+     "before": {
+      "path": "kb/program_requirements_college/golden_west/records/17960.json",
+      "blob": "f8130e68c02fb9d6766fb9c5dca4659c0ec4de49",
+      "sha256": "ed220a82a2dd94f6c16ac980b6c23a0689848a00f4cbe45eb39fbab689b9c264",
+      "filed_sha256": "ff4b997f796b3b8402a8b0c1e2ce00d76a1f057b7f344261f04b75dee7770b28",
+      "extracted_run": "46235193055",
+      "source_url": "https://catalog.cccd.edu/golden-west/general-education/associate-degree/",
+      "courses": 297,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "18419",
+     "title": "Criminal Justice: Corrections",
+     "award": "A.A. Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the Criminal Justice department's course descriptions and held no course. The catalog's list of 134 programs has no 'Criminal Justice: Corrections' as an A.A. Degree, and no program page prints the state's control number, 18419. The title's words print together on none of the 147 pages read. The nearest printed program is Administration of Justice (A.A., 18418), which prints 5 of the 8 courses the state lists for this one and holds its own record.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.cccd.edu/golden-west/programs/",
+     "pages": [
+      {
+       "url": "https://catalog.cccd.edu/golden-west/programs/",
+       "sha256": "342ec44cda043fad",
+       "run": "52634205359"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/golden_west/records/18419.json",
+     "sha256": "05a4ba3adbe51a9df00b5628b2d2b61ad0236de59caf4fe90d768c9c8d3cbf57",
+     "before": {
+      "path": "kb/program_requirements_college/golden_west/records/18419.json",
+      "blob": "d5419f2e75ed442b0d213d8924446d41d4020047",
+      "sha256": "ed5e4c5cc154208c894029308eb5c101aa53b0a744a4bb77694c1205bdf7d9b0",
+      "filed_sha256": "ffd934c28e6f73f472c75133373161e4cdd38c0e01b6a38b47cd12496265e6dd",
+      "extracted_run": "46235193055",
+      "source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "glendale_community": {
+   "college": "Glendale Community College",
+   "extracted_run": "52632666572",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Glendale Community College\" -f force=52632666572",
+   "records": [
+    {
+     "control_number": "12502",
+     "title": "Entertainment Art",
+     "award": "A.A. Degree",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of Animation, Visual Effects, and Game Design (state control number 21304), and lacked ARTH C1100 and ART 130.",
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://catalog.glendale.edu/programs/EA-AA/completion-requirements-zaZdl",
+     "pages": [
+      {
+       "url": "https://catalog.glendale.edu/programs/EA-AA/completion-requirements-zaZdl",
+       "sha256": "5b3090dfa8055409",
+       "run": "52632666572"
+      },
+      {
+       "url": "https://coursedog-pdfs-public-prod.s3.us-east-2.amazonaws.com/glendale_peoplesoft_direct/catalog/0c1d61ed-9ef8-4106-be09-7c30a7353f33-glendale_peoplesoft_direct-catalog-1795030822646.pdf",
+       "sha256": "f84c8dac6851e1e7",
+       "run": "52431504240"
+      }
+     ],
+     "courses": 13,
+     "outcomes": 2,
+     "careers": 0,
+     "path": "kb/program_requirements_college/glendale_community/records/12502.json",
+     "sha256": "fe1b143b11740af503e0164e5a4c2f0f5a2a11d0d50348416b2354b6384d3631",
+     "before": {
+      "path": "kb/program_requirements_college/glendale_community/records/12502.json",
+      "blob": "063237420f25d75a418743c3ef4b305504b9811b",
+      "sha256": "f6f1309bd9d876d49263765e40d7bdc9434ccb12d5256800ba26f5a7bc19a21d",
+      "filed_sha256": "b4be86605bc8c946c2016b8263f5b22e581e1d000f4e016e2c38709eab5c8f70",
+      "extracted_run": "41040709338",
+      "source_url": "https://www.glendale.edu/academics/catalogs/_documents/2025-2026-gcc-catalog.pdf#page=65",
+      "courses": 14,
+      "outcomes": [
+       "Create 2-D and 3-D character designs, storyboards, or animations.",
+       "Create video game play levels or assets."
+      ],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "lemoore": {
+   "college": "Lemoore College",
+   "extracted_run": "52632011143",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Lemoore College\" -f force=52632011143",
+   "records": [
+    {
+     "control_number": "43533",
+     "title": "Information Technology Specialist",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the certificate in Networking Fundamentals (state control number 35112), whose page prints seven courses and four outcomes of its own.",
+     "another_programs": [
+      "Student will be able to take the CompTIA Network+ certification exam.",
+      "Student will be able to configure networking on systems and workstations.",
+      "Student will be able to understand and setup TCP/IP networks and subnets.",
+      "computer networking career"
+     ],
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/information-technology-specialist-fall-2023",
+     "pages": [
+      {
+       "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,information-technology-specialist-fall-2023?tenant=westhillslemoore.elumenapp.com",
+       "sha256": "3657d5893654c5f9",
+       "run": "52632011143"
+      }
+     ],
+     "courses": 6,
+     "outcomes": 3,
+     "careers": 0,
+     "path": "kb/program_requirements_college/lemoore/records/43533.json",
+     "sha256": "8b3a910a7a21d3620ed863d9eaaa9f3b8370def796f1af1daa0e6e43225a7efc",
+     "before": {
+      "path": "kb/program_requirements_college/lemoore/records/43533.json",
+      "blob": "763b6350eb0e3598f3e3fa95250a4be0d881c372",
+      "sha256": "bc9be69a1367408bf2747be59dc60b3527eb9128ce66b9151b95656d57081572",
+      "filed_sha256": "b8a2fde79bda968ebd295fef4e5fecf2799982937de48a2d5404c19c11dba8ea",
+      "extracted_run": "38979392604",
+      "source_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021",
+      "courses": 7,
+      "outcomes": [
+       "Student will be able to take the CompTIA Network+ certification exam.",
+       "Student will be able to configure networking on systems and workstations.",
+       "Student will be able to understand and setup TCP/IP networks and subnets.",
+       "Student will be able to maintain physical and wireless network connections and equipment."
+      ],
+      "careers": [
+       "computer networking career"
+      ]
+     }
+    }
+   ],
+   "left": []
+  },
+  "los_angeles_southwest": {
+   "college": "Los Angeles Southwest College",
+   "extracted_run": "52629540480",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Los Angeles Southwest College\" -f force=52629540480",
+   "records": [
+    {
+     "control_number": "24277",
+     "title": "Job Training Preparation",
+     "award": null,
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named a page of course descriptions (PDF p.175) and held no course. The catalog's table of programs (PDF pp.19-21) prints each program with its state number, and has neither 'Job Training Preparation' nor the number 24277. None of the noncredit certificates on PDF pp.160-169 has the name. The one active course the state lists for it, 'BSICSKL 002CE Developing English Composition Skills', prints only among the course descriptions (PDF p.175).",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=19",
+     "pages": [
+      {
+       "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+       "sha256": "ff7e12deda15517d",
+       "run": "52629540480"
+      },
+      {
+       "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+       "sha256": "ff7e12deda15517d",
+       "run": "52430618297"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_southwest/records/24277.json",
+     "sha256": "d1b78a7b91a15324bbc35d24eca554aeffb48a250c4ba59bea1aa7add1bedade",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_southwest/records/24277.json",
+      "blob": "2546d9140bb29d35bd3cf58905ade3eb46645249",
+      "sha256": "42f7c51fa2e15aa827e6bdf0226253800e365f206c5df43816e9a86aa8a00d10",
+      "filed_sha256": "3f48bd922b17b94a034c447e55a912443ad0cb085ba1435f97b5ca23ace303a7",
+      "extracted_run": "39061735776",
+      "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=175",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "33868",
+     "title": "Workforce Preparation",
+     "award": null,
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named a page of course descriptions (PDF p.175) and held no course. The catalog's table of programs (PDF pp.19-21) prints each program with its state number, and has neither 'Workforce Preparation' nor the number 33868. None of the noncredit certificates on PDF pp.160-169 has the name. The words print once, inside a course description (PDF p.229). The one active course the state lists for it, 'BSICSKL 002CE Developing English Composition Skills', prints only among the course descriptions (PDF p.175).",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=19",
+     "pages": [
+      {
+       "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+       "sha256": "ff7e12deda15517d",
+       "run": "52629540480"
+      },
+      {
+       "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+       "sha256": "ff7e12deda15517d",
+       "run": "52430618297"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_southwest/records/33868.json",
+     "sha256": "d0dc57f91a0862a759efe115764daa6105acf59aaf88dbdcff54827006789f30",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_southwest/records/33868.json",
+      "blob": "3aa89ed38d347145c8f4e66799b91bef6d4074f5",
+      "sha256": "c4558de5277986c1077bebf09956ddcf486c419a25d3084d92081902dce4b066",
+      "filed_sha256": "cdd770050f8ad59740e466bce7ce009398fb79ca3e4f9f4ce70e1308f8548e75",
+      "extracted_run": "39061735776",
+      "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=175",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "02873",
+     "title": "Art",
+     "award": "A.A. Degree",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the next degree on the pages, Art History (state control number 08446).",
+     "another_programs": [
+      "Discuss terminology appropriate to art history and analyze works of art to explain how visual art communicates within a cultural context.",
+      "Identify major works of art from prehistory to the early modern world.",
+      "Demonstrate analytical writing comparing and contrasting artwork using both formal and conceptual theories."
+     ],
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=125",
+     "pages": [
+      {
+       "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+       "sha256": "ff7e12deda15517d",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 9,
+     "outcomes": 4,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_southwest/records/02873.json",
+     "sha256": "6f8d6eeb5cf826bfa1149161d7f1054e629eca191cdce8bf1d755f57914563e9",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_southwest/records/02873.json",
+      "blob": "6cf58cde1d2c1814cfcb3c50877b19330b3c5036",
+      "sha256": "6a6b4807249b0c27210fd27d192955f186d43dd3bc9e4a98457084f08468e236",
+      "filed_sha256": "d3b059133a6ec22746e63a0f0ee819c38caf215f35184b81c564c27d66c45830",
+      "extracted_run": "39061735776",
+      "source_url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=126",
+      "courses": 8,
+      "outcomes": [
+       "Discuss terminology appropriate to art history and analyze works of art to explain how visual art communicates within a cultural context.",
+       "Identify major works of art from prehistory to the early modern world.",
+       "Demonstrate analytical writing comparing and contrasting artwork using both formal and conceptual theories."
+      ],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "los_angeles_harbor": {
+   "college": "Los Angeles Harbor College",
+   "extracted_run": "52501160566",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Los Angeles Harbor College\" -f force=52501160566",
+   "records": [
+    {
+     "control_number": "33797",
+     "title": "CSU General Education",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the college's local general education pattern and held no course. The catalog's index of programs prints each program with its state number (PDF pp.18 and 20), and has neither 'CSU General Education' nor the number 33797. It names one general education certificate, 'California General Education Transfer Curriculum (Cal-GETC)' (PDF p.68), which is 44947. The catalog says 'New students attending College for the first time in Fall 2025 must use the Cal-GETC pattern' (PDF p.178). The college's own gap file already counts it as a pattern certificate (counted_by).",
+     "confidence": 0,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=18",
+     "pages": [
+      {
+       "url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf",
+       "sha256": "b9de9a88865b7df7",
+       "run": "52501160566"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_harbor/records/33797.json",
+     "sha256": "4458657281c4e50a4de8b061cffe06d60e263f7dc92c9b35cf67aa37a98a4ba4",
+     "before": {
+      "path": "kb/program_requirements_college/los_angeles_harbor/records/33797.json",
+      "blob": "e7e3d4c39742c2515aa01f24011e7989f72cdade",
+      "sha256": "f916c4ae81c60aba7e79217b14b24465fda819319d8d0a74db581e00ccdbf1f8",
+      "filed_sha256": "3e78a895061669b837328e01b359b7a8f4b5bb504f71a857b422eb4f921a0ca5",
+      "extracted_run": "44687664966",
+      "source_url": "https://www.lahc.edu/sites/lahc.edu/files/2026-04/LAHC%20Master%20Catalog%20File%202026%20Final%20Draft.pdf#page=173",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "los_angeles_city": {
+   "college": "Los Angeles City College",
+   "extracted_run": "52629540480",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Los Angeles City College\" -f force=52629540480",
+   "records": [
+    {
+     "control_number": "32832",
+     "title": "ART HISTORY",
+     "award": "A.A- T Degree",
+     "was": "live_row_alone",
+     "verdict": "filed",
+     "why": "The site shows a record of an earlier read with one list of 87 courses, and the repository holds none for this program.",
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "list_incomplete",
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=211",
+     "pages": [
+      {
+       "url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf",
+       "sha256": "0153666646617ccf",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 52,
+     "outcomes": 6,
+     "careers": 0,
+     "path": "kb/program_requirements_college/los_angeles_city/records/32832.json",
+     "sha256": "ffa0131fa866cdb5059892d4532414be795f8cba4d334b2a4e136eac3691e3c0",
+     "before": null
+    }
+   ],
+   "left": []
+  },
+  "moorpark": {
+   "college": "Moorpark College",
+   "extracted_run": "52501038755",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Moorpark College\" -f force=52501038755",
+   "records": [
+    {
+     "control_number": "12383",
+     "title": "Media Arts",
+     "award": "A.S. Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the Design department's page and held no course. The catalog's list of 190 programs has no 'Media Arts' as an A.S. Degree. It prints 'Media Arts, Certificate of Achievement', which is 22109 and holds its own record. The nearest printed degree is 'Design, Associate in Science', which holds the record of 46473 and prints 21 of the 22 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+     "pages": [
+      {
+       "url": "https://catalog.vcccd.edu/moorpark/programs-courses/",
+       "sha256": "6cbf8538c9f210e9",
+       "run": "52501038755"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/moorpark/records/12383.json",
+     "sha256": "0361473d80f292a7dcc8f4564edabd17f999205d81e2eb73e281ca526b96f1fb",
+     "before": {
+      "path": "kb/program_requirements_college/moorpark/records/12383.json",
+      "blob": "9199bd59934a757492a83a0249c55f2ce4723646",
+      "sha256": "3e26b24a44bc47ca6d822154a0d4ddc95ff94438b6e20bf63fe73946ae42a607",
+      "filed_sha256": "51d43ab0f5ed31e599dd8c519a93ed018ebccd31b4534cb5b989f0210b9d77e6",
+      "extracted_run": "39600815599",
+      "source_url": "https://catalog.vcccd.edu/moorpark/programs-courses/design/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "reedley": {
+   "college": "Reedley College",
+   "extracted_run": "52632666572",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Reedley College\" -f force=52632666572",
+   "records": [
+    {
+     "control_number": "20762",
+     "title": "Early Childhood Education: Teacher",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_program",
+     "verdict": "not_in_catalog",
+     "why": "It held the course list and the outcomes of the Assistant Teacher certificate, which is 30465. The Early Childhood Education section lists ten programs and names no 'Early Childhood Education: Teacher' as a Certificate of Achievement. The nearest printed program is 'Early Childhood Education, Associate in Science for Transfer Degree', which holds the record of 31663 and prints all 8 courses the state lists for this one. The entry 'Child Development, Certificate of Achievement' prints 'Child Development Administration', which no active number of the college carries, with 3 of the 8.",
+     "another_programs": [
+      "analyze, demonstrate and evaluate effective practice in working with young children.",
+      "integrate understanding of the needs, the characteristics and multiple influences on development of all children as related to high quality care and education of young children.",
+      "design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for all young children.",
+      "apply effective guidance and interaction strategies that support all children’s social learning, identity and self-confidence.",
+      "apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to the Early Care and Education profession."
+     ],
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519",
+     "pages": [
+      {
+       "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519",
+       "sha256": "df947ac0e6f82030",
+       "run": "52629540480"
+      },
+      {
+       "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3273",
+       "sha256": "fbc4b9eb4fbe9302",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/reedley/records/20762.json",
+     "sha256": "b773eb23342a1f8e338829e9e1120dc75558eb4d9fc18966958e6a1968777266",
+     "before": {
+      "path": "kb/program_requirements_college/reedley/records/20762.json",
+      "blob": "45b284e45ddfd2b1b648152758402469e111cbfb",
+      "sha256": "44b888aaaf61518a490a871f8c8b77c905986cae41915fbbec0e2fcc86851a99",
+      "filed_sha256": "1cf3af4839f459405294e4b9761b55b5406a8114eb2b02e8fa64fe4a96271736",
+      "extracted_run": "39616074283",
+      "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3269",
+      "courses": 5,
+      "outcomes": [
+       "analyze, demonstrate and evaluate effective practice in working with young children.",
+       "integrate understanding of the needs, the characteristics and multiple influences on development of all children as related to high quality care and education of young children.",
+       "design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for all young children.",
+       "apply effective guidance and interaction strategies that support all children’s social learning, identity and self-confidence.",
+       "apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to the Early Care and Education profession."
+      ],
+      "careers": [],
+      "plo_handover": {
+       "session": "S880",
+       "batch": "plo_reedley_20261227",
+       "flag": "outcomes_title_printed_differently",
+       "confidence": 65,
+       "application": "own_page",
+       "action": "add_outcomes_to_existing_record",
+       "rule": "own_page_title_renamed",
+       "why": "the page is headed Associate Teacher, a name the state lists for no certificate of the college",
+       "source": {
+        "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3269",
+        "heading": "Program Learning Outcome(s)",
+        "printed_title": "Associate Teacher",
+        "printed_award": "Certificate of Achievement",
+        "printed_control_number": null,
+        "filed_in": "kb/program_outcomes_printed/reedley.json",
+        "key": "3269"
+       },
+       "before": {
+        "outcomes": []
+       },
+       "added": [
+        {
+         "seq": 1,
+         "text": "analyze, demonstrate and evaluate effective practice in working with young children.",
+         "lines": [
+          2
+         ]
+        },
+        {
+         "seq": 2,
+         "text": "integrate understanding of the needs, the characteristics and multiple influences on development of all children as related to high quality care and education of young children.",
+         "lines": [
+          3
+         ]
+        },
+        {
+         "seq": 3,
+         "text": "design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for all young children.",
+         "lines": [
+          4
+         ]
+        },
+        {
+         "seq": 4,
+         "text": "apply effective guidance and interaction strategies that support all children’s social learning, identity and self-confidence.",
+         "lines": [
+          5
+         ]
+        },
+        {
+         "seq": 5,
+         "text": "apply ethical standards and professional behaviors that demonstrate understanding and knowledge, deepening the commitment to the Early Care and Education profession.",
+         "lines": [
+          6
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "control_number": "01757",
+     "title": "Animal Science",
+     "award": "A.S. Degree",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the first entry of the section, Agriculture Animal Science, Associate in Science for Transfer (state control number 33596).",
+     "another_programs": [
+      "Maintain an up-to-date comprehensive career portfolio to include a personal resume, cover letter, application, skills inventory, employment history, and copies of employment application and interview correspondence (thank you letters, etc.).",
+      "Apply ethical animal husbandry practices and industry-accepted quality assurance measures to the responsible production, processing, and marketing of livestock and animal products."
+     ],
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507",
+     "pages": [
+      {
+       "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507",
+       "sha256": "47fdcf4bb73e990f",
+       "run": "52629540480"
+      },
+      {
+       "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3697",
+       "sha256": "018670eb87beb41d",
+       "run": "52632666572"
+      }
+     ],
+     "courses": 22,
+     "outcomes": 9,
+     "careers": 0,
+     "path": "kb/program_requirements_college/reedley/records/01757.json",
+     "sha256": "5ef2c449c763c9d682d1e3bab86b1578921be2cb1ca20158804d7bfe1ecdcd3e",
+     "before": {
+      "path": "kb/program_requirements_college/reedley/records/01757.json",
+      "blob": "f2c0215b1d4a6181f09ffdf0da195345e299abf4",
+      "sha256": "feddb6ca2592cf8dd10a56f472a560983ebeb2099f7982263876228eca89017e",
+      "filed_sha256": "1a4f9b6dd306e66ff1168c1546c23fcd563485a23f2fdbaf2ae7f753cdfcfa15",
+      "extracted_run": "39616074283",
+      "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3216",
+      "courses": 21,
+      "outcomes": [
+       "Identify the skills, education, and work experiences needed to pursue his/her chosen career path.",
+       "Maintain an up-to-date comprehensive career portfolio to include a personal resume, cover letter, application, skills inventory, employment history, and copies of employment application and interview correspondence (thank you letters, etc.).",
+       "Apply effective oral and written communication skills to the work environment.",
+       "Exhibit a high level of work ethic and good time management skills.",
+       "Work in group settings to accomplish team goals.",
+       "Apply commonly used computer programs to the workplace.",
+       "Utilize equipment and technology commonly utilized in the livestock industry and related fields.",
+       "Apply ethical animal husbandry practices and industry-accepted quality assurance measures to the responsible production, processing, and marketing of livestock and animal products.",
+       "Demonstrate basic animal management skills in regard to behavior, parturition, identification, nutrition, reproduction and health for common livestock species.",
+       "Evaluate animal conformation and performance data in accordance with industry standards and make selection decisions, based on given scenarios, for various livestock species."
+      ],
+      "careers": [],
+      "plo_handover": {
+       "session": "S880",
+       "batch": "plo_reedley_20261227",
+       "flag": "outcomes_printed_under_another_award",
+       "confidence": 60,
+       "application": "own_page",
+       "action": "add_outcomes_to_existing_record",
+       "rule": "own_page_other_award",
+       "why": "the page is the transfer degree's, Agriculture Animal Science, which the state lists apart (33596)",
+       "source": {
+        "address": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3216",
+        "heading": "Program Learning Outcome(s)",
+        "printed_title": "Agriculture Animal Science",
+        "printed_award": "Associate in Science for Transfer",
+        "printed_control_number": null,
+        "filed_in": "kb/program_outcomes_printed/reedley.json",
+        "key": "3216"
+       },
+       "before": {
+        "outcomes": []
+       },
+       "added": [
+        {
+         "seq": 1,
+         "text": "Identify the skills, education, and work experiences needed to pursue his/her chosen career path.",
+         "lines": [
+          2
+         ]
+        },
+        {
+         "seq": 2,
+         "text": "Maintain an up-to-date comprehensive career portfolio to include a personal resume, cover letter, application, skills inventory, employment history, and copies of employment application and interview correspondence (thank you letters, etc.).",
+         "lines": [
+          3
+         ]
+        },
+        {
+         "seq": 3,
+         "text": "Apply effective oral and written communication skills to the work environment.",
+         "lines": [
+          4
+         ]
+        },
+        {
+         "seq": 4,
+         "text": "Exhibit a high level of work ethic and good time management skills.",
+         "lines": [
+          5
+         ]
+        },
+        {
+         "seq": 5,
+         "text": "Work in group settings to accomplish team goals.",
+         "lines": [
+          6
+         ]
+        },
+        {
+         "seq": 6,
+         "text": "Apply commonly used computer programs to the workplace.",
+         "lines": [
+          7
+         ]
+        },
+        {
+         "seq": 7,
+         "text": "Utilize equipment and technology commonly utilized in the livestock industry and related fields.",
+         "lines": [
+          8
+         ]
+        },
+        {
+         "seq": 8,
+         "text": "Apply ethical animal husbandry practices and industry-accepted quality assurance measures to the responsible production, processing, and marketing of livestock and animal products.",
+         "lines": [
+          9
+         ]
+        },
+        {
+         "seq": 9,
+         "text": "Demonstrate basic animal management skills in regard to behavior, parturition, identification, nutrition, reproduction and health for common livestock species.",
+         "lines": [
+          10
+         ]
+        },
+        {
+         "seq": 10,
+         "text": "Evaluate animal conformation and performance data in accordance with industry standards and make selection decisions, based on given scenarios, for various livestock species.",
+         "lines": [
+          11
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "left": [
+    {
+     "control_number": "36490",
+     "title": "Enology",
+     "award": "A.S. Degree",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The record's page is the program's own entry: 'Enology', 'Associate in Science Degree', 'R.1077.AS'. It prints the 19 courses the record holds.",
+     "pages": [
+      {
+       "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3411",
+       "sha256": "6d6d6b0ac163fae4",
+       "run": "52629540480"
+      }
+     ]
+    },
+    {
+     "control_number": "01771",
+     "title": "Aviation Maintenance Technology",
+     "award": "A.S. Degree",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The record's page is the program's own entry, 'Aviation Maintenance Technology, Associate in Science Degree', 'R.8011.AS'. It prints the eight courses the record holds.",
+     "pages": [
+      {
+       "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3510/3229",
+       "sha256": "423f1619832ab8c6",
+       "run": "52629540480"
+      }
+     ]
+    }
+   ]
+  },
+  "sacramento_city": {
+   "college": "Sacramento City College",
+   "extracted_run": "52553591264",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Sacramento City College\" -f force=52553591264",
+   "records": [
+    {
+     "control_number": "42373",
+     "title": "Intersegmental GE Transfer Curriculum (IGETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the pages of the local degree's general education pattern and held no course. The catalog's list of degrees and certificates (PDF pp.100-106) has no 'Intersegmental GE Transfer Curriculum (IGETC)': under General Education - Transfer it names one certificate, 'California General Education Transfer Curriculum (Cal-GETC)', which is 45204 and has its own record here. The catalog keeps IGETC for students with earlier catalog rights (PDF pp.88, 90 and 96), and says of the rest that 'Cal-GETC will be the only lower-division general education pathway for students with catalog rights of 2025-2026 and later' (PDF p.94). The college's own gap file already counts it as a pattern certificate (counted_by).",
+     "confidence": 0,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=103",
+     "pages": [
+      {
+       "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+       "sha256": "1a63c8e50d79b507",
+       "run": "52553591264"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/sacramento_city/records/42373.json",
+     "sha256": "bfa8078a361b3f73be14648571c9946a16f8adccd2aed605c388f185d6d88a73",
+     "before": {
+      "path": "kb/program_requirements_college/sacramento_city/records/42373.json",
+      "blob": "68b9a7a7fd26fcb0afbe125c34127884a06c458c",
+      "sha256": "439b1e7851adc02c521cf6b1e769e1e787b9bc60d1beff1d5b404619259012d5",
+      "filed_sha256": "7748bd86be703f283b198ef75440db4105fd7fbe8da78ae15fe97099954a07dd",
+      "extracted_run": "39047070975",
+      "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=81",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "23028",
+     "title": "Commercial Music, Music Business Management Emphasis",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the A.A. of the same title (state control number 10646) on page 537, which prints the same courses.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=544",
+     "pages": [
+      {
+       "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+       "sha256": "1a63c8e50d79b507",
+       "run": "52553591264"
+      }
+     ],
+     "courses": 19,
+     "outcomes": 6,
+     "careers": 14,
+     "path": "kb/program_requirements_college/sacramento_city/records/23028.json",
+     "sha256": "be1f132f4b964749ad0b88bb41fd6b2237a56ca30477091299e4def38ad07805",
+     "before": {
+      "path": "kb/program_requirements_college/sacramento_city/records/23028.json",
+      "blob": "9f5e9f9ab63f43c56f97d527bf9aaa5b1f66f0c8",
+      "sha256": "f1b7d5e78e9be2a5811761f97f3bd696c5873554fb1064022bd922e14a5a56fc",
+      "filed_sha256": "00e513730db680a32dd653b9e0ece2d806f88060807f4ac3e95b1346ac5a301d",
+      "extracted_run": "45771862247",
+      "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=537",
+      "courses": 19,
+      "outcomes": [
+       "understand the structure and recent history of the U.S. music industry.",
+       "demonstrate an understanding of key music industry concepts including copyright, music publishing, ownership and licensing of works, First Use, Fair Use, and Public Domain.",
+       "demonstrate knowledge of legal, accounting, and managerial practices including recording artist agreements, recoupment, royalties, advances, licensing, artist management, and representation.",
+       "enumerate, explain, and objectively evaluate methods of music promotion including publicity, distribution, touring, downloads, licensing, and \"do-it-yourself\" techniques.",
+       "create outlines, schedules, budgets, and promotional materials used in music management, marketing, and business relations.",
+       "analyze and interpret the effects of technology on legal, artistic, and financial aspects of the music industry."
+      ],
+      "careers": [
+       "artist management",
+       "music publishing",
+       "talent agencies",
+       "concert promotion",
+       "music distribution and retail",
+       "Artist management and representation",
+       "independent recording labels",
+       "music publishing and licensing",
+       "music legal services",
+       "music publicity and public relations",
+       "music retail and distribution",
+       "self-management",
+       "artist-owned recording labels",
+       "\"do-it-yourself\" music pursuits"
+      ]
+     }
+    },
+    {
+     "control_number": "23029",
+     "title": "Commercial Music, Performance Emphasis",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the A.A. of the same title (state control number 07350) on page 538, and left out MUFHL 309 and MUFHL 320.",
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=544",
+     "pages": [
+      {
+       "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+       "sha256": "1a63c8e50d79b507",
+       "run": "52553591264"
+      }
+     ],
+     "courses": 36,
+     "outcomes": 6,
+     "careers": 1,
+     "path": "kb/program_requirements_college/sacramento_city/records/23029.json",
+     "sha256": "19474cbf5528035c26992a83f76717c31a4d4cdc949476ee5953070672e413cb",
+     "before": {
+      "path": "kb/program_requirements_college/sacramento_city/records/23029.json",
+      "blob": "273031a185942c0ec4cd7aa945756d58381defbc",
+      "sha256": "df13561a4ad55af2283b87c15cdba168415bc573fa814822f824483c52a12c8c",
+      "filed_sha256": "80450207c461005a6c85466e7cf60bc1fa55eea4b215fa4f037ebc1084873313",
+      "extracted_run": "39047070975",
+      "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=538",
+      "courses": 34,
+      "outcomes": [
+       "demonstrate performance ability on a chosen instrument(s).",
+       "demonstrate knowledge of contemporary musical styles.",
+       "demonstrate basic knowledge of the audio recording process.",
+       "participate in an audio recording session as a performer.",
+       "demonstrate basic improvisational techniques.",
+       "design and implement a practice routine for maintaining and improving performance skills."
+      ],
+      "careers": [
+       "performer"
+      ]
+     }
+    },
+    {
+     "control_number": "40117",
+     "title": "iOS App Developer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the Web Developer certificate (PDF p.277) and held no course. The catalog's list of degrees and certificates (PDF pp.100-106) has no 'iOS App Developer', and no line of its 700 pages prints iOS. The nearest printed program is 'User Interface and Web Design', which holds the record of 35724 and prints 5 of the 15 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=102",
+     "pages": [
+      {
+       "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+       "sha256": "1a63c8e50d79b507",
+       "run": "52553591264"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/sacramento_city/records/40117.json",
+     "sha256": "d13a5cee371c7516dd4ab6edda2dc89544166174eb341b0b2473b0252e03ce0a",
+     "before": {
+      "path": "kb/program_requirements_college/sacramento_city/records/40117.json",
+      "blob": "b46286702085b95b49d6d68215c3c0a73fb577b3",
+      "sha256": "c69744b755fe7fcc65a81dec0ee62147463bd8edcf6cd937630a3d9a551549de",
+      "filed_sha256": "8f6f7c46574cf9856eb2f305fbb1e76c507bf695a1f760aaf2922b549de3e133",
+      "extracted_run": "39047070975",
+      "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=277",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "04688",
+     "title": "Nursing, Registered",
+     "award": "A.S. Degree",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The earlier read opened at page 563 and lacked the list's first two rows, on page 562; one outcome was filed with the apostrophe of patient's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=562",
+     "pages": [
+      {
+       "url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf",
+       "sha256": "1a63c8e50d79b507",
+       "run": "52553591264"
+      }
+     ],
+     "courses": 23,
+     "outcomes": 10,
+     "careers": 2,
+     "path": "kb/program_requirements_college/sacramento_city/records/04688.json",
+     "sha256": "307379e294ccc332a97e9ca38c79f859cd982265bec1fd5edd9cf10f0acd5438",
+     "before": {
+      "path": "kb/program_requirements_college/sacramento_city/records/04688.json",
+      "blob": "b0d652511926339a03c760b9a062864284460380",
+      "sha256": "a903fa2e4df7feb6ddee1f34567e8d2686269adafb8cf7119995f831b684a41f",
+      "filed_sha256": "62ada3bcfe3411a9b40a1fa1b9e6561546936683ceb61e21865ba8707d91ba02",
+      "extracted_run": "45353709365",
+      "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=563",
+      "courses": 13,
+      "outcomes": [
+       "integrate the nursing process with critical reasoning skills, in direct and indirect nursing care to meet the patientâ€™s developmental and basic human needs.",
+       "revise individualized nursing interventions to safely provide care to assist adult and older adult patients in need of preventative, restorative, or rehabilitative patient centered care.",
+       "incorporate evidence-based practice, patient care standards, informatics, and critical thinking skills to enhance safety, quality improvement, and effectiveness of nursing care.",
+       "generate therapeutic, respectful, and caring communication with patients and families, while promoting collegiality with peers and colleagues.",
+       "formulate accurate and timely documentation and reporting of patient assessments, interventions, progress, and outcomes of care in the written and electronic medical record.",
+       "design patient-centered teaching plans and assist patients and their families in developing self-advocacy skills necessary to maintain optimum levels of functioning and health.",
+       "manage the nursing care for a group of patients, utilizing leadership skills, collaboration, teamwork, resource utilization, and supervision of team members consistent with their scope of practice.",
+       "prioritize patient care needs, using critical thinking and time management skills, to organize and provide safe nursing care in a responsible and accountable manner.",
+       "integrate ethical principles, legal boundaries, and cultural competency in all areas of nursing practice.",
+       "assess learning needs through reflective thinking and use resources to engage in continuous improvement in skills and knowledge."
+      ],
+      "careers": [
+       "entry-level staff nurse",
+       "Registered Nurses"
+      ]
+     }
+    }
+   ],
+   "left": []
+  },
+  "san_diego_city": {
+   "college": "San Diego City College",
+   "extracted_run": "52501038755",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"San Diego City College\" -f force=52501038755",
+   "records": [
+    {
+     "control_number": "22333",
+     "title": "Communications Technician Apprenticeship",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the Electronics certificate and held no course. The catalog's list of 229 programs has no 'Communications Technician Apprenticeship' as a Certificate of Achievement. It prints six apprenticeships, each as a degree and a certificate, and none is for communications. The nearest printed program is 'Electronic Communication Systems - Certificate of Achievement: City', which holds the record of 22329 and prints 12 of the 16 courses the state lists for this one.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945",
+     "pages": [
+      {
+       "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945",
+       "sha256": "ccc2d8ccd026e16f",
+       "run": "52501038755"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/san_diego_city/records/22333.json",
+     "sha256": "631dc350e4112e6887501330f06aa6f1e9efcbc1d2ecac06205ed68f2d9a094c",
+     "before": {
+      "path": "kb/program_requirements_college/san_diego_city/records/22333.json",
+      "blob": "00f7cfc191bb77ed0e043c066bad7f8682d3f341",
+      "sha256": "ccf18ba663de4713575106240a12433ff44a5f5e47891762c2bf4b0a7f1089c6",
+      "filed_sha256": "c6842a0f9b8f54a067fd90ffd5e4c1a0240adb1f3fba73bb33f3787f8dd94ea1",
+      "extracted_run": "38252422845",
+      "source_url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15651",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "san_diego_mesa": {
+   "college": "San Diego Mesa College",
+   "extracted_run": "52506163109",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"San Diego Mesa College\" -f force=52506163109",
+   "records": [
+    {
+     "control_number": "31695",
+     "title": "Mathematics",
+     "award": "A.S. T Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the Biological Science degree of Liberal Arts and Sciences and held no course. The catalog's list of 200 programs prints one mathematics degree for transfer, 'Mathematics 2.0- Associate in Science for Transfer Degree: Mesa', and no 'Mathematics' as an A.S.-T Degree under the earlier name. That degree is 46664, a program of its own with no record here yet: its page prints the nine courses the state lists for 46664, which are nine of the 15 it lists for this one. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+     "pages": [
+      {
+       "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+       "sha256": "a27223e765d08de8",
+       "run": "52506163109"
+      },
+      {
+       "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs/math2-adt/22339",
+       "sha256": "a16f3f89eee79241",
+       "run": "52506163109"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/san_diego_mesa/records/31695.json",
+     "sha256": "b107621d1881d58451a77f0766dfb463d2f7e760615a965bf2815cdc74c61653",
+     "before": {
+      "path": "kb/program_requirements_college/san_diego_mesa/records/31695.json",
+      "blob": "a1b73e325e22421f23b38cc31e5df15ac498884e",
+      "sha256": "33a9660bb7171ef9da81b357fc6150fa23449f33219fabfd865bc92a02d87c97",
+      "filed_sha256": "4421bd630c2b326b3e9af8b5981eeed76e8ec09a36d97ea97808f14e54d77965",
+      "extracted_run": "38282023973",
+      "source_url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17659",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "18270",
+     "title": "Liberal Arts & Sciences: Math & Pre-Engineering-Engineering",
+     "award": "A.A. Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the Chemistry degree of Liberal Arts and Sciences and held no course. The catalog's list of 200 programs has no 'Liberal Arts & Sciences: Math & Pre-Engineering-Engineering'. It prints 'Liberal Arts and Sciences: Mathematics, Pre-Engineering and Computer Science - Associate of Arts: Mesa', which is 45553, prints all 20 courses the state lists for this one and holds its own record. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+     "pages": [
+      {
+       "url": "https://sdccd.curriqunet.com/catalog/alias/mesa26-27/iq/17540/programs",
+       "sha256": "a27223e765d08de8",
+       "run": "52503494938"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/san_diego_mesa/records/18270.json",
+     "sha256": "556b9abb0cb3a91ed3fa0109e311a92fb40645225c01a5bff019515688fe2fb6",
+     "before": {
+      "path": "kb/program_requirements_college/san_diego_mesa/records/18270.json",
+      "blob": "385f56bc4a6cc77f8c7af95d1917365f53d473d6",
+      "sha256": "57179f7aa81e8ed26dbada098b800552c284f62aa24bbef0c0260394795a25ef",
+      "filed_sha256": "81699d3de8c5d9c07be6753e17f57d1052ff4be94769b3320f9362e9c9af860a",
+      "extracted_run": "38282023973",
+      "source_url": "https://sdccd.curriqunet.com/catalog/iq/17540/programs/17660",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "taft": {
+   "college": "Taft College",
+   "extracted_run": "52632666572",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Taft College\" -f force=52632666572",
+   "records": [
+    {
+     "control_number": "38662",
+     "title": "Intersegmental GE Transfer Curriculum",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the associate degree's general education philosophy and held no course. The catalog's list of 52 degrees and certificates has no 'Intersegmental GE Transfer Curriculum'. It names one general education certificate, 'California General Education Transfer Curriculum (Cal-GETC)', which is 45358 and has its own record here. The college's own gap file already names that successor and counts it (counted_by).",
+     "confidence": 0,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "pages": [
+      {
+       "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+       "sha256": "d8f45a92ae310906",
+       "run": "52632011143"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/taft/records/38662.json",
+     "sha256": "cec3ceed87b2557ce242f97f6916dcf7eeb314590bda93ef409d86d2e5da3a89",
+     "before": {
+      "path": "kb/program_requirements_college/taft/records/38662.json",
+      "blob": "96576dbc4ea393f17e1e3fc2290d41c07f1e6cf4",
+      "sha256": "575602b68c93796c5df00a9d29bca0d0a4a0ad0ada2442f21af4eca4a4c81e81",
+      "filed_sha256": "9f75e5666b644bec504cc8463534783352c6d21c3f94adbba4809c23fdb14dd6",
+      "extracted_run": "39100858309",
+      "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/requirements-for-degrees-and-certificates/associate-degree-and-general-education-philosophy",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "46515",
+     "title": "Associate of Science in Modern Policing",
+     "award": "A.S. Degree",
+     "was": "another_program",
+     "verdict": "not_in_catalog",
+     "why": "It held the course list of the Criminal Justice Administration degree. The catalog's list of 52 degrees and certificates has no 'Associate of Science in Modern Policing'. The nearest printed degree is 'Criminal Justice Administration', which no active number of the college carries; it prints 9 of the 14 courses the state lists for this one, and nine more. The catalog's front page names a '2026-2027 Catalog Addendum' and gives no address for it, so the addendum was not read and a later read has to verify this.",
+     "confidence": 15,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+     "pages": [
+      {
+       "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates",
+       "sha256": "d8f45a92ae310906",
+       "run": "52632666572"
+      },
+      {
+       "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog",
+       "sha256": "9f4f53b7e7268cc5",
+       "run": "52632666572"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/taft/records/46515.json",
+     "sha256": "6b7068091ad6b068e70e737ddd1d3148e36471fa6a3c31e22bd0eaceaa3082df",
+     "before": {
+      "path": "kb/program_requirements_college/taft/records/46515.json",
+      "blob": "f39994683315241bdc169b1aecb8792a3e149f98",
+      "sha256": "71d45b037e4c9599972026416c89e980bc7d2e3755d9a52cdf627a949ca80a63",
+      "filed_sha256": "8ad725275bf9ebb244790fac0ebe8ff37fb2ca25c352e6928005441baab98ddd",
+      "extracted_run": "39100858309",
+      "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/criminal-justice-administration/criminal-justice-administration-associate-in-science",
+      "courses": 22,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "victor_valley": {
+   "college": "Victor Valley College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "33025",
+     "title": "Geography",
+     "award": "A.A- T Degree",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The record is the catalog's own Geography page, which prints no course for it. The catalog's Teach Out page names 'Geography, AA-T' with 'State Control Number: 33025' among the programs deactivated in the last six academic years.",
+     "pages": [
+      {
+       "url": "https://catalog.vvc.edu/degrees-certificates/geography/",
+       "sha256": "0b833ab6ec15840c",
+       "run": "52505208946"
+      },
+      {
+       "url": "https://catalog.vvc.edu/degrees-certificates/teach-out/",
+       "sha256": "47023a583d4eda90",
+       "run": "52505208946"
+      }
+     ]
+    }
+   ]
+  },
+  "el_camino": {
+   "college": "El Camino College",
+   "extracted_run": "52501160566",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"El Camino College\" -f force=52501160566",
+   "records": [
+    {
+     "control_number": "02483",
+     "title": "Business Administration",
+     "award": "A.S. Degree",
+     "was": "another_program",
+     "verdict": "not_in_catalog",
+     "why": "It held the course list of the Business Office Administration degree, which is 02489. The catalog's list of 264 programs has no 'Business Administration' as an A.S. Degree. It prints that name once, 'Business Administration 2.0, AS-T', which is 42541 and holds its own record. The state lists no course for this one to compare.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+     "pages": [
+      {
+       "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+       "sha256": "9942f6d9cc0138a7",
+       "run": "52501160566"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/el_camino/records/02483.json",
+     "sha256": "0e5eb09a81d89e6620c8f52a134fc877a173b2e3c4018ce2a031e00a88b433d4",
+     "before": {
+      "path": "kb/program_requirements_college/el_camino/records/02483.json",
+      "blob": "dc92130b1e2797a438bb272344a00f49d6c08c41",
+      "sha256": "6769aaab29e9eccc4bff6bcee331437f523187af7d3ca3f794a72896a18fd0c0",
+      "filed_sha256": "200f0ffbbe5847e99065ca2ceee6b42077ecb1ec4c67a7bf6646ff1bd888dfe4",
+      "extracted_run": "20261216",
+      "source_url": "http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=154",
+      "courses": 13,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": [
+    {
+     "control_number": "15492",
+     "title": "Retail Management (WAFC)",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The catalog's list of programs links 'Retail Management Certificate of Achievement' to the page the record was read from (poid=3550).",
+     "pages": [
+      {
+       "url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+       "sha256": "9942f6d9cc0138a7",
+       "run": "52506290641"
+      }
+     ]
+    }
+   ]
+  },
+  "mt_san_jacinto": {
+   "college": "Mt. San Jacinto College",
+   "extracted_run": "52553219799",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Mt. San Jacinto College\" -f force=52553219799",
+   "records": [
+    {
+     "control_number": "08688",
+     "title": "Alcohol & Drug Studies",
+     "award": "A.S. Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the college's General Education Option A and held no course. The catalog's list of 130 degrees and certificates names no 'Alcohol & Drug Studies' as an A.S. Degree, and no line of the 35 pages read prints the word alcohol. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+     "pages": [
+      {
+       "url": "https://catalog.msjc.edu/degrees-certificates-curricula/awards/",
+       "sha256": "0fd2cd78b1055f5e",
+       "run": "52553219799"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/mt_san_jacinto/records/08688.json",
+     "sha256": "30587691f0773c7baaae4b45e91336231237a24be8a4dc060b5c1a8c76b4c2f6",
+     "before": {
+      "path": "kb/program_requirements_college/mt_san_jacinto/records/08688.json",
+      "blob": "9c560c3d610c928d10f8a2f0e50caf0f2e4e48b7",
+      "sha256": "c08bea90ec2e0586f1a64022cc0be42a3967566289ac6e467b09d8d4fefeec31",
+      "filed_sha256": "83ef8bcb1a5c44b140a857230c83f4cf48e43ab7360bfe0842d3c70445acf67e",
+      "extracted_run": "39779328144",
+      "source_url": "https://catalog.msjc.edu/degrees-certificates-curricula/general-education-option-a/",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "sierra": {
+   "college": "Sierra College",
+   "extracted_run": "52553591264",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Sierra College\" -f force=52553591264",
+   "records": [
+    {
+     "control_number": "37742",
+     "title": "Retail Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_program",
+     "verdict": "not_in_catalog",
+     "why": "It held the course list and the outcomes of the Management certificate, which is 21524. The catalog's list of 205 programs still names 'Retail Management: Certificate of Achievement', and no page prints its requirements. The Business page prints a section for each of six Certificates of Achievement, and 'Retail Management' is not among them. The same list is the only place in the catalog's 468 pages that prints the certificate (PDF pp.279 and 304). All eight courses the state lists for it are inactive.",
+     "another_programs": [
+      "Communicate effectively in written and oral forms.",
+      "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+      "Identify and apply ethical principles and responsible citizenship behavior.",
+      "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
+     ],
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.sierracollege.edu/degrees-certificates/",
+     "pages": [
+      {
+       "url": "https://catalog.sierracollege.edu/degrees-certificates/",
+       "sha256": "2400af2609ace0e2",
+       "run": "52553591264"
+      },
+      {
+       "url": "https://catalog.sierracollege.edu/departments/business/",
+       "sha256": "6494035f0717644d",
+       "run": "52553591264"
+      },
+      {
+       "url": "https://catalog.sierracollege.edu/pdf/2026-2027.pdf",
+       "sha256": "3d7b9e819fdd5598",
+       "run": "52553591264"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/sierra/records/37742.json",
+     "sha256": "90f8ec5228dccae55478247f1972e58425235174b2e65d90b15cdba575d4a3f2",
+     "before": {
+      "path": "kb/program_requirements_college/sierra/records/37742.json",
+      "blob": "7d57c437f7201e5836bbf67afb4b8a8439ad8a9d",
+      "sha256": "714b871cac566a5b8ae4c8c83bf9f4d1b1d435500e8c8cc092934baa89ff285d",
+      "filed_sha256": "28166d60b2092792b390150dc645f2747a7535e0ba0b616b1df12fc0245b12ee",
+      "extracted_run": "20261216",
+      "source_url": "https://catalog.sierracollege.edu/departments/business/#degreescertificatestextcontainer",
+      "courses": 15,
+      "outcomes": [
+       "Communicate effectively in written and oral forms.",
+       "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+       "Identify and apply ethical principles and responsible citizenship behavior.",
+       "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
+      ],
+      "careers": [],
+      "plo_handover": {
+       "session": "S880",
+       "batch": "plo_sierra_20261227",
+       "flag": "outcomes_set_by_the_department",
+       "confidence": 50,
+       "application": "department_set",
+       "action": "add_outcomes_to_existing_record",
+       "rule": "department_set",
+       "why": "the college puts it in the department Business",
+       "source": {
+        "address": "https://catalog.sierracollege.edu/departments/business/",
+        "heading": "Program Student Learning Outcomes (PSLOs)",
+        "printed_title": "Business",
+        "printed_award": null,
+        "printed_control_number": null,
+        "filed_in": "kb/program_outcomes_printed/sierra.json",
+        "key": "business"
+       },
+       "before": {
+        "outcomes": []
+       },
+       "added": [
+        {
+         "seq": 1,
+         "text": "Communicate effectively in written and oral forms.",
+         "lines": [
+          2
+         ]
+        },
+        {
+         "seq": 2,
+         "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
+         "lines": [
+          3
+         ]
+        },
+        {
+         "seq": 3,
+         "text": "Identify and apply ethical principles and responsible citizenship behavior.",
+         "lines": [
+          4
+         ]
+        },
+        {
+         "seq": 4,
+         "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
+         "lines": [
+          5
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "left": []
+  },
+  "san_joaquin_delta": {
+   "college": "San Joaquin Delta College",
+   "extracted_run": "52629540480",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"San Joaquin Delta College\" -f force=52629540480",
+   "records": [
+    {
+     "control_number": "22252",
+     "title": "Diesel Equipment Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of Diesel Automotive Equipment Technician (state control number 05602, 54.5 units), which adds 12 units of automotive electives.",
+     "another_programs": [
+      "Demonstrate the necessary skills to receive state and national certification in two areas: Bureau of Automotive Repair by the state of California (BAR) and Air Conditioning Certification by Society of Automotive Engineers (SAE)."
+     ],
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3325&print",
+     "pages": [
+      {
+       "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3325&print",
+       "sha256": "dd70d87cb00ef520",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 13,
+     "outcomes": 1,
+     "careers": 5,
+     "path": "kb/program_requirements_college/san_joaquin_delta/records/22252.json",
+     "sha256": "63562d1e15660e5c856a219a561b29fa9407a1446b758df5c3f84212264119b4",
+     "before": {
+      "path": "kb/program_requirements_college/san_joaquin_delta/records/22252.json",
+      "blob": "d2886c6dfc64da162ee43200f130e8f2594b2544",
+      "sha256": "2357850ec7fc9ed8ddc6f05c4a5bdbe917e36b5a0b199c6a3b53d80ae85e1b01",
+      "filed_sha256": "19fd911aa130da1f919cb71615e07b0afb1b25d720ae727776ed4c939e313658",
+      "extracted_run": "39217405432",
+      "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3324&print",
+      "courses": 17,
+      "outcomes": [
+       "Demonstrate the necessary skills to receive state and national certification in two areas: Bureau of Automotive Repair by the state of California (BAR) and Air Conditioning Certification by Society of Automotive Engineers (SAE)."
+      ],
+      "careers": [
+       "technician for truck dealerships/repair shops",
+       "technician for truck fleet shops",
+       "technician for agricultural dealerships/repair shops",
+       "technician for industrial engine dealers",
+       "technician for marine engine repair facilities"
+      ]
+     }
+    }
+   ],
+   "left": []
+  },
+  "college_of_marin": {
+   "college": "College of Marin",
+   "extracted_run": "52629540480",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"College of Marin\" -f force=52629540480",
+   "records": [
+    {
+     "control_number": "40777",
+     "title": "Graphic Design",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the certificate in Multimedia Studies, Graphic Design Option (state control number 21945, 24.5 units), whose page prints both codes of each course.",
+     "another_programs": [
+      "Develop and update traditional and digital graphic design knowledge and skills.",
+      "Demonstrate understanding of graphic design terminology and comprehension during discussions, presentations, and critiques.",
+      "Written communication of concepts with visual examples as necessitated (e.g. photographs, sketches, and/or storyboards) applied in all graphic design assignments.",
+      "Demonstrated research, analysis, and development applied to solve visual and/or technical problems and to communicate ideas in all assignments.",
+      "Submit accurate, finished assignments and projects that are of suitable for inclusion within a personal portfolio of graphic design work.",
+      "entry level occupations in the Multimedia Industry"
+     ],
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit",
+     "pages": [
+      {
+       "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit",
+       "sha256": "3961f837f79edb6a",
+       "run": "52629540480"
+      },
+      {
+       "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit?tenant=marin.elumenapp.com",
+       "sha256": "2bf8dae8ab7f1b86",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 6,
+     "outcomes": 5,
+     "careers": 0,
+     "path": "kb/program_requirements_college/college_of_marin/records/40777.json",
+     "sha256": "e7da7ce1002e9e0265858da354b134ff4507ef5a445fb0820fa3f3c15ea0eee4",
+     "before": {
+      "path": "kb/program_requirements_college/college_of_marin/records/40777.json",
+      "blob": "6e15d1e4998320a70d7a9c9f5c89337816abd574",
+      "sha256": "9714c7134dc86873daf4efba8fabb7dd3ee385bd955872b03f94277789bd9d99",
+      "filed_sha256": "f7b96728cb6c9bd59d94cded1934aeadbb3a851c93f5114698514d4aa90f880c",
+      "extracted_run": "38984695817",
+      "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-multimedia-studies-graphic-design-fall-2020-credit-noncredit",
+      "courses": 15,
+      "outcomes": [
+       "Develop and update traditional and digital graphic design knowledge and skills.",
+       "Demonstrate understanding of graphic design terminology and comprehension during discussions, presentations, and critiques.",
+       "Written communication of concepts with visual examples as necessitated (e.g. photographs, sketches, and/or storyboards) applied in all graphic design assignments.",
+       "Demonstrated research, analysis, and development applied to solve visual and/or technical problems and to communicate ideas in all assignments.",
+       "Submit accurate, finished assignments and projects that are of suitable for inclusion within a personal portfolio of graphic design work."
+      ],
+      "careers": [
+       "entry level occupations in the Multimedia Industry"
+      ]
+     }
+    }
+   ],
+   "left": []
+  },
+  "contra_costa": {
+   "college": "Contra Costa College",
+   "extracted_run": "52629540480",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Contra Costa College\" -f force=52629540480",
+   "records": [
+    {
+     "control_number": "33756",
+     "title": "Business Administration",
+     "award": "A.S. T Degree",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named the page of the Business Administration certificate, which is 20835, and held no course. The Business department prints one Business Administration degree for transfer, 'Business Administration 2.0 Associate in Science Degree for Transfer (Credit)', which is 41346, prints 8 of the 9 courses the state lists for this one and holds its own record. No program of the department is 'Business Administration' as an A.S.-T Degree under the earlier name. The state's file marks this one for teach-out only.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business",
+     "pages": [
+      {
+       "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business",
+       "sha256": "d9d213c3c1445b9c",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/contra_costa/records/33756.json",
+     "sha256": "83b062d20aa14ae38f5d21eba60ecf4f1a53aa5c01f9011bd55111a6594e046e",
+     "before": {
+      "path": "kb/program_requirements_college/contra_costa/records/33756.json",
+      "blob": "08be4b4634d7bc5c5aa528c5e6df6405fd832b6b",
+      "sha256": "39dfbcd0b598281d7d85a2f2c7d5b8605b0ae7d29f8b0506f879dccce18943fb",
+      "filed_sha256": "63fc54910f44225f3abff981af6d885ebc4de34268c8bb874b82bdab6a7496be",
+      "extracted_run": "44687786167",
+      "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    },
+    {
+     "control_number": "07603",
+     "title": "Business Office Technology: Administrative Assistant",
+     "award": "A.S. Degree",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the Certificate of Achievement of the same title (state control number 20840), whose page prints the same nine courses.",
+     "another_programs": [
+      "entry-level office and administrative support"
+     ],
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020v2",
+     "pages": [
+      {
+       "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020v2",
+       "sha256": "20742ae810bfd058",
+       "run": "52629540480"
+      },
+      {
+       "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,business-office-technology-administrative-assistant-fall-2020v2?tenant=ccc.elumenapp.com",
+       "sha256": "48cc602933c0e3ca",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 9,
+     "outcomes": 4,
+     "careers": 1,
+     "path": "kb/program_requirements_college/contra_costa/records/07603.json",
+     "sha256": "4f285e877315b9efc507ee14872e86fc7bbe1740d8c89d8613ec3e22379a0821",
+     "before": {
+      "path": "kb/program_requirements_college/contra_costa/records/07603.json",
+      "blob": "c4d234c070912ca17f03a3f23d1e1cc211cfb6fe",
+      "sha256": "709f4b538d174b925f6f2b883ac9ed7f7c43b9a0499051356cfba8eb9be9a36e",
+      "filed_sha256": "ff17610952412f2df4cb1bb4ef96c68cbd4b6e17c522663f33df99a6d3880dc2",
+      "extracted_run": "38979730323",
+      "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020",
+      "courses": 9,
+      "outcomes": [
+       "Students who complete the program will be able to identify the appropriate software application and type, save, format, edit and print various business documents.",
+       "Type at 35 words per minute with no more than four errors.",
+       "Access information using the internet; prepare an oral presentation using appropriate media and technology.",
+       "Interpret proofreading marks and identify appropriate business vocabulary."
+      ],
+      "careers": [
+       "office support personnel",
+       "entry-level office and administrative support"
+      ]
+     }
+    }
+   ],
+   "left": []
+  },
+  "santa_rosa_junior": {
+   "college": "Santa Rosa Junior College",
+   "extracted_run": "52607990633",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Santa Rosa Junior College\" -f force=52607990633",
+   "records": [
+    {
+     "control_number": "09626",
+     "title": "Diesel Equipment Technology",
+     "award": "A.S. Degree",
+     "was": "another_program",
+     "verdict": "not_in_catalog",
+     "why": "It held the course list, the outcomes and the career of the Medium Heavy Truck Technology degree, which is 44277. The catalog's list of 115 majors (PDF pp.101-102) has no 'Diesel Equipment Technology'. The words 'Diesel Equipment' print together on none of its 571 pages. The nearest printed program is 'Medium Heavy Truck Technology (AS)' (PDF p.174), which is 44277 and holds its own record; it prints 1 of the 21 courses the state lists for this one.",
+     "another_programs": [
+      "Demonstrate the correct use of safety procedures utilized by a mobile equipment repair technician.",
+      "Locate and interpret technical manuals from online computerized databases.",
+      "Demonstrate the appropriate use and maintenance of hand, shop, and precision tools.",
+      "Prepare initial, revised, and ﬁnal repair orders in compliance with California law (BAR).",
+      "Identify engine block assembly components and conﬁgurations.",
+      "Demonstrate the proper steps to remove a cylinder head; inspect gasket condition; install cylinder head and gasket; tighten according to manufacturer's speciﬁcation and procedure.",
+      "Demonstrate the proper steps for performing a timing belt replacement and setting the timing belt, crankshaft, and camshafts in proper positions.",
+      "Demonstrate the proper use of a Digital Multimeter (DMM) during diagnosis of electrical circuit problems, including: source voltage, voltage drop, current flow, and resistance.",
+      "Analyze and diagnose a mobile equipment charging system using appropriate electrical tools and equipment.",
+      "Analyze and diagnose a mobile equipment starting system using appropriate electrical tools and equipment.",
+      "Analyze and diagnose a mobile equipment low-voltage battery system using appropriate electrical tools and equipment.",
+      "Test the Controller Area Network (CAN) BUS system signal with a Digital Storage Oscilloscope (DSO). Set up the DSO to capture the CAN hi (+) and CAN lo (-) signals.",
+      "Identify and describe the theory, service, and repair of common types of automotive heating and air conditioning systems.",
+      "Use industry standard recovery, recycling, and recharging equipment to diagnose and service automotive air conditioning systems.",
+      "Identify the basic principles of the modern diesel engine.",
+      "Deﬁne the basic troubleshooting of diesel electronic fuel control systems.",
+      "Inspect, diagnose, and repair heavy duty drivetrain components.",
+      "Interpret and understand repair manuals for repair of drivetrain components.",
+      "Evaluate and diagnose medium heavy-duty brake components/ system malfunctions.",
+      "Evaluate and diagnose medium heavy-duty steering systems.",
+      "Evaluate and diagnose medium heavy-duty suspension systems.",
+      "Perform maintenance inspections on agricultural, construction, public transportation, and trucking equipment.",
+      "Evaluate equipment condition and determine repair options.",
+      "Describe and interpret hydraulic schematics and repair manuals in relation to hydraulic systems.",
+      "Demonstrate ability to diagnose and repair hydraulic systems on agricultural and instruction equipment.",
+      "Demonstrate knowledge of the theory of machining as applied to machine tool techniques.",
+      "Demonstrate use of tools and equipment in a welding shop per American National Standards Institute (ANSI) safety standards Z49.",
+      "Perform arc weld from the flat, ﬁllet weld position per American Welding Society (AWS) standards.",
+      "Perform oxy-acetylene weld on a butt joint, lap joint, ﬁllet joint, and brazing ﬁllet joint per AWS standards.",
+      "Demonstrate ability to safely use oxy-acetylene cutting torch per AWS standards.",
+      "advanced entry-level apprentice Medium Heavy truck technicians"
+     ],
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=101",
+     "pages": [
+      {
+       "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+       "sha256": "5e3da0efa983f892",
+       "run": "52607990633"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/santa_rosa_junior/records/09626.json",
+     "sha256": "3c6640c57d2697bdf0b7de04eec44cd7b3ec5a31faedfe7b1dde0e810a1075af",
+     "before": {
+      "path": "kb/program_requirements_college/santa_rosa_junior/records/09626.json",
+      "blob": "7f3ab3d0107e847c0fe8c6cc58c3a54c149739d3",
+      "sha256": "ae2f3b34a621f7f5a22e3c2bfa3b552d811d3e936356fa8e1037fa27858d2587",
+      "filed_sha256": "af5477f8aaa3a6b5c652928dc3f3636b58580b8172189ad7c9cd817c091036bf",
+      "extracted_run": "39006464249",
+      "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=174",
+      "courses": 14,
+      "outcomes": [
+       "Demonstrate the correct use of safety procedures utilized by a mobile equipment repair technician.",
+       "Locate and interpret technical manuals from online computerized databases.",
+       "Demonstrate the appropriate use and maintenance of hand, shop, and precision tools.",
+       "Prepare initial, revised, and ﬁnal repair orders in compliance with California law (BAR).",
+       "Identify engine block assembly components and conﬁgurations.",
+       "Demonstrate the proper steps to remove a cylinder head; inspect gasket condition; install cylinder head and gasket; tighten according to manufacturer's speciﬁcation and procedure.",
+       "Demonstrate the proper steps for performing a timing belt replacement and setting the timing belt, crankshaft, and camshafts in proper positions.",
+       "Demonstrate the proper use of a Digital Multimeter (DMM) during diagnosis of electrical circuit problems, including: source voltage, voltage drop, current flow, and resistance.",
+       "Analyze and diagnose a mobile equipment charging system using appropriate electrical tools and equipment.",
+       "Analyze and diagnose a mobile equipment starting system using appropriate electrical tools and equipment.",
+       "Analyze and diagnose a mobile equipment low-voltage battery system using appropriate electrical tools and equipment.",
+       "Test the Controller Area Network (CAN) BUS system signal with a Digital Storage Oscilloscope (DSO). Set up the DSO to capture the CAN hi (+) and CAN lo (-) signals.",
+       "Identify and describe the theory, service, and repair of common types of automotive heating and air conditioning systems.",
+       "Use industry standard recovery, recycling, and recharging equipment to diagnose and service automotive air conditioning systems.",
+       "Identify the basic principles of the modern diesel engine.",
+       "Deﬁne the basic troubleshooting of diesel electronic fuel control systems.",
+       "Inspect, diagnose, and repair heavy duty drivetrain components.",
+       "Interpret and understand repair manuals for repair of drivetrain components.",
+       "Evaluate and diagnose medium heavy-duty brake components/ system malfunctions.",
+       "Evaluate and diagnose medium heavy-duty steering systems.",
+       "Evaluate and diagnose medium heavy-duty suspension systems.",
+       "Perform maintenance inspections on agricultural, construction, public transportation, and trucking equipment.",
+       "Evaluate equipment condition and determine repair options.",
+       "Describe and interpret hydraulic schematics and repair manuals in relation to hydraulic systems.",
+       "Demonstrate ability to diagnose and repair hydraulic systems on agricultural and instruction equipment.",
+       "Demonstrate knowledge of the theory of machining as applied to machine tool techniques.",
+       "Demonstrate use of tools and equipment in a welding shop per American National Standards Institute (ANSI) safety standards Z49.",
+       "Perform arc weld from the flat, ﬁllet weld position per American Welding Society (AWS) standards.",
+       "Perform oxy-acetylene weld on a butt joint, lap joint, ﬁllet joint, and brazing ﬁllet joint per AWS standards.",
+       "Demonstrate ability to safely use oxy-acetylene cutting torch per AWS standards."
+      ],
+      "careers": [
+       "advanced entry-level apprentice Medium Heavy truck technicians"
+      ]
+     }
+    },
+    {
+     "control_number": "42269",
+     "title": "CS Cybersecurity",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the A.S. of the same title (state control number 42268) on page 133, which prints the same courses.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=287",
+     "pages": [
+      {
+       "url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf",
+       "sha256": "5e3da0efa983f892",
+       "run": "52607990633"
+      }
+     ],
+     "courses": 17,
+     "outcomes": 3,
+     "careers": 0,
+     "path": "kb/program_requirements_college/santa_rosa_junior/records/42269.json",
+     "sha256": "d25c26908733e74a6a18e1b63caadeeb279e1627ff3c6a769c1bee0997a62910",
+     "before": {
+      "path": "kb/program_requirements_college/santa_rosa_junior/records/42269.json",
+      "blob": "d2c82cd60199d007f9f4281aa1f306bcae66d661",
+      "sha256": "71751015087cb6d88551e1f997cbbcddfcfda57a6b0671b795f0335c380103ef",
+      "filed_sha256": "b359b0d7e15f53ecd2b4e81ab1945a2e1afb92f543458155e882fe4dc169cd3a",
+      "extracted_run": "39006464249",
+      "source_url": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=133",
+      "courses": 17,
+      "outcomes": [
+       "Demonstrate ability to work as a team member in an information technology group which designs, evaluates, tests, installs and maintains corporate computer systems and networks.",
+       "Communicate clearly and professionally as an Information Technology (IT) professional, in written and verbal formats.",
+       "Apply basic knowledge of secure computer networks and systems in assisting individuals and organizations with IT services and solutions."
+      ],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "college_of_the_desert": {
+   "college": "College of the Desert",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "36131",
+     "title": "Agriculture Office Professional",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The program's own page, 'Agriculture Office Professional Certificate of Achievement', prints the 46 courses the record holds, no more and no fewer.",
+     "pages": [
+      {
+       "url": "https://catalog.collegeofthedesert.edu/programs/agriculture/ag-office-professional-certificate/",
+       "sha256": "6f47eb4133da7bb7",
+       "run": "52629540480"
+      }
+     ]
+    }
+   ]
+  },
+  "city_of_san_francisco": {
+   "college": "City College of San Francisco",
+   "extracted_run": "52198657499",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"City College of San Francisco\" -f force=52198657499",
+   "records": [
+    {
+     "control_number": "46360",
+     "title": "Economics",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_program",
+     "verdict": "not_in_catalog",
+     "why": "It held the course list of the Economics degree for transfer, which is 32869. No program heading and no department list of the catalog names 'Economics' as a Certificate of Achievement. The catalog prints one economics award, 'Economics – AA-T Degree' (PDF p.138; its department's list, p.446), which is 32869, prints all 9 courses the state lists for this one and holds its own record.",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=446",
+     "pages": [
+      {
+       "url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf",
+       "sha256": "0b365569c21429d6",
+       "run": "52198657499"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/city_of_san_francisco/records/46360.json",
+     "sha256": "3758c15fc7a5b4e15f39893d54b016c72d92e8b81585c2f5d8970e259d00fb4e",
+     "before": {
+      "path": "kb/program_requirements_college/city_of_san_francisco/records/46360.json",
+      "blob": "145dc46c16d2a2a1da56dde67494c827a2187310",
+      "sha256": "48092193042cfb36a3e6c52711e773bcfeb128f264e46d0a9763e9eb610ff70f",
+      "filed_sha256": "77498a786c12f1a7dfc56eca1ad003ff9c788a9b18bacec1d5625acdd0ba4d99",
+      "extracted_run": "43693267535",
+      "source_url": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=139",
+      "courses": 22,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "lassen": {
+   "college": "Lassen College",
+   "extracted_run": "52501160566",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Lassen College\" -f force=52501160566",
+   "records": [
+    {
+     "control_number": "43938",
+     "title": "Registered Dental Assisting",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_page",
+     "verdict": "not_in_catalog",
+     "why": "It named a page of course descriptions (PDF p.127) and held no course. The catalog's list of programs, degrees and certificates opens on PDF p.34 and names no 'Registered Dental Assisting': under Allied Health it names one degree, University Studies: 'Emphasis in Allied Health'. Dental assisting prints as course descriptions alone, under the subject heading 'DENTAL ASSISTING' (PDF pp.126-128).",
+     "confidence": 20,
+     "public": false,
+     "flags": [],
+     "match_confidence": null,
+     "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+     "pages": [
+      {
+       "url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf",
+       "sha256": "e8ce0a428e5e6316",
+       "run": "52501160566"
+      }
+     ],
+     "courses": 0,
+     "outcomes": 0,
+     "careers": 0,
+     "path": "kb/program_requirements_college/lassen/records/43938.json",
+     "sha256": "57e03cf62a374a94ccf31b5bc6c96dcb82dcd37f7abeed9fbc307b13d816fdb8",
+     "before": {
+      "path": "kb/program_requirements_college/lassen/records/43938.json",
+      "blob": "cdba475122179c90f77d459a7d1436910bc5b48d",
+      "sha256": "a805b73283a8427f2e0ca7e9f3db8109e5ea05cc8d1a504de14e2010b6692d9d",
+      "filed_sha256": "452290adfbeeb862a98b3aa3a62e0daa43b254412693d15791218e1d3d3cdc78",
+      "extracted_run": "39006337658",
+      "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=127",
+      "courses": 0,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "ohlone": {
+   "college": "Ohlone College",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "43778",
+     "title": "Registered Nurse - Pre",
+     "award": "A.S. Degree",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The heading, 'REGISTERED NURSE - PRE', prints on PDF p.66, which ends '(continued on next page)'. The record holds the courses of p.67, 'MAJOR FIELD'.",
+     "pages": [
+      {
+       "url": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=66",
+       "sha256": "c7c407c4631a2906",
+       "run": "52388462599"
+      }
+     ]
+    }
+   ]
+  },
+  "skyline": {
+   "college": "Skyline College",
+   "extracted_run": "52629540480",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Skyline College\" -f force=52629540480",
+   "records": [
+    {
+     "control_number": "45573",
+     "title": "Whole Foods & Medicinal Plants",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "another_program",
+     "verdict": "filed",
+     "why": "The earlier read was of the certificate in Integrative Health and Wellness (state control number 44934), which prints this one as a related certificate.",
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://catalog.skylinecollege.edu/current/programs/whole-foods-medicinal-plants-ca.php",
+     "pages": [
+      {
+       "url": "https://catalog.skylinecollege.edu/current/programs/whole-foods-medicinal-plants-ca.php",
+       "sha256": "635c131ee8bd1ca5",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 19,
+     "outcomes": 3,
+     "careers": 0,
+     "path": "kb/program_requirements_college/skyline/records/45573.json",
+     "sha256": "2605ebdfb00f3af60756bafb18ad01abfe02c838425924f6768858254892c193",
+     "before": {
+      "path": "kb/program_requirements_college/skyline/records/45573.json",
+      "blob": "f90cc6a56633e29a8bd2da4a4be8285597757e09",
+      "sha256": "68df1944f2effa2373d2e22ddc864cafbbdcecd1c33c22bd0a95fb8d552b28dd",
+      "filed_sha256": "61db244423ecdcebca31ab500d9fce89ce64d3d30c6679f7aae049ba45dca5be",
+      "extracted_run": "39035209486",
+      "source_url": "https://catalog.skylinecollege.edu/current/programs/integrative-health-and-wellness-ca.xml",
+      "courses": 12,
+      "outcomes": [],
+      "careers": []
+     }
+    }
+   ],
+   "left": []
+  },
+  "college_of_the_canyons": {
+   "college": "College of the Canyons",
+   "extracted_run": null,
+   "reread": null,
+   "records": [],
+   "left": [
+    {
+     "control_number": "43388",
+     "title": "Fundamentals of Public Communications",
+     "award": "Noncredit program",
+     "was": "own_page",
+     "verdict": "right",
+     "why": "The certificate's heading, 'Certificate of Completion: Fundamentals of', 'Public Communication', prints on PDF p.327, which ends 'Continued on the next page.' The record holds the two courses that p.328 prints first, 'NC.COMM-001 Strategies and Tactics of Public' and 'NC.CSKL-014 Public Speaking in the Workplace'.",
+     "pages": [
+      {
+       "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=327",
+       "sha256": "fc9190c9c424253a",
+       "run": "52466978463"
+      }
+     ]
+    }
+   ]
+  },
+  "cosumnes_river": {
+   "college": "Cosumnes River College",
+   "extracted_run": "52629540480",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"Cosumnes River College\" -f force=52629540480",
+   "records": [
+    {
+     "control_number": "07315",
+     "title": "ECE: School Age Child Care and Education",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the apostrophe of children's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=306",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 8,
+     "outcomes": 4,
+     "careers": 1,
+     "path": "kb/program_requirements_college/cosumnes_river/records/07315.json",
+     "sha256": "e18200311c39ef83236ca9c6fcf586bcaf31a1720c4b2bc9a7e1e6a14b479fb7",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/07315.json",
+      "blob": "e3ffccf867954bf777de22eda14d65a550f02791",
+      "sha256": "fb63706416e291a84d4de94f3e72a32e0c0f74a53912bea8754a461b3a3c29fa",
+      "filed_sha256": "1be8f9f96fd8a8160455d91533d487751a5aac3d98217df3d3ab0ca0234dc5b2",
+      "extracted_run": "45184653221",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=306",
+      "courses": 8,
+      "outcomes": [
+       "(Development and Learning) Analyze and synthesize research and theories to support development and learning. Evaluate and implement developmentally appropriate and culturally relevant approaches to teaching and learning which support the whole child including foundational skills and concepts in language and literacy, math, science, art, health and wellness, and social relationships.",
+       "(Professionalism) Develop competencies, professional skills, and plans for professional growth. Integrate reflective practices to support professional growth as an Early Childhood professional. Understand and integrate the NAEYC Code of Ethics to support children, families, and other educators.",
+       "(Observation, Documentation and Assessment) Utilize authentic assessment strategies based on observation, reflection, documentation, and interpretation of childrenâ€™s development to inform teaching practices.",
+       "(Family Engagement) Incorporate strategies for building respectful and reciprocal relationships with families, children and the community in order to support children's development and learning. Develop knowledge and skills to provide a responsive curriculum and learning environment that reflects the children and the families in the program."
+      ],
+      "careers": [
+       "teacher"
+      ]
+     }
+    },
+    {
+     "control_number": "33571",
+     "title": "Economics",
+     "award": "A.A- T Degree",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the dots of the lists inside the four outcomes broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=313",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 16,
+     "outcomes": 4,
+     "careers": 11,
+     "path": "kb/program_requirements_college/cosumnes_river/records/33571.json",
+     "sha256": "64beed7673a083aafa39fbaac13c14ef44142ca308ead10df5cc5808fe7ca27b",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/33571.json",
+      "blob": "f09727284798315ff633670a76905f5bf4b928ea",
+      "sha256": "3353387d879c72d41ba8239d94da88f195d4daac981967983ea803c1006214f6",
+      "filed_sha256": "2d3687a4ef4d18c0d64f518d5d5b2ab6404b082632541fdbc09ba0bd83e092fd",
+      "extracted_run": "39047009824",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=313",
+      "courses": 16,
+      "outcomes": [
+       "Describe and apply basic economic principles and concepts to economic issues. This includes the ability to: â€¢ Analyze graphical and numerical representations of resource allocation in the presence of scarcity. â€¢ Analyze graphical and numerical representations of a microeconomic and macroeconomic equilibrium using the tools of supply and demand and aggregate supply and aggregate demand analysis.",
+       "Demonstrate the use of numerical methods to quantify common terms used in economics. This includes an ability to: â€¢ Calculate GDP and economic growth rates. â€¢ Calculate unemployment rates. â€¢ Calculate inflation rates using a price index. â€¢ Calculate profits, total cost, variable cost, and fixed cost.",
+       "Demonstrate the ability to think critically and analyze solutions to major economic questions. This includes an ability to: â€¢ Analyze the strengths and weaknesses of major macroeconomic policy tools including fiscal and monetary policy. Evaluation of Monetary and Fiscal Policy will focus on the impact on unemployment, GDP, and inflation. â€¢ Comparing perfectly competitive markets and imperfectly competitive markets and their effect on profits, prices and quantities produced. â€¢",
+       "Discuss the global nature of economic issues. This includes an ability to: â€¢ Describe the common features of international trade as it is related to GDP. â€¢ Analyze different international trade theories and their implications for specialization."
+      ],
+      "careers": [
+       "business",
+       "finance",
+       "government",
+       "banking",
+       "budget and market analysis",
+       "sales",
+       "research assistants",
+       "analysts",
+       "education",
+       "journalism",
+       "economists"
+      ]
+     }
+    },
+    {
+     "control_number": "37285",
+     "title": "ECE, Associate Teacher",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the apostrophe of children's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=305",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 5,
+     "outcomes": 4,
+     "careers": 3,
+     "path": "kb/program_requirements_college/cosumnes_river/records/37285.json",
+     "sha256": "7097fe42a9289cf43ab2d01646e9c34d5266c1419ee377e338894abcf28ab1de",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/37285.json",
+      "blob": "8050597af575fefc923cc9b7ccfb7804e2587efc",
+      "sha256": "ffddeeb3f6c85bcc01dcde484c7d4a2bd02b3771d26a34dfbe4092ffe2748e55",
+      "filed_sha256": "57c92c6a0ae659d04b02ebc319fadd4f32645564f034c319ff3340857b008717",
+      "extracted_run": "45184653221",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=305",
+      "courses": 5,
+      "outcomes": [
+       "(Development and Learning) Analyze and synthesize research and theories to support development and learning. Evaluate and implement developmentally appropriate and culturally relevant approaches to teaching and learning that support the whole child, including foundational skills and concepts in language and literacy, math, science, art, health and wellness, and social relationships.",
+       "(Professionalism): Develop competencies, professional skills, and plans for professional growth. Integrate reflective practices to support professional growth as an Early Childhood professional. Understanding of and integration of the NAEYC Code of Ethics to support children, families, and other educators.",
+       "(Observation, Documentation and Assessment) Utilize authentic assessment strategies based on observation, reflection, documentation, and interpretation of childrenâ€™s development to inform teaching practices.",
+       "(Family Engagement) Incorporate strategies for building respectful and reciprocal relationships with families, children, and the community to support children's development and learning. Develop knowledge and skills to provide a responsive curriculum and learning environment that reflects the children and the families in the program."
+      ],
+      "careers": [
+       "teacher",
+       "assistant",
+       "associate teacher"
+      ]
+     }
+    },
+    {
+     "control_number": "07314",
+     "title": "Early Childhood Education - Teacher",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the apostrophe of children's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=304",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 22,
+     "outcomes": 5,
+     "careers": 1,
+     "path": "kb/program_requirements_college/cosumnes_river/records/07314.json",
+     "sha256": "161cde7437363fd88a7850654a9d6089c478658a861929b60c4336bf54d3a5cc",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/07314.json",
+      "blob": "37743a693183b6ee16915d9a953b50e920f04351",
+      "sha256": "ff1ed73fa4346b8b52073130d6585e15a3e75ad959ac449395f83b03457dfd35",
+      "filed_sha256": "67b148dea1ad7f6c0cbc72d05d91060d63ad7f0aa6d1a52829f46535fc174cee",
+      "extracted_run": "39047009824",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=303",
+      "courses": 22,
+      "outcomes": [
+       "(Development and Learning) Analyze and synthesize research and theories to support development and learning. Evaluate and implement developmentally appropriate and culturally relevant approaches to teaching and learning which support the whole child including foundational skills and concepts in language and literacy, math, science, art, health and wellness, and social relationships",
+       "(Equity and Cultural Sustainability) Construct knowledge based on the principles of anti-bias education in order to design environments that promote justice, equity and inclusion for all children, families, and communities.",
+       "(Professionalism) Develop competencies, professional skills, and plans for professional growth. Integrate reflective practices to support professional growth as an Early Childhood professional. Understand and integrate the NAEYC Code of Ethics to support children, families, and other educators.",
+       "(Observation, Documentation and Assessment) Utilize authentic assessment strategies based on observation, reflection, documentation, and interpretation of childrenâ€™s development to inform teaching practices.",
+       "(Family Engagement) Incorporate strategies for building respectful and reciprocal relationships with families, children and the community in order to support children's development and learning. Develop knowledge and skills to provide a responsive curriculum and learning environment that reflects the children and the families in the program."
+      ],
+      "careers": [
+       "teacher"
+      ]
+     }
+    },
+    {
+     "control_number": "12260",
+     "title": "Early Childhood Education - Master Teacher",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the apostrophe of children's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "match_confidence": 95,
+     "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=303",
+     "pages": [
+      {
+       "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf",
+       "sha256": "7dd6eb23f63d58ce",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 32,
+     "outcomes": 6,
+     "careers": 4,
+     "path": "kb/program_requirements_college/cosumnes_river/records/12260.json",
+     "sha256": "790df21bbbd5f6699224ed25fae0c6bbde97de502bdb11292170363beb716ac5",
+     "before": {
+      "path": "kb/program_requirements_college/cosumnes_river/records/12260.json",
+      "blob": "d9976a4a4f682119600bb3c3721fb45a749dc3b9",
+      "sha256": "2e0d78f95f9079ba353fe37f9a2417ece8ef711ed0600131dbfa07bbf2993870",
+      "filed_sha256": "39d6eea53e1ec6b2d1385876680e6d9bbdb18033896e568f510f00b5fcf71f56",
+      "extracted_run": "39047009824",
+      "source_url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=303",
+      "courses": 32,
+      "outcomes": [
+       "(Development and Learning) Analyze and synthesize research and theories to support development and learning. Evaluate and implement developmentally appropriate and culturally relevant approaches to teaching and learning which support the whole child including foundational skills and concepts in language and literacy, math, science, art, health and wellness, and social relationships.",
+       "(Equity and Cultural Sustainability) Construct knowledge based on the principles of anti-bias education in order to design environments that promote justice, equity and inclusion for all children, families, and communities.",
+       "(Professionalism) Develop competencies, professional skills, and plans for professional growth. Integrate reflective practices to support professional growth as an Early Childhood professional. Understand and integrate the NAEYC Code of Ethics to support children, families, and other educators.",
+       "(Observation, Documentation and Assessment) Utilize authentic assessment strategies based on observation, reflection, documentation, and interpretation of childrenâ€™s development to inform teaching practices.",
+       "(Family Engagement) Incorporate strategies for building respectful and reciprocal relationships with families, children and the community in order to support children's development and learning. Develop knowledge and skills to provide a responsive curriculum and learning environment that reflects the children and the families in the program.",
+       "(Leadership) Understanding and commitment to leadership development that empowers, encourages, cultivates, and supports self and others to become agents of change and advocate for high-quality early care and education experiences for all children, support for families, and professional stature of educators."
+      ],
+      "careers": [
+       "master teacher",
+       "supervising teacher",
+       "lead teacher",
+       "mentor teacher"
+      ]
+     }
+    }
+   ],
+   "left": []
+  },
+  "american_river": {
+   "college": "American River College",
+   "extracted_run": "52632011143",
+   "reread": "gh workflow run program-requirements-college.yml -f step=reread -f college=\"American River College\" -f force=52632011143",
+   "records": [
+    {
+     "control_number": "12189",
+     "title": "Teacher",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the apostrophe of children's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=510",
+     "pages": [
+      {
+       "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+       "sha256": "acbbaa39569e9fc7",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 11,
+     "outcomes": 7,
+     "careers": 1,
+     "path": "kb/program_requirements_college/american_river/records/12189.json",
+     "sha256": "3bdef82aafb49a963617cbbdfb8de5a64556357bd488c326ffaccb7dbfca5db8",
+     "before": {
+      "path": "kb/program_requirements_college/american_river/records/12189.json",
+      "blob": "2e629127308e3dd1320df794a57cd11cc8355e30",
+      "sha256": "4b51bf5ca70df1eec7c39a3e939ab2a858ffdc86cf69ad798e589bd1a5f6a92f",
+      "filed_sha256": "1dc017cd1ed4722cfef3de36bd7bf4f74a9e44895842cafca5b3c62c167e00fb",
+      "extracted_run": "43693265189",
+      "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=505",
+      "courses": 11,
+      "outcomes": [
+       "confirm child development principles in creating environments that are healthy, respectful, supportive, and challenging for all children, from infancy through adolescence.",
+       "design early childhood programs that build respectful, reciprocal family relationships with the intention of involving families in their childrenâ€™s development and learning.",
+       "utilize systematic child assessment strategies in order to guide decisions about curriculum and teaching strategies.",
+       "evaluate and implement curriculum and teaching plans, as evidenced through documentation, that support foundational skills and concepts in language, math, science, art, and social relationships.",
+       "demonstrate practices in maintaining health/safety standards and preventing infectious disease in group-care settings.",
+       "analyze principles of culturally relevant and anti-biased education in developing and analyzing early childhood curriculum and environments that respond to and respect diverse cultures and individual needs of children.",
+       "develop a continuing professional growth plan and advocate for public policy that supports children, families and the profession of early childhood education."
+      ],
+      "careers": [
+       "teacher"
+      ]
+     }
+    },
+    {
+     "control_number": "41563",
+     "title": "Guided Pathways Milestone for Multilingual Speakers: Pathway to Early Childhood Education",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the apostrophe of children's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=569",
+     "pages": [
+      {
+       "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+       "sha256": "acbbaa39569e9fc7",
+       "run": "52632011143"
+      }
+     ],
+     "courses": 5,
+     "outcomes": 12,
+     "careers": 1,
+     "path": "kb/program_requirements_college/american_river/records/41563.json",
+     "sha256": "806c42cbb67c73a3cff5f6a2eebdfd253ca235d18ca414caa4b7e4f9bc97b987",
+     "before": {
+      "path": "kb/program_requirements_college/american_river/records/41563.json",
+      "blob": "6b476b18b1eadf73143eec9aa1e3b7b4f1935a95",
+      "sha256": "683e7318d7f251f6dd55120a6878d9f1be68660524a0654084844e9233bbcd77",
+      "filed_sha256": "5a144073af0e08189502b01be7cba9372907985b2d64b8aa978c8dc023d76870",
+      "extracted_run": "39047245752",
+      "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=564",
+      "courses": 5,
+      "outcomes": [
+       "write formal academic essays as well as apply techniques of written communication, sentence structure, word usage, punctuation, and spelling.",
+       "employ reading strategies, such as summarizing, paraphrasing, and quoting and integrating outside sources into writing.",
+       "analyze written communication and compose and organize paragraphs into effective documents.",
+       "convey intended meaning, including accuracy in sound production, syllabification, and intonation.",
+       "formulate and use a variety of interactive strategies effectively such as clarification, polite interruption, and agreement/disagreement strategies.",
+       "participate in in-depth discussions effectively, take clear notes, and give oral presentations in a business/work environment.",
+       "discuss the history of early childhood education, evolution of professional practices and ethics, educational principles that support child development from birth through the school-age years.",
+       "execute the teaching practices based on observation, documentation, and interpretation of childrenâ€™s behavior.",
+       "discuss the growth and development of children from the prenatal stage through adolescence. For each stage of development, describe the physical, cognitive, linguistic, social-moral, and emotional aspects of development.",
+       "apply research methods and utilize data collection approaches as applied to early childhood education.",
+       "explain the influences of culture, family, and the interaction of maturational and environmental factors in early childhood education.",
+       "exhibit foundation knowledge for early child care and education, teaching, and parenting."
+      ],
+      "careers": [
+       "early childhood education profession"
+      ]
+     }
+    },
+    {
+     "control_number": "04555",
+     "title": "Early Childhood Education",
+     "award": "A.A. Degree",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the apostrophe of children's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=505",
+     "pages": [
+      {
+       "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+       "sha256": "acbbaa39569e9fc7",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 24,
+     "outcomes": 7,
+     "careers": 1,
+     "path": "kb/program_requirements_college/american_river/records/04555.json",
+     "sha256": "f915787c89c5aa909ceb71b8a3f8a4a52091eeaceb7a3f2c51a874c1900cd822",
+     "before": {
+      "path": "kb/program_requirements_college/american_river/records/04555.json",
+      "blob": "31814e7245b0c2434b8700fde2ac4446cfe2e81b",
+      "sha256": "9ff1334ffdf26c5f833f4b522f626053d8c3e93ade76525de821cd14590261fe",
+      "filed_sha256": "33aec56e3fc78ecad3d955de4ab85b180ade59718302ca4dfde6b219b6c6840b",
+      "extracted_run": "39047245752",
+      "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=501",
+      "courses": 24,
+      "outcomes": [
+       "synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+       "design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information, and knowledge of culturally diverse child rearing practices.",
+       "incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their childrenâ€™s development and learning.",
+       "assess children's learning through observation, documentation, and interpretation, using results to guide curriculum and teaching strategies.",
+       "recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that supports foundational skills and concepts in language, math, science, art, and social relationships.",
+       "demonstrate practices that maintain standards of health, nutrition, and safety in early childhood settings.",
+       "apply ethical standards of behavior accepted by the profession of early childhood education."
+      ],
+      "careers": [
+       "teacher"
+      ]
+     }
+    },
+    {
+     "control_number": "31052",
+     "title": "Early Childhood Education",
+     "award": "A.S. T Degree",
+     "was": "broken_letters",
+     "verdict": "letters_mended",
+     "why": "The outcomes were filed as the catalog file prints them, with the apostrophe of children's broken into three letters.",
+     "confidence": 95,
+     "public": true,
+     "flags": [],
+     "match_confidence": 95,
+     "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=503",
+     "pages": [
+      {
+       "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+       "sha256": "acbbaa39569e9fc7",
+       "run": "52629540480"
+      }
+     ],
+     "courses": 10,
+     "outcomes": 7,
+     "careers": 4,
+     "path": "kb/program_requirements_college/american_river/records/31052.json",
+     "sha256": "72b968411bbdda4e433c0001c27964a0efaac5ccaa37e0e682a126c4b0bd4ea0",
+     "before": {
+      "path": "kb/program_requirements_college/american_river/records/31052.json",
+      "blob": "9c2f46831996f8b6cfda88a7b4b241cfb2bfdc58",
+      "sha256": "f684ffd952b4628a3dad42728c7a1a3a1f090655b23247bc365d8369763880f3",
+      "filed_sha256": "c91c271161be5fe93bbd745532a1e89bccb54cd660c28bd42842b0ba08764cdf",
+      "extracted_run": "39047245752",
+      "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=500",
+      "courses": 10,
+      "outcomes": [
+       "synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+       "design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices.",
+       "incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their childrenâ€™s development and learning.",
+       "assess children's learning through observation, documentation, and interpretation, using results to guide curriculum and teaching strategies.",
+       "recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that support foundational skills and concepts in language, math, science, art, and social relationships.",
+       "demonstrate practices that maintain standards of health, nutrition, and safety in group care early childhood settings.",
+       "apply ethical standards of behavior accepted by the profession of early childhood education."
+      ],
+      "careers": [
+       "teaching",
+       "Child Development Specialist",
+       "Program Directors",
+       "Child Life Specialists"
+      ]
+     }
+    }
+   ],
+   "left": []
+  }
+ }
+}

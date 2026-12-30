@@ -1,0 +1,21 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-29_s880_program_display_facts_md5.sql",
+ "name": "s880_program_display_facts_md5",
+ "version": "20261230021711",
+ "sha256": "f5753fe33a6a2095669fe0f20a4744a52eeb9020030190bb95b58ce49c9c3e5c",
+ "run": "52661258013",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {},
+  "rewrites": [],
+  "backup_tables": {},
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"migration\":\"program display facts md5\",\"triggers\":1}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

@@ -1,0 +1,17 @@
+{
+ "name": "program_requirement_records_display_2026-11-13_aef668eb9d74.applied_52661594501_diablo-valley-college.json",
+ "kind": "display_applied",
+ "bucket": "cpl-receipts",
+ "object": "display/applied/program_requirement_records_display_2026-11-13_aef668eb9d74.applied_52661594501_diablo-valley-college.json.gz",
+ "build": "aef668eb9d74",
+ "built": "2026-11-13",
+ "bytes": 626,
+ "sha256": "6cd8cbdb8038f4fadfc578aab3c61077cba590ec5e5b4468fd99f06add55be27",
+ "rows": 1,
+ "stored_at": "2026-12-30T02:20:59Z",
+ "run": "52661594501",
+ "gzip": true,
+ "repo_sha256": "a0d8df744c10d8d3afa370b551755f7ec1dd2f1a25f3188ef27f25a1aa87ec54",
+ "repo_bytes": 1371,
+ "repo_blob": "8f0c00acda779932c8fe539aac744eaac39f4482"
+}

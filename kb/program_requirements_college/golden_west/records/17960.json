@@ -4,35 +4,43 @@
  "shape": "certificate",
  "title": "CSU General Education Breadth",
  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
- "source_url": "https://catalog.cccd.edu/golden-west/general-education/associate-degree/",
+ "source_url": "https://catalog.cccd.edu/golden-west/general-education/",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 40112,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "output_tokens": 23244,
-  "output_tokens_details": {
-   "thinking_tokens": 6570
-  }
- },
- "cost_usd": 0.62533,
- "ms": 108777,
- "seconds": 110.2,
- "parts": 2,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 211,
+   "placed": 0,
    "listed": 290,
-   "share": 0.728,
+   "share": 0.0,
    "missing": [
+    "ANTHG100",
+    "ANTHG130",
+    "ANTHG140",
+    "ANTHG150",
+    "ANTHG185",
+    "ANTHG185L",
+    "ANTHG190",
+    "ANTHG200",
+    "ARTG100",
+    "ARTG103",
+    "ARTG104",
+    "ARTG105",
+    "ARTG106",
+    "ARTG107",
+    "ARTG116",
+    "ARTG121",
+    "ARTG123",
+    "ARTG127",
+    "ARTG128",
+    "ARTG129",
+    "ARTG130",
+    "ARTG139",
+    "ARTG142",
+    "ARTG150",
+    "ASTRG100",
+    "ASTRG100L",
     "ATHLG235",
     "ATHLG236",
     "ATHLG239",
@@ -51,8 +59,40 @@
     "ATHLG263",
     "ATHLG264",
     "ATHLG279",
+    "BIOLG100",
+    "BIOLG101",
+    "BIOLG104",
+    "BIOLG104L",
+    "BIOLG110",
+    "BIOLG120",
+    "BIOLG160",
+    "BIOLG180",
+    "BIOLG182",
+    "BIOLG183",
+    "BIOLG186",
+    "BIOLG210",
+    "BIOLG220",
+    "BIOLG225",
+    "BUSG100",
+    "CHEMG110",
+    "CHEMG130",
+    "CHEMG180",
+    "CHEMG185",
+    "CHEMG220",
+    "CHEMG225",
+    "CJG123",
+    "CJG140",
+    "CJG141",
+    "CMSTG100",
+    "CMSTG112",
+    "CMSTG180",
+    "CMSTG220",
+    "CMSTG225",
+    "CMSTG255",
     "CMSTG260",
+    "CMSTG265",
     "COLLG100",
+    "COMMC1000",
     "COUNG104",
     "COUNG105",
     "COUNG150",
@@ -62,10 +102,15 @@
     "COUNG154",
     "COUNG155",
     "COUNG156",
+    "CSG262",
+    "DANCG100",
+    "DANCG101",
     "DANCG105",
     "DANCG106",
     "DANCG115",
     "DANCG119",
+    "DANCG120",
+    "DANCG125",
     "DANCG130",
     "DANCG135",
     "DANCG145",
@@ -75,19 +120,95 @@
     "DANCG201",
     "DANCG215",
     "DANCG230",
+    "ECONG105",
+    "ECONG110",
+    "ECONG115",
+    "ECONG130",
+    "ECONG135",
+    "ECONG160",
+    "ECONG170",
+    "ECONG175",
+    "EDUCG180",
+    "ENGLC1000",
+    "ENGLC1000E",
+    "ENGLG110",
+    "ENGLG112",
+    "ENGLG114",
+    "ENGLG143",
+    "ENGLG147",
+    "ENGLG150",
+    "ENGLG155",
+    "ENGLG160",
+    "ENGLG161",
+    "ENGLG181",
+    "ENGLG270",
+    "ENGLG275",
     "ENGLG281",
     "ETHSG101",
+    "ETHSG103",
     "ETHSG111",
+    "ETHSG120",
+    "ETHSG133",
+    "ETHSG134",
     "ETHSG135",
     "ETHSG150",
+    "ETHSG167",
+    "ETHSG181",
     "ETHSG255",
+    "GEOGG100",
+    "GEOGG120",
+    "GEOGG130",
+    "GEOGG180",
+    "GEOGG180L",
+    "GEOGG185",
+    "GEOGG190",
+    "GEOLG105",
+    "GEOLG106",
+    "GEOLG110",
+    "GEOLG120",
+    "GLSTG101",
+    "GLSTG102",
+    "GLSTG130",
+    "GLSTG150",
     "GLSTG230",
+    "HISTG110",
+    "HISTG120",
+    "HISTG121",
+    "HISTG140",
+    "HISTG150",
+    "HISTG155",
+    "HISTG161",
+    "HISTG162",
+    "HISTG170",
+    "HISTG175",
+    "HISTG180",
+    "HISTG185",
     "HLEDG100",
     "HLEDG107",
     "HLEDG135",
+    "HLEDG220",
     "KING100",
     "KING101",
     "KING110",
+    "MATHG100",
+    "MATHG103",
+    "MATHG104",
+    "MATHG115",
+    "MATHG115S",
+    "MATHG120",
+    "MATHG140",
+    "MATHG140S",
+    "MATHG170",
+    "MATHG180",
+    "MATHG185",
+    "MATHG280",
+    "MATHG285",
+    "MUSG101",
+    "MUSG103",
+    "MUSG108",
+    "MUSG139",
+    "MUSG143",
+    "MUSG145",
     "PEG101",
     "PEG103",
     "PEG105",
@@ -106,183 +227,392 @@
     "PEG192",
     "PEG195",
     "PEG196",
+    "PHILG100",
+    "PHILG102",
+    "PHILG110",
+    "PHILG111",
+    "PHILG115",
+    "PHILG120",
+    "PHILG125",
+    "PHILG140",
+    "PHILG150",
+    "PHOTG120",
+    "PHSCG100",
+    "PHYSG110",
+    "PHYSG111",
+    "PHYSG120",
     "PHYSG125",
+    "PHYSG185",
     "PHYSG280",
     "PHYSG285",
+    "POLSC1000",
+    "PSCIG100",
+    "PSCIG101",
+    "PSCIG103",
+    "PSCIG110",
+    "PSCIG130",
+    "PSCIG150",
+    "PSCIG181",
+    "PSCIG185",
+    "PSYCC1000",
+    "PSYCG110",
+    "PSYCG116",
+    "PSYCG118",
+    "PSYCG130",
+    "PSYCG140",
+    "PSYCG165",
     "PSYCG167",
+    "PSYCG250",
+    "PSYCG255",
+    "PSYCG260",
+    "PSYCG280",
+    "SIGNG200",
+    "SOCG100",
     "SOCG101",
-    "SOCG135"
+    "SOCG110",
+    "SOCG111",
+    "SOCG115",
+    "SOCG125",
+    "SOCG133",
+    "SOCG134",
+    "SOCG135",
+    "SOCG140",
+    "SOCG160",
+    "SOCG185",
+    "SOCG200",
+    "SPANG160",
+    "SPANG165",
+    "SPANG180",
+    "SPANG185",
+    "SPANG200",
+    "SPANG280",
+    "SPANG285",
+    "STATC1000",
+    "STATC1000E",
+    "THEAG100",
+    "THEAG102",
+    "THEAG106",
+    "THEAG108",
+    "THEAG111",
+    "THEAG112",
+    "THEAG120",
+    "THEAG175",
+    "THEAG176",
+    "THEAG177",
+    "THEAG178",
+    "THEAG210",
+    "VIETG180",
+    "VIETG185",
+    "VIETG280",
+    "VIETG285"
    ],
-   "unexplained": [],
-   "none_placed": false,
-   "course_id": [
-    {
-     "printed": "ARTHC1100",
-     "listed": "ARTG105",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "ARTHC1200",
-     "listed": "ARTG106",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "ECONC2001",
-     "listed": "ECONG170",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "ECONC2002",
-     "listed": "ECONG175",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "ENGLC1002",
-     "listed": "ENGLG112",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "ENGLC1003",
-     "listed": "ENGLG110",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "HISTC1001",
-     "listed": "HISTG170",
-     "matched_by": "course_id"
-    },
-    {
-     "printed": "HISTC1002",
-     "listed": "HISTG175",
-     "matched_by": "course_id"
-    }
+   "unexplained": [
+    "ANTHG100",
+    "ANTHG130",
+    "ANTHG140",
+    "ANTHG150",
+    "ANTHG185",
+    "ANTHG185L",
+    "ANTHG190",
+    "ANTHG200",
+    "ARTG100",
+    "ARTG103",
+    "ARTG104",
+    "ARTG105",
+    "ARTG106",
+    "ARTG107",
+    "ARTG116",
+    "ARTG121",
+    "ARTG123",
+    "ARTG127",
+    "ARTG128",
+    "ARTG129",
+    "ARTG130",
+    "ARTG139",
+    "ARTG142",
+    "ARTG150",
+    "ASTRG100",
+    "ASTRG100L",
+    "ATHLG235",
+    "ATHLG236",
+    "ATHLG239",
+    "ATHLG240",
+    "ATHLG243",
+    "ATHLG244",
+    "ATHLG246",
+    "ATHLG249",
+    "ATHLG250",
+    "ATHLG253",
+    "ATHLG254",
+    "ATHLG255",
+    "ATHLG256",
+    "ATHLG259",
+    "ATHLG260",
+    "ATHLG263",
+    "ATHLG264",
+    "ATHLG279",
+    "BIOLG100",
+    "BIOLG101",
+    "BIOLG104",
+    "BIOLG104L",
+    "BIOLG110",
+    "BIOLG120",
+    "BIOLG160",
+    "BIOLG180",
+    "BIOLG182",
+    "BIOLG183",
+    "BIOLG186",
+    "BIOLG210",
+    "BIOLG220",
+    "BIOLG225",
+    "BUSG100",
+    "CHEMG110",
+    "CHEMG130",
+    "CHEMG180",
+    "CHEMG185",
+    "CHEMG220",
+    "CHEMG225",
+    "CJG123",
+    "CJG140",
+    "CJG141",
+    "CMSTG100",
+    "CMSTG112",
+    "CMSTG180",
+    "CMSTG220",
+    "CMSTG225",
+    "CMSTG255",
+    "CMSTG260",
+    "CMSTG265",
+    "COLLG100",
+    "COMMC1000",
+    "COUNG104",
+    "COUNG105",
+    "COUNG150",
+    "COUNG151",
+    "COUNG152",
+    "COUNG153",
+    "COUNG154",
+    "COUNG155",
+    "COUNG156",
+    "CSG262",
+    "DANCG100",
+    "DANCG101",
+    "DANCG105",
+    "DANCG106",
+    "DANCG115",
+    "DANCG119",
+    "DANCG120",
+    "DANCG125",
+    "DANCG130",
+    "DANCG135",
+    "DANCG145",
+    "DANCG150",
+    "DANCG160",
+    "DANCG200",
+    "DANCG201",
+    "DANCG215",
+    "DANCG230",
+    "ECONG105",
+    "ECONG110",
+    "ECONG115",
+    "ECONG130",
+    "ECONG135",
+    "ECONG160",
+    "ECONG170",
+    "ECONG175",
+    "EDUCG180",
+    "ENGLC1000",
+    "ENGLC1000E",
+    "ENGLG110",
+    "ENGLG112",
+    "ENGLG114",
+    "ENGLG143",
+    "ENGLG147",
+    "ENGLG150",
+    "ENGLG155",
+    "ENGLG160",
+    "ENGLG161",
+    "ENGLG181",
+    "ENGLG270",
+    "ENGLG275",
+    "ENGLG281",
+    "ETHSG101",
+    "ETHSG103",
+    "ETHSG111",
+    "ETHSG120",
+    "ETHSG133",
+    "ETHSG134",
+    "ETHSG135",
+    "ETHSG150",
+    "ETHSG167",
+    "ETHSG181",
+    "ETHSG255",
+    "GEOGG100",
+    "GEOGG120",
+    "GEOGG130",
+    "GEOGG180",
+    "GEOGG180L",
+    "GEOGG185",
+    "GEOGG190",
+    "GEOLG105",
+    "GEOLG106",
+    "GEOLG110",
+    "GEOLG120",
+    "GLSTG101",
+    "GLSTG102",
+    "GLSTG130",
+    "GLSTG150",
+    "GLSTG230",
+    "HISTG110",
+    "HISTG120",
+    "HISTG121",
+    "HISTG140",
+    "HISTG150",
+    "HISTG155",
+    "HISTG161",
+    "HISTG162",
+    "HISTG170",
+    "HISTG175",
+    "HISTG180",
+    "HISTG185",
+    "HLEDG100",
+    "HLEDG107",
+    "HLEDG135",
+    "HLEDG220",
+    "KING100",
+    "KING101",
+    "KING110",
+    "MATHG100",
+    "MATHG103",
+    "MATHG104",
+    "MATHG115",
+    "MATHG115S",
+    "MATHG120",
+    "MATHG140",
+    "MATHG140S",
+    "MATHG170",
+    "MATHG180",
+    "MATHG185",
+    "MATHG280",
+    "MATHG285",
+    "MUSG101",
+    "MUSG103",
+    "MUSG108",
+    "MUSG139",
+    "MUSG143",
+    "MUSG145",
+    "PEG101",
+    "PEG103",
+    "PEG105",
+    "PEG108",
+    "PEG111",
+    "PEG114",
+    "PEG126",
+    "PEG132",
+    "PEG150",
+    "PEG158",
+    "PEG166",
+    "PEG173",
+    "PEG176",
+    "PEG178",
+    "PEG186",
+    "PEG192",
+    "PEG195",
+    "PEG196",
+    "PHILG100",
+    "PHILG102",
+    "PHILG110",
+    "PHILG111",
+    "PHILG115",
+    "PHILG120",
+    "PHILG125",
+    "PHILG140",
+    "PHILG150",
+    "PHOTG120",
+    "PHSCG100",
+    "PHYSG110",
+    "PHYSG111",
+    "PHYSG120",
+    "PHYSG125",
+    "PHYSG185",
+    "PHYSG280",
+    "PHYSG285",
+    "POLSC1000",
+    "PSCIG100",
+    "PSCIG101",
+    "PSCIG103",
+    "PSCIG110",
+    "PSCIG130",
+    "PSCIG150",
+    "PSCIG181",
+    "PSCIG185",
+    "PSYCC1000",
+    "PSYCG110",
+    "PSYCG116",
+    "PSYCG118",
+    "PSYCG130",
+    "PSYCG140",
+    "PSYCG165",
+    "PSYCG167",
+    "PSYCG250",
+    "PSYCG255",
+    "PSYCG260",
+    "PSYCG280",
+    "SIGNG200",
+    "SOCG100",
+    "SOCG101",
+    "SOCG110",
+    "SOCG111",
+    "SOCG115",
+    "SOCG125",
+    "SOCG133",
+    "SOCG134",
+    "SOCG135",
+    "SOCG140",
+    "SOCG160",
+    "SOCG185",
+    "SOCG200",
+    "SPANG160",
+    "SPANG165",
+    "SPANG180",
+    "SPANG185",
+    "SPANG200",
+    "SPANG280",
+    "SPANG285",
+    "STATC1000",
+    "STATC1000E",
+    "THEAG100",
+    "THEAG102",
+    "THEAG106",
+    "THEAG108",
+    "THEAG111",
+    "THEAG112",
+    "THEAG120",
+    "THEAG175",
+    "THEAG176",
+    "THEAG177",
+    "THEAG178",
+    "THEAG210",
+    "VIETG180",
+    "VIETG185",
+    "VIETG280",
+    "VIETG285"
    ],
-   "pass": true
+   "none_placed": true,
+   "pass": false
   },
   "invented": {
-   "count": 55,
-   "codes": [
-    "ACCTG100",
-    "AFSG100",
-    "ARTG108",
-    "ARTG109",
-    "ARTG115",
-    "ARTG118",
-    "ARTG138",
-    "ARTG145",
-    "ARTG160",
-    "ASAMG100",
-    "BIOLG221",
-    "BUSG139",
-    "CJG150",
-    "DANCG232",
-    "ECONG100",
-    "ECONG120",
-    "EDUCG210",
-    "EDUCG220",
-    "ENGLG127",
-    "ENGLG204",
-    "ENGLG205",
-    "ENGLG206",
-    "GLSTG100",
-    "GLSTG110",
-    "HISTG145",
-    "MATHG287",
-    "MUSG105",
-    "MUSG106",
-    "MUSG115",
-    "MUSG121",
-    "MUSG122",
-    "MUSG127",
-    "MUSG128",
-    "MUSG141",
-    "MUSG142",
-    "MUSG146",
-    "MUSG147",
-    "MUSG150",
-    "MUSG261",
-    "PHOTG190",
-    "SIGNG180",
-    "SIGNG185",
-    "SIGNG280",
-    "SIGNG285",
-    "SWHSG110",
-    "THEAG115",
-    "THEAG119",
-    "THEAG125",
-    "THEAG135",
-    "THEAG146",
-    "THEAG160",
-    "THEAG161",
-    "THEAG166",
-    "THEAG174",
-    "THEAG188"
-   ],
-   "flagged": [
-    "ACCTG100",
-    "AFSG100",
-    "ARTG108",
-    "ARTG109",
-    "ARTG115",
-    "ARTG118",
-    "ARTG138",
-    "ARTG145",
-    "ARTG160",
-    "ASAMG100",
-    "BIOLG221",
-    "BUSG139",
-    "CJG150",
-    "DANCG232",
-    "ECONG100",
-    "ECONG120",
-    "EDUCG210",
-    "EDUCG220",
-    "ENGLG127",
-    "ENGLG204",
-    "ENGLG205",
-    "ENGLG206",
-    "GLSTG100",
-    "GLSTG110",
-    "HISTG145",
-    "MATHG287",
-    "MUSG105",
-    "MUSG106",
-    "MUSG115",
-    "MUSG121",
-    "MUSG122",
-    "MUSG127",
-    "MUSG128",
-    "MUSG141",
-    "MUSG142",
-    "MUSG146",
-    "MUSG147",
-    "MUSG150",
-    "MUSG261",
-    "PHOTG190",
-    "SIGNG180",
-    "SIGNG185",
-    "SIGNG280",
-    "SIGNG285",
-    "SWHSG110",
-    "THEAG115",
-    "THEAG119",
-    "THEAG125",
-    "THEAG135",
-    "THEAG146",
-    "THEAG160",
-    "THEAG161",
-    "THEAG166",
-    "THEAG174",
-    "THEAG188"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": false,
    "status": "incomplete",
    "computed": [
-    25.0,
-    28.0
+    0.0,
+    0.0
    ],
    "stated": null,
    "against": null,
@@ -316,7 +646,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "2026-2027 Local General Education — Associate Degree Graduation Requirements",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -340,2540 +670,33 @@
    "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "1A. English Composition: select one course (3 units)",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "ENGL C1000",
-      "units": 4,
-      "units_max": 6,
-      "alternatives": [
-       {
-        "code": "ENGL C1000E",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "1B. Oral Communication and Critical Thinking: select one course (3 units)",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
-    "stated": {
-     "min": 3,
-     "max": 3
-    },
-    "courses": [
-     {
-      "code": "BUS G139",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CMST G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "COMM C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CMST G112",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CMST G220",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL C1003",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHIL G115",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHIL G125",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G130",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "AREA 2: Mathematics",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CS G262",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON G105",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON G115",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON G160",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G104",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G115",
-      "units": 4,
-      "units_max": 6,
-      "alternatives": [
-       {
-        "code": "MATH G115S",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G140",
-      "units": 4,
-      "units_max": 6,
-      "alternatives": [
-       {
-        "code": "MATH G140S",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G170",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G180",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G185",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G280",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G285",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MATH G287",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PSYC G140",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G125",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "STAT C1000",
-      "units": 4,
-      "units_max": 6,
-      "alternatives": [
-       {
-        "code": "STAT C1000E",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "AREA 3: Arts and Humanities",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ART G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G104",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G107",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G108",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ART G109",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ART G115",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ART G116",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G118",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ART G121",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G123",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G127",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G128",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G129",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G130",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G138",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ART G139",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G142",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G145",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ART G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART G160",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTH C1100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ARTH C1200",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CMST G180",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DANC G100",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DANC G101",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DANC G120",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DANC G125",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "DANC G232",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "HIST G110",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL C1002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL C1003",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL G114",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G127",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL G143",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G147",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G155",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G160",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G161",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G181",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G204",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL G205",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL G206",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL G270",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ENGL G275",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST C1001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "HIST C1002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "HIST G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G121",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G145",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "HIST G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G161",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G162",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G180",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G185",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUS G101",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUS G103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUS G105",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G106",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G108",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUS G115",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G121",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G122",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G127",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G128",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G139",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUS G141",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G142",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G143",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUS G145",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "MUS G146",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G147",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G150",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MUS G261",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "PHIL G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHIL G102",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHIL G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHIL G111",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHIL G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHIL G140",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHIL G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "PSCI G150",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHOT G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHOT G190",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "SIGN G180",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "SIGN G185",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "SIGN G200",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SIGN G280",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "SIGN G285",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "SPAN G160",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SPAN G165",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SPAN G180",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SPAN G185",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SPAN G200",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SPAN G280",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SPAN G285",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G102",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G106",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G108",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G111",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G112",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G115",
-      "units": 1,
-      "units_max": 2,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G119",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G125",
-      "units": 1,
-      "units_max": 2,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G135",
-      "units": 1,
-      "units_max": 2,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G146",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G160",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G161",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G166",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G174",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G175",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G176",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G177",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G178",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "THEA G188",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "THEA G210",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "VIET G180",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "VIET G185",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "VIET G280",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "VIET G285",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "AREA 4: Social and Behavioral Sciences",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "AFS G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ANTH G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ANTH G130",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ANTH G140",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ANTH G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ANTH G190",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ANTH G200",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ASAM G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BUS G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CMST G180",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CMST G225",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CMST G255",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CMST G265",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CJ G123",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CJ G140",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CJ G141",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CJ G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON C2001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON C2002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "HIST G110",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": true
-     },
-     {
-      "code": "ECON G130",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ECON G135",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "EDUC G180",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "EDUC G210",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "EDUC G220",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ETHS G103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "PSCI G103",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ETHS G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "GEOG G120",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ETHS G133",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "SOC G133",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ETHS G134",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "SOC G134",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ETHS G167",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ETHS G181",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "PSCI G181",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG G185",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG G190",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GLST G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "GLST G101",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GLST G102",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GLST G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "GLST G130",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GLST G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST C1001",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "HIST C1002",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "HIST G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G121",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G140",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G145",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "HIST G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G155",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G161",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G162",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G180",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HIST G185",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "HLED G220",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSCI G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSCI G101",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSCI G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSCI G130",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSCI G150",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "PHIL G150",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "POLS C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSCI G185",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC C1000",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G116",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G118",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G165",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G250",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G255",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G260",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G280",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G111",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G115",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G140",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G160",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G185",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G200",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "SWHS G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "SPAN G200",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "AREA 5: Natural Sciences",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ANTH G185",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ANTH G185L",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ASTR G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ASTR G100L",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G100",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G101",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G104",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G104L",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G160",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G180",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G182",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G183",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G186",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G210",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G220",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL G221",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BIOL G225",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHEM G110",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHEM G130",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHEM G180",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHEM G185",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHEM G220",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CHEM G225",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG G130",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG G180",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG G180L",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOL G105",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOL G106",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOL G110",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOL G120",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHSC G100",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYS G110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYS G111",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYS G120",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PHYS G185",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSYC G250",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "AREA 6: Ethnic Studies",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "AFS G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ASAM G100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ETHS G167",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "GEOG G120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ETHS G120",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSCI G103",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ETHS G103",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "PSCI G181",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ETHS G181",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G133",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ETHS G133",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOC G134",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ETHS G134",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "AREA 7E: Lifelong Understanding and Self-Development",
-    "rule": "choose_units",
-    "minimum": 3,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "ACCT G100",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ART G105",
-    "why": "not in the text (Area 3 prints ARTH C1100)"
-   },
-   {
-    "code": "ART G106",
-    "why": "not in the text (Area 3 prints ARTH C1200)"
-   },
-   {
-    "code": "ATHL G235",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G236",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G239",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G240",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G243",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G244",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G246",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G249",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G250",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G253",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G254",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G255",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G256",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G259",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G260",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G263",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G264",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "ATHL G279",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "CMST G260",
-    "why": "not in the text"
-   },
-   {
-    "code": "COLL G100",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G104",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G105",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G150",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G151",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G152",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G153",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G154",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G155",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "COUN G156",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "DANC G105",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "DANC G106",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "DANC G115",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G119",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G130",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G135",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G145",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G150",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G160",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G200",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G201",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G215",
-    "why": "not in the text"
-   },
-   {
-    "code": "DANC G230",
-    "why": "not in the text"
-   },
-   {
-    "code": "ECON G170",
-    "why": "not in the text (Area 4 prints ECON C2001)"
-   },
-   {
-    "code": "ECON G175",
-    "why": "not in the text (Area 4 prints ECON C2002)"
-   },
-   {
-    "code": "ENGL G110",
-    "why": "not in the text (Area 1B/3 print ENGL C1003)"
-   },
-   {
-    "code": "ENGL G112",
-    "why": "not in the text (Area 3 prints ENGL C1002)"
-   },
-   {
-    "code": "ENGL G281",
-    "why": "not in the text"
-   },
-   {
-    "code": "ETHS G101",
-    "why": "not in the text"
-   },
-   {
-    "code": "ETHS G111",
-    "why": "not in the text"
-   },
-   {
-    "code": "ETHS G135",
-    "why": "not in the text"
-   },
-   {
-    "code": "ETHS G150",
-    "why": "not in the text"
-   },
-   {
-    "code": "ETHS G255",
-    "why": "not in the text"
-   },
-   {
-    "code": "GLST G230",
-    "why": "not in the text"
-   },
-   {
-    "code": "HIST G170",
-    "why": "not in the text (HIST C1001 printed)"
-   },
-   {
-    "code": "HIST G175",
-    "why": "not in the text (HIST C1002 printed)"
-   },
-   {
-    "code": "HLED G100",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "HLED G107",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "HLED G135",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "KIN G100",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "KIN G101",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "KIN G110",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G101",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G103",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G105",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G108",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G111",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G114",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G126",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G132",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G150",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G158",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G166",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G173",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G176",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G178",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G186",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G192",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G195",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PE G196",
-    "why": "not in the text; Area 7E list cut off"
-   },
-   {
-    "code": "PHYS G125",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHYS G280",
-    "why": "not in the text"
-   },
-   {
-    "code": "PHYS G285",
-    "why": "not in the text"
-   },
-   {
-    "code": "PSYC G167",
-    "why": "not in the text (only ETHS G167 printed)"
-   },
-   {
-    "code": "SOC G101",
-    "why": "not in the text"
-   },
-   {
-    "code": "SOC G135",
-    "why": "not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The award is the CSU General Education Breadth certificate, but the source page is Golden West College's 2026-2027 Local General Education (Associate Degree Graduation Requirements) pattern, Areas 1 through 7E; the closed list matches this local pattern. A reviewer should confirm this is the right page for the award.",
-   "The page states 'Completion of a minimum of 24 units as listed under Areas 1 through 7E' as the local GE option for the associate degree. It gives no total for this certificate, so total_units is left null. The 60-unit and 18-unit major figures are general associate degree rules, not totals for this award.",
-   "1A and 1B each print '(3 units)' in the heading, recorded as stated, although ENGL C1000 prints 4-6 units and ENGL C1003 prints 4.",
-   "The catalog prints ART G139; the closed list stores it as ARTG139 with no space. It is treated as the same closed-list course (catalog_addition false).",
-   "In Area 3 the catalog prints the pairs 'ECON G120 or HIST G110' and 'HIST G110 or ECON G120' as two rows, and likewise 'PHIL G150 or PSCI G150' and 'PSCI G150 or PHIL G150'. Each pair is recorded once, under the first printed row.",
-   "In Area 4 the cross-listed pairs are printed twice: ECON G120/HIST G110, ETHS G103/PSCI G103, ETHS G120/GEOG G120, ETHS G133/SOC G133, ETHS G134/SOC G134 and ETHS G181/PSCI G181. Each is recorded once, under the first printed row.",
-   "Units for 'or' alternatives are printed only on the first row, so alternatives have units null.",
-   "THEA G115, G125 and G135 print '1,2' units, recorded as units 1 and units_max 2.",
-   "Area 6 reads 'Select a course from any Area with an * or complete a minimum of 3 units from below'. No asterisks appear in the extracted text, so the starred courses in other areas cannot be identified.",
-   "Area 7E reads 'Select a minimum of 3 semester units, or an additional 3 units from Areas 1-6'. The text is cut off after 'ACCT G100 Introduct', so the Area 7E list is incomplete. ACCT G100 is recorded with units null.",
-   "Area minimums are recorded as choose_units with stated null, because only 'Select a minimum of 3 semester units' is printed.",
-   "The page navigation also shows 2025-2026 Local General Education and Cal-GETC links. The section read is headed 2026-2027.",
-   "No program outcomes or careers are printed.",
-   "Part 2: The source page is the 2026-2027 Local General Education / Associate Degree Graduation Requirements page, not a section for the CSU General Education Breadth Certificate of Achievement; blocks record the local GE Areas 1-7E printed there. A reviewer should confirm the correct page for this award.",
-   "Part 2: No total for the certificate is printed; the 24-unit local GE minimum, 18-unit major minimum and 60-unit degree sentence are generic associate degree rules and are not recorded as this award's totals.",
-   "Part 2: The Area 7E course list is cut off after 'ACCT G100 Introduct'; many closed-list courses (PE, ATHL, COUN, KIN, HLED, etc.) likely belong there but are not in the text.",
-   "Part 2: PSYC G250 is printed in both Area 4 and Area 5 and is recorded in each block.",
-   "Part 2: Area 6 rule: 'Select a course from any Area with an * or complete a minimum of 3 units from below'; no asterisks appear in the extracted text.",
-   "Part 2: Menu shows 2025-2026 Local General Education while heading shows 2026-2027; check catalog year.",
-   "Part 2: No program outcomes or careers are printed.",
-   "Read in 2 parts, because one reply could not hold the whole record."
+   "The college's current catalog does not print this program, so the record holds no course.",
+   "The catalog's list of 134 programs has no 'CSU General Education Breadth'. Its General Education page offers Local General Education and Cal-GETC, and says that students who complete the second 'are also eligible to receive the Cal-GETC Certificate of Achievement', which is 45476 and has its own record here."
   ]
  },
- "extracted_run": "46235193055",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52634205359",
+ "hand_filed": {
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 0,
+  "public": false,
+  "source_url": "https://catalog.cccd.edu/golden-west/general-education/",
+  "retrieved": "2026-12-29 15:10-15:12 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "9723b5b8c2084c14d97143276ab42b3937f6facc779b65cc2a2d83c16f3faa9a",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (290 listed)"
+ }
 }

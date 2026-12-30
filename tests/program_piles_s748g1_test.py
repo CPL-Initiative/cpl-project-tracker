@@ -21,7 +21,8 @@ plan since S681). The shared checks are tests/program_piles_s739_common.py's, ru
     both figures, the sum inside the printed range, the note that says no total is printed, and the list whose
     figure depends on another choice;
   * the holds: the eight Mt. San Antonio records today's scorer passes carry no gap (a free reconcile is their
-    lever), and Viticulture Levels 2 and 3 place none of their courses.
+    lever), and Viticulture Levels 2 and 3 placed none of their courses as this pile read them (each has a record of
+    its own entry since S880).
 
 Run from repo root: python3 tests/program_piles_s748g1_test.py
 """
@@ -34,6 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import program_piles_s739_common as T  # noqa: E402
 import _program_piles_s742 as B9  # noqa: E402
 import _program_piles_s748g1 as M  # noqa: E402
+import _program_requirements_hand_filed as HF  # noqa: E402
 
 B, NG, S = B9.B, B9.NG, B9.S
 P = B.P
@@ -216,10 +218,15 @@ check(NG.units_within_printed_range(g) is not None and B.same(g["score"]["arithm
       and B.same(g["score"]["arithmetic"]["stated"], [21, 22]) and e["words"] in f["score"]["gaps"][0]["words"]
       and W.gap_noted(g) is not None and W.gap_noted(g)[0] == "units_within_printed_range",
       "40003: the sum of 22 sits inside the printed 21-22 above its low end, and the note that says why is filed")
+# The two programs have records of their own entries since S880. The reads this pile was written on stand in that batch's manifest.
+with open(HF.manifest_path(HF.MISSING_15), encoding="utf-8") as fh:
+    WAS = {r["control_number"]: r["before"] for r in json.load(fh)["replaced"] if r["slug"] == W.slug}
 for cn in ("42208", "42210"):
-    f = W.load(cn)
+    f = WAS[cn]
     check(not f["score"]["coverage"]["pass"] and f["score"]["coverage"]["placed"] == 0 and not f["score"].get("gaps")
-          and not NG.collectable(f["score"]), "%s: places none of its courses, so no gap collects it" % cn)
+          and not NG.collectable(f["score"]), "%s: placed none of its courses as this pile read it, so no gap collects it" % cn)
+    check(W.load(cn)["hand_filed"]["batch"] == HF.MISSING_15 and W.load(cn)["score"]["coverage"]["placed"] > 0,
+          "%s: the record of its own entry took that read's place, and places courses" % cn)
 
 # ── Mt. San Antonio ──
 W = MTSAC.W

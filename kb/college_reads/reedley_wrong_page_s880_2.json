@@ -1,0 +1,28 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records that hold another program's page: 01757 Animal Science A.S. The section's page (run 52629540480) prints the degree and names its own entry, 3697: that entry. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3697",
+   "why": "01757: the degree's own entry",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  }
+ ]
+}

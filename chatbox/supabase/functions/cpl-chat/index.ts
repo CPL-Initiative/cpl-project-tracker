@@ -189,7 +189,7 @@ const MODEL = Deno.env.get("CPL_CHAT_MODEL") || "claude-sonnet-5";
 // database timeout into a 500, and it still does, sooner.
 //
 // A cut request surfaces as an error the route already handles (supabase-js
-// returns `{ error: { message: "TimeoutError: …" } }` rather than throwing), so
+// returns `{ error: { message: "AbortError: …" } }` rather than throwing), so
 // every route fails safe exactly as it does on a statement timeout, and the
 // function logs carry one line per cut: `route time limit: 5000 ms cut POST
 // /rest/v1/rpc/search_college_programs after 5003 ms`. Read them after every
@@ -228,6 +228,9 @@ function fetchWithRouteLimit(input: any, init: any, limitMs: number, doFetch: an
   return doFetch(input, { ...(init || {}), signal }).catch((e: any) => {
     if (timeout.aborted) {
       console.error(`route time limit: ${limitMs} ms cut ${String(method).toUpperCase()} ${routePath(url)} after ${Date.now() - started} ms`);
+      // An AbortError, for supabase-js never tries one again. A TimeoutError from a signal that is not the request's own it does,
+      // up to three times, 1, 2 and 4 s apart (postgrest-js fetchWithRetry), so one table read held a question 27 s (2026-12-29).
+      throw new DOMException(`the read was cut after ${limitMs} ms`, "AbortError");
     }
     throw e;
   });
@@ -272,15 +275,38 @@ function recordRead(t: any, url: string, ms: number, ok: boolean): void {
   if (!t || !Array.isArray(t.reads) || t.reads.length >= TIMING_READS_KEPT) return;
   t.reads.push({ p: readLabel(url), ms: Math.max(0, Math.round(ms)), ok: !!ok });
 }
+// A DATABASE THAT DOES NOT ANSWER ENDS THE QUESTION SOON (2026-12-29). It stopped for an hour that day, and each question
+// waited out every read in turn while the page said that she was thinking (Sam: "sierra seems to be stuck processing").
+// Once four reads got no answer and none has got one, no further read is sent (a refusal such as 404 is an answer). And the reads before the model stop at 25 s:
+// of 80 timed answers nine in ten were done by 15, and her page waits 45 for the first word. A table write is never refused.
+const SILENT_AFTER = 4, READS_BUDGET_MS = 25000;
+function databaseSilent(t: any): boolean {
+  return !!t && !t.heard && t.unheard > 0;
+}
+function readRefused(t: any, url: string, method: string, nowMs: number): string {
+  if (!t || !routeLimitApplies(url, method)) return "";
+  if (databaseSilent(t) && t.unheard >= SILENT_AFTER) return `${t.unheard} reads got no answer and none got one`;
+  if (!Object.prototype.hasOwnProperty.call(t.marks || {}, "model_sent") && nowMs - t.start > READS_BUDGET_MS) return `the reads passed ${READS_BUDGET_MS} ms`;
+  return "";
+}
 // Wraps the route-limited fetch, so every read keeps its time limit and gains a
 // duration. A read that throws (a cut, a network failure) is recorded as not ok
 // and the error is rethrown unchanged.
 function timedFetch(input: any, init: any, t: any, doFetch: any, now: any): Promise<any> {
   const url = typeof input === "string" ? input : (input && input.href) ? input.href : (input && input.url) || "";
   const started = now();
+  const why = readRefused(t, url, (init && init.method) || (input && input.method) || "GET", started);
+  if (why) {
+    recordRead(t, url, 0, false);
+    return Promise.reject(new DOMException(`not sent: ${why}`, "AbortError"));
+  }
   return doFetch(input, init).then(
-    (res: any) => { recordRead(t, url, now() - started, !!(res && res.ok)); return res; },
-    (e: any) => { recordRead(t, url, now() - started, false); throw e; },
+    (res: any) => {
+      recordRead(t, url, now() - started, !!(res && res.ok));
+      if (t && res && (res.ok || res.status < 500)) t.heard = true; else if (t) t.unheard = (t.unheard || 0) + 1;
+      return res;
+    },
+    (e: any) => { recordRead(t, url, now() - started, false); if (t) t.unheard = (t.unheard || 0) + 1; throw e; },
   );
 }
 function timingsRow(t: any, endMs: number, extra: any): any {
@@ -7733,6 +7759,15 @@ Deno.serve(async (req: Request) => {
     ]);
     const faqGroups = await faqRead;
     markTiming(timings, "retrieved", Date.now());
+
+    // Not one read answered: say so now, before the daily count and the paid call. She would have had nothing to answer from.
+    if (databaseSilent(timings)) {
+      console.error(`cpl-chat: the database did not answer (${timings.reads.length} reads tried); the model was not asked`);
+      return new Response(JSON.stringify({ error: "database_unavailable" }), {
+        status: 503,
+        headers: { ...headers, "Content-Type": "application/json" },
+      });
+    }
 
     // A FAILED KNOWLEDGE SEARCH ANSWERS WITH WHAT LOADED (S519, 2026-10-29). Sam asked
     // about a firefighter certificate at Bakersfield while the daily MAP Custom Report load

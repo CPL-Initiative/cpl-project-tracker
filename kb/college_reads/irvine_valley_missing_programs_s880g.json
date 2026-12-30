@@ -1,0 +1,34 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): the 2026-2027 Cal-GETC chart of Irvine Valley College (run 52630694563) prints each course by its subject's full name ('ADMINISTRATION OF JUSTICE 2'). This read asks for the catalog's own list of course subjects, which prints each name with its code, so the certificate's record (44990) can hold the codes. Two JSON calls of the catalog's navigation. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Irvine Valley College",
+ "outside_hosts": {
+  "curriqunet.com": "Irvine Valley College (irvine.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "questions": {
+  "subjects": "The catalog's list of course subjects: each subject's name with its code."
+ },
+ "keywords": [
+  "Accounting|Theatre"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 60000,
+ "pages": [
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=48955",
+   "why": "the Courses section of the catalog: the node that lists its subjects",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "subjects"
+   ],
+   "url": "https://irvine.curriqunet.com/Catalog/_getNavigation?id=4690&parentId=49041",
+   "why": "the course subjects by name and code (44990)",
+   "capture_view": true
+  }
+ ]
+}

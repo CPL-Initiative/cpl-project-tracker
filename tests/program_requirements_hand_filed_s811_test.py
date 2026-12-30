@@ -104,14 +104,18 @@ check(on_file == len(hand) and on_file > 500, "every hand-read record on file is
 under = [k for k, (_, f) in hand.items() if f["hand_filed"]["public"] is False]
 check(len(under) > 100, "the build holds the records under the line (%d)" % len(under))
 wrong = []
+# A record a later read emptied of another program's courses (S880) has no list to check: the one flag it carries says that
+# the college's catalog does not print the program, in place of the flag that asks for a check against the catalog.
+GONE = {code for code, _ in B.NOT_IN_CATALOG.values()} | {B.RETIRED_CAL_GETC}
 for key, (path, filed) in hand.items():
     own, got = filed["hand_filed"]["confidence"], D.bar_of_filed(path, filed)
     bar, codes = got[B.BAR], [f["code"] for f in got[B.FLAGS]]
     low = [f["words"] for f in got[B.FLAGS] if f["code"] == B.READER_LOW]
     computed = B.assess(filed, D.source_of(path, filed), holders=D.holders_of(path), college=key.rsplit("_", 1)[0])
+    emptied = filed["record"]["blocks"] == [] and len(codes) == 1 and codes[0] in GONE
     if not (bar["value"] == own and bar.get("machine_value", "none kept") == computed[B.BAR]["value"]
             and bar.get(B.HAND_READ) == {"confidence": own, "batch": filed["hand_filed"]["batch"]}
-            and (len(low) == 1 and (" %d of 100" % own) in low[0] if own < B.READER_LINE else not low)
+            and (len(low) == 1 and (" %d of 100" % own) in low[0] if own < B.READER_LINE and not emptied else not low)
             and (B.NO_SUBJECT in codes) == (B.NO_SUBJECT in filed["hand_filed"]["flags"])
             and codes[-len(computed[B.FLAGS]) or len(codes):] == [f["code"] for f in computed[B.FLAGS]]):
         wrong.append((key, own, bar, codes))
@@ -332,7 +336,7 @@ on_disk = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.j
 check(set(HF.BATCHES) == on_disk - set(HF.ELSEWHERE) and set(HF.ELSEWHERE) <= on_disk
       and {HF.BATCH, HF.MATCHES, HF.MISSING, HF.MISSING_2, HF.MISSING_3, HF.MISSING_4, HF.MISSING_5, HF.MISSING_6,
            HF.MISSING_7, HF.MISSING_8, HF.MISSING_9, HF.MISSING_10, HF.MISSING_11,
-           HF.MISSING_12, HF.MISSING_13, HF.MISSING_14} <= set(HF.BATCHES),
+           HF.MISSING_12, HF.MISSING_13, HF.MISSING_15, HF.MISSING_14} <= set(HF.BATCHES),
       "every manifest on disk is a batch the filer lists, or one another script files: %r" % sorted(on_disk ^ set(HF.BATCHES)))
 check(all(HF.BATCHES[b]["handoff"] == json.load(open(HF.manifest_path(b)))["handoff"] for b in HF.BATCHES),
       "a batch's handoff is its manifest's own")

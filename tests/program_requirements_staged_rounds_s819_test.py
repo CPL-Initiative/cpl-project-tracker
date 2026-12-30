@@ -96,7 +96,8 @@ check(not os.path.exists(os.path.join(R.COLLEGE_DIR, "glendale_community", "reco
 # batch's record, by the digest pinned here, as what it replaced (kb/_program_records_read_again.py, S880).
 import _program_records_read_again as RA  # noqa: E402
 later = {(s, r["control_number"]) for s, r in recs if (RA.replaced(s, r["control_number"]) or {}).get("filed_sha256") == r["sha256"]}
-check(later == {("sierra", "10808"), ("sierra", "12059")}, "a later read stands in place of two records of this batch: %r" % sorted(later))
+check(later == {("sierra", "10808"), ("sierra", "12059"), ("el_camino", "02483"), ("sierra", "37742")},
+      "a later read stands in place of four records of this batch, the last two on another program's page: %r" % sorted(later))
 posted = 0
 for slug, col in man["colleges"].items():
     rows, skipped = C.load_rows(col["college"])
@@ -106,7 +107,7 @@ for slug, col in man["colleges"].items():
         cn = r["control_number"]
         hf = (have.get(cn) or {}).get("checks", {}).get("hand_filed")
         if (slug, cn) in later:
-            check((hf or {}).get("batch") == RA.BATCH and int(have[cn]["extracted_run"]) > int(R.HAND_RUN),
+            check((hf or {}).get("batch") in RA.BATCHES and int(have[cn]["extracted_run"]) > int(R.HAND_RUN),
                   "%s %s posts as the later read's record" % (slug, cn))
             continue
         ok = hf == {"batch": R.BATCH, "confidence": r["confidence"], "public": r["public"]}

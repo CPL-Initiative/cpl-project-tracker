@@ -17,9 +17,13 @@ removes them with `git rm`. The failures this pins:
     move cannot complete with the repo file's identity;
   * the one-time move's workflow or trigger coming back, so another branch could run it.
 
-The live gate needs the base tree: in GitHub Actions it fetches main's trees alone
-(--filter=blob:none, so no receipt is downloaded); in a session it reads origin/main
-when that ref exists, and says so when it does not. RECEIPT_GATE_BASE names another.
+The live gate compares this tree with the commit it was made from (base_of), never with
+main's newest: a file main gained after a branch was cut is not one the branch removed.
+On 2026-12-29 the display job committed one applied record to main and every open pull
+request went red. In GitHub Actions the base is HEAD's first parent (main's commit in the
+merge CI tests), its trees alone (--filter=blob:none, so no receipt is downloaded); in a
+session it is the merge base with origin/main, and the test says so when that ref is
+missing. RECEIPT_GATE_BASE names another.
 
 Run from the repo root: python3 tests/receipt_move_gate_test.py
 """
@@ -369,64 +373,148 @@ check("unexpected staged changes" in slim and "^D\tkb/receipts/program_requireme
 check(slim.count("inputs.mode == 'apply'") == 3, "dry-run writes nothing: every writing step is apply-only")
 
 
-# ---- the live gate: this tree against the base branch's.
-def g(*a):
-    r = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
-    return r.returncode, r.stdout
+# ---- the live gate: this tree against the commit it was made from.
+def in_repo(root):
+    """git in `root`: (exit code, output)."""
+    def g(*a):
+        r = subprocess.run(["git", *a], cwd=root, capture_output=True, text=True)
+        return r.returncode, r.stdout
+    return g
 
 
-base_ref = os.environ.get("RECEIPT_GATE_BASE")
-promisor = False
-if not base_ref and os.environ.get("GITHUB_ACTIONS") == "true":
-    # Into a ref of its own, so FETCH_HEAD and origin/main stay as the job left them.
-    code, _ = g("fetch", "-q", "--no-tags", "--depth=1", "--filter=blob:none", "origin", "+main:refs/receipt-gate/main")
-    check(code == 0, "CI fetched main's trees for the gate")
-    base_ref, promisor = "refs/receipt-gate/main", True
-if not base_ref and g("rev-parse", "-q", "--verify", "refs/remotes/origin/main")[0] == 0:
-    base_ref = "refs/remotes/origin/main"
+def base_of(root, actions):
+    """(ref, trees_alone): the commit HEAD was made from, or (None, False) when it cannot be told. In Actions it is
+    HEAD's first parent, read from the commit itself (a one-commit checkout holds no parent): main's commit in the merge
+    a pull request is tested as, the commit before on main. In a session it is the merge base with origin/main."""
+    g = in_repo(root)
+    if actions:
+        parents = [x[7:] for x in g("cat-file", "commit", "HEAD")[1].split("\n\n", 1)[0].splitlines()
+                   if x.startswith("parent ")]
+        # Into a ref of its own, so FETCH_HEAD and origin/main stay as the job left them.
+        ok = parents and g("fetch", "-q", "--no-tags", "--depth=1", "--filter=blob:none", "origin",
+                           "+%s:refs/receipt-gate/base" % parents[0])[0] == 0
+        return ("refs/receipt-gate/base", True) if ok else (None, False)
+    main = "refs/remotes/origin/main"
+    if g("rev-parse", "-q", "--verify", main)[0] != 0:
+        return None, False
+    code, out = g("merge-base", "HEAD", main)
+    if code == 0 and out.strip():
+        return out.strip(), False
+    print("note: this clone does not reach the commit the branch was cut from, so the gate reads main's newest; "
+          "a file main gained since reads as removed here (git fetch --deepen=200 origin main)")
+    return main, False
+
+
+def live_gate(root, base_ref, trees_alone, index_path=None):
+    """[(what, files at the base, files gone here, problems)] for each stored kind; a file is gone when the base tree
+    holds it and HEAD's does not."""
+    g = in_repo(root)
+
+    def read_blob(blob):
+        if trees_alone or g("cat-file", "-e", blob)[0] != 0:
+            return None
+        return subprocess.run(["git", "cat-file", "blob", blob], cwd=root, capture_output=True).stdout
+
+    out = []
+    for what, folders, items_of, gate in (
+            ("display receipt and applied record", ("kb/receipts/",),
+             lambda ls: M.tracked(ls) + S.tracked_applied(ls), M.gate),          # S695: applied records too
+            # S695: the dated row audit reports, by size. -l reads each blob's size, which a blob-less fetch would
+            # download one by one: CI reads names alone.
+            ("row audit report", ("kb/row_audit/",), P.tracked_reports, P.gate),
+            # S874: the fold reports and regional crosswalks, by blob, as the display receipts are.
+            ("fold report and regional crosswalk", ("kb/unclassified_fold/", "kb/regional_cpl_out/"), D.tracked, M.gate)):
+        code, base = g("ls-tree", "-r", *([] if trees_alone else ["-l"]), base_ref, "--", *folders)
+        check(code == 0, "the base tree %s lists %s" % (base_ref, ", ".join(folders)))
+        head = {x.split("\t", 1)[1] for x in g("ls-tree", "-r", "HEAD", "--", *folders)[1].splitlines() if "\t" in x}
+        items = items_of(base)
+        out.append((what, len(items), sum(1 for x in items if x["path"] not in head),
+                    gate(items, head, index_path, read_blob=read_blob)))
+    return out
+
+
+# The two cases, in a repository of its own: main gains a record after a branch is cut (no fault of the branch), and a
+# branch removes one that was never stored (the fault the gate is for). Each as CI tests it and as a session reads it.
+d = tempfile.mkdtemp()
+try:
+    origin, work = os.path.join(d, "origin.git"), os.path.join(d, "work")
+    names = ["program_requirement_records_display_2026-11-13_%s.applied_4500000000%d.json" % (b, i)
+             for i, b in enumerate(("aaaaaaaaaaaa", "bbbbbbbbbbbb"))]
+    KEPT, GAINED = ("kb/receipts/" + n for n in names)
+
+    def at(folder, *a):
+        r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *a],
+                           cwd=folder, capture_output=True, text=True)
+        assert r.returncode == 0, (a, r.stderr)
+        return r.stdout.strip()
+
+    def commit(message, path, text):
+        full = os.path.join(work, path)
+        if text is None:
+            os.remove(full)
+        else:
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            open(full, "w").write(text)
+        at(work, "add", "-A")
+        at(work, "commit", "-q", "-m", message)
+        return at(work, "rev-parse", "HEAD")
+
+    at(d, "init", "-q", "--bare", "-b", "main", origin)
+    for k in ("uploadpack.allowFilter", "uploadpack.allowAnySHA1InWant"):      # as GitHub serves it
+        at(origin, "config", k, "true")
+    at(d, "init", "-q", "-b", "main", work)
+    at(work, "remote", "add", "origin", "file://" + origin)
+    cut = commit("main as the branches were cut", KEPT, '{"planned": 1}\n')
+    for branch, path, text in (("adds", "docs/a.md", "a\n"), ("removes", KEPT, None)):
+        at(work, "checkout", "-q", "-b", branch, cut)
+        commit("the branch's change", path, text)
+        commit("a second commit", "docs/b.md", "b\n")
+        at(work, "checkout", "-q", "-b", branch + "-tested", cut)
+        at(work, "merge", "-q", "--no-ff", "-m", "the merge CI tests", branch)
+    at(work, "checkout", "-q", "main")
+    own = commit("main's own next commit", "docs/c.md", "c\n")
+    newest = commit("main gains a record after that and after both were cut", GAINED, '{"planned": 2}\n')
+    at(work, "push", "-q", "origin", "--all")
+    at(work, "fetch", "-q", "origin")
+    none = os.path.join(d, "no_index")
+
+    def gone_at(ref, actions, against=None):
+        """(files gone, problems) of `ref`: CI in a one-commit checkout of its own, a session in the working clone."""
+        root = work
+        if actions:
+            root = tempfile.mkdtemp(dir=d)
+            at(root, "init", "-q")
+            at(root, "remote", "add", "origin", "file://" + origin)
+            at(root, "fetch", "-q", "--depth=1", "origin", at(work, "rev-parse", ref))
+        at(root, "checkout", "-q", "--detach", "FETCH_HEAD" if actions else ref)
+        base = (against, False) if against else base_of(root, actions)
+        check(base[0] is not None, "the commit %s was made from is found" % ref)
+        return live_gate(root, base[0], base[1], none)[0][2:]
+
+    for how, ref, actions in (("CI, on the merge it tests", "adds-tested", True), ("a session, on the branch", "adds", False),
+                              ("CI, on main's own commit while main moved on", own, True)):
+        check(gone_at(ref, actions) == (0, []), "a record main gained later is no removal (%s)" % how)
+    check(gone_at("adds-tested", False, newest) == (1, ["%s left the tree with no index entry" % GAINED]),
+          "read against main's newest, as the gate read until S880, the same tree fails for a record it never had")
+    for how, ref, actions in (("CI, on the merge it tests", "removes-tested", True), ("a session, on the branch", "removes", False)):
+        check(gone_at(ref, actions) == (1, ["%s left the tree with no index entry" % KEPT]),
+              "a record the branch removed unstored still fails (%s)" % how)
+finally:
+    shutil.rmtree(d, ignore_errors=True)
+
+base_ref, trees_alone = os.environ.get("RECEIPT_GATE_BASE"), False
+actions = os.environ.get("GITHUB_ACTIONS") == "true"
+if not base_ref:
+    base_ref, trees_alone = base_of(ROOT, actions)
+    check(base_ref or not actions, "CI fetched the trees of the commit this one was made from")
 if not base_ref:
     print("note: no base branch on disk (no origin/main); the live gate runs in CI")
 else:
-    code, base_listing = g("ls-tree", "-r", base_ref, "--", "kb/receipts/")
-    check(code == 0, "the base tree %s lists kb/receipts" % base_ref)
-    code, head_listing = g("ls-tree", "-r", "HEAD", "--", "kb/receipts/")
-    head_paths = {line.split("\t", 1)[1] for line in head_listing.splitlines() if "\t" in line}
-
-    def read_blob(blob):
-        if promisor or g("cat-file", "-e", blob)[0] != 0:
-            return None
-        return subprocess.run(["git", "cat-file", "blob", blob], cwd=ROOT, capture_output=True).stdout
-
-    base_items = M.tracked(base_listing) + S.tracked_applied(base_listing)  # S695: applied records too
-    problems = M.gate(base_items, head_paths, read_blob=read_blob)
-    gone = sum(1 for x in base_items if x["path"] not in head_paths)
-    for p in problems[:20]:
-        print("  " + p)
-    check(not problems, "every display receipt and applied record this tree removed from %s is stored and "
-          "indexed (%d removed, %d problems)" % (base_ref, gone, len(problems)))
-    print("gate: %d display receipts and applied records on %s, %d removed here, each stored"
-          % (len(base_items), base_ref, gone))
-    # S695: the dated row audit reports, by size (and sha256 where the blob is on disk).
-    # -l reads each blob's size, which a blob-less fetch would download one by one: CI reads names alone.
-    code, ra_base = g("ls-tree", "-r", *([] if promisor else ["-l"]), base_ref, "--", "kb/row_audit/")
-    check(code == 0, "the base tree %s lists kb/row_audit" % base_ref)
-    code, ra_head = g("ls-tree", "-r", "HEAD", "--", "kb/row_audit/")
-    ra_paths = {line.split("\t", 1)[1] for line in ra_head.splitlines() if "\t" in line}
-    ra_items = P.tracked_reports(ra_base)
-    ra_problems = P.gate(ra_items, ra_paths, read_blob=read_blob)
-    for p in ra_problems[:20]:
-        print("  " + p)
-    check(not ra_problems, "every row audit report this tree removed from %s is stored with its size and sha256 "
-          "(%d problems)" % (base_ref, len(ra_problems)))
-    # S874: the fold reports and regional crosswalks, by blob, as the display receipts are.
-    code, do_base = g("ls-tree", "-r", base_ref, "--", "kb/unclassified_fold/", "kb/regional_cpl_out/")
-    check(code == 0, "the base tree %s lists the dated output folders" % base_ref)
-    code, do_head = g("ls-tree", "-r", "HEAD", "--", "kb/unclassified_fold/", "kb/regional_cpl_out/")
-    do_paths = {line.split("\t", 1)[1] for line in do_head.splitlines() if "\t" in line}
-    do_problems = M.gate(D.tracked(do_base), do_paths, read_blob=read_blob)
-    for p in do_problems[:20]:
-        print("  " + p)
-    check(not do_problems, "every fold report and regional crosswalk this tree removed from %s is stored and indexed "
-          "(%d problems)" % (base_ref, len(do_problems)))
+    for what, n, gone, problems in live_gate(ROOT, base_ref, trees_alone):
+        for p in problems[:20]:
+            print("  " + p)
+        check(not problems, "every %s this tree removed from %s is stored and indexed (%d removed, %d problems)"
+              % (what, base_ref, gone, len(problems)))
+        print("gate: %d %ss at %s, %d removed here, each stored" % (n, what, base_ref[:40], gone))
 
 print("ok: receipt move gate pass (%d checks)" % passed)

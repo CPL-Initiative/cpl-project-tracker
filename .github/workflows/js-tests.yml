@@ -2082,6 +2082,11 @@ jobs:
       - name: Program requirements display apply (receipt parse, rollback)
         if: matrix.shard == 6
         run: python3 tests/program_requirements_display_apply_test.py
+      # The fingerprint that apply compares (S880): the trigger's value is the step's own, a run rewrites only the rows
+      # whose facts changed and opens no display to find them, and the undo leaves the table as it was.
+      - name: Program display fingerprints against Postgres
+        if: matrix.shard == 6
+        run: python3 tests/program_display_facts_sql_proof.py
       # The display receipt store (S680, #3476): no display receipt in a commit
       # (the ignore rule), the runner stores it in cpl-receipts before it
       # applies (the workflow's step order), and the apply reads only bytes
@@ -2100,9 +2105,11 @@ jobs:
         if: matrix.shard == 4
         run: python3 tests/dated_output_prune_test.py
       # The one-time move of the display receipts committed before S680 (#3476
-      # Part 4 step 4): every display receipt main tracks that this tree removed
-      # must have an index entry naming its blob. It fetches main's trees alone
-      # (--filter=blob:none), never a receipt. Pure-stdlib python and git.
+      # Part 4 step 4): every display receipt this change removed must have an
+      # index entry naming its blob. The tree is compared with the commit it
+      # stands on, never the newest main, which may have gained a file since
+      # (S880). It fetches that commit's trees alone (--filter=blob:none), never a
+      # receipt. Pure-stdlib python and git.
       - name: Receipt move gate (no display receipt leaves the tree unstored)
         if: matrix.shard == 1
         run: python3 tests/receipt_move_gate_test.py

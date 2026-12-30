@@ -1,0 +1,1063 @@
+{
+ "college": "Los Angeles City College",
+ "control_number": "32832",
+ "shape": "adt",
+ "title": "ART HISTORY",
+ "award": "A.A- T Degree",
+ "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=211",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 39,
+   "listed": 139,
+   "share": 0.281,
+   "missing": [
+    "AFROAM7",
+    "ANTHRO102",
+    "ANTHRO121",
+    "ANTHRO151",
+    "ARMEN1",
+    "ARMEN11",
+    "ARMEN12",
+    "ARMEN2",
+    "ARMEN35",
+    "ARMEN36",
+    "ART282",
+    "ASIAN1",
+    "CHICANO4",
+    "CHICANO47",
+    "CHICANO7",
+    "CHICANO8",
+    "CHINESE1",
+    "CHINESE10",
+    "CHINESE2",
+    "CHINESE3",
+    "CHINESE4",
+    "CINEMA18",
+    "CINEMA4",
+    "DANCEST805",
+    "FRENCH1",
+    "FRENCH10",
+    "FRENCH2",
+    "FRENCH3",
+    "FRENCH4",
+    "HISTC1001",
+    "HISTC1002",
+    "HISTORY5",
+    "HISTORY59",
+    "HISTORY6",
+    "HISTORY7",
+    "HISTORY73",
+    "HISTORY81",
+    "HISTORY82",
+    "HISTORY86",
+    "HISTORY87",
+    "HUMAN30",
+    "HUMAN31",
+    "HUMAN6",
+    "HUMAN8",
+    "JAPAN1",
+    "JAPAN14",
+    "JAPAN2",
+    "JAPAN3",
+    "JAPAN4",
+    "JAPAN9",
+    "KOREAN1",
+    "KOREAN10",
+    "KOREAN13",
+    "KOREAN2",
+    "KOREAN21",
+    "KOREAN22",
+    "KOREAN26",
+    "KOREAN3",
+    "KOREAN4",
+    "LING1",
+    "MUSIC101",
+    "MUSIC111",
+    "MUSIC116",
+    "MUSIC121",
+    "MUSIC122",
+    "MUSIC135",
+    "MUSIC136",
+    "MUSIC141",
+    "PHILOS1",
+    "PHILOS14",
+    "PHILOS20",
+    "PHILOS30",
+    "PHILOS32",
+    "PHILOS40",
+    "POLSCI19",
+    "POLSCI5",
+    "RUSSIAN1",
+    "RUSSIAN10",
+    "RUSSIAN2",
+    "RUSSIAN3",
+    "RUSSIAN4",
+    "SOC22",
+    "SOC31",
+    "SPANISH1",
+    "SPANISH10",
+    "SPANISH11",
+    "SPANISH15",
+    "SPANISH2",
+    "SPANISH21",
+    "SPANISH22",
+    "SPANISH3",
+    "SPANISH35",
+    "SPANISH36",
+    "SPANISH4",
+    "SPANISH6",
+    "SPANISH9",
+    "THEATER100",
+    "THEATER110",
+    "THEATER338",
+    "THEATER400"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "ANIMATN118",
+    "ANIMATN218",
+    "ART250",
+    "ART400",
+    "ART604",
+    "ART605",
+    "ART621"
+   ],
+   "flagged": [
+    "ANIMATN118",
+    "ANIMATN218",
+    "ART250",
+    "ART400",
+    "ART604",
+    "ART605",
+    "ART621"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    20.0
+   ],
+   "stated": [
+    18.0,
+    20.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Art History Associate in Arts (AA-T) Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Articulate the historical, social, and aesthetic functions of art.",
+    "Discuss major works and cultural shifts in art history from pre-history to the modern world.",
+    "Appraise the diverse roles and meanings of art across cultures and geographic boundaries.",
+    "Conduct research and use visual evidence and reason to construct and examine theories.",
+    "Critically analyze works of art with appropriate methodology and terminology.",
+    "Understand how various art and art history related problems are solved."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "MAJOR CORE COURSES: THREE COURSES (9 UNITS)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ARTH C1200",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ARTHIST 139",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "ARTHIST 140",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "ARTHIST 151",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 201",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST A: SELECT ONE COURSE (3 UNITS)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ARTHIST 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTH C1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 139",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 151",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ARTHIST 171",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST B: SELECT ONE COURSE (3 UNITS)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ANIMATN 218",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 202",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 204",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 205",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 209",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 250",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 300",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 301",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 302",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 304",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 305",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 306",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 307",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 308",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 309",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 400",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 407",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 502",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 603",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 604",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 605",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 606",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 620",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 621",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 634",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 700",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 701",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 702",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 708",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 709",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 710",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 007",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "LIST C: SELECT ONE COURSE (3-5 UNITS)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 5
+    },
+    "courses": [
+     {
+      "code": "ANIMATN 118",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTHIST 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 034",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PHOTO 501",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "AFRO AM 7",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ANTHRO 121",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ANTHRO 102",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ANTHRO 151",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ARMEN 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ARMEN 2",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ARMEN 35",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ARMEN 36",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ARMEN 11",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ARMEN 12",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ART 282",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "ASIAN 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHICANO 7",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHICANO 8",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHICANO 4",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHICANO 47",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHINESE 10",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHINESE 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHINESE 2",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHINESE 3",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CHINESE 4",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CINEMA 4",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "CINEMA 18",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "DANCEST 805",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "FRENCH 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "FRENCH 2",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "THEATER 400",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "FRENCH 10",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "FRENCH 3",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "FRENCH 4",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 59",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 86",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 87",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTC1001",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTC1002",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 73",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 7",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 81",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 82",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 5",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HISTORY 6",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HUMAN 6",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HUMAN 8",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HUMAN 31",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "HUMAN 30",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "JAPAN 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "JAPAN 2",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "JAPAN 3",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "JAPAN 4",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "JAPAN 9",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "JAPAN 14",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 2",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 3",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 4",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 10",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 21",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 22",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 13",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "KOREAN 26",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "LING 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "MUSIC 135",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "MUSIC 101",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "MUSIC 111",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "MUSIC 121",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "MUSIC 122",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "MUSIC 136",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "MUSIC 141",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "MUSIC 116",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "PHILOS 30",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "PHILOS 20",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "PHILOS 14",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "PHILOS 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "PHILOS 40",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "PHILOS 32",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "POL SCI 5",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "POL SCI 19",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "RUSSIAN 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "RUSSIAN 2",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "RUSSIAN 3",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "RUSSIAN 4",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "RUSSIAN 10",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SOC 22",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SOC 31",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 6",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 1",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 2",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 15",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 11",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 9",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 3",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 4",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 10",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 35",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 36",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 22",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "SPANISH 21",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "THEATER 110",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "THEATER 100",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   },
+   {
+    "code": "THEATER 338",
+    "why": "not printed in the program's section: the catalog names the course only by the general education area List C admits"
+   }
+  ],
+  "notes": [
+   "List C also takes any course not listed above that meets one of these printed criteria: approved for Cal-GETC Area 3A; any art, history, humanities, language other than English, philosophy, or religion course approved for Cal-GETC Area 3B; any anthropology, ethnic studies, gender studies or history course approved for Cal-GETC Area 4.",
+   "The catalog prints that the courses of List A count there only if they have not been used in the core."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "52629540480",
+ "hand_filed": {
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://www.lacc.edu/sites/lacc.edu/files/2026-10/LACC%20Catalog%202026-27%20v1%20FULL%20CATALOG%20reduced.pdf#page=211",
+  "retrieved": "2026-12-29 14:41-14:48 PT",
+  "match_confidence": 95,
+  "match_why": "the section prints the state's own control number, 32832, and the same title and award",
+  "machine_bar": 0,
+  "flags": [
+   "list_incomplete",
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "1ac1f49b8184d369467efc6836c341ad7c68da1c9642a54aafa67370d8ea5ee2",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (139 listed)"
+ }
+}

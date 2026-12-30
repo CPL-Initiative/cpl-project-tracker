@@ -1,0 +1,144 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records that hold another program's page: 20762 Early Childhood Education: Teacher was read from the assistant teacher's entry (30465), and 01757 Animal Science A.S. from the transfer degree's (33596); 36490 Enology and 01771 Aviation Maintenance Technology hold no heading. The sections' entries, and each program's own. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address.",
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507",
+   "why": "01757: the entries of the animal science section",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "reedley.curriqunet.com"
+   ],
+   "network_find": [
+    "Animal Science",
+    "Degree"
+   ],
+   "links": "animal|science|degree",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3214",
+   "why": "01757: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3216",
+   "why": "01757: the entry its record was read from",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3507/3217",
+   "why": "01757: an entry of the section",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3273",
+   "why": "20762: Child Development, Certificate of Achievement",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3269",
+   "why": "20762: the entry its record was read from",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540",
+   "why": "36490: the entries of the enology section",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "reedley.curriqunet.com"
+   ],
+   "network_find": [
+    "Enology",
+    "Degree"
+   ],
+   "links": "enolog|wine|degree",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3540/3411",
+   "why": "36490: the entry its record was read from",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3510",
+   "why": "01771: the entries of the aviation section",
+   "capture_view": true,
+   "network": true,
+   "network_hosts": [
+    "reedley.curriqunet.com"
+   ],
+   "network_find": [
+    "Aviation",
+    "Aircraft",
+    "Degree"
+   ],
+   "links": "aviat|aircraft|degree",
+   "links_cap": 200
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3510/3229",
+   "why": "01771: the entry its record was read from",
+   "capture_view": false,
+   "cq_view": true,
+   "cq_catalog": 23
+  }
+ ]
+}
