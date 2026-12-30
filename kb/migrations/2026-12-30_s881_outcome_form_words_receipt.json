@@ -6,7 +6,7 @@
  "rule": "kb/_course_outcomes_headings.py",
  "table": "public.course_outcomes",
  "decided_at": "2026-12-30",
- "read_at": "2026-12-30T21:49Z",
+ "read_at": "2026-12-30T22:00Z",
  "table_rows_when_read": 165837,
  "rows": {"updated": 3393, "given_a_lead": 2263},
  "rows_md5": "ee5e130135a2f490e5128c24786ac94a",
