@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 825 (Dec 30, 14:21Z)
+
+- **Sierra's follow-up is checked:** eight guards taken out of a copy each turn a check red (`$S/mut/sierra3/mut.py`), 101 of 101 unchanged, esbuild parses `index.ts` (`$S/ts`). The 65 files that read the function run now (job `bl7z95vmd`, logs `$S/engl/sierra2_js.log`, `sierra2_py.log`). **Then open its pull request:** text `$S/posts/pr_oneprec.md`, title *Sierra: one place for the credit already on record, and its sentence beside the question*, head `claude/sierra-one-precedent-s880` (`da47170380`), draft false, then `ready2.sh`.
+- **#5861:** figures and tests still run (job `bdwo2fbth`: `r2_cmp.log`, `gain4.log`, `r2_py.log`, `r2_js.log`, `r2_gen.log` in `$S/engl`). On good results: commit (three files: the page file, `kb/_build_roep_display.py`, `tests/roep_display_test.py`), one push, new figures and the completed rule in the text (`$S/posts/pr_5861_new.md` as the base), a comment that says what changed after `a036a16615`, ready for review, `ready2.sh`.
+
 ## NEWEST STATE, 824 (Dec 30, 14:20Z)
 
 - **Sam is told (about 14:23Z):** the nursing assistant answer still leaves Chaffey out and is being mended; #5861 was taken back before COBIx read it, since 148 pages would still have lost a chip.
