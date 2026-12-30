@@ -2036,7 +2036,7 @@
     })).then(function () {
       var ids = u.ids.slice(u.at, u.at + USED_PAGE);
       if (!ids.length) return;
-      return restGet(slo ? "course_outcomes?select=id,college,course_code,course_title&id=in.(" + ids.join(",") + ")"
+      return restGet(slo ? "course_outcomes?select=id,college,course_code,course_title&kind=eq.slo&id=in.(" + ids.join(",") + ")"
         : "program_requirement_records?select=college,program_title,award,control_number,plo_flag:checks->plo_handover->>flag&control_number=in.(" +
           ids.map(function (x) { return encodeURIComponent('"' + String(x[1]).replace(/["\\]/g, "") + '"'); }).join(",") + ")").then(function (res) {
         var by = {};
