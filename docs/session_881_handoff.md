@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 664 (Dec 30, 01:49Z)
+
+- **Sierra's quick test passed on the new service** (run 52652477508, smoke job green at 01:26:01Z). **Checkpoint 17 (#5824) is green** and merges at the next sweep.
+- Waiting: #5825 (the indexes' apply; its `fast` job runs), #5821 (the refresh; its lints run), #5808 (round 14's helper takes `main` in: no push yet), #5819 after it.
+
 ## NEWEST STATE, 663 (Dec 30, 01:35Z)
 
 - **#5821 is ready** at `029779b106696b9ab7f08b990c91390bb3bf4645`: COBIx's No blockers stand on that head (comment 8206263322), and I have read its main step, `apply`, whole. It merges on a green `test`. Then, in order and with the database watched: a small `.apply` pull request (`file=kb/migrations/2026-12-29_s880_program_display_facts_md5.sql`, `name=s880_program_display_facts_md5`; one open `.apply` pull request at a time, so after #5825); `step=display` with `display_college=Diablo Valley College`; `step=display` with no college. Its helper is told to push nothing more and to report.
