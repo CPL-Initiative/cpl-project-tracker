@@ -62,8 +62,9 @@ check("(2) it says the MAP team follows up, and who keeps the records",
 check("(2) it is marked Beta draft, as the harvest is (Sam, 2026-10-04)", sec && /Beta draft/.test(sec.body));
 check("(2) the text is escaped", sec && /Business &lt;Administration&gt; 2\.0/.test(sec.body) && !/<Administration>/.test(sec.body));
 check("(2) each program names its award, control number and catalog year",
-  sec && /\(A\.S\. Degree, control number 35030, 2026-2027 catalog\)/.test(sec.body)
-  && /control number 41496, 2026-2027 catalog\)/.test(sec.body), sec && sec.body);
+  sec && /\(A\.S\. Degree, control number 35030, 2026-2027 catalog\)/.test(sec.body), sec && sec.body);
+check("(2) and one whose record no person read reads the same way",
+  sec && /control number 41496, 2026-2027 catalog\)/.test(sec.body), sec && sec.body);
 // The first record above was read by a person and the second was not: the page says neither (Sam, 2026-12-30: "we moved
 // away from defining confirmed programs as human curated and somehow confirmed").
 check("(2) \u2b50 no heading says whether a person read the record", sec && !/checked|confirmed/i.test(sec.body), sec && sec.body);
