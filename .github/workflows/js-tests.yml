@@ -2461,7 +2461,9 @@ jobs:
       # spreadsheet alone.
       - name: Course list, one reader
         if: matrix.shard == 6
-        run: python3 tests/course_list_test.py
+        run: |
+          python3 tests/course_list_test.py
+          python3 tests/course_list_additions_test.py
       # Another look (Sam, 2026-10-31): each rule's proposal on a fixture, what a person kept never comes
       # back, a held title is left to Review, an exam's or an industry credential's name is never read
       # as a course number.

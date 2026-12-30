@@ -44,7 +44,7 @@ def write(*lines, head=None):
 def line(**over):
     base = dict(zip(C.COLUMNS, ("A College", "CCC000000009", "STAT", "C1000", "Introduction to Statistics", "4", "Credit", "",
                                 "1701.00", "", "", "STAT C1000")))
-    base.update(card="STAT C1000", evidence="common course number", confidence="95", flag="", source="Program Course File 2026-07-16")
+    base.update(card="STAT C1000", beside="", evidence="common course number", confidence="95", flag="", source="Program Course File 2026-07-16")
     base.update(over)
     return [base[k] for k in C.COLUMNS + C.EXTRA]
 
@@ -58,13 +58,14 @@ write(line(), line(CourseControlNumber="CCC000000001", CourseTitle="A newer copy
 got = list(C.rows(sheet, extra))
 check(len(got) == 5 and got[3][0][:4] == ("A College", "CCC000000009", "STAT", "C1000") and got[3][0][11] == "STAT C1000",
       "an addition follows the export's rows, in the export's columns")
-check(got[3][1] == {"card": "STAT C1000", "evidence": "common course number", "confidence": "95", "flag": "",
+check(got[3][1] == {"card": "STAT C1000", "beside": "", "evidence": "common course number", "confidence": "95", "flag": "",
                     "source": "Program Course File 2026-07-16"}, "an addition carries its card, its evidence and its source")
 check(got[3][0][5] == 4 and got[4][0][5] == 1.5 and got[3][0][9] is None, "units read as numbers, a blank cell as None")
 check(all(r[1] != "CCC000000001" or x is None for r, x in got), "a number the export holds is never added a second time")
 
 BAD = {"no college": dict(College=""), "no control number": dict(CourseControlNumber=""), "no title": dict(CourseTitle=""),
-       "no source": dict(source=""), "is not on the list": dict(evidence="a guess"), "no card and no flag": dict(card=""),
+       "no source": dict(source=""), "is not on the list": dict(evidence="a guess"), "no card, no course beside it and no flag": dict(card=""),
+       "a new code with no course beside it": dict(evidence="same course under a new code"),
        "confidence": dict(confidence="101")}
 for why, over in BAD.items():
     write(line(**over))
@@ -90,14 +91,31 @@ real = load_workbook(C.SHEET, read_only=True)
 check(tuple(next(real[real.sheetnames[0]].iter_rows(values_only=True, max_row=1))) == C.COLUMNS,
       "the export's own header is the twelve columns named here")
 real.close()
-print("     committed additions: %d" % len(C.additions()))
+
+# The committed additions, against the export they are added to.
+ours = C.additions()
+listed, codes = {}, set()
+for r, x in C.rows():
+    if x is None and r[1]:
+        listed.setdefault(" ".join(str(r[1]).split()).upper(), str(r[0]).strip())
+        codes.add((str(r[0]).strip(), re.sub(r"[^A-Z0-9.]", "", ("%s%s" % (r[2] or "", r[3] or "")).upper())))
+again = [a["CourseControlNumber"] for a in ours if a["CourseControlNumber"] in listed]
+check(not again, "no committed addition repeats a number the export holds: %s" % again[:3])
+lost = [a["CourseControlNumber"] for a in ours if a["beside"] and listed.get(a["beside"]) != a["College"]]
+check(not lost, "each course an addition stands beside is in the export, at the same college: %s" % lost[:3])
+held = [a["CourseControlNumber"] for a in ours
+        if (a["College"], re.sub(r"[^A-Z0-9.]", "", (a["Subject"] + a["Course_Number"]).upper())) in codes]
+check(not held, "no addition takes a code the college's own list already gives a course: %s" % held[:3])
+chain = [a["CourseControlNumber"] for a in ours if a["beside"] in {b["CourseControlNumber"] for b in ours}]
+check(not chain, "no addition stands beside another addition: %s" % chain[:3])
+print("     committed additions: %d" % len(ours))
 
 # Every reader still on the spreadsheet alone, by name. Convert one when you touch it, and take it off this list. A new
 # reader goes through kb/course_list.py, or the courses added there stay unseen in one more place.
 ALONE = set("""
-chatbox/build_coci_offerings.py docs/cip_prototype/extract_proto_v3.py excel_to_dashboard.py
+chatbox/build_coci_offerings.py docs/cip_prototype/extract_proto_v3.py
 kb/_analyze_witness_kinship.py kb/_apply_crossdisc_remint.py kb/_audit_control_number_claims.py
-kb/_audit_subject_map.py kb/_build_cip_crosswalk.py kb/_build_cip_fitcheck.py kb/_build_coci_lookup.py
+kb/_audit_subject_map.py kb/_build_cip_crosswalk.py kb/_build_cip_fitcheck.py
 kb/_build_college_courses.py kb/_build_commons_data_status.py kb/_build_course_top_consensus.py
 kb/_build_cpl_pathway_ccr.py kb/_build_esl_fold_spotcheck.py kb/_build_noncredit_categories.py
 kb/_build_noncredit_mirror_pairs.py kb/_build_program_course_graph.py kb/_build_retired_cards.py
@@ -108,12 +126,13 @@ kb/_remint_dryrun.py kb/_sister_outcomes.py kb/_suggest_unclassified.py kb/coci_
 tmc/_build_college_adts.py tmc/_build_college_courses.py
 """.split())
 names = subprocess.run(["git", "ls-files", "*.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-found = {n for n in names if n not in ("kb/course_list.py", "tests/course_list_test.py")
-         and re.search(r"coci_course_list", open(os.path.join(ROOT, n), encoding="utf-8", errors="replace").read())}
+text = {n: open(os.path.join(ROOT, n), encoding="utf-8", errors="replace").read() for n in names
+        if n not in ("kb/course_list.py", "kb/_course_list_additions.py", "tests/course_list_test.py")}
+found = {n for n, t in text.items() if "coci_course_list" in t and "course_list.rows(" not in t}
 check(not found - ALONE, "no new file reads the spreadsheet alone: %s" % (sorted(found - ALONE) or "none"))
 check(not ALONE - found, "the list names no file that has moved on: %s" % (sorted(ALONE - found) or "none"))
 builder = open(os.path.join(ROOT, "excel_to_dashboard.py"), encoding="utf-8").read()
-check("_course_list.rows(raw_xlsx)" in builder and "_load_wb(raw_xlsx" not in builder,
+check("_course_list.rows(raw_xlsx, " in builder and "_load_wb(raw_xlsx" not in builder,
       "the morning build takes its courses through kb/course_list.py")
 
 print("%d failure(s)" % fails)
