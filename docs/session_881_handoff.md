@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 858 (Dec 30, 17:06Z): PROGRAM OUTCOMES, ROUND 6, ARE LIVE
+
+- **Written 17:00Z** (#5880 cleared 16:59Z and merged; run 52797462754). **Read live 17:03:53Z: 151 programs, 151 with outcomes, 741 outcomes, all 16 batches equal to their receipts.** A program page reads them from the record, so no page file and no display run are needed. **To tell Sam.**
+- **#5881** holds the 16 receipts with these counts (low risk; ready, merges on green).
+- **#5879 merged 16:59Z** (the 37 subjects' receipt). Nothing else of Sam's morning asks is open.
+- **Left before the close:** the two front page helpers' reports.
+
 ## NEWEST STATE, 857 (Dec 30, 16:59Z): THE WALL'S PICTURES ARE CHOSEN; THE RECEIPT IS CLEARED
 
 - **#5879 (the receipt of the 37 subjects): COBIx, No blockers on `07a25ee8e5`, 16:58Z;** merges at the next sweep.
