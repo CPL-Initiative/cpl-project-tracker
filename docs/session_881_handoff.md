@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 850 (Dec 30, 16:08Z): SAM'S FRONT PAGE ASK IS WITH TWO HELPERS
+
+- **Names and bars on the mountain range:** helper *Front page: college names and bars*, worktree `links`, branch `claude/front-names-bars-highlights-s880`, brief `docs/session_881_files/briefs/front_range.md`. **What the page highlights, and the Admin card:** helper *Front page highlights and Admin card*, worktree `fold`, branch `claude/front-highlights-admin-s880`, brief `front_highlights.md`. Neither opens a pull request. When each reports: look at its pictures in `$S/walk_mock/20261230_*`, read its diff, open its pull request, send Sam the pictures, merge on green, look live, one line to Sam. If the Admin card's store needs a database change, that change is a pull request of its own for COBIx.
+- **#5872 (outcomes 6) joined main:** head `6320662f90`, a draft, tests running (run 52787719547). 151 programs, 741 outcomes; Ohlone 45895 stays: its catalog prints the heading *STUDENT LEARNING OUTCOMES* under its own title (PDF page 20). **Next:** `cobix-review` label if missing, ready, `bash $S/ready2.sh 5872 <full head>` when `test` is green, COBIx, then `.apply` (`file=kb/migrations/2026-12-27_s880_plo_round_6.sql`, `name=s880_plo_round_6`), the live read, one line to Sam.
+- **The display run 52785355595** still writes (started 15:53Z). #5873 and #5875 wait for COBIx.
+- **The close waits** for the front page and the four asks; the checkpoint is rehearsed (block 849).
+
 ## SAM, typed Dec 30, about 8:06 AM PT (16:06Z): THE FRONT PAGE, BUILD IT NOW, BEFORE THE CLOSE
 
 > I don't yet see the closing handoff, so hoping this is fair game to slip in...
