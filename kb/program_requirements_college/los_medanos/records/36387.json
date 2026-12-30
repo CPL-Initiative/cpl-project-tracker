@@ -1,0 +1,151 @@
+{
+ "college": "Los Medanos College",
+ "control_number": "36387",
+ "shape": "noncredit",
+ "title": "Basic Vocabulary and Reading",
+ "award": "Noncredit program",
+ "source_url": "https://lmc.elumenapp.com/catalog/26-27/course/esln065vr",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's own pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 2,
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Basic Vocabulary and Reading Certificate of Competency",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESLN 065VR",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ESLN 075VR",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog has no page for this certificate. Its table of programs names it, as 'Basic Vocabulary & Reading Development', with a mark in the column 'CNC = Certificate of Competency (non-credit)', and the pages of its two courses say what it asks for: 'Successfully complete ESLN-065VR and ESLN-075VR (in the same semester when offered), and then apply for the Noncredit \"Basic Vocabulary and Reading Certificate of Competency.\"'",
+   "The page of the second course says the same and writes the two codes as ESL-065VR and ESL-075VR, which are the college's credit courses of the same names. The certificate it names is the noncredit one, so the record keeps the noncredit codes of the first page.",
+   "Each course's page prints 'UNITS: 0.0' and no hours, and no page prints a total for the certificate.",
+   "The two pages print each course's own learning outcomes and none for the certificate."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_21",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://lmc.elumenapp.com/catalog/26-27/course/esln065vr",
+  "retrieved": "2026-12-30 01:11-01:16 PT",
+  "match_confidence": 95,
+  "match_why": "exact title and award (a noncredit Certificate of Competency, printed as 'Basic Vocabulary and Reading Certificate of Competency'); both courses the state lists",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-21-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52711273803, 52715673163, 52718546560, 52724827362, 52725793926",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "4eb68f139b7323393903f0307a0771a197d1d9f62e27ba1d57c34789e0467498",
+  "parser_notes": [
+   "the pages of the certificate's two courses, which name it and say what it asks for: 1 list, 2 course rows"
+  ],
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (2 listed)"
+ }
+}

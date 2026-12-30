@@ -1,0 +1,597 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Las Positas College's 7 active programs with no catalog record (live list 2026-12-30 03:32 UTC), the second read of its 2026-2027 catalog. The first read (run 52711273803) printed how many degrees and certificates each department lists, 201 in all, and not their names. This read prints each department's list by name, the Fall 2026 addendum, the catalog's pages on graduation and its general education charts, for the Cal-GETC certificate (45027), then the two Automotive entries two records share. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Las Positas College",
+ "outside_hosts": {
+  "curriqunet.com": "Las Positas College (laspositas.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it.",
+  "pattern": "The pattern of courses the Cal-GETC certificate asks for: each area, its units and its courses."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getPage?catalogId=164&id=2548",
+   "why": "Catalog Addendum (Fall 2026)",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1002",
+   "why": "Academic Programs, Transfer, and Graduation: its pages",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2191",
+   "why": "Program & General Education Charts: its pages",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "pattern"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+   "why": "the charts, as a visitor opens them, and the Cal-GETC one",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 200,
+   "follow": "getc"
+  },
+  {
+   "answers": [
+    "pattern"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/1002",
+   "why": "the pages on programs, transfer and graduation, as a visitor opens them, and the Cal-GETC one",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 200,
+   "follow": "getc|certificates? of achievement"
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+   "why": "the departments by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=740",
+   "why": "a department's degrees and certificates by name (4), 102/105/119/738/740",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1231",
+   "why": "a department's degrees and certificates by name (1), 102/105/120/1230/1231",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1241",
+   "why": "a department's degrees and certificates by name (3), 102/105/121/1240/1241",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1260",
+   "why": "a department's degrees and certificates by name (2), 102/105/123/1259/1260",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1271",
+   "why": "a department's degrees and certificates by name (2), 102/105/125/1270/1271",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1287",
+   "why": "a department's degrees and certificates by name (1), 102/105/124/1285/1287",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1391",
+   "why": "a department's degrees and certificates by name (8), 102/105/126/1372/1391",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1445",
+   "why": "a department's degrees and certificates by name (7), 102/105/127/1443/1445",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1482",
+   "why": "a department's degrees and certificates by name (9), 102/105/128/1479/1482",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1526",
+   "why": "a department's degrees and certificates by name (2), 102/105/129/1524/1526",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1540",
+   "why": "a department's degrees and certificates by name (1), 102/105/131/1537/1540",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1551",
+   "why": "a department's degrees and certificates by name (10), 102/105/130/1549/1551",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1598",
+   "why": "a department's degrees and certificates by name (4), 102/105/132/1596/1598",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1624",
+   "why": "a department's degrees and certificates by name (6), 102/105/133/1620/1624",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1640",
+   "why": "a department's degrees and certificates by name (8), 102/105/134/1637/1640",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1655",
+   "why": "a department's degrees and certificates by name (1), 102/105/135/1651/1655",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1663",
+   "why": "a department's degrees and certificates by name (4), 102/105/136/1659/1663",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1674",
+   "why": "a department's degrees and certificates by name (3), 102/105/137/1672/1674",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1690",
+   "why": "a department's degrees and certificates by name (14), 102/105/138/1686/1690",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1715",
+   "why": "a department's degrees and certificates by name (1), 102/105/139/1713/1715",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1723",
+   "why": "a department's degrees and certificates by name (1), 102/105/140/1720/1723",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1731",
+   "why": "a department's degrees and certificates by name (3), 102/105/141/1729/1731",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1741",
+   "why": "a department's degrees and certificates by name (4), 102/105/142/1737/1741",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1761",
+   "why": "a department's degrees and certificates by name (1), 102/105/144/1759/1761",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1769",
+   "why": "a department's degrees and certificates by name (3), 102/105/145/1765/1769",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1777",
+   "why": "a department's degrees and certificates by name (1), 102/105/146/1775/1777",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1787",
+   "why": "a department's degrees and certificates by name (4), 102/105/143/1783/1787",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1797",
+   "why": "a department's degrees and certificates by name (1), 102/105/147/1795/1797",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1804",
+   "why": "a department's degrees and certificates by name (1), 102/105/148/1801/1804",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1812",
+   "why": "a department's degrees and certificates by name (5), 102/105/149/1808/1812",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1824",
+   "why": "a department's degrees and certificates by name (2), 102/105/150/1820/1824",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1835",
+   "why": "a department's degrees and certificates by name (2), 102/105/151/1833/1835",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1847",
+   "why": "a department's degrees and certificates by name (3), 102/105/152/1845/1847",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1857",
+   "why": "a department's degrees and certificates by name (4), 102/105/153/1853/1857",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1867",
+   "why": "a department's degrees and certificates by name (2), 102/105/154/1865/1867",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1874",
+   "why": "a department's degrees and certificates by name (7), 102/105/155/1872/1874",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1890",
+   "why": "a department's degrees and certificates by name (3), 102/105/157/1888/1890",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1901",
+   "why": "a department's degrees and certificates by name (1), 102/105/156/1899/1901",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1907",
+   "why": "a department's degrees and certificates by name (11), 102/105/158/1905/1907",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1925",
+   "why": "a department's degrees and certificates by name (2), 102/105/159/1922/1925",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1938",
+   "why": "a department's degrees and certificates by name (1), 102/105/160/1935/1938",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1943",
+   "why": "a department's degrees and certificates by name (1), 102/105/161/1941/1943",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1950",
+   "why": "a department's degrees and certificates by name (3), 102/105/162/1948/1950",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1959",
+   "why": "a department's degrees and certificates by name (1), 102/105/163/1956/1959",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1971",
+   "why": "a department's degrees and certificates by name (5), 102/105/164/1969/1971",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1983",
+   "why": "a department's degrees and certificates by name (1), 102/105/165/1982/1983",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1989",
+   "why": "a department's degrees and certificates by name (2), 102/105/166/1987/1989",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2010",
+   "why": "a department's degrees and certificates by name (1), 102/105/168/2008/2010",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2020",
+   "why": "a department's degrees and certificates by name (3), 102/105/169/2016/2020",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2028",
+   "why": "a department's degrees and certificates by name (1), 102/105/171/2026/2028",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2036",
+   "why": "a department's degrees and certificates by name (2), 102/105/172/2034/2036",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2044",
+   "why": "a department's degrees and certificates by name (1), 102/105/173/2042/2044",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2052",
+   "why": "a department's degrees and certificates by name (1), 102/105/174/2050/2052",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2059",
+   "why": "a department's degrees and certificates by name (1), 102/105/175/2057/2059",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2067",
+   "why": "a department's degrees and certificates by name (1), 102/105/170/2065/2067",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2083",
+   "why": "a department's degrees and certificates by name (1), 102/105/176/2071/2083",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2093",
+   "why": "a department's degrees and certificates by name (2), 102/105/177/2091/2093",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2101",
+   "why": "a department's degrees and certificates by name (6), 102/105/178/2099/2101",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2123",
+   "why": "a department's degrees and certificates by name (5), 102/105/180/2119/2123",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2134",
+   "why": "a department's degrees and certificates by name (3), 102/105/181/2132/2134",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2145",
+   "why": "a department's degrees and certificates by name (1), 102/105/182/2143/2145",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2160",
+   "why": "a department's degrees and certificates by name (1), 102/105/2156/2158/2160",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2171",
+   "why": "a department's degrees and certificates by name (5), 102/105/2167/2169/2171",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2169/2173",
+   "why": "the Automotive entry two records name (45734, 45735)",
+   "cq_view": true,
+   "cq_catalog": 164
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2169/2176",
+   "why": "the Automotive entry no record names",
+   "cq_view": true,
+   "cq_catalog": 164
+  }
+ ]
+}

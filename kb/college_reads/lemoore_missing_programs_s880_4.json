@@ -1,0 +1,74 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Lemoore College's Agriculture Systems Basics (45614) and Hydraulic and Pneumatic Systems Technician 1 (46271), live list 2026-12-30 03:32 UTC, the fourth read of its 2026-2027 catalog. The catalog's list of programs names neither, and its list of courses prints the seven noncredit courses the state lists for them. At Los Medanos College a noncredit certificate was named, with what it asks for, on its courses' own pages alone. This read opens those seven pages. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Lemoore College",
+ "outside_hosts": {
+  "elumenapp.com": "Lemoore College's own 2026-2027 catalog (westhillslemoore.elumenapp.com), served by its catalog vendor's API (api-prod.elumenapp.com)"
+ },
+ "questions": {
+  "own_page": "Whether the course's page names a certificate it counts toward, and what the certificate asks for; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc191",
+   "why": "NC 191, a course the state lists for 45614",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc192",
+   "why": "NC 192, a course the state lists for 45614",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc193",
+   "why": "NC 193, a course the state lists for 45614",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc194",
+   "why": "NC 194, a course the state lists for 45614",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc195",
+   "why": "NC 195, a course the state lists for 45614",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc173",
+   "why": "NC 173, a course the state lists for 46271",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc174",
+   "why": "NC 174, a course the state lists for 46271",
+   "capture_view": true
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "batch": "hand_filed_20261230_missing_21",
+ "extracted_run": "20261230",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-21-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52711273803, 52715673163, 52718546560, 52724827362, 52725793926",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 21,
+ "public": 20,
+ "not_public": 1,
+ "refused": [],
+ "with_outcomes": 19,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_21';",
+ "colleges": {
+  "las_positas": {
+   "college": "Las Positas College",
+   "records": [
+    {
+     "control_number": "30354",
+     "title": "Occupational Safety and Health",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "total_outside_award",
+      "list_incomplete"
+     ],
+     "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
+     "outcomes": 3,
+     "sha256": "c8b159cf5ebd801508ee7572f55410d68987d69107b826b5cf2a68a7f5044251"
+    },
+    {
+     "control_number": "30408",
+     "title": "Biology: Allied Health",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "list_incomplete"
+     ],
+     "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/127/1443/1448",
+     "outcomes": 3,
+     "sha256": "00a3b1c1a2e7cbe8edd5b950847e3508fa8c876e848b99d5ec547679c4faef8b"
+    },
+    {
+     "control_number": "45027",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://laspositas.curriqunet.com/catalog/iq/102/105/179/2116",
+     "outcomes": 7,
+     "sha256": "db874fb21e0e1df081eb1c58ec9e0ff182a6a4e1d4d207d69ecd9094daf10428"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Las Positas College\" -f only=30354,30408,45027"
+  },
+  "lemoore": {
+   "college": "Lemoore College",
+   "records": [
+    {
+     "control_number": "33017",
+     "title": "Studio Arts",
+     "award": "A.A- T Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/studio-arts-aat-fall-2025",
+     "outcomes": 5,
+     "sha256": "fe81f10436138679beff157a130fb7bb7cbd07a7a698f79277409976fae07b13"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Lemoore College\" -f only=33017"
+  },
+  "los_angeles_valley": {
+   "college": "Los Angeles Valley College",
+   "records": [
+    {
+     "control_number": "02969",
+     "title": "Registered Nurse",
+     "award": "A.S. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "course_added",
+      "places_none_of_list"
+     ],
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=103",
+     "outcomes": 8,
+     "sha256": "e66a13275b40a982d1745254859648f90fe9592bec8947b6c9eff7affb2b9fcb"
+    },
+    {
+     "control_number": "24139",
+     "title": "ESL Civics 2",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=120",
+     "outcomes": 3,
+     "sha256": "bd0b95bb0c6eb6f9f61e3b2effbd7141f092b1b93a47814c25f0dbb56f162483"
+    },
+    {
+     "control_number": "24247",
+     "title": "Workplace Success",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=94",
+     "outcomes": 0,
+     "sha256": "44ecf1a39f60404aa534d84bb6ec48614b3fcf0e8791e69b5ab885d46a9ac6f5"
+    },
+    {
+     "control_number": "24283",
+     "title": "ESL Civics 1",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=120",
+     "outcomes": 3,
+     "sha256": "e30fc7d6d6c728fd69497a205398fe0c51543effbb7e3b1c10c10c13334f1c78"
+    },
+    {
+     "control_number": "24315",
+     "title": "English as a Second Language III",
+     "award": "Noncredit program",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=119",
+     "outcomes": 3,
+     "sha256": "ef30131d7672415b2b73910c2a4d49e04ec79fcf4fa238d9019988522c38d53f"
+    },
+    {
+     "control_number": "40989",
+     "title": "ESL Milestone - Pathway to Environmental Science",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=146",
+     "outcomes": 4,
+     "sha256": "8230426b8137d6159e005a861e429de0b0ece5fa43f1e70b5fa99a0150d8104d"
+    },
+    {
+     "control_number": "45024",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=165",
+     "outcomes": 3,
+     "sha256": "2ed4b05bf0c78e07a5baaf9718b9056cb6d161c023cdddc934acd69690fe8855"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Angeles Valley College\" -f only=02969,24139,24247,24283,24315,40989,45024"
+  },
+  "los_medanos": {
+   "college": "Los Medanos College",
+   "records": [
+    {
+     "control_number": "36387",
+     "title": "Basic Vocabulary and Reading",
+     "award": "Noncredit program",
+     "confidence": 85,
+     "public": true,
+     "flags": [],
+     "source_url": "https://lmc.elumenapp.com/catalog/26-27/course/esln065vr",
+     "outcomes": 0,
+     "sha256": "c9f9afa14eb481a15e97e79e42d338eeace04aa089c48452d0d92a9babd3fb5c"
+    },
+    {
+     "control_number": "45253",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)-COA",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://lmc.elumenapp.com/catalog/26-27/program/california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026",
+     "outcomes": 5,
+     "sha256": "6204e97cc1cfcab760924dcda531bf09cf373a07ed19714309b5c90161fd9bba"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Los Medanos College\" -f only=36387,45253"
+  },
+  "merced": {
+   "college": "Merced College",
+   "records": [
+    {
+     "control_number": "45026",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://catalog.mccd.edu/programs/49011.CT/requisites-ojrrt",
+     "outcomes": 5,
+     "sha256": "efc7866e5a311219d1d937ad0b087d1385bbd98a7b4cdf5852ac668dbaf74c62"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Merced College\" -f only=45026"
+  },
+  "porterville": {
+   "college": "Porterville College",
+   "records": [
+    {
+     "control_number": "32284",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=24",
+     "outcomes": 2,
+     "sha256": "d7b3f9105d4368a3bb660401b5029ebf7a76aaeb0fce143cbacebac6c96a4215"
+    },
+    {
+     "control_number": "36021",
+     "title": "High Beginning English as a Second Language (ESL)",
+     "award": "Noncredit program",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=119",
+     "outcomes": 5,
+     "sha256": "067f4e58f0b5b13f67a40455261d292f282370020bcbfc418be96e9621170f55"
+    },
+    {
+     "control_number": "36022",
+     "title": "Advanced English as a Second Language",
+     "award": "Noncredit program",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=120",
+     "outcomes": 7,
+     "sha256": "f5d95dbba1b5942727e6527a18dc92bcc0e7208523aa0f5c3d0510a3a18149be"
+    },
+    {
+     "control_number": "36023",
+     "title": "High Intermediate English as a Second Language (ESL)",
+     "award": "Noncredit program",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up"
+     ],
+     "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=119",
+     "outcomes": 5,
+     "sha256": "bcbc3fd6c9a025621bbd785419ff6b404fec0ddec5028b61bca6ecb586e37b67"
+    },
+    {
+     "control_number": "37239",
+     "title": "Social Science",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=25",
+     "outcomes": 5,
+     "sha256": "d943f57d001fc7467070333f3f5710ab50e9642a40e38b57e9c0672266c4ed83"
+    },
+    {
+     "control_number": "44014",
+     "title": "Entrepreneurship",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=27",
+     "outcomes": 4,
+     "sha256": "ab5490beab2dd4dd732eaad8361c351cf3e0b8626acec7d9386ecc94f353ce17"
+    },
+    {
+     "control_number": "45470",
+     "title": "Computer Science & Software Engineering (AS-T)",
+     "award": "A.S. T Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=21",
+     "outcomes": 4,
+     "sha256": "994db39fafa507fcf865f80bcd3bd2d81518bf897899e5413614751f2c3e5887"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Porterville College\" -f only=32284,36021,36022,36023,37239,44014,45470"
+  }
+ },
+ "at_or_over_public_line": 20,
+ "held_from_public_by_flag": 0
+}

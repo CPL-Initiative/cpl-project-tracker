@@ -1,0 +1,25 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Los Angeles Valley College's 7 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The first read (run 52711273803) left out 92 of the PDF's 346 pages, which hold an address or a list of staff. This read prints one part of it alone: pages 117 and 118, English as a Second Language III (24315), ESL Civics 1 and 2 (24283, 24139) of the 2026-2027 catalog. A line that may name staff prints as left out. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Valley College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "pdf_section": {
+  "from": "2026-2027\\s+1\\s?1\\s?7$",
+  "to": "2026-2027\\s+1\\s?1\\s?9$",
+  "lines": 420
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "why": "pages 117 and 118, English as a Second Language III (24315), ESL Civics 1 and 2 (24283, 24139)"
+  }
+ ]
+}
