@@ -46,12 +46,15 @@ rows and planned 182,149 writes. Now:
   1. One paged read takes every row's key and display_facts_md5, the md5 of its facts
      that a trigger keeps beside them (kb/migrations/2026-12-29_s880_program_display_facts_md5.sql).
      It opens no display. A row with a display and no fingerprint yet has it filled first,
-     FILL_ROWS a request: about 20 minutes on the first run, nothing after it.
+     FILL_ROWS a request: about 20 minutes on the first run, nothing after it. A row no fill
+     named in its answer is read again, so a lost answer never leaves its facts unknown.
   2. The plan is the rows whose facts are not the receipt's. A row that holds the same facts
      is counted `already` and keeps its older mark: a mark names the build that last changed
      the row. So a run after a stopped one writes only what is left.
-  3. The planned rows' own builds are read by key, and the plan is filed in the applied
-     record BEFORE the first write; a run canceled mid-write still leaves its rollback behind.
+  3. What each planned row holds is read from the row by key, and the plan is filed in the
+     applied record BEFORE the first write; a run canceled mid-write still leaves its rollback
+     behind. A row that holds a display with no build mark is left alone, named and an error:
+     no receipt could put it back.
   4. The writes go one at a time, at the pace the database keeps (Pace, below). After TRIES
      tries a row is an error.
   5. A second read, of the planned rows alone and by key, confirms which hold the receipt's
@@ -69,28 +72,25 @@ wrong build), and 0 otherwise. A key missing at the first read that the confirmi
 (a load inserted it mid-run) is listed as `present_now`: not written, run
 again. A receipt with no statement (or none of --college's) is refused.
 
-ROLLBACK (Rule 10 a2). The applied record beside the receipt
-(<receipt>.applied_<run>.json; a re-run adds its attempt above 1, from
-GITHUB_RUN_ATTEMPT, and a --college run adds the college's slug)
-files each planned row's before-build (from S695 the display job stores it in
-cpl-receipts at display/applied/ and commits its index entry; --only-keys-from
-fetches a stored one through that entry): a row that held no display goes back
-to null, and a row that held an older build goes back by re-applying that
-build's receipt. The rollback names every row the run may have written:
-while the record is still a plan (state "planned" or "unconfirmed"), every planned row;
-of a "stopped" run, every row it sent a write; once confirmed, every planned row it sent
-a write, errored and unconfirmed rows included (a PATCH that timed out can still commit
-after the confirming read), leaving out only a row never tried and a row the server
-refused outright on every try (a 4xx other than 408 or 429) that the confirming read
-shows still holding the facts it held before. Naming an unwritten row is safe: putting it
-back to its before-build leaves it as it was. A row counted `already` was not written by
-this run and is not in its rollback; the earlier run that wrote it holds it in its own
-record. The record also files the fingerprint each planned row held (before_facts). A row
+ROLLBACK (Rule 10 a2). The applied record beside the receipt (<receipt>.applied_<run>.json; a
+re-run adds its attempt above 1, from GITHUB_RUN_ATTEMPT, and a --college run adds the
+college's slug) files each planned row's before-build (from S695 the display job stores it in
+cpl-receipts at display/applied/ and commits its index entry; --only-keys-from fetches a stored
+one through that entry): a row that the read before the writes found with no display goes back
+to null, and a row that held an older build goes back by re-applying that build's receipt. The
+rollback names every row the run may have written: while the record is still a plan (state
+"planned" or "unconfirmed"), every planned row; of a "stopped" run, every row it sent a write;
+once confirmed, every planned row it sent a write, errored and unconfirmed rows included (a
+PATCH that timed out can still commit after the confirming read), leaving out only a row never
+tried and a row the server refused outright on every try (a 4xx other than 408 or 429) that the
+confirming read shows still holding the facts it held before. Naming an unwritten row is safe:
+putting it back to its before-build leaves it as it was. A row counted `already` was not
+written by this run and is not in its rollback; the earlier run that wrote it holds it in its
+own record. The record also files the fingerprint each planned row held (before_facts). A row
 whose display was edited outside any build held other facts than its build's receipt, so
---only-keys-from leaves it alone, names it and exits 1: that row goes back by hand. A
-display write on a checked program waits on Sam's go (his sheet 42 card 2
-practice); the dispatch is that go carried out, so the workflow never runs
-this on a push.
+--only-keys-from leaves it alone, names it and exits 1: that row goes back by hand. A display
+write on a checked program waits on Sam's go (his sheet 42 card 2 practice); the dispatch is
+that go carried out, so the workflow never runs this on a push.
 
 Usage, from the repo root:
   python3 kb/_program_requirements_display_apply.py --dry-run [--college NAME]
@@ -134,6 +134,7 @@ TABLE = "program_requirement_records"
 FACTS = "display_facts_md5"      # the md5 of display without its marks, kept by a trigger
 MIGRATION = "kb/migrations/2026-12-29_s880_program_display_facts_md5.sql"
 MARKS = ("build", "built")       # what a build stamps on every display; the rest of it is the facts
+HOLDS = "&display=not.is.null"   # narrows a read to the rows that hold a display, and opens none
 BUILD = re.compile(r'"build":\s*"([0-9a-f]{12})"')
 HEAD = "insert into public.program_requirement_records "
 JSON_AT = "r.checks, '"
@@ -419,22 +420,36 @@ def _batches(rows: list, n: int) -> list:
         for c, v in at.items() for i in range(0, len(v), n)]
 
 
-def read_keys(ask, rows: list, name: str, what: str) -> dict:
-    """{key: what} for the rows of the table these name, `what` a PostgREST column read under `name`."""
+def read_keys(ask, rows: list, name: str, what: str, only: str = "") -> dict:
+    """{key: what} for the rows of the table these name, `what` a PostgREST column read under `name`; `only`
+    (HOLDS) narrows them, so a key not in the answer is one the filter left out."""
     return {_key(r["college"], r["control_number"]): r.get(name) for where in _batches(rows, KEY_ROWS)
-            for r in ask("GET", "%s?select=college,control_number,%s:%s&%s" % (TABLE, name, what, where))}
+            for r in ask("GET", "%s?select=college,control_number,%s:%s&%s%s" % (TABLE, name, what, where, only))}
 
 
 def fill_facts(ask, rows: list, log=print) -> dict:
-    """{key: fingerprint} of the rows that hold a display and had none. The body names the column alone: its
-    trigger works the value out from the display the row holds, and the display is not written."""
+    """{key: fingerprint} of every row here that holds a display. The body names the column alone: its trigger works
+    the value out from the display the row holds, and the display is not written.
+
+    A fill whose answer was lost has landed, and asking again matches no row (COBIx on #5821), so each row no answer
+    named is read by key. A row that holds a display and still has no fingerprint stops the run: its trigger is
+    gone, and a plan made without fingerprints is every row."""
     batches, out = _batches(rows, FILL_ROWS), {}
+
+    def take(got: dict) -> None:
+        none = [k for k, v in got.items() if v is None]
+        if none:
+            raise RuntimeError("the fill left %s with a display and no fingerprint: its trigger is gone, so apply %s again"
+                               % (", ".join(none[:3]), MIGRATION))
+        out.update(got)
+
     for i, where in enumerate(batches, 1):
-        for r in ask("PATCH", "%s?select=college,control_number,%s&%s&display=not.is.null&%s=is.null"
-                     % (TABLE, FACTS, where, FACTS), {FACTS: None}, FILL_REST):
-            out[_key(r["college"], r["control_number"])] = r.get(FACTS)
+        take({_key(r["college"], r["control_number"]): r.get("facts") for r in ask(
+            "PATCH", "%s?select=college,control_number,facts:%s&%s%s&%s=is.null" % (TABLE, FACTS, where, HOLDS, FACTS),
+            {FACTS: None}, FILL_REST)})
         if i % 100 == 0:
             log("  fingerprints: %d of %d requests" % (i, len(batches)))
+    take(read_keys(ask, [r for r in rows if _key(r["college"], r["control_number"]) not in out], "facts", FACTS, HOLDS))
     return out
 
 
@@ -505,12 +520,15 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
             filled = fill_facts(pace.ask, named(bare), log)
             rec["filled"] = len(filled)
             held.update(filled)
-        # 2. The plan, by facts; only its rows' builds are read, for the rollback.
+        # 2. The plan, by facts. What each of its rows holds is read from the row itself, for the rollback: a row goes
+        #    back to null only when that read finds no display, never because a fingerprint is not known.
         plan = [k for k in by_key if k in held and held[k] != want[k]]
-        builds = read_keys(pace.ask, named([k for k in plan if held[k]]), "build", "display->>build")
+        builds = read_keys(pace.ask, named(plan), "build", "display->>build", HOLDS)
+        unmarked = [k for k in plan if k in builds and not builds[k]]
+        plan = [k for k in plan if k not in builds or builds[k]]
     except Exception as exc:
         why = _first(exc)
-        if FACTS in why:
+        if FACTS in why and isinstance(exc, urllib.error.HTTPError):
             why = "%s has no %s column yet: apply %s first (%s)" % (TABLE, FACTS, MIGRATION, why)
         rec["state"] = "not started"
         rec["errors"].append({"key": None, "error": "the before-read: " + why})
@@ -518,14 +536,19 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
         return rec
     before = {k: builds.get(k) for k in plan}
     rec["missing"] = [k for k in by_key if k not in held]
-    rec["already"] = len(by_key) - len(rec["missing"]) - len(plan)
+    rec["already"] = len(by_key) - len(rec["missing"]) - len(plan) - len(unmarked)
     rec["planned"], rec["before"], rec["rollback"] = len(plan), before, _rollback(before, plan)
     rec["before_facts"] = {k: held[k] for k in plan}
+    # A display that names no build is on no receipt, so nothing could put it back: it is left alone and named.
+    alone = [{"key": k, "error": "holds a display that names no build, so no receipt could put it back: not written"}
+             for k in unmarked]
+    rec["errors"], rec["unconfirmed"] = alone, unmarked
 
     # 3. The plan is the rollback until the confirming read; it is filed before the first write.
     _file(rec, out)
-    log("plan: %d to write, %d already hold build %s's facts, %d missing"
-        % (len(plan), rec["already"], build, len(rec["missing"])))
+    log("plan: %d to write, %d already hold build %s's facts, %d missing%s"
+        % (len(plan), rec["already"], build, len(rec["missing"]),
+           ", %d left alone: a display that names no build" % len(unmarked) if unmarked else ""))
 
     # 4. The writes, one at a time.
     failed, stopped = {}, None
@@ -556,9 +579,9 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
     if stopped:
         # A database that keeps failing is asked nothing more, the confirming read included.
         rec["state"] = "stopped"
-        rec["errors"] = [{"key": k, "error": failed[k]} for k in plan if k in failed]
+        rec["errors"] = alone + [{"key": k, "error": failed[k]} for k in plan if k in failed]
         rec["errors"].append({"key": None, "error": stopped})
-        rec["unconfirmed"] = plan
+        rec["unconfirmed"] = unmarked + plan
         rec["rollback"] = _rollback(before, [k for k in plan if k in sent])
         rec["sent"] = len(sent)
         _file(rec, out)
@@ -571,16 +594,16 @@ def apply(rows: list[dict], build: str, receipt: str, run: str | None, request=N
                          "facts", FACTS)
     except Exception as exc:
         rec["state"] = "unconfirmed"
-        rec["errors"] = [{"key": k, "error": failed[k]} for k in plan if k in failed]
+        rec["errors"] = alone + [{"key": k, "error": failed[k]} for k in plan if k in failed]
         rec["errors"].append({"key": None, "error": "the confirming read: " + _first(exc)})
-        rec["unconfirmed"] = plan
+        rec["unconfirmed"] = unmarked + plan
         _file(rec, out)
         return rec
     ok = {k for k in plan if post.get(k) == want[k]}
     rec["state"] = "confirmed"
     rec["written"] = len(ok)
-    rec["errors"] = [{"key": k, "error": failed[k], "confirmed": k in ok} for k in plan if k in failed]
-    rec["unconfirmed"] = [k for k in plan if k not in ok]
+    rec["errors"] = alone + [{"key": k, "error": failed[k], "confirmed": k in ok} for k in plan if k in failed]
+    rec["unconfirmed"] = unmarked + [k for k in plan if k not in ok]
     rec["present_now"] = [k for k in rec["missing"] if k in post]
     # Every row the run may have written: each one sent a write, but a row the server
     # refused outright that still holds its earlier facts. A timed-out write can land late.

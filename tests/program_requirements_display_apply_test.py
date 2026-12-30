@@ -32,6 +32,9 @@ a fake clock:
   * A rollback built from a write's response: a write that committed and lost
     its response would leave the record without it. The record is finished
     from a fresh read.
+  * A fill that committed and lost its response (COBIx on #5821): asked again it
+    matches no row, so the row read as one with no fingerprint, was written again
+    with the same facts, and went on the rollback as one to set to null.
   * A plan filed after the writes: a run canceled mid-write leaves no rollback.
   * A few missing keys fail a run that wrote everything else, while a wrong
     build's thousands of missing keys must still fail it.
@@ -164,6 +167,9 @@ class Table:
         self.key_fail = set()      # keys whose read by key fails
         self.fail = {}             # key -> list of ("before"|"after", exception), one per write of it
         self.page_fail = []        # exceptions the next page reads raise, in turn
+        self.fill_lost = 0         # the next fills that land and lose their answer
+        self.trigger = True        # False: a fill finds no trigger to work the fingerprint out
+        self.on_build_read = None  # called once, before the read of what the planned rows hold
         self.down = None           # a function of the call: True while the database answers nothing
         self.on_first_patch = None
 
@@ -196,13 +202,22 @@ class Table:
         if method == "GET":
             if self.key_fail & set(keys):
                 raise e400()
+            if "display->>build" in q["select"] and self.on_build_read:
+                self.on_build_read, then = None, self.on_build_read
+                then()
+            if "display" in q:
+                assert q["display"] == "not.is.null", path_qs
+                keys = [k for k in keys if self.rows.get(k) is not None]
             return self.answer([k for k in keys if k in self.rows], q["select"])
         if A.FACTS in body:                               # the trigger fills it from the display the row holds
             assert body == {A.FACTS: None} and q["display"] == "not.is.null" and q[A.FACTS] == "is.null", path_qs
             keys = [k for k in keys if self.rows.get(k) and self.facts[k] is None]
             self.opened += len(keys)
-            for k in keys:
+            for k in keys if self.trigger else []:
                 self.facts[k] = A.facts_md5(self.rows[k])
+            if self.fill_lost:
+                self.fill_lost -= 1
+                raise TimeoutError("timed out")
             return self.answer(keys, q["select"])
         k, = keys
         if not self.patches and self.on_first_patch:
@@ -390,6 +405,46 @@ try:
     rec = t.run(many, "205")
     check(not t.sent("PATCH", "") and rec["filled"] == 0 and t.opened == 0 and rec["already"] == 2350, "the next run fills none and writes none")
 
+    # COBIx on #5821: a fill lands and its answer is lost, twice. Asked again it matches no row, since each has its fingerprint
+    # by then. Those rows are read again, so an unchanged one is not written, and a changed one goes back to the build it held.
+    t = same(bare=True)
+    t.put(keys[3], None)
+    t.rows[keys[6]] = {"build": OLD, "built": "2026-11-12", "i": "another figure"}
+    t.fill_lost = 2
+    rec = t.run(many, "205b")
+    check(t.patches == {keys[3]: 1, keys[6]: 1} and rec["filled"] == 2349 and rec["already"] == 2348 and A.exit_code(rec) == 0,
+          "a fill whose answer is lost leaves no row's facts unknown: only the changed row and the one with no display are written (%d written)" % len(t.patches))
+    check(rec["rollback"]["to_null"] == [keys[3]] and rec["rollback"]["reapply"] == {OLD: [keys[6]]},
+          "and the rollback sets to null only the row that held no display (got %d)" % len(rec["rollback"]["to_null"]))
+
+    # What a planned row held is read from the row, never taken from a fingerprint that is not there: a display that
+    # reached a row after the fingerprints were read goes back by its own build.
+    t = same()
+    t.put(keys[3], None)
+    t.on_build_read = lambda: t.put(keys[3], {"build": "aaaaaaaaaaaa", "i": "just written"})
+    rec = t.run(many, "205c")
+    check(rec["written"] == 1 and rec["rollback"]["to_null"] == [] and rec["rollback"]["reapply"] == {"aaaaaaaaaaaa": [keys[3]]},
+          "a row found to hold a display is never one the rollback sets to null")
+
+    # A display that names no build is on no receipt. It is left as it is, named, and the rest of the run goes on.
+    t = same()
+    t.put(keys[3], None)
+    t.put(keys[8], {"i": "written by hand"})
+    lines = []
+    rec = t.run(many, "205d", log=lines.append)
+    check(t.patches == {keys[3]: 1} and t.rows[keys[8]] == {"i": "written by hand"} and rec["unconfirmed"] == [keys[8]] and A.exit_code(rec) == 1
+          and rec["errors"] == [{"key": keys[8], "error": "holds a display that names no build, so no receipt could put it back: not written"}]
+          and rec["rollback"]["to_null"] == [keys[3]] and rec["rollback"]["reapply"] == {} and "1 left alone" in "".join(lines),
+          "a display that names no build is not written over: it is an error by name, and the run exits 1 with the rest written")
+
+    # The column without its trigger: a fill sets nothing, and a plan made from that would be every row.
+    t = same(bare=True)
+    t.trigger = False
+    rec = t.run(many, "205e", out=out)
+    check(rec["state"] == "not started" and not t.patches and len(t.sent("PATCH", A.FACTS)) == 1 and A.exit_code(rec) == 1
+          and "its trigger is gone, so apply %s again" % A.MIGRATION in rec["errors"][0]["error"] and "no display_facts_md5 column" not in rec["errors"][0]["error"],
+          "a fill that sets no fingerprint stops the run at its first answer, with nothing written")
+
     # ---- the pace. A failed answer is tried again after 5 seconds, then 10; a timeout too; a 4xx is not.
     t = same()
     changed = keys[:20]
@@ -518,7 +573,8 @@ try:
     t = table()
     t.down = lambda t: len(t.patches) == 2350 and t.calls[-1][0] == "GET"
     rec = t.run(many, "215")
-    check(rec["state"] == "unconfirmed" and len(rec["unconfirmed"]) == 2350 and len(t.sent("GET", "facts%3A") + t.sent("GET", "facts:")) == 4
+    after = t.calls[max(i for i, c in enumerate(t.calls) if c[0] == "PATCH") + 1:]
+    check(rec["state"] == "unconfirmed" and len(rec["unconfirmed"]) == 2350 and len(after) == 4 and all("facts:" in p for _, p, _ in after)
           and len(rec["rollback"]["to_null"]) + len(rec["rollback"]["reapply"][OLD]) == 2350
           and A.exit_code(rec) == 1,
           "a confirming read that fails four times leaves every planned row in the rollback and exits 1")

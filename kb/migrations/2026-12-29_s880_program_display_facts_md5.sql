@@ -3,9 +3,9 @@
 -- WHY. A program's display holds its facts and two marks: the build that wrote it and that build's date. On 2026-12-29 a build that added 14
 -- programs set out to write 20,411 rows again, because each row's mark was older, and the database stopped answering (run 52635073220).
 -- Comparing the facts themselves would open 197 MB of JSON, so the run compares a short value stored beside them.
--- WHAT. One text column, display_facts_md5: the md5 of display without its two marks, as Postgres prints it; null where display is null. A trigger
--- works it out on every insert and on every update that names display or this column, so no writer can leave it behind, and a value a writer sends
--- is replaced by the right one.
+-- WHAT. One text column, display_facts_md5: the md5 of display without its two marks, as Postgres prints it; null where display is null, and
+-- nowhere else once a row is filled. A trigger works it out on every insert and on every update that names display or this column, so no writer
+-- can leave it behind, and a value a writer sends is replaced by the right one.
 -- NOTHING HERE WRITES A ROW, so no declared-rows line. The column starts empty. The display step (kb/_program_requirements_display_apply.py) fills
 -- it on its first run, 50 rows a request with a pause after each, and never opens those facts again.
 -- WHO READS IT: the display step, with the service key. No page does, so anon gets no grant on it.
@@ -23,7 +23,7 @@ language plpgsql
 set search_path to ''
 as $$
 begin
-  new.display_facts_md5 := case when jsonb_typeof(new.display) = 'object' then md5((new.display - 'build' - 'built')::text) end;
+  new.display_facts_md5 := md5((case when jsonb_typeof(new.display) = 'object' then new.display - 'build' - 'built' else new.display end)::text);
   return new;
 end $$;
 comment on function public.program_display_facts_md5() is

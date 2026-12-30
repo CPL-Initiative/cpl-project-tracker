@@ -355,7 +355,7 @@ try:
                     return []
                 return [{"college": c, "control_number": n, A.FACTS: held.get(n), "facts": held.get(n), "build": "dddddddddddd"}
                         for c, n in (("Cerritos College", "02201"), ("Mt. San Antonio College", "03086"))
-                        if "limit=" in q or '"%s"' % n in q]
+                        if ("limit=" in q or '"%s"' % n in q) and (held.get(n) or "display=not.is.null" not in q)]
             if A.FACTS in body:
                 return []               # no row here holds a display without its fingerprint
             rows.append(path_qs)

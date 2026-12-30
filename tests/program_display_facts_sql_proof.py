@@ -143,13 +143,21 @@ def main():
         rows, rewrites, why = M.declarations(sql)
         return (False, "", why) if why else c.psql(M.wrap(sql, rows, rewrites, "202612291200%02d" % turn[0]))
 
-    def step(build, displays, name):
-        """One run of the display step: the receipt's rows are every key with its new facts, under this build's marks."""
+    def step(build, displays, name, lose=0):
+        """One run of the display step: the receipt's rows are every key with its new facts, under this build's marks.
+        Its first `lose` writes land and lose their answers."""
         rows = [{"college": k[0], "control_number": k[1], "display": dict(d, build=build, built="2026-12-29")} for k, d in displays.items()]
         path = os.path.join(tmp, name)
         open(path, "w").write("a receipt\n")
-        seen = []
-        rec = A.apply(rows, build, path, name, request=request_of(c, seen), sleep=lambda s: None, log=lambda *a: None)
+        seen, answer = [], None
+
+        def request(method, path_qs, body=None):
+            got = answer(method, path_qs, body)
+            if method == "PATCH" and sum(m == "PATCH" for m, _ in seen) <= lose:
+                raise TimeoutError("timed out")
+            return got
+        answer = request_of(c, seen)
+        rec = A.apply(rows, build, path, name, request=request, sleep=lambda s: None, log=lambda *a: None)
         return rec, seen
 
     versions = "select json_object_agg(college || '|' || control_number, xmin::text || ' ' || ctid::text) from %s;" % T
@@ -187,11 +195,11 @@ def main():
         ok, _, err = migrate(FORWARD)
         check("it may be applied twice", ok and one(versions) == versions_0, err)
 
-        # (3) the first run: fingerprints filled, no display rewritten, the one program with no figures written.
+        # (3) the first run: fingerprints filled, no display rewritten, though the first fill's answer is lost.
         size = one(toast)
-        rec, seen = step("bbbbbbbbbbbb", {k: d for k, d in old.items() if k != bare}, "fill")
-        check("the first run fills each fingerprint and has nothing to write", rec["state"] == "confirmed" and rec["filled"] == rec["already"] == len(keys) - 1
-              and rec["planned"] == 0 and one("select count(*) from %s where display_facts_md5 is null;" % T) == "1", rec)
+        rec, seen = step("bbbbbbbbbbbb", {k: d for k, d in old.items() if k != bare}, "fill", lose=1)
+        check("the first run fills each fingerprint and has nothing to write, a lost answer or not", rec["state"] == "confirmed" and rec["filled"] == rec["already"] == len(keys) - 1
+              and rec["planned"] == 0 and rec["rollback"]["to_null"] == [] and one("select count(*) from %s where display_facts_md5 is null;" % T) == "1", rec)
         check("it rewrites no display: their storage has not grown by a byte", one(toast) == size and int(size) > 100000, (size, one(toast)))
         # (2) Postgres's value is Python's for every row, odd names and text included.
         got = json.loads(one("select json_object_agg(college || '|' || control_number, display_facts_md5) from %s where display is not null;" % T))
@@ -227,7 +235,12 @@ def main():
         one("update %s set display = jsonb_set(display, '{note}', '\"changed outside any build\"') where control_number = '00003';" % T)
         check("facts changed outside any build change it", one(fp) not in (held, "") and not one(fp).startswith("ERROR"), one(fp))
         for v in ("null", "'[1]'", "'\"text\"'", "'null'"):
-            check("a display of %s has no fingerprint and is taken" % v, one("update %s set display = %s where control_number = '00003' returning coalesce(display_facts_md5, 'none');" % (T, v)) == "none")
+            got = one("update %s set display = %s where control_number = '00003' returning coalesce(display_facts_md5, 'none');" % (T, v))
+            check("only a row with no display has no fingerprint (%s)" % v, got == "none" if v == "null" else re.fullmatch("[0-9a-f]{32}", got), got)
+        # What the step may not put back it leaves alone: this row now holds a display that names no build.
+        rec, seen = step("dddddddddddd", new, "unmarked")
+        check("a display that names no build is left as it is and named", rec["planned"] == 0 and [e["key"] for e in rec["errors"]] == [k for k in map("|".join, keys) if k.endswith("|00003")]
+              and one("select display from %s where control_number = '00003';" % T) == "null", rec["errors"])
 
         # (5) and (7)
         check("the person's confirm stands", one("select checked, checked_by from %s where control_number = '00002';" % T) == "t|reviewer@example.org")
