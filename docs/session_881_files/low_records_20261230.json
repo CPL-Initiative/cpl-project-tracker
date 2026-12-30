@@ -1,0 +1,516 @@
+[
+ {
+  "slug": "fresno_city",
+  "cn": "30874",
+  "title": "Maintenance Mechanic",
+  "award": "Noncredit program",
+  "n": 3,
+  "own": true,
+  "conf": null,
+  "heading": "Maintenance Mechanic, Certificate of Completion - Major #806V",
+  "total": {
+   "min": 899.64,
+   "max": 899.64
+  },
+  "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
+  "codes": [
+   "MM 370",
+   "MM 371",
+   "MM 372"
+  ]
+ },
+ {
+  "slug": "fresno_city",
+  "cn": "41110",
+  "title": "Competencies for Today\u2019s Evolving Workplace",
+  "award": "Noncredit program",
+  "n": 2,
+  "own": false,
+  "conf": null,
+  "heading": "Competencies for Today's Evolving Workplace - Formerly 21st Century Work Competencies, Certificate - Major #2037",
+  "total": {
+   "min": 6,
+   "max": 6
+  },
+  "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business-Administration-Programs/6542",
+  "codes": [
+   "BA 10",
+   "BA 33"
+  ]
+ },
+ {
+  "slug": "san_joaquin_delta",
+  "cn": "10257",
+  "title": "Psychiatric Technician",
+  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+  "n": 17,
+  "own": true,
+  "conf": null,
+  "heading": "Psychiatric Technician Certificate of Achievement",
+  "total": {
+   "min": 45,
+   "max": 45
+  },
+  "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3194&print",
+  "codes": [
+   "NURSPT 10",
+   "NURSPT 10L",
+   "NURSPT 11",
+   "NURSPT 11L",
+   "NURSPT 12",
+   "NURSPT 12L",
+   "NURSPT 20",
+   "NURSPT 21",
+   "NURSPT 22",
+   "NURSPT 30",
+   "NURSPT 30L",
+   "NURSPT 31",
+   "NURSPT 31L",
+   "NURSPT 40"
+  ]
+ },
+ {
+  "slug": "san_joaquin_delta",
+  "cn": "32820",
+  "title": "Psychiatric Technology",
+  "award": "A.S. Degree",
+  "n": 17,
+  "own": true,
+  "conf": null,
+  "heading": "Psychiatric Technology, AS",
+  "total": {
+   "min": 45,
+   "max": 45
+  },
+  "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3192&print",
+  "codes": [
+   "NURSPT 10",
+   "NURSPT 10L",
+   "NURSPT 11",
+   "NURSPT 11L",
+   "NURSPT 12",
+   "NURSPT 12L",
+   "NURSPT 20",
+   "NURSPT 21",
+   "NURSPT 22",
+   "NURSPT 30",
+   "NURSPT 30L",
+   "NURSPT 31",
+   "NURSPT 31L",
+   "NURSPT 40"
+  ]
+ },
+ {
+  "slug": "victor_valley",
+  "cn": "35957",
+  "title": "GENERAL AIRCRAFT MAINTENANCE TECHNICIAN",
+  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "n": 2,
+  "own": true,
+  "conf": null,
+  "heading": "General Aircraft Maintenance Technician Certificate of Achievement",
+  "total": {
+   "min": 19,
+   "max": 19
+  },
+  "url": "https://catalog.vvc.edu//degrees-certificates/aviation/general-aircraft-maintenance-technician-ca/",
+  "codes": [
+   "AVA 51",
+   "AVA 52"
+  ]
+ },
+ {
+  "slug": "victor_valley",
+  "cn": "17586",
+  "title": "Aviation Airframe Technician",
+  "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+  "n": 3,
+  "own": true,
+  "conf": null,
+  "heading": "Aviation Airframe Technician Certificate of Achievement",
+  "total": {
+   "min": 31.5,
+   "max": 31.5
+  },
+  "url": "https://catalog.vvc.edu//degrees-certificates/aviation/aviation-airframe-technician-ca/",
+  "codes": [
+   "AVA 61",
+   "AVA 62",
+   "AVA 63"
+  ]
+ },
+ {
+  "slug": "cabrillo",
+  "cn": "06362",
+  "title": "Nursing",
+  "award": "A.S. Degree",
+  "n": 32,
+  "own": false,
+  "conf": null,
+  "heading": "Nursing 2.0 - Associate of Science (A.S.)",
+  "total": {
+   "min": null,
+   "max": null
+  },
+  "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027",
+  "codes": [
+   "BIO4",
+   "BIO5",
+   "BIO6",
+   "ENGLC1000",
+   "ESL1A",
+   "NURS11",
+   "NURS13",
+   "NURS15",
+   "NURS18",
+   "NURS21",
+   "NURS23",
+   "NURS25",
+   "NURS28",
+   "NURS31"
+  ]
+ },
+ {
+  "slug": "san_diego_of_continuing_education",
+  "cn": "40532",
+  "title": "Intermediate Low Prevocational ESL",
+  "award": "Noncredit program",
+  "n": 2,
+  "own": true,
+  "conf": null,
+  "heading": "Certificate of Competency: Intermediate Low Prevocational ESL",
+  "total": {
+   "min": null,
+   "max": null
+  },
+  "url": "https://www.sdccd.edu/docs/ISPT/instsrv/Catalogs/MetaFiles/2026_2027/CECatalog2026-2027.pdf#page=66",
+  "codes": [
+   "ESLA 428A",
+   "ESLA 428B"
+  ]
+ },
+ {
+  "slug": "allan_hancock",
+  "cn": "43479",
+  "title": "Personal Care Attendant",
+  "award": "Noncredit program",
+  "n": 2,
+  "own": true,
+  "conf": null,
+  "heading": "Personal Care Attendant - Certificate of Completion",
+  "total": {
+   "min": 490,
+   "max": 500
+  },
+  "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
+  "codes": [
+   "CST 7200",
+   "CST 7201"
+  ]
+ },
+ {
+  "slug": "reedley",
+  "cn": "43050",
+  "title": "Health Care Interpreter",
+  "award": "Noncredit program",
+  "n": 6,
+  "own": true,
+  "conf": null,
+  "heading": "Health Care Interpreter, Certificate of Completion",
+  "total": {
+   "min": 360,
+   "max": 360
+  },
+  "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3527/3329",
+  "codes": [
+   "HCI 314",
+   "HCI 315",
+   "HCI 316",
+   "Office Technology 10",
+   "Biology 20",
+   "Biology 22"
+  ]
+ },
+ {
+  "slug": "los_angeles_mission",
+  "cn": "41447",
+  "title": "Academic Readiness, Bilingual GED Preparation",
+  "award": "Noncredit program",
+  "n": 4,
+  "own": true,
+  "conf": null,
+  "heading": "CERTIFICATE OF COMPETENCY Academic Readiness, Bilingual GED Preparation (M041447F)",
+  "total": {
+   "min": 216,
+   "max": 216
+  },
+  "url": "https://www.lamc.edu/sites/lamc.edu/files/2026-08/LAMC-Catalog-2026-2027.pdf#page=45",
+  "codes": [
+   "BSICSKL 129CE",
+   "BSICSKL 130CE",
+   "BSICSKL 131CE",
+   "BSICSKL 132CE"
+  ]
+ },
+ {
+  "slug": "santa_barbara_city",
+  "cn": "35508",
+  "title": "Strategic Marketing",
+  "award": "Noncredit program",
+  "n": 4,
+  "own": true,
+  "conf": null,
+  "heading": "Strategic Marketing, Certificate of Completion",
+  "total": {
+   "min": null,
+   "max": null
+  },
+  "url": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/",
+  "codes": [
+   "MKTW NC001",
+   "MKTW NC002",
+   "MKTW NC003",
+   "MKTW NC004"
+  ]
+ },
+ {
+  "slug": "santa_barbara_city",
+  "cn": "36839",
+  "title": "Green Documents: Documents for the Environment",
+  "award": "Noncredit program",
+  "n": 2,
+  "own": true,
+  "conf": null,
+  "heading": "Green Documents: Documents for the Environment, Certificate of Completion",
+  "total": {
+   "min": null,
+   "max": null
+  },
+  "url": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/",
+  "codes": [
+   "GDPW NC051",
+   "GDPW NC052"
+  ]
+ },
+ {
+  "slug": "pasadena_city",
+  "cn": "42196",
+  "title": "ESLN Advanced Condensed (Levels 4-5)",
+  "award": "Noncredit program",
+  "n": 2,
+  "own": true,
+  "conf": null,
+  "heading": "ESLN Advanced Condensed (Levels 4\u20135) \u2013 Certificate of Competency",
+  "total": {
+   "min": 144,
+   "max": 144
+  },
+  "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-advanced-condensed-levels-4-5-cert-competency/",
+  "codes": [
+   "ESLN 1004",
+   "ESLN 1005"
+  ]
+ },
+ {
+  "slug": "modesto_junior",
+  "cn": "06678",
+  "title": "Nursing: ADN Program (RN)",
+  "award": "A.S. Degree",
+  "n": 17,
+  "own": true,
+  "conf": null,
+  "heading": "Nursing: ADN Program (RN) A.S. Degree",
+  "total": {
+   "min": 65.5,
+   "max": 67.5
+  },
+  "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/nursing-adn-program-rn-mjc-spring-2026",
+  "codes": [
+   "ANAT125",
+   "MICRO101",
+   "PHYSO101",
+   "ENGLC1000",
+   "ENGLC1000E",
+   "ELIC100",
+   "PSYCC1000",
+   "PSYCH141",
+   "ANTHR102",
+   "SOCIO101",
+   "SOCIO102",
+   "SOCIO125",
+   "SOCIO150",
+   "SOCIO154"
+  ]
+ },
+ {
+  "slug": "miracosta",
+  "cn": "22006",
+  "title": "Child Development Teacher",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+  "n": 16,
+  "own": true,
+  "conf": null,
+  "heading": "Certificate of Achievement Child Development Teacher",
+  "total": {
+   "min": null,
+   "max": null
+  },
+  "url": "https://catalog.miracosta.edu/disciplines/childdevelopment/",
+  "codes": [
+   "CDEV 105",
+   "CDEV 106",
+   "CDEV 109",
+   "CDEV 112",
+   "CDEV 200",
+   "CDEV 205",
+   "CDEV 210",
+   "CDEV 270",
+   "CDEV 111",
+   "CDEV 130",
+   "CDEV 140",
+   "CDEV 150",
+   "CDEV 160",
+   "CDEV 230"
+  ]
+ },
+ {
+  "slug": "el_camino",
+  "cn": "15492",
+  "title": "Retail Management (WAFC)",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+  "n": 8,
+  "own": false,
+  "conf": null,
+  "heading": "Certificate of Achievement",
+  "total": {
+   "min": 24,
+   "max": 25
+  },
+  "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
+  "codes": [
+   "BUS 150",
+   "BUS 110",
+   "BUS 119",
+   "BUS 120",
+   "BUS 121",
+   "BUS 122",
+   "BUS 109",
+   "CIS 13"
+  ]
+ },
+ {
+  "slug": "el_camino",
+  "cn": "39004",
+  "title": "ESL Listening and Speaking",
+  "award": "Noncredit program",
+  "n": 3,
+  "own": true,
+  "conf": null,
+  "heading": "ESL Listening and Speaking Certificate of Competency",
+  "total": {
+   "min": 0,
+   "max": 0
+  },
+  "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703&print",
+  "codes": [
+   "NESL 51A",
+   "NESL 51B",
+   "NESL 51C"
+  ]
+ },
+ {
+  "slug": "el_camino",
+  "cn": "19860",
+  "title": "Business Management",
+  "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+  "n": 6,
+  "own": true,
+  "conf": null,
+  "heading": "Certificate of Achievement - Business Management",
+  "total": {
+   "min": 18,
+   "max": 18
+  },
+  "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3549&print",
+  "codes": [
+   "BUS 101",
+   "BUS 108",
+   "BUS 109",
+   "BUS 120",
+   "BUS 121",
+   "BUS 122"
+  ]
+ },
+ {
+  "slug": "san_jose_city",
+  "cn": "40875",
+  "title": "Business and Data Analytics",
+  "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+  "n": 4,
+  "own": false,
+  "conf": null,
+  "heading": "Business and Data Analytics - Certificate of Achievement Level 1",
+  "total": {
+   "min": 12,
+   "max": 12
+  },
+  "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/",
+  "codes": [
+   "CIS 120",
+   "CIS 122",
+   "CIS 123",
+   "CIS 124"
+  ]
+ },
+ {
+  "slug": "san_jose_city",
+  "cn": "42654",
+  "title": "User Experience and Interaction Design",
+  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "n": 8,
+  "own": false,
+  "conf": null,
+  "heading": "User Experience and Interaction Design - Certificate of Achievement Level 2",
+  "total": {
+   "min": 24,
+   "max": 24
+  },
+  "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/",
+  "codes": [
+   "CGID 001",
+   "CGID 002",
+   "CGID 003",
+   "CGID 004",
+   "CGID 011",
+   "CGID 012",
+   "CGID 013",
+   "CGID 021"
+  ]
+ },
+ {
+  "slug": "san_jose_city",
+  "cn": "44384",
+  "title": "Motion Graphic Design",
+  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+  "n": 9,
+  "own": false,
+  "conf": null,
+  "heading": "Motion Graphic Design - Certificate of Achievement - Level 2",
+  "total": {
+   "min": 27,
+   "max": 27
+  },
+  "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
+  "codes": [
+   "CGID 001",
+   "CGID 002",
+   "CGID 003",
+   "CGID 005",
+   "CGID 006",
+   "CGID 021",
+   "CGID 022",
+   "CGID 023",
+   "CGID 025"
+  ]
+ }
+]
