@@ -196,6 +196,13 @@ block("3. the builders lead with the place", () => {
   check("(3) ⭐ programs: a county with NO matching program is told so, in words",
     /### The current program catalog data lists no college in Orange County with a matching program/.test(none), none);
   check("(3) programs: …and the nearest still follow", headings(none).length > 0);
+  // The county's only rows are of the last group: Santa Ana's nursing assistant program, which the search brings and the
+  // question does not ask for. The county then has no match (S880, 2026-12-30).
+  const other = G.buildProgramsContext(PROGRAMS.filter((r) => geoMap.get(r.college).county !== "Orange" || r.college === "Santa Ana College"), null, anchor, geoMap, LVN_ASK);
+  check("(3) ⭐ programs: a county whose colleges have only other programs is told it has none",
+    /### The current program catalog data lists no college in Orange County with a matching program/.test(other) && !/### In Orange County/.test(other), other);
+  check("(3) programs: …that college is not listed as a match, and the nearest with a program of their own follow",
+    !headings(other).includes("Santa Ana College") && headings(other).length > 3 && !/BRIDGE|OTHER TITLES/.test(other), JSON.stringify(headings(other)));
   const noAnchor = G.buildProgramsContext(PROGRAMS, null, null, geoMap);
   check("(3) programs: without an anchor there is no place line", !/In Orange County|lists no college in/.test(noAnchor));
   const collegeAnchor = G.buildProgramsContext(PROGRAMS, "Saddleback College", { county: "Orange", region: "Orange County" }, geoMap);

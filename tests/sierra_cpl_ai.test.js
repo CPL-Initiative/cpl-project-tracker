@@ -121,6 +121,27 @@ check("(5b) a title with digits matches on them (ASE A5 for brakes)",
   L.cplAiPick(DOC, ["ASE A5 — Brakes"], "Do any courses count for ASE A5 brakes?") === "ASE A5 — Brakes");
 check("(5b) no file picks nothing", L.cplAiPick(null, ["CompTIA Security+"], SAC_Q) === null);
 
+// (5c) An equal share (the live quick test, question 18, 2026-12-30). "CompTIA A+" keeps one word, "comptia", so it
+// scored 1 of 1 on every CompTIA question, and first in the list it beat "CompTIA Security+" at 2 of 2: she gave A+'s
+// ratings and said CPL-AI holds none for Security+. The title with more of its words in the question wins.
+const COMPTIA = ["CompTIA A+", "CompTIA Security+", "CompTIA Network+"];
+for (const pick of [["the CPL-AI section", (t, q) => L.cplAiPick(DOC, t, q)], ["Route ALIGN", (t, q) => L.askedTitlePick(t, q)]]) {
+  check("(5c) " + pick[0] + ": the Security+ question gives Security+, with A+ first in the list", pick[1](COMPTIA, SAC_Q) === "CompTIA Security+", pick[1](COMPTIA, SAC_Q));
+  check("(5c) " + pick[0] + ": a Network+ question gives Network+", pick[1](COMPTIA, "Which of our courses fit CompTIA Network+?") === "CompTIA Network+");
+  check("(5c) " + pick[0] + ": a question about A+ still gives A+", pick[1](COMPTIA, "CompTIA A+ at Sacramento City") === "CompTIA A+");
+}
+check("(5c) two titles equal in both keep the routes' order",
+  L.askedTitlePick(["CompTIA Security+", "CompTIA Network+"], "CompTIA Security+ and Network+") === "CompTIA Security+"
+  && L.askedTitlePick(["CompTIA Network+", "CompTIA Security+"], "CompTIA Security+ and Network+") === "CompTIA Network+");
+const CCST = ["Cisco Certified Support Technician (CCST) IT Support", "Cisco Certified Support Technician (CCST) Cybersecurity"];
+check("(5c) a word a title holds twice counts once", L.askedTitlePick(CCST, "Do any of our courses fit " + CCST[1] + "?") === CCST[1]);
+// Every title CPL-AI rated, asked for by name, with the others before it in the list. Words under three letters are not
+// read, so "Grade II" and "Grade IV" of one certificate are equal, and the order decides between them.
+const RATED = Object.keys(AI.by_exhibit);
+const read = (t) => (String(t).toLowerCase().match(/[a-z0-9]{3,}|\d+/g) || []).sort().join(" ");
+const lost = RATED.filter((t) => read(L.cplAiPick(DOC, RATED.filter((x) => x !== t).concat(t), "Which Sacramento City College courses could faculty review for credit for " + t + "?")) !== read(t));
+check("(5c) each of CPL-AI's rated titles wins its own question, last in the list", RATED.length > 40 && lost.length === 0, lost.join(" · "));
+
 // (6)
 check("(6) the rule says the faculty make every CPL determination", /faculty make every CPL determination/.test(L.CPL_AI_RULE));
 check("(6) the rule forbids presenting a rating as credit a student will receive",
