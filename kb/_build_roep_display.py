@@ -217,19 +217,22 @@ class Identity:
         self.common = self._common_numbers()
 
     def _common_numbers(self) -> dict[str, list[str]]:
-        """A common course number's key to its ids: the number itself, then the C-ID that more than half of its own
-        members also hold. The number names one course at every college, so a catalog that prints it needs no row in
-        the course list: San Diego Mesa's 'STAT C1000' reached no card while 109 colleges' did (S880)."""
+        """A common course number's key to its ids: the number itself, then the C-ID that at least two of its own
+        members hold and more than half of those that hold any. A member with no C-ID says nothing either way: a
+        college that takes up the common number often leaves the C-ID blank. The number names one course at every
+        college, so a catalog that prints it needs no row in the course list: San Diego Mesa's 'STAT C1000' reached
+        no card while 109 colleges' did (S880)."""
         held: dict[str, Counter] = defaultdict(Counter)
-        size: Counter = Counter()
+        size: Counter = Counter()                      # the members that hold a C-ID
         for ids in list(self.by_control.values()):
+            cids = [j for j in ids if (self.live.get(j) or {}).get("kind") == "C-ID"]
             for i in ids:
-                size[i] += 1
-                held[i].update(j for j in ids if (self.live.get(j) or {}).get("kind") == "C-ID")
+                size[i] += bool(cids)
+                held[i].update(cids)
         out = {}
         for i, live in self.live.items():
             if live.get("kind") == "CCN-ID":
-                out[ck(i)] = [i] + [j for j, n in held[i].most_common(1) if 2 * n > size[i]]
+                out[ck(i)] = [i] + [j for j, n in held[i].most_common(1) if n > 1 and 2 * n > size[i]]
         return out
 
     def _order(self, ids) -> list[str]:

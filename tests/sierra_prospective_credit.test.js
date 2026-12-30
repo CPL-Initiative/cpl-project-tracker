@@ -836,6 +836,13 @@ block("11. quick list, precedent lines, flyer, the college on every course line,
     tuned.includes("  - Chaffey College articulated Acute Care Nursing Assistant against 6 hours in Acute Care Nursing Assistant: Vocational Nursing Foundations (NURVN 414) — NURVN 414 is a Licensed Vocational Nursing course at Chaffey College (6 units), the program the visitor wants to enter: this is the precedent for this request"), tuned);
   check("(13) ⭐ a marked line carries the instruction never to call the request a first",
     /A line that names the program the visitor wants to enter is the precedent for this request: cite its college, course and units after the courses, and never say the request would be a first\./.test(tuned), tuned);
+  // It stood last of four when two answers left it out (S880, the quick test's question 7c). Only the order changes.
+  const both = ["Certified Nurse Assistant (CNA) Certification", "Acute Care Nursing Assistant"];
+  const rowsOf = (targets) => G.buildPrecedentLines(both, recs, adopters, info, targets).split("\n").filter((l) => l.startsWith("  - "));
+  const plain = rowsOf(null), first = rowsOf(lvn);
+  check("(13) ⭐ the marked line comes first in the list, and the others keep their order",
+    plain.length === 3 && plain[2].includes("NURVN 414") && first[0] === plain[2] + ", the program the visitor wants to enter: this is the precedent for this request"
+    && JSON.stringify(first.slice(1)) === JSON.stringify(plain.slice(0, 2)), first.join("\n"));
   const noTarget = G.buildPrecedentLines(["Acute Care Nursing Assistant"], recs, adopters, info, null);
   check("(13) without a target section the line names the course's program but marks nothing",
     /NURVN 414 is a Licensed Vocational Nursing course at Chaffey College \(6 units\)/.test(noTarget)

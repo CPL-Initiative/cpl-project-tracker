@@ -1,0 +1,42 @@
+{
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Porterville College's 7 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The college's robots.txt keeps this reader from its catalog, so the catalog is the copy Sam filed by hand on 2026-10-17 (kb/hand_filed_catalogs/porterville.json), the file every record of the college was read from: one PDF of 213 pages, with the copies of its two addenda (2026-09-10 and 2026-09-22) he filed beside it. This read prints them line for line, so each program is judged against the whole text. A page that holds an address or a list of staff is left out. The college's own site is asked nothing. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Porterville College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "edition": "What each addendum adds, changes or removes."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|\\bPh\\. ?D|Emerit))"
+ ],
+ "stop_on_refusal": true,
+ "pdf_span": [
+  1,
+  400
+ ],
+ "pdf_page_cap": 400,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://github.com/user-attachments/files/33599443/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf",
+   "hand_filed": true,
+   "why": "the 2026-2027 catalog, whole, from the copy Sam filed"
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://github.com/user-attachments/files/33599442/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf",
+   "why": "the copy Sam filed of Addendum 1 (2026-09-10)"
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://github.com/user-attachments/files/33599440/Porterville_College_Catalog_Addendum_version2_formatted_09222026.pdf",
+   "why": "the copy Sam filed of Addendum 2 (2026-09-22)"
+  }
+ ]
+}

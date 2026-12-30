@@ -15,6 +15,12 @@
 // ("Nursing: Vocational") and Imperial Valley ("Nursing - Vocational (V.N.)"),
 // which the search finds by their code and not by their title.
 //
+// EVERY COLLEGE SEEN, AND THE RIGHT TEN SHOWN (blocks 9 to 14, the same day). The
+// search read 150 rows, so she saw 14 of the 52 colleges with an electrical
+// program; "California" in a question filled 61 of them; and two of the ten
+// colleges printed as awarding an LVN program, Golden West and Lemoore, have only
+// a bridge.
+//
 // Run from repo root: `npm test` (or `node tests/sierra_program_count.test.js`).
 const fs = require("fs");
 const { liftBlock } = require("./lib/lift_ts");
@@ -30,6 +36,7 @@ const FIX = JSON.parse(fs.readFileSync("tests/fixtures/sierra_program_rows_2026-
 
 // The builder reads the question's words with the search's own vocabulary, which
 // sits in another part of the file, so the two parts are lifted as one.
+const after = (from) => FN.slice(FN.indexOf(from), FN.indexOf("\n}\n", FN.indexOf(from)) + 3);
 let S = null;
 block("lift", () => {
   const part = (from, to) => {
@@ -38,10 +45,13 @@ block("lift", () => {
     return FN.slice(a, b);
   };
   const src = part("const TOPIC_SYNONYMS", "async function searchExhibitsByTopic")
-    + part("// Proximity band for ranking", "// ── Build topic context (organized by college)") + "\n// THE END";
-  S = liftBlock(src, "const TOPIC_SYNONYMS", "// THE END", ["buildProgramsContext", "askedProgram", "isBridge"]);
+    + part("// Proximity band for ranking", "// ── Build topic context (organized by college)")
+    + after("async function searchCollegePrograms(") + "\n// THE END";
+  S = liftBlock(src, "const TOPIC_SYNONYMS", "// THE END",
+    ["buildProgramsContext", "askedProgram", "isBridge", "searchCollegePrograms", "extractTopicKeywords", "PROGRAM_ROW_LIMIT"]);
 });
-if (!S) S = { buildProgramsContext: () => "", askedProgram: () => null, isBridge: () => false };
+if (!S) S = { buildProgramsContext: () => "", askedProgram: () => null, isBridge: () => false, searchCollegePrograms: () => null, extractTopicKeywords: () => [], PROGRAM_ROW_LIMIT: 1 };
+const LIMIT = S.PROGRAM_ROW_LIMIT;
 
 const rowsOf = (list) => FIX[list].map(([college, program_title, status, top_code, cip_code, matched_via]) => ({
   college, program_title, award: null, status, top_code, top_title: FIX.tops[top_code],
@@ -49,6 +59,15 @@ const rowsOf = (list) => FIX[list].map(([college, program_title, status, top_cod
   region: FIX.places[college][0], county: FIX.places[college][1],
 }));
 const LVN = rowsOf("lvn"), DENTAL = rowsOf("dental_hygiene");
+const WIDE = JSON.parse(fs.readFileSync("tests/fixtures/sierra_program_rows_wide_2026-12-30.json", "utf8"));
+const wideOf = (list) => WIDE.lists[list].split(";").map((r) => {
+  const [college, title, award, status, top, cip, via] = r.split(",").map((x, i) => (x === "" ? null
+    : WIDE.words[["college", "title", "award", "status", "top", "cip", "via"][i]][Number(x)]));
+  const cut = (x) => (x ? [x.slice(0, x.indexOf(" ")), x.slice(x.indexOf(" ") + 1)] : [null, null]);
+  return { college, program_title: title, award, status, top_code: cut(top)[0], top_title: cut(top)[1],
+    cip_code: cut(cip)[0], cip_title: cut(cip)[1], matched_via: via, region: WIDE.places[college][0], county: WIDE.places[college][1] };
+});
+const WELDING = wideOf("welding"), ELECTRICAL = wideOf("electrical");
 const at = (...colleges) => LVN.filter((r) => colleges.includes(r.college));
 const row = (college, program_title, more) => Object.assign({
   college, program_title, award: "A.S. Degree", status: "Active", top_code: "0956.50", top_title: "Welding Technology",
@@ -61,6 +80,10 @@ const ctxOf = (rows, q, place) => S.buildProgramsContext(rows, null, place || nu
 const last = (ctx) => ctx.trimEnd().split("\n").pop();
 const verdict = (rows, q, place) => last(ctxOf(rows, q, place));
 const fill = (rows, n) => Array.from({ length: n }, (x, i) => rows[i % rows.length]);   // the same rows again, up to n
+const shown = (ctx) => [...ctx.matchAll(/^## ([^\n(]+?)(?: \(.*)?$/gm)].map((m) => m[1]);
+const partOf = (ctx, college) => ctx.split("\n## ").find((x) => x.startsWith(college)) || "";
+// Every program line with the line it stands under.
+const printed = (ctx) => { let head = ""; return ctx.split("\n").flatMap((l) => (/^  [A-Z][A-Z ,]+.*:$/.test(l) ? (head = l.trim(), []) : l.startsWith("  - ") ? [[head, l]] : [])); };
 const placeLine = (ctx) => (/^### (?:In |The current program catalog).*$/m.exec(ctx) || [""])[0];
 const ORANGE = { county: "Orange", region: "Orange County", label: "Orange County" };
 const LOS_ANGELES = { county: "Los Angeles", region: "Los Angeles", label: "Los Angeles County" };
@@ -81,7 +104,7 @@ block("1. the LVN question", () => {
   check("(1) an empty group is not named", !/another name/.test(v), v);
   check("(1) and the groups are never to be added", /Never add the groups together\./.test(v), v);
   check("(1) the colleges not shown are counted the same way",
-    /^  \.\.\. and 30 more with an active program of their own\.$/m.test(ctx), ctx.slice(-900));
+    /^  \.\.\. and 28 more with an active program of their own\.$/m.test(ctx), ctx.slice(-900));
   check("(1) the old counts are gone: every college with a row, whatever its program",
     !/college\(s\) (?:below )?have a matching program|NOT an exhaustive list/.test(ctx));
 });
@@ -143,22 +166,22 @@ block("3. the line for the asked place", () => {
   // The search puts the place's rows first. The limit cut them only when the
   // last row that came back is still one of them.
   const here = LVN.filter((r) => r.county === "Los Angeles"), rest = LVN.filter((r) => r.county !== "Los Angeles");
-  const past = ctxOf(here.concat(fill(rest, 150 - here.length)), LVN_ASK, LOS_ANGELES);
+  const past = ctxOf(here.concat(fill(rest, LIMIT - here.length)), LVN_ASK, LOS_ANGELES);
   check("(3) a cut that falls outside the county leaves the county's number exact",
     /^### In Los Angeles County: 8 colleges have /.test(placeLine(past)), placeLine(past));
   check("(3) …and gives no statewide number, because the county's rows came first",
     /^NO STATEWIDE COUNT: /.test(last(past)) && !/\d/.test(last(past)), last(past));
-  const inside = ctxOf(fill(here, 150), LVN_ASK, LOS_ANGELES);
+  const inside = ctxOf(fill(here, LIMIT), LVN_ASK, LOS_ANGELES);
   check("(3) a cut inside the county makes its number a floor",
     /^### In Los Angeles County: at least 8 colleges have .*; 5 show only a bridge/.test(placeLine(inside)), placeLine(inside));
 });
 
 // ── 4. The limit ─────────────────────────────────────────────────────────────
 block("4. a cut set gives a floor", () => {
-  const limit = (/async function searchCollegePrograms[\s\S]*?result_limit: (\d+)/.exec(FN) || [])[1];
-  check("(4) the count knows the search's own limit",
-    limit && new RegExp("const PROGRAM_ROW_LIMIT = " + limit + ";").test(FN), "result_limit is " + limit);
-  const cut = fill(LVN, Number(limit)), ctx = ctxOf(cut, LVN_ASK), v = last(ctx);
+  const limit = (/async function searchCollegePrograms[\s\S]*?result_limit: (\w+)/.exec(FN) || [])[1];
+  check("(4) the search asks for 1,000 rows, the most the API returns, through the constant the count reads",
+    LIMIT === 1000 && limit === "PROGRAM_ROW_LIMIT", "result_limit is " + limit + ", the constant " + LIMIT);
+  const cut = fill(LVN, LIMIT), ctx = ctxOf(cut, LVN_ASK), v = last(ctx);
   check("(4) as many rows as the limit: at least 38, and it says matches may be missing",
     /^STATEWIDE COUNT, some matches may be missing: at least 38 colleges have an active program of their own /.test(v)
     && / is at least 38\.$/.test(v), v);
@@ -166,20 +189,20 @@ block("4. a cut set gives a floor", () => {
   check("(4) …and no college is said to have only what the cut rows show", / 12 show only a bridge/.test(v) && !/ have only /.test(v), v);
   const whole = verdict(cut.slice(1), LVN_ASK);
   check("(4) one row fewer is the whole set: exact", /every match included: 38 colleges/.test(whole), whole);
-  // Measured on a copy of the catalog: "nursing" matches 1,022 rows, and the 150
-  // that come back hold 12 of its 87 colleges. "At least 12" would be true, and
-  // nobody should say it. The rows come by rank, then by college.
+  // Measured on a copy of the catalog: "pharmacy technology" fills the page, and
+  // its rows hold 10 of the 16 colleges. "At least 10" would be true, and nobody
+  // should say it. The rows come by rank, then by college.
   const run = (n, title) => Array.from({ length: n }, (x, i) => row("College " + String(i).padStart(3, "0"), title));
-  const NURSING = "Which colleges have nursing programs?", few = run(12, "Registered Nursing").concat(run(138, "Medical Assisting"));
+  const NURSING = "Which colleges have nursing programs?", few = run(12, "Registered Nursing").concat(run(LIMIT - 12, "Medical Assisting"));
   check("(4) few colleges in a cut set, and a single word asked: no number",
     /^NO STATEWIDE COUNT: /.test(verdict(few, NURSING)), verdict(few, NURSING));
-  check("(4) …and the same rows, whole, give theirs", / is 12\.$/.test(verdict(few.slice(0, 149), NURSING)), verdict(few.slice(0, 149), NURSING));
+  check("(4) …and the same rows, whole, give theirs", / is 12\.$/.test(verdict(few.slice(0, LIMIT - 1), NURSING)), verdict(few.slice(0, LIMIT - 1), NURSING));
   // A title that carries the whole name ranks first, so ten of ten came back.
   const PTA = "Which colleges have a physical therapist assistant program?";
-  const top = run(10, "Physical Therapist Assistant").concat(run(110, "Medical Assistant"), run(30, "Athletic Therapy"));
+  const top = run(10, "Physical Therapist Assistant").concat(run(LIMIT - 40, "Medical Assistant"), run(30, "Athletic Therapy"));
   check("(4) a name of several words ranks first: its few are all here, a floor worth giving",
     / is at least 10\.$/.test(verdict(top, PTA)), verdict(top, PTA));
-  const more = top.slice(0, 149).concat(row("College 029", "Physical Therapist Assistant"));
+  const more = top.slice(0, LIMIT - 1).concat(row("College 029", "Physical Therapist Assistant"));
   check("(4) …unless they were still coming when the page ended", /^NO STATEWIDE COUNT: /.test(verdict(more, PTA)), verdict(more, PTA));
 });
 
@@ -243,9 +266,94 @@ block("8. what is a bridge", () => {
   check("(8) a program of its own, and a bridge to something else, is not", taken.length === 0, taken.join(" · "));
 });
 
+// ── 9. "California" names no program ─────────────────────────────────────────
+// (async: the search is a call; the results are printed when it has run)
+const calls = (async () => {
+  const sent = async (q) => { let args = null; await S.searchCollegePrograms(q, { rpc: async (name, a) => { args = a; return { data: [], error: null }; } }); return args || {}; };
+  const lvn = await sent("Which California community colleges offer an LVN program?"), alone = await sent("California programs");
+  check("(9) the program search leaves \"california\" out and keeps the program's words",
+    !(lvn.search_terms || []).includes("california") && lvn.search_terms.includes("lvn") && lvn.search_terms.includes("vocational nursing"), JSON.stringify(lvn));
+  check("(9) alone, the word stays: the search would have nothing to look for", (alone.search_terms || []).includes("california"), JSON.stringify(alone));
+  check("(9) the exhibits' and courses' searches still read it", S.extractTopicKeywords("California welding license").includes("california"));
+  check("(9) the call asks for the whole page", lvn.result_limit === 1000, String(lvn.result_limit));
+})().catch((e) => check("9. the call — driver threw: " + e.message, false));
+
+// ── 10. A wide subject, at the 1,000 rows the search now reads ───────────────
+block("10. the live rows of a wide subject", () => {
+  const WELD = "Which colleges offer a welding program?", ELEC = "Which colleges have an electrical program?";
+  const w = verdict(WELDING, WELD), e = verdict(ELECTRICAL, ELEC);
+  check("(10) welding: 62 colleges, exact; the first 150 rows showed 49", / is 62\.$/.test(w) && / is 49\.$/.test(verdict(WELDING.slice(0, 150), WELD)), w);
+  check("(10) electrical: 52 colleges, exact; the first 150 rows showed 14", / is 52\.$/.test(e) && / is 14\.$/.test(verdict(ELECTRICAL.slice(0, 150), ELEC)), e);
+  check("(10) electrical: what only shares the field stands apart", / 1 has only a program approved, not yet active; 13 have only a program in the same field under another name/.test(e), e);
+  // A question brings its other words into the search too, so rows of other programs come with it.
+  const noisy = WELDING.concat(LVN, ELECTRICAL).slice(0, 999);
+  check("(10) rows that another word of the question brought change nothing", / is 62\.$/.test(verdict(noisy, "Where can I get welding training?")), verdict(noisy, "Where can I get welding training?"));
+  const la = verdict(WELDING, "Which colleges in Los Angeles have a welding program?");
+  check("(10) a county's name is no part of the program (one title says \"Los Angeles City Structural Welding License\")",
+    WELDING.some((r) => /Los Angeles/.test(r.program_title)) && / is 62\.$/.test(la) && /not checked: "los", "angeles"/.test(la), la);
+  for (const [rows, q, was] of [[WELDING, WELD, 10337], [ELECTRICAL, ELEC, 17843]]) {
+    const ctx = ctxOf(rows, q);
+    check("(10) more rows, a shorter text: ten colleges, under the " + was + " characters of the 150 rows: " + q, shown(ctx).length === 10 && ctx.length < was - 1500, shown(ctx).length + " colleges, " + ctx.length + " characters");
+  }
+});
+
+// ── 11. The right ten ────────────────────────────────────────────────────────
+block("11. a program of its own comes first, after the place", () => {
+  const own = (rows, q) => shown(ctxOf(rows, q)).filter((c) => !/: 1 college has an active program of its own /.test(verdict(rows.filter((r) => r.college === c), q)));
+  const ten = shown(ctxOf(LVN, LVN_ASK));
+  check("(11) LVN: ten colleges, Golden West and Lemoore not among them", ten.length === 10 && !ten.includes("Golden West College") && !ten.includes("Lemoore College"), ten.join(", "));
+  check("(11) each of the ten has a program of its own: LVN, welding, electrical",
+    ![[LVN, LVN_ASK], [WELDING, "welding programs"], [ELECTRICAL, "electrical programs"]].some(([rows, q]) => own(rows, q).length), own(LVN, LVN_ASK).join(", "));
+  const county = (c, rows) => rows.find((r) => r.college === c).county;
+  const oc = shown(ctxOf(LVN, LVN_ASK, ORANGE)), la = shown(ctxOf(LVN, LVN_ASK, LOS_ANGELES));
+  check("(11) the asked place still comes first, a bridge and all", oc.slice(0, 3).every((c) => county(c, LVN) === "Orange") && oc.slice(3).every((c) => county(c, LVN) !== "Orange"), oc.join(", "));
+  const BRIDGES_LA = ["East Los Angeles College", "Los Angeles Harbor College", "Los Angeles Trade Technical College", "Santa Monica College"];
+  check("(11) …and inside the place, a program of its own before a bridge", la.every((c) => county(c, LVN) === "Los Angeles") && la.slice(0, 8).every((c) => !BRIDGES_LA.includes(c)) && la.slice(8).some((c) => BRIDGES_LA.includes(c)), la.join(", "));
+});
+
+// ── 12. Each kind under its own line ─────────────────────────────────────────
+block("12. a bridge never stands under AWARDS THIS", () => {
+  const every = [...new Set(LVN.map((r) => r.college))].map((c) => ctxOf(at(c), LVN_ASK)).join("\n") + S.buildProgramsContext(LVN, "Butte College", null, null, ask(LVN_ASK));
+  const wrong = printed(every).filter(([head, l]) => /^AWARDS THIS/.test(head) && (S.isBridge(l) || /\((?:approved, not yet active|being taught out)\)$/.test(l)));
+  check("(12) at all 56 colleges, AWARDS THIS holds only active programs of their own", printed(every).length > 60 && wrong.length === 0, wrong.map((x) => x[1]).join(" · "));
+  const lineAt = (c) => (/^  (?!- )(.*):$/m.exec(ctxOf(at(c), LVN_ASK)) || [])[1];
+  check("(12) a college with only a bridge says so, and whom it is for", lineAt("Golden West College") === "ONLY A BRIDGE, for people who already hold the license", lineAt("Golden West College"));
+  check("(12) …with only an approved program", lineAt("Lassen College") === "ONLY A PROGRAM APPROVED, NOT YET ACTIVE", lineAt("Lassen College"));
+  check("(12) …with only one being taught out", lineAt("Mt. San Jacinto College") === "ONLY A PROGRAM BEING TAUGHT OUT", lineAt("Mt. San Jacinto College"));
+  const butte = partOf(S.buildProgramsContext(LVN, "Butte College", null, null, ask(LVN_ASK)), "Butte College");
+  check("(12) the college asked about shows both, each under its line", /AWARDS THIS[^\n]*:\n  - .*\n(?:  .*\n)*?  A BRIDGE, for people who already hold the license:\n  - /.test(butte), butte);
+  check("(12) …another college with its own program shows only that", !/BRIDGE/.test(partOf(ctxOf(LVN, LVN_ASK), "Butte College")));
+  const turned = printed(ctxOf(LVN, "Which colleges offer LVN to RN programs?"));
+  check("(12) asked for the bridge, it turns round: the bridge is what is awarded",
+    turned.length > 9 && turned.every(([head, l]) => /^AWARDS THIS/.test(head) === S.isBridge(l)), turned.map((x) => x.join(" ")).join(" · "));
+  check("(12) …and a college without one shows \"only the program without a bridge\"",
+    /^  ONLY THE PROGRAM WITHOUT A BRIDGE:$/m.test(ctxOf(at("Citrus College"), "Which colleges offer LVN to RN programs?")));
+});
+
+// ── 13. A title the count leaves out ─────────────────────────────────────────
+block("13. another program named in the question", () => {
+  const lvn = at("Citrus College", "Butte College", "Merced College", "Mission College", "Madera College", "Napa Valley College", "Pasadena City College");
+  const ctx = ctxOf(lvn.concat(row("Alpha College", "Phlebotomy Technician"), row("Beta College", "Cosmetology")), "Which colleges have an LVN or phlebotomy program?");
+  check("(13) its titles stay, under a line that says to read them", /OTHER TITLES[^\n]*:\n  - Phlebotomy Technician/.test(partOf(ctx, "Alpha College")), ctx);
+  check("(13) a title with no word of the question is no match", !/Beta College|Cosmetology/.test(ctx), ctx);
+  const oc = ctxOf(lvn.concat(row("Alpha College", "Phlebotomy Technician", { county: "Orange", region: "Orange County" })), "Which colleges have an LVN or phlebotomy program?", ORANGE);
+  check("(13) …and a county that has only the other program is never told it has no match",
+    /^### In Orange County: the catalog data lists no college with an active program of its own\. The colleges there are listed first below/.test(placeLine(oc)) && shown(oc)[0] === "Alpha College", placeLine(oc));
+});
+
+// ── 14. Words that settle no program ─────────────────────────────────────────
+block("14. the title that carries the most of the question first", () => {
+  const q = "Which colleges have a computer software development program?", office = ["Accounting", "Office", "Design", "Drafting"].map((t) => row("Alpha College", "Computerized " + t, { county: "Orange", region: "Orange County" }));
+  const rows = office.concat(row("Beta College", "Computer Software Technician"));
+  check("(14) one close title before four far ones", /^NO STATEWIDE COUNT: /.test(verdict(rows, q)) && shown(ctxOf(rows, q)).join() === "Beta College,Alpha College", shown(ctxOf(rows, q)).join());
+  check("(14) …after the asked place, which the block promises to list first", /listed first below/.test(placeLine(ctxOf(rows, q, ORANGE))) && shown(ctxOf(rows, q, ORANGE))[0] === "Alpha College", placeLine(ctxOf(rows, q, ORANGE)));
+});
+
+calls.then(() => {
 const failed = results.filter((r) => !r[1]);
 results.forEach(([name, ok, why]) =>
   console.log((ok ? "  ok  " : "  FAIL ") + name + (ok || !why ? "" : "\n        " + why)));
 console.log("\nsierra_program_count.test.js: "
   + (results.length - failed.length) + "/" + results.length + " checks passed");
 if (failed.length) process.exit(1);
+});

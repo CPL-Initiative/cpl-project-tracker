@@ -13,8 +13,8 @@
   "calls": "kb/status/statewide_subject_codes.json",
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
-  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-29.json.gz",
-  "outcomes_compare_rows": 165635,
+  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-30.json.gz",
+  "outcomes_compare_rows": 165556,
   "outcomes_reads_rows": 166061,
   "outcomes_current": true,
   "outcomes_stale_mids": 0

@@ -1,0 +1,3281 @@
+{
+ "round": "catalog-check-s880w-2026-12-30",
+ "session": "S880",
+ "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
+ "what": "One verdict for each active COCI program of Las Positas College (7), Lemoore College (7), Los Angeles Valley College (7), Los Medanos College (7), Merced College (7) and Porterville College (7) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "answers": {
+  "a": "Printed in the current catalog: its record is filed.",
+  "b": "Printed under another control number that holds a record (printed_under names it).",
+  "c": "Not in the college's current catalog.",
+  "d": "Could not be read (why says what stood in the way). No program here."
+ },
+ "letters": {
+  "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
+  "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
+  "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
+  "none": "Printed under its own title, or named by the college's own gap file, which counts it (counted_by)."
+ },
+ "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
+ "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
+ "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
+ "when_loaded": "Las Positas College prints three of its seven programs: Biology: Allied Health, the certificate in Occupational Safety and Health, and Cal-GETC. Its chart of degrees and certificates still names three more, Automotive Chassis, Vocational ESL: Retail and Career Exploration and Preparation, and no page prints their requirements. Achievement in Community College for ESL Students prints as the name of four noncredit courses and of no certificate. Lemoore College prints one of its seven programs, the transfer degree in Studio Arts. Three stand there under another number: Psychology as a transfer degree, Business Management as an A.S., and the LVN to Nursing Program as LVN to ADN. Introduction to Programming and two noncredit certificates the state approved in September 2025 and March 2026 (Agriculture Systems Basics, Hydraulic and Pneumatic Systems Technician 1) are not named, though the catalog prints a page for each of the seven noncredit courses. Los Angeles Valley College prints all seven of its programs under their own titles, awards and state numbers. The state still lists the twelve older courses of the nursing degree, NRSCE 101 to 112, all inactive; the catalog prints NRSCE 001 to 012. Los Medanos College prints two of its seven programs. The Cal-GETC certificate has a page of its own. The noncredit certificate Basic Vocabulary and Reading has none: the catalog's table names it, and the pages of its two courses say what it asks for. Three listings of the older general education patterns are retired for Cal-GETC, and the two noncredit certificates in mathematics are gone with their courses. Merced College prints one of its seven programs, the Cal-GETC certificate. The two older general education certificates are retired for it. Agriculture Systems - Agriculture Foundation prints as a noncredit certificate alone, under its own number. Biological Science, International Studies and UCTP: Physics are not in the catalog's two lists. Porterville College prints all seven of its programs under their own titles and awards, with every course the state lists. The addendum of September 10, 2026 revises four of them (Computer Science & Software Engineering, Philosophy, Social Science and Entrepreneurship), so their records are the addendum's.",
+ "colleges": {
+  "Las Positas College": {
+   "slug": "las_positas",
+   "programs": 7,
+   "catalog": "https://laspositas.curriqunet.com/catalog/iq/102/105",
+   "index_read": "Catalog 2026-2027, online: its list of 81 subjects, the 201 program entries the subjects list between them, its chart of degrees and certificates, its general education pattern LPC-GE, and its addendum for Fall 2026, last updated on November 17, 2026, which changes none of the seven programs"
+  },
+  "Lemoore College": {
+   "slug": "lemoore",
+   "programs": 7,
+   "catalog": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "index_read": "the 2026-2027 online catalog: its list of 77 programs, its pages of certificate programs and of transfer degrees, its list of courses, the pages of seven noncredit courses, the entries of the program it prints and of 14 of their neighbors. No addendum is named there"
+  },
+  "Los Angeles Valley College": {
+   "slug": "los_angeles_valley",
+   "programs": 7,
+   "catalog": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 346 pages: its list of programs (PDF pp.44-48, 191 names) and its text. The reader printed 259 of the pages and left out the ones that list staff. The college's page of catalogs links one addendum, filed in December 2026 and in force from Spring 2027 unless a page says otherwise, and names what it revises: 6 programs, none of the seven, and the descriptions of 97 courses, of which the Cal-GETC pattern alone uses any"
+  },
+  "Los Medanos College": {
+   "slug": "los_medanos",
+   "programs": 7,
+   "catalog": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+   "index_read": "the 2026-2027 online catalog: its table of degrees, certificates and programs (103 of its 126 rows carry a mark in a column of awards), its departments' pages for mathematics, English as a second language and the noncredit courses, its pages on Cal-GETC and on transfer, the entries of 5 programs and the pages of two noncredit courses. No addendum is named there"
+  },
+  "Merced College": {
+   "slug": "merced",
+   "programs": 7,
+   "catalog": "https://catalog.mccd.edu/programs",
+   "index_read": "the 2026-2027 online catalog, last updated 8/24/26: its list of 191 programs (10 pages), its list of 183 degrees and certificates by department, the entries of five programs, its page on the Cal-GETC certificate and its Cal-GETC pattern of August 2026. No addendum is named there"
+  },
+  "Porterville College": {
+   "slug": "porterville",
+   "programs": 7,
+   "catalog": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf",
+   "index_read": "the 2026-2027 catalog, one PDF of 213 pages, from the copy Sam filed by hand on 2026-10-17 (kb/hand_filed_catalogs/porterville.json), because the college's robots.txt keeps the reader from its catalog PDFs: its list of programs (PDF p.75) and its text. The reader printed 197 of the pages and left out the ones that list staff. Its two addenda, of September 10 and September 22, 2026, are read whole; each prints the list of programs again (PDF p.16 and PDF p.6)"
+  }
+ },
+ "reads": [
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+   "sha256": "345245e643259ec9",
+   "pages": 1,
+   "how": "the list of 81 subjects, each with its number."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+   "sha256": "f71a4813bb9516fb",
+   "pages": 1,
+   "how": "the chart of degrees and certificates: every program by department, with its award."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_3.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2192/2194",
+   "sha256": "d345b0c1f5b663a1",
+   "pages": 1,
+   "how": "the general education pattern LPC-GE for 2026-2027."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getPage?catalogId=164&id=2548",
+   "sha256": "b9eb13a29bda614a",
+   "pages": 1,
+   "how": "the addendum for Fall 2026."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1391",
+   "sha256": "18616daed61647e8",
+   "pages": 1,
+   "how": "the entries of Automotive Technology."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1971",
+   "sha256": "b6a065aefa1cfcde",
+   "pages": 1,
+   "how": "the entries of Noncredit English as a Second Language."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2067",
+   "sha256": "c8b310583e58a281",
+   "pages": 1,
+   "how": "the entries of Psychology-Counseling."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_3.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2001",
+   "sha256": "2d56d0a98c2a97f6",
+   "pages": 1,
+   "how": "the one page of Noncredit Psychology-Counseling."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_3.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2115",
+   "sha256": "030b105e4e3c67a7",
+   "pages": 1,
+   "how": "the one page of University Transfer."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1445",
+   "sha256": "04f0d65e013c6524",
+   "pages": 1,
+   "how": "the entries of Biological Sciences."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2020",
+   "sha256": "39d5d56aa58e72cb",
+   "pages": 1,
+   "how": "the entries of Occupational Safety and Health."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_3.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/167",
+   "sha256": "a50cb7a0aca67caa",
+   "pages": 1,
+   "how": "the noncredit Psychology-Counseling page: two courses, no certificate."
+  },
+  {
+   "run": "52724827362",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_4.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/164",
+   "sha256": "e8fbae7e4ffd511a",
+   "pages": 1,
+   "how": "the page of Noncredit English as a Second Language: its five certificates."
+  },
+  {
+   "run": "52725793926",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_5.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/164/1970",
+   "sha256": "74f6961768efbba9",
+   "pages": 1,
+   "how": "its block of courses."
+  },
+  {
+   "run": "52725793926",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_5.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=164",
+   "sha256": "874a7472a7f8a33c",
+   "pages": 1,
+   "how": "the blocks of that department, each with its number."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/1372/1394",
+   "sha256": null,
+   "pages": 1,
+   "how": "an entry number of Automotive Technology with no text."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/1443/1448",
+   "sha256": "98bf65d2fbaed97c",
+   "pages": 1,
+   "how": "Biology: Allied Health (A.S.), its own entry; the record cites it at the address of its department."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2016/2022",
+   "sha256": "99582784b62d2db3",
+   "pages": 1,
+   "how": "Occupational Safety and Health (Certificate of Achievement), its own entry; the record cites it at the address of its department."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2016/2023",
+   "sha256": "05b94a8db1d0580f",
+   "pages": 1,
+   "how": "Occupational Safety (Certificate of Achievement, 39074), its own entry."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2169/2173",
+   "sha256": "c37fae5e736818fb",
+   "pages": 1,
+   "how": "AAG Automotive Electrical Technician (45734), its own entry."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/881/2169/2176",
+   "sha256": "b6367da5b62b9d9e",
+   "pages": 1,
+   "how": "AAG Automotive Technician (45735), its own entry."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_3.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/179",
+   "sha256": "c75f73da22127947",
+   "pages": 1,
+   "how": "the Cal-GETC certificate, on the page of University Transfer."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/",
+   "sha256": null,
+   "pages": 72,
+   "how": "72 other pages: 68 lists of what a subject or a department holds and 4 pages read for context; the plan names each."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_2.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/",
+   "sha256": null,
+   "pages": 61,
+   "how": "61 other pages: 60 lists of what a subject or a department holds and 1 page read for context; the plan names each."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/las_positas_missing_programs_s880_3.json",
+   "college": "Las Positas College",
+   "url": "https://laspositas.curriqunet.com/catalog/iq/",
+   "sha256": null,
+   "pages": 11,
+   "how": "11 other pages: 4 lists of what a subject or a department holds and 7 pages read for context; the plan names each."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/Welcome",
+   "sha256": "fc87e86ca8be5317",
+   "pages": 1,
+   "how": "the catalog's first page."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "sha256": "f58b420cf50a2d97",
+   "pages": 1,
+   "how": "the list of 77 programs."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/certificate-programs",
+   "sha256": "40dd81f3cf51340d",
+   "pages": 1,
+   "how": "the page of certificate programs."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/associate-degrees-for-transfer",
+   "sha256": "564ba641b66052fe",
+   "pages": 1,
+   "how": "the page of transfer degrees."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,studio-arts-aat-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "8f8052b3415558db",
+   "pages": 1,
+   "how": "Studio Arts (AAT): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,psychology-aat-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "04c5ab75f0480330",
+   "pages": 1,
+   "how": "Psychology (AAT): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,business-management-as-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "1a2bdc379dde97f9",
+   "pages": 1,
+   "how": "Business Management (AS): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,retail-business-management-coa-fall-2021?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "6bbf625af87c1f1d",
+   "pages": 1,
+   "how": "Retail Business Management (COA): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,full-stack-web-development-coa-spring-2022?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "6939678d3379d43e",
+   "pages": 1,
+   "how": "Full-Stack Web Development (COA): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,back-end-web-development-lc-fall-2021?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "cc8f441395701939",
+   "pages": 1,
+   "how": "Back-End Web Development (LC): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,front-end-web-development-lc-fall-2021?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "6ce2c4a5db9742c7",
+   "pages": 1,
+   "how": "Front-End Web Development (LC): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,lvn-to-adn-as-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "b7d8ff66d5940b52",
+   "pages": 1,
+   "how": "LVN to ADN (AS): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,nursing-as-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "fad1dd19a70b2887",
+   "pages": 1,
+   "how": "Nursing (AS): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,30-unit-lvn-to-rn-coa-summer-2021?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "88d468dad4c8976a",
+   "pages": 1,
+   "how": "30-Unit LVN to RN (COA): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,agriculture-systems-fundamentals-coa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "3f3a980ca5cf6a59",
+   "pages": 1,
+   "how": "Agriculture Systems Fundamentals (COA): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,mechanical-systems-1-coc-spring-2026?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "4ff99fe41e413d3f",
+   "pages": 1,
+   "how": "Mechanical Systems 1 (COC): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,maintenance-electrical-systems-technician-1-coc-spring-2026?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "b5bd663915dfaa0c",
+   "pages": 1,
+   "how": "Maintenance Electrical Systems Technician 1 (COC): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,process-control-systems-technician-level-1-coc-fall-2026?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "5d9e4090175511d4",
+   "pages": 1,
+   "how": "Process Control Systems Technician Level 1 (COC): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880.json",
+   "college": "Lemoore College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,mathematics-ast-fall-2025?tenant=westhillslemoore.elumenapp.com",
+   "sha256": "c95366529ea17f25",
+   "pages": 1,
+   "how": "Mathematics (AST): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_2.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/competency-based-education",
+   "sha256": "984737e9f2f3ef62",
+   "pages": 1,
+   "how": "the page on competency-based education, which names no program."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_2.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/specific-career-program-or-major",
+   "sha256": "7f7f5653bb9de6a0",
+   "pages": 1,
+   "how": "the page on choosing a program, which names none."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_2.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/courses",
+   "sha256": "e5c9c70de4486fa9",
+   "pages": 1,
+   "how": "the list of courses."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_3.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/studio-arts-aat-fall-2025",
+   "sha256": "602f7d79be278acd",
+   "pages": 1,
+   "how": "the public page of Studio Arts, which the record cites."
+  },
+  {
+   "run": "52724827362",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_4.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc191",
+   "sha256": "eb144d446802f74b",
+   "pages": 1,
+   "how": "NC 191 - Agriculture Technical Literacy: its own page, which names no certificate."
+  },
+  {
+   "run": "52724827362",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_4.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc192",
+   "sha256": "433613e7bded39d0",
+   "pages": 1,
+   "how": "NC 192 - Agricultural Systems: its own page, which names no certificate."
+  },
+  {
+   "run": "52724827362",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_4.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc193",
+   "sha256": "ca98ae0e2e1c0658",
+   "pages": 1,
+   "how": "NC 193 - Agricultural Safety: its own page, which names no certificate."
+  },
+  {
+   "run": "52724827362",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_4.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc194",
+   "sha256": "297ccfdde3387482",
+   "pages": 1,
+   "how": "NC 194 - Equipment Operation, Configuration and Troubleshooting: its own page, which names no certificate."
+  },
+  {
+   "run": "52724827362",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_4.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc195",
+   "sha256": "f4f70543c428d604",
+   "pages": 1,
+   "how": "NC 195 - Workplace Effectiveness: its own page, which names no certificate."
+  },
+  {
+   "run": "52724827362",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_4.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc173",
+   "sha256": "2995e1c687edbb7b",
+   "pages": 1,
+   "how": "NC 173 - Basic Hydraulic Systems: its own page, which names no certificate."
+  },
+  {
+   "run": "52724827362",
+   "plan": "kb/college_reads/lemoore_missing_programs_s880_4.json",
+   "college": "Lemoore College",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc174",
+   "sha256": "8ab7ac4367630ee3",
+   "pages": 1,
+   "how": "NC 174 - Basic Pneumatic Systems: its own page, which names no certificate."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "sha256": "1b9ed41193ac6e2d",
+   "pages": 254,
+   "how": "the whole catalog, page by page."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/",
+   "sha256": "0b05ce065f240914",
+   "pages": 1,
+   "how": "the college's first page, for the address of its catalogs."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880_2.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/academics/catalogs",
+   "sha256": "1ea85df0a6521540",
+   "pages": 1,
+   "how": "the page of catalogs, with its one addendum for 2026-2027."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880_2.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "sha256": "1b9ed41193ac6e2d",
+   "pages": 1,
+   "how": "PDF page 103, which the first read left out because it lists staff."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880_3.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "sha256": "1b9ed41193ac6e2d",
+   "pages": 2,
+   "how": "PDF pages 119 and 120, which the first read left out because they list staff."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880_4.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "sha256": "1b9ed41193ac6e2d",
+   "pages": 1,
+   "how": "PDF page 146, which the first read left out because it lists staff."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880_5.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "sha256": "1b9ed41193ac6e2d",
+   "pages": 1,
+   "how": "PDF page 165, which the first read left out because it lists staff."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880_6.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/academics/catalogs",
+   "sha256": "8454f5a25e402b46",
+   "pages": 1,
+   "how": "the page of catalogs again, with what the addendum revises."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_angeles_valley_missing_programs_s880_6.json",
+   "college": "Los Angeles Valley College",
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-12/2026-2027%20LAVC%20Catalog%20Addendum.pdf",
+   "sha256": "fad08fe45b17895c",
+   "pages": 4,
+   "how": "the addendum: 4 of its 14 pages, its program pages among them (PDF pp.12-14)."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/welcome",
+   "sha256": "9656bff8d6951e42",
+   "pages": 1,
+   "how": "the catalog's first page."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+   "sha256": "1e294c4ee50870f3",
+   "pages": 1,
+   "how": "the table of degrees, certificates and programs."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/automotivetechnologynoncredit",
+   "sha256": "0c3b4c6846afa3ef",
+   "pages": 1,
+   "how": "a department's page of noncredit courses."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/businessnoncredit",
+   "sha256": "ee64c1ca5f510680",
+   "pages": 1,
+   "how": "a department's page of noncredit courses."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/constructionnoncredit",
+   "sha256": "7138688cd37aee1c",
+   "pages": 1,
+   "how": "a department's page of noncredit courses."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/counselingnoncredit",
+   "sha256": "f6bbb26226870d33",
+   "pages": 1,
+   "how": "a department's page of noncredit courses."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/englishasasecondlanguageesl",
+   "sha256": "f3993b99c458f00d",
+   "pages": 1,
+   "how": "the page of English as a Second Language."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/courses",
+   "sha256": "ea0d30fff64bdd74",
+   "pages": 1,
+   "how": "the page that leads to the programs and their courses."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/requirements",
+   "sha256": "7a637589064e08f0",
+   "pages": 1,
+   "how": "the page of graduation and transfer requirements."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/transferinfo",
+   "sha256": "0de4c1080910c34a",
+   "pages": 1,
+   "how": "the page on transfer, which describes the older general education patterns."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/calgetc",
+   "sha256": "d1befcdeee66b00e",
+   "pages": 1,
+   "how": "the catalog's Cal-GETC pattern."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/appendices",
+   "sha256": "1412e3eac298373f",
+   "pages": 1,
+   "how": "the page of appendices."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,degrees?tenant=lmc.elumenapp.com",
+   "sha256": "56889e2b4aad1a47",
+   "pages": 1,
+   "how": "the table of programs again, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026?tenant=lmc.elumenapp.com",
+   "sha256": "f469789ecd5f323c",
+   "pages": 1,
+   "how": "California General Education Transfer Curriculum (Cal-GETC), Certificate of Achievement: the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,foundational-grammar-for-general-communication-certificate-of-competency-fall-2022?tenant=lmc.elumenapp.com",
+   "sha256": "bb05791eba747fe3",
+   "pages": 1,
+   "how": "Foundational Grammar for General Communication Certificate of Competency: the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,fundamental-writing-skills-certificate-of-competency-fall-2022?tenant=lmc.elumenapp.com",
+   "sha256": "c308158f107ad63e",
+   "pages": 1,
+   "how": "Fundamental Writing Skills Certificate of Competency: the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,college-career-preparation-certificate-of-completion-noncredit-54-hours-spring-2022?tenant=lmc.elumenapp.com",
+   "sha256": "93c55a3cde792663",
+   "pages": 1,
+   "how": "College & Career Preparation Certificate of Completion (Noncredit- 54 hours): the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,photography-certificate-of-achievement-summer-2023?tenant=lmc.elumenapp.com",
+   "sha256": "f5f19249b6379db7",
+   "pages": 1,
+   "how": "Photography, Certificate of Achievement: the text of its own page, by the content call the page draws."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_2.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/mathematicsnoncredit",
+   "sha256": "89124de82ba9d4dc",
+   "pages": 1,
+   "how": "the page of noncredit mathematics."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_2.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/mathematics",
+   "sha256": "7c7004f873c8557c",
+   "pages": 1,
+   "how": "the page of mathematics."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_2.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/uasdroneoperationsnoncredit",
+   "sha256": "067498357ac87046",
+   "pages": 1,
+   "how": "a department's page of noncredit courses."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_2.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/academicandcareersuccess",
+   "sha256": "fcb297b82283c199",
+   "pages": 1,
+   "how": "the page of Academic and Career Success."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_2.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/foundational-grammar-for-general-communication-certificate-of-competency-fall-2022",
+   "sha256": "f2b46b88e463ab5d",
+   "pages": 1,
+   "how": "Foundational Grammar for General Communication Certificate of Competency: its public page."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_2.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,basic-vocabulary-reading-development-certificate-of-competency-fall-2022?tenant=lmc.elumenapp.com",
+   "sha256": null,
+   "pages": 0,
+   "how": "an address tried for the noncredit certificate in basic vocabulary and reading: empty."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/programs",
+   "sha256": "96c7717d05ef81e5",
+   "pages": 1,
+   "how": "the site's own address for programs, which prints none."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,programs?tenant=lmc.elumenapp.com",
+   "sha256": null,
+   "pages": 0,
+   "how": "the content call of the site's address for programs: empty."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026",
+   "sha256": "408883be191c6cd9",
+   "pages": 1,
+   "how": "the public page of the Cal-GETC certificate, which the record cites."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/course/esln065vr",
+   "sha256": "5d370a20367df3fe",
+   "pages": 1,
+   "how": "the page of ESLN 065VR, which names the noncredit certificate and says what it asks for; the record cites it."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/26-27/course/esln075vr",
+   "sha256": "1d998188db1864cf",
+   "pages": 1,
+   "how": "the page of ESLN 075VR, which says the same."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,basic-vocabulary-reading-certificate-of-competency-fall-2022?tenant=lmc.elumenapp.com",
+   "sha256": null,
+   "pages": 0,
+   "how": "an address tried for the noncredit certificate in basic vocabulary and reading: empty."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,basic-vocabulary-reading-development-certificate-of-competency-summer-2022?tenant=lmc.elumenapp.com",
+   "sha256": null,
+   "pages": 0,
+   "how": "an address tried for the noncredit certificate in basic vocabulary and reading: empty."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,basic-vocabulary-and-reading-development-certificate-of-competency-fall-2022?tenant=lmc.elumenapp.com",
+   "sha256": null,
+   "pages": 0,
+   "how": "an address tried for the noncredit certificate in basic vocabulary and reading: empty."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_3.json",
+   "college": "Los Medanos College",
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,basic-vocabulary-and-reading-certificate-of-competency-fall-2022?tenant=lmc.elumenapp.com",
+   "sha256": null,
+   "pages": 0,
+   "how": "an address tried for the noncredit certificate in basic vocabulary and reading: empty."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/los_medanos_missing_programs_s880_2.json",
+   "college": "Los Medanos College",
+   "url": "https://lmc.elumenapp.com/catalog/25-26/degrees",
+   "sha256": "1408999314d77d12",
+   "pages": 1,
+   "how": "the same table in the 2025-2026 catalog, which the site also serves. No verdict rests on it."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/",
+   "sha256": "82362be458604f3f",
+   "pages": 1,
+   "how": "the catalog's first page."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=1",
+   "sha256": "51d5478ec14d34e8",
+   "pages": 1,
+   "how": "the list of programs, page 1 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=2",
+   "sha256": "eb7800d49d07a386",
+   "pages": 1,
+   "how": "the list of programs, page 2 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=3",
+   "sha256": "dcfb441beeb18b25",
+   "pages": 1,
+   "how": "the list of programs, page 3 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=4",
+   "sha256": "8a5b31793409c248",
+   "pages": 1,
+   "how": "the list of programs, page 4 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=5",
+   "sha256": "972f8b3598d50a30",
+   "pages": 1,
+   "how": "the list of programs, page 5 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=6",
+   "sha256": "e7ef32b66cf40e5e",
+   "pages": 1,
+   "how": "the list of programs, page 6 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=7",
+   "sha256": "fef9028aae6a26e0",
+   "pages": 1,
+   "how": "the list of programs, page 7 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=8",
+   "sha256": "a9879764393914e1",
+   "pages": 1,
+   "how": "the list of programs, page 8 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=9",
+   "sha256": "82ccf029894f83ef",
+   "pages": 1,
+   "how": "the list of programs, page 9 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs?page=10",
+   "sha256": "72c945988161836b",
+   "pages": 1,
+   "how": "the list of programs, page 10 of 10."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/49011.CT/requisites-ojrrt",
+   "sha256": "2788ce4038e5373d",
+   "pages": 1,
+   "how": "Cal-GETC (CT): its own page, the requirements. The record cites it."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/49011.CT/program-overview-aoYks",
+   "sha256": "5366c5d90bcb0e77",
+   "pages": 1,
+   "how": "Cal-GETC (CT): its overview."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/04100.AST/requisites-ojrrt",
+   "sha256": "dac4177a189cfba1",
+   "pages": 1,
+   "how": "04100.AST - Biology (AST): its requirements."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/04100.AST/program-overview-aoYks",
+   "sha256": "c0c441a8905542e2",
+   "pages": 1,
+   "how": "04100.AST - Biology (AST): its overview."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/NC.CBE.AGT.CP/requisites-ojrrt",
+   "sha256": "321ba916530bb1cc",
+   "pages": 1,
+   "how": "NC.CBE.AGT.CP - Agriculture Systems (NC): its requirements."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/NC.CBE.AGT.CP/program-overview-aoYks",
+   "sha256": "845b4169baf9dc3b",
+   "pages": 1,
+   "how": "NC.CBE.AGT.CP - Agriculture Systems (NC): its overview."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/19800.AST/requisites-ojrrt",
+   "sha256": "e917f9d0a7d8e6ed",
+   "pages": 1,
+   "how": "19800.AST - Physics 2.0 (AST): its requirements."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/19800.AST/program-overview-aoYks",
+   "sha256": "caabef308e17592e",
+   "pages": 1,
+   "how": "19800.AST - Physics 2.0 (AST): its overview."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/19050.AST/requisites-ojrrt",
+   "sha256": "66977e88e403ff2c",
+   "pages": 1,
+   "how": "19050.AST - UCTP: Chemistry (AS-T): its requirements."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/merced_missing_programs_s880.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/programs/19050.AST/program-overview-aoYks",
+   "sha256": "0d8f67078e7817ab",
+   "pages": 1,
+   "how": "19050.AST - UCTP: Chemistry (AS-T): its overview."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/merced_missing_programs_s880_2.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/",
+   "sha256": "dd18370eaca71e67",
+   "pages": 1,
+   "how": "the catalog's first page."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/merced_missing_programs_s880_2.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/schools/programs/degrees-certificates",
+   "sha256": "1356f4f1747e20e0",
+   "pages": 1,
+   "how": "the list of degrees and certificates by department."
+  },
+  {
+   "run": "52715673163",
+   "plan": "kb/college_reads/merced_missing_programs_s880_2.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/graduation-transfer/transfer-guide/cal-getc-ct",
+   "sha256": "fb7914f08eb45050",
+   "pages": 1,
+   "how": "the catalog's page on the Cal-GETC certificate, for its outcomes."
+  },
+  {
+   "run": "52718546560",
+   "plan": "kb/college_reads/merced_missing_programs_s880_3.json",
+   "college": "Merced College",
+   "url": "https://catalog.mccd.edu/pages/n2vw0KPrShd0EgqMtUHR",
+   "sha256": "73ce729526623420",
+   "pages": 1,
+   "how": "the catalog's Cal-GETC pattern, for the courses of each area."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/porterville_missing_programs_s880.json",
+   "college": "Porterville College",
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf",
+   "sha256": "9250c82f72c918ea",
+   "pages": 197,
+   "how": "the whole catalog, page by page, from the copy Sam filed by hand on 2026-10-17 (kb/hand_filed_catalogs/porterville.json), because the college's robots.txt keeps the reader from its catalog PDFs."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/porterville_missing_programs_s880.json",
+   "college": "Porterville College",
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf",
+   "sha256": "710cf303af99b862",
+   "pages": 42,
+   "how": "Addendum 1, of September 10, 2026, whole, from the copy Sam filed with it."
+  },
+  {
+   "run": "52711273803",
+   "plan": "kb/college_reads/porterville_missing_programs_s880.json",
+   "college": "Porterville College",
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_version2_formatted_09222026.pdf",
+   "sha256": "551b47688eb1d34b",
+   "pages": 16,
+   "how": "Addendum 2, of September 22, 2026, whole, from the copy Sam filed with it."
+  }
+ ],
+ "totals": {
+  "programs": 42,
+  "answers": {
+   "a": 21,
+   "b": 4,
+   "c": 17
+  },
+  "verdicts": {
+   "EXACT": 21,
+   "NOT LISTED": 16,
+   "RETIRED": 5
+  },
+  "letters": {
+   "D": 14,
+   "E": 1,
+   "none": 27
+  },
+  "records_filed": 21,
+  "held_by_ruling": 0,
+  "found_page_empty": 0,
+  "colleges": {
+   "Las Positas College": {
+    "programs": 7,
+    "answers": {
+     "a": 3,
+     "c": 4
+    },
+    "verdicts": {
+     "EXACT": 3,
+     "NOT LISTED": 4
+    },
+    "letters": {
+     "D": 4,
+     "none": 3
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Lemoore College": {
+    "programs": 7,
+    "answers": {
+     "a": 1,
+     "b": 3,
+     "c": 3
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 6
+    },
+    "letters": {
+     "D": 5,
+     "E": 1,
+     "none": 1
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Los Angeles Valley College": {
+    "programs": 7,
+    "answers": {
+     "a": 7
+    },
+    "verdicts": {
+     "EXACT": 7
+    },
+    "letters": {
+     "none": 7
+    },
+    "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Los Medanos College": {
+    "programs": 7,
+    "answers": {
+     "a": 2,
+     "c": 5
+    },
+    "verdicts": {
+     "EXACT": 2,
+     "NOT LISTED": 2,
+     "RETIRED": 3
+    },
+    "letters": {
+     "D": 2,
+     "none": 5
+    },
+    "records_filed": 2,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Merced College": {
+    "programs": 7,
+    "answers": {
+     "a": 1,
+     "b": 1,
+     "c": 5
+    },
+    "verdicts": {
+     "EXACT": 1,
+     "NOT LISTED": 4,
+     "RETIRED": 2
+    },
+    "letters": {
+     "D": 3,
+     "none": 4
+    },
+    "records_filed": 1,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Porterville College": {
+    "programs": 7,
+    "answers": {
+     "a": 7
+    },
+    "verdicts": {
+     "EXACT": 7
+    },
+    "letters": {
+     "none": 7
+    },
+    "records_filed": 7,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   }
+  }
+ },
+ "programs": [
+  {
+   "college": "Las Positas College",
+   "slug": "las_positas",
+   "cn": "09219",
+   "title": "Automotive Chassis",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+     "status": 200,
+     "sha256": "345245e643259ec9"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+     "status": 200,
+     "sha256": "f71a4813bb9516fb"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1391",
+     "status": 200,
+     "sha256": "18616daed61647e8"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/881/1372/1394",
+     "status": 200,
+     "sha256": null
+    }
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+   "evidence": "None of the 201 program entries the catalog lists under its 81 subjects is named 'Automotive Chassis'. The catalog's own chart of degrees and certificates still names 'Automotive Chassis*' as CA, a certificate of achievement of 16 to fewer than 30 units, under Automotive Technology. That department lists eight entries, numbered 1392 to 1400 with 1394 left out, and 1394 answers with an empty page. No page read prints its requirements. Automotive Master (Certificate of Achievement, 39077) prints 7 of the 8 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 8,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "nearest": {
+    "cn": "39077",
+    "title": "Automotive Master",
+    "award": "Certificate of Achievement",
+    "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/126/1372/1400",
+    "shared_courses": 7,
+    "listed_courses": 8
+   }
+  },
+  {
+   "college": "Las Positas College",
+   "slug": "las_positas",
+   "cn": "30354",
+   "title": "Occupational Safety and Health",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+     "status": 200,
+     "sha256": "345245e643259ec9"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+     "status": 200,
+     "sha256": "f71a4813bb9516fb"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2020",
+     "status": 200,
+     "sha256": "39d5d56aa58e72cb"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
+     "status": 200,
+     "sha256": "99582784b62d2db3"
+    }
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/169/2016/2022",
+   "evidence": "The catalog prints the program under its own title and award, 'Occupational Safety and Health, Certificate of Achievement (CA)', as entry 2022 of its Occupational Safety and Health department, and its chart of degrees and certificates names it. It prints 3 of the 11 courses the state lists, OSH 50, OSH 62 and OSH 67, and none beside them. It asks for 9 units, where the state's award and the catalog's own chart make it a certificate of 16 to fewer than 30. The smaller certificate, Occupational Safety (39074), prints the same three courses and 9 units, so this entry may be printing that one's list a second time.",
+   "state_courses": {
+    "listed": 11,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/las_positas/records/30354.json",
+    "confidence": 60
+   }
+  },
+  {
+   "college": "Las Positas College",
+   "slug": "las_positas",
+   "cn": "30408",
+   "title": "Biology: Allied Health",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+     "status": 200,
+     "sha256": "345245e643259ec9"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+     "status": 200,
+     "sha256": "f71a4813bb9516fb"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1445",
+     "status": 200,
+     "sha256": "04f0d65e013c6524"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/127/1443/1448",
+     "status": 200,
+     "sha256": "98bf65d2fbaed97c"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/2191/2194",
+     "status": 200,
+     "sha256": "d345b0c1f5b663a1"
+    }
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/127/1443/1448",
+   "evidence": "The catalog prints the program under its own title and award, 'Biology: Allied Health, Associate of Science (AS)', as entry 1448 of its Biological Sciences department, and its chart of degrees and certificates names it. It prints 5 of the 13 courses the state lists, BIO 30, BIO 7A, BIO 7B, BIO 7C and CHEM 30A, and none beside them.",
+   "state_courses": {
+    "listed": 13,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163, 52718546560",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/las_positas/records/30408.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Las Positas College",
+   "slug": "las_positas",
+   "cn": "42163",
+   "title": "Vocational ESL: Retail",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+     "status": 200,
+     "sha256": "345245e643259ec9"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+     "status": 200,
+     "sha256": "f71a4813bb9516fb"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1971",
+     "status": 200,
+     "sha256": "b6a065aefa1cfcde"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/164/1970",
+     "status": 200,
+     "sha256": "74f6961768efbba9"
+    }
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+   "evidence": "None of the 201 program entries the catalog lists under its 81 subjects is named 'Vocational ESL: Retail'. The catalog's own chart of degrees and certificates still names 'Vocational ESL: Retail*' as NCL, a noncredit certificate of completion, under English as a Second Language. The department of noncredit English as a Second Language lists five entries, four ESL pathways and the School Matters Program, and the credit department lists none. Its block of courses prints the two the state lists, NESL 201 and NESL 202, each as 'a noncredit, short-term certificate of completion' in itself, and nothing says what a certificate named Vocational ESL: Retail asks for. No page read prints its requirements.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52715673163, 52725793926"
+  },
+  {
+   "college": "Las Positas College",
+   "slug": "las_positas",
+   "cn": "43734",
+   "title": "Career Exploration and Preparation",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+     "status": 200,
+     "sha256": "345245e643259ec9"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+     "status": 200,
+     "sha256": "f71a4813bb9516fb"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2067",
+     "status": 200,
+     "sha256": "c8b310583e58a281"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2001",
+     "status": 200,
+     "sha256": "2d56d0a98c2a97f6"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/167",
+     "status": 200,
+     "sha256": "a50cb7a0aca67caa"
+    }
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+   "evidence": "None of the 201 program entries the catalog lists under its 81 subjects is named 'Career Exploration and Preparation'. The catalog's own chart of degrees and certificates still names it as NCL, a noncredit certificate of completion, under Psychology-Counseling. That department lists one entry, Social Work and Human Services (AA-T). The department Noncredit Psychology-Counseling lists none: its page prints the two courses the state lists, NPCN 209 and NPCN 211, and no certificate that asks for them. No page read prints its requirements.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52715673163, 52718546560"
+  },
+  {
+   "college": "Las Positas College",
+   "slug": "las_positas",
+   "cn": "45027",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+     "status": 200,
+     "sha256": "345245e643259ec9"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+     "status": 200,
+     "sha256": "f71a4813bb9516fb"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=2115",
+     "status": 200,
+     "sha256": "030b105e4e3c67a7"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/179/2116",
+     "status": 200,
+     "sha256": "c75f73da22127947"
+    }
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/179/2116",
+   "evidence": "The catalog prints the program under its own title and award, 'Cal-GETC, Certificate of Achievement (CA)', on the page of its University Transfer department, and its chart of degrees and certificates names it. It prints eleven lists of courses, one for each part of the six areas, 34 to 45 units in all. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52715673163, 52718546560",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/las_positas/records/45027.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Las Positas College",
+   "slug": "las_positas",
+   "cn": "45080",
+   "title": "Achievement in Community College for ESL Students",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=107",
+     "status": 200,
+     "sha256": "345245e643259ec9"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+     "status": 200,
+     "sha256": "f71a4813bb9516fb"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/Catalog/_getNavigation?id=164&parentId=1971",
+     "status": 200,
+     "sha256": "b6a065aefa1cfcde"
+    },
+    {
+     "url": "https://laspositas.curriqunet.com/catalog/iq/102/105/164/1970",
+     "status": 200,
+     "sha256": "74f6961768efbba9"
+    }
+   ],
+   "url": "https://laspositas.curriqunet.com/catalog/iq/2191",
+   "evidence": "None of the 201 program entries the catalog lists under its 81 subjects is named 'Achievement in Community College for ESL Students', and the catalog's own chart of degrees and certificates does not name it. The department of noncredit English as a Second Language lists five entries, four ESL pathways and the School Matters Program. The title's words print on one of the 166 pages read, as the names of the four courses the state lists, NESL 260 to 263, in the department's block of courses, and no course names a certificate. No program on file for the college asks for any of the four.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52715673163, 52725793926"
+  },
+  {
+   "college": "Lemoore College",
+   "slug": "lemoore",
+   "cn": "15291",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "status": 200,
+     "sha256": "f58b420cf50a2d97"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,psychology-aat-fall-2025?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "04c5ab75f0480330"
+    }
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "evidence": "The catalog's list of its 77 programs has no 'Psychology' as an A.A. Degree. It has the title as the transfer degree alone, 'Psychology (AAT)', which is 33656 and holds its own record. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "printed_under": [
+    {
+     "cn": "33656",
+     "title": "Psychology",
+     "award": "A.A.-T",
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/psychology-aat-fall-2025"
+    }
+   ]
+  },
+  {
+   "college": "Lemoore College",
+   "slug": "lemoore",
+   "cn": "20342",
+   "title": "Business: Business Management",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "status": 200,
+     "sha256": "f58b420cf50a2d97"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,business-management-as-fall-2025?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "1a2bdc379dde97f9"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,retail-business-management-coa-fall-2021?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "6bbf625af87c1f1d"
+    }
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "evidence": "The catalog's list of its 77 programs has no 'Business Management' as a Certificate of Achievement. It has the title as the degree alone, 'Business Management (AS)', whose outcomes stand under 'Business: Business Management, A.S. Degree': that is 15270, the state's title with the award A.S., and it holds its own record. The one business management certificate it prints, 'Retail Business Management (COA)', is 20343, with its own record too. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "printed_under": [
+    {
+     "cn": "15270",
+     "title": "Business: Business Management",
+     "award": "A.S. Degree",
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/business-management-as-fall-2025"
+    }
+   ]
+  },
+  {
+   "college": "Lemoore College",
+   "slug": "lemoore",
+   "cn": "33017",
+   "title": "Studio Arts",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "status": 200,
+     "sha256": "f58b420cf50a2d97"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/studio-arts-aat-fall-2025",
+     "status": 200,
+     "sha256": "602f7d79be278acd"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,studio-arts-aat-fall-2025?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "8f8052b3415558db"
+    }
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/studio-arts-aat-fall-2025",
+   "evidence": "The catalog's list of its 77 programs names 'Studio Arts (AAT)', and the program's own page prints it under its own title and award, 'Studio Arts (AAT)', 'A.A-T Degree (60.0 units)'. It prints 7 of the 10 courses the state lists. In the place of ARTH C1100 and ARTH C1200 it prints two surveys of the same periods, ART016A and ART016B, and it leaves out ART 009.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52718546560",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/lemoore/records/33017.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Lemoore College",
+   "slug": "lemoore",
+   "cn": "35663",
+   "title": "Introduction to Programming",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "status": 200,
+     "sha256": "f58b420cf50a2d97"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/courses",
+     "status": 200,
+     "sha256": "e5c9c70de4486fa9"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,full-stack-web-development-coa-spring-2022?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "6939678d3379d43e"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,back-end-web-development-lc-fall-2021?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "cc8f441395701939"
+    }
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "evidence": "The catalog's list of its 77 programs names no 'Introduction to Programming' and no other program with the word programming. The words print only as the start of a course's title, COMP 003A, 'Introduction to Programming Concepts and Methodologies - C#'. That course stands in two printed programs, 'Full-Stack Web Development (COA)', 42096, and 'Back-End Web Development (LC)'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "nearest": {
+    "cn": "42096",
+    "title": "Full-Stack Web Development",
+    "award": "Certificate of Achievement",
+    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/full-stack-web-development-coa-spring-2022"
+   }
+  },
+  {
+   "college": "Lemoore College",
+   "slug": "lemoore",
+   "cn": "40164",
+   "title": "LVN to Nursing Program",
+   "award": "A.S. Degree",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "E",
+   "flag": "duplicate_in_coci",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "status": 200,
+     "sha256": "f58b420cf50a2d97"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,lvn-to-adn-as-fall-2025?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "b7d8ff66d5940b52"
+    }
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "evidence": "The catalog's list of its 77 programs has no 'LVN to Nursing Program'. It prints one degree for a licensed vocational nurse, 'LVN to ADN (AS)', whose outcomes stand under the name 'LVN to Nursing (RN)'. That is 17832, which prints all 9 courses the state lists for this one, its whole nursing core of 22.5 units, and holds its own record.",
+   "state_courses": {
+    "listed": 9,
+    "active": 9
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "printed_under": [
+    {
+     "cn": "17832",
+     "title": "LVN to ADN",
+     "award": "A.S. Degree",
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/lvn-to-adn-as-fall-2025"
+    }
+   ]
+  },
+  {
+   "college": "Lemoore College",
+   "slug": "lemoore",
+   "cn": "45614",
+   "title": "Agriculture Systems Basics",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "status": 200,
+     "sha256": "f58b420cf50a2d97"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/courses",
+     "status": 200,
+     "sha256": "e5c9c70de4486fa9"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,agriculture-systems-fundamentals-coa-fall-2025?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "3f3a980ca5cf6a59"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc191",
+     "status": 200,
+     "sha256": "eb144d446802f74b"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc192",
+     "status": 200,
+     "sha256": "433613e7bded39d0"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc193",
+     "status": 200,
+     "sha256": "ca98ae0e2e1c0658"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc194",
+     "status": 200,
+     "sha256": "297ccfdde3387482"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc195",
+     "status": 200,
+     "sha256": "f4f70543c428d604"
+    }
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "evidence": "The catalog's list of its 77 programs names no 'Agriculture Systems Basics', and the title's words print together on none of the 30 pages read. The five courses the state lists, NC 191 to NC 195, print on its list of courses, none of the 15 program pages read asks for one, and none of the five courses' own pages names a certificate. The nearest printed program is 'Agriculture Systems Fundamentals (COA)', 45651, a credit certificate whose five courses, ASF001 to ASF005, have nearly the same titles; it holds its own record.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163, 52724827362",
+   "nearest": {
+    "cn": "45651",
+    "title": "Agriculture Systems Fundamentals",
+    "award": "Certificate of Achievement",
+    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/agriculture-systems-fundamentals-coa-fall-2025"
+   }
+  },
+  {
+   "college": "Lemoore College",
+   "slug": "lemoore",
+   "cn": "46271",
+   "title": "Hydraulic and Pneumatic Systems Technician 1",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+     "status": 200,
+     "sha256": "f58b420cf50a2d97"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/courses",
+     "status": 200,
+     "sha256": "e5c9c70de4486fa9"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,mechanical-systems-1-coc-spring-2026?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "4ff99fe41e413d3f"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,maintenance-electrical-systems-technician-1-coc-spring-2026?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "b5bd663915dfaa0c"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,process-control-systems-technician-level-1-coc-fall-2026?tenant=westhillslemoore.elumenapp.com",
+     "status": 200,
+     "sha256": "5d9e4090175511d4"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc173",
+     "status": 200,
+     "sha256": "2995e1c687edbb7b"
+    },
+    {
+     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/course/nc174",
+     "status": 200,
+     "sha256": "8ab7ac4367630ee3"
+    }
+   ],
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/programs",
+   "evidence": "The catalog's list of its 77 programs names four noncredit certificates (COC), and none is 'Hydraulic and Pneumatic Systems Technician 1'; the title's words print together on none of the 30 pages read. The two courses the state lists, NC 173 and NC 174, print on its list of courses, none of the three noncredit certificates for technicians asks for one, and neither course's own page names a certificate. The nearest is 'Mechanical Systems 1 (COC)', 46268, which asks for NC 175 and NC 176 and holds its own record.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163, 52724827362",
+   "nearest": {
+    "cn": "46268",
+    "title": "Mechanical Systems 1",
+    "award": "Noncredit program",
+    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/mechanical-systems-1-coc-spring-2026"
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "02969",
+   "title": "Registered Nurse",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=48",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=103",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=106",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    }
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=103",
+   "evidence": "The catalog prints the program under its own title and award, 'REGISTERED NURSE, Associate of Science Degree (AS)' (PDF p.103), with the state's own number, 02969, and its list of programs names 'Registered Nurse' (PDF p.48). It prints none of the twelve courses the state lists, NRSCE 101 to 112, which are all inactive: its eleven required courses are NRSCE 001 to 011 (PDF p.106).",
+   "state_courses": {
+    "listed": 12,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_angeles_valley/records/02969.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "24139",
+   "title": "ESL Civics 2",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=46",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=120",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    }
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=120",
+   "evidence": "The catalog prints the program under its own title and award, 'ESL CIVICS 2, Certificate of Completion (Noncredit)' (PDF p.120), with the state's own number, 24139, and its list of programs names 'ESL Civics 2' (PDF p.46). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_angeles_valley/records/24139.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "24247",
+   "title": "Workplace Success",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=48",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=94",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    }
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=94",
+   "evidence": "The catalog prints the program under its own title and award, 'WORKPLACE SUCCESS, Certificate of Completion (Noncredit)' (PDF p.94), with the state's own number, 24247, and its list of programs names 'Workplace Success' (PDF p.48). It prints both courses the state lists.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_angeles_valley/records/24247.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "24283",
+   "title": "ESL Civics 1",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=46",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=120",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    }
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=120",
+   "evidence": "The catalog prints the program under its own title and award, 'ESL CIVICS 1, Certificate of Completion (Noncredit)' (PDF p.120), with the state's own number, 24283, and its list of programs names 'ESL Civics 1' (PDF p.46). It prints all 3 courses the state lists.",
+   "state_courses": {
+    "listed": 3,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_angeles_valley/records/24283.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "24315",
+   "title": "English as a Second Language III",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=46",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=119",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    }
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=119",
+   "evidence": "The catalog prints the program under its own title and award, 'ENGLISH AS A SECOND LANGUAGE III, Certificate of Competency (Noncredit)' (PDF p.119), with the state's own number, 24315, and its list of programs names 'English as a Second Language III' (PDF p.46). It prints all 10 courses the state lists.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_angeles_valley/records/24315.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "40989",
+   "title": "ESL Milestone - Pathway to Environmental Science",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=46",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=146",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    }
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=146",
+   "evidence": "The catalog prints the program under its own title and award, 'ESL MILESTONE - PATHWAY TO ENVIRONMENTAL SCIENCE, Certificate of Achievement (CA)' (PDF p.146), with the state's own number, 40989, and its list of programs names 'ESL Milestone - Pathway to Environmental Science' (PDF p.46). It prints all 11 courses the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 7
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_angeles_valley/records/40989.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Los Angeles Valley College",
+   "slug": "los_angeles_valley",
+   "cn": "45024",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=44",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=165",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=28",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    },
+    {
+     "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=29",
+     "status": 200,
+     "sha256": "1b9ed41193ac6e2d"
+    }
+   ],
+   "url": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf#page=165",
+   "evidence": "The catalog prints the program under its own title and award, 'CALIFORNIA GENERAL EDUCATION TRANSFER (CAL-GETC), Certificate of Achievement (CA)' (PDF p.165), with the state's own number, 45024, and its list of programs names 'California General Education Transfer Curriculum (Cal-GETC)' (PDF p.44). Its 34 units follow the catalog's own Cal-GETC pattern for 2026-2027 (PDF pp.28-29). The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_angeles_valley/records/45024.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Los Medanos College",
+   "slug": "los_medanos",
+   "cn": "32882",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+     "status": 200,
+     "sha256": "1e294c4ee50870f3"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/calgetc",
+     "status": 200,
+     "sha256": "d1befcdeee66b00e"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/transferinfo",
+     "status": 200,
+     "sha256": "0de4c1080910c34a"
+    }
+   ],
+   "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+   "evidence": "The catalog's table of degrees, certificates and programs names one general education certificate, 'Cal-GETC' under 'Transfer Studies' (45253, which this batch files), and no 'Intersegmental General Education Transfer Curriculum (IGETC)'. The catalog's page on transfer still describes IGETC as a pattern a student may follow, and names no certificate in it.",
+   "state_courses": {
+    "listed": 162,
+    "active": 155
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803"
+  },
+  {
+   "college": "Los Medanos College",
+   "slug": "los_medanos",
+   "cn": "32883",
+   "title": "CSU General Education (CSU-GE-Breadth)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+     "status": 200,
+     "sha256": "1e294c4ee50870f3"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/calgetc",
+     "status": 200,
+     "sha256": "d1befcdeee66b00e"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/transferinfo",
+     "status": 200,
+     "sha256": "0de4c1080910c34a"
+    }
+   ],
+   "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+   "evidence": "The catalog's table of degrees, certificates and programs names one general education certificate, 'Cal-GETC' under 'Transfer Studies' (45253, which this batch files), and no 'CSU General Education (CSU-GE-Breadth)'. The catalog's page on transfer still describes the CSU GE-Breadth requirements as a pattern a student may follow, and names no certificate in it.",
+   "state_courses": {
+    "listed": 189,
+    "active": 181
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803"
+  },
+  {
+   "college": "Los Medanos College",
+   "slug": "los_medanos",
+   "cn": "36387",
+   "title": "Basic Vocabulary and Reading",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/course/esln065vr",
+     "status": 200,
+     "sha256": "5d370a20367df3fe"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/course/esln075vr",
+     "status": 200,
+     "sha256": "1d998188db1864cf"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+     "status": 200,
+     "sha256": "1e294c4ee50870f3"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/englishasasecondlanguageesl",
+     "status": 200,
+     "sha256": "f3993b99c458f00d"
+    }
+   ],
+   "url": "https://lmc.elumenapp.com/catalog/26-27/course/esln065vr",
+   "evidence": "The catalog's table of degrees, certificates and programs names it, as 'Basic Vocabulary & Reading Development', with a mark in its column of noncredit Certificates of Competency. No page of its own prints: the page of English as a Second Language lists the College Skills Certificate of that name alone, and the five addresses tried on the pattern of its sister certificates answer empty. The pages of its two courses print it under the state's title and say what it asks for: 'Successfully complete ESLN-065VR and ESLN-075VR (in the same semester when offered), and then apply for the Noncredit \"Basic Vocabulary and Reading Certificate of Competency.\"' They are the two courses the state lists, and the state's file marks both deleted.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52718546560",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_medanos/records/36387.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "Los Medanos College",
+   "slug": "los_medanos",
+   "cn": "36669",
+   "title": "Elementary Algebra and Arithmetic",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+     "status": 200,
+     "sha256": "1e294c4ee50870f3"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/mathematicsnoncredit",
+     "status": 200,
+     "sha256": "89124de82ba9d4dc"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/mathematics",
+     "status": 200,
+     "sha256": "7c7004f873c8557c"
+    }
+   ],
+   "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+   "evidence": "The catalog's table of degrees, certificates and programs marks one award beside Mathematics, the transfer degree, and none in its noncredit column. The catalog's page of noncredit mathematics prints two courses, MATH 009N and MATH 090N, and no certificate. The words 'Elementary Algebra and Arithmetic' print together on none of the 27 pages read, and neither do MATH 004N and MATH 020N, the two courses the state lists for it, both inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163"
+  },
+  {
+   "college": "Los Medanos College",
+   "slug": "los_medanos",
+   "cn": "38697",
+   "title": "Elementary Algebra and Prealgebra Skills",
+   "award": "Noncredit program",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+     "status": 200,
+     "sha256": "1e294c4ee50870f3"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/mathematicsnoncredit",
+     "status": 200,
+     "sha256": "89124de82ba9d4dc"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/mathematics",
+     "status": 200,
+     "sha256": "7c7004f873c8557c"
+    }
+   ],
+   "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+   "evidence": "The catalog's table of degrees, certificates and programs marks one award beside Mathematics, the transfer degree, and none in its noncredit column. The catalog's page of noncredit mathematics prints two courses, MATH 009N and MATH 090N, and no certificate. The words 'Elementary Algebra and Prealgebra Skills' print together on none of the 27 pages read, and neither do MATH 012N and MATH 025N, the two courses the state lists for it, both inactive.",
+   "state_courses": {
+    "listed": 2,
+    "active": 0
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163"
+  },
+  {
+   "college": "Los Medanos College",
+   "slug": "los_medanos",
+   "cn": "45141",
+   "title": "CSU GE-Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+     "status": 200,
+     "sha256": "1e294c4ee50870f3"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/calgetc",
+     "status": 200,
+     "sha256": "d1befcdeee66b00e"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/transferinfo",
+     "status": 200,
+     "sha256": "0de4c1080910c34a"
+    }
+   ],
+   "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+   "evidence": "The catalog's table of degrees, certificates and programs names one general education certificate, 'Cal-GETC' under 'Transfer Studies' (45253, which this batch files), and no 'CSU GE-Breadth'. The catalog's page on transfer still describes the CSU GE-Breadth requirements as a pattern a student may follow, and names no certificate in it.",
+   "state_courses": {
+    "listed": 191,
+    "active": 184
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803"
+  },
+  {
+   "college": "Los Medanos College",
+   "slug": "los_medanos",
+   "cn": "45253",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)-COA",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/program/california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026",
+     "status": 200,
+     "sha256": "408883be191c6cd9"
+    },
+    {
+     "url": "https://lmc.elumenapp.com/catalog/26-27/degrees",
+     "status": 200,
+     "sha256": "1e294c4ee50870f3"
+    },
+    {
+     "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/26-27,program,california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026?tenant=lmc.elumenapp.com",
+     "status": 200,
+     "sha256": "f469789ecd5f323c"
+    }
+   ],
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026",
+   "evidence": "The catalog's table of degrees, certificates and programs names 'Transfer Studies' with a Certificate of Achievement, and under it 'Cal-GETC'. The certificate's own page prints it under its own title and award, 'California General Education Transfer Curriculum (Cal-GETC), Certificate of Achievement', at 35 to 39 units. It prints 149 of the 161 courses the state lists, and 9 more under the letters POLS and PSYC, which the state's file writes POLSC and PSYCH. It leaves out ENGL 122, ENGL 130 and HUMAN 020.",
+   "state_courses": {
+    "listed": 161,
+    "active": 159
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52718546560",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/los_medanos/records/45253.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "cn": "03469",
+   "title": "Biological Science",
+   "award": "A.S. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mccd.edu/programs?page=2",
+     "status": 200,
+     "sha256": "eb7800d49d07a386"
+    },
+    {
+     "url": "https://catalog.mccd.edu/schools/programs/degrees-certificates",
+     "status": 200,
+     "sha256": "1356f4f1747e20e0"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs/04100.AST/requisites-ojrrt",
+     "status": 200,
+     "sha256": "dac4177a189cfba1"
+    }
+   ],
+   "url": "https://catalog.mccd.edu/programs?page=2",
+   "evidence": "The catalog's two lists, its 191 programs and its 183 degrees and certificates by department, have no 'Biological Science' as an A.S. Degree. Their one program in biology is the transfer degree, 'Biology (AST)', which is 35569 and holds its own record: it prints both courses the state lists for this one, PHYS-02A and PHYS-02B. The words 'biological science' print as the name of a general education area and in the description of that degree.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "nearest": {
+    "cn": "35569",
+    "title": "Biology",
+    "award": "A.S.-T",
+    "url": "https://catalog.mccd.edu/programs/04100.AST/requisites-ojrrt",
+    "shared_courses": 2,
+    "listed_courses": 2
+   }
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "cn": "17878",
+   "title": "CSU General Education (CSU-GE-Breadth)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mccd.edu/programs?page=1",
+     "status": 200,
+     "sha256": "51d5478ec14d34e8"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=2",
+     "status": 200,
+     "sha256": "eb7800d49d07a386"
+    },
+    {
+     "url": "https://catalog.mccd.edu/schools/programs/degrees-certificates",
+     "status": 200,
+     "sha256": "1356f4f1747e20e0"
+    },
+    {
+     "url": "https://catalog.mccd.edu/graduation-transfer/transfer-guide/cal-getc-ct",
+     "status": 200,
+     "sha256": "fb7914f08eb45050"
+    }
+   ],
+   "url": "https://catalog.mccd.edu/programs?page=1",
+   "evidence": "The catalog's two lists, its 191 programs and its 183 degrees and certificates by department, name one general education certificate, 'Cal-GETC (CT)', which is 45026 and which this batch files, and no 'CSU General Education (CSU-GE-Breadth)'. The title's words print together on none of the 24 pages read. The page of the Cal-GETC certificate says that it covers 'the lower division General Education/Breadth requirements for all CSU and UC campuses'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "cn": "17879",
+   "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "answer": "c",
+   "verdict": "RETIRED",
+   "recommendation": null,
+   "flag": "retired_replaced_by_cal_getc",
+   "bar": 0,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mccd.edu/programs?page=1",
+     "status": 200,
+     "sha256": "51d5478ec14d34e8"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=2",
+     "status": 200,
+     "sha256": "eb7800d49d07a386"
+    },
+    {
+     "url": "https://catalog.mccd.edu/schools/programs/degrees-certificates",
+     "status": 200,
+     "sha256": "1356f4f1747e20e0"
+    },
+    {
+     "url": "https://catalog.mccd.edu/graduation-transfer/transfer-guide/cal-getc-ct",
+     "status": 200,
+     "sha256": "fb7914f08eb45050"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs/19050.AST/requisites-ojrrt",
+     "status": 200,
+     "sha256": "66977e88e403ff2c"
+    }
+   ],
+   "url": "https://catalog.mccd.edu/programs?page=1",
+   "evidence": "The catalog's two lists, its 191 programs and its 183 degrees and certificates by department, name one general education certificate, 'Cal-GETC (CT)', which is 45026 and which this batch files, and no 'Intersegmental General Education Transfer Curriculum (IGETC)'. The letters IGETC print on one page read, as a requirement inside a transfer degree, '19050.AST - UCTP: Chemistry (AS-T)'. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "cn": "17943",
+   "title": "International Studies",
+   "award": "A.A. Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mccd.edu/programs?page=1",
+     "status": 200,
+     "sha256": "51d5478ec14d34e8"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=2",
+     "status": 200,
+     "sha256": "eb7800d49d07a386"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=3",
+     "status": 200,
+     "sha256": "dcfb441beeb18b25"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=4",
+     "status": 200,
+     "sha256": "8a5b31793409c248"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=5",
+     "status": 200,
+     "sha256": "972f8b3598d50a30"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=6",
+     "status": 200,
+     "sha256": "e7ef32b66cf40e5e"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=7",
+     "status": 200,
+     "sha256": "fef9028aae6a26e0"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=8",
+     "status": 200,
+     "sha256": "a9879764393914e1"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=9",
+     "status": 200,
+     "sha256": "82ccf029894f83ef"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=10",
+     "status": 200,
+     "sha256": "72c945988161836b"
+    },
+    {
+     "url": "https://catalog.mccd.edu/schools/programs/degrees-certificates",
+     "status": 200,
+     "sha256": "1356f4f1747e20e0"
+    }
+   ],
+   "url": "https://catalog.mccd.edu/programs?page=1",
+   "evidence": "The catalog's two lists, its 191 programs and its 183 degrees and certificates by department, have no 'International Studies', and the title's words print together on none of the 24 pages read. The state lists one course for it, HMNG 01, Elementary Hmong I, and no printed program on file for the college asks for it.",
+   "state_courses": {
+    "listed": 1,
+    "active": 1
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163"
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "cn": "40858",
+   "title": "UCTP: Physics",
+   "award": "A.S. T Degree",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mccd.edu/programs?page=9",
+     "status": 200,
+     "sha256": "82ccf029894f83ef"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs?page=10",
+     "status": 200,
+     "sha256": "72c945988161836b"
+    },
+    {
+     "url": "https://catalog.mccd.edu/schools/programs/degrees-certificates",
+     "status": 200,
+     "sha256": "1356f4f1747e20e0"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs/19800.AST/requisites-ojrrt",
+     "status": 200,
+     "sha256": "e917f9d0a7d8e6ed"
+    }
+   ],
+   "url": "https://catalog.mccd.edu/programs?page=9",
+   "evidence": "The catalog's two lists, its 191 programs and its 183 degrees and certificates by department, have no 'UCTP: Physics'. They name one physics degree, 'Physics 2.0 (AST)', which is 46490, prints 8 of the 10 courses the state lists for this one and holds its own record, and one degree on the pattern named UCTP, 'UCTP: Chemistry (AS-T)', which is 40854. The college's own gap file already says so and counts it (counted_by), so it takes no letter here.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "counted_by": {
+    "file": "kb/program_requirements_college/merced/named_gaps_s739.json",
+    "reason": "credit_not_in_catalog"
+   },
+   "nearest": {
+    "cn": "46490",
+    "title": "Physics 2.0",
+    "award": "A.S.-T",
+    "url": "https://catalog.mccd.edu/programs/19800.AST/requisites-ojrrt",
+    "shared_courses": 8,
+    "listed_courses": 10
+   }
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "cn": "44160",
+   "title": "Agriculture Systems – Agriculture Foundation",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "b",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mccd.edu/programs?page=1",
+     "status": 200,
+     "sha256": "51d5478ec14d34e8"
+    },
+    {
+     "url": "https://catalog.mccd.edu/schools/programs/degrees-certificates",
+     "status": 200,
+     "sha256": "1356f4f1747e20e0"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs/NC.CBE.AGT.CP/requisites-ojrrt",
+     "status": 200,
+     "sha256": "321ba916530bb1cc"
+    }
+   ],
+   "url": "https://catalog.mccd.edu/programs?page=1",
+   "evidence": "The catalog's two lists, its 191 programs and its 183 degrees and certificates by department, have the title once, as a noncredit certificate: 'Agriculture Systems (NC)' in the first and 'Agriculture Systems - Agriculture Foundation (NC)' in the second. That is 44165, the state's same title with the award Noncredit program, and it holds its own record. It asks for five noncredit courses, AGT-701 to AGT-705, with the titles of the five credit courses the state lists for this one, AGAT 51 to AGAT 55, which print on none of the 24 pages read.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163",
+   "printed_under": [
+    {
+     "cn": "44165",
+     "title": "Agriculture Systems – Agriculture Foundation",
+     "award": "Noncredit program",
+     "url": "https://catalog.mccd.edu/programs/NC.CBE.AGT.CP/requisites-ojrrt"
+    }
+   ]
+  },
+  {
+   "college": "Merced College",
+   "slug": "merced",
+   "cn": "45026",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://catalog.mccd.edu/programs/49011.CT/requisites-ojrrt",
+     "status": 200,
+     "sha256": "2788ce4038e5373d"
+    },
+    {
+     "url": "https://catalog.mccd.edu/graduation-transfer/transfer-guide/cal-getc-ct",
+     "status": 200,
+     "sha256": "fb7914f08eb45050"
+    },
+    {
+     "url": "https://catalog.mccd.edu/pages/n2vw0KPrShd0EgqMtUHR",
+     "status": 200,
+     "sha256": "73ce729526623420"
+    },
+    {
+     "url": "https://catalog.mccd.edu/programs/49011.CT/program-overview-aoYks",
+     "status": 200,
+     "sha256": "5366c5d90bcb0e77"
+    },
+    {
+     "url": "https://catalog.mccd.edu/schools/programs/degrees-certificates",
+     "status": 200,
+     "sha256": "1356f4f1747e20e0"
+    }
+   ],
+   "url": "https://catalog.mccd.edu/programs/49011.CT/requisites-ojrrt",
+   "evidence": "The catalog's two lists, its 191 programs and its 183 degrees and certificates by department, name 'Cal-GETC (CT)', and the program's own pages print it as '49011.CT - Cal-GETC (CT)', a 'Certificate of Achievement in Cal-GETC', at 34 units. Its page names the areas, the catalog's Cal-GETC pattern of August 2026 prints their courses, and the catalog's page on the certificate prints its five outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803, 52715673163, 52718546560",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/merced/records/45026.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Porterville College",
+   "slug": "porterville",
+   "cn": "32284",
+   "title": "Philosophy",
+   "award": "A.A- T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=97",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=24",
+     "status": 200,
+     "sha256": "710cf303af99b862"
+    }
+   ],
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=24",
+   "evidence": "The catalog's list of programs names 'Philosophy (AA-T)' (PDF p.75), and so do the lists of its two addenda (addendum 1 PDF p.16, addendum 2 PDF p.6). The catalog prints the program under its own title and award, 'Philosophy, Associate in Arts for Transfer' (PDF p.97). The addendum of September 10, 2026 prints it again, revised, effective Summer 2026 (addendum 1 PDF p.24), and prints all 11 courses the state lists.",
+   "state_courses": {
+    "listed": 11,
+    "active": 11
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/porterville/records/32284.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Porterville College",
+   "slug": "porterville",
+   "cn": "36021",
+   "title": "High Beginning English as a Second Language (ESL)",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=119",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    }
+   ],
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=119",
+   "evidence": "The catalog's list of programs names 'English As a Second Language (ESL) (NC)' (PDF p.75), and so do the lists of its two addenda (addendum 1 PDF p.16, addendum 2 PDF p.6). The catalog prints the program under its own title and award, 'High Beginning English as a Second Language (ESL)', among its Certificates of Competency (PDF p.119), and prints all 5 courses the state lists. Neither addendum changes it.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/porterville/records/36021.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Porterville College",
+   "slug": "porterville",
+   "cn": "36022",
+   "title": "Advanced English as a Second Language",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=120",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    }
+   ],
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=120",
+   "evidence": "The catalog's list of programs names 'English As a Second Language (ESL) (NC)' (PDF p.75), and so do the lists of its two addenda (addendum 1 PDF p.16, addendum 2 PDF p.6). The catalog prints the program under its own title and award, 'Advanced English as a Second Language (ESL)', among its Certificates of Competency (PDF p.120), and prints both courses the state lists. Neither addendum changes it.",
+   "state_courses": {
+    "listed": 2,
+    "active": 2
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/porterville/records/36022.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Porterville College",
+   "slug": "porterville",
+   "cn": "36023",
+   "title": "High Intermediate English as a Second Language (ESL)",
+   "award": "Noncredit program",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=119",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=120",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    }
+   ],
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=119",
+   "evidence": "The catalog's list of programs names 'English As a Second Language (ESL) (NC)' (PDF p.75), and so do the lists of its two addenda (addendum 1 PDF p.16, addendum 2 PDF p.6). The catalog prints the program under its own title and award, 'High Intermediate English as a Second Language (ESL)', among its Certificates of Competency (PDF pp.119-120), and prints all 4 courses the state lists. Neither addendum changes it.",
+   "state_courses": {
+    "listed": 4,
+    "active": 4
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/porterville/records/36023.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Porterville College",
+   "slug": "porterville",
+   "cn": "37239",
+   "title": "Social Science",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=102",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=25",
+     "status": 200,
+     "sha256": "710cf303af99b862"
+    }
+   ],
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=25",
+   "evidence": "The catalog's list of programs names 'Social Science (AA)' (PDF p.75), and so do the lists of its two addenda (addendum 1 PDF p.16, addendum 2 PDF p.6). The catalog prints the program under its own title and award, 'Social Science, Associate in Arts' (PDF p.102). The addendum of September 10, 2026 prints it again, revised, effective Summer 2026 (addendum 1 PDF p.25), and prints all 54 courses the state lists.",
+   "state_courses": {
+    "listed": 54,
+    "active": 54
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/porterville/records/37239.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Porterville College",
+   "slug": "porterville",
+   "cn": "44014",
+   "title": "Entrepreneurship",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=110",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=27",
+     "status": 200,
+     "sha256": "710cf303af99b862"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=28",
+     "status": 200,
+     "sha256": "710cf303af99b862"
+    }
+   ],
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=27",
+   "evidence": "The catalog's list of programs names 'Entrepreneurship (CA, JSC*)' (PDF p.75), and so do the lists of its two addenda (addendum 1 PDF p.16, addendum 2 PDF p.6). The catalog prints the program under its own title and award, 'Entrepreneurship', among its Certificates of Achievement (PDF p.110). The addendum of September 10, 2026 prints it again, revised, effective Summer 2026 (addendum 1 PDF pp.27-28), and prints all 5 courses the state lists.",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/porterville/records/44014.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Porterville College",
+   "slug": "porterville",
+   "cn": "45470",
+   "title": "Computer Science & Software Engineering (AS-T)",
+   "award": "A.S. T Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=75",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=86",
+     "status": 200,
+     "sha256": "9250c82f72c918ea"
+    },
+    {
+     "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=21",
+     "status": 200,
+     "sha256": "710cf303af99b862"
+    }
+   ],
+   "url": "https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_Catalog_Addendum_1_FINAL_09102026.pdf#page=21",
+   "evidence": "The catalog's list of programs names 'Computer Science & Software Engineering (AS-T)' (PDF p.75), and so do the lists of its two addenda (addendum 1 PDF p.16, addendum 2 PDF p.6). The catalog prints the program under its own title and award, 'Computer Science & Software Engineering, Associates in Science for Transfer' (PDF p.86). The addendum of September 10, 2026 prints it again, revised, effective Summer 2026 (addendum 1 PDF p.21), and prints all 10 courses the state lists.",
+   "state_courses": {
+    "listed": 10,
+    "active": 10
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52711273803",
+   "record": {
+    "batch": "hand_filed_20261230_missing_21",
+    "file": "kb/program_requirements_college/porterville/records/45470.json",
+    "confidence": 90
+   }
+  }
+ ]
+}
