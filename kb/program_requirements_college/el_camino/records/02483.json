@@ -4,9 +4,9 @@
  "shape": "degree",
  "title": "Business Administration",
  "award": "A.S. Degree",
- "source_url": "http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=154",
+ "source_url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
  "record_shape": 6,
- "model": "none (deterministic layout-aware parse of the 2026-27 catalog PDF section, staged 2026-12-14; not an extraction run); source is the owner-uploaded hand-filed copy (Dec 14, sha256 3593c3d7...63723)",
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -24,39 +24,20 @@
    "pass": false
   },
   "invented": {
-   "count": 13,
-   "codes": [
-    "BUS101",
-    "BUS107",
-    "BUS108",
-    "BUS109",
-    "BUS120",
-    "BUS121",
-    "BUS122",
-    "BUS126",
-    "BUS145",
-    "BUS146",
-    "BUS150",
-    "CIS13",
-    "CIS2"
-   ],
+   "count": 0,
+   "codes": [],
    "flagged": [],
-   "pass": false
+   "pass": true
   },
   "arithmetic": {
    "pass": true,
-   "status": "equal",
-   "computed": [
-    32.0,
-    32.0
-   ],
-   "stated": [
-    32.0,
-    33.0
-   ],
-   "against": "program",
-   "why": [],
-   "short_high": true
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
   },
   "repeated": {
    "codes": [],
@@ -87,11 +68,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "Business Office Administration, AS",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 32,
-    "max": 33
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -111,142 +92,33 @@
    "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Courses:",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "BUS 126",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "BUS 150",
-        "units": null,
-        "units_max": null
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 101",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 107",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 108",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 109",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 120",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 121",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 122",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 145",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 146",
-      "units": 1,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CIS 2",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CIS 13",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": []
+  "notes": [
+   "The college's current catalog does not print this program, so the record holds no course.",
+   "The catalog's list of 264 programs has no 'Business Administration' as an A.S. Degree. It prints that name once, 'Business Administration 2.0, AS-T', which is 42541 and holds its own record. The state lists no course for this one to compare."
+  ]
  },
- "extracted_run": "20261216",
  "catalog_year": "2026-2027",
+ "extracted_run": "52501160566",
  "hand_filed": {
-  "batch": "hand_filed_20261214_rounds",
-  "confidence": 80,
-  "public": true,
-  "source_url": "http://catalog.elcamino.edu/mime/media/view/13/979/2026-2027+Catalog+PDF_FINAL.pdf#page=154",
-  "retrieved": "2026-12-14 17:19 PT",
-  "match_confidence": 80,
-  "match_why": "one title contains the other (Business Administration vs Business Office Administration)",
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 20,
+  "public": false,
+  "source_url": "http://catalog.elcamino.edu/content.php?catoid=13&navoid=886",
+  "retrieved": "2026-12-29 02:28-02:43 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
   "machine_bar": 0,
-  "flags": [
-   "no_state_course_list",
-   "course_added"
-  ],
+  "flags": [],
   "parser_issues": [],
   "handoff": {
-   "branch": "cobix/handoff-20261215-commons-cards",
-   "commit": "339688851d",
-   "folder": "handoffs/20261215/staged-446",
-   "note": "FOR_SKY.md",
-   "by": "COBIx's Programs bot (cobi-cto)",
-   "filed_by": "S819"
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
   },
-  "staged_sha256": "0098047d607054e48f574794aab2bce3b52f6622179e1385c15734ab90d39e4b",
-  "closed_list": "none: the state Program Course File lists no course for this program",
-  "filed_changes": [
-   "1 bare alternative codes written as objects"
-  ]
+  "staged_sha256": "b92fe1924c4f752fddcd9eb9f32ee440c99596803b24239841cf47022fcceda0",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (0 listed)"
  }
 }

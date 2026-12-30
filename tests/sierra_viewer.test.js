@@ -256,7 +256,7 @@ block("(4)", function () {
 
 // ── (5) The COBI widget: sends what it holds, never names a kind ─────────────
 block("(5)", function () {
-  const call = CHAT.slice(CHAT.indexOf("resp = await fetch(CHAT_URL, {"), CHAT.indexOf("body: JSON.stringify({", CHAT.indexOf("resp = await fetch(CHAT_URL, {")));
+  const call = CHAT.slice(CHAT.indexOf("fetch(CHAT_URL, {"), CHAT.indexOf("body: JSON.stringify({", CHAT.indexOf("fetch(CHAT_URL, {")));
   check("(5) ⭐ the chat request's headers come from credentialHeaders()",
     /headers: credentialHeaders\(\),/.test(call) && !/'Bearer ' \+ SUPABASE_ANON/.test(call));
   const body = (CHAT.match(/body: JSON\.stringify\(\{\s*query: query,[\s\S]*?\}\),/) || [""])[0];

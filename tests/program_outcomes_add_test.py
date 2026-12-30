@@ -112,6 +112,14 @@ with contextlib.redirect_stdout(out):
     rc = A.main(["--check"])
 check(rc == 0, "the records, receipts and SQL of every round match what the builder writes", out.getvalue()[-400:])
 
+
+
+def gave_back(slug, cn):
+    """True for a record that a later read took a round's outcomes off, because they were another program's
+    (kb/_program_records_read_again.py): it holds its own page's outcomes since, or none where no catalog prints the program."""
+    return bool((A.READ_AGAIN.replaced(slug, cn) or {}).get("plo_handover"))
+
+
 EXACT = {"own_page_own_number", "public_view_own_number", "own_page", "section_title_and_award", "public_view_title_and_award"}
 seen = collections.Counter()
 for rnd, slugs in sorted(A.ROUNDS.items()):
@@ -136,7 +144,7 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
                 p = next(f[r["printed"]] for f in files.values() if r["printed"] in f)
                 h, held = {"before": {"outcomes": []}, "added": r["added"]}, texts
             else:
-                rec = on_disk[r["control_number"]]
+                rec = A.at_round(slug, on_disk[r["control_number"]])
                 h, held = rec["plo_handover"], rec["record"]["program"]["outcomes"]
                 p = files[os.path.basename(h["source"]["filed_in"])[:-5]][h["source"]["key"]]
             lines = p.get("lines") or [x for s in p["sets"] for x in [s["name"]] + s["outcomes"]]
@@ -169,10 +177,13 @@ for rnd, slugs in sorted(A.ROUNDS.items()):
         by = {r["control_number"]: r for r in load}
         want = {r["control_number"]: {"batch": A.batch_of(slug), "flag": r["flag"], "confidence": r["confidence"],
                                       "application": A.RULES[r["rule"]][2]} for r in rows}
-        here = [cn for cn in want if cn in by]
+        here, bare = [cn for cn in want if cn in by and not gave_back(slug, cn)], [cn for cn in want if cn in by and gave_back(slug, cn)]
         check(here and all(by[cn]["checks"].get("plo_handover") == want[cn] for cn in here)
-              and all(not C.before_plo_handover(name, by[cn])["record"]["program"]["outcomes"] for cn in here),
-              "%s: a later college load posts the batch, flag and confidence again, and knows the row held none" % name)
+              and all(not C.before_plo_handover(name, by[cn])["record"]["program"]["outcomes"] for cn in here)
+              and all("plo_handover" not in by[cn]["checks"] and by[cn]["record"]["program"]["outcomes"] == A.held(on_disk[cn]) for cn in bare)
+              and all(not set(A.held(on_disk[cn])) >= {a["text"] for r in rows if r["control_number"] == cn for a in r["added"]} for cn in bare),
+              "%s: a later college load posts the batch, flag and confidence again, and knows the row held none; a record that has given "
+              "them back since (%d) posts none of the three" % (name, len(bare)))
         check(receipt["live_select_expected"] == {"rows": len(rows), "with_outcomes": len(rows), "outcomes": counts["outcomes_added"]}
               and receipt["batch"] in receipt["live_select"] and receipt["batch"] in receipt["undo"]
               and receipt["live_check_before"]["rows_with_no_outcome"] >= len(rows)
@@ -223,14 +234,15 @@ ITS_OWN = {     # one other word about the outcomes, their source or their flag:
 }
 SOURCE = {k: (lambda x, k=k: x["plo_handover"]["source"].update({k: "another"})) for k in ("address", "heading", "printed_title", "key", "filed_in")}
 for slug in A.ROUNDS[5]:
-    name, blocks = A.COLLEGES[slug]["college"], A.receipt_blocks(slug)
+    name, every = A.COLLEGES[slug]["college"], A.receipt_blocks(slug)
+    blocks = {cn: b for cn, b in every.items() if not gave_back(slug, cn)}
     folder = os.path.join(A.COLLEGE_DIR, slug, "records")
     files = {f[:-5]: json.loads(read(os.path.join(folder, f))) for f in sorted(os.listdir(folder)) if f.endswith(".json")}
     posted = {str(r["control_number"]): r for r in C.load_rows(name)[0]}
-    check(len(blocks) == seen[slug] and all(A.before_round(slug, x[cn]) == less(x[cn]) for x in (files, posted) for cn in blocks)
+    check(len(every) == seen[slug] and all(A.before_round(slug, x[cn]) == less(x[cn]) for x in (files, posted) for cn in blocks)
           and all(A.before_round(slug, x[cn]) is x[cn] for x in (files, posted) for cn in x if cn not in blocks),
           "%s: less what its receipt says the round added, each of the %d records is as it stood, as a file and as the load posts it; "
-          "every other record is given back untouched" % (name, len(blocks)))
+          "every other record, one that has given them back since included (%d), is handed back untouched" % (name, len(blocks), len(every) - len(blocks)))
     cn, taken_off = max(blocks, key=lambda c: (len(blocks[c]["added"]), c)), []
     for x, edits in ((files[cn], {**ITS_OWN, **SOURCE}), (posted[cn], ITS_OWN)):
         for what, edit in edits.items():
@@ -821,10 +833,10 @@ batches = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.j
 check(len(batches) >= 5 and batches == set(A.BY_HAND) and len(A.BY_HAND) == len(batches),
       "every batch of the missing-records rounds is read for its records without outcomes, by its manifest in the folder", batches ^ set(A.BY_HAND))
 none = {}
-for batch in sorted(batches | {A.READ_AGAIN.BATCH}):
+for batch in sorted(batches | set(A.READ_AGAIN.BATCHES)):
     with open(os.path.join(A.COLLEGE_DIR, batch + ".json"), encoding="utf-8") as fh:
         for slug, c in json.load(fh)["colleges"].items():
-            none.update({(slug, r["control_number"]): re.sub(r"^(?:hand_filed|reread)_(\d{4})(\d\d)(\d\d)_.*$", r"\1-\2-\3", batch) for r in c["records"] if not r["outcomes"]})
+            none.update({(slug, r["control_number"]): re.sub(r"^(?:hand_filed|reread)_(\d{4})(\d\d)(\d\d)_.*$", r"\1-\2-\3", batch) for r in c["records"] if not r["outcomes"] and r.get("verdict") != "not_in_catalog"})
 SD_13 = {"24082", "24085", "24309", "30382", "30383", "31485", "33870", "33949", "35140", "35141", "35222", "35839", "39774"}
 check(waiting == A.by_hand() and {(r["slug"], r["control_number"]): r["looked"] for r in waiting} == none and len(waiting) == len(none)
       and {cn for slug, cn in none if slug == A.SD} == SD_13 and all(r["look_again"] == A.NEXT_CATALOG for r in waiting),

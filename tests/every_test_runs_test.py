@@ -85,6 +85,8 @@ UNRUN = {
         "run by tests/taft_plo_handover_s819_test.py",
     "program_records_read_again_test.py":
         "run by tests/taft_plo_handover_s819_test.py",
+    "program_records_wrong_page_test.py":
+        "run by tests/taft_plo_handover_s819_test.py",
     "harvest_gap_census_keyset_test.py":
         "run by tests/harvest_gap_census_test.py",
     "sister_outcomes_test.py":

@@ -1,0 +1,31 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records that hold another program's page: 02873 Art was read from the section of Art History (08446); 24277 Job Training Preparation and 33868 Workforce Preparation from the Basic Skills course list. The catalog's table of programs, the Art section, and every page that names job training or workforce preparation. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Los Angeles Southwest College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "S002873C",
+  "S008446C",
+  "ART 501",
+  "BSICSKL",
+  "Job Training Prep",
+  "Workforce Prep",
+  "Certificates? of Comp",
+  "NONCREDIT PROGRAMS?"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pdf_page_cap": 200,
+ "pdf_unfolded": true,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf",
+   "why": "02873, 24277, 33868"
+  }
+ ]
+}

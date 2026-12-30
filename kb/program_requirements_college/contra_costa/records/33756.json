@@ -4,44 +4,9 @@
  "shape": "adt",
  "title": "Business Administration",
  "award": "A.S. T Degree",
- "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-administration-fall-2026v2",
+ "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 6619,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 6619,
-    "output_tokens": 1154,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1154,
-  "output_tokens_details": {
-   "thinking_tokens": 382
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.04956,
- "ms": 10756,
- "seconds": 11.2,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -60,7 +25,17 @@
     "MATH180",
     "STATC1000"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "BUS109",
+    "BUS186",
+    "BUS187",
+    "BUS294",
+    "CIS135",
+    "ECON220",
+    "ECON221",
+    "MATH180",
+    "STATC1000"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -112,7 +87,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Business Administration",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -138,51 +113,31 @@
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "BUS 109",
-    "why": "A.S.-T section not in the text; not in the certificate section either"
-   },
-   {
-    "code": "BUS 186",
-    "why": "A.S.-T section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "BUS 187",
-    "why": "A.S.-T section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "BUS 294",
-    "why": "A.S.-T section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "CIS 135",
-    "why": "A.S.-T section not in the text; named only in the Certificate of Achievement section"
-   },
-   {
-    "code": "ECON 220",
-    "why": "A.S.-T section not in the text"
-   },
-   {
-    "code": "ECON 221",
-    "why": "A.S.-T section not in the text"
-   },
-   {
-    "code": "MATH 180",
-    "why": "A.S.-T section not in the text"
-   },
-   {
-    "code": "STAT C1000",
-    "why": "A.S.-T section not in the text"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The catalog text covers only the Business Administration Certificate of Achievement (29 credits), not the A.S.-T degree requested. No requirements were recorded for the A.S.-T; the page for the ADT should be located and read instead.",
-   "The certificate section lists BUS186, BUS240, CIS135, ECONC2002 (Fall) and BUS187, BUS294, ECONC2001, MATH171 (Spring), Total Major Units 29-29; these were not recorded because they belong to the certificate.",
-   "The certificate page names potential careers (Accountant, auditor, cost estimator, financial manager, marketing, retail sales, purchasing agent, underwriter, wholesale/retail buyer, bookkeeper, payroll clerk, employment interviewer, management consultant, personnel trainer); not recorded for the A.S.-T because they are printed for the certificate program. Reviewer may decide whether they apply to the ADT.",
-   "No program learning outcomes are printed in the text."
+   "The college's current catalog does not print this program, so the record holds no course.",
+   "The Business department prints one Business Administration degree for transfer, 'Business Administration 2.0 Associate in Science Degree for Transfer (Credit)', which is 41346, prints 8 of the 9 courses the state lists for this one and holds its own record. No program of the department is 'Business Administration' as an A.S.-T Degree under the earlier name. The state's file marks this one for teach-out only."
   ]
  },
- "extracted_run": "44687786167",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52629540480",
+ "hand_filed": {
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/department/business",
+  "retrieved": "2026-12-29 14:40-14:48 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "9a2ddf59927aae6dd5f92097396766a3e6198eb8038a35f873dcdcfd99a7ac68",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (9 listed)"
+ }
 }

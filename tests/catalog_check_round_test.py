@@ -278,10 +278,10 @@ def key(e):
     return e["slug"], str(e["cn"])
 
 
-# Two rows of this round that no newer round has read again (a missing-records round, S880, stands over this one for the
-# programs it read): the first close match on a page another program holds, and the first program not listed.
+# Two rows of this round that no newer round has read again (a round that read the catalogs, S880, stands over this one for
+# the programs it read): the first close match on a page another program holds, and the first program not listed.
 ROWS = [e for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]]
-NEWER = {key(e) for e in ROWS}
+NEWER = {key(e) for f in B.CATALOG_READ_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
 STANDS = [e for e in built["programs"] if (e["slug"], e["cn"]) not in NEWER]
 HELD = next(e for e in STANDS if e["verdict"] == "CLOSE" and e["action"] == "listed_twice")
 GONE = next(e for e in STANDS if e["verdict"] == "NOT LISTED")

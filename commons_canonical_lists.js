@@ -550,17 +550,30 @@
     var h = headers();
     if (opts.count) h.Prefer = "count=exact";
     if (opts.range) h.Range = opts.range;
-    return fetch(REST + path, { headers: h }).then(function (r) {
-      return readBody(r).then(function (body) {
-        if (!r.ok) {
-          var msg = body && body.message ? body.message : ("The read failed (" + r.status + ")");
-          var err = new Error(msg);
-          err.status = r.status;
-          throw err;
-        }
-        return { rows: Array.isArray(body) ? body : [], total: totalOf(r) };
+    return inTime(function (signal) {
+      return fetch(REST + path, { headers: h, signal: signal }).then(function (r) {
+        return readBody(r).then(function (body) {
+          if (!r.ok) {
+            var msg = body && body.message ? body.message : ("The read failed (" + r.status + ")");
+            var err = new Error(msg);
+            err.status = r.status;
+            throw err;
+          }
+          return { rows: Array.isArray(body) ? body : [], total: totalOf(r) };
+        });
       });
     });
+  }
+  /* A read has 20 seconds. The database cuts its own statements at 8, so past that no answer is coming: on 2026-12-29 it stopped
+     answering, and the program outcomes said "Loading…" for as long as the page stood open (Sam: "plos stuck loading after a few
+     minutes..."). The list then says so and offers Try again. */
+  var READ_MS = 20000;
+  function inTime(read) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null, t = 0;
+    return new Promise(function (yes, no) {
+      t = setTimeout(function () { no(new Error("timeout")); if (ctl) ctl.abort(); }, READ_MS);
+      read(ctl ? ctl.signal : undefined).then(yes, no);
+    }).then(function (x) { clearTimeout(t); return x; }, function (e) { clearTimeout(t); throw e; });
   }
 
   function esc(s) { return String(s == null ? "" : s); }
@@ -2408,9 +2421,9 @@
     }).catch(function (e) {
       bag.loading = false;
       bag.ready = true;
-      bag.error = /timeout|canceling statement/i.test(e.message || "")
-        ? "The read timed out. " + (FILTERS[tab] ? "Choose a college, then try again." : "Reload to try again.")
-        : /^Could not load /.test(e.message) ? e.message : "This list could not be read. Reload to try again.";
+      bag.error = /canceling statement/i.test(e.message || "") ? "This list took too long to read." + (FILTERS[tab] ? " Choose a college." : "")
+        : /timeout/i.test(e.message || "") ? "The database did not answer in time."
+        : /^Could not load /.test(e.message) ? e.message : "This list could not be read.";
       return bag;
     });
   }
@@ -4443,12 +4456,15 @@
     })));
     if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(meta.caption)]));
     panel.appendChild(forNode(tab));
-    if (bag.error) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
+    if (bag.error || !bag.ready && !bag.loading) {
+      panel.appendChild(el("div", { class: "ccol-err" }, [el("span", { role: "status", text: bag.error || "This list has not loaded." }), " ",
+        wordBtn("Try again", function () { loadTab(tab, false).then(function () { if (state.tab === tab) paint(); }); paint(); }, { id: "ccol-again" })]));
+    }
     if (bag.ready && filterUnread(tab)) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: "This filter could not be read. Reload to try again." }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
     if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.partnerError }));
     if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.exhibitErr }));
-    if (!bag.ready && (bag.loading || !bag.error)) panel.appendChild(el("p", { class: "ccol-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded. Reload to try again." }));
+    if (!bag.ready && bag.loading) panel.appendChild(el("p", { class: "ccol-cap", text: "Reading this list…" }));
 
     var rowsAll = shownRows();
     var counts = statusCounts(bag.rows);
@@ -4474,8 +4490,10 @@
       else { paint(); refocus(); }
     });
     tools.appendChild(find);
+    // A list that has not been read has no count: "All (0)" said that nothing was there (Sam's picture of the PLOs, 2026-12-29).
+    var held = bag.ready && !bag.error;
     function statusBtn(id, label, n) {
-      var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + (n == null ? "" : " (" + fmt(n) + ")") });
+      var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + (n == null || !held ? "" : " (" + fmt(n) + ")") });
       b.addEventListener("click", function () { state.statusFilter = id; state.visible = PAGE; paint(); });
       tools.appendChild(b);
     }
@@ -4492,7 +4510,7 @@
       });
       var qrow = el("div", { class: "ccol-tools", role: "group", "aria-label": Q.name });
       function qBtn(id, label, n) {
-        var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + (n == null ? "" : " (" + fmt(n) + ")") });
+        var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + (n == null || !held ? "" : " (" + fmt(n) + ")") });
         b.addEventListener("click", function () {
           state.queueFilter = tab === "credentials" && state.queueFilter === id ? "all" : id;
           state.visible = PAGE;
@@ -4514,7 +4532,7 @@
       if (one) qBtn(state.queueFilter, ofIt[0] ? one.label(ofIt[0]) : one.words, ofIt.length);
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
-    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + fmt(queue.length) + ")") });
+    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : "Curate" + (held ? " (" + fmt(queue.length) + ")" : "") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly && !pastOnly(tab)) tools.appendChild(cur);   /* nothing to curate among past names */
     /* Beside Curate, a button like it and outlined, for Curate is the one filled step (Sam, 2026-12-29). */
@@ -4529,7 +4547,7 @@
     if (FILTERS[tab]) {
       var filters = el("div", { class: "ccol-tools" });
       var col = el("select", { "aria-label": "Filter by college" });
-      col.appendChild(el("option", { value: "all", text: "All colleges" + (state.colleges ? " (" + state.colleges.length + ")" : "") }));
+      col.appendChild(el("option", { value: "all", text: "All colleges" + (state.colleges && state.colleges.length ? " (" + state.colleges.length + ")" : "") }));
       (state.colleges || []).forEach(function (c) { col.appendChild(el("option", { value: c, text: c })); });
       col.value = state.college;
       col.addEventListener("change", function () { state.college = col.value; state.visible = PAGE; loadTab(tab, false).then(paint); });
@@ -4550,7 +4568,7 @@
 
     var note = el("div", { class: "ccol-note" });
     var shown = rowsAll.slice(0, state.visible);
-    note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : meta.read ? ", " + readFrom(tab, bag.total) : bag.total > rowsAll.length ? ", " + fmt(bag.total) + " in all" : "") + "." }));
+    if (held) note.appendChild(el("span", { text: "Showing " + fmt(shown.length) + " of " + fmt(rowsAll.length) + " loaded" + (bag.total == null ? "" : meta.read ? ", " + readFrom(tab, bag.total) : bag.total > rowsAll.length ? ", " + fmt(bag.total) + " in all" : "") + "." }));
     if (state.sortCol) {
       var clearSort = el("button", { type: "button", class: "ccol-word", text: "Clear sort" });
       clearSort.addEventListener("click", function () { state.sortCol = null; state.sortDir = 1; paint(); });
@@ -4705,7 +4723,7 @@
     table.appendChild(tb);
     scroller.appendChild(table);
     var remaining = rowsAll.length - shown.length;
-    if (remaining > 0 || (SERVER[tab] && !bag.done)) {
+    if (held && (remaining > 0 || SERVER[tab] && !bag.done)) {
       var moreWrap = el("div", { class: "ccol-more" });
       var moreBtn = el("button", { type: "button", class: "ccol-act ccol-quiet", text: bag.loading ? "Loading…" : "Load " + PAGE + " more" });
       moreBtn.addEventListener("click", function () { more(); });

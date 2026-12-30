@@ -50,6 +50,12 @@ The computed bar alone would print 0 of 100 for 433 of the 597: 419 name courses
 for, where the share of listed courses placed is none of none, and 14 place none of their list. assess() is unchanged,
 so the census and the load read what they read before.
 
+A HEADING THAT IS ANOTHER PROGRAM'S TITLE (S880, 2026-12-29). label_not_title_award was read only from the capture's word
+score, and only for a record that placed none of its listed courses, so a record that held a neighbor's page and shared a
+few courses with it showed no doubt at all. names_another() reads the heading the record itself carries against the exact
+title and award of every other program in the college's sources.json, and the flag then names that program. Over the
+20,479 records it names 73, 8 of the 38 a reader of the catalogs found wrong and none of the 11 found right.
+
 Guard: tests/program_confidence_bar_s752_test.py; the rounds: tests/catalog_check_round_test.py; the confirm:
 tests/program_confidence_confirm_s758_test.py; the reader's confidence:
 tests/program_requirements_hand_filed_s811_test.py.
@@ -61,6 +67,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -123,6 +130,7 @@ UNITS_UNSTATED = 30          # the record states no figure though the page print
 PLACES_NONE_LIST = 10        # conversion 8: the page is the program's by title and award, none of its list placed
 HEADING_LOOSE = 30           # the page's heading names the title's words, not the exact title (S753; a bar, no gate)
 LABEL_MISS = 20              # the page's label misses the title or award: renamed, or a neighbor's page (a bar, no 0)
+ANOTHER_FITS = 0.2           # the page's courses fit the program its heading names better than this one by a fifth (S880)
 TEXT_TRUNCATED = 0.9         # conversion 10: the read's text reached the reader's cap
 TEXT_CAP = 16000             # kb/_program_requirements_pilot.py TEXT_CAP (tests pin the two together)
 SAMPLE_FLOOR = 0.5           # conversion 13: a measure on fewer programs than its old minimum keeps at least half
@@ -159,6 +167,8 @@ FLAG_WORDS = {
                 "against the catalog.",
     NO_SUBJECT: "A course code in this record names no subject, because the page prints the number alone.",
 }
+NAMES_ANOTHER = ("The page's heading names another program on the state's list, %s, and not this one, so its courses may be that "
+                 "program's.")
 # A program collected with no record (conversion 6): its bar is how well the written gap describes it.
 NO_RECORD_BAR = {"ge_pattern_certificate": 70, "listed_twice": 60, "college_named": 30}
 
@@ -217,8 +227,13 @@ def missing_records_rounds(folder: str = os.path.join(HERE, "reference", "progra
 
 
 MISSING_RECORDS_ROUNDS = missing_records_rounds()
-NOT_IN_CATALOG_ROUNDS = MISSING_RECORDS_ROUNDS + (INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND,
-                                                  CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
+# The wrong-page round (S880, kb/_program_records_read_again.py): the programs whose record showed another program's page
+# and which their college's 2026-27 catalog does not print. Its rows are the missing-records rounds' in every field. Each
+# program holds a record that a later read emptied, so catalog_absent() takes the finding from here.
+WRONG_PAGE_ROUND = os.path.join(HERE, "reference", "programs", "wrong_page_round_s880_2026-12-29.json")
+CATALOG_READ_ROUNDS = MISSING_RECORDS_ROUNDS + (WRONG_PAGE_ROUND,)
+NOT_IN_CATALOG_ROUNDS = CATALOG_READ_ROUNDS + (INVENTORY_ONLY_ROUND, CALBRIGHT_ROUND, NOT_IN_CATALOG_ROUND,
+                                               CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
 # A round's program the current catalog does print (S811, COBIx's Dec 14 read; ARC 40545 first): it leaves the rounds,
 # so it is neither set aside nor flagged not-in-catalog. Its COCI status is never changed.
 CATALOG_PRINTS = os.path.join(HERE, "reference", "programs", "set_aside_catalog_prints_s811.json")
@@ -320,11 +335,11 @@ _CHECKS_CACHE: dict = {}
 
 
 def catalog_checks(path: str = CATALOG_CHECK_ROUND, item1: str | None = ITEM1_ROUND_A,
-                   missing: tuple = MISSING_RECORDS_ROUNDS) -> dict:
+                   missing: tuple = CATALOG_READ_ROUNDS) -> dict:
     """{(slug, control number): {"verdict", "bar", "catalog_title", "our_title", "url"}} for the blocked-120 round's
     EXACT, CLOSE and RETIRED rows, and beneath them the item 1 round's bucket a (EXACT at 85 or more, UNCERTAIN at 50
     to 84 with the sort's confidence as its bar; S765), which the blocked-120 round replaces for the same program; {}
-    where the files are absent. The missing-records rounds (S880, MISSING_RECORDS_ROUNDS) stand over both, the newest
+    where the files are absent. The rounds that read the catalogs (S880, CATALOG_READ_ROUNDS) stand over both, the newest
     over the older: each read its programs in the catalog itself, so its EXACT, CLOSE and RETIRED rows replace an
     earlier row for the same program, and a program it found not listed keeps no earlier candidate page."""
     missing = tuple(missing or ())
@@ -504,11 +519,24 @@ def exact_label(title: str | None, heading: str | None, award: str | None = None
     return False
 
 
+class Holders(dict):
+    """{url: {control number: title}}, and beside it `programs`, the college's programs as its sources.json lists them:
+    {control number: (title, award, the share of its state list that its own page prints, the title's label words)}.
+    names_another reads those."""
+
+    def __init__(self):
+        super().__init__()
+        self.programs: dict = {}
+
+
 def url_holders(entries) -> dict:
     """{url: {control number: title}} for a college's sources.json entries read from a site page (never a PDF
-    block, whose catalog url every program shares)."""
-    out: dict = {}
+    block, whose catalog url every program shares), with every entry's program beside it (Holders.programs)."""
+    out = Holders()
     for e in entries or []:
+        if isinstance(e, dict) and e.get("control_number"):
+            out.programs[str(e["control_number"])] = (e.get("title"), e.get("award"), e.get("coverage"),
+                                                      frozenset(_label_words(e.get("title")).split()))
         if not isinstance(e, dict) or e.get("method") == "pdf_pages":
             continue
         u = ((e.get("source") or {}) if isinstance(e.get("source"), dict) else {}).get("url")
@@ -545,21 +573,115 @@ def heading_exact(src: dict | None) -> bool:
                for h in (so.get("h1"), so.get("title")) if h)
 
 
+_SUBJECT_PAGE = re.compile(r"\([A-Z]{2,6}\)\s*$")            # "Kinesiology (KINE)": a department's courses, no program's page
+_CREDIT_AWARD = re.compile(r"\bcertificate of achievement\b", re.I)
+_TRANSFER = re.compile(r"\bA\.\s?([AS])\.?\s?-?\s?T\b")                # the state's "A.A- T Degree" and "A.S. T Degree"
+_OWN_AWARD = re.compile(r"[\s,(-]+A\.?\s?[AS]\.?(?:\s?-?\s?T)?\)?\s*$")      # "PHYSICAL THERAPIST ASSISTANT AS"
+
+
+def _stems(text: str | None) -> set[str]:
+    return {w[:5] for w in S.heading_content_words(text)}
+
+
+def names_another(filed: dict | None, holders: dict | None) -> str | None:
+    """The other program of the college whose title a record's own heading prints, or None (S880).
+
+    On 2026-12-29 Lemoore's Information Technology Specialist (43533) stood on CPL Pathways with the courses of Networking
+    Fundamentals, a page read for both, and no flag: it placed four of its six listed courses, so nothing looked at the
+    heading. A heading is another program's when it is that program's exact title (exact_label), names no award but that
+    program's, and is not this program's title. Two programs can share a page, so one more sign is asked for: the record
+    holds no course; or it places a share of its own state list at least ANOTHER_FITS below the share of the other's list
+    that the other's page prints; or its heading shares no word with this title, and it does not place four fifths of its
+    own list. A low bar and a flag, never a refusal. A department's page ("Kinesiology (KINE)") is no program's, and one
+    program the state lists twice, once with its award in its title, is not two."""
+    f, programs = filed or {}, getattr(holders, "programs", None) or {}
+    rec = f.get("record") if isinstance(f.get("record"), dict) else {}
+    title, me = f.get("title"), str(f.get("control_number") or "")
+    head = unicodedata.normalize("NFKC", str((rec.get("program") or {}).get("section_heading") or ""))   # "Certi\ufb01cate"
+    if not head or not title or not programs or exact_label(title, head, f.get("award")):
+        return None
+    mine, cov = {_label_words(title), _label_words(_OWN_AWARD.sub("", title))}, (f.get("score") or {}).get("coverage") or {}
+    own = float(cov.get("placed") or 0) / cov["listed"] if cov.get("listed") else None
+    bare, apart = not any(b.get("courses") for b in rec.get("blocks") or []), not _stems(head) & _stems(title)
+    printed = set(_label_words(head).split())         # a title with a word the heading lacks is not the heading's
+    near = [(cn, *p[:3]) for cn, p in programs.items() if p[3] and p[3] <= printed]
+    for cn, other, award, share in sorted(near, key=lambda p: (-float(p[3] or 0), p[0])):
+        if cn == me or _label_words(other) in mine or not exact_label(other, head, award):
+            continue
+        names, kind = S.heading_award_types(head, other), S.award_type(award)
+        if names and kind not in names and not ("degree" in names and kind in S.DEGREE_TYPES):
+            continue
+        if not names and _SUBJECT_PAGE.search(head):
+            continue
+        if "noncredit" in str(award or "").lower() and names and (names != {"certificate"} or _CREDIT_AWARD.search(head)):
+            continue
+        if bare or (own is not None and float(share or 0) - own >= ANOTHER_FITS) or (apart and (own is None or own < 1 - ANOTHER_FITS)):
+            named = _TRANSFER.sub(r"A.\1.-T", re.split(r" requiring |: ", award)[0]) if award and names else ""
+            return "%s%s (control number %s)" % (other, ", " + named if named else "", cn)
+    return None
+
+
+def read_elsewhere(filed: dict | None, src: dict | None) -> bool:
+    """Whether a later read emptied a record of its sources.json entry's page and filed it from another one (S880): it holds
+    no block and names that other page, so the programs read from the entry's page say nothing of it."""
+    if ((filed or {}).get("record") or {}).get("blocks") != []:
+        return False
+    own = filed.get("source_url")
+    named = ((src or {}).get("source") or {}).get("url") if isinstance((src or {}).get("source"), dict) else None
+    return bool(own and named and own != named)
+
+
 def refusal(filed: dict | None, src: dict | None = None, holders: dict | None = None) -> str | None:
     """Why a filed record stays hard (scores 0, never filed or counted), or None. Only what is known wrong or is no
     record: an extraction error or a record with no blocks, and a page that places none of the state's listed courses
     that another program, of a different title, was read from (S753; COBIx on #3971: a label that misses the title or
-    award is a renamed program as often as a wrong page, so it is a low bar and a flag, never a 0)."""
+    award is a renamed program as often as a wrong page, so it is a low bar and a flag, never a 0). A record a later
+    read emptied is not held to the page it was emptied of (read_elsewhere)."""
     f = filed or {}
     rec = f.get("record")
     if f.get("error") or not isinstance(rec, dict) or not isinstance(rec.get("blocks"), list):
         return hard("no_record", str(f.get("error"))[:80] if f.get("error") else "the read gave no blocks")
-    if S.places_none(f.get("score")):
+    if S.places_none(f.get("score")) and not read_elsewhere(f, src):
         others = held_by_other(src, holders)
         if others:
             return hard("held_by_other_program", "it places none of the listed courses and program %s was read from "
                         "the same page" % ", ".join(others[:3]))
     return None
+
+
+_ABSENT_CACHE: dict = {}
+
+
+def found_absent(paths: tuple = NOT_IN_CATALOG_ROUNDS) -> dict:
+    """{(slug, control number): (code, bar)} for each program a round found absent from its college's current catalog
+    (S880): its letter's, or letter D's where the row carries no letter because the college's own gap file already counts
+    the program (counted_by)."""
+    if paths not in _ABSENT_CACHE:
+        out, printed = {k: (e["code"], e["bar"]) for k, e in not_in_catalog_round(paths).items()}, catalog_prints()
+        for path in paths:
+            for p in (_read_json(path) or {}).get("programs") or []:
+                k, own = (p.get("slug"), str(p.get("cn") or "").strip()), p.get("counted_by") or {}
+                if p.get("verdict") == "NOT LISTED" and own and own.get("reason") != "listed_twice" and k not in printed:
+                    out.setdefault(k, NOT_IN_CATALOG["D"])
+        _ABSENT_CACHE[paths] = out
+    return _ABSENT_CACHE[paths]
+
+
+def catalog_absent(college: str | None, filed: dict | None) -> tuple | None:
+    """(code, bar) for a record that holds no course and whose program a round found absent from the college's current
+    catalog, or None (S880). Such a record held another program's page: a later read took those courses, outcomes and
+    that link off it and left the finding, so the round's letter says all there is to say of it. A general education
+    certificate retired for Cal-GETC reads 0, as it does with no record. A record that holds a course is measured as
+    ever, whatever a round says of its program. college is the slug."""
+    f = filed or {}
+    if not college or not isinstance(f.get("record"), dict) or f["record"].get("blocks") != []:
+        return None
+    if ((f.get("score") or {}).get("coverage") or {}).get("placed"):      # its score places a course, so it is no emptied record
+        return None
+    cn = str(f.get("control_number") or "").strip()
+    if (catalog_check_of(college, cn) or {}).get("verdict") == "RETIRED":
+        return RETIRED_CAL_GETC, 0
+    return found_absent().get((college, cn))
 
 
 def _gap_names(score: dict) -> list[str]:
@@ -578,6 +700,9 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
     why = refusal(filed, src, holders)
     if why:
         return {BAR: {"value": 0, "factors": {}, "discounts": {}, "formula": FORMULA}, FLAGS: [], "refused": why}
+    absent = catalog_absent(college, filed)
+    if absent:
+        return with_confirm({BAR: bar_of({"catalog_check": absent[1]}), FLAGS: [flag(absent[0])], "refused": None}, confirm)
     gaps = _gap_names(sc)
     first = gaps[0] if gaps else None
     method = method or (src or {}).get("method")
@@ -604,6 +729,11 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
         flags.append(flag("list_incomplete", "The page prints %s of the %s courses the state lists for this program, "
                                              "so its course list may be incomplete."
                           % (cov.get("placed"), cov.get("listed"))))
+    other = names_another(filed, holders)
+    if other:                                                    # the heading says whose page it is, so the flag names it
+        factors["heading_match"] = LABEL_MISS
+        at = next((i for i, f in enumerate(flags) if f["code"] in ("label_not_title_award", "heading_not_title")), len(flags))
+        flags[at:at + 1] = [flag("label_not_title_award", NAMES_ANOTHER % other)]
     if inv.get("pass") is False:
         # Conversion 12: the list score falls by the share of courses no list or mark accounts for.
         unflagged = len([k for k in inv.get("invented") or [] if k not in set(inv.get("flagged") or [])]) or 1
@@ -758,7 +888,9 @@ def with_reader(result: dict, filed: dict | None) -> dict:
     bar["value"] = own
     bar[HAND_READ] = {"confidence": own, "batch": hand.get("batch")}
     first = []
-    if own < READER_LINE:
+    gone = {code for code, _ in NOT_IN_CATALOG.values()} | {RETIRED_CAL_GETC}
+    empty = ((filed or {}).get("record") or {}).get("blocks") == [] and any(f.get("code") in gone for f in result.get(FLAGS) or [])
+    if own < READER_LINE and not empty:   # a program the catalog does not print has no list to check (catalog_absent)
         first.append(flag(READER_LOW, "This record was filed by hand from the college's catalog at a confidence of %d of "
                                       "100, under the line of %d, so check it against the catalog." % (own, READER_LINE)))
     if NO_SUBJECT in (hand.get("flags") or []):

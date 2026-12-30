@@ -4,60 +4,54 @@
  "shape": "certificate",
  "title": "Retail Management",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://catalog.sierracollege.edu/departments/business/#degreescertificatestextcontainer",
+ "source_url": "https://catalog.sierracollege.edu/degrees-certificates/",
  "record_shape": 6,
- "model": "none (deterministic parse of the 2026-27 Courseleaf department page, Degrees/Certificates tab; staged 2026-12-14; not an extraction run)",
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
    "placed": 0,
-   "listed": 0,
-   "share": null,
-   "missing": [],
-   "unexplained": [],
-   "none_placed": false,
-   "no_list": {
-    "gap": "no_state_course_list",
-    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
-   },
+   "listed": 8,
+   "share": 0.0,
+   "missing": [
+    "BUS0A",
+    "BUS100",
+    "BUS102",
+    "BUS103",
+    "BUS120",
+    "BUS123",
+    "BUS99",
+    "IT10"
+   ],
+   "unexplained": [
+    "BUS0A",
+    "BUS100",
+    "BUS102",
+    "BUS103",
+    "BUS120",
+    "BUS123",
+    "BUS99",
+    "IT10"
+   ],
+   "none_placed": true,
    "pass": false
   },
   "invented": {
-   "count": 15,
-   "codes": [
-    "BI6",
-    "BUS144",
-    "BUS252",
-    "BUS265",
-    "BUS270",
-    "BUS275",
-    "BUS276",
-    "BUS277",
-    "BUS278",
-    "BUS279",
-    "BUS28",
-    "BUS280",
-    "BUS95",
-    "IT60",
-    "RECM20"
-   ],
+   "count": 0,
+   "codes": [],
    "flagged": [],
-   "pass": false
+   "pass": true
   },
   "arithmetic": {
    "pass": true,
-   "status": "equal",
-   "computed": [
-    21.0,
-    21.0
-   ],
-   "stated": [
-    21.0,
-    21.0
-   ],
-   "against": "program",
-   "why": []
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
   },
   "repeated": {
    "codes": [],
@@ -85,11 +79,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "Management - Certificate of Achievement",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
-    "min": 21,
-    "max": 21
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -106,227 +100,36 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [
-    "Communicate effectively in written and oral forms.",
-    "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
-    "Identify and apply ethical principles and responsible citizenship behavior.",
-    "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree."
-   ],
+   "outcomes": [],
    "careers": []
   },
-  "blocks": [
-   {
-    "name": "Required Courses",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "BUS 0144",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0265",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0275",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0277",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "IT 0060",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Select 6 units from the following: 6",
-    "rule": "choose_units",
-    "minimum": 6,
-    "option_group": null,
-    "stated": {
-     "min": 6,
-     "max": 6
-    },
-    "courses": [
-     {
-      "code": "BI 0006",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0028",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0095",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0252",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0276",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0270",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0278",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0279",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BUS 0280",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "RECM 0020",
-      "units": null,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   }
-  ],
+  "blocks": [],
   "course_outcomes": [],
   "missing_explained": [],
-  "notes": []
+  "notes": [
+   "The college's current catalog does not print this program, so the record holds no course.",
+   "The catalog's list of 205 programs still names 'Retail Management: Certificate of Achievement', and no page prints its requirements. The Business page prints a section for each of six Certificates of Achievement, and 'Retail Management' is not among them. The same list is the only place in the catalog's 468 pages that prints the certificate (PDF pp.279 and 304). All eight courses the state lists for it are inactive."
+  ]
  },
- "extracted_run": "20261216",
  "catalog_year": "2026-2027",
+ "extracted_run": "52553591264",
  "hand_filed": {
-  "batch": "hand_filed_20261214_rounds",
-  "confidence": 70,
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 20,
   "public": false,
-  "source_url": "https://catalog.sierracollege.edu/departments/business/#degreescertificatestextcontainer",
-  "retrieved": "2026-12-14 17:08 PT",
-  "match_confidence": 70,
-  "match_why": "one title contains the other (Retail Management vs Management)",
+  "source_url": "https://catalog.sierracollege.edu/degrees-certificates/",
+  "retrieved": "2026-12-29 07:33-07:41 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
   "machine_bar": 0,
-  "flags": [
-   "no_state_course_list",
-   "course_added"
-  ],
+  "flags": [],
   "parser_issues": [],
   "handoff": {
-   "branch": "cobix/handoff-20261215-commons-cards",
-   "commit": "339688851d",
-   "folder": "handoffs/20261215/staged-446",
-   "note": "FOR_SKY.md",
-   "by": "COBIx's Programs bot (cobi-cto)",
-   "filed_by": "S819"
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
   },
-  "staged_sha256": "4f5c903a1dfea6dbf0a754dc7dcec03b84b66c88ad3d3d9c75da5ac9988a3a72",
-  "closed_list": "none: the state Program Course File lists no course for this program",
-  "why_below_80": "catalog match confidence 70 (one title contains the other (Retail Management vs Management))"
- },
- "plo_handover": {
-  "session": "S880",
-  "batch": "plo_sierra_20261227",
-  "flag": "outcomes_set_by_the_department",
-  "confidence": 50,
-  "application": "department_set",
-  "action": "add_outcomes_to_existing_record",
-  "rule": "department_set",
-  "why": "the college puts it in the department Business",
-  "source": {
-   "address": "https://catalog.sierracollege.edu/departments/business/",
-   "heading": "Program Student Learning Outcomes (PSLOs)",
-   "printed_title": "Business",
-   "printed_award": null,
-   "printed_control_number": null,
-   "filed_in": "kb/program_outcomes_printed/sierra.json",
-   "key": "business"
-  },
-  "before": {
-   "outcomes": []
-  },
-  "added": [
-   {
-    "seq": 1,
-    "text": "Communicate effectively in written and oral forms.",
-    "lines": [
-     2
-    ]
-   },
-   {
-    "seq": 2,
-    "text": "Demonstrate and develop critical and quantitative thinking skills and problem solving skills specific to business or transfer readiness (e.g., Accounting, Management, Marketing, Real Estate, Entrepreneurship, Computer Applications).",
-    "lines": [
-     3
-    ]
-   },
-   {
-    "seq": 3,
-    "text": "Identify and apply ethical principles and responsible citizenship behavior.",
-    "lines": [
-     4
-    ]
-   },
-   {
-    "seq": 4,
-    "text": "Demonstrate the effective use of technology to support business practices and engage in the workplace OR to support transfer readiness and preparation for a bachelor’s degree.",
-    "lines": [
-     5
-    ]
-   }
-  ]
+  "staged_sha256": "25731fd7ccfdfc6d2f5304f56d3dd396c2a9381e2bdafaf71ded1adaf250640e",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (8 listed)"
  }
 }

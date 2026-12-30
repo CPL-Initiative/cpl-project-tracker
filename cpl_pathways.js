@@ -4877,7 +4877,7 @@
       },
       file: searchFile, hand: function (college, control) { var p = handFor(college, control); return p ? p.way : null; },
       grantors: function (title) { return awardedBy(title).map(function (c) { return listed(c) || c; }).sort(function (a, b) { return a.localeCompare(b); }); },
-      have: saidLast && saidLast.have && saidLast.college === pickedCollege && L.found && saidLast.have === L.q ? saidLast.have : "", countsIn: function (title) { return programsCounting(pickedCollege, title); },
+      have: saidLast && saidLast.have && saidLast.college === pickedCollege && L.found && saidLast.have === L.q ? saidLast.have : "", countsIn: function (title) { return programsCounting(pickedCollege, title); }, listing: function (codes) { return programsListing(pickedCollege, codes); },
       adopt: function (c, opener) { requestAdopt(pickedCollege, c, opener); }, mine: function () { return myCollege(pickedCollege); },
       review: roepSession() && pickedCollege ? collegeReview(pickedCollege) : null,
       again: function () { calmly(function () { var R = lastRender; if (R && viewUp()) render(R.root, R.data, R.live, R.dir, R.liveNote); }); }
@@ -5100,6 +5100,20 @@
           return ((C[code].here || {}).exhibits || []).some(function (e) { return String(e.credential || "").toLowerCase() === own || String(e.title || "").toLowerCase() === own; });
         });
         return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), codes: codes };
+      }).filter(function (p) { return p.codes.length; }).sort(function (a, b) { return b.codes.length - a.codes.length || a.title.localeCompare(b.title); });
+    });
+    countsRead[k].catch(function () { delete countsRead[k]; });
+    return countsRead[k];
+  }
+  /* The college's programs that hold any of these courses, most courses first: where a credential the college could adopt
+     would count (Sam, 2026-12-29, a POST certificate at Fresno City College). */
+  function programsListing(college, codes) {
+    var k = college + "||" + codes.join("|");
+    if (countsRead[k]) return countsRead[k];
+    countsRead[k] = roepGet("/program_requirement_records?select=control_number,program_title,award,courses:display->courses&college=eq." + encodeURIComponent(college) +
+      "&display->>courses=match." + encodeURIComponent('"(' + codes.map(function (c) { return c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ')":')).then(function (rows) {
+      return rows.map(function (r) {
+        return { control: String(r.control_number), title: shownTitle(r.program_title || ""), award: roepAward(r), codes: codes.filter(function (c) { return (r.courses || {})[c]; }) };
       }).filter(function (p) { return p.codes.length; }).sort(function (a, b) { return b.codes.length - a.codes.length || a.title.localeCompare(b.title); });
     });
     countsRead[k].catch(function () { delete countsRead[k]; });
