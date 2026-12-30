@@ -4,7 +4,9 @@ The export is kb/reference/coci_course_list.xlsx (May 21, 2026: 141,738 rows). I
 programs name, and 223 more stand in it under another code (docs/plans/missing_courses_plan.md, cleared by COBIx,
 December 30, 2026). kb/reference/course_list_additions.csv holds those, one line each: the export's 12 columns, then
 
-  card        the common course the line stands on (a common course number, a C-ID or an M-ID); blank: it stands alone
+  card        the common course the line stands on (a common course number, a C-ID or an M-ID)
+  beside      the control number of a course the export holds: the line stands wherever that course stands, so it
+              follows a Move or a re-mint of it; blank with no card: the line stands alone
   evidence    what put it there, one of EVIDENCE
   confidence  0 to 100
   flag        why it has no card, or what a reader should know
@@ -23,7 +25,7 @@ SHEET = os.path.join(HERE, "reference", "coci_course_list.xlsx")
 ADDITIONS = os.path.join(HERE, "reference", "course_list_additions.csv")
 COLUMNS = ("College", "CourseControlNumber", "Subject", "Course_Number", "CourseTitle", "UnitValue", "CreditType",
            "Non_Credit_Category", "TopCode", "CIDNumber", "CatalogDescription", "CommonCourseNumber")
-EXTRA = ("card", "evidence", "confidence", "flag", "source")
+EXTRA = ("card", "beside", "evidence", "confidence", "flag", "source")
 EVIDENCE = ("common course number", "same course under a new code", "same code and title at another college",
             "same subject code and title at another college", "same title at another college", "stands alone",
             "no card by rule")
@@ -55,7 +57,8 @@ def additions(path: str = ADDITIONS) -> list[dict]:
             why = ("no college" if not r["College"] else "no control number" if not r["CourseControlNumber"]
                    else "no title" if not r["CourseTitle"] else "no source" if not r["source"]
                    else "evidence %r is not on the list" % r["evidence"] if r["evidence"] not in EVIDENCE
-                   else "no card and no flag" if not r["card"] and not r["flag"]
+                   else "no card, no course beside it and no flag" if not (r["card"] or r["beside"] or r["flag"])
+                   else "a new code with no course beside it" if r["evidence"] == EVIDENCE[1] and not r["beside"]
                    else "confidence %r" % r["confidence"] if not (r["confidence"].isdigit() and int(r["confidence"]) <= 100)
                    else "listed twice" if r["CourseControlNumber"] in seen else None)
             if why:
