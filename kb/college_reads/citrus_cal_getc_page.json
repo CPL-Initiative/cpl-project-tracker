@@ -1,0 +1,19 @@
+{
+ "_readme": "S881, 2026-12-30: Citrus College's Certificate in Cal-GETC (45031), at the address its programs list links (run 52836401676). The page prints the pattern's areas and their courses; the record on file was read from the Option I page and holds none. No model call.",
+ "college": "Citrus College",
+ "questions": {
+  "pattern": "The areas of the Cal-GETC certificate, each with its rule and its courses."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "pages": [
+  {
+   "url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/calgetc-certificate-achievement/",
+   "answers": [
+    "pattern"
+   ],
+   "expand": true
+  }
+ ]
+}
