@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 627 (Dec 30, 00:30Z)
+
+- **THE DATABASE IS BACK (started 00:24:55Z, answers from 00:27:11Z; every check since answered at once).** 20,431 program records, 20,282 active programs, 165,837 outcome rows, 12,421 exhibits: nothing lost.
+- **Sam, about 4:27 PM PT, with a picture of Supabase's Infrastructure page: "just did a free upgrad. let me know if it's enough".** Nano to Micro. Supabase's guide: Nano has up to 0.5 GB of memory and is meant for databases up to 500 MB (ours is 1.6 GB); Micro has 1 GB and is meant for up to 10 GB; both cost the same on a paid plan; Small is 2 GB, about $15 a month against $10. His picture: memory 84% to 89%, today's lowest disk allowance 10%. **Verdict told: enough for everyday use; no heavy job until the refresh is mended; watch memory through the next loads; Small only if it runs short (his call, about $5 a month more).**
+- **EMT, DONE (task 58):** asked live once (run 52645980442, 00:28Z): *No, your EMT doesn't count toward the Paramedic, Certificate of Achievement*, names EMS-50 and EMS-51, and the four programs that list them (Emergency Management and Homeland Security, and its Emergency Medical Services option, Fire Technology, Firefighter Academy). Page and Sierra agree. A small follow-up: she still calls the Student Credential page by the college's old link name and adds a second note on the Paramedic License; fine.
+- **Sierra's Try again (task 61, worktree `synth`):** 40 of 42 page tests pass. Two pin the old text and need a new line: `tests/sierra_origin_and_quota.test.js:154` (`msg = eb.error` is now `says = eb.error`) and `tests/sierra_viewer.test.js:260` (the chat request's headers; `fetch(` now stands inside `inTime(`). Then the look, accessibility, the pull request.
+- **#5815:** the accessibility views still run (13 of 41 begun at 00:27Z). **#5796** was green and not yet merged at 00:27Z.
+- **To file in `cpl_memory` now that it answers:** ruling 35 (`r-write-only-what-changed-sam-2026-12-29`), the two asks of 3:38 and 3:44 PM PT, and the size upgrade (`r-database-size-micro-sam-2026-12-29`).
+
 ## NEWEST STATE, 626 (Dec 30, 00:22Z)
 
 - **The database's refusal changed at 00:22Z** from a time-out to *Database is possibly not accessible at the moment*: a restart is likely under way. Keep trying one small query; then block 625's steps.
