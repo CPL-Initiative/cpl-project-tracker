@@ -2,7 +2,7 @@
  "round": "catalog-check-s880y-2026-12-30",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5), Foothill College (5), Madera College (5) and Moreno Valley College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5), Foothill College (5), Madera College (5), Moreno Valley College (5) and American River College (4) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them. Moreno Valley College prints Fire Service Leadership and the modular peace officer academy each as a degree and a certificate in one entry; one of each pair had a record and the other gets it here. Its two older general education certificates, CSU General Education and IGETC, are retired for Cal-GETC.",
+ "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them. Moreno Valley College prints Fire Service Leadership and the modular peace officer academy each as a degree and a certificate in one entry; one of each pair had a record and the other gets it here. Its two older general education certificates, CSU General Education and IGETC, are retired for Cal-GETC. American River College's catalog prints Music, Social Science and the Cal-GETC certificate, each with a section of its own. The modular police academy's three courses print as courses of the Regional Public Safety Training Center, and no certificate holds them.",
  "colleges": {
   "Coalinga College": {
    "slug": "coalinga",
@@ -50,6 +50,12 @@
    "programs": 5,
    "catalog": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702",
    "index_read": "the college's 2026-2027 catalog (catalog 115): its list of 126 programs, the entries of the three programs printed, its addendum with notes dated to December 2026, and its section on graduation and transfer requirements"
+  },
+  "American River College": {
+   "slug": "american_river",
+   "programs": 4,
+   "catalog": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+   "index_read": "the catalog's list of 413 degrees and certificates (PDF pp.108-119), the sections of the three programs it prints, and the sections of Administration of Justice and the Regional Public Safety Training Center, in the college's catalog PDF of 999 pages. The college's host answers the page reader with 404, so the read used the copy filed by hand"
   }
  },
  "reads": [
@@ -493,26 +499,35 @@
    "sha256": "d170f1dc7be22e1e",
    "pages": 4,
    "how": "4 pages: the list of programs with their numbers, and the graduation and transfer requirements."
+  },
+  {
+   "run": "52757309657",
+   "plan": "kb/college_reads/american_river_missing_programs_s880.json",
+   "college": "American River College",
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf",
+   "sha256": "acbbaa39569e9fc7",
+   "pages": 999,
+   "how": "The whole 2026-27 catalog as one PDF, 999 pages, its publication date printed as January 1, 2027, from the copy filed by hand on December 25, 2026. An edition the college may have made since was not read."
   }
  ],
  "totals": {
-  "programs": 25,
+  "programs": 29,
   "answers": {
-   "a": 21,
-   "c": 4
+   "a": 24,
+   "c": 5
   },
   "verdicts": {
-   "CLOSE": 1,
-   "EXACT": 20,
-   "NOT LISTED": 2,
+   "CLOSE": 2,
+   "EXACT": 22,
+   "NOT LISTED": 3,
    "RETIRED": 2
   },
   "letters": {
-   "D": 2,
-   "R": 1,
-   "none": 22
+   "D": 3,
+   "R": 2,
+   "none": 24
   },
-  "records_filed": 21,
+  "records_filed": 24,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -593,6 +608,26 @@
     },
     "letters": {
      "none": 5
+    },
+    "records_filed": 3,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "American River College": {
+    "programs": 4,
+    "answers": {
+     "a": 3,
+     "c": 1
+    },
+    "verdicts": {
+     "CLOSE": 1,
+     "EXACT": 2,
+     "NOT LISTED": 1
+    },
+    "letters": {
+     "D": 1,
+     "R": 1,
+     "none": 2
     },
     "records_filed": 3,
     "held_by_ruling": 0,
@@ -1580,6 +1615,190 @@
     "batch": "hand_filed_20261230_missing_23",
     "file": "kb/program_requirements_college/moreno_valley/records/38874.json",
     "confidence": 90
+   }
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "cn": "04543",
+   "title": "Music",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=116",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=773",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=774",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    }
+   ],
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=773",
+   "evidence": "The catalog's list of 413 degrees and certificates (PDF pp.108-119) prints 'AA in Music' among the degrees. The section, 'A.A. in Music', stands on PDF pp.773-774 and prints 16 courses, 34 units and 5 outcomes. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/american_river/records/04543.json",
+    "confidence": 85
+   }
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "cn": "16714",
+   "title": "Social Sciences",
+   "award": "A.A. Degree",
+   "answer": "a",
+   "verdict": "CLOSE",
+   "recommendation": "R",
+   "flag": "close_match_verify",
+   "bar": 40,
+   "confidence": 75,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=118",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=923",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=924",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=925",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    }
+   ],
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=923",
+   "evidence": "The catalog's list of 413 degrees and certificates (PDF pp.108-119) prints 'AA in Social Science' among the degrees, one letter short of the state's title, and names no other degree of social sciences. The section, 'A.A. in Social Science', stands on PDF pp.923-925, and again on pp.696-699. It prints 130 courses, 18 units and 6 outcomes: 128 of the 130 courses the state lists, and the other two, SOCI C1000 and SOCI C1000H, under the college's own numbers, SOC 300 and SOC 480.",
+   "state_courses": {
+    "listed": 130,
+    "active": 128
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657",
+   "catalog_title": "Social Science",
+   "our_title": "Social Sciences",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/american_river/records/16714.json",
+    "confidence": 75
+   }
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "cn": "30341",
+   "title": "POST Basic Law Enforcement Academy - Modular Format",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 90,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=108",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=139",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=870",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=900",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    }
+   ],
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=900",
+   "evidence": "The catalog's list of 413 degrees and certificates (PDF pp.108-119) names no 'POST Basic Law Enforcement Academy - Modular Format' and no other law enforcement academy. The three courses the state lists print as courses alone, 'Basic Law Enforcement Academy- Module III', 'Module II' and 'Module I' (PSTC 1502, 1503 and 1504, PDF p.900), in the section of the Regional Public Safety Training Center (PDF pp.870-914), which names no degree and no certificate. The Administration of Justice department offers two degrees and the Homeland Security Certificate (PDF p.139).",
+   "state_courses": {
+    "listed": 3,
+    "active": 3
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657"
+  },
+  {
+   "college": "American River College",
+   "slug": "american_river",
+   "cn": "44845",
+   "title": "Cal-GETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=100",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=101",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=114",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    },
+    {
+     "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=701",
+     "status": 200,
+     "sha256": "acbbaa39569e9fc7"
+    }
+   ],
+   "url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=701",
+   "evidence": "The catalog's list of 413 degrees and certificates (PDF pp.108-119) prints 'Cal-GETC Certificate' among the Certificates of Achievement. The section, 'California General Education Transfer Curriculum (Cal-GETC) Certificate', stands on PDF p.701 and again on pp.608-609: 34 units and 5 outcomes. It sends its reader to the pattern in the same catalog, on PDF pp.100-101, which prints 11 groups with 369 course entries. The state lists no course to compare.",
+   "state_courses": null,
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52757309657",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/american_river/records/44845.json",
+    "confidence": 80
    }
   }
  ]

@@ -1,0 +1,392 @@
+{
+ "college": "American River College",
+ "control_number": "04543",
+ "shape": "degree",
+ "title": "Music",
+ "award": "A.A. Degree",
+ "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=773",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-27 catalog PDF, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 16,
+   "codes": [
+    "MUFHL310",
+    "MUFHL311",
+    "MUFHL400",
+    "MUFHL401",
+    "MUFHL410",
+    "MUFHL411",
+    "MUIVI411",
+    "MUIVI420",
+    "MUIVI421",
+    "MUIVI422",
+    "MUIVI423",
+    "MUP310",
+    "MUP330",
+    "MUP340",
+    "MUP350",
+    "MUP360"
+   ],
+   "flagged": [
+    "MUFHL310",
+    "MUFHL311",
+    "MUFHL400",
+    "MUFHL401",
+    "MUFHL410",
+    "MUFHL411",
+    "MUIVI411",
+    "MUIVI420",
+    "MUIVI421",
+    "MUIVI422",
+    "MUIVI423",
+    "MUP310",
+    "MUP330",
+    "MUP340",
+    "MUP350",
+    "MUP360"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    34.0,
+    34.0
+   ],
+   "stated": [
+    34.0,
+    34.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 7,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.A. in Music",
+   "measure": "units",
+   "total_units": {
+    "min": 34,
+    "max": 34
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Local General Education Pattern or California General Education Transfer Curriculum (Cal-GETC)",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "analyze musical scores and compositions.",
+    "critique personal music performances and those of other musicians.",
+    "analyze and perform the elements of music (rhythm, melody, harmony, and form).",
+    "create derivative or original music at a level appropriate to the area of specialization.",
+    "compare and contrast the characteristics of various musical cultures and historical periods from the origin of music history to the present."
+   ],
+   "careers": [
+    "music performance",
+    "education",
+    "composition",
+    "conducting",
+    "retail music industry",
+    "music publishing",
+    "music therapy"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Degree Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUFHL 310",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUFHL 311",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUFHL 400",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUFHL 401",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUFHL 410",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUFHL 411",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "A minimum of 4 units from the following",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "MUIVI 411",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUIVI 420",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUIVI 421",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUIVI 422",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUIVI 423",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Guitarists/Pianists/Composers: A minimum of 8 units from the following",
+    "rule": "choose_units",
+    "minimum": 8,
+    "option_group": "Area of specialization",
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "MUP 310",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUP 330",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUP 340",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUP 350",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUP 360",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Instrumentalists: A minimum of 8 units from the following",
+    "rule": "choose_units",
+    "minimum": 8,
+    "option_group": "Area of specialization",
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "MUP 310",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUP 330",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUP 340",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Vocalists: A minimum of 8 units from the following",
+    "rule": "choose_units",
+    "minimum": 8,
+    "option_group": "Area of specialization",
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "MUP 350",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUP 360",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The first two lists come to 26 units, the page's own subtotal. A student then takes 8 units from one of three lists, for guitarists/pianists/composers, instrumentalists or vocalists, and each way comes to 34.",
+   "Footnote 1, beside the 4 units of applied music: 'MUIVI 411 may be taken four times for credit.' The figure prints as '41', 4 and the footnote's mark.",
+   "The section asks for 'sufficient electives for a total of at least 60 units' and prints no figure for general education."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_23",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=773",
+  "retrieved": "2026-12-30 13:19 to 13:26 UTC",
+  "match_confidence": 95,
+  "match_why": "the section's own heading is the state's title and award, 'A.A. in Music'; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-23-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52757046079, 52757309657, 52758757195, 52759854104, 52762960283, 52764330264",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "c2056c0b90797e8d50a82ae5ec345b5428716edd320e6799c4e40ad056752e13",
+  "parser_notes": [
+   "the program's own section, PDF pp.773-774; five lists, three of them a choice of one, 21 course rows"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

@@ -9,13 +9,60 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 21,
- "public": 19,
- "not_public": 2,
+ "records": 24,
+ "public": 21,
+ "not_public": 3,
  "refused": [],
- "with_outcomes": 18,
+ "with_outcomes": 21,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_23';",
  "colleges": {
+  "american_river": {
+   "college": "American River College",
+   "records": [
+    {
+     "control_number": "04543",
+     "title": "Music",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=773",
+     "outcomes": 5,
+     "sha256": "250223e8a948b40fbf904f012a0870c72668883b5ad771aae5644ed89a6f34eb"
+    },
+    {
+     "control_number": "16714",
+     "title": "Social Sciences",
+     "award": "A.A. Degree",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify"
+     ],
+     "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=923",
+     "outcomes": 6,
+     "sha256": "290ad39d0e9d14098a9e8c3af4247c579dec28fd2b4515e67bf92f546ed4ad9a"
+    },
+    {
+     "control_number": "44845",
+     "title": "Cal-GETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "units_dont_add_up",
+      "no_state_course_list",
+      "course_added"
+     ],
+     "source_url": "https://arc.losrios.edu/catalog/compiled-catalog/arc-catalog-26-27.pdf#page=701",
+     "outcomes": 5,
+     "sha256": "7607ed03e274355d3d55998038595d7fc5119a42faee813c43115ee96ae75ced"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"American River College\" -f only=04543,16714,44845"
+  },
   "coalinga": {
    "college": "Coalinga College",
    "records": [
@@ -311,6 +358,6 @@
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Moreno Valley College\" -f only=30139,37431,38874"
   }
  },
- "at_or_over_public_line": 19,
+ "at_or_over_public_line": 21,
  "held_from_public_by_flag": 0
 }
