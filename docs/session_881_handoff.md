@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 658 (Dec 30, 01:27Z)
+
+- **#5817 merged at 01:26:52Z** (the 59 records; nothing loaded: its 25 reread lines are in block 647 and wait for the refresh). **#5808 and #5819 conflict with it now.** Round 14's helper (`a7bdb336fcd75b399`) takes `main` into #5808 first (worktree `elumen2`), pushes once and reports the head; COBIx's verdict carries over. When #5808 is on `main`, tell the helper to do the same for #5819 (worktree `links`), then mark #5819 ready.
+
 ## NEWEST STATE, 657 (Dec 30, 01:25Z)
 
 - **Checkpoint 17 is [#5824](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5824)** (`6578e957ef`, branch `claude/s880-checkpoint-17`, worktree `verify`), ready; its 58 tests pass and `check_generated.sh` named only the spend file, now rebuilt. A checkpoint's merge restarts Rule 9's count.
