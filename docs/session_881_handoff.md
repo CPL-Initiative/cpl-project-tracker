@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 708 (Dec 30, 05:09Z)
+
+- **Round 16's helper has reported and is done:** #5827 stays at `cc7132cf38`; 19 test files and `check_generated.sh` pass; three flagged records at 60 for a person: Alameda 40310 (a noncredit entry with credit courses), Palomar 08927 (named only inside the certificate's entry) and 22525 (matched by elimination).
+- **Round 18 has started** (05:10Z, worktree `official`, branch `claude/missing-records-18-s880`; the helper's id stands in the task list's agent line; four helpers run again: do not start a fifth).
+- **#5835 has one red check** (`lints (5)`: `tests/ccsf_outcomes_only_test.py`, check 7 pins Saddleback at 1,306 codes, now 1,304): its helper `ae9e259318110a6d5` was told to look at the two codes, move the figure, push once and report.
+
 ## NEWEST STATE, 707 (Dec 30, 05:08Z)
 
 - **Checkpoint 18 (#5836) merged at 05:08Z.** Rule 9's count starts again from it. Two memory rows went with it (`p-many-small-runs-starve-a-long-push-s880`, `p-test-that-reads-the-first-of-a-list-s880`, proposed, logged).
