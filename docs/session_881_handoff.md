@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 868 (Dec 30, 19:12Z): THE LAST FRONT PAGE CHANGE IS #5884; SAM WAITS FOR THE HANDOFF
+
+- **Sam, about 11:08 AM PT:** *"i've got a new session queue up and ready for your handoff..."* So: write the closing checkpoint now, beside #5884's tests.
+- **#5883 live 18:28:47Z** (10:29 AM PT, the wall and the Admin card), told to Sam; not checked by me: a save from the card, and College Collections hidden from visitors (this container cannot read the menu's saved settings).
+- **#5884** (nested bars, averages 4.9 and 2.4 per student, names at 10 and 11 px; branch `claude/front-bars-nested-s880`, head 252447d8d9; 174 of 174; picture `$S/walk_mock/20261230_Front_bars_and_averages.png` looked at, good): ready 19:12Z, low risk, merges on green. Then the live look: `node $S/front_check/avg.js <live url> <picture> names` with NODE_PATH from `npm root -g`; one line to Sam.
+- **The close:** fresh `ladders` from `main`; `python3 cp21_fill_front.py 5883 "10:12 AM PT" "10:29 AM PT" "#5884, then this handoff."` with the nested bars added to `front` and `front_plan`, two more rulings rows (nested bars and averages; the smallest names), `letgo`; then the steps of section 3C.
+
 ## NEWEST STATE, 867 (Dec 30, 18:28Z): SAM ASKS FOR THE CLOSE ONCE THE FRONT PAGE IS LIVE
 
 - **Sam, about 10:28 AM PT:** *"once those are live, go ahead with the closing handoff"*. So: nested bars and averages live and told, then the closing checkpoint 21 (it closes the session: subscriptions dropped, jobs stopped, *Ending now*, the opening line for Sky 881). Take nothing new before it.
