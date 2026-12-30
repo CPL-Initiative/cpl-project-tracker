@@ -43,6 +43,11 @@ def _number(value):
     return int(n) if n == int(n) else n
 
 
+def control(value) -> str:
+    """A control number as the list compares it: one space at most between its parts, capitals."""
+    return " ".join(str(value if value is not None else "").split()).upper()
+
+
 def additions(path: str = ADDITIONS) -> list[dict]:
     """The added courses, checked: every column, a known kind of evidence, a confidence, a source, one line a number."""
     if not os.path.exists(path):
@@ -54,6 +59,7 @@ def additions(path: str = ADDITIONS) -> list[dict]:
         out, seen = [], set()
         for i, r in enumerate(reader, 2):
             r = {k: (v or "").strip() for k, v in r.items()}
+            r["CourseControlNumber"], r["beside"] = control(r["CourseControlNumber"]), control(r["beside"])
             why = ("no college" if not r["College"] else "no control number" if not r["CourseControlNumber"]
                    else "no title" if not r["CourseTitle"] else "no source" if not r["source"]
                    else "evidence %r is not on the list" % r["evidence"] if r["evidence"] not in EVIDENCE
@@ -77,12 +83,12 @@ def rows(sheet: str = SHEET, path: str = ADDITIONS):
         next(lines)                                                   # the header
         held = set()
         for row in lines:
-            held.add(" ".join(str(row[1]).split()).upper() if row[1] is not None else "")
+            held.add(control(row[1]))
             yield row, None
     finally:
         book.close()
     for r in additions(path):
-        if r["CourseControlNumber"].upper() in held:
+        if r["CourseControlNumber"] in held:
             continue
         values = [r[c] or None for c in COLUMNS]
         values[COLUMNS.index("UnitValue")] = _number(r["UnitValue"])

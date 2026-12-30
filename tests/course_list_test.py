@@ -62,6 +62,11 @@ check(got[3][1] == {"card": "STAT C1000", "beside": "", "evidence": "common cour
                     "source": "Program Course File 2026-07-16"}, "an addition carries its card, its evidence and its source")
 check(got[3][0][5] == 4 and got[4][0][5] == 1.5 and got[3][0][9] is None, "units read as numbers, a blank cell as None")
 check(all(r[1] != "CCC000000001" or x is None for r, x in got), "a number the export holds is never added a second time")
+write(line(CourseControlNumber=" ccc000000001 "), line(CourseControlNumber="ccc000000011", TopCode="1701.00: Mathematics"))
+got = list(C.rows(sheet, extra))
+check(len(got) == 4 and got[3][0][1] == "CCC000000011", "whatever its case and its spaces, a number is one number")
+check(got[3][0][8] == "1701.00: Mathematics" and type(got[3][0][8]) is type(HELD[0][8]) and got[3][0][9] is None,
+      "a TOP code reads as text, as the export gives it, and a blank C-ID as None")
 
 BAD = {"no college": dict(College=""), "no control number": dict(CourseControlNumber=""), "no title": dict(CourseTitle=""),
        "no source": dict(source=""), "is not on the list": dict(evidence="a guess"), "no card, no course beside it and no flag": dict(card=""),
