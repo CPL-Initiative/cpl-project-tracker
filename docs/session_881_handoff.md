@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## SAM, typed Dec 30, about 8:06 AM PT (16:06Z): THE FRONT PAGE, BUILD IT NOW, BEFORE THE CLOSE
+
+> I don't yet see the closing handoff, so hoping this is fair game to slip in...
+> Love the new cobi frontend! can you add a toggle to show all the college names on the mountain range--should be small font and perhaps gray or feint white so as not to overcomplicate the view. can you also give me a way to adjust what I want to highlight on the view, thinking of taking skyview off until it's fully ready and adding CPL Fact Sheet and Credential Catalog. would like to have cpl pathways take the window skyview has now. maybe on the Admin tab would be the best place to control those features? and I know this is over the top, but could you also have a toggle to show the mountains as simple bar chart with each college lined up by alpha district/college and the three metrics (students, applied, transcribed) all represented in the same 3 colors used on the mountain ranges--so the transition in view is smooth and familiar. You could even keep the hover over actions (white outline, detailed data) the same.
+
+- **Asked:** (1) a toggle for every college's name on the range, small, gray or faint white; (2) a place on the Admin tab to choose what the front page highlights: SkyView off for now, CPL Pathways in its window, CPL Fact Sheet and Credential Catalog added; (3) a toggle that turns the mountains into a simple bar chart, colleges in order of district then college, the three metrics in the mountains' three colors, the change smooth, the same hover (white outline, the college's figures).
+- **The close waits for this too.**
+
 ## NEWEST STATE, 849 (Dec 30, 15:59Z): THE 15 LINKS ARE DONE
 
 - **#5877 merged 15:56:14Z; the click-through on `main` reads 64 of 64** (run 52785955955, at 802dbbe710); issue #5859 closed by the merge, the result posted there (comment 8226559511). Told to Sam in this turn.
