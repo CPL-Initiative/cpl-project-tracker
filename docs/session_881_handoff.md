@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 755 (Dec 30, 09:53Z)
+
+- **Round 19 is live with its figures:** 27 records loaded 09:42Z to 09:48Z, display run 52724449895 wrote 27 of 27, errors 0. Read 09:53:12Z: 20,633 records, none without a display; **19,042 of 20,282 active programs hold one, 1,240 do not.** 10 of the 27 have credit here now (Mission's Cal-GETC up to 34 of 34 units, Norco 30056 up to 24 of 30), 25 have credit to adopt.
+
 ## NEWEST STATE, 754 (Dec 30, 09:42Z)
 
 - **Round 19 (#5853) merged 09:41:49Z** (COBIx, 09:41:00Z, *No blockers on f5469984d0*); job `b5flyuydb` loads its 27 records, then one display step.
