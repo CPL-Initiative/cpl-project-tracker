@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 786 (Dec 30, 12:19Z)
+
+- **After the 83rd compact:** re-grounded (rules, the shared page, memory, rulings to Dec 29); the line on #3358 is posted and corrects the count there (1,540, not 3,557). `main`'s newest test run is green (`6f1324fd0`, 11:30Z).
+- #5857: `test` green and clean at 12:18Z, merges by itself. #5856: ready, with COBIx.
+
 ## NEWEST STATE, 785 (Dec 30, 12:15Z)
 
 - **#5856 (the plan) has its Ready line; it waits for COBIx.** #5857 (checkpoint 20): its fast tests run.
