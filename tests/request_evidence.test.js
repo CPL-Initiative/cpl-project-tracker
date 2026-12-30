@@ -32,7 +32,7 @@ const results = [];
 function check(name, ok, why) { results.push([name, !!ok, why]); }
 
 const BASE = "https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/";
-const JS = read("library/adopt/evidence.js"), PAGE = read("library/adopt/evidence/index.html");
+const DRAFT = read("library/adopt/exhibit_draft.js"), JS = read("library/adopt/evidence.js"), PAGE = read("library/adopt/evidence/index.html");
 const AI = json("library/adopt/adopt_ai.json"), DATA = json("library/adopt/adopt_data.json"), MORE = json("library/adopt/adopt_more.json"), RATED = json("library/adopt/evidence/ratings.json");
 const SHARDS = {};
 function shard(code) { return SHARDS[code] || (SHARDS[code] = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "kb/cpl_ai/hosted/shards", code + ".json.gz"))).toString("utf8"))); }
@@ -68,7 +68,8 @@ const address = (o) => "?" + Object.keys(o).filter((k) => o[k]).map((k) => k + "
 async function open(ask, opts) {
   const asked = [], w = new JSDOM(PAGE, { url: BASE + "evidence/" + address(ask), runScripts: "outside-only", pretendToBeVisual: true }).window;
   serve(w, opts || {}, asked);
-  w.eval(FROM + JS);
+  if (opts && opts.clip) Object.defineProperty(w.navigator, "clipboard", { value: opts.clip, configurable: true });
+  w.eval(DRAFT); w.eval(FROM + JS);
   const m = await w.CPL_EVIDENCE.start();
   return { w, d: w.document, m, asked, E: w.CPL_EVIDENCE, body: w.document.getElementById("ev-body") };
 }
@@ -267,6 +268,35 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   const room = num(/--chip-room: calc\((\d+)px \+ max\(16px, env\(safe-area-inset-bottom, 0px\)\)\)/, cat), foot = num(/\.in-frame #ev-body \{ padding-block: \d+px (\d+)px; \}/, read("library/adopt/evidence/index.html"));
   check("⭐ G the form ends above Ask Sierra's button, so no row's score lies under it", tall > 0 && edge === 16 && room > tall && /@media \(min-height: \d+px\) \{\s*html\.sbar-chip-on \.panel \{ bottom: var\(--chip-room\);/.test(cat), [tall, edge, room].join());
   check("⭐ G and the last lines of the form, in a short window, and of the whole page in the Catalog's bar scroll clear of it", /html\.sbar-chip-on \.panel \{ padding-bottom: calc\(var\(--chip-room\) \+ \d+px\); \}/.test(cat) && foot > tall + edge, String(foot));
+
+  /* H. The exhibit it leads to (Sam, 2026-12-30: "there's still no throughput to MAP where the exhibits are built"). */
+  {
+    const took = [], clip = { writeText: (t) => { took.push(t); return Promise.resolve(); } }, beat = () => new Promise((r) => setTimeout(r, 20));
+    const x = await open(q("CompTIA SecurityX", "CompTIA"), { clip }), box = x.d.getElementById("ev-exhibit");
+    const field = (n) => { const th = [...box.querySelectorAll("th")].find((e) => txt(e) === n); return th ? txt(th.nextElementSibling) : ""; };
+    const parts = [...box.querySelectorAll("h3, summary")].map(txt), guide = txt(new JSDOM(read("library/the-new-exhibit-module-training-guide-mxhsklz6/index.html")).window.document.body);
+    check("⭐ H with no exhibit in MAP, the page answers MAP's own form, its sections in MAP's order", txt(box.querySelector("h2")) === "MAP exhibit draft"
+      && parts.join() === "CPL Type,Exhibit Details,Credit Recommendations,Competencies (10, optional),Required Evidence", parts.join());
+    check("⭐ H and with what it holds: the title, MAP's type, the learning mode, the agency and the course", field("Exhibit Title") === "CompTIA SecurityX" && field("CPL Type") === "Industry Certification"
+      && field("Learning Mode") === "Industry training (I)" && field("Agency") === "CompTIA" && field("Course") === "AJ 162 Ethical Hacking" && field("Units") === "3", box.textContent.slice(0, 300));
+    const named = [...new Set([...box.querySelectorAll("th")].map(txt))].filter((n) => !/^(Course|Title|Evidence|Units)$/.test(n)).concat("Credit Recommendations", "Competency Creation", "Required Evidence", "Create a New Exhibit", "MAP Exhibit Management", "Estimated Hours", "TOP Code", "SOC Code", "CIP Code");
+    check("⭐ H each field and step it names is in the guide to MAP's form, which it links", !named.filter((n) => !guide.includes(n)).length && /new-exhibit-module-training-guide/.test(box.querySelector("a").getAttribute("href")), named.filter((n) => !guide.includes(n)).join());
+    check("H a competency is a skill area both sides carry, with the certification's own words", x.m.rows.filter((r) => r.found).every((r) => box.textContent.includes(r.name) && box.textContent.includes(r.cert.join(" "))));
+    box.querySelector('[data-exd="0"]').click(); await beat();
+    box.querySelector('[data-exd="all"]').click(); await beat();
+    check("⭐ H Copy takes one answer, and Copy all the whole draft, and the page says which", took[0] === "CompTIA SecurityX" && /^CPL Type\nExhibit Title: CompTIA SecurityX\n/.test(took[1]) && /Required Evidence/.test(took[1]) && txt(box.querySelector(".exd-n")) === "The draft copied", took.map((t) => t.slice(0, 60)).join(" | "));
+    const no = await open(q("CompTIA SecurityX", "CompTIA"), { clip: { writeText: () => Promise.reject(new Error("no")) } });
+    no.d.querySelector('[data-exd="4"]').click(); await beat();
+    check("H where the browser refuses to copy, the answer is selected on the page", String(no.w.getSelection()) === "CompTIA" && /^Agency is selected/.test(txt(no.d.querySelector(".exd-n"))), String(no.w.getSelection()));
+    const emt = DATA.credentials.find((c) => c.t === "Emergency Medical Technician"), at = DATA.colleges.findIndex((c) => c[0] === "Chaffey College");
+    const e = await open(q(emt.t, emt.i, "", "Chaffey College")), eb = e.d.getElementById("ev-exhibit"), first = eb.querySelector("li");
+    check("⭐ H where MAP holds one, the page leads to it, the college's own first, and drafts nothing", txt(eb.querySelector("h2")) === "Exhibit to adopt" && !eb.querySelector("[data-exd]") && /Chaffey College$/.test(txt(first))
+      && emt.m.some((r) => r[1] === at && first.querySelector("a").href.includes("Exhibit=" + encodeURIComponent(r[0]))), txt(eb).slice(0, 200));
+    const E = x.w.CPL_EXHIBIT_DRAFT, model = (o) => Object.assign({ cert: "X", issuer: "", college: "A", code: "", title: "", units: 0, about: "", rows: [], awards: [], card: { exhibits: [], types: [], kind: "certification", sector: "" } }, o);
+    check("H credit elsewhere with no exhibit on file: the draft says to search MAP first", /Search MAP first: 2 colleges credit it already/.test(E.html(E.draft(model({ awards: [{}, {}] })))) && !/Search MAP first/.test(E.html(E.draft(model({})))));
+    check("H an exhibit with no college on file still shows", /MAP<\/li>/.test(E.html(E.draft(model({ card: { exhibits: [{ id: "MAP-1", college: "" }], types: [] } })))));
+    check("H the page loads it before the page's own script", PAGE.indexOf("exhibit_draft.js") > 0 && PAGE.indexOf("exhibit_draft.js") < PAGE.indexOf('src="../evidence.js"'));
+  }
 
   let failed = 0;
   results.forEach((r) => { if (!r[1]) failed++; console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n       " + r[2])); });
