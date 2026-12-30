@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 823 (Dec 30, 14:18Z)
+
+- **Sierra's follow-up is started:** worktree `synth`, branch `claude/sierra-one-precedent-s880` from `main` (nothing changed yet). The design, line numbers of `index.ts` on `main`:
+  1. In the statewide branch (8195 to 8198) keep the read's result as `settled`; build the last block `credentialCheck` from it only when `prospectiveContext` stays empty.
+  2. `buildProspectiveContext(...)` (4917) gets `extras.settled` (call at 8383): `out += extras.settled || buildPrecedentLines(...)` at 5013 to 5016, so the prospective block holds one precedent section, worked out from every college's exhibits, the one to name first.
+  3. A function gives the one sentence (college, distance, course, who it is for); it also stands in the user's turn beside the question, as COBI's own note: `messages: [...convo, { role: "user", content: trimmedQuery + note }]` (8526). The log keeps the question alone.
+  4. `namesFurther` (4197) leaves out `post`. 5. One read per credential in `fetchCredentialStatewide` (4212).
+- **#5861:** its page file is rebuilt (build `36a1bbf4aec6`), figures and tests run (job `bdwo2fbth`).
+
 ## NEWEST STATE, 822 (Dec 30, 14:18Z)
 
 - **Sierra's statewide credit is live (deploy job done 14:11:57Z), and it does not hold yet.** Sam's Orange County question asked once live (run 52767726982, log `$S/ask_oc.log`, read whole) and the quick test's 7c (14:15:20Z) both leave out Chaffey's NURVN 414; the first even says no college has articulated a CNA against an LVN course. The read worked (32 rows, three times, seen in the database's own log), so the block stood last in her instructions and was passed over. **Not told to Sam as fixed; tell plainly that it is not.**
