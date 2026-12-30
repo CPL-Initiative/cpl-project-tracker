@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 711 (Dec 30, 05:18Z)
+
+- **After the 78th compact:** re-grounded (the memory notes on direct statements, private gaps and long runs; the vault's shared page; Sam's rulings to December 29; COBIx's newest comment, the clearance of #5827); the one line for it is on #3358.
+- Round 16's load: Alameda (12) and Palomar (7) are in, San Diego City (1) was running at 05:17Z; then one display step by the same job (`bcmtyqold`).
+- The order from here: the display's result and a live look · one recount · the 15 noncredit programs (their record tests, `main` in, the pull request) · #5839 to COBIx by its own job · the helpers' reports (#5835, #5838, rounds 17 and 18).
+
 ## NEWEST STATE, 710 (Dec 30, 05:17Z)
 
 - **#5827 merged at 05:14:58Z;** its load runs (Alameda run 52685219023 first).
