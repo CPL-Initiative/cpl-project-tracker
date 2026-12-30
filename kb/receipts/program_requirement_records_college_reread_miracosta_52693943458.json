@@ -1,0 +1,1051 @@
+{
+ "college": "MiraCosta College",
+ "reread_run": "52693943458",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "20261230",
+ "at": "2026-12-30T06:22:18Z",
+ "posted": 9,
+ "batches": 1,
+ "skipped": [
+  {
+   "control_number": "05143",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "07862",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "15183",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "22006",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "36144",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "36171",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "46055",
+   "why": "places none of its listed courses (another program's page)"
+  }
+ ],
+ "error": null,
+ "replaced": 9,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "35842",
+  "36273",
+  "39490",
+  "39492",
+  "41292",
+  "41611",
+  "41612",
+  "41613",
+  "42864"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 4,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'MiraCosta College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 20261230;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [],
+    "listed": 2,
+    "placed": 2,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 95
+    },
+    "confidence_bar": {
+     "value": 60,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 100
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required courses:",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "NCVOC 31",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCVOC 32",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Upon completion of this program, students will demonstrate intermediate use of Microsoft Word including word processing shortcuts, document formatting, templates, tables, mail merge, and the ability to import information from other applications.​"
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 54,
+      "min": 48
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Computer Applications - Microsoft Word (Certificate of Completion)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 54,
+   "total_min": 48,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Computer Applications - Microsoft Word",
+   "control_number": "35842"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 85
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Students must earn a passing grade in at least one core course from the following list: 96",
+      "rule": "choose_units",
+      "stated": {
+       "max": 96,
+       "min": 96
+      },
+      "courses": [
+       {
+        "code": "NCESL 10",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCESL 21",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCESL 22",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 96,
+      "option_group": null
+     },
+     {
+      "name": "Students must earn a passing grade in at least one elective course from the following list: 48",
+      "rule": "choose_courses",
+      "stated": {
+       "max": 48,
+       "min": 48
+      },
+      "courses": [
+       {
+        "code": "NCESL 20",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCESL 23",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCESL 81",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 1,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Upon completion of the program, students will be able to demonstrate the English language skills needed to communicate in everyday life situations they will encounter at home, at school, at work, and in the community."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 144,
+      "min": 144
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Beginning Noncredit ESL (Certificate of Competency)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 144,
+   "total_min": 144,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/noncreditesl/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Beginning Noncredit ESL",
+   "control_number": "36273"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "units_dont_add_up",
+      "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 2,
+    "placed": 2,
+    "coverage": true,
+    "invented": false,
+    "arithmetic": "incomplete",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 50
+    },
+    "confidence_bar": {
+     "value": 20,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 20,
+      "course_list_match": 67
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Students must earn a passing grade in at least two of the following courses:",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "HSENG 15",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NCENG 15",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "HSENG 17",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NCENG 17",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "HSENG 21",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NCENG 21",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "HSENG 23",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NCENG 23",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Upon completion of this program, students will be able to compose personal, professional, and academic documents with clarity and organization."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 108,
+      "min": 96
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "English Fundamentals: Reading and Writing for Career Preparation (Certificate of Competency)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 108,
+   "total_min": 96,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/noncreditcourses/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "English Fundamentals: Reading and Writing for Career Preparation",
+   "control_number": "39490"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 1,
+    "placed": 1,
+    "coverage": true,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 50
+    },
+    "confidence_bar": {
+     "value": 50,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 50
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Students must earn a passing grade in at least two of the following courses: 96-108",
+      "rule": "choose_units",
+      "stated": {
+       "max": 108,
+       "min": 96
+      },
+      "courses": [
+       {
+        "code": "HSENG 15",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NCENG 15",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "HSENG 16",
+        "units": null,
+        "units_max": null,
+        "alternatives": [
+         {
+          "code": "NCENG 16",
+          "units": null,
+          "units_max": null
+         }
+        ],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCENG 30",
+        "units": null,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": 96,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [
+      "Upon completion of this program, students will be able to compose grammatically correct sentences for personal, professional, and academic documents."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 108,
+      "min": 96
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "English Fundamentals: Grammar (Certificate of Competency)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 108,
+   "total_min": 96,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/noncreditcourses/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "English Fundamentals:  Grammar",
+   "control_number": "39492"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [],
+    "listed": 2,
+    "placed": 2,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 95
+    },
+    "confidence_bar": {
+     "value": 60,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 100
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required courses:",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "NCVOC 39",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCVOC 40",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 54,
+      "min": 48
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Computer Applications - Microsoft Excel (Certificate of Completion)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 54,
+   "total_min": 48,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Computer Applications - Microsoft Excel",
+   "control_number": "41292"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 4,
+    "placed": 4,
+    "coverage": true,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": false,
+     "confidence": 50
+    },
+    "confidence_bar": {
+     "value": 60,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 80
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required courses:",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "NCVOC 31",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCVOC 39",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCWFP 11",
+        "units": 48,
+        "units_max": 54,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCBOT 20",
+        "units": 48,
+        "units_max": 54,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCBOT 30",
+        "units": 48,
+        "units_max": 54,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 216,
+      "min": 192
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Office Clerk (Certificate of Completion)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 216,
+   "total_min": 192,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Office Clerk",
+   "control_number": "41611"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [],
+    "listed": 2,
+    "placed": 2,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 95
+    },
+    "confidence_bar": {
+     "value": 60,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 100
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required courses:",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "NCVOC 33",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCVOC 34",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 54,
+      "min": 48
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Google Apps (Certificate of Completion)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 54,
+   "total_min": 48,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Google Apps",
+   "control_number": "41612"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [
+     {
+      "code": "no_state_course_list",
+      "words": "The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no list."
+     },
+     {
+      "code": "course_added",
+      "words": "The record names a course the state does not list for this program and the page does not mark as an addition."
+     }
+    ],
+    "listed": 0,
+    "placed": 0,
+    "coverage": false,
+    "invented": false,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 85
+    },
+    "confidence_bar": {
+     "value": 0,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 0
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required courses:",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "NCAHM 50",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCAHM 51",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 54,
+      "min": 48
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Affordable Housing Management (Certificate of Completion)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 54,
+   "total_min": 48,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Affordable Housing Management",
+   "control_number": "41613"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "flags": [],
+    "listed": 4,
+    "placed": 4,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal",
+    "hand_filed": {
+     "batch": "hand_filed_20261214_rounds",
+     "public": true,
+     "confidence": 95
+    },
+    "confidence_bar": {
+     "value": 60,
+     "factors": {
+      "source": 60,
+      "catalog_year": 100,
+      "unit_arithmetic": 100,
+      "course_list_match": 100
+     },
+     "formula": "min(factors) x product(discounts), 0-100",
+     "discounts": {}
+    }
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "Required courses:",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "NCWFP 22",
+        "units": 16,
+        "units_max": 18,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCWFP 23",
+        "units": 24,
+        "units_max": 27,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCWFP 24",
+        "units": 16,
+        "units_max": 18,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NCWFP 25",
+        "units": 16,
+        "units_max": 18,
+        "alternatives": [],
+        "catalog_addition": false
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "ge_units": {
+      "max": null,
+      "min": null
+     },
+     "outcomes": [],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 81,
+      "min": 72
+     },
+     "degree_total": {
+      "max": null,
+      "min": null
+     },
+     "section_heading": "Employment Success Skills (Certificate of Completion)",
+     "open_elective_units": null,
+     "degree_elective_units": {
+      "max": null,
+      "min": null
+     },
+     "electives_fill_degree": false
+    }
+   },
+   "measure": "units",
+   "total_max": 81,
+   "total_min": 72,
+   "source_url": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 20261216,
+   "program_title": "Employment Success Skills",
+   "control_number": "42864"
+  }
+ ]
+}
