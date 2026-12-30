@@ -4456,15 +4456,15 @@
     })));
     if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(meta.caption)]));
     panel.appendChild(forNode(tab));
-    if (bag.error) {
-      panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
+    if (bag.error || !bag.ready && !bag.loading) {
+      panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error || "This list has not loaded." }));
       panel.appendChild(wordBtn("Try again", function () { loadTab(tab, false).then(function () { if (state.tab === tab) paint(); }); paint(); }, { id: "ccol-again" }));
     }
     if (bag.ready && filterUnread(tab)) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: "This filter could not be read. Reload to try again." }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
     if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.partnerError }));
     if (tab === "exhibits" && state.exhibitErr) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.exhibitErr }));
-    if (!bag.ready && (bag.loading || !bag.error)) panel.appendChild(el("p", { class: "ccol-cap", text: bag.loading ? "Reading this list…" : "This list has not loaded. Reload to try again." }));
+    if (!bag.ready && bag.loading) panel.appendChild(el("p", { class: "ccol-cap", text: "Reading this list…" }));
 
     var rowsAll = shownRows();
     var counts = statusCounts(bag.rows);
@@ -4490,8 +4490,10 @@
       else { paint(); refocus(); }
     });
     tools.appendChild(find);
+    // A list that has not been read has no count: "All (0)" said that nothing was there (Sam's picture of the PLOs, 2026-12-29).
+    var held = bag.ready && !bag.error;
     function statusBtn(id, label, n) {
-      var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + (n == null ? "" : " (" + fmt(n) + ")") });
+      var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.statusFilter === id ? "true" : "false", text: label + (n == null || !held ? "" : " (" + fmt(n) + ")") });
       b.addEventListener("click", function () { state.statusFilter = id; state.visible = PAGE; paint(); });
       tools.appendChild(b);
     }
@@ -4508,7 +4510,7 @@
       });
       var qrow = el("div", { class: "ccol-tools", role: "group", "aria-label": Q.name });
       function qBtn(id, label, n) {
-        var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + (n == null ? "" : " (" + fmt(n) + ")") });
+        var b = el("button", { type: "button", class: "ccol-word", "aria-pressed": state.queueFilter === id ? "true" : "false", text: label + (n == null || !held ? "" : " (" + fmt(n) + ")") });
         b.addEventListener("click", function () {
           state.queueFilter = tab === "credentials" && state.queueFilter === id ? "all" : id;
           state.visible = PAGE;
