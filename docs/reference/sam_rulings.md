@@ -37,6 +37,7 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 
 | Date | Sam's words | Where | Governs | `cpl_memory` | Replaced by |
 |---|---|---|---|---|---|
+| 2026-12-30 | "Yes, go ahead with #5837. Write my 37 Disciplines to confirm rulings from Dec 29, with WELD M1137 staying in Welding. Mark it ready for COBIx's review, recheck the live rows right before the write, and post the receipt with counts for each batch." | Sent in session (Sky 880), about 7:06 AM PT | The 37 rulings of December 29 are written: 35 cards stay in the subject they show, KINE M1864 goes to Sociology and ENVR M1027 to Ecology | — |
 | 2026-12-29 | "just did a free upgrad. let me know if it's enough" | Typed in session, S880, about 4:27 PM PT, with a picture of Supabase's Infrastructure page | The database runs on Supabase's Micro size. Its next size is a cost, so it is Sam's to change. `r-database-size-micro-sam-2026-12-29` | |
 | 2026-12-29 | "good...no need to overwrite all with same data" | Typed in session, S880, about 3:50 PM PT, on the refresh that had stopped the database | A refresh writes only the rows whose facts changed. `r-write-only-what-changed-sam-2026-12-29` | |
 | 2026-12-29 | "plos stuck loading after a few minutes..." | Typed in session, S880, about 3:44 PM PT, with a picture of College Collections' program outcomes | No page waits without end: a list or a question that gets no answer says so and offers *Try again*. `r-no-endless-wait-sam-2026-12-29` | |
