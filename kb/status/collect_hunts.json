@@ -2,7 +2,7 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 338,
+    "rows": 339,
     "frees": 18672,
     "frees_by_unit": {
       "CR rows": 31055,
@@ -11,7 +11,7 @@
       "courses": 18672,
       "credentials": 847,
       "other": 5003,
-      "programs": 2570
+      "programs": 2571
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -346,6 +346,10 @@
         "rows": 1,
         "frees": 1
       },
+      "programs_page_unread": {
+        "rows": 3,
+        "frees": 3
+      },
       "wrong_live_row": {
         "rows": 1,
         "frees": 1
@@ -373,10 +377,6 @@
       "run_left_no_record": {
         "rows": 1,
         "frees": 1
-      },
-      "programs_page_unread": {
-        "rows": 2,
-        "frees": 2
       },
       "outline_waits_on_api": {
         "rows": 1,
@@ -2984,7 +2984,7 @@
       "kind": "outline_read_fault",
       "college": "San Diego Miramar College",
       "source": "Course outlines, read run 43566273142",
-      "reason": "a new-only reread asks for 58 courses (index 38350560193 of 2026-10-13 holds an outline for 631 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 573); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 87 courses (index 38350560193 of 2026-10-13 holds an outline for 670 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 583); its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-11-14",
       "frees": {
         "n": 45,
@@ -3582,7 +3582,7 @@
       "kind": "outline_read_fault",
       "college": "Long Beach City College",
       "source": "Course outlines, read run 49326428411",
-      "reason": "a new-only reread asks for 26 courses (the records name 1367 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1341); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 31 courses (the records name 1374 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1343); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-14",
       "frees": {
         "n": 30,
@@ -4070,7 +4070,7 @@
       "kind": "outline_read_fault",
       "college": "Mission College",
       "source": "Course outlines, read run 52539516426",
-      "reason": "a new-only reread asks for 38 courses (the records name 728 courses and the filed reads under kb/course_outcomes/mission hold SLOs for 690); its newest read (run 52539516426) shows a read fault, no SLO or objective parsed from 38 pages: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 77 courses (the records name 770 courses and the filed reads under kb/course_outcomes/mission hold SLOs for 693); its newest read (run 52539516426) shows a read fault, no SLO or objective parsed from 38 pages: look at the read; it is not ranked lower",
       "found_on": "2026-12-29",
       "frees": {
         "n": 22,
@@ -8741,6 +8741,34 @@
       ],
       "from": "S880, 2026-12-29 (the missing-records round of Fresno City, Butte, Gavilan and El Camino)",
       "key": "hunt-programs-el-camino-anthropology-aat-on-no-row-s880",
+      "examples_note": "one item"
+    },
+    {
+      "area": "programs",
+      "id": "hunt-programs-el-camino-45307-total-not-confirmed-s880",
+      "key": "hunt-programs-el-camino-45307-total-not-confirmed-s880",
+      "kind": "programs_page_unread",
+      "college": "El Camino College",
+      "pillar": "Collect",
+      "source": "Page reads 52696876345 (2026-12-29, 22:45 PT) and 52699690566 (23:05 PT), plans kb/college_reads/el_camino_noncredit_measure_s880.json and el_camino_noncredit_measure_s880_again.json",
+      "reason": "The record of El Camino College's Adult High School Diploma (45307, a noncredit program) states a total of 160 units, and nobody has read on the page this month what the 160 counts. The record's own note, written when the page was read in an earlier run, quotes 'Required: 160 credits' and 'Total High School Credits: 160', so the figure counts high school credits. The page was asked for twice on December 29, 2026: the first read could not load it, and the second got status 202 with the page's title and no text. The host was not asked a third time, and the record stays as it is.",
+      "examples": [
+        "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3750&print (unreachable in run 52696876345; status 202 and no text in run 52699690566)"
+      ],
+      "found_on": "2026-12-29",
+      "recheck_on": "2027-01-12",
+      "owner": "COBI (Programs)",
+      "frees": {
+        "n": 1,
+        "what": "program whose total is not confirmed on its page"
+      },
+      "leaves_when": "The page is read and its own words say what the 160 counts: the record then keeps the figure with those words, or is mended to hours where the page prints hours.",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "from": "S880, the missing-records round of 2026-12-30 (noncredit programs whose totals read as units)",
       "examples_note": "one item"
     },
     {
