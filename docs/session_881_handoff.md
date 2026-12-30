@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 630 (Dec 30, 00:39Z)
+
+- **The lists: branch `claude/lists-slow-database-s880`, head `c69f1d88e4`** (worktree `verify`, from `origin/main` at `3918c1f62f`; no test, no pull request; low-risk file). In `commons_canonical_lists.js`: `restGet` reads through `inTime(read)` with `READ_MS` 20000 (the database cuts its own statements at 8 seconds), `loadTab`'s words are *The database did not answer in time.* / *This list could not be read.*, and `#ccol-again` *Try again* stands under the line. **Next:** the counts that read *All (0)* and *Curate (0)* while nothing has loaded (find them in the *Show* menu's builder), the other reads with no limit (`getJSON`, `fetchText`, line 1273's own), a test (`tests/cc_list_slow_database.test.js`: a read that never answers; Try again reads once more and shows the rows; a slow read under 20 seconds is kept; a tab changed meanwhile is not repainted), the 55 list tests (`$S/words/small_tests.txt`), a picture, accessibility (`commons-lists` targets), the pull request.
+
 ## NEWEST STATE, 629 (Dec 30, 00:38Z)
 
 - **[#5815](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5815) (Fresno City answer) is ready:** all 41 accessibility views pass (exit 0), its text says so, its `fast` job runs. It merges by itself on green, once `main` is green. **Then a live look** at `#cpl-pathways/college/Fresno%20City%20College/search/POST/public` and one line to Sam.
