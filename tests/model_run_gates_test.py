@@ -113,14 +113,14 @@ try:
     check("an SDK client in Sierra's function refuses (its retries bill outside the bound)", False)
 except G.Unreadable:
     check("an SDK client in Sierra's function refuses (its retries bill outside the bound)", True)
-# The committed scripts, counted by hand: 34 run lines in smoke_test.sh, 10 ask lines in preflight_bgca.sh.
+# The committed scripts, counted by hand: 35 run lines in smoke_test.sh, 10 ask lines in preflight_bgca.sh.
 SMOKE = os.path.join(ROOT, "chatbox", "smoke_test.sh")
 smoke_n = G.script_calls(SMOKE)
-check("the smoke suite asks 34 answers", smoke_n == 34, smoke_n)
+check("the smoke suite asks 35 answers", smoke_n == 35, smoke_n)
 check("the preflight battery asks 10 answers", G.script_calls(os.path.join(ROOT, "chatbox", "preflight_bgca.sh")) == 10)
 # Mode 7v has two runs (two lines label it 7v), so naming it asks two answers; "7c, 9" asks two.
 check("named modes count as smoke_test.sh selects them", G.script_calls(SMOKE, "7v") == 2
-      and G.script_calls(SMOKE, "7c, 9") == 2 and G.script_calls(SMOKE, "") == 34)
+      and G.script_calls(SMOKE, "7c, 9") == 2 and G.script_calls(SMOKE, "") == 35)
 # Smoke 16x (S789) asks no model: naming it costs nothing and is no typo, so it prints no warning.
 import io, contextlib
 _buf = io.StringIO()
@@ -129,8 +129,8 @@ with contextlib.redirect_stdout(_buf):
     _ntypo = G.script_calls(SMOKE, "16y")
 check("a mode that asks no model (16x) counts 0 and warns nothing; a typo still warns", _n16 == 0 and _ntypo == 0
       and "'16x'" not in _buf.getvalue() and "'16y'" in _buf.getvalue(), _buf.getvalue())
-# The A/B at every mode: 34 x 2 sides + 2 probes = 70 calls x $0.7048 = $49.336, over $40.
-check("the A/B at every mode ($49.34) is refused", not G.gate(cl, smoke_n * 2 + 2)["go"]
+# The A/B at every mode: 35 x 2 sides + 2 probes = 72 calls x $0.7048 = $50.746, over $40.
+check("the A/B at every mode ($50.75) is refused", not G.gate(cl, smoke_n * 2 + 2)["go"]
       and near(G.gate(cl, 70)["bound_usd"], 49.34, 0.005))
 # The most it may ask: floor($40 / $0.7048) = 56 answers, $39.4688; 57 = $40.1736. 26 named modes with 7v among
 # them are 27 runs a side: 27 x 2 + 2 = 56.

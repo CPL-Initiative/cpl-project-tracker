@@ -71,8 +71,8 @@ jobs:
       # worst case through the spend meter (kb/_model_run_gate.py): the smoke modes named on each side plus the two
       # memory-briefing probes, each one model call of at most MAX_TOKENS out and a 100,000-token input allowance
       # in, priced as Opus 4.8 ($5/$25, the dearest model that accepts her request), $0.7048 an answer. The A/B
-      # asks at most 56 answers ($39.47): 27 runs a side and the two probes. Every mode (blank modes=, 34 a side,
-      # 70 answers, $49.34) is over $40 and refused, so a full comparison is two dispatches, each naming its
+      # asks at most 56 answers ($39.47): 27 runs a side and the two probes. Every mode (blank modes=, 35 a side,
+      # 72 answers, $50.75) is over $40 and refused, so a full comparison is two dispatches, each naming its
       # modes. Over $40 it exits 1 and no answer is asked; the probe step below, which runs always(), waits on it.
       - name: Price the run ($40 gate)
         id: price
