@@ -1,0 +1,258 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Madera College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is a curriQunet site (catalog 6). Its address keeps last year's name and prints this year's edition (run 48290051898 of 2026-12-09), so this is the current catalog. This read prints the catalogs the site lists, the catalog's sections, and each department's own list of degrees and certificates. The next plan reads the entries the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Madera College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Madera College (madera.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getCatalogs",
+   "why": "the catalogs the site lists, with their years",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&navigationtypeId=1",
+   "why": "the catalog's sections, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1088",
+   "why": "a department's degrees and certificates: Communication Studies",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1089",
+   "why": "a department's degrees and certificates: Computer Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1090",
+   "why": "a department's degrees and certificates: Criminology-Corrections",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1092",
+   "why": "a department's degrees and certificates: Engineering",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1093",
+   "why": "a department's degrees and certificates: English",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1094",
+   "why": "a department's degrees and certificates: Academic and Vocational English as a Second Language",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1095",
+   "why": "a department's degrees and certificates: Environmental Horticulture",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1098",
+   "why": "a department's degrees and certificates: Human Services",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1099",
+   "why": "a department's degrees and certificates: Information Systems, Information Technology Support Option",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1100",
+   "why": "a department's degrees and certificates: Liberal Arts & Sciences: Arts & Humanities",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1101",
+   "why": "a department's degrees and certificates: Liberal Studies",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1103",
+   "why": "a department's degrees and certificates: Industrial Maintenance Technician",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1104",
+   "why": "a department's degrees and certificates: Mathematics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1105",
+   "why": "a department's degrees and certificates: Agricultural Mechanics",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1106",
+   "why": "a department's degrees and certificates: General Music",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1107",
+   "why": "a department's degrees and certificates: Licensed Vocational Nursing",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1108",
+   "why": "a department's degrees and certificates: Administrative Assistant",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1109",
+   "why": "a department's degrees and certificates: Physical Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1110",
+   "why": "a department's degrees and certificates: Plant and Soil Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1111",
+   "why": "a department's degrees and certificates: Social Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1112",
+   "why": "a department's degrees and certificates: Speech Aide",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1113",
+   "why": "a department's degrees and certificates: Child Development",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1114",
+   "why": "a department's degrees and certificates: Business Administration: Entrepreneur",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1115",
+   "why": "a department's degrees and certificates: Biological Science",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1116",
+   "why": "a department's degrees and certificates: Art: Two Dimensional",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1117",
+   "why": "a department's degrees and certificates: American Sign Language",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1118",
+   "why": "a department's degrees and certificates: Agriculture Business, Option A",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1119",
+   "why": "a department's degrees and certificates: Accounting",
+   "capture_view": true
+  }
+ ]
+}
