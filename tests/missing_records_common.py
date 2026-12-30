@@ -110,12 +110,13 @@ SPOILS = {   # what a copy loses or gains
 }
 
 
-def run(round_, batch, pages, readers, size):
-    """Every guard on one round's records; the exit code of the test that calls it."""
-    printed, D = read(pages)["programs"], read(round_)
+def run(round_, batch, pages, readers, size, part="programs"):
+    """Every guard on the records that one batch filed for a round; the exit code of the test that calls it. A record that waited because the loader's
+    own rule left it out was filed later, by HELD_3, a batch of more than one round: its lines are the fixture's other part, aside."""
+    printed, D = read(pages)[part], read(round_)
     verdict, reads = {r["cn"]: r for r in D["programs"]}, {x["run"] for x in D["reads"]}
     ours = {r["control_number"]: read(os.path.join("kb", "program_requirements_college", slug, "records", "%s.json" % r["control_number"]))
-            for slug, col in read(HF.manifest_path(batch))["colleges"].items() for r in col["records"]}
+            for slug, col in read(HF.manifest_path(batch))["colleges"].items() for r in col["records"] if r["control_number"] in verdict}
     runs = lambda text: set(text.split(", "))
     pdfs = {(x["url"], x["sha256"]) for x in D["reads"]}
 

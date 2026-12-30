@@ -119,8 +119,8 @@ again, word for word.
 
 THE BATCH MISSING_18 (S880, the same ask at five more colleges, ten programs each). It holds the programs of MiraCosta, Feather
 River and College of the Sequoias that had no record and that their 2026-27 catalogs print. The catalogs of East Los Angeles and
-Crafton Hills print none of their ten. Two programs that MiraCosta's catalog prints stand beside the batch, since the loader leaves
-them out. All 50 carry their verdict in kb/reference/programs/catalog_check_round_s880t_2026-12-30.json, and
+Crafton Hills print none of their ten. Two programs that MiraCosta's catalog prints stand beside the batch, since the loader left
+them out then (HELD_3 below). All 50 carry their verdict in kb/reference/programs/catalog_check_round_s880t_2026-12-30.json, and
 tests/missing_records_s880t_test.py reads the records again, word for word.
 THE BATCH MISSING_19 (S880, the same ask at five more colleges). It holds the programs of Cosumnes River, Long Beach City, Mission,
 Norco and San Diego Miramar (9 each) that had no record and that their 2026-27 catalogs print; Long Beach City's 11314 holds the
@@ -132,6 +132,14 @@ Lassen (8 each) and Bakersfield (7) that had no record and that their 2026-27 ca
 its 7. Of the 48, 47 carry their verdict in kb/reference/programs/catalog_check_round_s880v_2026-12-30.json, and Coastline's 11459
 in the wrong-page round's file (wrong_page_round_s880b_2026-12-30.json). tests/missing_records_s880v_test.py reads the records
 again, word for word.
+
+THE BATCH HELD_3 (S880, 2026-12-30). Three programs of these rounds were printed and read, and the loader's own rules left them out. Two
+records waited in held_for_person/ and are filed here: Hartnell's Respiratory Care Practitioner (31590, round s880p), whose tab has the
+bachelor's degree's name, and MiraCosta's Child Development Teacher degree (15183, round s880t), whose page prints nine programs. The
+loader lets both in now (namesakes_have_their_own in kb/_program_requirements_college.py, own_section in kb/_program_confidence_bar.py).
+The third is MiraCosta's certificate of that title (22006). An earlier read filed it with its courses, and a batch never takes the place
+of such a file, so it stays as it was filed and loads on a line of its own. The verdicts stand in the two rounds' files, and each round's
+own test reads its record again, word for word.
 
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest
@@ -234,6 +242,9 @@ MISSING_19 = "hand_filed_20261230_missing_19"
 # The ones of Chaffey's 10 missing programs, Coastline's, Lake Tahoe's and Lassen's 8 each, and Bakersfield's 7 whose current catalog
 # prints them; Berkeley City's prints none of its 7 (S880).
 MISSING_20 = "hand_filed_20261230_missing_20"
+# Hartnell's 31590 and MiraCosta's 15183: printed and read by two of these rounds, and left out by the loader's rules until those told a
+# program's own section or tab from another's (S880).
+HELD_3 = "hand_filed_20261230_held_3"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}
 # A manifest of the same shape that another script files and checks (kb/_program_requirements_staged_rounds.py).
