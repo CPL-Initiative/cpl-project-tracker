@@ -2,19 +2,18 @@
 //
 // Sam, Open Asks Sheet 65 card 2, 2026-10-11, in chat to S366: "Read from the table
 // (Recommended)". CPL Pathways reads a program's record from the table when a reader
-// opens it; the table's read policy decides who sees what (the public reads checked
-// records, a reviewer signed in with the magic link reads every record, an unchecked
-// one says so); the pilot file (cpl_pathways_roep_data.js) stays as the offline tier,
-// and no file is written per college.
+// opens it; the table's read policy decides who sees what (everyone reads every record
+// since Sheet 67, each with its confidence); the pilot file (cpl_pathways_roep_data.js)
+// stays as the offline tier, and no file is written per college.
 //
 // Guards the failure modes:
 //   (a) when the table answers, the colleges' Lists hold the table's programs, never the
 //       file's: before this change the public saw the file's unchecked pilot programs
 //       whatever the table allowed (fails on the old file);
 //   (b) a signed-out page reads with the anon key; a reviewer's fresh session reads
-//       with the reviewer's token, and an unchecked record reads Beta draft in its List;
+//       with the reviewer's token, and no List calls a record confirmed or a draft;
 //   (c) opening a program reads that one record, by college and control number, and
-//       renders it; the row's `checked` wins over the display build's copy;
+//       renders it with its confidence, never a person's confirm (Sam, 2026-12-30);
 //   (d) a failed record read shows the file's copy and says why, or, with no copy,
 //       says the read failed (never a blank or a zero);
 //   (e) a failed list read falls back to the file's programs and says so;
@@ -115,7 +114,7 @@ function tableStub(opts) {
 }
 // The new format (Sam, 2026-11-06: "Require college first"): a record is listed in its college's List and opened by
 // its title. recordTexts reads each college's catalog-record rows as the old selector's options read
-// ("<college> — <title>", and " (not yet confirmed)" for a Beta draft).
+// ("<college> — <title>"); a course map's row is no record.
 // The number a List chip shows ("CPL here (5,499)"), read from the chip's own words; null when no chip carries one.
 function chipN(root, label) {
   const hit = [...root.querySelectorAll("#cplpwl-filters button, #cplpwl-filters span")].map((n) => n.textContent)
@@ -128,8 +127,7 @@ function recordTexts(w, root, colleges) {
   (colleges || COLLEGES()).forEach((c) => {
     if (!DRIVE.chooseCollege(w, root, c)) return;
     DRIVE.titleButtons(root).forEach((b) => {
-      const rec = b.closest("tr").lastChild.textContent.trim();
-      if (rec === "Confirmed" || rec === "Beta draft") out.push(c + " — " + b.textContent + (rec === "Beta draft" ? " (not yet confirmed)" : ""));
+      if (!/Course map|Baccalaureate degree/.test(b.closest("tr").textContent)) out.push(c + " — " + b.textContent);
     });
   });
   return out;
@@ -156,17 +154,17 @@ function pickRecord(w, root, title) {
     const opts = recordTexts(w, root);
     check("(a) the Lists hold the table's programs", opts.length === 1 && /Norco College — Table Program One/.test(opts[0]), opts);
     check("(a) and none of the pilot file's", !opts.some((t) => t.indexOf(uncheckedFile.title) >= 0 || t.indexOf(checkedFile.title) >= 0), opts);
-    check("(a) a checked program carries no mark", !/not yet confirmed/.test(opts[0] || "x"), opts[0]);
+    check("(a) no program is said to be confirmed or a draft (Sam, 2026-12-30)", !/confirmed|Beta draft/i.test(root.textContent));
     const listCall = f.calls.find((c) => /program_requirement_records\?select=/.test(c.url) && !/college=eq/.test(c.url));
     check("(b) a signed-out page reads the list with the anon key", !!listCall && !listCall.reviewer, listCall && listCall.auth);
     // The light columns only: a path into display on an OFFSET page evaluates every skipped row, and the last pages ran
   // past anon's statement timeout (#3461 page finding 5). The counts come after, by key (k).
   check("(b) the list read asks for the light columns only, nothing out of display", !!listCall && (function (sel) {
-    return sel === "college,control_number,program_title,award,checked" && !/(^|,)(record|display|counts)/.test(sel);
+    return sel === "college,control_number,program_title,award" && !/(^|,)(record|display|counts)/.test(sel);
   })(listCall.url.split("select=")[1].split("&")[0]), listCall && listCall.url);
   }
 
-  // ── (b) a reviewer: every record, the unchecked one marked ──
+  // ── (b) a reviewer: every record ──
   {
     const session = { current: { email: "reviewer@example.org", access_token: "user-token" } };
     const f = tableStub({ anonIndex: [T1], reviewerIndex: [T1, T2] });
@@ -177,7 +175,6 @@ function pickRecord(w, root, title) {
     const opts = recordTexts(w, root);
     check("(b) a reviewer reads with the session's token", f.calls.some((c) => c.reviewer && /program_requirement_records/.test(c.url)));
     check("(b) a reviewer sees every record", opts.length === 2, opts);
-    check("(b) an unchecked record says so", opts.some((t) => /Table Program Two/.test(t) && /\(not yet confirmed\)$/.test(t)), opts);
   }
 
   // ── (c) opening a program reads that one record ──
@@ -201,8 +198,8 @@ function pickRecord(w, root, title) {
     check("(c) it asks for the record and its display", rec.length === 1 && /record/.test(rec[0].url) && /display/.test(rec[0].url));
     const card = onScreen(root);
     check("(c) the record renders", card.title === "Table Program Two" && card.cards > 0, card);
-    check("(c) the row's checked wins over the build's copy (built checked, row unchecked)",
-      /Confidence \d+ of 100/.test(card.says) && !/Not yet confirmed|Checked record/.test(card.says), card.says);
+    check("(c) the page says the record's confidence, never a person's confirm (Sam, 2026-12-30)",
+      /Confidence \d+ of 100/.test(card.says) && !/confirmed|Checked record/i.test(card.says), card.says);
     // opening it again reads nothing
     const n = f.calls.length;
     pickRecord(w, root, "Table Program One");
@@ -213,8 +210,9 @@ function pickRecord(w, root, title) {
     pickRecord(w, root, "Table Program One");
     await settle();
     const card1 = onScreen(root);
-    check("(c) a checked row reads as checked though its build said not", card1.title === "Table Program One" && /Checked record/.test(card1.says), card1.says);
-    check("(c) the record checks name the registry's platform", /CourseLeaf reading procedure/.test((root.querySelector(".cplpy-review") || { textContent: "" }).textContent), root.querySelector(".cplpy-review") && root.querySelector(".cplpy-review").textContent.slice(0, 300));
+    check("(c) and a row marked checked says no more", card1.title === "Table Program One" && !/Checked record/.test(card1.says), card1.says);
+    [...root.querySelectorAll("button")].find((b) => b.textContent === "College").click();
+    check("(c) the catalog check names the registry's platform to a reviewer", /Read by the CourseLeaf procedure/.test((root.querySelector(".cplpy-review") || { textContent: "" }).textContent), root.querySelector(".cplpy-review") && root.querySelector(".cplpy-review").textContent.slice(0, 300));
   }
 
   // ── (d) a failed record read ──

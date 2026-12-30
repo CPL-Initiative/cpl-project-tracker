@@ -94,17 +94,24 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   check("(c) and Back from it is the stop", p.at() === at(NORCO, "50003") && names(p).length === 5, [p.at(), names(p)]);
   check("(a) none of it threw", !p.errors.length, p.errors);
 
-  // A record the list marks low says so on its own page, with its bar and what its checks found; the others keep the words.
+  // A record the list marks low says so on its own page. What its checks found is the college's to read (Sam, 2026-12-30:
+  // "I don't think we want the students viewing all the notes on what does and doesn't match up...but we do want the
+  // citrus folks to see it").
+  const STILL = "Confidence 75 of 100. Still being matched with the catalog.";
   const HAND = "This record was filed by hand from the college's catalog at a confidence of 75 of 100, so check it against the catalog.";
   const asLow = { hash: at(NORCO, "50001"), records: RECORDS, ladders: WAY, list: (l) => { l.low_under = 70; l.low_codes = ["hand_filed_low_confidence"]; l.flags = [HAND]; l.low = [[3, 75, [0]]]; return l; } };
   const low = (q) => q.root.querySelector(".cplpy-low"), source = (q) => txt(q.root.querySelector(".cplpy-source"));
   let q = await V.open(asLow);
-  check("⭐ (k) a program filed by hand under 80 shows its low bar and its flag on its own page (Sam, 2026-12-28)", low(q) && txt(low(q)) === "Confidence 75 of 100. " + HAND && low(q).nextElementSibling === q.root.querySelector(".cplpy-source"), low(q) && txt(low(q)));
+  check("⭐ (k) a program filed by hand under 80 shows a student its low bar and one short line, never the note (Sam, 2026-12-30)", low(q) && txt(low(q)) === STILL && txt(q.root).indexOf(HAND) < 0 && low(q).nextElementSibling === q.root.querySelector(".cplpy-source"), low(q) && txt(low(q)));
   check("(k) and its confidence is said once", !/Confidence/.test(source(q)) && /control number 50001\. Confirm your plan/.test(source(q)), source(q));
+  await click(q, word(q, "College"));
+  check("⭐ (k) the college's line leads to the catalog check", low(q) && txt(low(q)) === "Confidence 75 of 100. Catalog check.", low(q) && txt(low(q)));
+  low(q).querySelector("button").click();
+  check("(k) with the keyboard on its heading", q.w.document.activeElement === q.root.querySelector(".cplpy-review h3"));
   q = await V.open(Object.assign({}, asLow, { hash: at(NORCO, "50003") }));
   check("⭐ (k) one the list does not mark has no such line, and its source says its bar", !low(q) && /Confidence 88 of 100\./.test(source(q)), [low(q) && txt(low(q)), source(q)]);
   q = await V.open(Object.assign({ hold: true }, asLow)); await q.land();
-  check("⭐ (k) a page opened before the list came says it once the list is in", low(q) && txt(low(q)) === "Confidence 75 of 100. " + HAND, [low(q) && txt(low(q)), source(q)]);
+  check("⭐ (k) a page opened before the list came says it once the list is in", low(q) && txt(low(q)) === STILL, [low(q) && txt(low(q)), source(q)]);
   p.w.close();
 
   // A certificate's stop and its degree's say how many of its courses count there, in the words of the fold below.
@@ -175,11 +182,14 @@ const click = async (p, n) => { n.dispatchEvent(new p.w.Event("click", { bubbles
   await click(p, word(p, "College"));
   check("⭐ (a) and the next address says nothing of terms", p.at() === at(NORCO, "50001", ""), p.at());
   p.w.close();
-  // The record's checks are the reviewers', below the public part; a visitor, student or college, never sees them.
+  // The catalog check is the college's, below the page's own part, signed in or not; a student never sees it, not even a
+  // signed-in reviewer in the student's view (Sam, 2026-12-30).
   for (const reviewer of [false, true]) for (const who of ["/public", ""]) {
     p = await V.open({ hash: at(NORCO, "50001", who), records: RECORDS, ladders: WAY, reviewer });
-    check("⭐ (a) " + (reviewer ? "a signed-in reviewer finds the record checks last" : "a visitor sees no record check") + ", " + (who ? "student" : "college"), reviewer
-      ? p.root.querySelector(".cplpy-review") && p.root.querySelector(".cplpy-review").previousElementSibling === p.root.querySelector(".cplpy-sheet") : !p.root.querySelector(".cplpy-review, .cplpw-rchecks") && !/Record checks/i.test(txt(p.root)), txt(p.root.querySelector(".cplpy")).slice(-300));
+    const rv = p.root.querySelector(".cplpy-review");
+    check("⭐ (a) the catalog check: " + (who ? "none for a student" : "last on the page for a college") + (reviewer ? ", signed in" : ", signed out"), who
+      ? !rv && !p.root.querySelector(".cplpw-rmeasures, .cplpw-rgaps") && !/Catalog check|Record checks/i.test(txt(p.root)) : rv && rv.previousElementSibling === p.root.querySelector(".cplpy-sheet") && txt(rv.querySelector("h3")) === "Catalog check", txt(p.root.querySelector(".cplpy")).slice(-300));
+    if (rv) check("(a) who read it, and when, is said to a signed-in reviewer alone" + (reviewer ? ", signed in" : ", signed out"), /Display build/.test(txt(rv)) === reviewer, txt(rv).slice(-200));
     p.w.close();
   }
 
