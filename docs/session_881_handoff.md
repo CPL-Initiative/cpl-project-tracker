@@ -138,6 +138,15 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 831 (Dec 30, 14:52Z): THE CLOSING CHECKPOINT IS WRITTEN, ITS BLANKS WAIT FOR FOUR REPORTS
+
+- **Sam is told** that the session closes and why, and that a word keeps it going. The check-in of 14:54Z is dropped.
+- **Checkpoint 21** (branch `claude/checkpoint-21-s880`, worktree `ladders`, from `main` at `68b69f234b`): `$S/cp21.py` with `$S/cp21_handoff.py` (the closing handoff's text) and `$S/cp21_args.json` (blanks `@@`: order, flight, smoke, letgo, next_text). Tried once, all asserts hold: handoff 23 KB, four lanes under 20,000. Before the real run: `git checkout -- . && git clean` is NOT needed; start again with `git checkout -q -B claude/checkpoint-21-s880 origin/main` and `git checkout -- .`, remove the new note by `mv` into the scratchpad, run `kb/_docs_audit.py`, then `cp21.py`. Then the harvest row, the stamp (`--next-run 2026-12-31T06:12:00Z`, headline 20282 16137 118 as the recount of 13:46Z has it), `_build_spend_daily.py --sessions-only`, the docs index, the 58 test files, `ship_cp20.sh` as the pattern.
+- **The harvest row, read live 14:49Z:** colleges 118, catalog_links 118, cms_links 118, ppm_links 105, active_programs 20282, roep_programs 19082, coci_compared 19082, plo_read 19082, careers_read 18117, program_courses 88735, slo_courses 71908. Live headline 14:48Z: 16,143 pass (the recount: 16,137).
+- **For Sky 881 on this branch:** `docs/session_881_files/` gets the briefs of rounds 22 to 24 and outcomes 6, the lists and the small tools (`$S/closepack`), with the model's name taken out of the briefs.
+- **Sierra's quick test after the 14:39Z deploy: all modes right** (log `$S/smoke_1439.log`).
+- **After the PR:** `cpl_memory` rows, the vault note with its merge, the end line on #3358, subscriptions of #5837, #5868, #5869, #5870 dropped, Ready jobs stopped (`b17j4iz5g`, `bj3clib5b`), the mock's page watch dropped, the opening line for Sam.
+
 ## NEWEST STATE, 830 (Dec 30, 14:46Z): THE SESSION CLOSES, IN ORDER
 
 - **The grounding test failed in the stretch after the 86th compact (13:58Z to 14:44Z): two of my own fixes needed a second fix.** Sierra's nursing assistant answer (#5866, then #5867) and the common course number's card (#5861, then #5870). Both were found by my own checks and hurt nothing, but Rule 9a says two misses in one stretch: close. So checkpoint 21 is the closing one, unless Sam says to keep going.

@@ -1,0 +1,10 @@
+tests/catalog_check_round_s880_test.py
+tests/catalog_check_round_test.py
+tests/missing_records_s880v_test.py
+tests/missing_records_s880p_test.py
+tests/missing_records_s880t_test.py
+tests/program_requirements_hand_filed_s811_test.py
+tests/no_hard_gates_guard_test.py
+tests/program_requirements_named_gaps_s703_test.py
+tests/program_requirements_lever_pins_s721_test.py
+tests/wrong_page_round_s880b_test.py

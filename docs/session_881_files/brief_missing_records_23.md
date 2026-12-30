@@ -8,7 +8,7 @@ catalog prints gets a record.** One college at a time, in this order: Coalinga C
 Two larger pushes in all, so nothing is lost if you stop.
 
 ## Where to work
-- Worktree `/tmp/claude-0/s/191517059510/scratchpad/ladders` (yours alone; clean). Start with
+- Worktree `/tmp/claude-0/s/191517059510/scratchpad/elumen2` (yours alone; clean). Start with
   `git fetch origin main && git checkout -B claude/missing-records-23-s880 origin/main`. Stay in it. Scratch files go in
   `/tmp/claude-0/s/191517059510/scratchpad/missing23/`. Never write in any other worktree; other helpers are at work.
 - Read first: `docs/plans/missing_pieces_run_plan.md` (step 3), #5768's text and its files (`gh api
@@ -74,8 +74,8 @@ scripts/check_generated.sh` once (it takes some minutes; run it in the backgroun
 - American spelling, plain active words, no person's name beyond Sam's, no model name in any file, commit or pull request, a record's own `model` field
   included (write *none (deterministic parse of ...)*, as #5722 does).
 - Commit trailer:
-  `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`
-  `Claude-Session: https://claude.ai/code/session_01Rvwe2UaMAdgvtiW7Xsxb43`
+  the trailer lines your own system reminder gives
+  (with your session link)
   Pull request footer: `🤖 Generated with [Claude Code](https://claude.com/claude-code)` and that session link.
 
 ## The report (at most 250 words)
