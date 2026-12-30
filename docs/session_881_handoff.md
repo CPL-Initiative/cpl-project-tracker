@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 729 (Dec 30, 07:07Z)
+
+- **Round 17 (#5843) is ready,** head `351330ab820e55ca1bf2efa1d234e9c60bedd4d9`, its helper has reported and is done. Two background jobs: `$S/ready2.sh 5843 …` posts the Ready line when its newest `test` is green (stop it once COBIx has answered); `$S/door/after17.sh` waits for the merge **and** for the end of the wrong-page updates, then runs the five loads (Copper Mountain 3, Grossmont 6, Mendocino 10, Solano 8, Yuba 10) and one display step. **Push nothing to that branch; merge nothing of mine that builds the page file before it.**
+- **From round 17, for a person:** ten close matches (24229; 08772, 08774, 08786, 14778, 21403; 03442, 38656, 38659; 17947); Yuba 40743 holds no course, its pattern is a picture (tracked row); 41829 follows the older-transfer-degree rule, where earlier rounds filed Skyline 31587, College of the Canyons 30837 and 31356, Pierce 35979 and Imperial Valley 31442 as close matches. **To mend:** Grossmont's older 21389, 21390 and 43515 each add three areas (105 units against 29): next round. **Outcomes printed for records that hold none:** Copper Mountain 14751, 43854; Mendocino 10593, 03457; Yuba 07031, 07007 (none printed: Grossmont 05030, 21407; Solano 42041, 06541).
+- **The wrong-page updates:** 17 of 32 done at 07:04Z, no failure; the job waits in minutes 08 to 20.
+- The recount measured twice: 1,222 course-list reads in two runs, 14.9 s, and four whole-table counts, 2.2 s: 8 to 10 s a run (34 s before). Told to Sam.
+
 ## NEWEST STATE, 728 (Dec 30, 06:45Z)
 
 - **#5835 merged 06:44:12Z;** job `bb2d0svlc` runs its 32 rereads, the one load and one display step (about 40 minutes; nothing in minutes 08 to 20). **A recount started by itself with that merge** (run 52697055854, 06:44:15Z), so it counts while the rereads change rows: dispatch one more `harvest-gap-census.yml` after the display step and take the figures from that one.
