@@ -35,8 +35,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       Yuba (10 each); the words of its records: tests/missing_records_s880s_test.py
   kb/reference/programs/catalog_check_round_s880t_2026-12-30.json   MiraCosta, Feather River, East Los Angeles, Crafton Hills and
       College of the Sequoias (10 each); the words of its records: tests/missing_records_s880t_test.py
-  kb/reference/programs/catalog_check_round_s880v_2026-12-30.json   Chaffey (10), Coastline, Lake Tahoe and Lassen (8 each),
-      Bakersfield and Berkeley City (7 each); the words of its records: tests/missing_records_s880v_test.py
+  kb/reference/programs/catalog_check_round_s880v_2026-12-30.json   Chaffey (10), Lake Tahoe and Lassen (8 each),
+      Coastline, Bakersfield and Berkeley City (7 each); the words of its records: tests/missing_records_s880v_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -367,9 +367,9 @@ PINS = {
         "answers": {"a": 17, "c": 33}, "freed": [], "own_gap": [("miracosta", "15183"), ("miracosta", "22006")], "renames": ["17363"],
         "batch": HF.MISSING_18, "records": 15, "public": 11, "replaced": [("miracosta", "36144"), ("miracosta", "36171")]},
     "catalog_check_round_s880v_2026-12-30.json": {
-        "colleges": {"Chaffey College": 10, "Coastline Community College": 8, "Lake Tahoe Community College": 8, "Lassen College": 8,
+        "colleges": {"Chaffey College": 10, "Coastline Community College": 7, "Lake Tahoe Community College": 8, "Lassen College": 8,
                      "Bakersfield College": 7, "Berkeley City College": 7},
-        "answers": {"a": 16, "b": 3, "c": 29}, "freed": ["09247"], "own_gap": [("coastline_community", "11459"), ("berkeley_city", "19976")],
+        "answers": {"a": 16, "b": 2, "c": 29}, "freed": ["09247"], "own_gap": [("berkeley_city", "19976")],
         "retired_c": ["40529", "40530", "40531"], "renames": [], "batch": HF.MISSING_20, "records": 16, "public": 10, "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")

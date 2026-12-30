@@ -125,8 +125,9 @@ tests/missing_records_s880t_test.py reads the records again, word for word.
 
 THE BATCH MISSING_20 (S880, the same ask at six more colleges). It holds the programs of Chaffey (10), Coastline, Lake Tahoe and
 Lassen (8 each) and Bakersfield (7) that had no record and that their 2026-27 catalogs print. Berkeley City's catalog prints none of
-its 7. All 48 carry their verdict in kb/reference/programs/catalog_check_round_s880v_2026-12-30.json, and
-tests/missing_records_s880v_test.py reads the records again, word for word.
+its 7. Of the 48, 47 carry their verdict in kb/reference/programs/catalog_check_round_s880v_2026-12-30.json, and Coastline's 11459
+in the wrong-page round's file (wrong_page_round_s880b_2026-12-30.json). tests/missing_records_s880v_test.py reads the records
+again, word for word.
 
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest

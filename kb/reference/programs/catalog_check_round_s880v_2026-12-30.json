@@ -2,7 +2,7 @@
  "round": "catalog-check-s880v-2026-12-30",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Chaffey College (10), Coastline Community College (8), Lake Tahoe Community College (8), Lassen College (8), Bakersfield College (7) and Berkeley City College (7) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Chaffey College (10), Coastline Community College (7), Lake Tahoe Community College (8), Lassen College (8), Bakersfield College (7) and Berkeley City College (7) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog. One more stood on that list, Coastline Community College's 11459, and is not repeated here: wrong_page_round_s880b_2026-12-30.json, which emptied its record after the list was read, already answers for it.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it).",
@@ -29,7 +29,7 @@
   },
   "Coastline Community College": {
    "slug": "coastline_community",
-   "programs": 8,
+   "programs": 7,
    "catalog": "https://catalog.cccd.edu/coastline/programs/",
    "index_read": "the 2026-2027 catalog's A to Z list of 176 degrees and certificates, the department and area pages these programs would stand on, the Cal-GETC pattern, and the addendum page, which prints no date"
   },
@@ -187,22 +187,22 @@
   }
  ],
  "totals": {
-  "programs": 48,
+  "programs": 47,
   "answers": {
    "a": 16,
-   "b": 3,
+   "b": 2,
    "c": 29
   },
   "verdicts": {
    "CLOSE": 4,
    "EXACT": 12,
-   "NOT LISTED": 26,
+   "NOT LISTED": 25,
    "RETIRED": 6
   },
   "letters": {
    "D": 24,
    "R": 4,
-   "none": 20
+   "none": 19
   },
   "records_filed": 16,
   "held_by_ruling": 0,
@@ -228,21 +228,21 @@
     "found_page_empty": 0
    },
    "Coastline Community College": {
-    "programs": 8,
+    "programs": 7,
     "answers": {
      "a": 2,
-     "b": 2,
+     "b": 1,
      "c": 4
     },
     "verdicts": {
      "CLOSE": 1,
      "EXACT": 1,
-     "NOT LISTED": 6
+     "NOT LISTED": 5
     },
     "letters": {
      "D": 5,
      "R": 1,
-     "none": 2
+     "none": 1
     },
     "records_filed": 2,
     "held_by_ruling": 0,
@@ -740,52 +740,6 @@
     "file": "kb/program_requirements_college/chaffey/records/46302.json",
     "confidence": 90
    }
-  },
-  {
-   "college": "Coastline Community College",
-   "slug": "coastline_community",
-   "cn": "11459",
-   "title": "Entrepreneurship & Small Business Management",
-   "award": "A.A. Degree",
-   "answer": "b",
-   "verdict": "NOT LISTED",
-   "recommendation": null,
-   "flag": null,
-   "confidence": 90,
-   "catalog_year": "2026-2027",
-   "pages": [
-    {
-     "url": "https://catalog.cccd.edu/coastline/programs/",
-     "status": 200,
-     "sha256": "29df9b15cefb6524"
-    },
-    {
-     "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/",
-     "status": 200,
-     "sha256": "9976e3711653302b"
-    }
-   ],
-   "url": "https://catalog.cccd.edu/coastline/programs/",
-   "evidence": "The catalog's A to Z list of 176 degrees and certificates has no 'Entrepreneurship & Small Business Management' as an A.A. degree. It names the program once, 'Entrepreneurship and Small Business Management, Certificate of Achievement', which is 20352, holds its own record and prints 5 of the 12 courses the state lists for this one. The college's own gap file already counts this degree (counted_by), so it takes no letter here.",
-   "state_courses": {
-    "listed": 12,
-    "active": 5
-   },
-   "read_on": "2026-12-30",
-   "reader": "missing-records worker (S880)",
-   "run": "52701726448",
-   "counted_by": {
-    "file": "kb/program_requirements_college/coastline_community/named_gaps_s739.json",
-    "reason": "credit_not_in_catalog"
-   },
-   "printed_under": [
-    {
-     "cn": "20352",
-     "title": "Entrepreneurship and Small Business Management",
-     "award": "Certificate of Achievement",
-     "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/entrepreneurship-small-business-management-certificate-achievement/"
-    }
-   ]
   },
   {
    "college": "Coastline Community College",
