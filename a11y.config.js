@@ -328,7 +328,7 @@ async function seedOldFront(page) {
    the foot of this file; the cobi-front targets measure what stands in their place. */
 const FRONT_HIDES = ["script", "style", ".cobi-orgswitch", ".cfr-panel .cfr-site", ".cfr-dock", ".cfr-menu", ".cfr-menu *", ".cfr-bar > .cfr-w", ".cfr-shelf", ".cfr-shelf *", ".cfr-lg", ".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"];
 /* What the front must do for a keyboard, then the first moments of a visit (tests/cobi_front_still.js), then the words over
-   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: twenty states, each opened and
+   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: twenty-four states, each opened and
    measured from its own pixels. */
 async function cobiFrontChecks(page) {
   const out = [], say = (name, ok, detail) => out.push({ name, ok, detail: JSON.stringify(detail) });
@@ -388,23 +388,40 @@ async function cobiFrontChecks(page) {
   say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
   return out.concat(await cobiFrontNames(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
 }
-/* Every college's name where it stands, on the mountains and under the bars: all of them there, none on the rock, on its
-   neighbor, on the words above or out of the band, and the page itself never wider than the window. */
+/* Every college's name where it stands, on the mountains and under the bars: all of them there, ten pixels or a phone's
+   eleven, none on the rock, on its neighbor, on the words above or out of the band, and the page itself never wider than the
+   window. The bars stand on one line, inside the band and under those words. Then the plain mountains: no peak and no larger
+   name on the words above it. */
 async function cobiFrontNames(page) {
   const out = [];
-  for (const [width, height] of [[1440, 900], [1280, 600], [1024, 800], [390, 844]]) for (const k of ["mountains", "bars"]) {
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1280, 600], [1024, 800], [390, 844], [320, 700]]) for (const k of ["mountains", "bars"]) {
     await page.setViewportSize({ width, height });
     await page.waitForTimeout(200);
     await frontLook(page, "names");
     await frontLook(page, k);
     const s = await page.evaluate(() => {
       const range = document.querySelector(".cfr-range"), svg = range.querySelector("svg"), into = svg.getScreenCTM().inverse(), rock = [...range.querySelectorAll('.cfr-ridge>path[fill*="cfr-m"],.cfr-ridge>rect')], box = range.getBoundingClientRect();
-      const names = [...range.querySelectorAll(".cfr-name")].map((n) => ({ says: n.textContent, r: n.getBoundingClientRect() })).sort((a, b) => a.r.left - b.r.left), words = [...document.querySelectorAll(".cfr-fig,.cfr-yr .cfr-w,.cfr-how .cfr-w,.cfr-measure")].map((n) => n.getBoundingClientRect());
+      const names = [...range.querySelectorAll(".cfr-name")].map((n) => ({ says: n.textContent, r: n.getBoundingClientRect() })).sort((a, b) => a.r.left - b.r.left), words = [...document.querySelectorAll(".cfr-fig,.cfr-per,.cfr-yr .cfr-w,.cfr-how .cfr-w")].map((n) => n.getBoundingClientRect());
+      const bars = document.documentElement.dataset.cfrLook.includes("bars") ? rock.map((n) => n.getBoundingClientRect()).filter((r) => r.height > 0) : [], whole = svg.getBoundingClientRect(), lowest = Math.max(...words.map((w) => w.bottom));
       const meet = (a, b) => a.left < b.right - 0.1 && b.left < a.right - 0.1 && a.top < b.bottom && b.top < a.bottom, says = (f) => names.filter(f).map((n) => n.says).slice(0, 5);
       const onRock = (r) => [r.top + 1, (r.top + r.bottom) / 2, r.bottom - 1].some((y) => [r.left + 1, (r.left + r.right) / 2, r.right - 1].some((x) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const q = p.matrixTransform(into); return rock.some((f) => f.isPointInFill(q)); }));
-      return { names: new Set(names.map((n) => n.says)).size, rock: says((n) => onRock(n.r)), neighbor: says((n, i) => i && meet(n.r, names[i - 1].r)), words: says((n) => words.some((w) => meet(n.r, w))), out: says((n) => n.r.top < box.top || n.r.bottom > box.bottom), sideways: document.documentElement.scrollWidth - innerWidth };
+      return { names: new Set(names.map((n) => n.says)).size, letters: [...new Set([...range.querySelectorAll(".cfr-name")].map((n) => getComputedStyle(n).fontSize))].join(), bars: bars.length, feet: new Set(bars.map((r) => r.bottom.toFixed(1))).size, strays: bars.filter((r) => r.left < whole.left || r.right > whole.right || r.top < lowest || r.bottom > box.bottom).length, rock: says((n) => onRock(n.r)), neighbor: says((n, i) => i && meet(n.r, names[i - 1].r)), words: says((n) => words.some((w) => meet(n.r, w))), out: says((n) => n.r.top < box.top || n.r.bottom > box.bottom), sideways: document.documentElement.scrollWidth - innerWidth };
     });
-    out.push({ name: `every college's name stands clear, on the ${k} at ${width} by ${height}`, ok: s.names === 115 && !s.rock.length && !s.neighbor.length && !s.words.length && !s.out.length && s.sideways <= 0, detail: JSON.stringify(s) });
+    out.push({ name: `every college's name stands clear, on the ${k} at ${width} by ${height}`, ok: s.names === 115 && s.letters === (width > 900 ? "10px" : "11px") && (k === "bars" ? s.bars > 200 && s.feet === 1 : !s.bars) && !s.strays && !s.rock.length && !s.neighbor.length && !s.words.length && !s.out.length && s.sideways <= 0, detail: JSON.stringify(s) });
+  }
+  await frontLook(page, "mountains");
+  await page.evaluate(() => { const b = document.querySelector('[data-cfr-how="names"]'); if (b.getAttribute("aria-pressed") === "true") b.click(); });
+  await page.waitForTimeout(1000);
+  for (const [width, height] of [[1440, 900], [1280, 600], [390, 844], [320, 700]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(400);
+    const s = await page.evaluate(() => {
+      const g = document.createRange(), words = [...document.querySelectorAll(".cfr-to,.cfr-per,.cfr-yr .cfr-w,.cfr-how .cfr-w")].map((n) => { g.selectNodeContents(n); return { says: n.textContent.trim(), r: g.getBoundingClientRect() }; }), hit = [];
+      const things = [...document.querySelectorAll(".cfr-tag")].map((n) => [n.textContent, n.getBoundingClientRect()]).concat([...document.querySelectorAll('.cfr-ridge>path[fill*="cfr-m"]')].map((n) => { const b = n.getBoundingClientRect(), x = (b.left + b.right) / 2; return ["a peak", { left: x - 4, right: x + 4, top: b.top }]; }));
+      things.forEach(([says, b]) => words.forEach((w) => { if (b.left < w.r.right && b.right > w.r.left && b.top < w.r.bottom) hit.push(says + " on " + w.says); }));
+      return { names: document.querySelectorAll(".cfr-tag").length, averages: words.filter((w) => /per student$/.test(w.says) && w.r.width > 40).length, hit: hit.slice(0, 5) };
+    });
+    out.push({ name: `no mountain or its name stands on the words above it, at ${width} by ${height}, and both averages show`, ok: s.names > 0 && s.averages === 2 && !s.hit.length, detail: JSON.stringify(s) });
   }
   return out;
 }

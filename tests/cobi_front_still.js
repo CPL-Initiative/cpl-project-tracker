@@ -3,13 +3,16 @@
 // On a slow line the page arrives before its scripts do. Until the front can be drawn, the sky, the logo and the three
 // figures stand still. This holds the page's last script back, measures what stands there, lets the script come and
 // measures again: nothing a reader has already seen may move or change. Until then CPL Analytics stays unseen, because
-// Today is drawn above it. Five states: Today wide, on a tablet and on a phone, and an open view wide and on a phone.
+// Today is drawn above it. Six states: Today wide, on a tablet, on a phone and on a small one, where the line under a
+// figure takes two, and an open view wide and on a phone. That line, with the goal and the average for each student, waits
+// unseen until the figures are in.
 //
 // It needs a browser, so `npm test` does not run it (tests/run.js runs *.test.js). `npm run a11y -- cobi-front` does.
 const STATES = [
   { name: "Today", at: [1440, 900], figures: 3 },
   { name: "Today, tablet", at: [1024, 800], figures: 3 },
   { name: "Today, phone", at: [390, 844], figures: 3 },
+  { name: "Today, small phone", at: [320, 700], figures: 3 },
   { name: "a view", at: [1440, 900], hash: "#cpl-news", figures: 0 },
   { name: "a view, phone", at: [390, 844], hash: "#cpl-news", figures: 0 }
 ];
@@ -26,7 +29,7 @@ function places() {
     g.selectNodeContents(name); put("name " + (i + 1), g.getBoundingClientRect(), letters(name));
     put("mark " + (i + 1), f.querySelector(".cfr-say svg").getBoundingClientRect());
   });
-  return { all, still: document.querySelectorAll(".cfr-still").length, analytics: getComputedStyle(document.querySelector("#cplAnalyticsWrapper")).visibility };
+  return { all, still: document.querySelectorAll(".cfr-still").length, under: Array.from(document.querySelectorAll(".cfr-under")).filter((n) => n.offsetHeight && getComputedStyle(n).visibility === "visible").length, analytics: getComputedStyle(document.querySelector("#cplAnalyticsWrapper")).visibility };
 }
 
 /* page: a Playwright page already at the front (index.html). It is left at the last state. */
@@ -52,6 +55,7 @@ module.exports = async function (page) {
     const names = Object.keys(early.all), moved = names.filter((k) => early.all[k] !== late.all[k]).map((k) => k + ": " + early.all[k] + " -> " + late.all[k]);
     if (names.length !== 4 + 3 * s.figures) moved.push("only " + names.join(", ") + " stood");
     if (early.still !== 1 || late.still) moved.push("the still: " + early.still + ", then " + late.still);
+    if (early.under || late.under !== s.figures) moved.push("the lines under the figures that show: " + early.under + ", then " + late.under);
     if (early.analytics !== "hidden" || late.analytics !== "visible") moved.push("CPL Analytics: " + early.analytics + ", then " + late.analytics);
     say(!moved.length, moved.length ? moved.join("; ") : names.length + " parts stayed in place");
   }
