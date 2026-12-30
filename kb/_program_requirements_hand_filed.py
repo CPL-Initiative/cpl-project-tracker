@@ -107,6 +107,11 @@ THE BATCH MISSING_14 (S880, the same ask at four more colleges). It holds the pr
 kb/reference/programs/catalog_check_round_s880p_2026-12-29.json, and tests/missing_records_s880p_test.py reads the records
 again, word for word.
 
+THE BATCH MISSING_17 (S880, the same ask at five more colleges). It holds the programs of Copper Mountain, Grossmont and Mendocino
+(11 each), and of Solano and Yuba (10 each), that had no record and that their 2026-27 catalogs print. All 53 carry their verdict in
+kb/reference/programs/catalog_check_round_s880s_2026-12-30.json, and tests/missing_records_s880s_test.py reads the records
+again, word for word.
+
 THE LIST OF BATCHES IS THE MANIFESTS (COBIx, #5700). BATCHES is read from hand_filed_*.json beside the college folders:
 a batch's own manifest says its hand run and its handoff, and this file repeats neither. A new batch has no manifest
 yet, so its staged folder says both, in DIR/batch.json: {"extracted_run": "20261229", "handoff": {...}}. Where that
@@ -193,6 +198,9 @@ MISSING_13 = "hand_filed_20261229_missing_13"
 MISSING_15 = "hand_filed_20261229_missing_15"
 # The ones of Cerro Coso's 18 missing programs, Santa Ana's and Laney's 17 each, and Hartnell's 16, whose current catalog prints them (S880).
 MISSING_14 = "hand_filed_20261229_missing_14"
+# The ones of Copper Mountain's, Grossmont's and Mendocino's 11 missing programs each, and Solano's and Yuba's 10 each, whose current
+# catalog prints them (S880).
+MISSING_17 = "hand_filed_20261230_missing_17"
 # The list that came beside a handoff's staged folders, one row a program of the ask: a CSV in the staged folder.
 SUMMARIES = {MATCHES: "staged_matches_20261215.csv"}
 # A manifest of the same shape that another script files and checks (kb/_program_requirements_staged_rounds.py).

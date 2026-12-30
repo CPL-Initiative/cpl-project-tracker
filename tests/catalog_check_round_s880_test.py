@@ -29,6 +29,8 @@ has one verdict from its college's 2026-27 catalog, and each one the catalog pri
       Valley (15 each); the words of its records: tests/missing_records_s880q_test.py
   kb/reference/programs/catalog_check_round_s880p_2026-12-29.json   Cerro Coso (18), Santa Ana and Laney (17 each), and Hartnell
       (16); the words of its records: tests/missing_records_s880p_test.py
+  kb/reference/programs/catalog_check_round_s880s_2026-12-30.json   Copper Mountain, Grossmont and Mendocino (11 each), Solano and
+      Yuba (10 each); the words of its records: tests/missing_records_s880s_test.py
 Their one list is MISSING_RECORDS_ROUNDS (kb/_program_confidence_bar.py).
 
 WHAT GOES RED HERE.
@@ -128,6 +130,11 @@ SOURCE = {   # what a verdict at each college rests on, in the words its evidenc
     "santa_ana": re.compile(r"lists of its \d+ programs"),
     "laney": re.compile(r"lists of its \d+ programs"),
     "hartnell": re.compile(r"list of its \d+ programs"),
+    "copper_mountain": re.compile(r"PDF pp?\.\d"),
+    "grossmont": re.compile(r"list of \d+ programs"),
+    "mendocino": re.compile(r"PDF pp?\.\d"),
+    "solano_community": re.compile(r"PDF pp?\.\d"),
+    "yuba": re.compile(r"PDF pp?\.\d"),
 }
 HTTP_ONLY = {"el_camino": "http://catalog.elcamino.edu/"}      # a catalog the reader reaches at an http address (its read plans' http_hosts say why)
 OWN = G.college_named_gaps()   # {(college, control number): reason} from each college's own gap file
@@ -322,6 +329,12 @@ PINS = {
         "colleges": {"Cerro Coso Community College": 18, "Santa Ana College": 17, "Laney College": 17, "Hartnell College": 16},
         "answers": {"a": 23, "b": 2, "c": 43}, "freed": [], "own_gap": [], "renames": [], "batch": HF.MISSING_14, "records": 22,
         "public": 18, "replaced": []},
+    "catalog_check_round_s880s_2026-12-30.json": {
+        "colleges": {"Copper Mountain College": 11, "Grossmont College": 11, "Mendocino College": 11, "Solano Community College": 10,
+                     "Yuba College": 10},
+        "answers": {"a": 37, "b": 7, "c": 9}, "freed": ["08772", "08774", "08786", "14778", "21403", "10592", "18535"],
+        "own_gap": [("copper_mountain", "33162")], "renames": ["12336", "21391"], "batch": HF.MISSING_17, "records": 37, "public": 26,
+        "replaced": []},
 }
 FOLDER = os.path.join("kb", "reference", "programs")
 on_disk = sorted(os.path.basename(p) for p in glob.glob(os.path.join(FOLDER, "catalog_check_round_*.json")))

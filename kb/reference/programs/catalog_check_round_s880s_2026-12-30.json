@@ -13,8 +13,8 @@
   "A": "Likely discontinued: the college itself removed, archived, deleted or suspended the program, or its 2025-26 catalog printed it and this catalog prints no requirements for it (likely_discontinued); set aside.",
   "D": "Not in catalog: active in COCI, printed nowhere as a program (coci_only_not_in_catalog), or printed under another number that holds a record; set aside.",
   "E": "Duplicate in COCI: another listing of a program that prints under another number and holds its record (duplicate_in_coci); set aside.",
-  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads).",
-  "none": "Printed under its own title."
+  "R": "Printed under a new title: its record is filed as a close match (probable_rename_verify until it loads). Or one of the two Sam's ruling of 2026-12-16 keeps as a probable rename, in the count until a person checks it.",
+  "none": "Printed under its own title, or named by the college's own gap file, which counts it (counted_by)."
  },
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
@@ -337,10 +337,9 @@
    "NOT LISTED": 16
   },
   "letters": {
-   "D": 15,
-   "E": 1,
-   "R": 10,
-   "none": 27
+   "D": 13,
+   "R": 12,
+   "none": 28
   },
   "records_filed": 37,
   "held_by_ruling": 0,
@@ -360,9 +359,8 @@
     },
     "letters": {
      "D": 7,
-     "E": 1,
      "R": 1,
-     "none": 2
+     "none": 3
     },
     "records_filed": 3,
     "held_by_ruling": 0,
@@ -381,8 +379,8 @@
      "NOT LISTED": 5
     },
     "letters": {
-     "D": 5,
-     "R": 5,
+     "D": 3,
+     "R": 7,
      "none": 1
     },
     "records_filed": 6,
@@ -789,9 +787,8 @@
    "award": "A.A- T Degree",
    "answer": "b",
    "verdict": "NOT LISTED",
-   "recommendation": "E",
-   "flag": "duplicate_in_coci",
-   "bar": 20,
+   "recommendation": null,
+   "flag": null,
    "confidence": 90,
    "catalog_year": "2026-2027",
    "pages": [
@@ -817,7 +814,7 @@
     }
    ],
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=95",
-   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) names one English degree, 'Associate in Arts in English for Transfer', and the catalog prints it once (PDF p.95). The state has two listings of that title and award: this one, approved in February 2015, and 46529, approved on June 2, 2026, which holds the record of that page.",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) names one English degree, 'Associate in Arts in English for Transfer', and the catalog prints it once (PDF p.95). The state has two listings of that title and award: this one, approved in February 2015, and 46529, approved on June 2, 2026, which holds the record of that page. The census already counts this one as listed twice (counted_by), so it takes no letter here.",
    "state_courses": {
     "listed": 9,
     "active": 1
@@ -825,6 +822,11 @@
    "read_on": "2026-12-30",
    "reader": "missing-records worker (S880)",
    "run": "52672750487",
+   "counted_by": {
+    "file": "kb/_harvest_gap_census.py",
+    "reason": "listed_twice",
+    "other_listing": "46529"
+   },
    "printed_under": [
     {
      "cn": "46529",
@@ -870,7 +872,7 @@
     }
    ],
    "url": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=115",
-   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) names one physics degree, 'Associate in Science in Physics 2.0 for Transfer' (PDF p.115): 36 units, for the newer transfer model. The state approved this one in March 2022 with 25 units, and the catalog does not print it. The newer version is on no row of the state's list of June 17, 2026.",
+   "evidence": "The catalog's list of 65 programs (PDF pp.57-59) has no 'Physics' as the A.S.-T Degree of 25 units that the state approved in March 2022. It names one physics degree, 'Associate in Science in Physics 2.0 for Transfer' (PDF p.115): 36 units, for the newer transfer model. That newer version is on no row of the state's list of June 17, 2026.",
    "state_courses": {
     "listed": 6,
     "active": 5
@@ -1121,9 +1123,9 @@
    "award": "A.A. Degree",
    "answer": "b",
    "verdict": "NOT LISTED",
-   "recommendation": "D",
-   "flag": "coci_only_not_in_catalog",
-   "bar": 20,
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
    "confidence": 90,
    "catalog_year": "2026-2027",
    "pages": [
@@ -1139,7 +1141,7 @@
     }
    ],
    "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/",
-   "evidence": "The catalog's list of 151 programs has no 'University Studies' alone. It names five degrees that open with the words, each for a field of its own, such as 'University Studies - Business and Economics (AA)'. They are 19820, 19821, 19822, 19823 and 19824, and each holds its own record. The state lists no course to compare.",
+   "evidence": "The catalog's list of 151 programs has no 'University Studies' alone. It names five degrees that open with the words, each for a field of its own, such as 'University Studies - Business and Economics (AA)'. They are 19820, 19821, 19822, 19823 and 19824, and each holds its own record. The state lists no course to compare. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
    "state_courses": null,
    "read_on": "2026-12-30",
    "reader": "missing-records worker (S880)",
@@ -1288,9 +1290,9 @@
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
    "answer": "b",
    "verdict": "NOT LISTED",
-   "recommendation": "D",
-   "flag": "coci_only_not_in_catalog",
-   "bar": 20,
+   "recommendation": "R",
+   "flag": "probable_rename_verify",
+   "bar": 30,
    "confidence": 90,
    "catalog_year": "2026-2027",
    "pages": [
@@ -1311,7 +1313,7 @@
     }
    ],
    "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
-   "evidence": "The catalog's list of 151 programs has no 'Vascular Technology'. It names one program in the field, 'Cardiovascular Technology Associate in Science', whose page prints 'Vascular Technology Area of Emphasis' and names no certificate. That degree is 08781, 'Cardiovascular Technology: Vascular Technology', and it holds its own record. The state lists no course to compare.",
+   "evidence": "The catalog's list of 151 programs has no 'Vascular Technology'. It names one program in the field, 'Cardiovascular Technology Associate in Science', whose page prints 'Vascular Technology Area of Emphasis' and names no certificate. That degree is 08781, 'Cardiovascular Technology: Vascular Technology', and it holds its own record. The state lists no course to compare. Sam's ruling of 2026-12-16 keeps it as a probable rename, in the count until a person checks it (kb/reference/programs/inventory_only_round_2026-12-15.json).",
    "state_courses": null,
    "read_on": "2026-12-30",
    "reader": "missing-records worker (S880)",
