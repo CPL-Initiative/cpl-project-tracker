@@ -208,7 +208,8 @@ check(receipt["live_select_result"] is None or isinstance(receipt["live_select_r
 # The outcomes other colleges print and the records read again (S880) follow this load's rules; no workflow step names their tests, so a red one
 # fails this file (tests/every_test_runs_test.py, "run by").
 import subprocess  # noqa: E402
-for name in ("program_outcomes_add_test.py", "elumen_guest_programs_test.py", "program_records_read_again_test.py"):
+for name in ("program_outcomes_add_test.py", "elumen_guest_programs_test.py", "program_records_read_again_test.py",
+             "program_records_wrong_page_test.py"):
     ran = subprocess.run([sys.executable, os.path.join(ROOT, "tests", name)])
     check(ran.returncode == 0, "tests/%s passes" % name)
 

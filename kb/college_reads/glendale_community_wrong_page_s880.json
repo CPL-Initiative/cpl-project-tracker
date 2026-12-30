@@ -1,0 +1,23 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records that hold another program's page: 12502 Entertainment Art A.A. was read from the section of Animation, Visual Effects, and Game Design. The catalog's PDF prints its own section (run 52431504240, pages 170 and 171): the program's own page of the online catalog. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Glendale Community College",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://catalog.glendale.edu/programs/EA-AA/completion-requirements-zaZdl",
+   "why": "12502: the program's own page",
+   "capture_view": true
+  }
+ ]
+}

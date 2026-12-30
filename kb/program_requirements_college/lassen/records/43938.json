@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "Registered Dental Assisting",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=127",
+ "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10988,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10988,
-    "output_tokens": 1099,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 1099,
-  "output_tokens_details": {
-   "thinking_tokens": 315
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.06593,
- "ms": 10365,
- "seconds": 10.9,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -62,7 +27,19 @@
     "DA59",
     "DA60"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "DA50",
+    "DA51",
+    "DA52",
+    "DA53",
+    "DA54",
+    "DA55",
+    "DA56",
+    "DA57",
+    "DA58",
+    "DA59",
+    "DA60"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -111,7 +88,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "(no program section in text; course descriptions DA 52–DA 60 only)",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -137,58 +114,31 @@
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "DA 50",
-    "why": "Not in the text except as a corequisite; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 51",
-    "why": "Not in the text except as a corequisite; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 52",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 53",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 54",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 55",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 56",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 57",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 58",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 59",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   },
-   {
-    "code": "DA 60",
-    "why": "Appears only as a course description; no program requirements section in the excerpt."
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "The supplied pages (catalog pp. 125-126) contain only course descriptions for DA 52-DA 60 (with the tail of the DA 50 or DA 51 description), followed by Developmental Studies and Economics courses. The Registered Dental Assisting Certificate of Achievement requirements section is not in the text, so no blocks, totals, outcomes or careers could be recorded.",
-   "The text has no heading for the award, so section_heading is a description, not a printed heading.",
-   "Reviewer should locate the program requirements page for Registered Dental Assisting elsewhere in the 2026-2027 catalog.",
-   "The DA 60 description appears cut off after its Recommended Preparation line."
+   "The college's current catalog does not print this program, so the record holds no course.",
+   "The catalog's list of programs, degrees and certificates opens on PDF p.34 and names no 'Registered Dental Assisting': under Allied Health it names one degree, University Studies: 'Emphasis in Allied Health'. Dental assisting prints as course descriptions alone, under the subject heading 'DENTAL ASSISTING' (PDF pp.126-128)."
   ]
  },
- "extracted_run": "39006337658"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52501160566",
+ "hand_filed": {
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=34",
+  "retrieved": "2026-12-29 02:28-02:43 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "2c30d7bdfbb63a708bd759a98d1a224c6ab21c190ce7759d96bab6961e82bb6a",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (11 listed)"
+ }
 }

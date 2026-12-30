@@ -1,0 +1,56 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records that hold another program's page: 07603 Business Office Technology: Administrative Assistant A.S. was read from the certificate's page (20840), and 33756 Business Administration A.S.-T from another certificate's. The degree's own page, and the list of programs by department. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Contra Costa College",
+ "questions": {
+  "index": "Whether the catalog's own list of programs names the program, and at what address.",
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "Contra Costa College's own 2026-2027 catalog (ccc.elumenapp.com), served by its catalog vendor's API (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://ccc.elumenapp.com/catalog/ccc-2026-27/program/business-office-technology-administrative-assistant-fall-2020v2",
+   "why": "07603: its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,program,business-office-technology-administrative-assistant-fall-2020v2?tenant=ccc.elumenapp.com",
+   "why": "07603: the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,business?tenant=ccc.elumenapp.com",
+   "why": "33756: the programs of the business department",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 100
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/ccc-2026-27,department,business-office-technology?tenant=ccc.elumenapp.com",
+   "why": "07603: the programs of the business office technology department",
+   "capture_view": true,
+   "links": ".",
+   "links_cap": 100
+  }
+ ]
+}

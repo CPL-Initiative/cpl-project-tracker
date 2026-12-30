@@ -4,44 +4,9 @@
  "shape": "degree",
  "title": "Entertainment Art",
  "award": "A.A. Degree",
- "source_url": "https://www.glendale.edu/academics/catalogs/_documents/2025-2026-gcc-catalog.pdf#page=65",
+ "source_url": "https://catalog.glendale.edu/programs/EA-AA/completion-requirements-zaZdl",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 10146,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 10146,
-    "output_tokens": 2086,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 2086,
-  "output_tokens_details": {
-   "thinking_tokens": 685
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.0823,
- "ms": 17786,
- "seconds": 18.3,
- "parts": null,
+ "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-29; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -58,18 +23,16 @@
    "pass": true
   },
   "invented": {
-   "count": 4,
+   "count": 3,
    "codes": [
     "ART130",
-    "ART232",
-    "ART234",
-    "ART246"
+    "ARTHC1100",
+    "ARTHC1200"
    ],
    "flagged": [
     "ART130",
-    "ART232",
-    "ART234",
-    "ART246"
+    "ARTHC1100",
+    "ARTHC1200"
    ],
    "pass": true
   },
@@ -77,15 +40,16 @@
    "pass": true,
    "status": "equal",
    "computed": [
-    18.0,
-    21.0
+    24.0,
+    24.0
    ],
    "stated": [
-    18.0,
-    21.0
+    24.0,
+    25.0
    ],
    "against": "program",
-   "why": []
+   "why": [],
+   "short_high": true
   },
   "repeated": {
    "codes": [],
@@ -116,11 +80,11 @@
  },
  "record": {
   "program": {
-   "section_heading": "ANIMATION, VISUAL EFFECTS, AND GAME DESIGN AS DEGREE OR CERTIFICATE",
+   "section_heading": "Entertainment Art - Associate of Arts",
    "measure": "units",
    "total_units": {
-    "min": 18,
-    "max": 21
+    "min": 24,
+    "max": 25
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -145,7 +109,7 @@
   },
   "blocks": [
    {
-    "name": "Required Courses",
+    "name": "REQUIRED COURSES FOR MAJOR UNITS",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -155,22 +119,36 @@
     },
     "courses": [
      {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ARTH C1200",
+        "units": 3,
+        "units_max": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
       "code": "ART 130",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
      },
      {
       "code": "ART 150",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "ART 152",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -178,10 +156,10 @@
     ]
    },
    {
-    "name": "Animation Design",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "Option",
+    "name": "CHOOSE FOUR OF THE FOLLOWING",
+    "rule": "choose_courses",
+    "minimum": 4,
+    "option_group": null,
     "stated": {
      "min": null,
      "max": null
@@ -189,101 +167,56 @@
     "courses": [
      {
       "code": "ART 201",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "ART 205",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "ART 209",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "ART 210",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Digital Character Design",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "Option",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
+     },
      {
       "code": "ART 231",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
-     {
-      "code": "ART 232",
-      "units": 3.0,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ART 245",
-      "units": 3.0,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ART 246",
-      "units": 3.0,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Character Rigging & Animation",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "Option",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
      {
       "code": "ART 233",
-      "units": 3.0,
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "ART 234",
-      "units": 3.0,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      },
      {
       "code": "ART 235",
-      "units": 3.0,
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 245",
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -294,54 +227,40 @@
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "ARTH 101",
-    "why": "named only in the Visual Arts - Art History AA section, not in this section"
+    "code": "ARTH 102",
+    "why": "not printed on the program's page"
    },
    {
-    "code": "ARTH 102",
-    "why": "named only in the Visual Arts - Art History AA section, not in this section"
+    "code": "ARTH 101",
+    "why": "not printed on the program's page"
    }
   ],
   "notes": [
-   "The text has no section titled 'Entertainment Art'. The section read is 'Animation, Visual Effects, and Game Design AS Degree or Certificate', whose courses match most of the closed list (ART 150, 152, 201, 205, 209, 210, 231, 233, 235, 245); it appears to be the current name of this program. Reviewer should confirm.",
-   "The catalog labels this section an AS degree, while the program record names an A.A. degree.",
-   "The section covers both the degree and the certificate with one set of requirements, one total (18-21 units), and one outcomes list. The outcomes are recorded as shared by the award.",
-   "No units are printed beside individual courses, so course units are null.",
-   "The outcome text has letter-spacing artifacts in the PDF extraction ('d esi gns', 'Crea te vi d eo game p la y'). It is recorded with normal word spacing.",
-   "The lead-in 'students will be able to' runs into the first outcome, which begins with a capital 'Create'.",
-   "The third option's name prints as 'Character Rigging ӕ Animation' (a glyph artifact). It is read as 'Character Rigging & Animation'."
+   "The page prints Minimum Required Units 24 and Maximum Required Units 25; the courses it lists add to 24.",
+   "The two outcomes are the ones the catalog's PDF prints with this program, at the foot of page 170 and the head of page 171."
   ]
  },
- "extracted_run": 41040709338,
- "reconciled": [
-  {
-   "field": "course_units",
-   "was": null,
-   "now": {
-    "ART 130": [
-     3.0,
-     3.0
-    ],
-    "ART 245": [
-     3.0,
-     3.0
-    ],
-    "ART 246": [
-     3.0,
-     3.0
-    ],
-    "ART 233": [
-     3.0,
-     3.0
-    ],
-    "ART 235": [
-     3.0,
-     3.0
-    ]
-   },
-   "words": "college-page-read runs 41007920360, 41007934919, 41008605528, 41008701146, 41010097745, 41010558303, 41011004508, 41011433297, 41011482188 (kb/program_requirements_units/glendale_community.json) (each course description's own line in the 2025-2026 PDF, number, title, units, then the body naming the course: '101 · FINANCIAL ACCOUNTING · 5.0 Units · ACCTG 101 ...', '298 · UNDERGRADUATE RESEARCH IN MICROBIOLOGY AND MOLECULAR BIOLOGY · 4.0 Units B I O L 2 9 8 ...', '131 · ADAPTED SELF DEFENSE · 1.0 Unit · PE 131 ...')"
-  }
- ],
- "read_run": 41012563119,
- "catalog_year": "2025-2026"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52632666572",
+ "hand_filed": {
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 95,
+  "public": true,
+  "source_url": "https://catalog.glendale.edu/programs/EA-AA/completion-requirements-zaZdl",
+  "retrieved": "2026-12-29 15:01-15:02 PT",
+  "match_confidence": 95,
+  "match_why": "the page prints the same title and award",
+  "machine_bar": 0,
+  "flags": [
+   "course_added"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "8baea49b50f03700b9a70a792ac3b2c351af3e40c5d6dbd508da51b870b888c4",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (12 listed)"
+ }
 }

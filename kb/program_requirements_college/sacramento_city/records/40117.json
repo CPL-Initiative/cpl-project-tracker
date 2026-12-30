@@ -4,44 +4,9 @@
  "shape": "certificate",
  "title": "iOS App Developer",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=277",
+ "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=102",
  "record_shape": 6,
- "model": "claude-opus-5-5",
- "stop_reason": "end_turn",
- "usage": {
-  "input_tokens": 9138,
-  "cache_creation_input_tokens": 0,
-  "cache_read_input_tokens": 0,
-  "cache_creation": {
-   "ephemeral_5m_input_tokens": 0,
-   "ephemeral_1h_input_tokens": 0
-  },
-  "iterations": [
-   {
-    "input_tokens": 9138,
-    "output_tokens": 659,
-    "cache_read_input_tokens": 0,
-    "cache_creation_input_tokens": 0,
-    "cache_creation": {
-     "ephemeral_5m_input_tokens": 0,
-     "ephemeral_1h_input_tokens": 0
-    },
-    "type": "message",
-    "model": null
-   }
-  ],
-  "output_tokens": 659,
-  "output_tokens_details": {
-   "thinking_tokens": 172
-  },
-  "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
- },
- "cost_usd": 0.04973,
- "ms": 7102,
- "seconds": 7.4,
- "parts": null,
+ "model": "none (the 2026-27 catalog names no such program; not an extraction run)",
  "error": null,
  "score": {
   "measure": "units",
@@ -61,7 +26,18 @@
     "ENTR352",
     "ENTR356"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "CISP301",
+    "CISP360",
+    "CISW306",
+    "CISW327",
+    "DDSN301",
+    "DDSN360",
+    "DDSN390",
+    "ENTR350",
+    "ENTR352",
+    "ENTR356"
+   ],
    "none_placed": true,
    "pass": false
   },
@@ -94,8 +70,8 @@
    "count": 0,
    "not_verbatim": [],
    "why": [],
-   "heading_printed": true,
-   "heading_without_outcomes": true,
+   "heading_printed": false,
+   "heading_without_outcomes": false,
    "pass": true
   },
   "careers": {
@@ -110,7 +86,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Not found in provided text",
+   "section_heading": null,
    "measure": "units",
    "total_units": {
     "min": null,
@@ -136,49 +112,31 @@
   },
   "blocks": [],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "CISP 301",
-    "why": "iOS App Developer section not in the text; appears only in the Programming and Web Developer certificates"
-   },
-   {
-    "code": "CISP 360",
-    "why": "iOS App Developer section not in the text; appears only in the Programming certificate"
-   },
-   {
-    "code": "CISW 306",
-    "why": "iOS App Developer section not in the text; appears only in the Web Developer and Web Production Specialist certificates"
-   },
-   {
-    "code": "CISW 327",
-    "why": "iOS App Developer section not in the text; appears only in the Web Developer and Web Production Specialist certificates"
-   },
-   {
-    "code": "DDSN 301",
-    "why": "not in the text"
-   },
-   {
-    "code": "DDSN 360",
-    "why": "iOS App Developer section not in the text; appears only in the Web Developer and Web Production Specialist certificates"
-   },
-   {
-    "code": "DDSN 390",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENTR 350",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENTR 352",
-    "why": "not in the text"
-   },
-   {
-    "code": "ENTR 356",
-    "why": "not in the text"
-   }
-  ],
-  "notes": []
+  "missing_explained": [],
+  "notes": [
+   "The college's current catalog does not print this program, so the record holds no course.",
+   "The catalog's list of degrees and certificates (PDF pp.100-106) has no 'iOS App Developer', and no line of its 700 pages prints iOS. The nearest printed program is 'User Interface and Web Design', which holds the record of 35724 and prints 5 of the 15 courses the state lists for this one."
+  ]
  },
- "extracted_run": "39047070975"
+ "catalog_year": "2026-2027",
+ "extracted_run": "52553591264",
+ "hand_filed": {
+  "batch": "reread_20261229_wrong_page_1",
+  "confidence": 20,
+  "public": false,
+  "source_url": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=102",
+  "retrieved": "2026-12-29 07:33-07:41 PT",
+  "match_confidence": null,
+  "match_why": "no program of the catalog is this one",
+  "machine_bar": 0,
+  "flags": [],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/wrong-page-records-s880",
+   "by": "S880, the page reader's runs of 2026-12-27 to 2026-12-29",
+   "filed_by": "S880, 2026-12-29"
+  },
+  "staged_sha256": "815d850a9abf4c65fe2748c6edb85c2e38514f7ddbb1b1a8fd15fa68d6ece031",
+  "closed_list": "from kb/reference/coci_program_course_file.csv.gz (10 listed)"
+ }
 }

@@ -1,0 +1,35 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run (docs/plans/missing_pieces_run_plan.md), program records that hold another program's page: 40777 Graphic Design was read from a certificate of Multimedia Studies (21945). Its own page. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of Marin",
+ "questions": {
+  "own_page": "The program's heading, its award, its requirement list with units or hours, its outcomes and its careers, as printed; or that the catalog prints no such program."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "outside_hosts": {
+  "elumenapp.com": "College of Marin's own 2026-2027 catalog (marin.elumenapp.com), served by its catalog vendor's API (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit",
+   "why": "40777: its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/current,program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit?tenant=marin.elumenapp.com",
+   "why": "40777: the content call its public page draws",
+   "capture_view": true
+  }
+ ]
+}
