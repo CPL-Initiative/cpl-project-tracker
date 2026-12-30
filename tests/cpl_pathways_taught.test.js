@@ -92,10 +92,15 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   press(p, "Medical assistant (CCMA)", "Request"); await p.settle();
   same("(2) ⭐ Request opens the Credential Catalog's own form, in the bar below", [txt(bar(p).querySelector("h3")), bar(p).querySelector("iframe").getAttribute("src")],
     ["Request", "library/adopt/?credential=Certified%20Clinical%20Medical%20Assistant%20(CCMA)&issuer=National%20Healthcareer%20Association"]);
-  row(p, "Notary public").querySelector(".cplpwc-open").click(); await p.settle();
-  same("(2) its name opens the same, and one the Catalog does not hold goes by its own", bar(p).querySelector("iframe").getAttribute("src"), "library/adopt/?credential=Notary%20public");
-  row(p, "Tax preparer").querySelector(".cplpwc-open").click(); await p.settle();
-  same("(2) one being reviewed opens its record there", [txt(bar(p).querySelector("h3")), bar(p).querySelector("iframe").getAttribute("src")], ["In the Credential Catalog", "library/adopt/?credential=H%26R%20Block%20Income%20Tax%20Preparation%20Certificate"]);
+  // Its name opens its own page (cpl_pathways_credential.js), whose next step is the same form.
+  for (const [name, word, head, src] of [["Notary public", "Request", "Request", "library/adopt/?credential=Notary%20public"], ["Tax preparer", "See its review", "In the Credential Catalog", "library/adopt/?credential=H%26R%20Block%20Income%20Tax%20Preparation%20Certificate"]]) {
+    p = await start("credentials"); row(p, name).querySelector(".cplpwc-open").click(); await p.settle(); await p.settle();
+    const at = p.w.location.hash, go = [...p.root.querySelectorAll(".cplpc button")].find((x) => txt(x) === word);
+    if (go) go.click();
+    await p.settle();
+    same("(2) ⭐ " + name + ": its name opens its page, and " + word + " there opens the same form", go && [at, txt(bar(p).querySelector("h3")), bar(p).querySelector("iframe").getAttribute("src")], ["#cpl-pathways/credential/" + encodeURIComponent(name), head, src]);
+  }
+  p = await start("credentials");
 
   const boxes = () => [...p.root.querySelectorAll("#cplpwc-host thead input:not([type=checkbox])")];
   const narrow = async (n, v) => { const b = boxes()[n]; b.value = v; b.dispatchEvent(new p.w.Event("input", { bubbles: true })); await p.settle(); const c = cells(p).map((x) => x[1]); boxes()[n].value = ""; boxes()[n].dispatchEvent(new p.w.Event("input", { bubbles: true })); await p.settle(); return c; };
@@ -147,7 +152,7 @@ const programs = (n) => [...n.querySelectorAll("tbody tr")].map((r) => [...r.chi
   p = await start("college/Cerritos%20College/credentials");
   same("(5) ⭐ the status is a word to press: Adopt, or Request", cells(p).map((c) => [c[1], c[5]]), [["Journeyman Ironworker", "Earns credit here"], ["OSHA 30 Card", "Earns credit here"], ["Basic Computer Keyboarding", "Adopt"], ["Certified Nurse Assistant (CNA)", "Adopt"], ["Medical assistant (CCMA)", "Request"], ["Notary public", "Request"], ["Tax preparer", "Being reviewed"]]);
   press(p, "Certified Nurse Assistant (CNA)", "Adopt"); await p.settle();
-  check("(5) Adopt opens the Catalog for the college, as the credential's name does", /^library\/adopt\/\?college=Cerritos/.test(bar(p).querySelector("iframe").getAttribute("src")), bar(p).querySelector("iframe").getAttribute("src"));
+  check("(5) Adopt opens the Catalog for the college", /^library\/adopt\/\?college=Cerritos/.test(bar(p).querySelector("iframe").getAttribute("src")), bar(p).querySelector("iframe").getAttribute("src"));
   press(p, "Medical assistant (CCMA)", "Request"); await p.settle();
   check("(5) a request names the college", /&college=Cerritos%20College$/.test(bar(p).querySelector("iframe").getAttribute("src")), bar(p).querySelector("iframe").getAttribute("src"));
   cell(p, "Medical assistant (CCMA)", 7).querySelector("button").click(); await p.settle();

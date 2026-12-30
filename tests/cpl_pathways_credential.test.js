@@ -1,0 +1,82 @@
+// One credential on CPL Pathways, with the best of every view on one page (Sam, 2026-12-30: "one pathway looks like the
+// right idea" and "pick the best features from each view and make sure a version of those are on our views").
+//
+// WHAT THIS GUARDS, each a way the page could mislead:
+//   (a) a college that gives credit left out, counted twice, or a figure that is not the Catalog's own;
+//   (b) a college told it gives credit when it does not, or not told which course the credential fits;
+//   (c) a class an adult school teaches standing behind a college's, or far from the reader;
+//   (d) skills in our words, or a page that waits on a file that never comes;
+//   (e) typed names that become markup, and a name the Catalog does not hold;
+//   (f) a route with a stop nobody can stand behind: a program that does not list the credit, a degree its pathway does not
+//       reach, or a college never picked.
+// Run from repo root: `npm test` (or `node tests/cpl_pathways_credential.test.js`).
+const fs = require("fs");
+const V = require("./cpl_pathways_views_page.js");
+const { txt } = V;
+const results = [];
+function check(name, ok, why) { results.push([name, !!ok, why]); }
+const D = JSON.parse(fs.readFileSync("library/adopt/adopt_data.json", "utf8")), EMT = D.credentials.find((c) => c.t === "Emergency Medical Technician");
+const name = (k) => D.colleges[k][0], NEAR = new Set(["Moreno Valley College", "Norco College", "Riverside City College", "Chaffey College", "Crafton Hills College"]);
+const CLASSES = { programs: [
+  { adult: false, school: "Chaffey College", name: "EMT Preparation", region: "Inland Empire", course: "EMT 501" },
+  { adult: true, school: "Fresno Adult School", name: "EMT", region: "Central Valley" },
+  { adult: true, school: "Chino Valley Adult School", name: "Emergency Medical Technician", region: "Inland Empire" }] };
+function ctxOf(p, o) {
+  const went = [], done = (x) => Promise.resolve(x);
+  return Object.assign({ name: EMT.t, college: "", went, trail: [], tools: null,
+    credential: (n) => D.credentials.find((c) => c.t === n) || null, collegeName: name, same: (a, b) => a === b, file: () => done(null), seat() {}, pick: () => went.push(["pick"]), request: (c) => went.push(["request", c.t]), region: (c) => (NEAR.has(c) ? "Inland Empire" : c === "Fresno City College" ? "Central Valley" : "Elsewhere"),
+    classes: () => CLASSES, skills: () => done({ u: "https://www.nremt.org/", s: [["Airway, Respiration & Ventilation", "domain", "8% - 12%"], ["<b>Trauma</b>", "domain", ""]] }),
+    countsIn: () => done([{ control: "1", title: "Emergency Medical Services", award: "Certificate of Achievement", codes: ["EMS 50", "EMS 51"] }]), listing: () => done([]),
+    credit: (c, b) => went.push(["credit", c.t]), adopt: (c, b) => went.push(["adopt", c.t]), evidence: (c, course) => went.push(["evidence", course]), go: (to) => went.push(["go", to]), again() {} }, o);
+}
+const part = (page, i) => page.querySelectorAll(".cplpf-box")[i], body = (page, i, t) => [...part(page, i).querySelectorAll("table")[t || 0].querySelectorAll("tbody tr")], stops = (page) => [...page.querySelectorAll(".cplpc-route li")].map(txt);
+const press = (page, t) => [...page.querySelectorAll("button")].find((b) => txt(b) === t).click(), tick = () => new Promise((r) => setTimeout(r, 0));
+
+(async () => {
+  const p = await V.open(); p.w.eval(fs.readFileSync("cpl_pathways_credential.js", "utf8"));
+  const C = p.w.CPL_PATHWAYS_CREDENTIAL;
+  check("(a) the codes alone are read from the Catalog's two lists", C.codes("EMS 50: 3 hours in A, with labs; EMS 51: 4 hours; and 2 more").join() === "EMS 50,EMS 51" && C.codes("EMS 102, EMS 306, EMSP 302").join() === "EMS 102,EMS 306,EMSP 302", C.codes("EMS 50: 3 hours in A, with labs; EMS 51: 4 hours; and 2 more"));
+
+  let c = ctxOf(p), m = C.model(c, EMT), page = C.draw(c); await tick();
+  check("⭐ (a) every college that gives credit stands once, with the Catalog's units", m.credit.length === EMT.a.length && new Set(m.credit.map((r) => r.college)).size === new Set(EMT.a.map((a) => name(a[0]))).size && EMT.a.every((a) => m.credit.some((r) => r.college === name(a[0]) && r.units === Number(a[1]))), [m.credit.length, EMT.a.length]);
+  check("(a) six rows show, and the rest are one press away", body(page, 0).length === 6 && (press(part(page, 0), "See all " + EMT.a.length), body(page, 0).length === EMT.a.length), body(page, 0).length);
+  check("(b) with no college picked, no program is claimed", part(page, 1).hidden && !/Get credit|Request/.test(txt(page)), txt(part(page, 1)));
+
+  c = ctxOf(p, { college: "Moreno Valley College" }); page = C.draw(c); await tick(); m = C.model(c, EMT);
+  check("⭐ (b) a college that gives credit reads first, with its courses and Get credit", /^CreditUp to [\d.]+ units at Moreno Valley College: /.test(txt(part(page, 0))) && txt(body(page, 0)[0]).startsWith("Moreno Valley College") && !!m.here, txt(part(page, 0)).slice(0, 160));
+  press(page, "Get credit"); check("(b) and Get credit opens it", c.went[0][0] === "credit", c.went);
+  check("(b) the programs its credit counts in, each a way in", /Counts in 1 program at Moreno Valley College\./.test(txt(part(page, 1))) && (press(page, "Emergency Medical Services"), c.went[1][1].control === "1"), txt(part(page, 1)));
+  check("⭐ (c) an adult school in the college's region leads the classes, then the region's noncredit, then the rest", body(page, 2).map((r) => txt(r.cells[0])).join() === "Chino Valley Adult School,Chaffey College,Fresno Adult School", body(page, 2).map((r) => txt(r.cells[0])));
+  check("(c) with how many of each", /2 adult ed programs and 1 noncredit program teach toward it, Inland Empire first\./.test(txt(part(page, 2))), txt(part(page, 2)).slice(0, 140));
+  check("⭐ (d) the issuer's skills stand in its own words, linked, and never as markup", /SkillsAirway, Respiration & Ventilation8% - 12%<b>Trauma<\/b>/.test(txt(part(page, 4))) && !part(page, 4).querySelector("li b") && part(page, 4).querySelector("a").href === "https://www.nremt.org/", txt(part(page, 4)));
+
+  const could = EMT.c.find((x) => name(x[0]) === "Crafton Hills College");
+  c = ctxOf(p, { college: "Crafton Hills College", skills: () => Promise.reject(new Error("no file")) }); page = C.draw(c); await tick();
+  check("⭐ (b) a college that gives none is told so, with the course it teaches", !!could && /Crafton Hills College gives no credit for it yet\. It teaches /.test(txt(part(page, 0))) && C.codes(could[1]).every((x) => txt(part(page, 0)).includes(x)), txt(part(page, 0)).slice(0, 160));
+  check("(b) a student is not shown the evidence, which is the college's", ![...page.querySelectorAll("button")].some((b) => txt(b) === "Evidence"));
+  p.w.CPL_PATHWAYS_FRAME.say.view = "college"; page = C.draw(c); await tick();
+  press(page, "Request Adopt"); press(page, "Evidence"); p.w.CPL_PATHWAYS_FRAME.say.view = "student";
+  check("(b) and can request it, or read the evidence for that course", c.went[0][0] === "adopt" && c.went[1].join() === "evidence," + C.codes(could[1])[0], c.went);
+  check("(d) skills that never come leave no empty heading", part(page, 4).hidden, txt(part(page, 4)));
+
+  c = ctxOf(p, { name: "<img src=x onerror=alert(1)>" }); page = C.draw(c); await tick();
+  check("(e) a name the Catalog does not hold says so in one line, with nothing run", /holds no credential by this name/.test(txt(page)) && !p.w.document.querySelector("img[src=x]") && [1, 2, 3, 4].every((i) => part(page, i).hidden), txt(page));
+
+  // ── (f) the route, on the pathway file and Moreno Valley's own 13 programs for this credit (read 2026-12-30) ──
+  const FILE = JSON.parse(fs.readFileSync("kb/status/program_ladders/search.json", "utf8")), MVC = "Moreno Valley College", two = ["EMS-50", "EMS-51"], of = (control, title, award, codes) => ({ control, title, award, codes });
+  const LIST = [of("30158", "Fire Technology", "A.S. Degree", two), of("30159", "Fire Technology", "Certificate of Achievement", two), of("41544", "Emergency Management and Homeland Security - Emergency Medical Services", "A.S. Degree", two),
+    of("41752", "Emergency Management and Homeland Security - Emergency Medical Services", "Certificate of Achievement", two), of("41738", "Emergency Management and Homeland Security", "Certificate of Achievement", two), of("40586", "Fitness Professionals", "Certificate of Achievement", ["KIN-30"])];
+  const far = C.reach(FILE, MVC, LIST, EMT.t);
+  check("⭐ (f) the credit leads to the program nearest its name, from its certificate, and on to the bachelor's its pathway reaches", far.program.control === "41752" && far.top.level === "bachelor" && far.top.control === "46215", far && [far.program.control, far.top && far.top.control]);
+  check("(f) a program the file does not hold leads nowhere it cannot show", C.reach(FILE, MVC, [of("1", "A New One", "A.S. Degree", two)], EMT.t).top === null && C.reach(null, MVC, LIST, EMT.t).top === null && C.reach(FILE, MVC, [], EMT.t) === null);
+  c = ctxOf(p, { college: MVC, file: () => Promise.resolve(FILE), countsIn: () => Promise.resolve(LIST) }); page = C.draw(c); await tick(); await tick();
+  check("⭐ (f) the route reads Class, Certification, Credit, Program, Degree, each with what stands there", stops(page).map((t) => (/^(Class|Certification|Credit|Program|Degree)/.exec(t) || [])[1]).join() === "Class,Certification,Credit,Program,Degree" && /Chino Valley Adult School/.test(stops(page)[0]) && /^CreditUp to 9 units/.test(stops(page)[2]) && /Certificate, then the associate degree$/.test(stops(page)[3]) && /^DegreeEmergency ManagementBachelor/.test(stops(page)[4]), stops(page));
+  page.querySelectorAll(".cplpc-route button")[3].click(); check("(f) and a stop opens what it names", c.went.pop()[1].control === "46215", c.went);
+  c = ctxOf(p); page = C.draw(c); await tick();
+  check("(f) with no college picked, the route asks for one and names no degree", stops(page).length === 4 && /^Credit37 colleges/.test(stops(page)[2]) && /^ProgramPick a college/.test(stops(page)[3]), stops(page));
+
+  const bad = results.filter((r) => !r[1]);
+  bad.forEach((r) => console.log("FAIL  " + r[0] + "  " + JSON.stringify(r[2])));
+  console.log((results.length - bad.length) + "/" + results.length + " checks passed: one credential on CPL Pathways");
+  process.exit(bad.length ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

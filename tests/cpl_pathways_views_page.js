@@ -147,6 +147,7 @@ async function open(opts) {
     if (/library\/adopt\/fields\//.test(url)) { const f = url.replace(/^.*\//, "").replace(/\?.*$/, ""); return toAsk.then(() => ((opts.fields || {})[f] ? say(opts.fields[f]) : say(null, false))); }
     if (/map_college_contacts_pub/.test(url) && opts.contacts) return opts.contacts === "down" ? say(null, false) : say(opts.contacts);
     if (/ccr_cpl\.json/.test(url)) return opts.shared ? say(opts.shared) : say(null, false);
+    if (/credential_skills\.json/.test(url)) return opts.skills ? say({ skills: opts.skills }) : say(null, false);
     if (/adopt_data\.json/.test(url)) return paid.then(() => (opts.noCredentials ? say(null, false) : say(opts.credentials || CREDENTIALS)));
     if (/caep_core\.json/.test(url)) return teaches.then(() => (!opts.taught || opts.taught === "down" ? say(null, false) : say(opts.taught)));
     if (/\/course_outcomes\?/.test(url)) {
