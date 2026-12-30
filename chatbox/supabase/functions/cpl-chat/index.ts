@@ -4187,6 +4187,87 @@ function buildCredentialCheck(check: any, shown: any[], recs?: Map<string, any> 
   return ctx;
 }
 
+// ── No one college is asked: where approved credit already names the credential (S880) ─────────────────
+// "I have a CNA certificate, which courses near me could I ask credit for?" is a prospective question, and what a college has
+// already approved is its precedent. The exhibits' titles are read across the state, and the nearest colleges' credit the way
+// one college's is.
+
+// A further credential's exhibit: the asked one's words with a word of CREDENTIAL_OTHER ("Acute Care Nursing Assistant" for a
+// CNA). It is not the visitor's own credit. It shows what a college has approved one step on.
+function namesFurther(title: any, credential: string): boolean {
+  const asked = credentialNames(credentialWords(credential)), words = credentialWords(title), row = credentialNames(words);
+  for (const k of Object.keys(CREDENTIAL_OTHER)) {
+    if (!asked.all.has(k) || !row.all.has(k)) continue;
+    if (CREDENTIAL_OTHER[k].some((w: any) => row.all.has(w) && !asked.all.has(w))) return true;
+  }
+  return false;
+}
+
+// A few titles carry the name of the teacher who signed the exam. The course and the kind of credit say enough there.
+function plainTitle(title: any): string {
+  return /\b(faculty|instructor|teacher|mr|ms|mrs|dr|prof)\b/i.test(String(title || "")) ? "" : String(title || "").trim();
+}
+
+// The exhibits that name each credential anywhere in the state. Null when the read fails: no result is no answer.
+async function fetchCredentialStatewide(credentials: string[], askedGeo: any, geoMap: any, sb: any): Promise<any> {
+  if (!credentials || credentials.length === 0) return null;
+  const like = new Set();
+  for (const c of credentials) {
+    const words = credentialWords(c);
+    like.add(words.join("%"));
+    for (const k of credentialNames(words).all) {
+      if (!CREDENTIAL_SHORT[k]) continue;
+      like.add(k);
+      for (const long of CREDENTIAL_SHORT[k]) like.add(credentialWords(long).join("%"));
+    }
+  }
+  const ex = await sb.from("chatbox_exhibits").select("college,exhibit_title,cpl_type,courses").or([...like].map((p: any) => `exhibit_title.ilike."%${p}%"`).join(",")).limit(1000);
+  if (ex.error || !ex.data) { console.error("credential statewide, exhibits unavailable:", ex.error && ex.error.message); return null; }
+  const near = (c: any) => proximityBand((geoMap && geoMap.get(c)) || null, askedGeo), km = (c: any) => { const d = proximityKm(c, askedGeo); return d === null ? 1e6 : d; };
+  const gather = (test: any) => {
+    const by = new Map();
+    for (const r of ex.data) {
+      const name = credentials.find((c: any) => test(r.exhibit_title, c));
+      if (!name) continue;
+      const at = by.get(r.college) || { college: r.college, credential: name, courses: new Map(), areas: new Set(), titles: new Set(), types: new Set() };
+      for (const code of r.courses || []) {
+        if (CREDIT_AREA.test(String(code))) at.areas.add(String(code).trim());
+        else if (creditKey(code)) at.courses.set(creditKey(code), String(code).trim());
+      }
+      if (plainTitle(r.exhibit_title)) at.titles.add(plainTitle(r.exhibit_title));
+      if (r.cpl_type) at.types.add(r.cpl_type);
+      by.set(r.college, at);
+    }
+    return [...by.values()].sort((a: any, b: any) => near(b.college) - near(a.college) || km(a.college) - km(b.college) || String(a.college).localeCompare(String(b.college)));
+  };
+  return { credentials, own: gather(namesCredential), further: gather(namesFurther), whole: ex.data.length < 1000 };
+}
+
+// The result, as the last thing the model reads before it writes.
+function buildCredentialStatewide(found: any, askedGeo: any, geoMap: any): string {
+  if (!found) return "";
+  const names = found.credentials.map((c: any) => c.toUpperCase()).join(" and "), place = (askedGeo && askedGeo.label) || "";
+  const own = found.own.filter((r: any) => r.courses.size > 0), areas = found.own.filter((r: any) => r.courses.size === 0 && r.areas.size > 0);
+  const further = own.length < 3 ? found.further.filter((r: any) => r.courses.size > 0) : [];
+  if (own.length + areas.length + further.length === 0) return "";
+  const line = (r: any) => {
+    const codes = [...r.courses.values()], titles = [...r.titles];
+    const what = codes.length ? `${codes.slice(0, 6).join(", ")}${codes.length > 6 ? ` and ${codes.length - 6} more` : ""}` : [...r.areas].slice(0, 4).join(", ");
+    return `  - ${r.college}${geoLabel((geoMap && geoMap.get(r.college)) || null, distanceText(r.college, askedGeo))}: ${what} (${[titles.slice(0, 2).join("; "), [...r.types].join(", ")].filter(Boolean).join("; ")})\n`;
+  };
+  let ctx = `\n\n--- Credit colleges have already approved for ${names} (worked out from every college's own exhibits${place ? `, nearest ${place} first` : ""}) ---\n`;
+  if (own.length) ctx += `${found.whole ? own.length : `At least ${own.length}`} ${own.length === 1 ? "college gives" : "colleges give"} a course for it:\n${own.slice(0, 6).map(line).join("")}`;
+  if (further.length) ctx += `For people who hold a FURTHER credential in the same line, not for ${names} alone:\n${further.slice(0, 3).map(line).join("")}`;
+  if (areas.length) ctx += `General education or elective credit only, no course:\n${areas.slice(0, 4).map(line).join("")}`;
+  // The one to name is settled here, by the place asked about and then by whose credential it is, and not left to the model.
+  const band = (r: any) => proximityBand((geoMap && geoMap.get(r.college)) || null, askedGeo);
+  const all = own.concat(further, areas), best = all.reduce((a: any, b: any) => (band(b) > band(a) ? b : a), all[0]);
+  const who = further.includes(best) ? `, for people who hold the further credential (${[...best.titles][0] || "a level above"})` : "";
+  const gives = best.courses.size ? [...best.courses.values()].slice(0, 3).join(", ") : `general education credit (${[...best.areas].slice(0, 2).join(", ")})`;
+  ctx += `Answer what was asked first. Then name this one in one sentence, as credit a college has already approved: ${best.college}, ${gives}${who}. Never say that no college has done it. At a college not named here nothing is on record yet, which is not a refusal: its CPL office can review a request.\n`;
+  return ctx;
+}
+
 // ── Prospective credit: the courses a held credential could count toward ──────
 // (2026-09-18, S274.) Sam, on v67's answer to his Orange County question — "I
 // have a cna cert and I want to go to a college in orange county. What CNA
@@ -8111,6 +8192,9 @@ Deno.serve(async (req: Request) => {
           singleProfile.college, listRows, expandWithSynonyms(asked), plain as any, named);
         if (check) credentialCheck = buildCredentialCheck(check, programsShown(listRows, expandWithSynonyms(asked), named).shown, reqs);
       }
+    } else if (!singleProfile?.college) {
+      const credentials = creditCredentials(routeText);
+      if (credentials.length) credentialCheck = buildCredentialStatewide(await fetchCredentialStatewide(credentials, askedGeo, geoMap, sb), askedGeo, geoMap);
     }
 
     // Credit disposition — shaped once detection has resolved, so "at MY college"
