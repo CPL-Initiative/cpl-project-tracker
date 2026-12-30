@@ -1124,7 +1124,7 @@
   // timeout, the table answered 500, and CPL Pathways said the table could not be read (#3461 page finding 5,
   // Chaffey's row in the Commons; the same cost S405 measured on the Program Requirements tab). The counts are read
   // after the list, in pages bounded by the list's own keys, so no page skips a row (readRoepCounts).
-  var ROEP_INDEX_SELECT = "college,control_number,program_title,award,checked";
+  var ROEP_INDEX_SELECT = "college,control_number,program_title,award";
   var ROEP_COUNTS_SELECT = "college,control_number,counts:display->counts";
   var ROEP_RECORD_SELECT = "college,control_number,program_title,award,catalog_year,source_url,measure,record,checked,display,plo:checks->plo_handover";
   var ROEP_READ_MS = 10000;
@@ -1243,8 +1243,8 @@
       .then(function (r) { return r && r.ok ? r.json() : null; })
       .then(function (f) {
         if (!f || !f.at || !Array.isArray(f.rows) || !f.rows.length) return null;
-        var index = f.rows.map(function (r) {
-          var row = { college: f.colleges[r[0]], control_number: r[1], program_title: r[2], award: f.awards[r[3]] || null, checked: !!r[4] };
+        var bars = Array.isArray(f.bars) ? f.bars : [], index = f.rows.map(function (r, i) {
+          var row = { college: f.colleges[r[0]], control_number: r[1], program_title: r[2], award: f.awards[r[3]] || null, bar: typeof bars[i] === "number" ? bars[i] : null };
           if (r.length > 5) row.counts = { here: r[5], adopt: r[6], consider: r[7], courses: r[8] };
           return row;
         });
@@ -1256,15 +1256,15 @@
         }) };
       }).catch(function () { return null; });
   }
-  /* The rows loaded or confirmed since the file was written, put in their places. Says whether anything changed. under and
+  /* The rows loaded since the file was written, put in their places. Says whether anything changed. under and
      codes: the file's own line for a low bar, and the flags that make a record low whatever its bar. A changed row keeps the publish's word on its title, and a
      program loaded since waits for the next publish, within the hour, to be marked a general education pattern. */
   function readRoepChanges(index, at, under, codes) {
     var since = encodeURIComponent('"' + at + '"'), bars = under ? ",bar:display->checks->confidence_bar->value,flags:display->checks->flags" : "";
-    return roepGet("/program_requirement_records?select=" + ROEP_INDEX_SELECT + ",counts:display->counts" + bars + "&or=(loaded_at.gte." + since +
-      ",and(checked.is.true,checked_at.gte." + since + "))&order=college,control_number").then(function (rows) {
+    return roepGet("/program_requirement_records?select=" + ROEP_INDEX_SELECT + ",counts:display->counts" + bars + "&loaded_at=gte." + since +
+      "&order=college,control_number").then(function (rows) {
       var place = {}, changed = 0, added = 0;
-      function says(r) { var c = r.counts || {}, w = r.low; return JSON.stringify([r.program_title, r.award || null, !!r.checked, !!r.counts, c.here || 0, c.adopt || 0, c.consider || 0, c.courses || 0, w ? [w.bar, w.says.length] : 0]); }
+      function says(r) { var c = r.counts || {}, w = r.low; return JSON.stringify([r.program_title, r.award || null, r.bar == null ? -1 : r.bar, !!r.counts, c.here || 0, c.adopt || 0, c.consider || 0, c.courses || 0, w ? [w.bar, w.says.length] : 0]); }
       index.forEach(function (r, i) { place[roepId(r.college, r.control_number)] = i; });
       (rows || []).forEach(function (r) {
         if (!r || !r.college || !r.control_number) return;
@@ -1384,10 +1384,12 @@
     });
     return hit;
   }
-  // Whether a program is checked: the table's column when listed from it, else the build's.
-  function roepChecked(p) {
-    if (p && p.checked != null) return !!p.checked;
-    return !!(p && p.display && p.display.checks && p.display.checks.checked);
+  /* A program's confidence, 0 to 100: the list's own, else its record's. No program is confirmed or not (Sam, 2026-12-30:
+     "we moved away from defining confirmed programs as human curated and somehow confirmed. Now we are using a confidence
+     score and multiple measures"); a person's reading is one input of the score (kb/_program_confidence_bar.py). */
+  function roepBar(p) {
+    var c = p && p.display && p.display.checks && p.display.checks.confidence_bar;
+    return p && typeof p.bar === "number" ? p.bar : p && p.low ? p.low.bar : c && typeof c.value === "number" ? c.value : null;
   }
 
   // The selector's catalog records: the table's list when it answered, none while it is still being read, else the
@@ -1398,10 +1400,10 @@
     return roepTable.index.map(function (r) {
       var id = roepId(r.college, r.control_number), p = roepTable.records[id] || {
         key: id, table: true, college: r.college, control_number: r.control_number,
-        title: r.ge ? r.program_title : shownTitle(r.program_title), award: r.award, checked: !!r.checked,
+        title: r.ge ? r.program_title : shownTitle(r.program_title), award: r.award, bar: r.bar,
         display: r.counts ? { counts: r.counts } : undefined
       };
-      p.ge = !!r.ge; p.low = r.low || null;   // the publish's marks, on an opened record too
+      p.ge = !!r.ge; p.low = r.low || null; if (typeof r.bar === "number") p.bar = r.bar;   // the publish's marks, on an opened record too
       return p;
     });
   }
@@ -4590,9 +4592,9 @@
   }
   var CPLPW_FILTERS = [["", "All"], ["degree", "Degrees"], ["cert", "Certificates"], ["noncredit", "Noncredit"],
     ["map", "Course maps"], ["here", "CPL here"], ["none", "No credit yet"], ["adopt", "Could adopt"], ["consider", "For consideration"],
-    ["conf", "Confirmed"], ["fail", "Fails a check"]];
-  // Record checks are a reviewer's: Confirmed and Fails a check show to a signed-in reviewer alone.
-  function filtersShown() { return CPLPW_FILTERS.filter(function (f) { return !/^(conf|fail)$/.test(f[0]) || !!roepSession(); }); }
+    ["low", "Low confidence"], ["fail", "Fails a check"]];
+  // Low confidence and Fails a check are a reviewer's. The checks are read one college at a time, so the second needs one.
+  function filtersShown() { return CPLPW_FILTERS.filter(function (f) { return f[0] === "low" ? !!roepSession() : f[0] !== "fail" || !!roepSession() && !!listMem.college; }); }
   function filterShown(id) { return filtersShown().some(function (f) { return f[0] === id; }); }
   function pathwayRows(items, idxs, dir, directory, recs) {
     var byCtl = {};
@@ -4608,18 +4610,18 @@
         r.t = p.title || ""; r.a = awardShort(p.award); r.g = awardGroup(p.award);
         r.tot = tot && tot.min != null ? fmtU(tot.min) + (tot.max != null && tot.max !== tot.min ? " to " + fmtU(tot.max) : "") + " " + (measure === "hours" ? "hours" : "units") : "";
         r.n = cnt ? cnt.courses : null; r.h = cnt ? cnt.here : null; r.ad = cnt ? cnt.adopt : null; r.c = cnt ? cnt.consider : null;
-        r.rec = roepChecked(p) ? "Confirmed" : "Beta draft"; r.conf = roepChecked(p);
+        r.bar = roepBar(p);
         r.low = p.low || null;   // the publish's own mark: a low confidence bar, and what its checks found
         r.fail = !!(checks && statFails(checks).length);
       } else if (it.kind === "directory") {
         var d = dir ? resolveDirectory(p, dir, directory) : null;
         r.t = p.program || ""; r.a = p.degree || "Baccalaureate degree"; r.g = "degree"; r.tot = "";
         r.n = null; r.h = d ? d.mineCourses : null; r.ad = d ? Math.max(0, d.potentialCourses - d.mineCourses) : null; r.c = null;
-        r.rec = "Directory"; r.conf = false; r.fail = false;
+        r.bar = null; r.fail = false;
       } else {
         r.t = p.program || p.title || ""; r.a = p.degree ? "Course map, " + p.degree : "Course map"; r.g = "map";
         r.tot = p.total_units ? fmtU(p.total_units) + " units" : ""; r.n = null; r.h = null; r.ad = null; r.c = null;
-        r.rec = "Course map"; r.conf = false; r.fail = false;
+        r.bar = null; r.fail = false;
       }
       r.col = p.college || ""; r.ctl = p.control_number || "";
       r.hay = (r.t + " " + r.a + " " + (p.control_number || "") + " " + (p.field || "") + " " + r.col).toLowerCase();
@@ -4633,7 +4635,7 @@
       case "none": return r.h === 0;   // a program not counted yet has no figure, so it is not among them
       case "adopt": return r.ad > 0;
       case "consider": return r.c > 0;
-      case "conf": return r.conf;
+      case "low": return !!r.low;
       case "fail": return r.fail;
       default: return true;
     }
@@ -4855,7 +4857,7 @@
     var all = roepTable.error ? [] : roepPrograms().map(function (p) {
       var c = p.display && p.display.counts;
       return { college: p.college, control: String(p.control_number), title: p.title || "", award: p.award || "", pattern: !!p.ge, low: p.low || null,
-        group: /^baccalaureate/i.test(p.award || "") ? "bachelor" : awardGroup(p.award), here: c ? c.here : null, adopt: c ? c.adopt : null, courses: c ? c.courses : null, checked: roepChecked(p) };
+        group: /^baccalaureate/i.test(p.award || "") ? "bachelor" : awardGroup(p.award), here: c ? c.here : null, adopt: c ? c.adopt : null, courses: c ? c.courses : null, low: !!p.low };
     });
     if (/^(search|college)$/.test(up)) all.forEach(function (r) { on[roepId(r.college, r.control)] = true; });
     return {
@@ -5215,7 +5217,7 @@
   }
   // A List by what it shows.
   var LISTS = { degree: "Degrees", cert: "Certificates", noncredit: "Noncredit programs", map: "Course maps", here: "Programs where credit counts", adopt: "Programs with credit to adopt",
-    consider: "Programs for consideration", conf: "Confirmed programs", fail: "Programs that fail a check" };
+    consider: "Programs for consideration", low: "Programs with low confidence", fail: "Programs that fail a check" };
   function listTitle(L) { return { creds: "Every credential", colleges: "Every college" }[L.lens] || LISTS[L.f] || "Every program"; }
   /* A view just opened starts at the top, with its title, or its way back, in the keyboard's hands. A List opened on some
      of its rows starts at the figure or the word that names them, so the rows are in sight. */
@@ -5873,15 +5875,14 @@
       function programsIn(rs) { return alone ? rs.filter(function (r) { return r.kind === "roep"; }) : rs; }
       function passes(r, L) { return !alone ? cplpwFilterPass(r, L) : L.f === "map" ? r.kind !== "roep" : r.kind === "roep" && cplpwFilterPass(r, L); }
       function credRows() { var c = credSet(college); return c ? c.here.concat(c.could) : []; }
-      // A record whose confidence is low shows its bar here too (Sam, 2026-11-28: a bar and a public flag, nothing hidden).
-      // What its checks found is a pointer away, and in words on the program's own page.
-      function recordCell(r) {
-        if (!r.low) return null;
-        var m = window.CPL_PATHWAYS_TAB.parts.confidence(r.low.bar);
-        m.className += " cplpwl-low"; if (r.low.says.length) m.title = r.low.says.join(" ");
-        return [r.rec, m];
+      // Every record's confidence, as its bar and its number (Sam, 2026-11-28 and 2026-12-30). What a low one's checks found
+      // is a pointer away, and in words on the program's own page.
+      function barCell(r) {
+        if (r.bar == null) return null;
+        var m = window.CPL_PATHWAYS_TAB.parts.confidence(r.bar);
+        if (r.low) { m.className += " cplpwl-low"; if (r.low.says.length) m.title = r.low.says.join(" "); }
+        return [m];
       }
-      function recordWords(r) { return r.rec + (r.low ? ", confidence " + r.low.bar + " of 100" : ""); }
       var engine = window.CPL_COMMONS_LIST ? window.CPL_COMMONS_LIST.create({
         prefix: "cplpwl-", frPrefix: "cplpwl-fr-",
         noun: { many: "pathways", region: (state ? "Every college" : college) + "'s pathways, A to Z", keyHeader: "Control number",
@@ -5897,7 +5898,7 @@
             { h: "CPL here", w: 6, n: true, v: function (r) { return r.h; } },
             { h: "Could adopt", w: 6, n: true, v: function (r) { return r.ad; } },
             { h: "For consideration", w: 7, n: true, v: function (r) { return r.c; } },
-            { h: "Record", w: 12, v: function (r) { return r.rec; }, cell: recordCell, out: recordWords }]);
+            { h: "Confidence", w: 12, n: true, v: function (r) { return r.bar; }, cell: barCell }]);
         },
         key: function (r) { return r.key; }, keyOut: function (r) { return r.ctl; }, title: function (r) { return r.t; }, render: paintList,
         filters: filtersShown(), filterPass: passes, hay: hayOf, findWords: true,
@@ -6098,7 +6099,6 @@
         // The fourth card counts programs too (Sam, 2026-11-06, call 1: "Yes to all"), so every card opens the List.
         card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs a statewide recommendation names", "consider", notYet);
         // No Confirmed card: a person's confirm is a score input, never a count on the front (Sam, 2026-11-30; S758).
-        // The List keeps its Confirmed filter as provenance.
       }
       paintList();
       // A press is never pulled out from under a finger (S880: at Cerritos the records arrived between the press and its

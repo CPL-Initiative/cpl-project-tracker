@@ -14,8 +14,11 @@ live. A read that fails or comes back short writes no file, and the page reads t
 --keep URL: the copy now published. When it is under an hour old it is written through and the database is not asked, so
 twenty publishes in an hour cost one read.
 
-One row: [college, control number, title, award, checked, CPL here, could adopt, for consideration, courses], the college
-and the award as places in their own lists; a program with no counts yet ends at `checked`.
+One row: [college, control number, title, award, 0, CPL here, could adopt, for consideration, courses], the college and the
+award as places in their own lists; a program with no counts yet ends at the 0. That 0 said whether a person had
+confirmed the record, which no page tells since 2026-12-30 (Sam: "Now we are using a confidence score and multiple
+measures"); it stays so that a page opened before the change reads the rest of the row right.
+bars: each row's confidence, 0-100, in the rows' order, null where none was worked out.
 
 Three lists beside the rows say what a row cannot (Sam, 2026-11-28), so no page holds a rule of its own:
   ge      the rows, by place, that are general education patterns (Cal-GETC, IGETC, CSU GE-Breadth). They leave the
@@ -52,7 +55,7 @@ import _harvest_gap_census as G  # noqa: E402
 import _program_confidence_bar as B  # noqa: E402
 
 PAGE, KEEP_MINUTES = 500, 60
-SELECT = ("college,control_number,program_title,award,checked,counts:display->counts,"
+SELECT = ("college,control_number,program_title,award,counts:display->counts,"
           "bar:display->checks->confidence_bar->value,flags:display->checks->flags")
 COUNTS = ("here", "adopt", "consider", "courses")
 # Where the display build stops calling a score low.
@@ -153,7 +156,7 @@ def pack(rows: list[dict], platforms: list[dict], at: str, absent: list[dict] | 
     out, ge, low, flags = [], [], [], {}
     place = lambda words: flags.setdefault(plain(words), len(flags))
     for i, r in enumerate(rows):
-        row = [ci[r["college"]], r["control_number"], r["program_title"], ai[r["award"] or ""], 1 if r["checked"] else 0]
+        row = [ci[r["college"]], r["control_number"], r["program_title"], ai[r["award"] or ""], 0]
         if r.get("counts"):
             row += [r["counts"].get(k) or 0 for k in COUNTS]
         out.append(row)
@@ -164,6 +167,7 @@ def pack(rows: list[dict], platforms: list[dict], at: str, absent: list[dict] | 
     lost = [[ci[p["college"]], p["control_number"], p["program_title"], ai[p["award"] or ""], p["bar"], place(p["words"])] for p in gone]
     return {"at": at, "n": len(out), "counted": sum(len(r) > 5 for r in out), "colleges": colleges, "awards": awards,
             "platforms": {p["college"]: p["catalog_platform"] for p in platforms if p.get("college")}, "rows": out,
+            "bars": [r["bar"] if isinstance(r.get("bar"), (int, float)) else None for r in rows],
             "ge": ge, "low": low, "low_under": LOW_UNDER, "low_codes": LOW_CODES, "absent": lost, "flags": list(flags)}
 
 
@@ -171,7 +175,7 @@ def fresh(data, now: dt.datetime) -> bool:
     """A copy written before the lists that stand beside the rows is read again, however new it is."""
     try:
         age = now - dt.datetime.fromisoformat(data["at"].replace("Z", "+00:00"))
-        return (bool(data["rows"]) and data["n"] == len(data["rows"]) and all(isinstance(data[k], list) for k in ("ge", "low", "low_codes", "absent", "flags"))
+        return (bool(data["rows"]) and data["n"] == len(data["rows"]) == len(data["bars"]) and all(isinstance(data[k], list) for k in ("ge", "low", "low_codes", "absent", "flags"))
                 and dt.timedelta(0) <= age < dt.timedelta(minutes=KEEP_MINUTES))
     except (KeyError, TypeError, ValueError, AttributeError):
         return False
