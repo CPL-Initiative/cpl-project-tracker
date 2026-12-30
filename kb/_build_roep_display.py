@@ -242,9 +242,16 @@ class Identity:
         """Every id the course holds, strongest first: by its control number, by the college's own code, and a
         common course number by itself (_common_numbers)."""
         if control and control in self.by_control:
-            return self._order(self.by_control[control])
+            return self._order(self._with_cid(self.by_control[control]))
         own = self.by_code.get((norm_college(college), ck(code)))
-        return self._order(own) if own else list(self.common.get(ck(code)) or ())
+        return self._order(self._with_cid(own)) if own else list(self.common.get(ck(code)) or ())
+
+    def _with_cid(self, ids) -> set:
+        """A common course number brings its C-ID along whichever way its card was found, since a college that takes up
+        the number often leaves the C-ID blank. A course that claims a C-ID of its own keeps that one alone."""
+        if any((self.live.get(i) or {}).get("kind") == "C-ID" for i in ids):
+            return set(ids)
+        return set(ids).union(*((self.common.get(ck(i)) or [i])[1:] for i in ids))
 
     def mid(self, college: str, code: str, control: str | None = None) -> str | None:
         ids = self.ids(college, code, control)
