@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 740 (Dec 30, 08:12Z)
+
+- **Round 18 (#5848) is ready,** head `f5376df335a29d15d1a5baa8553a631fc4893ec8`; its helper has reported and is done. One background job posts the Ready line when `test` is green again (stop it once COBIx has answered), one (`$S/door/after18.sh`) waits for the merge, then runs the three loads (Sequoias 7, Feather River 6, MiraCosta 2), Foothill's reread (`force=52685684387`, 06103) and one display step. **Push nothing to that branch; merge nothing of mine that builds the page file before it.**
+- **A small fix to make:** the loader's rule `held_by_other_program` leaves out MiraCosta 15183 and 22006 (*Child Development Teacher*, printed in the catalog); a tracked row and #5848's text name a narrow fix. Take it together with Hartnell 31590's title rule (`hunt-programs-hartnell-31590-loader-title-rule-s880`) in one small pull request after #5848 merges.
+- **Outcomes printed where our record holds none:** MiraCosta 41611, 46055. None printed: Feather River 44522, 45095; East Los Angeles 18010, 45028; Crafton Hills 35822, 45714. Every Sequoias record has them.
+- Foothill 06103's credit: 34.5 of 39.5 units once its lists read as choices (it showed 57.5, then the cap at 39.5).
+- Three helpers run now: rounds 19 and 20, and Sierra's count; one place is free (round 21: Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced, Porterville, 7 each).
+
 ## NEWEST STATE, 739 (Dec 30, 08:05Z)
 
 - **Checkpoint 19 is #5849,** ready, head `802543091c`, its 58 tests pass here; it merges when `test` is green.
