@@ -3910,7 +3910,7 @@
       "kind": "outline_read_fault",
       "college": "Coastline Community College",
       "source": "Course outlines, read run 52540760915",
-      "reason": "a new-only reread asks for 18 courses (the records name 570 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 552); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 20 courses (the records name 574 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 554); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-29",
       "frees": {
         "n": 24,
@@ -4149,7 +4149,7 @@
       ],
       "pillar": "Collect",
       "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
-      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 21 hold a live record (Golden West 15, Orange Coast 3, Coastline 2, Moorpark 1). No page of the right college was found for any since Dec 2."
+      "recheck_note": "S880, 2026-12-30 (round s880v): the missing-records rounds have read each college's own 2026-27 catalog, and 20 of the 21 have a verdict from it: Golden West's 15 (round s880c), Orange Coast's 3 (s880e, one of them, 08641, with a record at 75) and Coastline's 2 (s880v: 18050 prints as the transfer degree 41337 alone, and 37793 is not in the catalog). Moorpark 39413 UCTP Chemistry is the one left. Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 0 of the 21 hold a live record (Golden West 15, Orange Coast 3, Coastline 2, Moorpark 1). No page of the right college was found for any since Dec 2."
     },
     {
       "kind": "outline_reread",
@@ -4735,7 +4735,7 @@
         "No source"
       ],
       "from": "S819, 2026-12-16 (the 446 staged program records of the Dec 14 rounds)",
-      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 14 of Grossmont College's rows from the Dec 14 rounds batch carry public false, the same 14 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
+      "recheck_note": "S880, 2026-12-30 (round s880v): four of the 14 were read again from the Cardiovascular Technology page they cite. 05011, 21389, 21390 and 43515 each added the page's three areas of emphasis together. 05011 and 21389 now hold the Invasive area, 43515 the Adult Echocardiography area, and 21390 offers the two noninvasive areas as one choice. Their confidence stays under 80 (05011 and 43515 at 70, 21389 at 60, 21390 at 50), so they still wait for a person. The step=reread of batch hand_filed_20261214_rounds with force=20261230 brings them live. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 14 of Grossmont College's rows from the Dec 14 rounds batch carry public false, the same 14 as filed on Dec 16; none is checked by a person and none was read again (the batch's newest load there is Dec 16). The row stays."
     },
     {
       "kind": "outline_reread",
@@ -5098,7 +5098,7 @@
       "kind": "outline_reread",
       "college": "Bakersfield College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1373 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
+      "reason": "SLOs are loaded with courses left, and its SLOs came from the eLumen guest read 46306454606 (kb/course_outcomes/elumen_bakersfield), which a catalog reread does not count, so it would ask for all 1422 record courses; the reread is a full guest read of tenant bakersfield (course-outcomes-read.yml, road guest)",
       "found_on": "2026-12-27",
       "frees": {
         "n": 11,
@@ -8349,7 +8349,7 @@
       "from": "S803n night run, the 11:12Z firing of 2026-12-13",
       "found_on": "2026-12-13",
       "recheck_on": "2027-01-03",
-      "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19976 holds no live row. No page read names it yet."
+      "recheck_note": "S880, 2026-12-30 (round s880v): the college's 2026-27 list of 95 programs was read whole. It names no program for heritage speakers, and its one Spanish program is the A.A.-T degree (40244), which prints 5 of the 8 courses the state lists for this one. The round's verdict is not in the current catalog, and the college's own gap file keeps counting the program. What is left is a person's word that the catalog does not print it. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19976 holds no live row. No page read names it yet."
     },
     {
       "kind": "outline_by_hand",
@@ -10241,7 +10241,7 @@
       "rank": null,
       "what_is_unreachable": null,
       "note": "suggested owner in the Programs check: COBI fix 4h (routed, not landed)",
-      "recheck_note": "S872n, 2026-12-24 about 12:17Z: partly moved since this row was filed. kb/collection_lane.py now holds four colleges (Lassen, Allan Hancock, Chabot, Santiago Canyon; Cosumnes River left in S720). HELD_S681 in kb/_program_named_gaps.py still names 12, Cosumnes River among them, with no date or owner on any."
+      "recheck_note": "S880, 2026-12-30 (round s880v): one effect of the hold. Lassen's IGETC certificate (18331) is retired for Cal-GETC, and the census gives no label to a program of a college the lane holds, so it stays in the gap with no bar, where the same certificate at another college scores 0 and says why. S872n, 2026-12-24 about 12:17Z: partly moved since this row was filed. kb/collection_lane.py now holds four colleges (Lassen, Allan Hancock, Chabot, Santiago Canyon; Cosumnes River left in S720). HELD_S681 in kb/_program_named_gaps.py still names 12, Cosumnes River among them, with no date or owner on any."
     },
     {
       "area": "programs",
