@@ -138,6 +138,14 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 699 (Dec 30, 04:58Z)
+
+- **#5835, my read is done: 13 of its programs, none wrong** (eight emptied, five mended: Santa Ana 04238, Long Beach 11314 with its two options grouped, Cerritos 45261, College of the Desert 04337, Laney 21554). It waits for its helper's report; then ready, COBIx, and after the merge the 32 reread lines and the one load line, one at a time (`bash $S/door/reread_seq.sh`).
+- **The cap's tests run** (`bk7bcfz0o`: the page file rebuilt, 11 Python files, then the browser tests that read the page file). Its own test passes (six new checks in `tests/roep_display_test.py`, not committed yet).
+- **Los Angeles Trade-Technical 21842's fault is the missing `option_group`** on *OPTION 1: DAY PROGRAM* and *OPTION 2: EVENING PROGRAM*; Long Beach 11314 shows the shape (`option_group: 'Administrative Options'`).
+- Subscribed since 04:55Z: #5836 and #5837, both mine; #5837 stays a draft until Sam's yes.
+- Told Sam at 04:58Z: the 11 programs, the three pull requests, the 37 subjects question again.
+
 ## NEWEST STATE, 698 (Dec 30, 04:57Z)
 
 - **Eight of #5835's emptied programs read by hand: all sound** (the evidence names the catalog's own list, the nearest printed program and its record). Left of the sample: 4 or 5 of the 11 mended.
