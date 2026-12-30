@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 656 (Dec 30, 01:22Z)
+
+- **Round 14, its helper's second report.** The load lines (`gh workflow run program-requirements-college.yml -f step=load -f college="…" -f only=…`) and the undo stand in `hand_filed_20261229_missing_14.json`; expect 10, 9, 1 and 2 new rows. **For a person:** 42678, 20632 (2 of the state's 5 courses), 04223, 12331 (close matches); 01957 (the page says 43 units, its lists add to 47.5); 45097 (from Laney's own Cal-GETC form); 40742 (HSE650 where the state lists HSE 640S); 32777 (prints neither course the state lists). Hartnell 31146 and 43620 share a page, as do 35458 and 44729; Santa Ana 46120 and 46121 share one entry.
+- **It needs `main` once after #5808** (12 files conflict): tell `a7bdb336fcd75b399` as soon as #5808 is on `main`; it need not wait for #5817, which goes third.
+- **COBIx on #5821's newer head** (`432bd9097f`, comment 8205961842): the same blocker, seen before the helper had it. Its card words read fine.
+
 ## NEWEST STATE, 655 (Dec 30, 01:20Z)
 
 - **Round 14: six of its 22 records read (20632, 42678, 04223, 12331, 45097, 31594), none wrong;** each says how it differs from the state's title. **Merge order, for the three that rebuild the same generated files:** #5808 first (one check left), then #5819 takes `main` in once (its helper `a7bdb336fcd75b399`, worktree `links`, is told so and waits for the word), ready, merge; then #5817 the same way (worktree `front`). A verdict carries over when later commits only merged `main`.
