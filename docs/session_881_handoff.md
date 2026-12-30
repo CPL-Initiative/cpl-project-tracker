@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 631 (Dec 30, 00:40Z)
+
+- **Round 13 (#5796) merged at 00:39:59Z;** `main` is green again. Its load (`$S/door/load76.sh` with `load_13.json` from `kb/program_requirements_college/hand_filed_20261229_missing_13.json`) waits for the refresh's mend, as Sam was told.
+- **#5808 (round 15) conflicts with `main` since then:** its helper is told to take `main` in once, after its answer to COBIx, with the round scripts. Rounds 14 and 16 will meet the same.
+- The database answered at 00:40:15Z at once, nothing running.
+- Sierra's nine accessibility views: 8 of 9 begun (job `bvv0d1rk1`); then her pull request (block 629). The lists: block 630.
+
 ## NEWEST STATE, 630 (Dec 30, 00:39Z)
 
 - **The lists: branch `claude/lists-slow-database-s880`, head `c69f1d88e4`** (worktree `verify`, from `origin/main` at `3918c1f62f`; no test, no pull request; low-risk file). In `commons_canonical_lists.js`: `restGet` reads through `inTime(read)` with `READ_MS` 20000 (the database cuts its own statements at 8 seconds), `loadTab`'s words are *The database did not answer in time.* / *This list could not be read.*, and `#ccol-again` *Try again* stands under the line. **Next:** the counts that read *All (0)* and *Curate (0)* while nothing has loaded (find them in the *Show* menu's builder), the other reads with no limit (`getJSON`, `fetchText`, line 1273's own), a test (`tests/cc_list_slow_database.test.js`: a read that never answers; Try again reads once more and shows the rows; a slow read under 20 seconds is kept; a tab changed meanwhile is not repainted), the 55 list tests (`$S/words/small_tests.txt`), a picture, accessibility (`commons-lists` targets), the pull request.
