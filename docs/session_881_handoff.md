@@ -138,6 +138,13 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 724 (Dec 30, 06:26Z)
+
+- **#5835 (wrong-page round 2) is ready** since 06:25Z, head `9a30eb0b789234e7f0cb4ce628c3b48b9730eacc`; its helper `ae9e259318110a6d5` has reported and is done (81: 58 not in the catalog, 11 mended, 4 right, 8 closed to the reader). One background job posts the Ready line when its newest `test` is green (`$S/ready2.sh`); a second (`$S/door/wp2_after.sh`) waits for the merge, then runs the 32 rereads (`$S/door/wp2_reread.txt`), the one load (Long Beach City 11314) and one display step, nothing in minutes 08 to 20 of an hour. **Push nothing to that branch, and merge nothing of mine that builds the page file before it.**
+- **The 15 noncredit records are posted** (06:20Z to 06:23Z); the display run 52694266036 runs. Then the live count (23 before, 8 expected), one line to Sam.
+- Three helpers' places: two run (rounds 17 and 18); one is free for round 19 (the 9s: Cosumnes River, Long Beach City, Mission, Norco, San Diego Miramar; the ten at Trade-Technical; the eight noncredit programs in units).
+- The next check-in stands at 07:16Z (`trig_01RCeAfmenSzEbucjNsuixic`).
+
 ## NEWEST STATE, 723 (Dec 30, 06:11Z)
 
 - **#5842 merged at 06:10:49Z;** the background job (`bnncy11hj`) starts the three rereads after 06:20Z, then a display step.
