@@ -1,4 +1,4 @@
-{"schema":1,"college":"Imperial Valley College","slug":"imperial_valley","basis":"live","census_at":"2026-12-30 00:43Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Imperial Valley College","slug":"imperial_valley","basis":"live","census_at":"2026-12-30 01:33Z","correction_rules":false,"programs":[
 {"cn":"30263","title":"Building Construction Technology: Carpentry Specialization","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"load","url":"https://imperial.curriqunet.com/catalog/iq/8518/8606/8647"},
 {"cn":"45036","title":"California General Education Transfer Curriculum","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"not_loaded","lever":"reconcile_then_load","url":"https://imperial.curriqunet.com/catalog/iq/8518/8606/8639"},
 {"cn":"39802","title":"Chicana/o Studies","award":"A.A. Degree","cause":"not_loaded","lever":"load","url":"https://imperial.curriqunet.com/catalog/iq/8518/8580/8311"},

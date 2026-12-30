@@ -1,10 +1,10 @@
 # Harvest heading agreement
 
-A dated snapshot of main at commit 9a5f141b1653 (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
+A dated snapshot of main at commit 21e5347a53b3 (2026-12-30; the newest capture it reads started 2026-12-25), written by `kb/_program_requirements_heading_agreement.py` from the files that commit holds. A dispatch of `harvest-gap-census.yml` rewrites it beside the gap census; nothing gates a PR on it, so it can trail the records. Each record's own heading against the program it is filed under (COCI title and award).
 
-All colleges: 20520 records, 16903 agree, 200 disagree (133 of them pass on the committed files), 3417 cannot tell (242 say the heading is not in their text; 75 name an award and none of the program's title words, 70 of them passing, set aside).
+All colleges: 20521 records, 16908 agree, 182 disagree (127 of them pass on the committed files), 3431 cannot tell (237 say the heading is not in their text; 73 name an award and none of the program's title words, 70 of them passing, set aside).
 
-The heading check (a heading that names another award type and some of the program's title) would fail 99 records that pass on the committed files (passes_live), 31 of them a transfer degree and a local degree crossed. It is in no pass rule.
+The heading check (a heading that names another award type and some of the program's title) would fail 97 records that pass on the committed files (passes_live), 31 of them a transfer degree and a local degree crossed. It is in no pass rule.
 
 A window bound to the next program (`after`) opens on the program's own control-number line and then names another program's title and award: the catalog prints the number after its program, and the reader cut the page from it. Seen only where the capture kept each pick's opening.
 
@@ -19,16 +19,15 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Los Angeles Harbor College | main | 111 | 108 | 0 | 0 | 3 | 6 (5) | 6 (5) | Academic Plan 107 | under_heading |
 | Shasta College | main | 115 | 71 | 5 | 4 | 39 | 0 (0) | 5 (4) | none seen | no number line |
 | West Los Angeles College | main | 204 | 100 | 5 | 4 | 99 | 0 (0) | 5 (4) | none seen | no number line |
-| Sacramento City College | main | 204 | 188 | 4 | 3 | 12 | 0 (0) | 4 (3) | none seen | no number line |
 | East Los Angeles College | main | 136 | 36 | 3 | 2 | 97 | 0 (0) | 3 (2) | Academic Plan 104 | under_heading |
 | Lassen College | main | 64 | 57 | 3 | 1 | 4 | 0 (0) | 3 (1) | none seen | no number line |
 | City College of San Francisco | main | 317 | 267 | 2 | 2 | 48 | 0 (0) | 2 (2) | none seen | no number line |
 | Clovis Community College | main | 109 | 95 | 2 | 1 | 12 | 0 (0) | 2 (1) | none seen | no number line |
 | Los Angeles Pierce College | main | 187 | 112 | 0 | 0 | 75 | 2 (2) | 2 (2) | State Code 129 | unclear |
-| Los Angeles Southwest College | main | 94 | 81 | 2 | 0 | 11 | 0 (0) | 2 (0) | none seen | no number line |
 | Los Angeles Trade Technical College | main | 168 | 134 | 2 | 1 | 32 | 0 (0) | 2 (1) | none seen | no number line |
 | Ohlone College | main | 145 | 122 | 2 | 2 | 21 | 0 (0) | 2 (2) | none seen | no number line |
 | Porterville College | main | 79 | 45 | 2 | 1 | 32 | 0 (0) | 2 (1) | none seen | no number line |
+| Sacramento City College | main | 204 | 190 | 2 | 2 | 12 | 0 (0) | 2 (2) | none seen | no number line |
 | Santa Monica College | main | 231 | 211 | 2 | 0 | 18 | 0 (0) | 2 (0) | none seen | no number line |
 | American River College | main | 358 | 350 | 1 | 0 | 7 | 0 (0) | 1 (0) | none seen | no number line |
 | Calbright College Credit | main | 13 | 0 | 1 | 0 | 12 | 0 (0) | 1 (0) | none seen | no openings kept |
@@ -44,6 +43,7 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Folsom Lake College | main | 107 | 99 | 0 | 0 | 8 | 0 (0) | 0 (0) | none seen | no number line |
 | Los Angeles City College | main | 244 | 222 | 0 | 0 | 22 | 0 (0) | 0 (0) | Academic Plan 153, State Code 161 | at_heading |
 | Los Angeles Mission College | main | 127 | 25 | 0 | 0 | 102 | 0 (0) | 0 (0) | none seen | no number line |
+| Los Angeles Southwest College | main | 94 | 81 | 0 | 0 | 13 | 0 (0) | 0 (0) | none seen | no number line |
 | Mendocino College | main | 107 | 104 | 0 | 0 | 3 | 0 (0) | 0 (0) | none seen | no number line |
 | San Diego College of Continuing Education | main | 100 | 77 | 0 | 0 | 23 | 0 (0) | 0 (0) | none seen | no number line |
 | Santiago Canyon College | main | 222 | 188 | 0 | 0 | 34 | 0 (0) | 0 (0) | none seen | no number line |
@@ -63,18 +63,17 @@ A suspect record has a heading that disagrees with its program, or was read from
 | Coalinga College | 4 | 0 | 0 |
 | San Diego Mesa College | 4 | 4 | 0 |
 | Glendale Community College | 3 | 2 | 0 |
-| Sacramento City College | 3 | 1 | 1 |
 | College of Marin | 2 | 2 | 0 |
 | Diablo Valley College | 2 | 2 | 0 |
 | Mission College | 2 | 0 | 0 |
 | Ohlone College | 2 | 2 | 0 |
+| Sacramento City College | 2 | 1 | 1 |
 | Santa Ana College | 2 | 2 | 0 |
 | Antelope Valley College | 1 | 0 | 0 |
 | Cabrillo College | 1 | 1 | 0 |
 | City College of San Francisco | 1 | 1 | 0 |
 | Clovis Community College | 1 | 1 | 0 |
 | College of San Mateo | 1 | 1 | 0 |
-| Contra Costa College | 1 | 0 | 0 |
 | Irvine Valley College | 1 | 1 | 0 |
 | Lassen College | 1 | 1 | 0 |
 | Los Angeles Trade Technical College | 1 | 1 | 0 |
