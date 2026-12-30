@@ -17,8 +17,15 @@ For each credential family on the page this build:
 
 **Get credit at, first (S881, 2026-12-30).** The page's `credit` lists were written once in November too, so the page
 showed 255 pairings of a credential with a college that gives credit where the Credential Catalog had 334 for the same
-credentials, and CompTIA Security+ read 1 college against 25. `credit_lists()` adds every college in those credentials'
-`a` (gives credit today). It takes none away: a pairing the page holds and these credentials do not is kept and printed.
+credentials, and CompTIA Security+ read 1 college against 25. `credit_lists()` lists the colleges in those credentials'
+`a` (gives credit in MAP today). A college MAP no longer lists leaves, and is printed: nine did on the first run, seven of
+them colleges that wrote the exhibit and list no credit for it, so the page sent students to a college with nothing to
+give. A credential whose exhibits no canonical credential files keeps its list. A run that would take away more than one
+pairing in ten writes nothing and exits 3, since a short MAP export is likelier than that many colleges stopping at once.
+
+What the page counts from those lists follows them (`settle()`): a credential's `status` (no college gives credit:
+`build`; one: `thin`; more: `adopt`), which files it under a tab and a card, and the two totals of noncredit programs
+whose own college gives credit or could adopt it. Security+ stood under "only one college gives credit" with 25.
 
 A family with no exhibit to adopt keeps an empty list: the page has nothing to offer it. A college the page's region
 list cannot place is counted and printed (nothing drops silently).
@@ -80,7 +87,7 @@ def credit_lists(core: dict, adoption: dict) -> tuple[dict, dict]:
     xw = crosswalk()
     creds, colleges = adoption["credentials"], adoption["colleges"]
     by_exhibit, page = filed_under(creds), page_colleges(core, xw)
-    lists, kept, unplaced = {}, [], set()
+    lists, left, unplaced = {}, [], set()
     for f in core["fams"]:
         rows = [list(r) for r in f.get("credit") or []]
         own = {b[0]: i for i, b in enumerate(f["builders"])}
@@ -100,9 +107,10 @@ def credit_lists(core: dict, adoption: dict) -> tuple[dict, dict]:
                         held.add(spot[0])
                         rows.append([spot[0], spot[1], own.get(spot[0], i if usual is None else usual)])
         if today:
-            kept += [(f["id"], r[0]) for r in rows if r[0] not in today]
+            left += [(f["id"], r[0]) for r in rows if r[0] not in today]
+            rows = [r for r in rows if r[0] in today]
         lists[f["id"]] = sorted(rows, key=lambda r: r[0])
-    return lists, {"kept": kept, "unplaced": sorted(unplaced)}
+    return lists, {"left": left, "unplaced": sorted(unplaced)}
 
 
 def build(core: dict, adoption: dict) -> tuple[dict, dict]:
@@ -141,14 +149,28 @@ def build(core: dict, adoption: dict) -> tuple[dict, dict]:
     return lists, {"families": report, "unplaced": sorted(unplaced), "unmatched": unmatched}
 
 
+def settle(core: dict) -> None:
+    """Set what the page counts from its lists: each credential's status, and the noncredit programs' two totals."""
+    own = {"credit": set(), "potential": set()}
+    for f in core["fams"]:
+        gives, could = ({r[0] for r in f.get(k) or []} for k in ("credit", "potential"))
+        f["status"] = "adopt" if len(gives) > 1 else "thin" if gives else "build"
+        for p in f.get("progs") or []:
+            if p[-1] == "nc" and p[0] in gives | could:
+                own["credit" if p[0] in gives else "potential"].add((p[0], p[1]))
+    if "totals" in core:
+        core["totals"].update(nc_own_credit=len(own["credit"]), nc_own_could=len(own["potential"]))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    core = json.load(open(CORE, encoding="utf-8"))
+    with open(CORE, encoding="utf-8") as fh:
+        text = fh.read()
+    core = json.loads(text)
     adoption = json.load(open(ADOPTION, encoding="utf-8"))
     credit, said = credit_lists(core, adoption)
-    stale = any((f.get("credit") or []) != credit[f["id"]] for f in core["fams"])
     pairs = sum(len(f.get("credit") or []) for f in core["fams"])
     for f in core["fams"]:
         if len(f.get("credit") or []) != len(credit[f["id"]]):
@@ -156,10 +178,13 @@ def main() -> int:
         if credit[f["id"]] or "credit" in f:
             f["credit"] = credit[f["id"]]
     print("gives-credit pairings: %d -> %d" % (pairs, sum(len(v) for v in credit.values())))
-    for fid, college in said["kept"]:
-        print("kept (its exhibits' credentials do not list the college today): %s, %s" % (fid, college))
+    for fid, college in said["left"]:
+        print("left (MAP does not list the college's credit for it today): %s, %s" % (fid, college))
     for name in said["unplaced"]:
         print("gives credit, and the page's region list has no such college: " + name)
+    if len(said["left"]) * 10 > pairs:
+        print("REFUSED: %d of %d gives-credit pairings would leave in one run; the page keeps its lists" % (len(said["left"]), pairs))
+        return 3
     lists, rep = build(core, adoption)
     was = now = 0
     for fid, (before, after) in rep["families"].items():
@@ -172,16 +197,18 @@ def main() -> int:
         print("skipped (the page's region list has no such college): " + name)
     for fid, ex in rep["unmatched"]:
         print("skipped (no canonical credential files exhibit %s): %s" % (ex, fid))
-    stale = stale or any(f.get("potential") != lists[f["id"]] for f in core["fams"])
+    for f in core["fams"]:
+        f["potential"] = lists[f["id"]]
+    settle(core)
+    new = json.dumps(core, separators=(",", ":"))  # caep_core.json is compact JSON; keep it so
     if a.check:
-        if stale:
+        if json.loads(text) != core:
             print("STALE: rerun python3 kb/_build_adult_ed_could_adopt.py")
             return 1
         return 0
-    for f in core["fams"]:
-        f["potential"] = lists[f["id"]]
-    with open(CORE, "w", encoding="utf-8") as fh:
-        json.dump(core, fh, separators=(",", ":"))  # caep_core.json is compact JSON; keep it so
+    if new != text:
+        with open(CORE, "w", encoding="utf-8") as fh:
+            fh.write(new)
     return 0
 
 
