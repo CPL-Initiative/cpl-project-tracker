@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 800 (Dec 30, 13:05Z)
+
+- **Facts for step 2 of the missing courses (the 223, the 306, ENGL C1000E):** the 223 are `$S/nocard/split3.json` keys *another code, same title once* (211: college, number, code, title, status, the older number, its card, its code) and *another code, same title several* (12); the 306 are `$S/nocard/place.json` key *1 common number, card known* (college, number, code, title, card). Each line's units, TOP code and credit status come from `kb/reference/cb_course_basic_fall2025.csv` where the number is in it, else blank.
+- **ENGL C1000E, the cause to find:** it is in `kb/reference/ccn_courses.json` (58 numbers), and 35 rows of our list carry it in the common number column, yet no card of that name exists (57 cards), while STAT C1000E (32 rows) has one. Its rows with a C-ID stand on ENGL 100 (Bakersfield, Butte, Cerritos …); those without (Cañada …) stand on none. Look at how the morning build makes the rows of the common numbers (`ccn_rows` in the daily dashboard builder, after the raw list is read). It needs no addition: its courses are in the list already.
+
 ## NEWEST STATE, 799 (Dec 30, 13:04Z)
 
 - **Sierra's update #5860 merged 13:04:00Z (COBIx, no blockers) and is being put live** with Sam's exact command, sent once right after. A background job (`$S/deploy_wait.sh`) follows the run and its quick test; log `$S/smoke_1304.log`. **Then:** read 7c and 18 whole in the log, ask one live question (*I have CompTIA A+. Could it count toward a network security course at Sacramento City College?* or the electrical one), read the whole answer, one line to Sam.
