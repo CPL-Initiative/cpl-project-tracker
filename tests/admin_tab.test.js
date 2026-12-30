@@ -557,7 +557,8 @@ BLOCKS.push((async function () {
   check("no front on this visit, no card", !(await open({}, null)).card && !(await open({}, { on: false })).card);
   check("signed out, no card", !(await open({ jwt: false })).card);
 
-  let p = await open({ nav: [{ kind: "tab", key: "memory", hidden: true }, { kind: "tab", key: "team-phrases", audience: "magic_link" }] });
+  let p = await open({ nav: [{ kind: "tab", key: "memory", hidden: true }, { kind: "tab", key: "team-phrases", audience: "magic_link" },
+    { kind: "tab", key: "activities-projects", audience: "signed_in" }] });
   check("it opens on what the front hangs, the first marked, and says who sees it",
     p.shown().join() === "cpl-pathways,fact-sheet,sierra" && /^Pathways ?Large window/.test(p.row("cpl-pathways"))
     && !/Large window/.test(p.row("fact-sheet")) && /On view, seen by everyone/.test(p.card.textContent));
@@ -568,9 +569,9 @@ BLOCKS.push((async function () {
     [...p.card.querySelectorAll("[data-key]")].every((b) => b.getAttribute("aria-label").indexOf(b.textContent + " ") === 0)
     && p.q('[data-front="up"][data-key="sierra"]').getAttribute("aria-label") === "Move up Ask Sierra");
   p.press("more");
-  check("More places opens every other view that everyone sees, by its menu name: none kept for the team, off the menu, the front itself or this tab",
-    p.q('[data-front="more"]').getAttribute("aria-expanded") === "true"
-    && p.others().join() === "activities-projects,sierra-training" && /^Activities ?Show$/.test(p.row("activities-projects")));
+  check("More places opens what everyone sees, then what a person sees once signed in, marked Team: nothing that needs a link, is off the menu, is the front itself or this tab",
+    p.q('[data-front="more"]').getAttribute("aria-expanded") === "true" && p.others().join() === "sierra-training,activities-projects"
+    && /^Sierra Training ?Show$/.test(p.row("sierra-training")) && /^Activities ?Team ?Show$/.test(p.row("activities-projects")));
 
   p.press("down", "cpl-pathways");
   check("Move down moves it one place, keeps the keyboard on it and says where it is",
@@ -619,17 +620,18 @@ BLOCKS.push((async function () {
   check("a saved view that is now for the team keeps its place and says so in one word",
     p.shown().join() === "team-phrases,memory,activities-projects,sierra" && note("team-phrases") === "Large window, Team, No picture"
     && note("activities-projects") === "Team, No picture" && note("memory") === "Off the menu, No picture" && note("sierra") === "");
-  p.press("more"); p.press("hide", "team-phrases"); p.press("hide", "memory");
-  check("and once hidden it is not offered again", p.others().join() === "fact-sheet,cpl-pathways,sierra-training");
+  p.press("more"); ["team-phrases", "memory", "activities-projects"].forEach((k) => p.press("hide", k));
+  check("hidden, a view for people who are signed in is offered again; one that needs a link, or is off the menu, is not",
+    p.others().join() === "fact-sheet,cpl-pathways,sierra-training,activities-projects" && note("activities-projects") === "Team" && note("fact-sheet") === "");
   p.press("undo");
-  check("until Undo changes brings it back", p.shown().join() === "team-phrases,memory,activities-projects,sierra");
+  check("until Undo changes brings them all back", p.shown().join() === "team-phrases,memory,activities-projects,sierra");
   const seen = p.api._ensureDraft();
   p.api._applyRung(p.api._findTab(seen, "sierra-training").item, "signed_in");
   p.api._applyRung(p.api._findTab(seen, "activities-projects").item, "everyone");
   p.api._state.dirty = true;
-  check("a Seen by changed below counts once it is saved", p.others().indexOf("sierra-training") !== -1);
+  check("a Seen by changed below counts once it is saved", note("sierra-training") === "" && note("activities-projects") === "Team, No picture");
   await p.api._saveDraft(p.root);
-  check("then the card follows it, both ways", p.others().join() === "fact-sheet,cpl-pathways" && note("activities-projects") === "No picture");
+  check("then the card follows it, both ways", note("sierra-training") === "Team" && note("activities-projects") === "No picture");
 
   p = await open({ saveEmpty: true });
   p.press("hide", "sierra"); p.press("save"); await settle();

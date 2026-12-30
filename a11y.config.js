@@ -2303,9 +2303,9 @@ async function seedFirstLight(page, theme, view) {
 
 // Admin as a reviewer sees it (S368 UI pass): the tab is gated, so the signed-out cobi sweep
 // measures the gate. The seed holds a reviewer session and stubs the two reads that need one,
-// cobi_rls_gates() and cobi_live_session, and the menu's own (cobi_nav, no rows), which the Front page
-// card opens on. That card has its other places open and one of them added, so Save and every note
-// paint. The gate fixture gives each table the tab's surface
+// cobi_rls_gates() and cobi_live_session, and the menu's own (cobi_nav, two views kept for people who
+// are signed in), which the Front page card opens on. That card has its other places open and one of
+// them added, so Save and every note paint. The gate fixture gives each table the tab's surface
 // file names one of the seven gate shapes in turn, so every badge paints. kb/dependency_map.json
 // is a local file and loads for real. `open` names the arrange row left open: "tab" for
 // rename and sites, "vis" for who sees it.
@@ -2336,10 +2336,11 @@ async function seedAdmin(page, theme, open) {
     ];
     const GATES = names.map((t, i) => Object.assign({ tbl: t, kind: "table", policy_count: 2 }, SHAPES[i % SHAPES.length]));
     const LIVE = [{ active: true, session_url: "https://example.org/live", expires_at: new Date(Date.now() + 3600e3).toISOString(), auto_announce: true }];
+    const MENU = ["commons", "memory"].map((key) => ({ kind: "tab", key, audience: "signed_in" }));
     const real = window.fetch;
     window.fetch = function (url) {
       const u = String(url);
-      const body = /\/rpc\/cobi_rls_gates/.test(u) ? GATES : /\/cobi_live_session\?/.test(u) ? LIVE : /\/cobi_nav\?/.test(u) ? [] : null;
+      const body = /\/rpc\/cobi_rls_gates/.test(u) ? GATES : /\/cobi_live_session\?/.test(u) ? LIVE : /\/cobi_nav\?/.test(u) ? MENU : null;
       if (body) return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } }));
       return real.apply(this, arguments);
     };

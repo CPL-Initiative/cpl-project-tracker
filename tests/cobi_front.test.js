@@ -435,7 +435,8 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   o.close();
 
   /* the card and the wall together, on one page: what the card shows is what is sent, and what then hangs */
-  const sent = [], e = await open({ nav: [], before(w) {
+  const live = [row("tab", "commons", { audience: "signed_in", label: "College Collections" }), row("tab", "first-light", { audience: "magic_link" }), row("tab", "team-phrases", { audience: "magic_link" })];
+  const sent = [], e = await open({ nav: live, before(w) {
     const real = w.fetch, json = (b) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(b) });
     w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: JWT }));
     w.fetch = (u, init) => /cobi_rls_gates/.test(u) ? json([{ tbl: "cobi_nav", rls_enabled: true, select_gate: "true", policy_count: 4 }]) : init && init.method === "POST" && /\/cobi_nav$/.test(u) ? (sent.push(JSON.parse(init.body)), json(JSON.parse(init.body))) : real(u);
@@ -444,11 +445,16 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   ["cobi_admin_surface.js", "admin.js"].forEach((f) => e.w.eval(read(f)));
   e.w.CPL_ADMIN_TAB.activate(); await wait(30);
   const card = () => e.$$('.adm-front [data-front="hide"]').map((b) => b.getAttribute("data-key")), press = (act, key) => e.$('.adm-front [data-front="' + act + '"]' + (key ? '[data-key="' + key + '"]' : "")).click();
+  const offered = () => e.$$('.adm-front [data-front="show"]').map((b) => b.getAttribute("data-key")), told = (key) => words(e.$('.adm-front [data-key="' + key + '"]').closest("li"));
   check("I ⭐ the Admin tab's card opens on what hangs now", same(card(), wall(e)) && wall(e).length === 6, card() + " / " + wall(e));
+  check("I ⭐ the card and the wall both use the name saved for a view in the menu", words(e.$('.cfr-hang figcaption a[href="#commons"]')) === "College Collections" && /^College Collections ?Team/.test(told("commons")), told("commons"));
   press("hide", "commons"); press("more"); press("show", "skyview"); for (let i = 0; i < 5; i++) press("up", "skyview");
   check("I nothing changes for anyone before Save", !sent.length && !wall(e).includes("skyview"));
   const want = card(); press("save"); await wait(30);
   check("I ⭐ Save sends the card's list, and it hangs at once", sent.length === 1 && same(sent[0][0].orgs, want) && want[0] === "skyview" && same(wall(e), want), JSON.stringify(sent) + " / " + wall(e));
+  check("I ⭐ College Collections, hidden and saved, is offered again, marked Team; a view that needs a sign-in link never is", !card().includes("commons") && offered().includes("commons") && /^College Collections ?Team ?Show$/.test(told("commons")) && !offered().includes("first-light") && !offered().includes("team-phrases"), offered().join());
+  press("show", "commons"); press("save"); await wait(30);
+  check("I ⭐ and once shown and saved it hangs again", sent.length === 2 && same(wall(e), want.concat("commons")), wall(e));
   check("I no page error with the two together", !e.errors.length, e.errors.join(" "));
   e.close();
   }

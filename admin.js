@@ -753,7 +753,6 @@
       });
   }
 
-  // ── CSS (var(--token) only) ──
   // ── The front page: what On view hangs, and in what order ──
   /* cobi_front.js draws it and holds the list it starts from. The choice is one
    * row in the menu's own table (nav_overlay.js, front), so the people who arrange
@@ -765,20 +764,19 @@
     return F && F.on && F.wall && ov && ov.whenRead ? { wall: F.wall, ov: ov } : null;
   }
   /* Each place the front can hang, in the menu's order: every view but the two the
-   * menu never takes away, the front itself and this tab. The front is open to
-   * anyone, so a view is offered only while its Seen by is Everyone, read from the
-   * plan the menu itself draws. Any other view has a note: one saved before it was
-   * narrowed keeps its line and its note, and the front skips it for a reader who
-   * may not open it. */
+   * menu never takes away, the front itself and this tab. Who sees a view is its own
+   * Seen by, read from the plan the menu itself draws. A view that not everyone sees
+   * has a note, and the front skips it for a reader who may not open it. */
   function frontPlaces(host) {
-    var items = navItems(), notes = {}, out = {};
+    var items = navItems(), seen = {}, out = {};
     var all = host.ov.plan((window.CPL_NAV_GROUPS && window.CPL_NAV_GROUPS.GROUPS) || [],
       items.map(function (it) { return it.tab; })).all;
     all.groups.concat({ tabs: all.top }).forEach(function (g) {
-      g.tabs.forEach(function (t) { notes[t.tab] = FRONT_NOTES[rungOf(t).id] || ""; });
+      g.tabs.forEach(function (t) { seen[t.tab] = rungOf(t).id; });
     });
     items.forEach(function (it) {
-      if (!host.ov.PROTECTED[it.tab]) out[it.tab] = { key: it.tab, name: it.label, note: notes[it.tab] };
+      if (host.ov.PROTECTED[it.tab]) return;
+      out[it.tab] = { key: it.tab, name: it.label, seen: seen[it.tab], note: FRONT_NOTES[seen[it.tab]] || "" };
     });
     return out;
   }
@@ -813,12 +811,15 @@
       ]);
     }).join("") + '</ol><button type="button" data-front="more" aria-expanded="' + f.more + '">More places</button>';
     if (!f.more) return h;
+    /* What everyone sees comes first, then what a person sees once signed in, so a view
+     * for the team that was hidden can come back. A view that needs a sign-in link, or
+     * is off the menu, is not offered; one already saved keeps its line above. */
     var rest = Object.keys(places).map(function (k) { return places[k]; }).filter(function (p) {
-      return !p.note && list.indexOf(p.key) === -1;
-    }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+      return (p.seen === "everyone" || p.seen === "signed_in") && list.indexOf(p.key) === -1;
+    }).sort(function (a, b) { return a.note.localeCompare(b.note) || a.name.localeCompare(b.name); });
     return h + (list.length < most ? "" : '<p class="note">' + most + " places at most</p>") + '<ul role="list">'
       + rest.map(function (p) {
-        return frontRow(p, [], [frontBtn("show", "Show", p, list.length >= most)]);
+        return frontRow(p, [p.note], [frontBtn("show", "Show", p, list.length >= most)]);
       }).join("") + "</ul>";
   }
   function frontHtml() {
@@ -928,6 +929,7 @@
       .then(function () { f.saving = false; paintFront(root); });
   }
 
+  // ── CSS (var(--token) only) ──
   var CSS_ID = "cobi-admin-css";
   function ensureCss() {
     if (document.getElementById(CSS_ID)) return;

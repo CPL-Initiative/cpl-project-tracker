@@ -36,8 +36,9 @@ it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md
 - ✅ **Admin sits in the Settings category,** the first item the old lane was waiting for.
 - **Front page, first on the tab since 2026-12-30,** chooses what COBI's front shows under *On view* and in what order
   ([plan](../../plans/cobi_front_end_live_build.md)). It is one row of `cobi_nav` that is no menu item: kind `tab`, key `front-page`, the views in
-  `orgs`. The same people may save it, the same log keeps it, and a save of the menu and *Start over* both leave it alone. It offers only the views
-  whose *Seen by* is Everyone. A saved view narrowed later reads *Team* on the card, and the front skips it for a reader who may not open it.
+  `orgs`. The same people may save it, the same log keeps it, and a save of the menu and *Start over* both leave it alone. *More places* offers
+  the views whose *Seen by* is Everyone, then those for people who are signed in, marked *Team*; the front skips a view for a reader who may not
+  open it. A view that needs a sign-in link, or is off the menu, is not offered.
 - **On the tab today:** Front page, Arrange the menu, every menu item and what protects it, Blast Radius, the live-session banner, the Public Library list and
   the funding approvers.
 - **Three tabs read *Not checked*,** down from five: Activities, Military Partnerships and *Exhibits, Credit Recs, Adoption*. Every public table has row
