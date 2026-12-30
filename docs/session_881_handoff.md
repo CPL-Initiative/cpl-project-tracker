@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 719 (Dec 30, 05:45Z)
+
+- **Sierra's program search is live** (#5841 merged 05:43:18Z, run 52688907235 passed). Read at 05:45:27Z: four indexes, all valid; the function reads `a28738ab0bc7787c9ee7f759ecbe8696`; the three roles may run it; LVN gives 117 rows, as expected. **Live times, before and after:** LVN 436 → 16 ms, the EMT words 138 → 22 ms. One question asked of her at 05:46Z (`sierra-ask.yml`, *Which California community colleges offer an LVN program?*): read the job's log after `=== SIERRA ===`, then one line to Sam.
+- **To file:** the receipt `kb/migrations/2026-12-29_s880_program_search_indexes_receipt.json` (`applied`, and `after_the_apply` with this read and the times): a change under `kb/migrations/` is high-risk, so it goes with another receipt in one small pull request.
+
 ## NEWEST STATE, 718 (Dec 30, 05:44Z)
 
 - **#5839 (the cap) merged at 05:42:16Z;** a background job (`bua2a6bak`, `$S/door/display_after.sh 5839`) runs one display step for every college and prints its result. Then the live count: rows with `figure.up_to` above `coalesce(total.max, total.min)`, 0 expected (11 before), and the 11 programs looked at; one line to Sam.
