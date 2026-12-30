@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 824 (Dec 30, 14:20Z)
+
+- **Sam is told (about 14:23Z):** the nursing assistant answer still leaves Chaffey out and is being mended; #5861 was taken back before COBIx read it, since 148 pages would still have lost a chip.
+- **Sierra's follow-up is built and pushed:** `claude/sierra-one-precedent-s880`, head `da47170380`, all five points of block 822; 101 of 101 in `tests/sierra_credential_check.test.js`. **To do:** the 65 files that read the function (`$S/engl/sierra_all.txt`), a mutation for each new guard (pattern `$S/mut/sierra2/mut.py`), a TypeScript syntax look, the pull request (high risk), COBIx, the exact deploy command, the question once live, read whole.
+- Sierra's quick test after the 14:10Z deploy runs (job `be8napqhu`, `$S/smoke_1410.log`); 7c is expected to flag Chaffey.
+
 ## NEWEST STATE, 823 (Dec 30, 14:18Z)
 
 - **Sierra's follow-up is started:** worktree `synth`, branch `claude/sierra-one-precedent-s880` from `main` (nothing changed yet). The design, line numbers of `index.ts` on `main`:
