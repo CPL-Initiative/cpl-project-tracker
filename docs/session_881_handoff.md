@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 680 (Dec 30, 03:06Z)
+
+- The whole display run (52667758893) was still building its receipt on the runner at 03:06Z; its fill had not begun (242 fingerprints), the database at rest. A background job prints its result at the end (`tasks/b9jdmz1cz.output`; log `$S/check/display_all.log`). **The 03:06Z check-in fired; the next one stands about 03:17Z** (*Watch the big refresh*). Re-arm one after it.
+- Not yet reported: round 14's helper (taking `main` into #5819 since 02:36Z) and the wrong-page round 2 helper.
+
 ## NEWEST STATE, 679 (Dec 30, 03:03Z)
 
 - **The whole display step is sent: run 52667758893** (build `5b931a706a47`, `main` after #5808). It goes one request at a time and slows itself, so it runs beside the Commons data job, which starts again after every merge and would never leave a gap. Watch the database every minute or two; if it slows, cancel this run and nothing is lost (what it filled stays).
