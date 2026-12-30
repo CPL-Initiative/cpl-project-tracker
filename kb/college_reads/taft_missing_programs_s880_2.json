@@ -1,0 +1,34 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Taft College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC), the second read of its 2026-2027 catalog: the business and technology emphasis (30011), and the Physical Education A.A.'s own page, beside its record (02099), whose source is the page of the health and physical education emphasis. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Taft College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "smartcatalogiq.com": "Taft College's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-business-and-technology-associate-in-arts",
+   "why": "30011 Liberal Arts: Business and Technology A.A.",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/physical-education/physical-education-associate-in-arts",
+   "why": "02099 Physical Education A.A.: its own page",
+   "capture_view": true
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Chabot College's 5 active programs with no catalog record (live list 2026-12-30 03:32 UTC), the second read of its 2026-2027 curriQunet catalog (catalog 2114). In the first read (run 52748676871) the three Spanish entries printed their title alone. This read asks the catalog for each entry's own page and for the parts it holds, then for the catalog's addenda and its page of downloads: a whole-catalog file could print the Spanish requirements. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Chabot College",
+ "questions": {
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing.",
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "edition": "Whether the college links a later edition of its 2026-2027 catalog, or an addendum to it."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Chabot College (chabot.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getPage?catalogId=2114&id=6212",
+   "why": "09661 Spanish A.A.: its page, as the catalog holds it",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getNavigation?id=2114&parentId=6212",
+   "why": "09661 Spanish A.A.: the parts the entry holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getPage?catalogId=2114&id=6213",
+   "why": "32521 Spanish A.A.-T: its page, as the catalog holds it",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getNavigation?id=2114&parentId=6213",
+   "why": "32521 Spanish A.A.-T: the parts the entry holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getPage?catalogId=2114&id=6214",
+   "why": "37697 Spanish, certificate: its page, as the catalog holds it",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getNavigation?id=2114&parentId=6214",
+   "why": "37697 Spanish, certificate: the parts the entry holds",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/7214/7214/7214",
+   "why": "the catalog's addenda: programs added, changed or removed after the catalog (11259 and the rest)",
+   "cq_view": true,
+   "cq_catalog": 2114
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getPage?catalogId=2114&id=7214",
+   "why": "the catalog's addenda, as the catalog holds the page",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "edition"
+   ],
+   "url": "https://chabot.curriqunet.com/Catalog/_getPage?catalogId=2114&id=7359",
+   "why": "General Catalog Downloads: whether the college also offers this catalog as one file",
+   "capture_view": true
+  }
+ ]
+}
