@@ -138,6 +138,10 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 646 (Dec 30, 01:08Z)
+
+- **Sierra's two other searches, timed on the quiet larger database with six words about paramedics:** `search_college_offerings` 134 ms (its index fits; its cuts came while the database was busy, so nothing to mend), `search_college_programs` 1,326 ms for 150 rows (10,319 blocks read from memory, 2,667 from disk). The second is worth the same look once #5822's indexes are live: the first wave waits for its slowest search, today the exhibit one at 2.5 s. Its text: `$S/search/defs.json`; a test holds its stored vectors (`tests/sierra_program_search_stored_vectors.test.js`).
+
 ## NEWEST STATE, 645 (Dec 30, 01:08Z)
 
 - **#5817 is marked ready** after I read five of its records (Glendale 12502, Los Angeles Southwest 02873, Los Angeles City 32832, Lemoore 43533, and Golden West 03941, emptied with its reason): each names its own program. 59 checked: 11 right as they stand, 12 had another program's page, 10 had broken letters, 26 are not in the 2026-27 catalog. The reread lines stand in its text, one a college, with the run id each needs. They wait for the refresh's mend, like the loads. Its helper is told to push nothing more and to report.
