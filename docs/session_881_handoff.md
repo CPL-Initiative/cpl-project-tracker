@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 762 (Dec 30, 10:59Z)
+
+- **#5855 is joined and committed locally** (`dd3efe9c8b` in worktree `plan`, not pushed yet): eight record tests pass (`$S/t20.out`; `catalog_check_round_test.py` was still running), `check_generated.sh` runs in job `bhl7sq57t` (log `$S/gen20.log`). **Next:** both green, then push, `ready_for_review`, `bash $S/ready2.sh 5855 <full sha>` in the background, `bash $S/door/after20.sh` in the background (written: five loads, Grossmont's reread, one display step).
+- **The three programs of #5854 are loaded** (Hartnell 10:56:12Z, MiraCosta 10:57:13Z); display run 52735519254 writes their figures; job `b3ji6d5xn` prints its end. Then one line to Sam.
+
 ## NEWEST STATE, 761 (Dec 30, 10:56Z)
 
 - **#5854 merged 10:55:07Z** (COBIx 10:53:58Z, *No blockers on f8f3c30c98*). Job `b3ji6d5xn` (`$S/door/after_held3.sh`) loads its three programs (Hartnell 10:56Z done, MiraCosta next), then one display step; then one line to Sam.
