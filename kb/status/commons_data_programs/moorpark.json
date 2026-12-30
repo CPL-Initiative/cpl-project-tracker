@@ -1,5 +1,0 @@
-{"schema":1,"college":"Moorpark College","slug":"moorpark","basis":"live","census_at":"2026-12-30 15:37Z","correction_rules":true,"programs":[
-{"cn":"31900","title":"Art History","award":"A.A- T Degree","cause":"not_loaded","lever":"load","url":"https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-history-aat/"},
-{"cn":"40636","title":"Solar Tech","award":"Noncredit program","cause":"not_loaded","lever":"load","url":"https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/solartech-cocn/"},
-{"cn":"39413","title":"UCTP Chemistry","award":"A.S. T Degree","cause":"not_loaded","lever":"load","url":"https://catalog.vcccd.edu/moorpark/programs-courses/chemistry/chemistry-uctp/","not_in_catalog":"R","bar":30,"flags":["probable_rename_verify"]}
-]}

@@ -161,7 +161,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Describe the fundamental materials of the Earth, inclusive of their origins and processes that manipulate them both within the Earth and upon Earth’s surface.",
+    "Explain the various scales used to study life from cellular, to species, to community and ecosystem levels, describing the importance of such scales in understanding interrelationships among organisms and the physical world.",
+    "Solve basic mathematical problems involving algebraic and geometric evaluations.",
+    "Describe qualities of atoms and molecules noting what makes them chemically reactive by stoichiometrically illustrating products and likely reactants.",
+    "Spatially relate different aspects of Earth, depending on emphasis, such as rock and soil maps, weather and forecast maps or habitat maps, to provide an analysis of local to regional interactions.",
+    "Compile a report on a field investigation that includes inventory, measured factors/qualities, graphics that support analysis of data, and interpretations supported by data and analysis."
+   ],
    "careers": []
   },
   "blocks": [
@@ -377,5 +384,83 @@
   "NHIS15",
   "PHYS2B"
  ],
- "source_coverage": 0.75
+ "source_coverage": 0.75,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_shasta_20261227",
+  "flag": "outcomes_title_printed_differently",
+  "confidence": 65,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_title_renamed",
+  "why": "the page says Geosciences Technician, and the record is its Emphasis in Coastal Science Technician; the set is for every emphasis",
+  "source": {
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=77",
+   "heading": "PROGRAM LEARNING OUTCOMES:",
+   "printed_title": "Geosciences Technician",
+   "printed_award": "AS",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/shasta.json",
+   "key": "p.77 Geosciences Technician – AS"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Describe the fundamental materials of the Earth, inclusive of their origins and processes that manipulate them both within the Earth and upon Earth’s surface.",
+    "lines": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain the various scales used to study life from cellular, to species, to community and ecosystem levels, describing the importance of such scales in understanding interrelationships among organisms and the physical world.",
+    "lines": [
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Solve basic mathematical problems involving algebraic and geometric evaluations.",
+    "lines": [
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Describe qualities of atoms and molecules noting what makes them chemically reactive by stoichiometrically illustrating products and likely reactants.",
+    "lines": [
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Spatially relate different aspects of Earth, depending on emphasis, such as rock and soil maps, weather and forecast maps or habitat maps, to provide an analysis of local to regional interactions.",
+    "lines": [
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Compile a report on a field investigation that includes inventory, measured factors/qualities, graphics that support analysis of data, and interpretations supported by data and analysis.",
+    "lines": [
+     19,
+     20,
+     21
+    ]
+   }
+  ]
+ }
 }

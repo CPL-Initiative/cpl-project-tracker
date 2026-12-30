@@ -137,7 +137,10 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Assess and critique the depth and breadth of Kinesiology as an academic discipline and identify future career opportunities.",
+    "Identify the role of regular physical activity in the maintenance of health and wellness in today’s society."
+   ],
    "careers": []
   },
   "blocks": [
@@ -326,5 +329,44 @@
    "The Certificate of Achievement in Kinesiology: Fitness Professional section (with its own outcomes, careers, and Total Required Units 18.0-20.0) follows and was not used for this award; its careers and student learning outcomes belong to the certificate."
   ]
  },
- "extracted_run": "39061732843"
+ "extracted_run": "39061732843",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ohlone_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=49",
+   "heading": "STUDENT LEARNING OUTCOMES",
+   "printed_title": "KINESIOLOGY FOR TRANSFER",
+   "printed_award": "Associate in Arts",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ohlone.json",
+   "key": "p.49 KINESIOLOGY FOR TRANSFER – Associate in Arts"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Assess and critique the depth and breadth of Kinesiology as an academic discipline and identify future career opportunities.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify the role of regular physical activity in the maintenance of health and wellness in today’s society.",
+    "lines": [
+     4,
+     5
+    ]
+   }
+  ]
+ }
 }

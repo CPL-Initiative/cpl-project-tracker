@@ -103,7 +103,12 @@
    },
    "open_elective_units": null,
    "ge_pattern": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards."
+   ],
    "careers": [
     "journeyperson"
    ]
@@ -210,5 +215,56 @@
    "The course descriptions section is cut off mid-sentence in the ELDT 123L entry; the requirements list itself appears complete (Total Units: 28.0)."
   ]
  },
- "extracted_run": "38252422845"
+ "extracted_run": "38252422845",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15734",
+   "heading": "Learning Outcome(s): Students who complete the San Diego Trolley Inc Wayside Lineman Apprenticeship Program will be able to:",
+   "printed_title": "San Diego Trolley Inc Wayside Lineman Apprenticeship",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_city.json",
+   "key": "San Diego Trolley Inc Wayside Lineman Apprenticeship – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate preparedness for successful transition to the Journeyman level designation and professional certification by the California Division of Apprenticeship Standards.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Illustrate procedures utilized for trolley practices in use of tools techniques and hands-on skills and competencies for Journeyman-level practices in trolley occupations.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and utilize equipment and related components of the trolley profession to meet San Diego Trolley standards for measurement, calibration and trolley practices at Journeyman levels.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Read, comprehend and apply Trolley trade instructions and design standards for construction or production outcomes in Trolley work as required by San Diego Trolley practices and industry standards.",
+    "lines": [
+     5
+    ]
+   }
+  ]
+ }
 }

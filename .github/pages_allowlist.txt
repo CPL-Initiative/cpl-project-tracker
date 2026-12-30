@@ -87,6 +87,7 @@ withhold kb/reference/deck_pathway_example.json
 withhold kb/reference/deck_targets.json
 withhold kb/reference/college_collection_paths
 withhold kb/program_outcomes_leads.json
+withhold kb/program_outcomes_places
 withhold kb/program_outcomes_printed
 withhold kb/program_requirements_handover
 withhold kb/reference/cor_source_found.json

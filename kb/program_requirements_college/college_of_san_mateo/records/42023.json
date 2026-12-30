@@ -118,7 +118,11 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "Exhibit proficiency in basic economics and business concepts.",
+    "Evaluate key issues in cultural, political, geographical and ethical differences when conducting international business.",
+    "Develop an entry and trade strategies into other markets recognizing the nature of institutions and forces governing the process of globalization."
+   ],
    "careers": [],
    "degree_total_minimum": true
   },
@@ -270,5 +274,49 @@
   "staged_sha256": "1a732ea1d99b9ba9544aa7ef28b77c4465db9d98d1dffd83c7b5fd3d3bdfc1fb",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
   "why_below_80": "units check is unequal"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_college_of_san_mateo_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/international-business-as.php",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "International Business",
+   "printed_award": "Associate in Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/college_of_san_mateo.json",
+   "key": "International Business – Associate in Science Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Exhibit proficiency in basic economics and business concepts.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Evaluate key issues in cultural, political, geographical and ethical differences when conducting international business.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Develop an entry and trade strategies into other markets recognizing the nature of institutions and forces governing the process of globalization.",
+    "lines": [
+     5
+    ]
+   }
+  ]
  }
 }

@@ -1576,11 +1576,11 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/blocked_hosts.json` | scripts: `kb/_blocked_hosts.py` | — |
 | `kb/reference/blocked_program_colleges.json` | scripts: `kb/_collect_hunts.py` | — |
 | `kb/reference/california_occupational_licenses.json` | scripts: `kb/_build_it_ai_credential_catalog.py` | — |
-| `kb/reference/cb_course_basic_fall2025.csv` | scripts: `chatbox/build_program_courses.py`, `kb/_build_futuro_hth_crosswalk.py`, `kb/_build_noncredit_mirror_pairs.py`, `kb/_build_oc_medical_assistant_crosswalk.py`, `kb/_build_openclassrooms_crosswalk.py`, `kb/_build_program_course_graph.py`, `kb/_build_program_ladders.py`, `kb/_build_retired_cards.py`, `kb/_card_descriptions.py`, `kb/_mtsac_webcms_convert.py`, `kb/_prefix_alias_census.py`, `kb/assist/_build_cb05_transfer_status.py`, `pathways_with_cpl.py` | — |
+| `kb/reference/cb_course_basic_fall2025.csv` | scripts: `chatbox/build_program_courses.py`, `kb/_build_futuro_hth_crosswalk.py`, `kb/_build_noncredit_mirror_pairs.py`, `kb/_build_oc_medical_assistant_crosswalk.py`, `kb/_build_openclassrooms_crosswalk.py`, `kb/_build_program_course_graph.py`, `kb/_build_program_ladders.py`, `kb/_build_retired_cards.py`, `kb/_card_descriptions.py`, `kb/_course_list_additions.py`, `kb/_mtsac_webcms_convert.py`, `kb/_prefix_alias_census.py`, `kb/assist/_build_cb05_transfer_status.py`, `pathways_with_cpl.py` | — |
 | `kb/reference/ccc_coll_dist_2025.json` | scripts: `kb/_build_college_identity_crosswalk.py`, `kb/_sister_outcomes.py` | — |
 | `kb/reference/ccc_colleges_ceo_2026.json` | scripts: `kb/_build_college_identity_crosswalk.py`, `kb/_program_source_census.py` | — |
 | `kb/reference/ccc_ge_exam_credit.json` | scripts: `excel_to_dashboard.py` | — |
-| `kb/reference/ccn_courses.json` | scripts: `excel_to_dashboard.py`, `kb/_analyze_witness_kinship.py`, `kb/_build_cr_reference.py`, `kb/_build_deck_example.py`, `kb/_build_side_by_side.py`, `kb/_mid_titles.py`, `kb/_overmerge_dryrun.py`, `kb/_preseed_null_issuers.py`, `kb/_read_ccn_templates.py`, `kb/_row_audit.py`, `kb/_seed_authority_codes.py`, `kb/_seed_coci_courses.py`, `kb/_seed_cx_common_courses.py`, `kb/_subj4_dryrun.py`, `kb/_suggest_unclassified.py`, `kb/exhibit_name_check.py`, `kb/official_descriptions.py` | scripts: `kb/_read_ccn_templates.py` |
+| `kb/reference/ccn_courses.json` | scripts: `excel_to_dashboard.py`, `kb/_analyze_witness_kinship.py`, `kb/_build_cr_reference.py`, `kb/_build_deck_example.py`, `kb/_build_side_by_side.py`, `kb/_course_list_additions.py`, `kb/_mid_titles.py`, `kb/_overmerge_dryrun.py`, `kb/_preseed_null_issuers.py`, `kb/_read_ccn_templates.py`, `kb/_row_audit.py`, `kb/_seed_authority_codes.py`, `kb/_seed_coci_courses.py`, `kb/_seed_cx_common_courses.py`, `kb/_subj4_dryrun.py`, `kb/_suggest_unclassified.py`, `kb/exhibit_name_check.py`, `kb/official_descriptions.py` | scripts: `kb/_read_ccn_templates.py` |
 | `kb/reference/cid_articulations.json` | scripts: `kb/_build_ccr_universe.py`, `kb/_build_deck_bridge.py`, `kb/_ingest_cid_articulations.py`, `kb/_join_cid_articulations.py`, `kb/_mid_mapped_readiness.py`, `kb/_two_course_moves.py`, `tmc/_build_college_courses.py` | scripts: `kb/_ingest_cid_articulations.py` |
 | `kb/reference/cid_articulations_raw.csv` | scripts: `kb/_ingest_cid_articulations.py` | — |
 | `kb/reference/cid_claim_holds.json` | scripts: `excel_to_dashboard.py`, `kb/_apply_cid_claim_holds.py`, `kb/_audit_cid_claims.py`, `kb/_build_college_courses.py`, `kb/_reclustering_s648_dryrun.py` | — |
@@ -1590,7 +1590,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/cip_cte_certified_260715.json` | scripts: `kb/_build_cip_crosswalk.py` | — |
 | `kb/reference/cip_searchable_260715.xlsx` | scripts: `kb/_build_cip_crosswalk.py` | — |
 | `kb/reference/cip_taxonomy_202609.json` | scripts: `kb/_build_cip_crosswalk.py`, `kb/_parse_cip_taxonomy.py` | scripts: `kb/_parse_cip_taxonomy.py` |
-| `kb/reference/coci_course_list.xlsx` | scripts: `chatbox/build_coci_offerings.py`, `excel_to_dashboard.py`, `kb/_analyze_witness_kinship.py`, `kb/_apply_crossdisc_remint.py`, `kb/_audit_control_number_claims.py`, `kb/_audit_subject_map.py`, `kb/_build_cip_crosswalk.py`, `kb/_build_cip_fitcheck.py`, `kb/_build_coci_lookup.py`, `kb/_build_college_courses.py`, `kb/_build_commons_data_status.py`, `kb/_build_course_top_consensus.py`, `kb/_build_cpl_pathway_ccr.py`, `kb/_build_esl_fold_spotcheck.py`, `kb/_build_noncredit_categories.py`, `kb/_build_noncredit_mirror_pairs.py`, `kb/_build_program_course_graph.py`, `kb/_build_subject_courses.py`, `kb/_card_descriptions.py`, `kb/_crossdisc_dryrun.py`, `kb/_file_found_subject_titles.py`, `kb/_join_cid_articulations.py`, `kb/_laccd_elumen_read.py`, `kb/_mid_titles.py`, `kb/_overmerge_dryrun.py`, `kb/_reclustering_s648_dryrun.py`, `kb/_remint_apply.py`, `kb/_remint_dryrun.py`, `kb/_sister_outcomes.py`, `kb/_suggest_unclassified.py`, `tmc/_build_college_courses.py` | — |
+| `kb/reference/coci_course_list.xlsx` | scripts: `chatbox/build_coci_offerings.py`, `excel_to_dashboard.py`, `kb/_analyze_witness_kinship.py`, `kb/_apply_crossdisc_remint.py`, `kb/_audit_control_number_claims.py`, `kb/_audit_subject_map.py`, `kb/_build_cip_crosswalk.py`, `kb/_build_cip_fitcheck.py`, `kb/_build_coci_lookup.py`, `kb/_build_college_courses.py`, `kb/_build_commons_data_status.py`, `kb/_build_course_top_consensus.py`, `kb/_build_cpl_pathway_ccr.py`, `kb/_build_esl_fold_spotcheck.py`, `kb/_build_noncredit_categories.py`, `kb/_build_noncredit_mirror_pairs.py`, `kb/_build_program_course_graph.py`, `kb/_build_subject_courses.py`, `kb/_card_descriptions.py`, `kb/_crossdisc_dryrun.py`, `kb/_file_found_subject_titles.py`, `kb/_join_cid_articulations.py`, `kb/_laccd_elumen_read.py`, `kb/_mid_titles.py`, `kb/_overmerge_dryrun.py`, `kb/_reclustering_s648_dryrun.py`, `kb/_remint_apply.py`, `kb/_remint_dryrun.py`, `kb/_sister_outcomes.py`, `kb/_suggest_unclassified.py`, `kb/course_list.py`, `tmc/_build_college_courses.py` | — |
 | `kb/reference/coci_courses.json` | scripts: `excel_to_dashboard.py`, `kb/_identities_rebuild.py`, `kb/_identities_rekey_dryrun.py`, `kb/_seed_coci_articulations.py`, `kb/_seed_coci_courses.py` | scripts: `kb/_seed_coci_courses.py` |
 | `kb/reference/coci_false_college_rows.json` | scripts: `excel_to_dashboard.py`, `prototype/build_ccr_atlas.py` | — |
 | `kb/reference/coci_program_course_file.csv` | none found | committed by: `program-course-fetch.yml` |
@@ -1600,6 +1600,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/cor_source_found.json` | scripts: `kb/_cor_source_found.py` | — |
 | `kb/reference/cos_certifications.json` | scripts: `kb/_build_it_ai_credential_catalog.py`, `kb/_match_cos_authority.py`, `kb/_suggest_unclassified.py`, `kb/_sync_cos_certifications.py` | scripts: `kb/_sync_cos_certifications.py` · committed by: `cos-authority-sync.yml` |
 | `kb/reference/count_labels.json` | scripts: `kb/_catalog_coverage.py` | — |
+| `kb/reference/course_list_additions.csv` | scripts: `kb/course_list.py` | — |
 | `kb/reference/courses_rulings_<date>_cross_listed.csv` | scripts: `kb/_file_courses_dec27.py` | — |
 | `kb/reference/courses_rulings_<date>_folds.csv` | scripts: `kb/_file_courses_dec26.py` | — |
 | `kb/reference/courses_rulings_<date>_subjects.csv` | scripts: `kb/_file_courses_dec26.py`, `kb/_file_courses_dec27.py` | — |
@@ -1934,6 +1935,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `reflections/summary.json` | scripts: `reflections/build_reflections_summary.py` | committed by: `weekly-reflections-summary.yml` |
 | `remint_series_readings_rulings_<date>.json` | scripts: `kb/_authority_recode_apply.py` | — |
 | `removed_*.json` | scripts: `kb/_course_title_cleanup_apply.py` | — |
+| `renumbered_courses_s880_<date>.json` | scripts: `kb/_program_confidence_bar.py` | — |
 | `report_generator.js` | pages: `CPL_Dashboard.html` | — |
 | `reports/CPL_Master_Report.docx` | none found | committed by: `daily-dashboard.yml` |
 | `reports/projects/*.docx` | none found | committed by: `daily-dashboard.yml` |
@@ -2123,6 +2125,8 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/cor_wave_intake_workflow_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cor_wave_merge_rule_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_id_route_test.py` | workflows: `js-tests.yml` | — |
+| `tests/course_list_additions_test.py` | workflows: `js-tests.yml` | — |
+| `tests/course_list_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_outcomes_delete_by_flag_sql_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_outcomes_header_fix_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_outcomes_load_test.py` | workflows: `js-tests.yml` | — |
@@ -2958,5 +2962,5 @@ check these BY HAND before trusting an absence:
 - `library_export.js`
 - `scripts/supabase_migrate.py`
 
-Coverage: 555 Supabase tables · 74 RPCs · 16 edge functions · 1906 file
-datasets · 234 external services · 925 consumers · 88 workflows · 38 tabs.
+Coverage: 555 Supabase tables · 74 RPCs · 16 edge functions · 1910 file
+datasets · 234 external services · 927 consumers · 88 workflows · 38 tabs.

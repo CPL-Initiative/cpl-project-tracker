@@ -1,0 +1,268 @@
+{
+ "_readme": "Where Shasta College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/shasta.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "Shasta College",
+ "slug": "shasta",
+ "source": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf",
+ "read_date": "2026-12-29",
+ "read_runs": [
+  "52466978463"
+ ],
+ "lists": [
+  {
+   "heading": "36:22",
+   "lead": "36:23",
+   "outcomes": "36:24; 25-26; 27; 28; 29-30; 31; 32-33",
+   "then": "REQUIREMENTS: Choose one GE Option, one Emphasis, and",
+   "programs": [
+    {
+     "record": "18080",
+     "title": "Agriculture Sciences",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 5; 53:94-96; 100-101",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18081",
+     "title": "Allied Health",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 6; 81:81-83; 87-88",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18084",
+     "title": "Business Administration",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 8; 59:66-68; 76-77",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18087",
+     "title": "Engineering",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 11; 78:128-130; 79:5-6",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18090",
+     "title": "Liberal Studies – Teaching Prep",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 14; 96:85-87; 94-95",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18093",
+     "title": "Natural Sciences",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 15; 97:9-11; 15-16",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18094",
+     "title": "Physical Education",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 17; 100:67-69; 74-75",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18095",
+     "title": "Physical Sciences",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 18; 100:94-96; 102-103",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18098",
+     "title": "World Languages",
+     "award": "ASSOCIATE OF ARTS DEGREE",
+     "control_number": null,
+     "named": "36:1; 21; 95:109-111; 116-117",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the University Studies degree, on its page 28, and the entry of this emphasis names that page"
+    }
+   ]
+  },
+  {
+   "heading": "39:30",
+   "lead": "39:31",
+   "outcomes": "39:32; 33; 34; 35; 36-37; 38; 39-40",
+   "then": "REQUIREMENTS:",
+   "programs": [
+    {
+     "record": "18143",
+     "title": "Business – General Business",
+     "award": "ASSOCIATE OF SCIENCE",
+     "control_number": null,
+     "named": "39:10; 15; 61:33-35; 39-40",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18144",
+     "title": "Office and Computer Technologies",
+     "award": "ASSOCIATE OF SCIENCE",
+     "control_number": null,
+     "named": "39:10; 27; 68:16-18; 24-25",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18145",
+     "title": "EMS – Emergency Medical Response",
+     "award": "ASSOCIATE OF SCIENCE",
+     "control_number": null,
+     "named": "39:10; 16; 79:61-63; 76-77",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18154",
+     "title": "Human Development",
+     "award": "ASSOCIATE OF SCIENCE",
+     "control_number": null,
+     "named": "39:10; 22; 73:90-92; 99-100",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18155",
+     "title": "Humanities",
+     "award": "ASSOCIATE OF SCIENCE",
+     "control_number": null,
+     "named": "39:10; 23; 90:121-122; 91:1; 5-6",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18156",
+     "title": "Industrial Technologies",
+     "award": "ASSOCIATE OF SCIENCE",
+     "control_number": null,
+     "named": "39:10; 24; 93:72-74; 81-82",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18159",
+     "title": "Public Safety and Services",
+     "award": "ASSOCIATE OF SCIENCE",
+     "control_number": null,
+     "named": "39:10; 28; 48:25-27; 31-32",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the General Studies degree, on its page 31, and the entry of this emphasis names that page"
+    },
+    {
+     "record": "18147",
+     "title": "Fire – Fire Service Command, Company Officer",
+     "award": "ASSOCIATE OF SCIENCE",
+     "control_number": null,
+     "named": "39:10; 17-18",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the General Studies degree, on its page 31, which names this emphasis among the degree's; the catalog prints no entry for it"
+    }
+   ]
+  },
+  {
+   "heading": "59:109",
+   "lead": "59:110-111",
+   "outcomes": "59:112-115; 116-119; 120-121; 122-124; 125-128",
+   "then": "REQUIREMENTS:",
+   "programs": [
+    {
+     "record": "42367",
+     "title": "Business Administration 2.0",
+     "award": "Associate in Science for Transfer",
+     "control_number": null,
+     "named": "59:92-94"
+    }
+   ]
+  },
+  {
+   "heading": "64:112",
+   "lead": "64:113-114",
+   "outcomes": "64:115; 116-117; 118",
+   "then": "DEGREE REQUIREMENTS:",
+   "programs": [
+    {
+     "record": "09113",
+     "title": "Medical Office Professional",
+     "award": "Associate in Science",
+     "control_number": null,
+     "named": "64:99-100"
+    }
+   ]
+  },
+  {
+   "heading": "86:115",
+   "lead": "86:116-117",
+   "outcomes": "86:118-119; 120-121; 122-125; 126-127 + 87:1",
+   "aside": "86:128-130",
+   "then": "GRADUATION REQUIREMENTS:",
+   "programs": [
+    {
+     "record": "06440",
+     "title": "Nursing – Associate Degree Nursing",
+     "award": "Associate in Science",
+     "control_number": null,
+     "named": "86:101-102",
+     "rule": "own_page_title_spelled",
+     "why": "the page says Nursing – Associate Degree Nursing"
+    }
+   ]
+  },
+  {
+   "heading": "98:110",
+   "lead": "98:111-112",
+   "outcomes": "98:113; 114; 115; 116; 117; 118-119",
+   "then": "90",
+   "programs": [
+    {
+     "record": "46491",
+     "title": "Recording Arts",
+     "award": "Certificate",
+     "control_number": null,
+     "named": "98:90-91"
+    }
+   ]
+  },
+  {
+   "heading": "77:63",
+   "lead": "77:64-65",
+   "outcomes": "77:66-68; 69-72; 73-74; 75-77; 78-80; 81-83",
+   "then": "DEGREE CORE:",
+   "programs": [
+    {
+     "record": "18625",
+     "title": "Geosciences Technician",
+     "award": "AS",
+     "control_number": null,
+     "named": "77:38-40; 78:12",
+     "rule": "own_page_title_renamed",
+     "why": "the page says Geosciences Technician, and the record is its Emphasis in Coastal Science Technician; the set is for every emphasis"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "17964": "it is a general education pattern, and its catalog page prints no outcomes",
+  "17965": "it is a general education pattern, and its catalog page prints no outcomes",
+  "18146": "the catalog does not print this program",
+  "39382": "the catalog does not print this program",
+  "45360": "it is a general education pattern, and its catalog page prints no outcomes"
+ }
+}

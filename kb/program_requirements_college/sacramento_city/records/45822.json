@@ -124,7 +124,58 @@
     "max": null
    },
    "electives_fill_degree": true,
-   "outcomes": [],
+   "outcomes": [
+    "exhibit satisfactory knowledge, risk management, and skills associated with airman and medical certificates including privileges, limitations, currency, and operating as pilot-in-command as a commercial rated pilot.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with airworthiness requirements, including airplane certificates.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with weather information for a flight under visual flight rules (VFR) and instrument flight rules (IFR).",
+    "exhibit satisfactory knowledge, risk management, and skills associated with planning both cross-country VFR and IFR flights, and filing an IFR flight plan.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with National Airspace System (NAS) operations under VFR and IFR as a commercial pilot.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with operating an airplane safely within the parameters of its performance capabilities and limitations.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with safe operation of systems on the airplane provided for the flight test.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with personal health, flight physiology, and aeromedical and human factors related to safety of flight.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with preparation for safe flight.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with flight deck management practices.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with recommended engine starting procedures.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with taxi operations, including runway incursion avoidance.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with before takeoff check.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with normal and emergency radiocommunications, air traffic control (ATC) light signals, and runway lighting systems.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with traffic patterns",
+    "exhibit satisfactory knowledge, risk management, and skills associated with normal takeoff, climb operations, and rejected takeoff procedures.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with normal approach and landing with emphasis on proper use and coordination of flight controls.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with soft-field takeoff, climb operations, and rejected takeoff procedures.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with soft-field approach and landing with emphasis on proper use and coordination of flight controls.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with short-field takeoff, maximum performance climb operations, and rejected takeoff procedures.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with short-field approach and landing with emphasis on proper use and coordination of flight controls.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with power-off 180° accuracy approach and landing.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with go-around/rejected landing with emphasis on factors that contribute to landing conditions that may require a go-around.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with steep turns.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with performing a missed approach procedure solely by reference to instruments",
+    "exhibit satisfactory knowledge, risk management, and skills associated with chandelles.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with lazy eights",
+    "exhibit satisfactory knowledge, risk management, and skills associated with eights on pylons.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with pilotage and dead reckoning.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with navigation systems and radar services.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with diversion.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with lost procedures and can take appropriate steps to achieve a satisfactory outcome if lost.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with maneuvering during slow flight in cruise configuration.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with power-on, power-off, and accelerated stalls.",
+    "exhibit satisfactory knowledge of the causes and procedures for recovery from unintentional spins and understands the risk associated with unintentional spins.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with flight at higher altitudes where supplemental oxygen is required or recommended.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with flight in pressurized aircraft at high altitudes.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with emergency descent, emergency approach and landing procedures.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with performing circling, non-precision, and precision approach procedures.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with system and equipment malfunctions appropriate to the airplane provided for the practical test.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with emergency equipment, and survival gear appropriate to the airplane and environment encountered during flight.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with after landing, parking, securing procedures and checking flight instruments and equipment during postflight.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with anti-icing or deicing systems, and other systems related to IFR flight.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with managing instruments appropriate for an IFR flight.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with ATC clearances and procedures while operating solely by reference to instruments.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with performing basic flight maneuvers, recovering from unusual attitudes, and holding procedures solely by reference to instruments.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with loss of communications while operating solely by reference to instruments.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with performing an approach solely by reference to instruments with the loss of primary flight control instruments.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with intercepting and tracking navigation aids and arcs solely by reference to instruments.",
+    "exhibit satisfactory knowledge, risk management, and skills associated with IFR departure, en route, and arrival operations solely by reference to instruments."
+   ],
    "careers": [
     "commercial pilot",
     "aviation"
@@ -282,5 +333,458 @@
    "The enrollment section calls FLTEC 200 'Professional Pilot Orientation' while the requirement table titles it 'Introduction to Professional Pilot'."
   ]
  },
- "extracted_run": "39047070975"
+ "extracted_run": "39047070975",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sacramento_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=184",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Professional Pilot",
+   "printed_award": "A.S.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sacramento_city.json",
+   "key": "p.184 Professional Pilot – A.S."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with airman and medical certificates including privileges, limitations, currency, and operating as pilot-in-command as a commercial rated pilot.",
+    "lines": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with airworthiness requirements, including airplane certificates.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with weather information for a flight under visual flight rules (VFR) and instrument flight rules (IFR).",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with planning both cross-country VFR and IFR flights, and filing an IFR flight plan.",
+    "lines": [
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with National Airspace System (NAS) operations under VFR and IFR as a commercial pilot.",
+    "lines": [
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with operating an airplane safely within the parameters of its performance capabilities and limitations.",
+    "lines": [
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with safe operation of systems on the airplane provided for the flight test.",
+    "lines": [
+     21,
+     22,
+     23
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with personal health, flight physiology, and aeromedical and human factors related to safety of flight.",
+    "lines": [
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "seq": 9,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with preparation for safe flight.",
+    "lines": [
+     27,
+     28
+    ]
+   },
+   {
+    "seq": 10,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with flight deck management practices.",
+    "lines": [
+     29,
+     30
+    ]
+   },
+   {
+    "seq": 11,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with recommended engine starting procedures.",
+    "lines": [
+     31,
+     32
+    ]
+   },
+   {
+    "seq": 12,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with taxi operations, including runway incursion avoidance.",
+    "lines": [
+     33,
+     34
+    ]
+   },
+   {
+    "seq": 13,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with before takeoff check.",
+    "lines": [
+     35,
+     36
+    ]
+   },
+   {
+    "seq": 14,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with normal and emergency radiocommunications, air traffic control (ATC) light signals, and runway lighting systems.",
+    "lines": [
+     37,
+     38,
+     39
+    ]
+   },
+   {
+    "seq": 15,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with traffic patterns",
+    "lines": [
+     40,
+     41
+    ]
+   },
+   {
+    "seq": 16,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with normal takeoff, climb operations, and rejected takeoff procedures.",
+    "lines": [
+     42,
+     43
+    ]
+   },
+   {
+    "seq": 17,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with normal approach and landing with emphasis on proper use and coordination of flight controls.",
+    "lines": [
+     44,
+     45,
+     46
+    ]
+   },
+   {
+    "seq": 18,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with soft-field takeoff, climb operations, and rejected takeoff procedures.",
+    "lines": [
+     47,
+     48,
+     49
+    ]
+   },
+   {
+    "seq": 19,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with soft-field approach and landing with emphasis on proper use and coordination of flight controls.",
+    "lines": [
+     50,
+     51,
+     52
+    ]
+   },
+   {
+    "seq": 20,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with short-field takeoff, maximum performance climb operations, and rejected takeoff procedures.",
+    "lines": [
+     53,
+     54,
+     55
+    ]
+   },
+   {
+    "seq": 21,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with short-field approach and landing with emphasis on proper use and coordination of flight controls.",
+    "lines": [
+     56,
+     57,
+     58
+    ]
+   },
+   {
+    "seq": 22,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with power-off 180° accuracy approach and landing.",
+    "lines": [
+     59,
+     60
+    ]
+   },
+   {
+    "seq": 23,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with go-around/rejected landing with emphasis on factors that contribute to landing conditions that may require a go-around.",
+    "lines": [
+     61,
+     62,
+     63
+    ]
+   },
+   {
+    "seq": 24,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with steep turns.",
+    "lines": [
+     64,
+     65
+    ]
+   },
+   {
+    "seq": 25,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with performing a missed approach procedure solely by reference to instruments",
+    "lines": [
+     66,
+     67,
+     68
+    ]
+   },
+   {
+    "seq": 26,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with chandelles.",
+    "lines": [
+     69,
+     70
+    ]
+   },
+   {
+    "seq": 27,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with lazy eights",
+    "lines": [
+     71,
+     72
+    ]
+   },
+   {
+    "seq": 28,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with eights on pylons.",
+    "lines": [
+     73,
+     74
+    ]
+   },
+   {
+    "seq": 29,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with pilotage and dead reckoning.",
+    "lines": [
+     75,
+     76
+    ]
+   },
+   {
+    "seq": 30,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with navigation systems and radar services.",
+    "lines": [
+     77,
+     78
+    ]
+   },
+   {
+    "seq": 31,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with diversion.",
+    "lines": [
+     79,
+     80
+    ]
+   },
+   {
+    "seq": 32,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with lost procedures and can take appropriate steps to achieve a satisfactory outcome if lost.",
+    "lines": [
+     81,
+     82,
+     83
+    ]
+   },
+   {
+    "seq": 33,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with maneuvering during slow flight in cruise configuration.",
+    "lines": [
+     84,
+     85
+    ]
+   },
+   {
+    "seq": 34,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with power-on, power-off, and accelerated stalls.",
+    "lines": [
+     86,
+     87
+    ]
+   },
+   {
+    "seq": 35,
+    "text": "exhibit satisfactory knowledge of the causes and procedures for recovery from unintentional spins and understands the risk associated with unintentional spins.",
+    "lines": [
+     88,
+     89,
+     90
+    ]
+   },
+   {
+    "seq": 36,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with flight at higher altitudes where supplemental oxygen is required or recommended.",
+    "lines": [
+     91,
+     92,
+     93
+    ]
+   },
+   {
+    "seq": 37,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with flight in pressurized aircraft at high altitudes.",
+    "lines": [
+     94,
+     95
+    ]
+   },
+   {
+    "seq": 38,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with emergency descent, emergency approach and landing procedures.",
+    "lines": [
+     96,
+     97
+    ]
+   },
+   {
+    "seq": 39,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with performing circling, non-precision, and precision approach procedures.",
+    "lines": [
+     98,
+     99,
+     100
+    ]
+   },
+   {
+    "seq": 40,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with system and equipment malfunctions appropriate to the airplane provided for the practical test.",
+    "lines": [
+     101,
+     102,
+     103
+    ]
+   },
+   {
+    "seq": 41,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with emergency equipment, and survival gear appropriate to the airplane and environment encountered during flight.",
+    "lines": [
+     104,
+     105,
+     106
+    ]
+   },
+   {
+    "seq": 42,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with after landing, parking, securing procedures and checking flight instruments and equipment during postflight.",
+    "lines": [
+     107,
+     108,
+     109
+    ]
+   },
+   {
+    "seq": 43,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with anti-icing or deicing systems, and other systems related to IFR flight.",
+    "lines": [
+     110,
+     111,
+     112
+    ]
+   },
+   {
+    "seq": 44,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with managing instruments appropriate for an IFR flight.",
+    "lines": [
+     113,
+     114
+    ]
+   },
+   {
+    "seq": 45,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with ATC clearances and procedures while operating solely by reference to instruments.",
+    "lines": [
+     115,
+     116,
+     117
+    ]
+   },
+   {
+    "seq": 46,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with performing basic flight maneuvers, recovering from unusual attitudes, and holding procedures solely by reference to instruments.",
+    "lines": [
+     118,
+     119,
+     120
+    ]
+   },
+   {
+    "seq": 47,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with loss of communications while operating solely by reference to instruments.",
+    "lines": [
+     121,
+     122,
+     123
+    ]
+   },
+   {
+    "seq": 48,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with performing an approach solely by reference to instruments with the loss of primary flight control instruments.",
+    "lines": [
+     124,
+     125,
+     126
+    ]
+   },
+   {
+    "seq": 49,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with intercepting and tracking navigation aids and arcs solely by reference to instruments.",
+    "lines": [
+     127,
+     128,
+     129
+    ]
+   },
+   {
+    "seq": 50,
+    "text": "exhibit satisfactory knowledge, risk management, and skills associated with IFR departure, en route, and arrival operations solely by reference to instruments.",
+    "lines": [
+     130,
+     131,
+     132
+    ]
+   }
+  ]
+ }
 }

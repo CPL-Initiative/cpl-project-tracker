@@ -140,7 +140,13 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Express the accounting equation; identify and perform the processes of the accounting cycle; and prepare and interpret the basic financial statements for service and merchandising organizations in accordance with generally accepted accounting principles.",
+    "Identify and illustrate fundamental accounting concepts, classifications, cost systems, cost-volume-profit relationships, budgeting and profit planning to support planning, control and decision making activities of management.",
+    "Prepare and process payroll records and payroll tax returns in compliance with applicable federal and state laws and regulations.",
+    "Apply the Internal Revenue Code and related Treasury Regulations as they relate to individual, partnership and corporation income taxes; prepare simple individual income tax returns.",
+    "Identify and apply business and finance concepts to advance into upper division coursework as business majors in the fields of accounting, finance, marketing, management and information technology and services."
+   ],
    "careers": []
   },
   "blocks": [
@@ -241,5 +247,75 @@
    "Text after the A.S.-T requirements (Accounting Concentration A.S., certificates, other degrees) belongs to other programs and was not used."
   ]
  },
- "extracted_run": "39006384701"
+ "extracted_run": "39006384701",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_shasta_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=59",
+   "heading": "PROGRAM LEARNING OUTCOMES:",
+   "printed_title": "Business Administration 2.0",
+   "printed_award": "Associate in Science for Transfer",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/shasta.json",
+   "key": "p.59 Business Administration 2.0 – Associate in Science for Transfer"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Express the accounting equation; identify and perform the processes of the accounting cycle; and prepare and interpret the basic financial statements for service and merchandising organizations in accordance with generally accepted accounting principles.",
+    "lines": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Identify and illustrate fundamental accounting concepts, classifications, cost systems, cost-volume-profit relationships, budgeting and profit planning to support planning, control and decision making activities of management.",
+    "lines": [
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Prepare and process payroll records and payroll tax returns in compliance with applicable federal and state laws and regulations.",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Apply the Internal Revenue Code and related Treasury Regulations as they relate to individual, partnership and corporation income taxes; prepare simple individual income tax returns.",
+    "lines": [
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Identify and apply business and finance concepts to advance into upper division coursework as business majors in the fields of accounting, finance, marketing, management and information technology and services.",
+    "lines": [
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ]
+ }
 }

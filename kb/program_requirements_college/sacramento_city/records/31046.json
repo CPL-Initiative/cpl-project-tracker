@@ -124,7 +124,16 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "effectively communicate in both oral and written formats.",
+    "identify and explain the history, purpose, function, authority, and interactions of law enforcement, courts, and corrections on the local, state, and federal levels.",
+    "identify and differentiate career opportunities in the criminal justice system at the local, state, and federal levels.",
+    "analyze crime causation, recognize the elements within criminal statutes, and be familiar with criminal procedures utilized to enforce those statutes.",
+    "evaluate the complex legal aspects and procedures of criminal investigations, procedures, constitutional law, and case law.",
+    "apply laws and procedures for the collection and utilization of evidence for the purpose of criminal prosecutions.",
+    "recognize the essential need for cultural sensitivity in our diverse society and how this diversity impacts the criminal justice system.",
+    "recognize the significant importance of cultural competency, integrity, transparency, ethical decision making, accountability, and compassion as part of the service requirements for criminal justice professionals."
+   ],
    "careers": [
     "law enforcement",
     "courts",
@@ -208,5 +217,94 @@
    "The A.S. section names no general education pattern or degree total; only the major total of 21 units is printed."
   ]
  },
- "extracted_run": "39047070975"
+ "extracted_run": "39047070975",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_sacramento_city_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://scc.losrios.edu/catalog/compiled-catalog/scc-catalog-26-27.pdf#page=126",
+   "heading": "Student Learning Outcomes",
+   "printed_title": "Administration of Justice",
+   "printed_award": "A.S.",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/sacramento_city.json",
+   "key": "p.126 Administration of Justice – A.S."
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "effectively communicate in both oral and written formats.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "identify and explain the history, purpose, function, authority, and interactions of law enforcement, courts, and corrections on the local, state, and federal levels.",
+    "lines": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "identify and differentiate career opportunities in the criminal justice system at the local, state, and federal levels.",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "analyze crime causation, recognize the elements within criminal statutes, and be familiar with criminal procedures utilized to enforce those statutes.",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "evaluate the complex legal aspects and procedures of criminal investigations, procedures, constitutional law, and case law.",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "apply laws and procedures for the collection and utilization of evidence for the purpose of criminal prosecutions.",
+    "lines": [
+     14,
+     15
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "recognize the essential need for cultural sensitivity in our diverse society and how this diversity impacts the criminal justice system.",
+    "lines": [
+     16,
+     17
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "recognize the significant importance of cultural competency, integrity, transparency, ethical decision making, accountability, and compassion as part of the service requirements for criminal justice professionals.",
+    "lines": [
+     18,
+     19,
+     20
+    ]
+   }
+  ]
+ }
 }

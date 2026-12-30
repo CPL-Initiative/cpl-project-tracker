@@ -1,0 +1,80 @@
+{
+ "_readme": "Where Imperial Valley College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/imperial_valley.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "Imperial Valley College",
+ "slug": "imperial_valley",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52608072813",
+  "52615876973",
+  "52723917539"
+ ],
+ "lists": [
+  {
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8294",
+   "heading": "44",
+   "outcomes": "45",
+   "then": "ASSOCIATE DEGREE PROGRAM",
+   "programs": [
+    {
+     "record": "16815",
+     "title": "APPRENTICESHIP: SUBSTATION-ELECTRICIAN",
+     "award": "A.S.",
+     "control_number": null,
+     "named": "2"
+    }
+   ]
+  },
+  {
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8286",
+   "heading": "37",
+   "outcomes": "38",
+   "then": "The Certificate of Achievement program is designed for",
+   "programs": [
+    {
+     "record": "21469",
+     "title": "APPRENTICESHIP: POWER LINEMAN",
+     "award": "CERTIFICATE",
+     "control_number": null,
+     "named": "2"
+    }
+   ]
+  },
+  {
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8270/8280",
+   "heading": "38",
+   "outcomes": "39",
+   "then": "The Certificate of Achievement program is designed for",
+   "programs": [
+    {
+     "record": "30807",
+     "title": "APPRENTICESHIP: CONTROL OPERATOR",
+     "award": "CERTIFICATE",
+     "control_number": null,
+     "named": "2"
+    }
+   ]
+  },
+  {
+   "address": "https://imperial.curriqunet.com/catalog/iq/8518/8606/8641",
+   "heading": "30",
+   "outcomes": "31; 32; 33",
+   "then": "The Certificate of Achievement program is designed for",
+   "programs": [
+    {
+     "record": "38186",
+     "title": "MICROSOFT OFFICE & WINDOWS",
+     "award": "CERTIFICATE",
+     "control_number": null,
+     "named": "2"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "19060": "its catalog page prints no outcomes",
+  "19061": "its catalog page prints no outcomes",
+  "19062": "its catalog page prints no outcomes",
+  "45036": "it is a general education pattern, and its catalog page prints no outcomes"
+ }
+}

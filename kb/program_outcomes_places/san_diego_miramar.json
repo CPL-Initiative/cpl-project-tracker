@@ -1,0 +1,46 @@
+{
+ "_readme": "Where San Diego Miramar College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/san_diego_miramar.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "San Diego Miramar College",
+ "slug": "san_diego_miramar",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52696876345"
+ ],
+ "lead_in_ends": "Program will be able to: ",
+ "lists": [
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19988",
+   "heading": "130",
+   "outcomes": "130",
+   "then": "Credit for Aviation Maintenance Technician - Airframe or",
+   "programs": [
+    {
+     "record": "16731",
+     "title": "Aviation General Studies",
+     "award": "Associate of Science Degree",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  },
+  {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21070",
+   "heading": "86",
+   "outcomes": "86; 87; 88; 89; 90; 91; 92; 93; 94",
+   "then": "Admission Requirements",
+   "programs": [
+    {
+     "record": "44515",
+     "title": "Public Safety Management",
+     "award": "Bachelor of Science",
+     "control_number": null,
+     "named": "1"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "32568": "the catalog does not print this program"
+ }
+}

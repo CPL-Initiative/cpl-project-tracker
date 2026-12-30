@@ -35,6 +35,7 @@ FOLDER = os.path.join(ROOT, "kb", "program_requirements_college", "shasta")
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _program_piles_s727_shasta as W  # noqa: E402
+import _program_requirements_college as C  # noqa: E402
 
 COLLEGE = "Shasta College"
 ROWS = {"09113": "noted_section_cut_off", "35607": "lists_not_closed", "37774": "lists_not_closed",
@@ -125,7 +126,7 @@ if RECEIPTS:
           "09113: a cut-off section's course-list match is capped at 50")
     images = NG._load_images({COLLEGE})
     for r in rec["records"]:
-        img = images[(COLLEGE, r["control_number"])]
+        img = C.before_plo_handover(COLLEGE, images[(COLLEGE, r["control_number"])])   # less a hand-over's added program outcomes (S880)
         check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s: the load posts the receipt's after-image"
               % r["control_number"])
         check(img["checks"].get("gaps") == [r["moves_to"]], "%s: the image carries its one gap" % r["control_number"])

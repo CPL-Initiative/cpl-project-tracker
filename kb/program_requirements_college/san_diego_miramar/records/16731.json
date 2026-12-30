@@ -163,7 +163,9 @@
    },
    "open_elective_units": null,
    "ge_pattern": null,
-   "outcomes": [],
+   "outcomes": [
+    "Possess the knowledge and skills necessary to research, inspect, repair, and maintain airframes in accordance with regulations, policies, and procedures set forth by the Federal Aviation Administration and the aeronautical manufacturers and maintenance organizations of the aviation industry."
+   ],
    "careers": [
     "aviation industry"
    ]
@@ -464,5 +466,35 @@
    "No general education pattern is named; the Award Note only states that the Associate Degree requires 60 degree-applicable units."
   ]
  },
- "extracted_run": "38355780721"
+ "extracted_run": "38355780721",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_san_diego_miramar_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19988",
+   "heading": "Learning Outcome(s): Students who complete the Aviation General Studies Program will be able to:",
+   "printed_title": "Aviation General Studies",
+   "printed_award": "Associate of Science Degree",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/san_diego_miramar.json",
+   "key": "Aviation General Studies – Associate of Science Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Possess the knowledge and skills necessary to research, inspect, repair, and maintain airframes in accordance with regulations, policies, and procedures set forth by the Federal Aviation Administration and the aeronautical manufacturers and maintenance organizations of the aviation industry.",
+    "lines": [
+     2
+    ]
+   }
+  ]
+ }
 }

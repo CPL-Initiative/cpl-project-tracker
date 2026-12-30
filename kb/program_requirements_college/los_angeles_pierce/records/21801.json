@@ -121,7 +121,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Recognize and critically analyze the elements and principles of architectural design and construction.",
+    "Display competency with graphic communication of ideas.",
+    "Create architectural projects utilizing research, planning, analysis, and concept.",
+    "Develop critical understanding of the practice of architecture and its components.",
+    "Recognize and express structural, material and building system components as well as the code, safety, and site factors that go into construction and design.",
+    "Recognize and execute cognitive, cultural, physical, social and sustainable factors in planning construction and the execution of architectural designs."
+   ],
    "careers": []
   },
   "blocks": [
@@ -256,5 +263,77 @@
   "ARC271",
   "ENV101"
  ],
- "source_coverage": 1.0
+ "source_coverage": 1.0,
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=83",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "ARCHITECTURAL TECHNOLOGY",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "21801",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.83 ARCHITECTURAL TECHNOLOGY – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Recognize and critically analyze the elements and principles of architectural design and construction.",
+    "lines": [
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Display competency with graphic communication of ideas.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Create architectural projects utilizing research, planning, analysis, and concept.",
+    "lines": [
+     6,
+     7
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Develop critical understanding of the practice of architecture and its components.",
+    "lines": [
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Recognize and express structural, material and building system components as well as the code, safety, and site factors that go into construction and design.",
+    "lines": [
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Recognize and execute cognitive, cultural, physical, social and sustainable factors in planning construction and the execution of architectural designs.",
+    "lines": [
+     13,
+     14,
+     15
+    ]
+   }
+  ]
+ }
 }

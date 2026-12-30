@@ -113,7 +113,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Read electronic symbols and schematic diagrams.",
+    "Perform mathematical calculations and measurements related to electronics circuit analysis.",
+    "Troubleshoot and construct electronics communication devices, such as semiconductors devices and digital circuits, utilizing electronics communications, microcomputer, and/or cabling theory."
+   ],
    "careers": []
   },
   "blocks": [
@@ -368,5 +372,52 @@
   },
   "staged_sha256": "d3fe8c38ba31e8373742eaf3be0ced0905dbe7145b06fbce128525ebf3041254",
   "closed_list": "none: the state Program Course File lists no course for this program"
+ },
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_trade_technical_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=78",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "printed_title": "ELECTRONICS COMMUNICATIONS",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "21841",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_trade_technical.json",
+   "key": "p.78 ELECTRONICS COMMUNICATIONS – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Read electronic symbols and schematic diagrams.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform mathematical calculations and measurements related to electronics circuit analysis.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Troubleshoot and construct electronics communication devices, such as semiconductors devices and digital circuits, utilizing electronics communications, microcomputer, and/or cabling theory.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   }
+  ]
  }
 }

@@ -1,0 +1,416 @@
+{
+ "_readme": "The learning outcomes College of San Mateo prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "College of San Mateo",
+ "slug": "college_of_san_mateo",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52558881028",
+  "52723917539"
+ ],
+ "places": "kb/program_outcomes_places/college_of_san_mateo.json",
+ "counts": {
+  "programs": 15,
+  "with_outcomes": 15,
+  "with_control_number": 0,
+  "outcomes": 55
+ },
+ "programs": [
+  {
+   "key": "Administration of Justice – Associate in Science Degree",
+   "title": "Administration of Justice",
+   "award": "Associate in Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/administration-of-justice-as.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Identify and classify the various components and goals of the Criminal Justice System, and explain how the components function as a team.",
+    "Recognize and discuss the development and practical application of law in society.",
+    "Explain and demonstrate the importance of developing interpersonal and written communication skills necessary to function within the Criminal Justice System and society at large.",
+    "Describe and demonstrate the value and necessity of ethics, integrity, and professionalism in law enforcement careers."
+   ],
+   "outcomes": [
+    "Identify and classify the various components and goals of the Criminal Justice System, and explain how the components function as a team.",
+    "Recognize and discuss the development and practical application of law in society.",
+    "Explain and demonstrate the importance of developing interpersonal and written communication skills necessary to function within the Criminal Justice System and society at large.",
+    "Describe and demonstrate the value and necessity of ethics, integrity, and professionalism in law enforcement careers."
+   ],
+   "named": [
+    "Administration of Justice Associate in Science Degree Program"
+   ],
+   "page_sha256": "0e0e1fdf995ffe8851f7a2577c5761660da7455c4278f24e3c39ff4ed8f8e0b8"
+  },
+  {
+   "key": "Administration of Justice – Certificate of Achievement",
+   "title": "Administration of Justice",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/administration-of-justice-ca.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Identify and classify the various components and goals of the Criminal Justice System, and explain how the components function as a team.",
+    "Recognize and discuss the development and practical application of law in society.",
+    "Explain and demonstrate the importance of developing interpersonal and written communication skills necessary to function within the Criminal Justice System and society at large.",
+    "Describe and demonstrate the value and necessity of ethics, integrity, and professionalism in law enforcement careers."
+   ],
+   "outcomes": [
+    "Identify and classify the various components and goals of the Criminal Justice System, and explain how the components function as a team.",
+    "Recognize and discuss the development and practical application of law in society.",
+    "Explain and demonstrate the importance of developing interpersonal and written communication skills necessary to function within the Criminal Justice System and society at large.",
+    "Describe and demonstrate the value and necessity of ethics, integrity, and professionalism in law enforcement careers."
+   ],
+   "named": [
+    "Administration of Justice Certificate of Achievement"
+   ],
+   "page_sha256": "19bc2e659b90d137f5536bacd509104e567138d118e2dba7005f0d19d0af8428"
+  },
+  {
+   "key": "Basic Police Academy (AJPS) – Certificate of Achievement",
+   "title": "Basic Police Academy (AJPS)",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/basic-police-academy-ajps-ca.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Recognize crime elements, classifications and associated concepts relating to criminal law, property crimes, crimes against persons, general crime statues, crimes against children, sex crimes, juvenile law, alcohol and controlled substances, domestic violence, crimes against the justice system, and weapons violations.",
+    "Discuss the principles and procedures of the criminal justice system as they relate to constitutional rights, juvenile law, laws of arrest, search and seizure, presentation of evidence, management of crime scenes and the collection of evidence, use of force, and custody.",
+    "Demonstrate effective communication (verbal, non-verbal, and written) for composing investigative reports, testifying in court, requesting information, and interactions with peers, superiors and the community.",
+    "Demonstrate the prescribed competencies for psychomotor skills, including vehicle operations, arrest and control techniques, first aid/CPR, Firearms and Chemical Agents, as determined by the Commission on Peace Officer Standards and Training (POST).",
+    "Demonstrate the appropriate physical conditioning and lifestyle choices required for a career in law enforcement."
+   ],
+   "outcomes": [
+    "Recognize crime elements, classifications and associated concepts relating to criminal law, property crimes, crimes against persons, general crime statues, crimes against children, sex crimes, juvenile law, alcohol and controlled substances, domestic violence, crimes against the justice system, and weapons violations.",
+    "Discuss the principles and procedures of the criminal justice system as they relate to constitutional rights, juvenile law, laws of arrest, search and seizure, presentation of evidence, management of crime scenes and the collection of evidence, use of force, and custody.",
+    "Demonstrate effective communication (verbal, non-verbal, and written) for composing investigative reports, testifying in court, requesting information, and interactions with peers, superiors and the community.",
+    "Demonstrate the prescribed competencies for psychomotor skills, including vehicle operations, arrest and control techniques, first aid/CPR, Firearms and Chemical Agents, as determined by the Commission on Peace Officer Standards and Training (POST).",
+    "Demonstrate the appropriate physical conditioning and lifestyle choices required for a career in law enforcement."
+   ],
+   "named": [
+    "Basic Police Academy (AJPS) Certificate of Achievement"
+   ],
+   "page_sha256": "978e6a5407401dcdf1664704b45fbb843d925f66f52f387a7ad24f9cd95b19dd"
+  },
+  {
+   "key": "Building Inspection – Associate in Science Degree",
+   "title": "Building Inspection",
+   "award": "Associate in Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/building-inspection-as.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Describe and discuss building inspection standards and testing criteria to assure quality construction.",
+    "Explain the intent of various code requirements.",
+    "Identify and explain graphics and terms of structural design and engineering."
+   ],
+   "outcomes": [
+    "Describe and discuss building inspection standards and testing criteria to assure quality construction.",
+    "Explain the intent of various code requirements.",
+    "Identify and explain graphics and terms of structural design and engineering."
+   ],
+   "named": [
+    "Building Inspection Associate in Science Degree Program"
+   ],
+   "page_sha256": "1f83fa48cb896128d0b431e4f53591cc3b5abb98f03a6a9898fa8419bb882b90"
+  },
+  {
+   "key": "Building Inspection – Certificate of Achievement",
+   "title": "Building Inspection",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/building-inspection-ca.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Describe and discuss Building Inspection standards and testing criteria to assure quality construction.",
+    "Explain the intent of code requirements.",
+    "Identify and explain graphics and terms of structural design and engineering."
+   ],
+   "outcomes": [
+    "Describe and discuss Building Inspection standards and testing criteria to assure quality construction.",
+    "Explain the intent of code requirements.",
+    "Identify and explain graphics and terms of structural design and engineering."
+   ],
+   "named": [
+    "Building Inspection Certificate of Achievement"
+   ],
+   "page_sha256": "a8d5669ed59099d872b71c570df2f71586939bfe22b50efbed1a6b519b4e7e90"
+  },
+  {
+   "key": "Business Analytics – Certificate of Achievement",
+   "title": "Business Analytics",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/business-analytics-ca.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Apply the methods, techniques, and tools relevant to business analytics",
+    "Solve organizational problems by applying the methods, techniques, and tools relevant to systems analysis and design",
+    "Demonstrate predictive analytics techniques to common business scenarios",
+    "Examine large datasets and articulate their analysis to a non-technical audience"
+   ],
+   "outcomes": [
+    "Apply the methods, techniques, and tools relevant to business analytics",
+    "Solve organizational problems by applying the methods, techniques, and tools relevant to systems analysis and design",
+    "Demonstrate predictive analytics techniques to common business scenarios",
+    "Examine large datasets and articulate their analysis to a non-technical audience"
+   ],
+   "named": [
+    "Business Analytics Certificate of Achievement"
+   ],
+   "page_sha256": "09e03564eb0d3100b60fff52762b10926284a41abbbca024d74865d2eb2b4e80"
+  },
+  {
+   "key": "Computer Science Applications and Development – Certificate of Achievement",
+   "title": "Computer Science Applications and Development",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/computer-science-applications-and-development-ca.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Create and debug code for given specifications and write appropriate documentation.",
+    "Demonstrate a comprehensive understanding of one or more computer programming languages.",
+    "Demonstrate proficiency in using data analysis and data management tools.",
+    "Demonstrate proficiency in using one or more internet programming languages to design and implement a web based program.",
+    "Communicate effectively orally, in writing and in media.",
+    "Work collaboratively and ethically in teams on projects."
+   ],
+   "outcomes": [
+    "Create and debug code for given specifications and write appropriate documentation.",
+    "Demonstrate a comprehensive understanding of one or more computer programming languages.",
+    "Demonstrate proficiency in using data analysis and data management tools.",
+    "Demonstrate proficiency in using one or more internet programming languages to design and implement a web based program.",
+    "Communicate effectively orally, in writing and in media.",
+    "Work collaboratively and ethically in teams on projects."
+   ],
+   "named": [
+    "Computer Science Applications and Development Certificate of Achievement"
+   ],
+   "page_sha256": "5234756cccc897e0a38af47dc5d8256abe623e490f87793f7086d176633f44f2"
+  },
+  {
+   "key": "Electronic Music – Associate in Arts Degree",
+   "title": "Electronic Music",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Compose, produce, record and mix original electronic music pieces using various electronic music technologies and techniques.",
+    "Design original sounds using analog synthesis, digital synthesis and sampling.",
+    "Create and synchronize original sound effects, Foley, music and dialogue to visuals.",
+    "Analyze the compositional elements, production qualities and musical aesthetics of their own works and the works of other electronic musicians, producers and composers."
+   ],
+   "outcomes": [
+    "Compose, produce, record and mix original electronic music pieces using various electronic music technologies and techniques.",
+    "Design original sounds using analog synthesis, digital synthesis and sampling.",
+    "Create and synchronize original sound effects, Foley, music and dialogue to visuals.",
+    "Analyze the compositional elements, production qualities and musical aesthetics of their own works and the works of other electronic musicians, producers and composers."
+   ],
+   "named": [
+    "Electronic Music Associate in Arts Degree Program"
+   ],
+   "page_sha256": "61be454ea8078a4b5a04db4378cba48e82a84e7f38849a20fd37fad511bc502f"
+  },
+  {
+   "key": "English – Associate in Arts Degree for Transfer",
+   "title": "English",
+   "award": "Associate in Arts Degree for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/english-aa-t.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Analyze and respond critically to literary and expository texts.",
+    "Demonstrate knowledge of a variety of authors, literary genres, and literary devices."
+   ],
+   "outcomes": [
+    "Analyze and respond critically to literary and expository texts.",
+    "Demonstrate knowledge of a variety of authors, literary genres, and literary devices."
+   ],
+   "named": [
+    "English Associate in Arts Degree for Transfer"
+   ],
+   "page_sha256": "72fba36c336b577c168ccd6cf324e22d3bbebcb3e82789ca3ee8e2c12279d4c8"
+  },
+  {
+   "key": "History – Associate in Arts Degree for Transfer",
+   "title": "History",
+   "award": "Associate in Arts Degree for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/history-aa-t.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Evaluate the evidence, ideas, and models needed to perceive how people(s) have related to each other in specific historical contexts and over discrete periods of time.",
+    "Read, write, and speak critically, mastering how to make informed historical judgments based on primary and secondary evidence.",
+    "Comprehend the historical and social context of major political, intellectual, religious, economic, and cultural developments in the area/time relevant to the course."
+   ],
+   "outcomes": [
+    "Evaluate the evidence, ideas, and models needed to perceive how people(s) have related to each other in specific historical contexts and over discrete periods of time.",
+    "Read, write, and speak critically, mastering how to make informed historical judgments based on primary and secondary evidence.",
+    "Comprehend the historical and social context of major political, intellectual, religious, economic, and cultural developments in the area/time relevant to the course."
+   ],
+   "named": [
+    "History Associate in Arts Degree for Transfer"
+   ],
+   "page_sha256": "1082889b6001f88db50076ea29ae78fbe3102ecb560274b9160399d6fbbc9cc8"
+  },
+  {
+   "key": "International Business – Associate in Science Degree",
+   "title": "International Business",
+   "award": "Associate in Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/international-business-as.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Exhibit proficiency in basic economics and business concepts.",
+    "Evaluate key issues in cultural, political, geographical and ethical differences when conducting international business.",
+    "Develop an entry and trade strategies into other markets recognizing the nature of institutions and forces governing the process of globalization."
+   ],
+   "outcomes": [
+    "Exhibit proficiency in basic economics and business concepts.",
+    "Evaluate key issues in cultural, political, geographical and ethical differences when conducting international business.",
+    "Develop an entry and trade strategies into other markets recognizing the nature of institutions and forces governing the process of globalization."
+   ],
+   "named": [
+    "International Business Associate in Science Degree Program"
+   ],
+   "page_sha256": "11e183066d9f0d4ca9c6afc609f6e4b6b5b481fb3f4cf7077650f2c6e718ea34"
+  },
+  {
+   "key": "International Business – Certificate of Achievement",
+   "title": "International Business",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/international-business-ca.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Exhibit proficiency in basic economics and business concepts.",
+    "Evaluate key issues in cultural, political, geographical and ethical differences when conducting international business.",
+    "Develop an entry and trade strategies into other markets recognizing the nature of institutions and forces governing the process of globalization.",
+    "Demonstrate a general understanding of functional areas of business."
+   ],
+   "outcomes": [
+    "Exhibit proficiency in basic economics and business concepts.",
+    "Evaluate key issues in cultural, political, geographical and ethical differences when conducting international business.",
+    "Develop an entry and trade strategies into other markets recognizing the nature of institutions and forces governing the process of globalization.",
+    "Demonstrate a general understanding of functional areas of business."
+   ],
+   "named": [
+    "International Business Certificate of Achievement"
+   ],
+   "page_sha256": "1d99c15e3182a133ca5ca887e9fde5cd04a200135e788d160fbd68b0999c1bda"
+  },
+  {
+   "key": "Management – Associate in Arts Degree",
+   "title": "Management",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/management-aa.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Critically analyze business management concepts and principles as applied to a business situation.",
+    "Explain the role of human resources in an organization.",
+    "Apply leadership and team building theories in the workplace.",
+    "Understand the role of management and unique operations in the non-profit sector."
+   ],
+   "outcomes": [
+    "Critically analyze business management concepts and principles as applied to a business situation.",
+    "Explain the role of human resources in an organization.",
+    "Apply leadership and team building theories in the workplace.",
+    "Understand the role of management and unique operations in the non-profit sector."
+   ],
+   "named": [
+    "Management Associate in Arts Degree Program"
+   ],
+   "page_sha256": "aacbdfa6c173e2a5582ff05f822e631e93f5d2edd81ce8ea1493ee98056e4423"
+  },
+  {
+   "key": "Management – Certificate of Achievement",
+   "title": "Management",
+   "award": "Certificate of Achievement",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/management-ca.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Critically analyze business management concepts and principles as applied to a business situation",
+    "Explain the role of human resources in an organization",
+    "Apply leadership and team building theories in the workplace"
+   ],
+   "outcomes": [
+    "Critically analyze business management concepts and principles as applied to a business situation",
+    "Explain the role of human resources in an organization",
+    "Apply leadership and team building theories in the workplace"
+   ],
+   "named": [
+    "Management Certificate of Achievement"
+   ],
+   "page_sha256": "b7b6f122114c3834b395a7e760ecae90bd9f6e88be85ee9a05c12e9679327bdf"
+  },
+  {
+   "key": "Physics – Associate in Science Degree",
+   "title": "Physics",
+   "award": "Associate in Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.collegeofsanmateo.edu/current/programs/physics-as.php",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Students completing this program will be able to:",
+    "Students will be able to apply the Laws of Physics to real-world problems.",
+    "Students will be able to collect and analyze data to verify physical principles.",
+    "Students will be prepared for upper division course at a 4-year college."
+   ],
+   "outcomes": [
+    "Students will be able to apply the Laws of Physics to real-world problems.",
+    "Students will be able to collect and analyze data to verify physical principles.",
+    "Students will be prepared for upper division course at a 4-year college."
+   ],
+   "named": [
+    "Physics Associate in Science Degree Program"
+   ],
+   "page_sha256": "00775d8999b92803e654dad53172f6be7fae727bc0e7f30b6da65fcc510089c0"
+  }
+ ]
+}

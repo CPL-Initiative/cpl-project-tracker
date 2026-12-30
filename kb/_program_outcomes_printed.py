@@ -40,6 +40,10 @@ THE SOURCES, by --slug:
                               under a department.
   ca_ada                      Cañada: the department's own page prints its outcomes, and its page of degrees links its
                               programs. The catalog is closed by its robots.txt, so nothing of it is read.
+  the colleges of round 6 (BY_PLACE)       lists a session read line by line in the saved text of page reads.
+                              kb/program_outcomes_places/<slug>.json says where each stands and which record it is for;
+                              --page names the saved text of the reads it lists, in its order. A place that does not
+                              hold what the file says stops the build.
   a college with a public eLumen view      kb/_elumen_guest_programs.py writes that file itself.
 
     python3 kb/_program_outcomes_printed.py --slug de_anza --pages DIR --read
@@ -47,6 +51,7 @@ THE SOURCES, by --slug:
     python3 kb/_program_outcomes_printed.py --slug san_diego_of_continuing_education --page FILE --catalog FILE FILE
     python3 kb/_program_outcomes_printed.py --slug city_of_san_francisco --page FILE FILE --run RUN RUN
     python3 kb/_program_outcomes_printed.py --slug reedley --page FILE --run RUN
+    python3 kb/_program_outcomes_printed.py --slug shasta --page FILE
 Guard: tests/program_outcomes_add_test.py.
 """
 from __future__ import annotations
@@ -65,6 +70,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import _course_outcomes_headings as H  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
 
 PRINTED = os.path.join(HERE, "program_outcomes_printed")
@@ -76,8 +82,19 @@ COLLEGES = {"de_anza": "De Anza College", "antelope_valley": "Antelope Valley Co
             "cuesta": "Cuesta College", "irvine_valley": "Irvine Valley College", "feather_river": "Feather River College",
             "hartnell": "Hartnell College", "foothill": "Foothill College", "sierra": "Sierra College",
             "mt_san_jacinto": "Mt. San Jacinto College", "victor_valley": "Victor Valley College",
-            "el_camino": "El Camino College", "ca_ada": "Cañada College"}
+            "el_camino": "El Camino College", "ca_ada": "Cañada College",
+            "los_angeles_trade_technical": "Los Angeles Trade Technical College", "san_diego_city": "San Diego City College",
+            "shasta": "Shasta College", "los_angeles_pierce": "Los Angeles Pierce College", "college_of_san_mateo": "College of San Mateo",
+            "cosumnes_river": "Cosumnes River College", "santa_rosa_junior": "Santa Rosa Junior College", "ohlone": "Ohlone College",
+            "miracosta": "MiraCosta College", "sacramento_city": "Sacramento City College", "allan_hancock": "Allan Hancock College",
+            "copper_mountain": "Copper Mountain College", "imperial_valley": "Imperial Valley College",
+            "san_diego_miramar": "San Diego Miramar College", "norco": "Norco College", "mendocino": "Mendocino College"}
 CURRIQUNET = ("reedley", "merritt", "santa_ana", "cuesta", "irvine_valley", "feather_river")
+# Round 6: colleges whose lists were read line by line. Each has a file under kb/program_outcomes_places/.
+BY_PLACE = ("los_angeles_trade_technical", "san_diego_city", "shasta", "los_angeles_pierce", "college_of_san_mateo", "cosumnes_river",
+            "santa_rosa_junior", "ohlone", "miracosta", "sacramento_city", "allan_hancock", "copper_mountain", "imperial_valley",
+            "san_diego_miramar", "norco", "mendocino")
+PLACES = os.path.join(HERE, "program_outcomes_places")
 EL_API = "https://api-prod.elumenapp.com"
 EL_DELAY = 2.5
 UA = "CPL-Initiative/1.0"
@@ -440,6 +457,7 @@ READ_PAGE = re.compile(r"(?m)^##### PAGE \d+\b.*\n")
 READ_END = "=== COLLEGE PAGE READ JSON BEGIN ==="
 READ_ENTRY = "--- the entry's program outcomes, one JSON line ---\n"
 READ_TEXT = "--- the capture's text, innerText+tabs, line for line ---\n"
+READ_CQ_TEXT = "--- the capture's text, as cq_page joins it ---\n"          # the same, where the page is a curriQunet entry
 
 
 def read_parts(texts: list[str]) -> list[tuple[dict, str]]:
@@ -529,7 +547,8 @@ HA_LETTERS = re.compile(r"(?:\s+Degree)?\s*\([A-Z]{2,4}(?:-[A-Z])?\)$")
 
 def captured(part: str) -> list[str]:
     """The page's text as the read printed it, line for line, a blank line as an empty one."""
-    text = part.split(READ_TEXT, 1)[1].split("\n--- ", 1)[0] if READ_TEXT in part else ""
+    head = READ_TEXT if READ_TEXT in part else READ_CQ_TEXT
+    text = part.split(head, 1)[1].split("\n--- ", 1)[0] if head in part else ""
     return ["" if x == "(blank)" else x for x in map(C.cq_line, text.split("\n"))]
 
 
@@ -898,6 +917,155 @@ def ca_rows(texts: list[str]) -> tuple[list[dict], dict]:
     return rows, seen
 
 
+# ── a list read line by line ─────────────────────────────────────────────────
+# Round 6's colleges print their outcomes in catalogs of many layouts, and most of the pages had been read for other work. A
+# session read every list and wrote its places into the college's file (kb/program_outcomes_places/<slug>.json):
+#   address      the page, where each program has one of its own; else the file's source, a PDF
+#   heading, lead, outcomes, labels, aside     places in the read. labels are the names of groups inside the list, which
+#                stay in lines; aside are the page's own top and foot, which do not
+#   then         the start of the line printed after the last outcome, or null where the page ends with it
+#   programs     the record each list is for; the title, award and control number the page prints, in the lines named
+#                points to; and for a match that is not exact its rule and the reason
+#   without      the records that take nothing, each with its reason
+# A place is a line of the read, counted from 1 as the read printed it, blank lines too: "25-26" on a web page, "36:25-26"
+# on page 36 of a PDF, where the page stands once until another is named; "; " parts two items and " + " joins the two
+# places of an item that a page's end breaks. A read that prints one section of a PDF alone (pdf_section in its plan, for a page
+# that also names staff) gives no page number: section_page in the file is the page the section starts on, and its lines are
+# counted from the section's first.
+READ_SECTION = "--- the PDF's section the plan names ("
+LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"})
+PLACE_MARK = re.compile(r"^(?:\d{1,2}[.)]|[•●])\s+")
+NUMBER_LAST = re.compile(r"^(.*\S)\s+(\d{1,2}\.)$")
+# A program's heading over its list, which is no outcome: Program Learning Outcomes (PLOs), UNIVERSITY STUDIES DEGREE LEARNING
+# OUTCOMES:, each word with a capital. heading_only (_course_outcomes_headings.py) knows a course's.
+PLACE_HEAD = re.compile(r"^(?:[A-Z][\w'’]*\s+)*(?:Outcome|OUTCOME)(?:[sS]|\(s\))?(?:\s*\([^)]*\))?\s*:?$")
+# A label a college prints with an outcome: PSLO 1: before it, (PSLO-1) behind it.
+PLACE_LABEL = re.compile(r"^(?:P?SLO|PLSO|PLO)\s*#?\s*\d{1,2}\s*[.:]\s*|\s*\((?:P?SLO|PLSO|PLO)[ -]?\d{1,2}\)(?=\.?$)")
+
+
+def places(slug: str) -> dict:
+    with open(os.path.join(PLACES, slug + ".json"), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def spans(said: str | None) -> list[list[tuple[int | None, int, int]]]:
+    """The places of one field: a list of (page or None, first line, last line) an item."""
+    out, page = [], None
+    for item in said.split("; ") if said else []:
+        out.append([])
+        for piece in item.split(" + "):
+            at, _, lines = piece.rpartition(":")
+            page, (a, _, b) = int(at) if at else page, lines.partition("-")
+            out[-1].append((page, int(a), int(b or a)))
+    return out
+
+
+def unlabeled(text: str) -> str:
+    return PLACE_LABEL.sub("", text)
+
+
+def place_key(place: dict, program: dict) -> str:
+    """The key of a program's row: the page its list stands on, where it stands in a PDF, its title and its award."""
+    page = spans(place["heading"])[0][0][0]
+    return "%s%s – %s" % ("p.%d " % page if page else "", program["title"], program["award"])
+
+
+def place_pages(doc: dict, texts: list[str]) -> dict[tuple, list[str]]:
+    """The lines of each page the reads printed, by address and PDF page: a blank line stays, as an empty one. A letter the
+    PDF's text sets in another form is the common one, and one it breaks is as the college's file mends it (mended)."""
+    out, page, mended = {}, None, dict.fromkeys(doc.get("mended") or {}, 0)
+
+    def clean(x: str) -> str:
+        for broken, whole in (doc.get("mended") or {}).items():
+            mended[broken] += x.count(broken)
+            x = x.replace(broken, whole)
+        return UNSEEN.sub("", x.translate(LIGATURES))
+
+    for facts, part in read_parts(texts):
+        if facts["url"] != doc["source"]:
+            out.setdefault((facts["url"], None), [clean(x) for x in captured(part)])
+            continue
+        page = None
+        for line in part.split("\n"):
+            m = re.match(r"\[pdf page (\d+)\]", line)
+            if m or line.startswith(READ_SECTION):
+                page = int(m.group(1)) if m else doc["section_page"]
+                out[(facts["url"], page)] = []
+            elif page:
+                out[(facts["url"], page)].append(clean(C.cq_line("" if line == "(blank)" else line)))
+    if not all(mended.values()):
+        raise SystemExit("%s: the read has no %s to mend" % (doc["slug"], [k for k, n in mended.items() if not n]))
+    return out
+
+
+def place_list(doc: dict, pages: dict, words: set[str], place: dict) -> tuple[list[str], list[str], list[str]]:
+    """One list, from its places: (the heading and any lead-in, the lines under them, the outcomes). It is held to what the
+    file says of it: every line from the heading to the last outcome is in one of its fields, the line after it is the one the
+    file names, and no outcome is empty, a heading, a lead-in (it ends in a colon), or still under its mark or its label."""
+    address = place.get("address") or doc["source"]
+
+    def stop(why: str):
+        raise SystemExit("%s, the list at %s %s: %s" % (doc["slug"], address, place["heading"], why))
+
+    def line(at: tuple) -> str:
+        return pages[(address, at[0])][at[1] - 1]
+
+    def lines_of(field: str) -> list[list[tuple]]:
+        return [[(p, n) for p, a, b in item for n in range(a, b + 1)] for item in spans(place.get(field))]
+
+    head, items = sum(lines_of("heading") + lines_of("lead"), []), lines_of("outcomes")
+    labels, aside = sum(lines_of("labels"), []), sum(lines_of("aside"), [])
+    (first, start), (last, end) = head[0], items[-1][-1]
+    said = [(p, n) for p in ([None] if first is None else range(first, last + 1)) for n in range(1, len(pages.get((address, p), [])) + 1)
+            if (p, n) not in aside and line((p, n))]          # every line of its pages that says something, less the page's top and foot
+    stray = [x for x in said if (first, start) <= x <= (last, end) and x not in head + sum(items, []) + labels]
+    if stray:
+        stop("line %s is in none of its fields: %s" % (stray[0], line(stray[0])[:80]))
+    after = next((line(x) for x in said if x > (last, end)), None)
+    if (after is None) != (place["then"] is None) or not (after or "").startswith(place["then"] or ""):
+        stop("the line after it is %r" % (after or "")[:80])
+    shown, texts = [line(x) for x in head], [[line(x) for x in item] for item in items]
+    if head[0] == items[0][0]:          # the heading, its lead-in and the first outcome stand on one line
+        before, cut, texts[0][0] = shown[0].partition(doc["lead_in_ends"])
+        shown = [(before + cut).strip()]
+        if not cut:
+            stop("its first line has no %r" % doc["lead_in_ends"])
+    if doc.get("number_last"):          # the PDF's text sets an item's number at the end of its first line
+        texts = [[NUMBER_LAST.sub(r"\2 \1", t[0])] + t[1:] for t in texts]
+    outcomes = [unlabeled(PLACE_MARK.sub("", joined(t, words))) for t in texts]
+    wrong = [t for t, own in zip(outcomes, texts) if len(t) < 12 or t.endswith(":") or any(PLACE_HEAD.match(x) or H.heading_only(x) for x in own)
+             or H.OUTCOME_LABEL.match(t) or PLACE_MARK.match(t) or PLACE_LABEL.search(t)]
+    if wrong:
+        stop("no outcome: %s" % wrong[0][:80])
+    in_order = sorted([(item[0], t) for item, t in zip(items, texts)] + [(x, [line(x)]) for x in labels], key=lambda x: x[0])
+    return shown, [x for _at, t in in_order for x in t], outcomes
+
+
+def place_rows(slug: str, texts: list[str]) -> tuple[list[dict], dict]:
+    """(one row a program the college's file names, what the file says of the read). A program's title, award and control
+    number stand in the lines the file names for them, or the build stops."""
+    doc = places(slug)
+    pages, rows = place_pages(doc, texts), {}
+    words = {w.lower() for ls in pages.values() for x in ls for w in re.findall(r"\w+(?!-$)\b", x)} | set(doc.get("whole_words") or [])
+    for place in doc["lists"]:
+        address, page = place.get("address") or doc["source"], spans(place["heading"])[0][0][0]
+        shown, lines, outcomes = place_list(doc, pages, words, place)
+        for program in place["programs"]:
+            named = [pages[(address, p)][n - 1] for item in spans(program["named"]) for p, a, b in item for n in range(a, b + 1)]
+            said = (" ".join(named), joined(named, words))      # a title the line's end breaks (Cal-/GETC) is joined as an outcome is
+            absent = [k for k in ("title", "award", "control_number") if program.get(k) and not any(program[k] in x for x in said)]
+            new = row(key=place_key(place, program), title=program["title"], award=program["award"], control_number=program.get("control_number"),
+                      address=address + ("#page=%d" % page if page else ""), heading=shown[0], lines=shown + lines, outcomes=outcomes, named=named,
+                      **({} if page else {"page_sha256": sha("\n".join(pages[(address, None)]))}))
+            if absent or rows.setdefault(new["key"], new) != new:
+                raise SystemExit("%s %s: %s" % (slug, program["record"], "the lines named do not hold its %s" % ", ".join(absent) if absent
+                                                else "a second row under the key %s" % new["key"]))
+    pdf = "\n".join(x for (url, page), ls in pages.items() if page for x in ls)
+    return list(rows.values()), {"road": "catalog_pdf" if pdf else "catalog_page", "source": doc["source"], "read_date": doc["read_date"],
+                                 "read_runs": doc["read_runs"], "places": "kb/program_outcomes_places/%s.json" % slug,
+                                 **({"text_sha256": sha(pdf)} if pdf else {})}
+
+
 # ── the file ─────────────────────────────────────────────────────────────────
 def rows_of(doc: dict) -> list[dict]:
     """The file's printed rows: programs, or departments where the college sets one list for each."""
@@ -957,11 +1125,15 @@ def main(argv=None) -> int:
     ap.add_argument("--catalog", nargs="+", help="San Diego: the catalog's saved text, one file a page read, in order")
     ap.add_argument("--catalog-read", nargs="+", metavar="DATE RUN",
                     help="San Diego: the day the catalog was read, then the number of each page read")
-    ap.add_argument("--date", required=True, help="the day the pages were read, YYYY-MM-DD")
+    ap.add_argument("--date", help="the day the pages were read, YYYY-MM-DD; a college of BY_PLACE has it in its own file")
     ap.add_argument("--run", nargs="+", help="the page read's run number, where a runner read the page; one a file of --page")
     a = ap.parse_args(argv)
     run = a.run[0] if a.run else None
-    if a.slug == "rio_hondo":
+    if not a.date and a.slug not in BY_PLACE:
+        ap.error("--date is required")
+    if a.slug in BY_PLACE:
+        rows, source = place_rows(a.slug, saved(a.page))
+    elif a.slug == "rio_hondo":
         with open(a.page[0], encoding="utf-8") as fh:
             page = json.load(fh)
         rows, unread = rh_rows(page)

@@ -121,7 +121,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Students will be able to employ appropriate responsive care techniques when providing care for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 22 Regulations for licensed childhood programs.",
+    "Students will be able to administrer appropriate supervision practices for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 5 and Title 22 Regulations for licensed childhood programs.",
+    "Students will be able to demonstrate the use of systematic child assessment strategies to plan learning activities and guide decisions about curriculum and teaching strategies."
+   ],
    "careers": []
   },
   "blocks": [
@@ -294,5 +298,57 @@
    "No program learning outcomes or careers are printed in the excerpt for this award."
   ]
  },
- "extracted_run": "39054673977"
+ "extracted_run": "39054673977",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_trade_technical_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf#page=108",
+   "heading": "PROGRAM LEARNING OUTCOMES (PLOs)",
+   "printed_title": "SPECIALIZING IN PROGRAM ADMINISTRATION",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "31063",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_trade_technical.json",
+   "key": "p.108 SPECIALIZING IN PROGRAM ADMINISTRATION – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Students will be able to employ appropriate responsive care techniques when providing care for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 22 Regulations for licensed childhood programs.",
+    "lines": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to administrer appropriate supervision practices for children from infancy to school age in diverse populations, including special needs children, in adherence with Title 5 and Title 22 Regulations for licensed childhood programs.",
+    "lines": [
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to demonstrate the use of systematic child assessment strategies to plan learning activities and guide decisions about curriculum and teaching strategies.",
+    "lines": [
+     11,
+     12,
+     13
+    ]
+   }
+  ]
+ }
 }

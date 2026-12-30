@@ -124,7 +124,11 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate knowledge of written and verbal communication skills to effectively function within the healthcare environment.",
+    "Research and analyze health related data about social, psychological, and cultural environments, needs, and interests of different communities.",
+    "Demonstrate knowledge and understanding of the basic principles of human anatomy, physiology, and microbiology."
+   ],
    "careers": []
   },
   "blocks": [
@@ -271,5 +275,52 @@
   ]
  },
  "extracted_run": "39061732843",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_ohlone_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=66",
+   "heading": "STUDENT LEARNING OUTCOMES",
+   "printed_title": "REGISTERED NURSE - PRE",
+   "printed_award": "Associate in Science",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/ohlone.json",
+   "key": "p.66 REGISTERED NURSE - PRE – Associate in Science"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Demonstrate knowledge of written and verbal communication skills to effectively function within the healthcare environment.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Research and analyze health related data about social, psychological, and cultural environments, needs, and interests of different communities.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate knowledge and understanding of the basic principles of human anatomy, physiology, and microbiology.",
+    "lines": [
+     6,
+     7
+    ]
+   }
+  ]
+ }
 }

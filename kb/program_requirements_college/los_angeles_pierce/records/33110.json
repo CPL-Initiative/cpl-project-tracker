@@ -121,7 +121,11 @@
     "max": 34
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and compare the core concepts and theoretical perspectives in anthropology, including the physical, archaeological, cultural, and linguistic subfields.",
+    "Demonstrate the ability to apply methods used by contemporary anthropologists to explore human biological and cultural change through time.",
+    "Analyze and interpret anthropological data as it is applied within anthropology, including the physical archaeological, cultural, and linguistic subfields."
+   ],
    "careers": []
   },
   "blocks": [
@@ -422,5 +426,55 @@
   ]
  },
  "extracted_run": 43355018296,
- "read_run": "39006383070"
+ "read_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=44",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "ANTHROPOLOGY",
+   "printed_award": "Associate in Arts for Transfer Degree (AA-T)",
+   "printed_control_number": "33110",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.44 ANTHROPOLOGY – Associate in Arts for Transfer Degree (AA-T)"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and compare the core concepts and theoretical perspectives in anthropology, including the physical, archaeological, cultural, and linguistic subfields.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Demonstrate the ability to apply methods used by contemporary anthropologists to explore human biological and cultural change through time.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Analyze and interpret anthropological data as it is applied within anthropology, including the physical archaeological, cultural, and linguistic subfields.",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   }
+  ]
+ }
 }

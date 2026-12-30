@@ -29,6 +29,10 @@
 //      search box and not here; full rows for any number of places; the picture of every view that has one on file; a line
 //      for every view, a noun phrase; and nothing a site or a person cannot open. A choice saved on the Admin tab takes
 //      the default's place, the wall waits for it unseen, and what that tab's card shows is what is sent and what hangs.
+//   I. How the range is shown: every college's name once, on its rock and clear of its neighbor; bars by district and
+//      college, on even scales from zero, at least a pixel for anything above it; the outline, the details, the arrow
+//      keys and Escape the same in both; back again is today's view, mark for mark; a narrow window swipes inside the
+//      range; the mountains themselves turn into the bars, at once for a reader who asked for less motion; nothing kept.
 //
 // Run: node tests/cobi_front.test.js
 const fs = require("fs");
@@ -160,6 +164,129 @@ function sidePanels() {
   return found;
 }
 const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+
+// ── I. how the range is shown: every name, and bars by district ──
+async function looks() {
+  const calm = (w) => { const plain = w.matchMedia; w.matchMedia = (q) => Object.assign(plain(q), { matches: /reduce/.test(q) }); Object.defineProperty(w.Element.prototype, "clientWidth", { get() { return w.wide || 1440; } }); };
+  const how = (q, k) => q.$('[data-cfr-how="' + k + '"]'), lookOf = (q) => q.d.documentElement.getAttribute("data-cfr-look"), pressedNow = (q) => ["names", "mountains", "bars"].map((k) => how(q, k).getAttribute("aria-pressed")).join(" ");
+  const markup = (q) => q.$(".cfr-range").outerHTML.replace(/ aria-value(?:now|text)="[^"]*"/g, "");
+  const nums = (s) => (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  const hung = (q) => q.$$(".cfr-name").map((n) => { const at = nums(n.style.transform); return { says: n.textContent, x: at[0], y: at[2], stands: at[3] === 100 }; }).sort((a, b) => a.x - b.x);
+  const shapes = (q, k) => q.$$(".cfr-ridge-" + k + '>path[fill^="url(#cfr-m"]').map((n) => { const v = nums(n.getAttribute("d")), x = v.filter((_, i) => i % 2 === 0), y = v.filter((_, i) => i % 2); return { n, v, x: (Math.min(...x) + Math.max(...x)) / 2, q: x.map((a, i) => [a, y[i]]) }; });
+  /* a bar is written M x foot V top H x V foot: its middle, its foot and its height */
+  const barsOf = (q, k) => q.$$(".cfr-ridge-" + k + '>path[fill^="url(#cfr-m"]').map((n) => { const m = /^M([\d.-]+) ([\d.]+)V([\d.]+)H([\d.]+)V([\d.]+)Z$/.exec(n.getAttribute("d")) || []; return { x: (+m[1] + +m[4]) / 2, foot: +m[2], h: m[2] - m[3], shut: m[2] === m[5] }; }).sort((a, b) => a.x - b.x);
+  const rockAt = (list, x) => Math.min(...list.map((s) => Math.min(...s.q.map((b, i) => { const a = s.q[i - 1]; return a && x >= a[0] && x <= b[0] && b[0] > a[0] ? a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) : Infinity; }))));
+  const point = (q, type, x, kind) => { const e = new q.w.MouseEvent(type, { bubbles: true, clientX: x, clientY: 500 }); Object.defineProperty(e, "pointerType", { value: kind || "mouse" }); q.$(".cfr-range").dispatchEvent(e); };
+  const resize = (q, wide) => { q.w.wide = wide; q.w.dispatchEvent(new q.w.Event("resize")); };
+  const LIST = JSON.parse(read("kb/reference/funding_college_map.json")), district = Object.fromEntries(LIST.rows.map((r) => [r.map_college, r.district]));
+  const BY_DISTRICT = COLLEGES.slice().sort((a, b) => district[a].localeCompare(district[b], "en") || a.localeCompare(b, "en")), VALUE = Object.fromEntries(ROWS.map((r) => [r.college, r]));
+  const s = await open({ before: calm, files: { "kb/reference/funding_college_map.json": LIST } }), R = s.$(".cfr-range"), asDrawn = markup(s), kept = () => JSON.stringify([Object.keys(s.w.localStorage).sort(), Object.keys(s.w.sessionStorage).sort()]), keptAtFirst = kept();
+  const short = Object.fromEntries(s.F._colleges().map((c) => [c.short, c.name]));
+  check("I three words by the range say how it is shown, with the state of each", same(s.$$(".cfr-how button").map(words), ["College names", "Mountains", "Bars"]) && pressedNow(s) === "false true false" && !s.$(".cfr-how").hidden && s.$('.cfr-how [role="group"]').getAttribute("aria-label") === "Show colleges as" && s.$(".cfr-how").nextElementSibling === R && s.$(".cfr-how").previousElementSibling === s.$(".cfr-lead"), pressedNow(s));
+
+  how(s, "names").click();
+  let up = hung(s), rocks = ["s", "a", "t"].flatMap((k) => shapes(s, k));
+  const letters = () => parseFloat(R.style.getPropertyValue("--cfr-name")) * 1.05, crowded = () => up.filter((n, i) => i && n.x - up[i - 1].x < letters() - 0.06).map((n) => n.says);
+  check("I ⭐ College names shows every college once, in place of the ten larger names", up.length === 115 && same(up.map((n) => short[n.says]), COLLEGES) && !s.$$(".cfr-tag").length && pressedNow(s) === "true true false" && lookOf(s) === "names", up.length + " " + s.$$(".cfr-tag").length);
+  check("I ⭐ no name runs into its neighbor's column", !crowded().length && letters() >= 10.5 && letters() <= 11.6, crowded().slice(0, 4).join(", ") + " " + letters());
+  const buried = up.filter((n) => !n.stands || [-5, 0, 5].some((d) => n.y > rockAt(rocks, n.x + d) - 1)).map((n) => n.says), adrift = up.filter((n) => Math.min(...[-6, -4, -2, 0, 2, 4, 6].map((d) => rockAt(rocks, n.x + d))) - n.y > 6).map((n) => n.says);
+  check("I ⭐ a name stands just above the rock under it, never on it", !buried.length && !adrift.length, "on the rock: " + buried.slice(0, 4) + "; adrift: " + adrift.slice(0, 4));
+
+  /* the outline and the details, in both looks */
+  const tellsOf = (n) => { const x = up.find((u) => short[u.says] === n).x; point(s, "pointermove", x + 2); const at = nums(s.$(".cfr-pick").getAttribute("d") || ""), xs = at.filter((_, i) => i % 2 === 0); return { name: words(s.$(".cfr-tip b")), last: words(s.$(".cfr-tip small")), all: words(s.$(".cfr-tip")), off: s.$(".cfr-tip").hidden, x, middle: s.$(".cfr-pick").getAttribute("d").split("M").slice(1).map((d) => { const v = /V/.test(d) ? [nums(d)[0], nums(d)[3]] : nums(d).filter((_, i) => i % 2 === 0); return (Math.min(...v) + Math.max(...v)) / 2; }), slider: R.getAttribute("aria-valuetext"), xs }; };
+  const follows = (n, last) => { const t = tellsOf(n); return t.name === n && !t.off && last.test(t.last) && t.slider.startsWith(n) && t.middle.length === 3 && t.middle.every((m) => Math.abs(m - t.x) < 1.5) ? "" : n + " " + JSON.stringify([t.name, t.last, t.x, t.middle]); };
+  let lost = [BIG, BARE, COLLEGES[60], COLLEGES[114]].map((n) => follows(n, /^Skyline of .+ feet, seen from the /)).filter(Boolean);
+  check("I ⭐ on the mountains the outline and the details follow the college under the pointer", !lost.length, lost.join(" | "));
+
+  how(s, "bars").click();
+  up = hung(s);
+  check("I ⭐ Bars stand by district, then by college, each A to Z", same(up.map((n) => short[n.says]), BY_DISTRICT) && COLLEGES.every((n) => district[n]) && pressedNow(s) === "true false true" && lookOf(s) === "bars names", up.map((n, i) => (short[n.says] === BY_DISTRICT[i] ? "" : n.says)).filter(Boolean).slice(0, 5).join(", "));
+  const beside = (a, b) => Math.abs(BY_DISTRICT.indexOf(a) - BY_DISTRICT.indexOf(b)) === 1 && Math.abs(up.findIndex((n) => short[n.says] === a) - up.findIndex((n) => short[n.says] === b)) === 1;
+  check("I a district's colleges stand together, under the district's full name", beside("Irvine Valley College", "Saddleback College") && beside("Columbia College", "Modesto Junior College") && s.F._colleges().find((c) => c.name === "Irvine Valley College").district === "South Orange County Community College District");
+  const wrong = [], rows = ["s", "a", "t"].map((k) => barsOf(s, k)), zero = ["s", "a", "t"].map((k) => Number(s.$(".cfr-ridge-" + k + ">rect").getAttribute("y"))), FIELD = { s: "students", a: "eligible_units", t: "transcribed_units" };
+  ["s", "a", "t"].forEach((k, r) => {
+    const few = (n) => [NONE, TWO, SEVEN].includes(n), value = (n) => few(n) ? (k === "s" && n !== NONE ? 5 : 0) : VALUE[n][FIELD[k]], most = Math.max(...COLLEGES.map(value)), tall = Math.max(...rows[r].map((b) => b.h));
+    BY_DISTRICT.forEach((n, i) => { const b = rows[r][i], v = value(n), want = v ? Math.max(1, v / most * tall) : 0; if (!b || !b.shut || Math.abs(b.foot - zero[r]) > 0.06 || Math.abs(b.h - want) > 0.11 || Math.abs(b.x - up[i].x) > 0.11 || v > 0 && b.h < 0.95) wrong.push(k + " " + n + " " + JSON.stringify(b) + " want " + want.toFixed(1)); });
+  });
+  check("I ⭐ every bar rises from its row's zero line on an even scale, at least a pixel where there is anything", !wrong.length && Math.max(...rows[0].map((b) => b.h)) > 30, wrong.length + ": " + wrong.slice(0, 3).join(" | "));
+  check("I ⭐ three rows, students at the foot and transcribed on top, none on another", zero[0] > zero[1] && zero[1] > zero[2] && rows.every((row, r) => r === 2 || zero[r] - Math.max(...row.map((b) => b.h)) > zero[r + 1]) && same(s.$$(".cfr-measure").map(words).sort(), ["Students served", "Units applied", "Units transcribed"]), zero.join(" "));
+  const labels = Object.fromEntries(s.$$(".cfr-measure").map((n) => [words(n), parseFloat(n.style.top)]));
+  check("I each row's name stands between the row above and its own tallest bar", [["Students served", 0], ["Units applied", 1], ["Units transcribed", 2]].every(([n, r]) => labels[n] + 18 <= zero[r] - Math.max(...rows[r].map((b) => b.h)) && (r === 2 || labels[n] > zero[r + 1])), JSON.stringify(labels));
+  check("I with names on, each hangs under its column", up.every((n) => !n.stands && n.y > zero[0] && n.y < zero[0] + 12) && !crowded().length, JSON.stringify(up[0]));
+  const styles = s.$("#cobi-front-css").textContent;
+  check("I ⭐ the bars wear the three colors of the lead's own mountains", ["near", "mid", "far"].every((c, i) => styles.includes("#cfr-m" + (i + 1) + " stop{stop-color:var(--front-mark-" + c + ")") && SOURCE.includes('mark: "' + c + '"') && s.$$(".cfr-ridge-" + "sat"[i] + '>path[fill="url(#cfr-m' + (i + 1) + ')"]').length === 115) && /mark: "near"/.test(SOURCE.slice(SOURCE.indexOf('k: "s"'), SOURCE.indexOf('k: "a"'))));
+  lost = [BIG, BARE, COLLEGES[60], COLLEGES[114]].map((n) => follows(n, new RegExp("^" + district[n].replace(/[.()]/g, "\\$&") + "$"))).filter(Boolean);
+  check("I ⭐ on the bars they follow it too, with the district's name and no skyline", !lost.length && !/Skyline/.test(tellsOf(BIG).all), lost.join(" | "));
+  check("I ⭐ fewer than ten students reads the same on the bars, with no units", /^\S.*, Fewer than 10 students served\. /.test(tellsOf(SEVEN).slider) && !/\b7\b|\b60\b|units/.test(tellsOf(SEVEN).all) && /^\S.*, Fewer than 10 students served\. /.test(tellsOf(TWO).slider), tellsOf(SEVEN).all);
+  press(s, "Escape", R);
+  check("I Escape puts the college down on the bars", s.$(".cfr-tip").hidden && !s.$(".cfr-pick").hasAttribute("d"));
+  const walk = (key, times) => { for (let i = 0; i < (times || 1); i++) press(s, key, R); return R.getAttribute("aria-valuetext").split(", ")[0].split(". ")[0] + " " + R.getAttribute("aria-valuenow"); };
+  check("I ⭐ the arrow keys walk the bars by district, and the slider says so", R.getAttribute("aria-label") === "Colleges, by district" && walk("Home") === BY_DISTRICT[0] + " 1" && walk("ArrowRight", 2) === BY_DISTRICT[2] + " 3" && walk("ArrowLeft") === BY_DISTRICT[1] + " 2" && walk("PageUp") === BY_DISTRICT[11] + " 12" && walk("End") === BY_DISTRICT[114] + " 115" && R.getAttribute("aria-valuetext").endsWith(". " + district[BY_DISTRICT[114]]), R.getAttribute("aria-valuetext"));
+  s.$('.cfr-say[data-cfr-ridge="a"]').click();
+  check("I a measure pressed above comes forward on the bars, and its row's name with it", s.d.documentElement.getAttribute("data-cfr-ridge") === "a" && s.$$(".cfr-name").length === 115 && /\[data-cfr-ridge=a\] \.cfr-measure-a\{color:var\(--front-sun\)/.test(styles.replace(/html\.cfr-on/g, "")) && /\[data-cfr-ridge=a\] \.cfr-ridge:not\(\.cfr-ridge-a\)/.test(styles));
+  s.$('.cfr-say[data-cfr-ridge="a"]').click();
+  check("I the line under the range says what a column is", words(s.$(".cfr-cap")) === "Each column is a college, by district.");
+
+  s.w.location.hash = "#our-process"; await wait(5);
+  const away = [lookOf(s), s.$$(".cfr-name,.cfr-measure").length, /\[data-cfr-state=inside\] \.cfr-how\{display:none\}/.test(styles)];
+  s.w.location.hash = "#dashboard"; await wait(5);
+  check("I inside a view the range is the mountains of before, and Today comes back as it was left", same(away, [null, 0, true]) && lookOf(s) === "bars names" && s.$$(".cfr-name").length === 115 && s.$$(".cfr-measure").length === 3, JSON.stringify(away) + lookOf(s));
+  how(s, "names").click();
+  check("I bars alone have no names under them", lookOf(s) === "bars" && !s.$$(".cfr-name").length && s.$$(".cfr-measure").length === 3 && barsOf(s, "s")[0].foot > zero[0]);
+  const alone = R.querySelector("svg").innerHTML;
+  how(s, "mountains").click();
+  check("I ⭐ back to the mountains is today's view, mark for mark", markup(s) === asDrawn && !s.d.documentElement.hasAttribute("data-cfr-look") && pressedNow(s) === "false true false" && words(s.$(".cfr-cap")) === "Each mountain is a college, north to south." && s.$$(".cfr-tag").length > 0);
+  how(s, "names").click(); how(s, "names").click();
+  check("I ⭐ and so is College names pressed twice", markup(s) === asDrawn && pressedNow(s) === "false true false");
+  check("I ⭐ neither is remembered: nothing is written down, and the page opens on the mountains", kept() === keptAtFirst, keptAtFirst + " " + kept());
+
+  /* a narrow window: twelve pixels a college, inside the range's own box */
+  resize(s, 390);
+  const phone = [s.$(".cfr-swipes"), s.$(".cfr-range svg").style.width];
+  how(s, "names").click(); up = hung(s);
+  check("I ⭐ on a narrow window the range is as wide as twelve pixels a college, and swipes in its own box", !phone[0] && !phone[1] && R.classList.contains("cfr-swipes") && parseFloat(s.$(".cfr-range svg").style.width) >= 12 * 115 && s.$(".cfr-tags").style.width === s.$(".cfr-range svg").style.width && up.every((n, i) => !i || n.x - up[i - 1].x >= 11.9) && /\.cfr-swipes\{overflow-x:scroll;overflow-y:hidden;touch-action:pan-x pan-y/.test(styles), s.$(".cfr-range svg").style.width);
+  R.scrollLeft = 600; point(s, "pointerdown", 100, "touch"); point(s, "pointermove", 110, "touch");
+  const swiped = s.$(".cfr-tip").hidden; point(s, "pointerup", 100, "touch");
+  const under = up.slice().sort((a, b) => Math.abs(a.x - 700) - Math.abs(b.x - 700))[0];
+  check("I ⭐ there a finger that moves is a swipe, and one that lifts has tapped the college under it", swiped && !s.$(".cfr-tip").hidden && words(s.$(".cfr-tip b")) === short[under.says] && parseFloat(s.$(".cfr-tip").style.left) >= 600 && parseFloat(s.$(".cfr-tip").style.left) <= 990, words(s.$(".cfr-tip b")) + " " + under.says);
+  walk("End");
+  check("I an arrow key brings a college outside the window into it", R.scrollLeft > 1000, String(R.scrollLeft));
+  resize(s, 1024);
+  check("I and so does a window too narrow for every name", R.classList.contains("cfr-swipes") && (how(s, "names").click(), !R.classList.contains("cfr-swipes")) && (how(s, "bars").click(), !R.classList.contains("cfr-swipes")));
+  check("I nothing broke", !s.errors.length, s.errors.join(" | "));
+  s.close();
+
+  /* the change itself, on a clock the test holds */
+  const m = await open({ files: { "kb/reference/funding_college_map.json": LIST } }), M = m.$(".cfr-range"), start = markup(m);
+  let next = null; m.w.requestAnimationFrame = (f) => { next = f; return 1; }; m.w.cancelAnimationFrame = () => { next = null; };
+  const tick = (t) => { const f = next; next = null; if (f) f(t); return !!next; }, near = (a, b, d) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) <= d);
+  const table = m.$("#cfr-colleges"); let top = 2700; table.getBoundingClientRect = () => ({ top });
+  const from = shapes(m, "t"); how(m, "bars").click(); tick(1000);
+  const waits = table.style.visibility;
+  const first = shapes(m, "t");
+  check("I ⭐ the mountains themselves become the bars: the same shapes, from where they stood", first.every((a, i) => a.n === from[i].n && near(a.v, from[i].v, 0.11)) && M.classList.contains("cfr-moving"), first.length);
+  tick(1350);
+  const mid = shapes(m, "t"), wide = (a) => Math.max(...a.q.map((v) => v[0])) - Math.min(...a.q.map((v) => v[0]));
+  check("I ⭐ halfway they are between the two, narrower and on their way", mid.every((a, i) => a.n === from[i].n && wide(a) < wide(from[i]) && wide(a) > 9) && tick(1690) && M.classList.contains("cfr-moving"));
+  const more = tick(1705);
+  check("I ⭐ after seven tenths of a second they are the bars a calm reader has at once", !more && !M.classList.contains("cfr-moving") && M.querySelector("svg").innerHTML === alone && !m.$(".cfr-comes,.cfr-goes"));
+  const back = table.style.visibility; top = 300;
+  how(m, "mountains").click(); tick(2000); const seen = table.style.visibility; top = 2700;
+  tick(2200); how(m, "names").click(); tick(2300); tick(2500); how(m, "names").click(); how(m, "bars").click(); tick(2600); tick(2700); how(m, "mountains").click(); tick(3000); tick(3300);
+  const settled = tick(3701);
+  check("I ⭐ pressed again halfway it turns from where it is, and ends as today's view", !settled && markup(m) === start && !m.errors.length, m.errors.join(" | "));
+  how(m, "bars").click(); tick(4000); tick(4200); M.focus(); press(m, "Home", M);
+  check("I the long table is out of the picture only while the range moves, and never where a reader can see it", waits === "hidden" && !back && !seen && !table.style.visibility, [waits, back, seen, table.style.visibility].join("|"));
+  check("I an arrow key does not wait for it", !next && words(m.$(".cfr-tip b")) === BY_DISTRICT[0] && M.querySelector("svg").innerHTML.replace(/ d="[^"]*"(?=><\/path><\/g>$)/, "") === alone, words(m.$(".cfr-tip b")));
+  m.close();
+
+  /* without the list the names on the page stand in, and without the skylines nothing offers to change them */
+  const DIST = ROWS.map((r, i) => Object.assign({}, r, { district: "District " + "CAB"[i % 3] })), bare = await open({ before: calm, rows: DIST });
+  how(bare, "names").click(); how(bare, "bars").click();
+  const order = hung(bare).map((n) => DIST.find((r) => r.college === short[n.says]).district);
+  check("I without the list of districts, the page's own names order the bars", order.length === 115 && order.join() === order.slice().sort().join() && !bare.errors.length, order.slice(0, 5).join(", "));
+  bare.close();
+}
 
 (async function () {
   // ── A. the switch ──
@@ -401,9 +528,9 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   const silent = items(p).filter((v) => !said[v.key] && v.key !== "made-up-view").map((v) => v.key), asked = Object.keys(said).filter((k) => /^(who|what|which|how|when|where|why|look|take|see|find)\b|[.?!]$/i.test(said[k]));
   check("I every view has its line, a noun phrase, and the wall shows it", items(p).length > 40 && !silent.length && !asked.length && same(p.$$(".cfr-hang figcaption > span").map(words), wall(p).map((k) => said[k])), silent + " / " + asked);
   }
-  const drawn = p.$$(".cfr,.cfr-bar,.cfr-nav,.cfr-lead,.cfr-shelf,.cfr-range").map((n) => n.outerHTML).join(" ");
+  const drawn = p.$$(".cfr,.cfr-bar,.cfr-nav,.cfr-lead,.cfr-how,.cfr-shelf,.cfr-range").map((n) => n.outerHTML).join(" ");
   check("G ⭐ no internal name is on the page", !/\bSky\b|COBIx/.test(drawn));
-  check("G every control on it is a word", p.$$(".cfr button,.cfr a,.cfr-bar button,.cfr-bar a,.cfr-nav button,.cfr-nav a,.cfr-lead button,.cfr-lead a").every((n) => /[A-Za-z0-9]/.test(n.textContent + (n.getAttribute("aria-label") || "")) || n.getAttribute("aria-hidden") === "true"));
+  check("G every control on it is a word", p.$$(".cfr button,.cfr a,.cfr-bar button,.cfr-bar a,.cfr-nav button,.cfr-nav a,.cfr-lead button,.cfr-lead a,.cfr-how button").every((n) => /[A-Za-z0-9]/.test(n.textContent + (n.getAttribute("aria-label") || "")) || n.getAttribute("aria-hidden") === "true"));
   p.close();
 
   // ── I again: the choice saved on the Admin tab's Front page card ──
@@ -492,7 +619,7 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   check("E with no day a week back the section stays out", s.$(".cfr-week").hidden === true);
   s.close();
   const none = await open({ files: { "kb/status/front_week.json": null, "kpi_history.json": null, "cobi_front/ridges.json": null } });
-  check("with no history, no week and no skylines the figures still stand", none.F.on && !none.F.failed && none.$$(".cfr-fig").length === 3 && none.$(".cfr-range").hidden && none.$(".cfr-week").hidden && !none.$(".cfr-figs").children.length && none.$$(".cfr-table thead th").length === 2 && !none.errors.length, none.errors.join(" | "));
+  check("with no history, no week and no skylines the figures still stand", none.F.on && !none.F.failed && none.$$(".cfr-fig").length === 3 && none.$(".cfr-range").hidden && none.$(".cfr-how").hidden && none.$(".cfr-week").hidden && !none.$(".cfr-figs").children.length && none.$$(".cfr-table thead th").length === 2 && !none.errors.length, none.errors.join(" | "));
   none.close();
 
   // ── G. the files ──
@@ -505,6 +632,8 @@ const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.Ke
   check("G ⭐ every color is a token the page defines, and no raw color is written here", blocks.every((b) => b > 0) && tokens.length > 20 && !undefinedTokens.length && !/#[0-9a-f]{3,8}\b/i.test(css) && !/\brgba?\((?!0 0 0\/)/.test(css), undefinedTokens.join(", "));
   check("G no word is set in capitals, and none is underlined at rest", !/text-transform/.test(css) && /\.cfr-w\{[^}]*text-decoration:none/.test(css));
   check("G it stands still for a reader who asked for less motion", /@media\(prefers-reduced-motion:reduce\)\{[^}]*transition:none!important/.test(css));
+
+  await looks();
 
   let failedCount = 0;
   results.forEach(([name, ok, why]) => { if (!ok) failedCount++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || !why ? "" : "\n       " + String(why).slice(0, 900))); });

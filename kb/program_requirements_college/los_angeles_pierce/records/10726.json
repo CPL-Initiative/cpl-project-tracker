@@ -131,7 +131,13 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Identify and practice the safe use of tools, equipment, and supplies used in horticulture careers, including the maintenance of trees and shrubs from youth to specimen maturity, in such careers as gardening or landscape technician.",
+    "Propagate, grow, and maintain plants in horticulture production systems utilizing fundamental principles of soils, botany, and principles of horticulture.",
+    "Identify and categorize regional and California plants by common name, growth, morphological characteristics, genus, and species.",
+    "Install and maintain irrigation systems meeting varying specifications as outlined by blueprint drawings.",
+    "Develop solutions for a wide variety of plant health issues, including common pests and microbial diseases."
+   ],
    "careers": []
   },
   "blocks": [
@@ -250,5 +256,71 @@
    "The Horticulture: General AS, Landscape Design and Management AS and Pre-Veterinary Medicine AS sections that follow were not used."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=78",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "GARDENING: ADVANCED",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": "10726",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.78 GARDENING: ADVANCED – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Identify and practice the safe use of tools, equipment, and supplies used in horticulture careers, including the maintenance of trees and shrubs from youth to specimen maturity, in such careers as gardening or landscape technician.",
+    "lines": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Propagate, grow, and maintain plants in horticulture production systems utilizing fundamental principles of soils, botany, and principles of horticulture.",
+    "lines": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and categorize regional and California plants by common name, growth, morphological characteristics, genus, and species.",
+    "lines": [
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Install and maintain irrigation systems meeting varying specifications as outlined by blueprint drawings.",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop solutions for a wide variety of plant health issues, including common pests and microbial diseases.",
+    "lines": [
+     14,
+     15
+    ]
+   }
+  ]
+ }
 }

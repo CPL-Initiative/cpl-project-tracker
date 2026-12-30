@@ -129,7 +129,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Define and describe land surveying terminology, methods, procedures, standards and technology;",
+    "Perform mathematical, computer and statistical computations related to location, elevation, grade, distance, direction, area, and volume;",
+    "Communicate clearly and effectively in oral, written and graphic formats;",
+    "Prepare land surveying maps, plats, documents and drawings using computer-aided drafting and geographic information systems technology;",
+    "Operate terrestrial and global positioning surveying instruments for various types of surveys; and",
+    "Research, file, retrieve, analyze, locate and prepare descriptions of land, drawings, maps, plats, documents, records, reports and correspondence related to land surveying."
+   ],
    "careers": [
     "Land surveying",
     "land surveyor",
@@ -220,5 +227,79 @@
    "The award title says 16-<30 units; the printed core total is 29 units, consistent with that range."
   ]
  },
- "extracted_run": "39006464249"
+ "extracted_run": "39006464249",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_santa_rosa_junior_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.santarosa.edu/sites/catalog.santarosa.edu/files/documents/SRJC%202026-2027%20Catalog%209-24-26%20v1.pdf#page=361",
+   "heading": "Program Student Learning Outcomes",
+   "printed_title": "Surveying Technology",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/santa_rosa_junior.json",
+   "key": "p.361 Surveying Technology – Certificate of Achievement"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Define and describe land surveying terminology, methods, procedures, standards and technology;",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Perform mathematical, computer and statistical computations related to location, elevation, grade, distance, direction, area, and volume;",
+    "lines": [
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Communicate clearly and effectively in oral, written and graphic formats;",
+    "lines": [
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Prepare land surveying maps, plats, documents and drawings using computer-aided drafting and geographic information systems technology;",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Operate terrestrial and global positioning surveying instruments for various types of surveys; and",
+    "lines": [
+     12,
+     13
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Research, file, retrieve, analyze, locate and prepare descriptions of land, drawings, maps, plats, documents, records, reports and correspondence related to land surveying.",
+    "lines": [
+     14,
+     15,
+     16
+    ]
+   }
+  ]
+ }
 }

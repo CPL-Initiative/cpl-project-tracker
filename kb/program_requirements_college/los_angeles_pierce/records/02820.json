@@ -143,7 +143,14 @@
     "max": null
    },
    "electives_fill_degree": false,
-   "outcomes": [],
+   "outcomes": [
+    "Develop methods for retaining information about computer software applications so that the information may be applied in practical situations and in solving challenging problems.",
+    "Apply a range of business concepts to the management of office operations, including employee supervision, administrative support, financial statements, and customer service.",
+    "Demonstrate competence in the use of state-of-the-art business-related software to create documents, spreadsheets, presentations, databases, and financial records.",
+    "Demonstrate efficiently the use of the Internet to complete the following business-related activities: communication, research, and e-commerce.",
+    "Develop a proficiency level in the operation of the computer and other office technologies that will ensure a smooth transition into learning new applications and devices.",
+    "Compose and create business documents—such as letters, memos, e-mail messages, reports, graphs and charts—using correct grammar, spelling, punctuation, language style, and formats."
+   ],
    "careers": []
   },
   "blocks": [
@@ -234,5 +241,82 @@
    "CAOT 110 (Microsoft PowerPoint: Presentation Design) is not in the closed list."
   ]
  },
- "extracted_run": "39006383070"
+ "extracted_run": "39006383070",
+ "plo_handover": {
+  "session": "S880",
+  "batch": "plo_los_angeles_pierce_20261227",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 95,
+  "application": "own_page",
+  "action": "add_outcomes_to_existing_record",
+  "rule": "own_page_own_number",
+  "source": {
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=100",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "printed_title": "ADMINISTRATIVE PROFESSIONAL",
+   "printed_award": "Associate of Arts Degree",
+   "printed_control_number": "02820",
+   "filed_in": "kb/program_outcomes_printed/los_angeles_pierce.json",
+   "key": "p.100 ADMINISTRATIVE PROFESSIONAL – Associate of Arts Degree"
+  },
+  "before": {
+   "outcomes": []
+  },
+  "added": [
+   {
+    "seq": 1,
+    "text": "Develop methods for retaining information about computer software applications so that the information may be applied in practical situations and in solving challenging problems.",
+    "lines": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Apply a range of business concepts to the management of office operations, including employee supervision, administrative support, financial statements, and customer service.",
+    "lines": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Demonstrate competence in the use of state-of-the-art business-related software to create documents, spreadsheets, presentations, databases, and financial records.",
+    "lines": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Demonstrate efficiently the use of the Internet to complete the following business-related activities: communication, research, and e-commerce.",
+    "lines": [
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Develop a proficiency level in the operation of the computer and other office technologies that will ensure a smooth transition into learning new applications and devices.",
+    "lines": [
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Compose and create business documents—such as letters, memos, e-mail messages, reports, graphs and charts—using correct grammar, spelling, punctuation, language style, and formats.",
+    "lines": [
+     18,
+     19,
+     20
+    ]
+   }
+  ]
+ }
 }

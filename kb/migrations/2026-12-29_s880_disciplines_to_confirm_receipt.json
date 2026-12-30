@@ -22,5 +22,22 @@
   "rows_with_a_discipline_or_a_confirm": 0,
   "note": "None of the 37 cards holds a discipline row or a group confirm. 23 hold a title row, which this file leaves alone."
  },
- "applied": null
+ "read_again_right_before": {
+  "at": "2026-12-30T16:09:18Z",
+  "rows_with_a_discipline_or_a_confirm": 0,
+  "cohort": 0
+ },
+ "applied": {
+  "at": "2026-12-30T16:11:11Z",
+  "run": 52788354674,
+  "pull_request": 5875,
+  "live_read_at": "2026-12-30T16:11:40Z",
+  "rows": 37,
+  "by_field": {"discipline": 2, "discipline_bulk_confirm": 35},
+  "by_batch": {
+   "1": {"rows": 21, "kept": 20, "moved": {"KINE M1864": "Sociology"}},
+   "2": {"rows": 16, "kept": 15, "moved": {"ENVR M1027": "Ecology"}, "stays": {"WELD M1137": "Welding"}}
+  },
+  "rows_on_the_37_after": 37
+ }
 }
