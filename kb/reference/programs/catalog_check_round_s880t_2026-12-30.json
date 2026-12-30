@@ -866,6 +866,7 @@
   "records_filed": 15,
   "held_by_ruling": 1,
   "found_page_empty": 0,
+  "earlier_read_kept": 1,
   "colleges": {
    "MiraCosta College": {
     "programs": 10,
@@ -885,7 +886,8 @@
     },
     "records_filed": 2,
     "held_by_ruling": 1,
-    "found_page_empty": 0
+    "found_page_empty": 0,
+    "earlier_read_kept": 1
    },
    "Feather River College": {
     "programs": 10,

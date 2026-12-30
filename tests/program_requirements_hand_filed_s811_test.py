@@ -336,7 +336,7 @@ on_disk = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.j
 check(set(HF.BATCHES) == on_disk - set(HF.ELSEWHERE) and set(HF.ELSEWHERE) <= on_disk
       and {HF.BATCH, HF.MATCHES, HF.MISSING, HF.MISSING_2, HF.MISSING_3, HF.MISSING_4, HF.MISSING_5, HF.MISSING_6,
            HF.MISSING_7, HF.MISSING_8, HF.MISSING_9, HF.MISSING_10, HF.MISSING_11,
-           HF.MISSING_12, HF.MISSING_13, HF.MISSING_15, HF.MISSING_14, HF.MISSING_16} <= set(HF.BATCHES),
+           HF.MISSING_12, HF.MISSING_13, HF.MISSING_15, HF.MISSING_14, HF.MISSING_16, HF.MISSING_18} <= set(HF.BATCHES),
       "every manifest on disk is a batch the filer lists, or one another script files: %r" % sorted(on_disk ^ set(HF.BATCHES)))
 check(all(HF.BATCHES[b]["handoff"] == json.load(open(HF.manifest_path(b)))["handoff"] for b in HF.BATCHES),
       "a batch's handoff is its manifest's own")

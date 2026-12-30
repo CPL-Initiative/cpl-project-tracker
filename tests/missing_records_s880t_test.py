@@ -11,20 +11,29 @@ This file holds one reader a college (READERS). WHAT GOES RED HERE:
   1. tests/missing_records_common.py, whose run() reads each record's lines again with them
   2. a Sequoias degree whose open electives are not the page's
   3. MiraCosta's 15183, kept beside the batch, where its record and its page disagree, or once the loader takes it
+  4. Foothill's 06103, an older record read again (kb/_program_records_read_again.py, batch reread_20261230_area_choice): where
+     its record and its page disagree, a list is required in full again, or its re-read line posts anything else
 
 Offline, no network. tests/catalog_check_round_test.py runs this file (tests/every_test_runs_test.py UNRUN).
 """
+import contextlib
 import copy
+import hashlib
+import io
 import itertools
+import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kb"))
 import _program_confidence_bar as B  # noqa: E402
+import _program_records_read_again as RA  # noqa: E402
+import _program_requirements_college as C  # noqa: E402
 import _program_requirements_hand_filed as HF  # noqa: E402
-from missing_records_common import COUNT, NO_DEGREE, SPOILS, a_list, differs, ends, read, run  # noqa: E402
+from missing_records_common import COUNT, LIVE, NO_DEGREE, R, S, SPOILS, a_list, differs, ends, read, run  # noqa: E402
 
 ROUND = os.path.join("kb", "reference", "programs", "catalog_check_round_s880t_2026-12-30.json")
 PAGES = os.path.join("tests", "fixtures", "missing_records_s880t_pages.json")
@@ -174,6 +183,42 @@ def sequoias(lines):
     return out
 
 
+def foothill(lines):
+    """The page of the degree read again. Two categories, each with a sentence that says how many units it asks for: one figure over
+    both areas of the first, and one for each area of the second. A row is a code alone on its line, with no units; `or` opens a
+    course that stands for the row, and `&` one that is taken with the course above it."""
+    told, asked = lines.index("Program Learning Outcomes", lines.index("Associate Degree Requirements")) + 1, lines.index("Core Courses") + 1
+    out = {"heading": lines[0], "lists": [], "total": None, "outcomes": list(itertools.takewhile(lambda x: x != "Career Opportunities", lines[told:])), **NO_DEGREE}
+    out["degree"] = next(ends(m.group(1)) for m in (re.match(r"A minimum of (\d+) units is required", x) for x in lines) if m)
+    category, areas, pairs, standing = None, {}, 0, False
+    for x in lines[asked:]:
+        words, _, figure = x.rpartition("\t")
+        part, row = re.match(r"^(Category I+|Area [A-D])(: .+)?$", x), re.match(r"^(or |& )?([A-Z](?: ?[A-Z]){1,3} C?\d+[A-Z]*)$", x)
+        if words == "Total Units":
+            out["total"] = ends(figure)
+            break
+        if part and part.group(1).startswith("Category"):
+            category, whole = part.group(1), x
+        elif words:                                            # the category's sentence: so many units from each area, or over both
+            areas = {a: float(COUNT.get(n) or n) for n, a in re.findall(r"at least (\S+) units from (Area [A-D])", words)}
+            assert sum(areas.values()) in (0, float(figure))
+            if not areas:
+                out["lists"].append(a_list(whole, "choose_units", float(figure), ends(figure)))
+        elif part and areas:
+            out["lists"].append(a_list("%s, %s" % (category, x), "choose_units", areas[part.group(1)], ends(str(areas[part.group(1)]))))
+        elif row:
+            c, rows = course(row.group(2)), out["lists"][-1]["courses"]
+            if row.group(1) == "& " and standing:              # an honors course and its seminar, in the row's place together
+                pairs += 1
+                rows[-1][-1:] = [rows[-1][-1] + ("pair %d" % pairs, None), c + ("pair %d" % pairs, None)]
+            elif row.group(1) == "or ":
+                rows[-1].append(c)
+            else:
+                rows.append([c])
+            standing = row.group(1) == "or "
+    return out
+
+
 READERS = {"miracosta": miracosta, "feather_river": feather_river, "college_of_the_sequoias": sequoias}
 
 
@@ -199,14 +244,7 @@ def aside():
     does not, and the rule still refuses it. Once it no longer does, the record is filed and this check goes."""
     college = os.path.join("kb", "program_requirements_college", "miracosta")
     filed, page = read(os.path.join(college, "held_for_person", "15183.json")), read(PAGES)["aside"]["15183"]
-    wrong, missed = differs(filed, page, miracosta), []
-    for what, change in SPOILS.items():
-        bad = copy.deepcopy(filed)
-        try:
-            change(bad["record"])
-        except IndexError:                                     # it names no career to leave out
-            continue
-        missed += [] if bad["record"] == filed["record"] or differs(bad, page, miracosta) else [what]
+    wrong, missed = differs(filed, page, miracosta), spoiled(filed, page, miracosta)
     entries = read(os.path.join(college, "sources.json"))
     src = next(e for e in entries if str(e["control_number"]) == "15183")
     why = B.refusal(filed, src, B.url_holders(entries)) or ""
@@ -216,5 +254,45 @@ def aside():
                verdict("places none of the listed courses" in why and same, "the loader takes its page for another program's, though the heading is its own title: %s" % why))
 
 
+def spoiled(filed, page, reader):
+    """The changes of SPOILS that leave the record and its page agreeing: none, where the check can see."""
+    missed = []
+    for what, change in SPOILS.items():
+        bad = copy.deepcopy(filed)
+        try:
+            change(bad["record"])
+        except IndexError:                                     # nothing of the kind in this record
+            continue
+        missed += [] if bad["record"] == filed["record"] or differs(bad, page, reader) else [what]
+    return missed
+
+
+def mended():
+    """Foothill's 06103, General Studies: Science. Its six area lists stood as required in full, so every course on
+    them counted toward its 39.5 units. Its page asks for units from each list, and the lists come to the total it prints."""
+    path = os.path.join(RA.COLLEGE_DIR, "%s.json" % RA.AREA_CHOICE)
+    filed, page, man = read(RA.record_path("foothill", "06103")), read(PAGES)["mended"]["06103"], read(path)
+    col, wrong, missed = man["colleges"]["foothill"], differs(filed, page, foothill), spoiled(filed, page, foothill)
+    entry, sums, blocks = col["records"][0], filed["score"]["arithmetic"], filed["record"]["blocks"]
+    again = S.score(filed["record"], LIVE.closed_list(col["college"], "06103"), "\n".join(page["lines"]), filed["award"], R.prefix_aliases(col["college"], year="2026-2027"))
+    bad = verdict(not wrong, "06103 reads as its page does, list by list: %r" % wrong[:3])
+    bad = max(bad, verdict(not missed, "red on each of the changes to it: %r" % missed))
+    bad = max(bad, verdict([(b["rule"], b["minimum"]) for b in blocks] == [("choose_units", n) for n in (20, 5, 4.5, 5, 5)] and (sums["status"], sums["computed"]) == ("equal", [39.5, 39.5])
+                           and json.loads(json.dumps(again)) == filed["score"], "each of its five lists asks for units, and they come to the 39.5 its page prints: %r" % sums["computed"]))
+    bad = max(bad, verdict(man["filed"] == man["programs"] == 1 and RA.check(path) == [] and entry["before"]["courses"] == entry["courses"] == 130
+                           and not RA.lost(entry["before"], filed, []), "the record is the one its manifest names, with every outcome and as many courses as the one before it"))
+    rows, receipt = [], C.reread_receipt_path(col["college"], "999997")
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            C.reread(col["college"], "999997", post=lambda body: rows.extend(body["p_rows"]) or {}, extracted_run=col["extracted_run"])
+    finally:
+        if os.path.exists(receipt):
+            os.remove(receipt)
+    bad = max(bad, verdict(col["reread"] == RA.REREAD % (col["college"], page["run"]) and [(r["control_number"], (r["checks"].get("hand_filed") or {}).get("confidence")) for r in rows] == [("06103", 85)],
+                           "its re-read line posts it and nothing else, at 85: %r" % [r["control_number"] for r in rows]))
+    got = subprocess.run(["git", "cat-file", "blob", entry["before"]["blob"]], capture_output=True)      # a shallow clone may not hold it
+    return max(bad, verdict(got.returncode != 0 or hashlib.sha256(got.stdout).hexdigest() == entry["before"]["sha256"], "the undo line's blob is the earlier file, byte for byte"))
+
+
 if __name__ == "__main__":
-    sys.exit(max(run(ROUND, BATCH, PAGES, READERS, SIZE), open_electives(), aside()))
+    sys.exit(max(run(ROUND, BATCH, PAGES, READERS, SIZE), open_electives(), aside(), mended()))
