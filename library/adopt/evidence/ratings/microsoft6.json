@@ -1,0 +1,8 @@
+{
+"schema":"request-evidence-ratings/1",
+"_about":"How much of what the course asks for the certification covers, 0 to 100, one score for each skill area CPL-AI compared. Jev, TypeSafe's model, scored each row from its two quotes alone; a row CPL-AI did not find in the certification is 0. A pair written by hand in ratings.json wins over this file. by is the model and a fingerprint of what it was asked. kb/_request_evidence_scores.py writes this. Faculty decide.",
+"pairs":{
+"microsoft6_ccc000622942":{"by":"jev-1.16.0 c5dfb14a","rated_on":"2026-12-30","rows":{"Database design and relationships":{"score":9},"Database forms":{"score":32},"Reports and data visualization":{"score":44},"SQL queries":{"score":0}}},
+"microsoft6_ccc000625806":{"by":"jev-1.16.0 85a56c2e","rated_on":"2026-12-30","rows":{"Industry certification examination":{"score":93},"Business solution development":{"score":64},"Certification documentation":{"score":50}}},
+"microsoft6_ccc000639075":{"by":"jev-1.16.0 15e79136","rated_on":"2026-12-30","rows":{"Power BI components":{"score":24},"Data connections":{"score":25},"Data relationships":{"score":28},"Reports and dashboards":{"score":34},"Data visualization":{"score":45},"Analytics and trends":{"score":24},"Power BI sharing":{"score":13},"Administration and security":{"score":29}}}
+}}

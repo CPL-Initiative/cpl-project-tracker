@@ -1,0 +1,9 @@
+{
+"schema":"request-evidence-ratings/1",
+"_about":"How much of what the course asks for the certification covers, 0 to 100, one score for each skill area CPL-AI compared. Jev, TypeSafe's model, scored each row from its two quotes alone; a row CPL-AI did not find in the certification is 0. A pair written by hand in ratings.json wins over this file. by is the model and a fingerprint of what it was asked. kb/_request_evidence_scores.py writes this. Faculty decide.",
+"pairs":{
+"servsafe4_ccc000506603":{"by":"jev-1.16.0 041eff03","rated_on":"2026-12-30","rows":{"Food allergies and sensitivities":{"score":43},"Food sanitation and safe handling":{"score":71},"Special dietary needs":{"score":93}}},
+"servsafe4_ccc000508824":{"by":"jev-1.16.0 c1a78473","rated_on":"2026-12-30","rows":{"Food handling and safety":{"score":25},"Cleaning and sanitation":{"score":31},"Personal hygiene":{"score":18},"Food-safety regulations and inspections":{"score":0}}},
+"servsafe4_ccc000598542":{"by":"jev-1.16.0 08fd08bd","rated_on":"2026-12-30","rows":{"Special dietary needs":{"score":45},"Food preparation and service":{"score":26},"Food sanitation":{"score":49},"Food delivery handling":{"score":58}}},
+"servsafe4_ccc000618086":{"by":"jev-1.16.0 5e7f534c","rated_on":"2026-12-30","rows":{"Food safety practices":{"score":39}}}
+}}
