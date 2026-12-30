@@ -1,0 +1,35 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Reedley College's 4 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The section 'Degree and Certificate Programs' of the college's Spring 2027 catalog addendum (catalog 140, run 52775349198) holds one list with four entries and no names. This read opens that list's menu, which names them, and the list's own record. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Reedley College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\A(?![\\s\\S]*(?:@|Emerit))(?!(?:[\\s\\S]*?\\bPh\\. ?D){4})"
+ ],
+ "outside_hosts": {
+  "curriqunet.com": "Reedley College (reedley.curriqunet.com): the college's own 2026-2027 catalog, served on its catalog vendor's domain"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getNavigation?id=140&parentId=3717",
+   "why": "the four entries of the addendum's list of programs, by name",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://reedley.curriqunet.com/Catalog/_getPage?catalogId=140&id=3717",
+   "why": "the same list in the catalog's own record",
+   "capture_view": true
+  }
+ ]
+}
