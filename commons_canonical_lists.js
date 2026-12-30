@@ -2421,8 +2421,8 @@
     }).catch(function (e) {
       bag.loading = false;
       bag.ready = true;
-      bag.error = /timeout|canceling statement/i.test(e.message || "")
-        ? "The database did not answer in time." + (FILTERS[tab] ? " One college at a time reads faster." : "")
+      bag.error = /canceling statement/i.test(e.message || "") ? "This list took too long to read." + (FILTERS[tab] ? " Choose a college." : "")
+        : /timeout/i.test(e.message || "") ? "The database did not answer in time."
         : /^Could not load /.test(e.message) ? e.message : "This list could not be read.";
       return bag;
     });
@@ -4532,7 +4532,7 @@
       if (one) qBtn(state.queueFilter, ofIt[0] ? one.label(ofIt[0]) : one.words, ofIt.length);
     }
     var queue = uncurated(SERVER[tab] ? bag.rows : rowsAll);
-    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : ("Curate (" + fmt(queue.length) + ")") });
+    var cur = el("button", { type: "button", class: "ccol-curate", text: state.curateOpen && !state.desk ? "Close Curate" : "Curate" + (held ? " (" + fmt(queue.length) + ")" : "") });
     cur.addEventListener("click", function () { state.curateOpen = !(state.curateOpen && !state.desk); state.desk = ""; paint(); });
     if (!meta.readOnly && !pastOnly(tab)) tools.appendChild(cur);   /* nothing to curate among past names */
     /* Beside Curate, a button like it and outlined, for Curate is the one filled step (Sam, 2026-12-29). */
@@ -4547,7 +4547,7 @@
     if (FILTERS[tab]) {
       var filters = el("div", { class: "ccol-tools" });
       var col = el("select", { "aria-label": "Filter by college" });
-      col.appendChild(el("option", { value: "all", text: "All colleges" + (state.colleges ? " (" + state.colleges.length + ")" : "") }));
+      col.appendChild(el("option", { value: "all", text: "All colleges" + (state.colleges && state.colleges.length ? " (" + state.colleges.length + ")" : "") }));
       (state.colleges || []).forEach(function (c) { col.appendChild(el("option", { value: c, text: c })); });
       col.value = state.college;
       col.addEventListener("change", function () { state.college = col.value; state.visible = PAGE; loadTab(tab, false).then(paint); });
