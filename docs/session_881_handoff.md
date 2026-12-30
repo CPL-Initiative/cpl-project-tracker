@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 778 (Dec 30, 11:58Z)
+
+- **Checkpoint 20 is mended and committed again (`1a4e9f62be`, worktree `links`, not pushed when this was written);** job of `$S/ship_cp20.sh` runs its 58 tests, pushes, opens the pull request and marks it ready (low risk: it merges by itself). Every document now says 1,540, with the split of block 777 and the cause in two parts. The `cpl_memory` row with the wrong count is superseded by `f-1540-courses-programs-name-our-list-lacks-s880`.
+- **A program's course finds its card by control number, else by college and code** (`kb/_build_roep_display.py`, its opening text), so the 1,419 under another number already earn their chips; **the 1,540 and the 223 do not.** The plan starts with the 223.
+- **To tell Sam at the end of this turn:** the figure of 3:11 AM PT was wrong (about 3,560; it is 1,540), why, and that the ask for a fresh MAP export stands.
+
 ## NEWEST STATE, 777 (Dec 30, 11:56Z)
 
 - **THE FIGURE 3,557 IS WRONG; blocks 764 to 776 and what Sam was told at 3:11 AM PT carry it.** The count compared with our CARDS (`courses.json`, 134,416 courses), not with the list itself (141,738 rows), and compared codes without dropping leading zeros. **The true split of the 5,124 courses that active programs name and no card holds** (script `docs/session_881_files/missing_courses_split.py`, rows in `…_split_20261230.json.gz`):
