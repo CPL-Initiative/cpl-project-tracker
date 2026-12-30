@@ -138,6 +138,16 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 667 (Dec 30, 02:03Z)
+
+- **#5826 is open** (`8479acfd4f`): the `.apply` of the program facts' column; a background job asks COBIx once `test` is green. The #3358 line for the 75th compact is posted (8206794665). Sam was told the exhibit search is fast.
+- **Round 13 loads now**, one college at a time (`bash $S/door/load_seq.sh $S/door/seq13.json`, a script that stops at the first failure): Imperial Valley's 12 done (run 52659378549), Harbor's 8 running (52659549398), then Pierce 19, West 4.
+- **Then the 25 reread lines:** `bash $S/door/reread_seq.sh $S/door/reread25.txt`. **Checked at 02:02Z:** all 48 records on `main` carry the run id of their line and no other record of a college carries it; 47 of the 48 stand live, unchecked and from an earlier run. **Golden West 18419 has no live row:** after the reread look whether it came in, else `step=load` with `only=18419`.
+- **One live question to Sierra (EMT at Moreno Valley, run 52659051915):** right, 16.3 s in all; all her reads 1.4 s; the exhibit search 653 ms among some 40 reads at once. The program search is now the slowest (1.37 s): its first step tests every word against all 22,335 programs; a rewrite that lets indexes answer each word is a follow-up of small value.
+- **The receipt's proof** (the three definitions, the timing) goes into `kb/receipts/migration_s880_exhibit_search_indexes_52658700366.json` as `live_read`, a low-risk path, in one small pull request together with the column's apply.
+- Four `cpl_memory` rows added (proposed): the exhibit search's indexes, the three wrong-page checks, a rule in words does not hold Sierra, a cut read must throw an AbortError.
+- **Next helper:** the 65 records whose heading names another program (`$S/bar73/out.json`), in worktree `front`; brief `$S/briefs/wrong_pages_2.md`.
+
 ## NEWEST STATE, 666 (Dec 30, 01:59Z; the 75th compact is behind me, the #3358 line is owed)
 
 - **The exhibit search's three indexes are live** (#5825 merged 01:56:54Z, run 52658700366 green at 01:58:55Z, receipt `kb/receipts/migration_s880_exhibit_search_indexes_52658700366.json`). **The same six-word search now takes 76 ms (01:59Z); it took 2.5 s at 01:04Z.** Definitions by md5: `…_topic_english_fts` c8ad5580, `…_topic_simple_fts` 44bc44d1, `…_word_count_fts` 89fbcd4d. Still to do: the three definitions and the timing on the plan's receipt, one live question to Sierra, one line to Sam.
