@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 726 (Dec 30, 06:33Z)
+
+- **#5835 is cleared by COBIx** (06:32Z: *No blockers on 9a30eb0b789234e7f0cb4ce628c3b48b9730eacc*); it merges when its tests are green, and `$S/door/wp2_after.sh` (job `bb2d0svlc`) does the rest. COBIx asked to confirm that each college's records came from the run its line names: checked, 69 changed records make exactly the 32 college and run pairs of `wp2_reread.txt`.
+- **COBIx's ideas for a round 3, none blocking:** the eight records closed to the reader become a *needs a person* job in `priority_items.json`; a glob over `wrong_page_round_*.json` in place of `WRONG_PAGE_ROUNDS` and `BATCHES`; the replacing program's control number in the round file, so an emptied record links to the live program.
+
 ## NEWEST STATE, 725 (Dec 30, 06:27Z)
 
 - **The 15 noncredit programs show hours, live and checked** (06:27Z: 15 of 15 written, errors 0; rows with `extracted_run` 20261230). Nine noncredit programs still state a total in units: the eight known ones and Alameda 40310, loaded tonight at confidence 60 (14 units; a noncredit entry with credit courses, flagged for a person). Told to Sam.
