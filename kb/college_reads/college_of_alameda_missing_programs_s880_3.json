@@ -1,0 +1,141 @@
+{
+ "_readme": "S880, 2026-12-29, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): College of Alameda's 14 active programs with no catalog record, the third read of its 2026-2027 curriQunet catalog (catalog 10507). The second read (run 52642965300) printed the names and numbers of every program of its departments. This read prints the entries of the ones that carry these programs' titles, the entry the catalog names Cal-GETC, the parts of Transfer Information, where the pattern's courses should print, and two lists no read has opened yet: the library certificate nearest to Research Skills (37799) and the department named Modern Making. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "College of Alameda",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "Certificate|Degree"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "pages": [
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47359/47228",
+   "why": "Cal-GETC, the entry of the department list (40873)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/Catalog/_getNavigation?id=10507&parentId=47226",
+   "why": "the nine tabs of Transfer Information, with their numbers",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47237/51428",
+   "why": "Anthropology A.A. (41485)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47565",
+   "why": "Apparel Design & Merchandising, Certificate of Achievement (19838)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47225/47566",
+   "why": "Apparel Design & Merchandising A.A. (01109)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47273/47411",
+   "why": "Accounting A.A., for Business: Accounting (01106)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47273/47412",
+   "why": "Accounting, Certificate of Achievement, for Business: Accounting (19841)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47468",
+   "why": "Computer Information Systems A.A., for CIS: Computer Information Systems (01111)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47285/47469",
+   "why": "Computer Information Systems, Certificate of Achievement, for CIS: Computer Information Systems (19826)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
+   "why": "ESOL High Intermediate, Certificate of Competency (40310)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47539/47699",
+   "why": "Liberal Arts Emphasis in Science, Technology, Engineering and Mathematics (STEM) (46531)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47369/47503",
+   "why": "Making with the Laser Cutter (43962)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47361/47394",
+   "why": "LIS: Digital Literacy and Critical Inquiry, the library program nearest to Research Skills (37799)",
+   "cq_view": true,
+   "cq_catalog": 10507
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47359/47545",
+   "why": "MAKR-Modern Making: what the department lists",
+   "cq_view": true,
+   "cq_catalog": 10507
+  }
+ ]
+}
