@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 834 (Dec 30, 14:58Z)
+
+- **#5868 merged at 14:57:49Z, a minute after it was marked ready.** The merge rule counts `kb/_program_confidence_bar.py` as low risk (`high_risk_path` returns None for all 16 files), so no COBIx verdict was needed; COBIx reads it after the merge, and a finding becomes a follow-up. My own list had it as high risk: that line is wrong. No comment stands on it yet.
+- **Nothing of it is live before the page file is rebuilt.** #5870's page file was built without it, so after #5870 merges: one rebuild from `main`, one small pull request, one display step, for both.
+
 ## NEWEST STATE, 833 (Dec 30, 14:57Z): ONE OF FOUR REPORTS IS IN
 
 - **Low records, reported and ready: #5868** (head `3a3a8b0844`, high risk, its Ready line goes out by job). 17 of the 22 rise: El Camino 15492 (78), 19860, 39004 (100); Fresno City 30874, Pasadena 42196, Reedley 43050 (100); Santa Barbara 35508 (75), 36839 (100); San Joaquin Delta 10257, 32820 (80); Victor Valley 35957, 17586 (80); San José City 40875 (100), 42654 (88), 44384 (89); Los Angeles Mission 41447 (80); MiraCosta 22006 (76). Five stay at 9 or 10: Allan Hancock 43479 (another program's courses), Cabrillo 06362 (the page is 46464's), Fresno City 41110 (credit courses, the state lists the noncredit twins), Modesto 06678 (the record stops early, needs a full read), San Diego Continuing Education 40532 (the page misprints two codes). None of the 69 wrong-page records rises. Two read by hand here (El Camino 19860, San José 44384): right.
