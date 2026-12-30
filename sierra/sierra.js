@@ -585,16 +585,38 @@
     return p;
   }
 
+  // ── The wait has a limit (Sam, 2026-12-29: "sierra seems to be stuck processing") ──
+  // COBI's database stopped answering and this page said "Sierra is thinking…" with no end. A normal day's answers end within
+  // 36 seconds, first word to last (39 of them, 2026-12-29: half in 15). So her first word has 45 seconds and each later one
+  // 30; past that the bubble says so, and Try again asks the same question once more.
+  var FIRST_WORD_MS = 45000, NEXT_WORD_MS = 30000;
+  function inTime(p, ms) {
+    var t;
+    return Promise.race([p, new Promise(function (_, no) {
+      t = setTimeout(function () { no(new Error('late')); }, Math.max(1, ms));
+    })]).finally(function () { clearTimeout(t); });
+  }
+
   // ── Call the Edge Function + stream the SSE response ──
   async function ask(query) {
     var msg = addAssistantMsg();
     var bubble = msg.bubble;
     bubble.innerHTML = '<span class="s-typing">●●●</span>';
-    var full = '';
+    var full = '', broke = false, until = Date.now() + FIRST_WORD_MS;
+    var stop = typeof AbortController === 'function' ? new AbortController() : null;
+    // One way back for every question that got no whole answer. What did arrive stays; the turn is not kept for the next question.
+    function unanswered(words) {
+      if (stop) stop.abort();
+      bubble.innerHTML = renderMarkdown(full ? full + '\n\n' + words : words);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 's-again'; b.textContent = 'Try again';
+      b.addEventListener('click', function () { if (!busy) { msg.row.remove(); send(query); } });
+      bubble.appendChild(b);
+    }
 
     var resp;
     try {
-      resp = await fetch(CHAT_URL, {
+      resp = await inTime(fetch(CHAT_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -602,20 +624,22 @@
           'Authorization': 'Bearer ' + SUPABASE_ANON,
         },
         body: JSON.stringify(buildPayload(query)),
-      });
+        signal: stop ? stop.signal : undefined,
+      }), FIRST_WORD_MS);
     } catch (e) {
-      bubble.innerHTML = renderMarkdown('Sorry — I couldn\'t reach the assistant. Please check your connection and try again.');
+      unanswered(e && e.message === 'late' ? 'I couldn\'t answer in time.' : 'I couldn\'t reach COBI. Check your connection.');
       return;
     }
 
+    if (resp.status === 429) {
+      var says = 'I\'m getting a lot of questions right now. Please wait a minute and try again.';
+      // The daily quota answers with its own words and code "daily_ip" or "daily_global" (#4439).
+      try { var eb = await resp.json(); if (eb && /^daily_/.test(eb.code || '') && eb.error) says = eb.error; } catch (e) { /* keep the minute message */ }
+      bubble.innerHTML = renderMarkdown(says);
+      return;
+    }
     if (!resp.ok) {
-      var msg = 'Sorry — something went wrong (error ' + resp.status + ').';
-      if (resp.status === 429) {
-        msg = 'I\'m getting a lot of questions right now. Please wait a minute and try again.';
-        // The daily quota answers with its own words and code "daily_ip" or "daily_global" (#4439).
-        try { var eb = await resp.json(); if (eb && /^daily_/.test(eb.code || '') && eb.error) msg = eb.error; } catch (e) { /* keep the minute message */ }
-      }
-      bubble.innerHTML = renderMarkdown(msg);
+      unanswered('I couldn\'t answer just now.');
       return;
     }
     if (!resp.body || !resp.body.getReader) {
@@ -630,7 +654,7 @@
     var firstToken = true;
     try {
       while (true) {
-        var chunk = await reader.read();
+        var chunk = await inTime(reader.read(), full ? NEXT_WORD_MS : until - Date.now());
         if (chunk.done) break;
         buffer += decoder.decode(chunk.value, { stream: true });
         var rawEvents = buffer.split('\n\n');
@@ -647,11 +671,20 @@
                 bubble.innerHTML = renderMarkdown(full);
               }
             } catch (e) { /* skip malformed delta */ }
+          } else if (evt.event === 'error') {
+            broke = !/empty_answer/.test(evt.data || '');
           }
         }
       }
+    } catch (e) {
+      broke = true;
+      if (!full) { unanswered(e && e.message === 'late' ? 'I couldn\'t answer in time.' : 'I couldn\'t answer just now.'); return; }
     } finally {
-      reader.releaseLock();
+      try { reader.releaseLock(); } catch (e) { /* a read is still open: the abort ends it */ }
+    }
+    if (broke) {
+      unanswered(full ? 'The answer stopped here.' : 'I couldn\'t answer just now.');
+      return;
     }
     if (!full) {
       bubble.innerHTML = renderMarkdown('I don\'t have an answer for that yet. Try rephrasing, or email MAP@rccd.edu.');
@@ -668,13 +701,16 @@
     if (busy) return;
     var q = (inputEl.value || '').trim();
     if (!q) { inputEl.focus(); return; }
-    busy = true;
-    sendBtn.disabled = true; inputEl.disabled = true;
     setView('asking');          // the landing folds away at the first question
     addUserMsg(q);
     tellHost(q);
     inputEl.value = '';
     fitInput();
+    await send(q);
+  }
+  async function send(q) {
+    busy = true;
+    sendBtn.disabled = true; inputEl.disabled = true;
     setStatus('Sierra is thinking…', 'pending');
     try {
       await ask(q);

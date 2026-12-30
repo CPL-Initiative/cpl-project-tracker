@@ -3048,12 +3048,20 @@ module.exports = {
     file: "sierra/index.html",
     title: "Sierra, the first Ask",
     seed: (page) => seedSierraFirstAsk(page, "light"),
-    keyboard: async (page) => [await page.evaluate(() => {
-      const view = document.body.getAttribute("data-view"), mine = document.querySelector("#s-log .s-user");
-      return { name: "the first Ask sends at once: the conversation opens with the question",
-        ok: view === "asking" && !!mine,
-        detail: `view=${view}, question in the log=${!!mine}` };
-    })],
+    keyboard: async (page) => {
+      // Her service is out of reach here, so this view is also a question that gets no answer (Sam, 2026-12-29).
+      await page.waitForSelector(".s-again", { timeout: 5000 }).catch(() => {});
+      return page.evaluate(() => {
+        const view = document.body.getAttribute("data-view"), mine = document.querySelector("#s-log .s-user");
+        const again = document.querySelector("#s-log .s-again"), says = again ? again.parentNode.textContent : "";
+        return [{ name: "the first Ask sends at once: the conversation opens with the question",
+          ok: view === "asking" && !!mine,
+          detail: `view=${view}, question in the log=${!!mine}` },
+        { name: "a question that gets no answer says so, and Try again is a 24-pixel target",
+          ok: !!again && again.getBoundingClientRect().height >= 24 && /I couldn.t /.test(says),
+          detail: says || "no Try again in the log" }];
+      });
+    },
   },
   "sierra-who-dark": {
     file: "sierra/index.html",
