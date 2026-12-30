@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2026-12-29T07:07:08.418Z",
+  "scraped_at": "2026-12-30T07:18:50.636Z",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "college_count": 116,
@@ -213,14 +213,14 @@
         },
         {
           "college": "Long Beach City College",
-          "students": 898,
+          "students": 899,
           "units": 6203.5,
-          "avgUnits": 6.908129175946548,
+          "avgUnits": 6.900444938820912,
           "transcriptionRate": 0,
           "avgTranscribed": 0,
           "criteriaMetCount": 3,
           "militaryStudents": 890,
-          "nonMilitaryStudents": 8,
+          "nonMilitaryStudents": 9,
           "apprenticeStudents": 0,
           "savings": 10728595,
           "yearImpact": 37624500.5,
@@ -273,14 +273,14 @@
         },
         {
           "college": "Modesto Junior College",
-          "students": 459,
+          "students": 460,
           "units": 2757.5,
-          "avgUnits": 6.007625272331155,
+          "avgUnits": 5.994565217391305,
           "transcriptionRate": 62.4,
-          "avgTranscribed": 3.7516339869281046,
+          "avgTranscribed": 3.743478260869565,
           "criteriaMetCount": 3,
           "militaryStudents": 173,
-          "nonMilitaryStudents": 293,
+          "nonMilitaryStudents": 294,
           "apprenticeStudents": 42,
           "savings": 3644072.5,
           "yearImpact": 15421776.5,
@@ -413,14 +413,14 @@
         },
         {
           "college": "Santa Ana College",
-          "students": 762,
+          "students": 763,
           "units": 2863.7,
-          "avgUnits": 3.758136482939632,
+          "avgUnits": 3.753211009174312,
           "transcriptionRate": 29.7,
-          "avgTranscribed": 1.1170603674540682,
+          "avgTranscribed": 1.1155963302752294,
           "criteriaMetCount": 2,
           "militaryStudents": 399,
-          "nonMilitaryStudents": 365,
+          "nonMilitaryStudents": 366,
           "apprenticeStudents": 13,
           "savings": 4032431,
           "yearImpact": 15873820.600000001,
@@ -892,6 +892,21 @@
           "transcribedUnits": 0
         },
         {
+          "college": "Los Angeles Southwest College",
+          "students": 71,
+          "units": 540,
+          "avgUnits": 7.605633802816901,
+          "transcriptionRate": 0,
+          "avgTranscribed": 0,
+          "criteriaMetCount": 1,
+          "militaryStudents": 70,
+          "nonMilitaryStudents": 1,
+          "apprenticeStudents": 0,
+          "savings": 934200,
+          "yearImpact": 3276180,
+          "transcribedUnits": 0
+        },
+        {
           "college": "Merritt College",
           "students": 67,
           "units": 667,
@@ -905,21 +920,6 @@
           "savings": 1159700,
           "yearImpact": 4075093,
           "transcribedUnits": 6
-        },
-        {
-          "college": "Los Angeles Southwest College",
-          "students": 63,
-          "units": 558,
-          "avgUnits": 8.857142857142858,
-          "transcriptionRate": 0,
-          "avgTranscribed": 0,
-          "criteriaMetCount": 1,
-          "militaryStudents": 62,
-          "nonMilitaryStudents": 1,
-          "apprenticeStudents": 0,
-          "savings": 965340,
-          "yearImpact": 3385386,
-          "transcribedUnits": 0
         },
         {
           "college": "Berkeley City College",
@@ -1772,15 +1772,15 @@
   "metrics": [
     {
       "title": "STUDENTS SERVED",
-      "value": "64,980",
+      "value": "64,991",
       "breakdowns": [
         {
           "label": "Military",
-          "value": "35,649"
+          "value": "35,657"
         },
         {
           "label": "Workforce/Other",
-          "value": "29,465"
+          "value": "29,468"
         },
         {
           "label": "Apprentice",
@@ -1828,7 +1828,7 @@
     },
     {
       "title": "SAVINGS",
-      "value": "$487M",
+      "value": "$486M",
       "breakdowns": [
         {
           "label": "Military",
@@ -1892,15 +1892,15 @@
     }
   ],
   "raw": {
-    "Students": 64980,
-    "Units": 317179.4,
+    "Students": 64991,
+    "Units": 317161.4,
     "TranscribedUnits": 154259.65000000002,
-    "Savings": 486501017.75,
-    "YearImpact": 1985724122.6499999,
-    "MilitaryStudents": 35649,
-    "NonMilitaryStudents": 29465,
+    "Savings": 486469877.75,
+    "YearImpact": 1985614916.6499999,
+    "MilitaryStudents": 35657,
+    "NonMilitaryStudents": 29468,
     "AprenticeStudents": 992,
-    "AverageUnits": 4.8811849799938445,
-    "TranscribedAverage": 2.3739558325638663
+    "AverageUnits": 4.88008185748796,
+    "TranscribedAverage": 2.373554030558078
   }
 }

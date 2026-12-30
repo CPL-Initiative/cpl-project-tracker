@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-28",
- "since": "2026-12-21",
- "moved": 25,
- "students": [["Monterey Peninsula College", 118], ["Santa Ana College", 105], ["Gavilan College", 27]],
- "applied": [["Santa Ana College", 327], ["Laney College", 294], ["Moreno Valley College", 104]],
- "transcribed": [["Santa Ana College", 337], ["Moreno Valley College", 56]],
- "reached": [["Los Angeles Southwest College", 63]]
+ "as_of": "2026-12-29",
+ "since": "2026-12-22",
+ "moved": 13,
+ "students": [["Santa Ana College", 106], ["Monterey Peninsula College", 31], ["Butte College", 17]],
+ "applied": [["Santa Ana College", 336], ["Fresno City College", 30], ["Glendale Community College", 10]],
+ "transcribed": [["Santa Ana College", 337]],
+ "reached": [["Los Angeles Southwest College", 71]]
 }

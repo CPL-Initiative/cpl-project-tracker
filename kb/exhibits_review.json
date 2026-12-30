@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-30T00:57:05Z",
+ "written_at": "2026-12-30T07:40:46Z",
  "sources": {
   "procedures_run": "2026-12-29T16:01:46Z",
-  "suggestions": "2026-12-22T00:54:02Z",
-  "statewide": "2026-12-29T07:06:10",
-  "audit": "2026-12-29T07:30:30+00:00",
+  "suggestions": "2026-12-30T07:40:38Z",
+  "statewide": "2026-12-30T07:17:35",
+  "audit": "2026-12-30T07:40:16+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-30T00:57:01Z",
+   "at": "2026-12-30T07:40:43Z",
    "decided": []
   }
  },
  "tiles": {
   "names": {
    "n": 6292,
-   "of": 6292,
-   "waiting": 0
+   "of": 6296,
+   "waiting": 4
   },
   "aligned": {
    "n": 0,
@@ -558,7 +558,7 @@
   "Villa Park High School"
  ],
  "no_cr": {
-  "of": 3365,
+  "of": 3369,
   "owners_read": "2026-10-26T23:35Z",
   "rows": [
    {
@@ -979,6 +979,12 @@
     "id": "MAPICI-ICCO-1-001",
     "title": "Incident Commander- Cal OES",
     "type": "Industry Certification",
+    "college": ""
+   },
+   {
+    "id": "MAPCXH-IAMI1-1-001",
+    "title": "Intermediate Auto MLR I & Advanced Auto MLR II (Formerly Auto MLR I & II) - Valley HS",
+    "type": "Credit By Exam",
     "college": ""
    },
    {

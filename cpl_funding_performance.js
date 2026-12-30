@@ -4,12 +4,12 @@
 // pull. Aggregate, small-cell-suppressed counts ONLY (see
 // docs/kb-notes/adr-funding-priority-metrics-privacy.md). Do not hand-edit.
 window.CPL_FUNDING_PERF = {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "basis": "MAP View_StudentAggregatedValues_APIDataset — distinct students per college; Test students and test colleges excluded; P2 = transcribed CPL units >= 6, P3 = any transcribed CPL, PE = any eligible CPL units identified, PA = any APPLIED CPL units (the middle funnel rung: eligible -> applied -> transcribed; unlike eligible it does not carry the ACE/JST skill-level duplication, and unlike eligible it is an action the college took), PP = portal-origin (Potential Student = Yes) with any transcribed CPL (the CPL Student Portal / Landing Page metric; small & mostly test until launch), PPA = APPLIED units among those same portal-origin students — the measure the Access metric asks for, and NOT a subset of PA: pe/pa/p2/p3 all EXCLUDE Potential Student = Yes, so PA and PPA describe disjoint cohorts (per MAP). PAC/PTC = APPLIED/TRANSCRIBED units for students whose Counselor step is checked (Counselor_Verified), both cohorts; present only when the pull carries that column. NC_PE/NC_PA/NC_PT = the same three rungs among students whose LocID2 resolves to a known noncredit origin (present only when the pull carries LocID2; see the `origination` block for the per-origin scoped cuts). *_u keys are UNIT sums over exactly the same students as their count (first row per college+student, matching the count dedupe); statewide unit sums are the plain sum of the per-college sums, NOT sid-deduped, because units are awarded per college",
  "suppress_below": 10,
  "statewide": {
-  "pe": 58322,
-  "pa": 52753,
+  "pe": 58320,
+  "pa": 52751,
   "ppa": 129,
   "p2": 6895,
   "p3": 23695,
@@ -17,8 +17,8 @@ window.CPL_FUNDING_PERF = {
   "ppe": 140,
   "pac": 11118,
   "ptc": 10373,
-  "pe_u": 1801227.2,
-  "pa_u": 316346.4,
+  "pe_u": 1801133.2,
+  "pa_u": 316328.4,
   "ppa_u": 830.0,
   "ppe_u": 7654.0,
   "pac_u": 94725.2,
@@ -1194,10 +1194,10 @@ window.CPL_FUNDING_PERF = {
    "nc_transition_coci": 0
   },
   "LA Swest": {
-   "pe": 62,
-   "pe_u": 2714.0,
-   "pa": 62,
-   "pa_u": 558.0,
+   "pe": 60,
+   "pe_u": 2620.0,
+   "pa": 60,
+   "pa_u": 540.0,
    "ppa": 0,
    "ppa_u": 0.0,
    "p2": 0,
@@ -3546,8 +3546,8 @@ window.CPL_FUNDING_PERF = {
   },
   "LA Swest": {
    "Military": {
-    "pe": 62,
-    "pa": 62,
+    "pe": 60,
+    "pa": 60,
     "p3": 0
    }
   },
@@ -4946,8 +4946,8 @@ window.CPL_FUNDING_PERF = {
    "p3_suppressed": true
   },
   "Military": {
-   "pe": 34706,
-   "pa": 30719,
+   "pe": 34704,
+   "pa": 30717,
    "p3": 3129
   },
   "Military | Other": {
@@ -5003,13 +5003,13 @@ window.CPL_FUNDING_PERF = {
   "source": "View_CreditDistributionByCollege_APIDataset",
   "note": "MAP's own per-college totals, which include Test/Potential rows we exclude — so a small positive gap is expected. A ratio near 2.0 would mean our per-student rows are partitions, not repeats, and the first-seen reducer is dropping units.",
   "ours": {
-   "pe_u": 1801227.2,
-   "pa_u": 316346.4,
+   "pe_u": 1801133.2,
+   "pa_u": 316328.4,
    "p3_u": 154177.15
   },
   "map": {
-   "pe_u": 1808881.2,
-   "pa_u": 317176.4,
+   "pe_u": 1808787.2,
+   "pa_u": 317158.4,
    "p3_u": 154259.65
   },
   "ratio": {
@@ -5086,8 +5086,8 @@ window.CPL_FUNDING_PERF = {
   "LA Harbor": true,
   "Allan Hancock": false,
   "Diablo Valley": true,
-  "LA Swest": true,
   "San Mateo": true,
+  "LA Swest": true,
   "Reedley College": true,
   "West Valley": true,
   "Porterville": true,
@@ -5135,7 +5135,7 @@ window.CPL_FUNDING_PERF = {
   "Folsom Lake": false,
   "Cosumnes River": false
  },
- "vet_star_as_of": "2026-12-29",
+ "vet_star_as_of": "2026-12-30",
  "vet_star_threshold": 0.75,
  "vet_star_n": 93,
  "vet_jst": {
@@ -5474,15 +5474,15 @@ window.CPL_FUNDING_PERF = {
    "jst": 186,
    "pct": 0.9688
   },
-  "LA Swest": {
-   "vets": 67,
-   "jst": 62,
-   "pct": 0.9254
-  },
   "San Mateo": {
    "vets": 181,
    "jst": 182,
    "pct": 1.0055
+  },
+  "LA Swest": {
+   "vets": 67,
+   "jst": 70,
+   "pct": 1.0448
   },
   "Reedley College": {
    "vets": 100,
