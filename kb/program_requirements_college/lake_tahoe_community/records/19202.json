@@ -1,0 +1,684 @@
+{
+ "college": "Lake Tahoe Community College",
+ "control_number": "19202",
+ "shape": "degree",
+ "title": "Liberal Arts: Mathematics and Science",
+ "award": "A.A. Degree",
+ "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-and-science-aa-spring-2024",
+ "record_shape": 6,
+ "model": "none (deterministic parse of the 2026-2027 catalog's program pages, staged 2026-12-30; not an extraction run)",
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 57,
+   "codes": [
+    "ANT103",
+    "BIO101",
+    "BIO102",
+    "BIO103",
+    "BIO110",
+    "BIO111",
+    "BIO115",
+    "BIO149",
+    "BIO201",
+    "BIO203",
+    "BIO204",
+    "BIO205",
+    "BIO210",
+    "BIO212",
+    "CHM100",
+    "CHM101",
+    "CHM102",
+    "CHM103",
+    "CHM118",
+    "CHM118L",
+    "EVS101",
+    "EVS101L",
+    "FOR110",
+    "FOR110L",
+    "GEG101",
+    "GEG108",
+    "GEG113",
+    "GEL101",
+    "GEL102",
+    "GEL103",
+    "GEL110",
+    "GEL110L",
+    "GEL114",
+    "MAT102",
+    "MAT103A",
+    "MAT103B",
+    "MAT104",
+    "MAT105",
+    "MAT106",
+    "MAT107",
+    "MAT109",
+    "MAT110",
+    "MAT118",
+    "MAT201",
+    "MAT202",
+    "MAT203",
+    "MAT204",
+    "PHS111",
+    "PHS117",
+    "PHY104",
+    "PHY105",
+    "PHY106",
+    "PHY107",
+    "PHY108",
+    "PHY207",
+    "PHY208",
+    "PSY210"
+   ],
+   "flagged": [
+    "ANT103",
+    "BIO101",
+    "BIO102",
+    "BIO103",
+    "BIO110",
+    "BIO111",
+    "BIO115",
+    "BIO149",
+    "BIO201",
+    "BIO203",
+    "BIO204",
+    "BIO205",
+    "BIO210",
+    "BIO212",
+    "CHM100",
+    "CHM101",
+    "CHM102",
+    "CHM103",
+    "CHM118",
+    "CHM118L",
+    "EVS101",
+    "EVS101L",
+    "FOR110",
+    "FOR110L",
+    "GEG101",
+    "GEG108",
+    "GEG113",
+    "GEL101",
+    "GEL102",
+    "GEL103",
+    "GEL110",
+    "GEL110L",
+    "GEL114",
+    "MAT102",
+    "MAT103A",
+    "MAT103B",
+    "MAT104",
+    "MAT105",
+    "MAT106",
+    "MAT107",
+    "MAT109",
+    "MAT110",
+    "MAT118",
+    "MAT201",
+    "MAT202",
+    "MAT203",
+    "MAT204",
+    "PHS111",
+    "PHS117",
+    "PHY104",
+    "PHY105",
+    "PHY106",
+    "PHY107",
+    "PHY108",
+    "PHY207",
+    "PHY208",
+    "PSY210"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    90.0,
+    90.0
+   ],
+   "against": "degree",
+   "ge": null,
+   "why": [
+    "the record names the degree total and the CalGETC pattern, but no units for it"
+   ],
+   "major": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     27.0,
+     27.0
+    ],
+    "stated": [
+     27.0,
+     27.0
+    ],
+    "against": "program",
+    "why": []
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Liberal Arts: Mathematics and Science AA",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "CalGETC",
+   "degree_total": {
+    "min": 90,
+    "max": 90
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Demonstrate a solid foundation in oral and written communication and mathematics.",
+    "Develop a broad understanding and awareness of the nature of living things and the physical environment.",
+    "Recognize the broad spectrum of achievement and theory in the arts, the culture, and society.",
+    "Enhance the ability to adapt, respond, and grow in a changing world.",
+    "Gain in-depth knowledge in one of the following areas of emphasis: Arts and Humanities, Social Sciences, or Mathematics and Science."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Select a minimum of 27 units from the following disciplines: Mathematics (minimum 1 course), Physical Sciences (minimum 1 course), Biological Sciences (minimum 1 course)",
+    "rule": "choose_units",
+    "minimum": 27,
+    "option_group": null,
+    "stated": {
+     "min": 27,
+     "max": 27
+    },
+    "courses": [
+     {
+      "code": "MAT102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT103A",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT103B",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT104",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT105",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT106",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT107",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT109",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT110",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT118",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT201",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT202",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT203",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MAT204",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM100",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM101",
+      "units": 5.75,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM102",
+      "units": 5.75,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM103",
+      "units": 5.75,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM118",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHM118L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EVS101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EVS101L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FOR110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FOR110L",
+      "units": 1.25,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEG101",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEG108",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEG113",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEL101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEL102",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEL103",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEL110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEL110L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEL114",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHS111",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHS117",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY104",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY105",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY106",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY107",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY108",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY207",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHY208",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANT103",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO101",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO102",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO103",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO110",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO111",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO115",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO149",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO201",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO203",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO204",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO205",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO210",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO212",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSY210",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The units are quarter units. The page asks for 27 units of the area, the CalGETC pattern, and 'ELECTIVE UNITS to bring the total to 90.'",
+   "The 27 units come from three disciplines together, at least one course from each: Mathematics, the 14 courses from MAT102 to MAT204; Physical Sciences, the 28 courses from CHM100 to PHY208; Biological Sciences, the 15 courses from ANT103 to PSY210.",
+   "The page says the areas of emphasis can also count toward general education for a university. It names no career."
+  ]
+ },
+ "catalog_year": "2026-2027",
+ "extracted_run": "20261230",
+ "hand_filed": {
+  "batch": "hand_filed_20261230_missing_20",
+  "confidence": 85,
+  "public": true,
+  "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-and-science-aa-spring-2024",
+  "retrieved": "2026-12-30 07:17 to 07:32 UTC",
+  "match_confidence": 95,
+  "match_why": "the page's own heading is 'Liberal Arts: Mathematics and Science AA', the state's title and award, and its 27 units are the state's; the state lists no course to compare",
+  "machine_bar": 0,
+  "flags": [
+   "no_state_course_list"
+  ],
+  "parser_issues": [],
+  "handoff": {
+   "branch": "claude/missing-records-20-s880",
+   "folder": "kb/college_reads",
+   "reads": "college-page-read runs 52701726448, 52705453688, 52707192181",
+   "by": "the missing-records worker (S880)",
+   "filed_by": "the missing-records worker (S880)"
+  },
+  "staged_sha256": "19b9c18a842de62413c98d6498064d765807502ae0fb4b66c840cb1e830166db",
+  "parser_notes": [
+   "the program's own page: 1 list, 57 course rows, 5 outcomes"
+  ],
+  "closed_list": "none: the state Program Course File lists no course for this program"
+ }
+}

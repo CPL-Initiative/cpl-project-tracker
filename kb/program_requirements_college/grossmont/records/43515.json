@@ -20,33 +20,22 @@
    "pass": true
   },
   "invented": {
-   "count": 7,
-   "codes": [
-    "CVTE109",
-    "CVTE116",
-    "CVTE117",
-    "CVTE222",
-    "CVTE223",
-    "CVTE252",
-    "CVTE253"
-   ],
+   "count": 0,
+   "codes": [],
    "flagged": [],
-   "pass": false
+   "pass": true
   },
   "arithmetic": {
    "pass": false,
-   "status": "unequal",
+   "status": "incomplete",
    "computed": [
-    105.0,
-    105.0
+    47.0,
+    47.0
    ],
-   "stated": [
-    29.0,
-    29.0
-   ],
-   "against": "program",
+   "stated": null,
+   "against": null,
    "why": [
-    "the blocks sum to 105.0-105.0; the catalog states 29.0-29.0"
+    "the record names no total"
    ]
   },
   "repeated": {
@@ -81,8 +70,8 @@
    "section_heading": "Cardiovascular Technology Associate in Science",
    "measure": "units",
    "total_units": {
-    "min": 29,
-    "max": 29
+    "min": null,
+    "max": null
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -112,13 +101,13 @@
   },
   "blocks": [
    {
-    "name": "All students complete the following core courses in the first year of the program:",
+    "name": "Core Curriculum",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 18,
+     "max": 18
     },
     "courses": [
      {
@@ -173,74 +162,13 @@
     ]
    },
    {
-    "name": "Program Learning Outcomes",
+    "name": "Adult Echocardiography Area of Emphasis",
     "rule": "all",
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CVTE-109",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-116",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-130",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-220",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-222",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-250",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-252",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Program Learning Outcomes",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
+     "min": 29,
+     "max": 29
     },
     "courses": [
      {
@@ -293,78 +221,17 @@
       "catalog_addition": false
      }
     ]
-   },
-   {
-    "name": "Program Learning Outcomes",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CVTE-110",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-117",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-130",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-220",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-223",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-250",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CVTE-253",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     }
-    ]
    }
   ],
   "course_outcomes": [],
   "missing_explained": [],
   "notes": []
  },
- "extracted_run": "20261216",
+ "extracted_run": "20261230",
  "catalog_year": "2026-2027",
  "hand_filed": {
   "batch": "hand_filed_20261214_rounds",
-  "confidence": 50,
+  "confidence": 70,
   "public": false,
   "source_url": "https://catalog.gcccd.edu//grossmont/associate-degree-programs-certificates/health-sciences/cardiovascular-technology-as/",
   "retrieved": "2026-12-14 17:50 PT",
@@ -373,7 +240,7 @@
   "machine_bar": 20,
   "flags": [
    "units_dont_add_up",
-   "course_added"
+   "close_match_verify"
   ],
   "parser_issues": [],
   "handoff": {
@@ -386,6 +253,9 @@
   },
   "staged_sha256": "fb6bd6387194b1c1f274ed1b8eee119b24ffd32f7e12c3f49ed94c4a3ce781dc",
   "closed_list": "from kb/reference/coci_program_course_file.csv.gz (codes only)",
-  "why_below_80": "units check is unequal; catalog match confidence 70 (one title contains the other (Cardiovascular Technology: Adult Echocardiography vs Cardiovascular Technology))"
+  "why_below_80": "the page prints the title of the whole program, and this program is one of its areas",
+  "filed_changes": [
+   "December 30, 2026: the record held the core and all three areas of emphasis as required, 105 units of courses. The page asks for the core and one area, so it holds the core and the area its title names, Adult Echocardiography Area of Emphasis."
+  ]
  }
 }

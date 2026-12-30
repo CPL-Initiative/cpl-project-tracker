@@ -1,0 +1,270 @@
+{
+ "batch": "hand_filed_20261230_missing_20",
+ "extracted_run": "20261230",
+ "public_at": 80,
+ "handoff": {
+  "branch": "claude/missing-records-20-s880",
+  "folder": "kb/college_reads",
+  "reads": "college-page-read runs 52701726448, 52705453688, 52707192181",
+  "by": "the missing-records worker (S880)",
+  "filed_by": "the missing-records worker (S880)"
+ },
+ "records": 16,
+ "public": 10,
+ "not_public": 6,
+ "refused": [],
+ "with_outcomes": 14,
+ "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_20';",
+ "colleges": {
+  "bakersfield": {
+   "college": "Bakersfield College",
+   "records": [
+    {
+     "control_number": "09247",
+     "title": "Sheetmetal Apprencticeship",
+     "award": "A.S. Degree",
+     "confidence": 60,
+     "public": false,
+     "flags": [
+      "no_state_course_list",
+      "current_catalog_prints_totals_only"
+     ],
+     "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-associate-of-science-summer-2018",
+     "outcomes": 4,
+     "sha256": "02c513a1400ee60337b2f9d81825ef97720f36cdf580bd7d2887c685506ccc53"
+    },
+    {
+     "control_number": "36716",
+     "title": "California State University General Education Breadth",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/california-state-university-csu-general-education-breadth-certificate-of-achievement-summer-2019",
+     "outcomes": 5,
+     "sha256": "ec9b512ce16e06f7bf770205ed488db9613e95fd7b16a0c7ae0863dd8324b4f3"
+    },
+    {
+     "control_number": "36745",
+     "title": "Intersegmental General Education (IGETC) for STEM",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+     "outcomes": 5,
+     "sha256": "6a51402ba9896cec5098a02f1ddb97f30c944366362df28a87b8cb942f1bccdf"
+    },
+    {
+     "control_number": "36746",
+     "title": "Intersegmental General Education (IGETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-general-education-certificate-of-achievement-summer-2019",
+     "outcomes": 5,
+     "sha256": "d5974cc6570e219d62908f73f2654b4dc61c9065c24b8647c96285c67f1cb52f"
+    },
+    {
+     "control_number": "45809",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026",
+     "outcomes": 5,
+     "sha256": "05cbf982ca7c1ac8e862d13c610a20b7b1aea6328a919056f127096d25db3692"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Bakersfield College\" -f only=09247,36716,36745,36746,45809"
+  },
+  "chaffey": {
+   "college": "Chaffey College",
+   "records": [
+    {
+     "control_number": "36629",
+     "title": "Physical Education",
+     "award": "A.A. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [
+      "course_added"
+     ],
+     "source_url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19148",
+     "outcomes": 5,
+     "sha256": "6c2709d06a86eb6102f07c3a0aae59f6afe9bf8a379810b67ed51c073b568fd5"
+    },
+    {
+     "control_number": "45032",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/19090",
+     "outcomes": 12,
+     "sha256": "95ad0001881b9723897be0a393448c358f129d664d47b6a405f4b5debf33f553"
+    },
+    {
+     "control_number": "46302",
+     "title": "Electric Vehicle and Alternative Propulsion Technician",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://chaffey.curriqunet.com/catalog/iq/19210/18867/20761",
+     "outcomes": 5,
+     "sha256": "299c95adfdaaafe8d21097ada9692ff8b2a57bc7ecbdfa1db81e4776dfd86b90"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Chaffey College\" -f only=36629,45032,46302"
+  },
+  "coastline_community": {
+   "college": "Coastline Community College",
+   "records": [
+    {
+     "control_number": "17983",
+     "title": "CalGETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "list_incomplete",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://catalog.cccd.edu/coastline/general-education/calgetc/",
+     "outcomes": 0,
+     "sha256": "3ea2cb1979a2899a69c6e61914b86d4f472cda6dea52acce1e2c3e1fba25b074"
+    },
+    {
+     "control_number": "20391",
+     "title": "Taxation",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-coa/",
+     "outcomes": 5,
+     "sha256": "12e4243d2560a7269fd3c7ce69434696dabf87bbbacb2300950d9cd923cf11fa"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Coastline Community College\" -f only=17983,20391"
+  },
+  "lake_tahoe_community": {
+   "college": "Lake Tahoe Community College",
+   "records": [
+    {
+     "control_number": "19201",
+     "title": "Liberal Arts: Social Sciences",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/liberal-arts-social-sciences-aa-summer-2022",
+     "outcomes": 5,
+     "sha256": "77a9744943951b005c4161b3ba8e73471daaad50965a5783713eff5ffd77d029"
+    },
+    {
+     "control_number": "19202",
+     "title": "Liberal Arts: Mathematics and Science",
+     "award": "A.A. Degree",
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/liberal-arts-mathematics-and-science-aa-spring-2024",
+     "outcomes": 5,
+     "sha256": "45fda0201f5e289638dd2cd8c0f062b2ac88bb54ca4ca817f17146a22af67cb9"
+    },
+    {
+     "control_number": "20048",
+     "title": "Early Childhood Education",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "confidence": 70,
+     "public": false,
+     "flags": [
+      "course_added",
+      "list_incomplete"
+     ],
+     "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/early-childhood-education-certificate-of-achievement-fall-2022",
+     "outcomes": 5,
+     "sha256": "11947d4815c4960ad771176b039c47037e80438840d2cfc7d47bf094fe942537"
+    },
+    {
+     "control_number": "41705",
+     "title": "Real Estate Salesperson",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "confidence": 75,
+     "public": false,
+     "flags": [
+      "close_match_verify",
+      "no_state_course_list"
+     ],
+     "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/real-estate-certificate-of-achievement-summer-2022",
+     "outcomes": 3,
+     "sha256": "176df00c1ec718728317c7020df42b12e3ac361744bc69a154d3781adb1dfa2f"
+    },
+    {
+     "control_number": "45577",
+     "title": "California General Education Transfer Curriculum - CalGETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/calgetc",
+     "outcomes": 0,
+     "sha256": "3c675a29856351a11da36bdf169531fc2592726714644fe75beb49b210de86ca"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Lake Tahoe Community College\" -f only=19201,19202,20048,41705,45577"
+  },
+  "lassen": {
+   "college": "Lassen College",
+   "records": [
+    {
+     "control_number": "35216",
+     "title": "High School Equivalency",
+     "award": null,
+     "confidence": 85,
+     "public": true,
+     "flags": [
+      "no_state_course_list"
+     ],
+     "source_url": "https://www.lassencollege.edu/wp-content/uploads/2026/07/2026-2027-College-Catalog-3.pdf#page=60",
+     "outcomes": 1,
+     "sha256": "5eafe581ce72b8e79e0dc6b991c64cea633b0040a3bdb4d9c5db858d6fb0dccf"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Lassen College\" -f only=35216"
+  }
+ },
+ "at_or_over_public_line": 10,
+ "held_from_public_by_flag": 0
+}

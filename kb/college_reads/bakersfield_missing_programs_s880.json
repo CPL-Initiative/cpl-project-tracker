@@ -1,0 +1,118 @@
+{
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "panel_chars": 40000,
+ "_readme": "S880, 2026-12-30, the missing pieces run, step 3 (docs/plans/missing_pieces_run_plan.md): Bakersfield College's 7 active programs with no catalog record (live list 2026-12-30 03:32 UTC). The 2026-2027 catalog is an eLumen site of 283 program pages. A page printed on December 29 (run 52501038755) lists the four general education certificates in its menu. This read prints the catalog's opening page with every link of its menu, its page of programs, and those certificates' pages as a visitor sees them and as the catalog's own content call gives them. Every record of this college holds outcomes, so no page is opened for that question. The next plan reads the catalog's change log and whatever the lists name. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "Bakersfield College",
+ "questions": {
+  "index": "Every program the current catalog names, with its page's address, and the catalog's year.",
+  "own_page": "Whether the page prints the program: its heading, its award, its requirement list with units or hours, its outcomes and its careers; or the program that took its place; or nothing."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "outside_hosts": {
+  "elumenapp.com": "Bakersfield College's own 2026-2027 catalog (bakersfield.elumenapp.com), served on its catalog vendor's domain, with the vendor's API its pages call (api-prod.elumenapp.com)"
+ },
+ "pages": [
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc",
+   "why": "the catalog's opening page, with every link of its menu",
+   "capture_view": true,
+   "links": "/catalog/",
+   "links_cap": 400,
+   "expand": true
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/programs",
+   "why": "the page of programs: every program the catalog lists",
+   "capture_view": true,
+   "links": "/program/",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "index"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,programs?tenant=bakersfield.elumenapp.com",
+   "why": "the same page through the catalog's own content call",
+   "capture_view": true,
+   "links": "program",
+   "links_cap": 400
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026",
+   "why": "45809 Cal-GETC, certificate: its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,california-general-education-transfer-curriculum-cal-getc-certificate-of-achievement-fall-2026?tenant=bakersfield.elumenapp.com",
+   "why": "45809 Cal-GETC, certificate: the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/california-state-university-csu-general-education-breadth-certificate-of-achievement-summer-2019",
+   "why": "36716 CSU General Education Breadth, certificate: its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,california-state-university-csu-general-education-breadth-certificate-of-achievement-summer-2019?tenant=bakersfield.elumenapp.com",
+   "why": "36716 CSU General Education Breadth, certificate: the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019",
+   "why": "36745 IGETC for STEM, certificate: its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,intersegmental-general-education-transfer-igetc-for-stem-general-education-certificate-of-achievement-summer-2019?tenant=bakersfield.elumenapp.com",
+   "why": "36745 IGETC for STEM, certificate: the content call its public page draws",
+   "capture_view": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-certificate-of-achievement-spring-2024",
+   "why": "09247 Sheetmetal Apprenticeship A.S.: the certificate nearest to it, Sheet Metal Apprenticeship (43364): its public page",
+   "capture_view": true,
+   "expand": true
+  },
+  {
+   "answers": [
+    "own_page"
+   ],
+   "url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/2026-2027-Catalog,program,sheet-metal-apprenticeship-certificate-of-achievement-spring-2024?tenant=bakersfield.elumenapp.com",
+   "why": "09247 Sheetmetal Apprenticeship A.S.: the certificate nearest to it, Sheet Metal Apprenticeship (43364): the content call its public page draws",
+   "capture_view": true
+  }
+ ]
+}
