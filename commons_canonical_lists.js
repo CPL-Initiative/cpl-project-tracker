@@ -550,17 +550,30 @@
     var h = headers();
     if (opts.count) h.Prefer = "count=exact";
     if (opts.range) h.Range = opts.range;
-    return fetch(REST + path, { headers: h }).then(function (r) {
-      return readBody(r).then(function (body) {
-        if (!r.ok) {
-          var msg = body && body.message ? body.message : ("The read failed (" + r.status + ")");
-          var err = new Error(msg);
-          err.status = r.status;
-          throw err;
-        }
-        return { rows: Array.isArray(body) ? body : [], total: totalOf(r) };
+    return inTime(function (signal) {
+      return fetch(REST + path, { headers: h, signal: signal }).then(function (r) {
+        return readBody(r).then(function (body) {
+          if (!r.ok) {
+            var msg = body && body.message ? body.message : ("The read failed (" + r.status + ")");
+            var err = new Error(msg);
+            err.status = r.status;
+            throw err;
+          }
+          return { rows: Array.isArray(body) ? body : [], total: totalOf(r) };
+        });
       });
     });
+  }
+  /* A read has 20 seconds. The database cuts its own statements at 8, so past that no answer is coming: on 2026-12-29 it stopped
+     answering, and the program outcomes said "Loading…" for as long as the page stood open (Sam: "plos stuck loading after a few
+     minutes..."). The list then says so and offers Try again. */
+  var READ_MS = 20000;
+  function inTime(read) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null, t = 0;
+    return new Promise(function (yes, no) {
+      t = setTimeout(function () { no(new Error("timeout")); if (ctl) ctl.abort(); }, READ_MS);
+      read(ctl ? ctl.signal : undefined).then(yes, no);
+    }).then(function (x) { clearTimeout(t); return x; }, function (e) { clearTimeout(t); throw e; });
   }
 
   function esc(s) { return String(s == null ? "" : s); }
@@ -2409,8 +2422,8 @@
       bag.loading = false;
       bag.ready = true;
       bag.error = /timeout|canceling statement/i.test(e.message || "")
-        ? "The read timed out. " + (FILTERS[tab] ? "Choose a college, then try again." : "Reload to try again.")
-        : /^Could not load /.test(e.message) ? e.message : "This list could not be read. Reload to try again.";
+        ? "The database did not answer in time." + (FILTERS[tab] ? " One college at a time reads faster." : "")
+        : /^Could not load /.test(e.message) ? e.message : "This list could not be read.";
       return bag;
     });
   }
@@ -4443,7 +4456,10 @@
     })));
     if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(meta.caption)]));
     panel.appendChild(forNode(tab));
-    if (bag.error) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
+    if (bag.error) {
+      panel.appendChild(el("p", { class: "ccol-err", role: "status", text: bag.error }));
+      panel.appendChild(wordBtn("Try again", function () { loadTab(tab, false).then(function () { if (state.tab === tab) paint(); }); paint(); }, { id: "ccol-again" }));
+    }
     if (bag.ready && filterUnread(tab)) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: "This filter could not be read. Reload to try again." }));
     if (tab === "credentials" && state.aseError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.aseError }));
     if (tab === "credentials" && state.partnerError) panel.appendChild(el("p", { class: "ccol-err", role: "status", text: state.partnerError }));
