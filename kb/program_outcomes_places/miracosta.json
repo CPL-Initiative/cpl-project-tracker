@@ -1,0 +1,107 @@
+{
+ "_readme": "Where MiraCosta College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/miracosta.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "MiraCosta College",
+ "slug": "miracosta",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52685684387",
+  "52688041637"
+ ],
+ "lists": [
+  {
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "153",
+   "outcomes": "154",
+   "then": "Required courses:",
+   "programs": [
+    {
+     "record": "41613",
+     "title": "Affordable Housing Management",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "148-149"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "171",
+   "outcomes": "172",
+   "then": "Required courses:",
+   "programs": [
+    {
+     "record": "41292",
+     "title": "Computer Applications - Microsoft Excel",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "168-169"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "180",
+   "outcomes": "181",
+   "then": "Required courses:",
+   "programs": [
+    {
+     "record": "42864",
+     "title": "Employment Success Skills",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "177-178"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "191",
+   "outcomes": "192",
+   "then": "Required courses:",
+   "programs": [
+    {
+     "record": "41612",
+     "title": "Google Apps",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "188-189"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "200",
+   "outcomes": "201",
+   "then": "Required courses:",
+   "programs": [
+    {
+     "record": "41611",
+     "title": "Office Clerk",
+     "award": "Certificate of Completion",
+     "control_number": null,
+     "named": "197-198"
+    }
+   ]
+  },
+  {
+   "address": "https://catalog.miracosta.edu/disciplines/addendumbusinesstechnology/",
+   "heading": "140",
+   "outcomes": "142",
+   "then": "Course Requirements",
+   "programs": [
+    {
+     "record": "30725",
+     "title": "Liberal Arts: Business and Technology",
+     "award": "Associate in Arts Degree",
+     "control_number": null,
+     "named": "125-126"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "05130": "the catalog does not print this program",
+  "45045": "it is a general education pattern, and its catalog page prints no outcomes"
+ }
+}

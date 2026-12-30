@@ -1,0 +1,115 @@
+{
+ "_readme": "Where Ohlone College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/ohlone.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "Ohlone College",
+ "slug": "ohlone",
+ "source": "https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf",
+ "read_date": "2026-12-28",
+ "read_runs": [
+  "52388462599"
+ ],
+ "number_last": true,
+ "lists": [
+  {
+   "heading": "7:96",
+   "outcomes": "7:97-99; 100-102; 103-107",
+   "then": "(continued on next page)",
+   "programs": [
+    {
+     "record": "22205",
+     "title": "AMERICAN SIGN LANGUAGE AND DEAF STUDIES",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "7:77-80"
+    }
+   ]
+  },
+  {
+   "heading": "20:97",
+   "outcomes": "20:98-99; 100-101; 102-103; 104-105",
+   "then": "(continued on next page)",
+   "programs": [
+    {
+     "record": "45895",
+     "title": "COMPUTER AND SOFTWARE ENGINEERING",
+     "award": "Associate in Science",
+     "control_number": null,
+     "named": "20:72-73"
+    }
+   ]
+  },
+  {
+   "heading": "31:71",
+   "outcomes": "31:72-73; 74-75; 76-77",
+   "then": "(continued on next page)",
+   "programs": [
+    {
+     "record": "36031",
+     "title": "ENGLISH FOR TRANSFER",
+     "award": "Associate in Arts",
+     "control_number": null,
+     "named": "31:23-24"
+    }
+   ]
+  },
+  {
+   "heading": "33:94",
+   "outcomes": "33:95-97; 98-100; 101-102; 103-105",
+   "then": "(continued on next page)",
+   "programs": [
+    {
+     "record": "22212",
+     "title": "ENTERTAINMENT DESIGN AND TECHNOLOGY: LIGHTING DESIGN",
+     "award": "Certificate of Achievement",
+     "control_number": null,
+     "named": "33:76-79"
+    }
+   ]
+  },
+  {
+   "heading": "49:62",
+   "outcomes": "49:63-64; 65-66",
+   "then": "REQUIRED CORE UNITS",
+   "programs": [
+    {
+     "record": "39343",
+     "title": "KINESIOLOGY FOR TRANSFER",
+     "award": "Associate in Arts",
+     "control_number": null,
+     "named": "49:11-12"
+    }
+   ]
+  },
+  {
+   "heading": "54:102",
+   "outcomes": "54:103-104; 105-106; 107-109; 110",
+   "then": "(continued on next page)",
+   "programs": [
+    {
+     "record": "32697",
+     "title": "MUSIC FOR TRANSFER",
+     "award": "Associate in Arts",
+     "control_number": null,
+     "named": "54:58-59"
+    }
+   ]
+  },
+  {
+   "heading": "66:96",
+   "outcomes": "66:97-98; 99-100; 101-102",
+   "then": "(continued on next page)",
+   "programs": [
+    {
+     "record": "43778",
+     "title": "REGISTERED NURSE - PRE",
+     "award": "Associate in Science",
+     "control_number": null,
+     "named": "66:69-70"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "22195": "the only list the catalog prints under this title is another program's (the Certificate of Accomplishment, which the state does not list)",
+  "37693": "the only list the catalog prints under this title is another program's (the Certificate of Accomplishment, which the state does not list)"
+ }
+}

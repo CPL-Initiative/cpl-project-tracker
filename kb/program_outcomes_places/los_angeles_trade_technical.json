@@ -1,0 +1,276 @@
+{
+ "_readme": "Where Los Angeles Trade Technical College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/los_angeles_trade_technical.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "Los Angeles Trade Technical College",
+ "slug": "los_angeles_trade_technical",
+ "source": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52639257898"
+ ],
+ "lists": [
+  {
+   "heading": "78:24",
+   "lead": "78:25",
+   "outcomes": "78:26; 27-28; 29-31",
+   "then": "ELECTRONICS COMMUNICATIONS",
+   "programs": [
+    {
+     "record": "02902",
+     "title": "ELECTRONICS COMMUNICATIONS",
+     "award": "Associate in Science Degree",
+     "control_number": "02902",
+     "named": "78:6; 8-9; 32-33"
+    },
+    {
+     "record": "21841",
+     "title": "ELECTRONICS COMMUNICATIONS",
+     "award": "Certificate of Achievement",
+     "control_number": "21841",
+     "named": "78:6; 10-11; 70-71"
+    }
+   ]
+  },
+  {
+   "heading": "179:49",
+   "lead": "179:50",
+   "outcomes": "179:51-52; 53-54",
+   "then": "FASHION DESIGN",
+   "programs": [
+    {
+     "record": "02925",
+     "title": "FASHION DESIGN",
+     "award": "Associate in Arts Degree",
+     "control_number": "02925",
+     "named": "178:12-13; 179:6-7"
+    }
+   ]
+  },
+  {
+   "heading": "188:27",
+   "lead": "188:28",
+   "outcomes": "188:29-30",
+   "then": "TAILORING",
+   "programs": [
+    {
+     "record": "02926",
+     "title": "TAILORING",
+     "award": "Certificate of Achievement",
+     "control_number": "02926",
+     "named": "188:6; 8; 31-32"
+    }
+   ]
+  },
+  {
+   "heading": "127:29",
+   "lead": "127:30",
+   "outcomes": "127:31-32; 33-35; 36-38",
+   "then": "SMALL BUSINESS ENTREPRENEURSHIP",
+   "programs": [
+    {
+     "record": "08469",
+     "title": "SMALL BUSINESS ENTREPRENEURSHIP",
+     "award": "Certificate of Achievement",
+     "control_number": "08469",
+     "named": "127:6-7; 11-12; 128:6-7"
+    }
+   ]
+  },
+  {
+   "heading": "135:52",
+   "lead": "135:53",
+   "outcomes": "135:54-55; 56; 57",
+   "then": "ELECTRICAL CONSTRUCTION AND",
+   "programs": [
+    {
+     "record": "08481",
+     "title": "ELECTRICAL CONSTRUCTION & MAINTENANCE: CONSTRUCTION TECHNICIAN",
+     "award": "Associate in Arts Degree",
+     "control_number": "08481",
+     "named": "135:17-21; 137:6-8",
+     "why": "the live row is an earlier read of the program with no outcomes; the committed record holds these already"
+    },
+    {
+     "record": "21852",
+     "title": "ELECTRICAL CONSTRUCTION & MAINTENANCE: CONSTRUCTION TECHNICIAN",
+     "award": "Certificate of Achievement",
+     "control_number": "21852",
+     "named": "135:22-26; 137:92-94",
+     "why": "the live row is an earlier read of the program with no outcomes; the committed record holds these already"
+    }
+   ]
+  },
+  {
+   "heading": "108:62",
+   "lead": "108:63",
+   "outcomes": "108:64-67; 68-71; 72-74",
+   "then": "SPECIALIZING IN ASSOCIATE PRESCHOOL",
+   "programs": [
+    {
+     "record": "31063",
+     "title": "SPECIALIZING IN PROGRAM ADMINISTRATION",
+     "award": "Certificate of Achievement",
+     "control_number": "31063",
+     "named": "108:16-19; 109:48-50"
+    },
+    {
+     "record": "31062",
+     "title": "SPECIALIZING IN SCHOOL AGE PROGRAMS",
+     "award": "Certificate of Achievement",
+     "control_number": "31062",
+     "named": "108:20-21; 110:6-7"
+    },
+    {
+     "record": "10405",
+     "title": "SPECIALIZING IN CHILDREN WITH SPECIAL NEEDS",
+     "award": "Certificate of Achievement",
+     "control_number": "31059",
+     "named": "108:22-25; 110:27-29",
+     "rule": "own_page_other_number",
+     "why": "the page prints 31059, which the state gives to a second certificate of the same title; that record holds these outcomes already"
+    }
+   ]
+  },
+  {
+   "heading": "208:78",
+   "lead": "208:79-80",
+   "outcomes": "208:81-82; 83-84; 85-86",
+   "then": null,
+   "programs": [
+    {
+     "record": "18856",
+     "title": "INTERDISCIPLINARY STUDIES: ARTS AND SCIENCES",
+     "award": "Associate in Arts Degree",
+     "control_number": "18856",
+     "named": "208:8-9; 209:6-8"
+    }
+   ]
+  },
+  {
+   "heading": "120:83",
+   "lead": "120:84",
+   "outcomes": "120:85-86; 87-88; 89-90; 91; 92-93; 94-95; 96-97; 98-99; 100",
+   "then": null,
+   "programs": [
+    {
+     "record": "21829",
+     "title": "MANAGEMENT/SUPERVISION",
+     "award": "Certificate of Achievement",
+     "control_number": "21829",
+     "named": "120:56; 60-61; 121:34-35"
+    }
+   ]
+  },
+  {
+   "heading": "122:33",
+   "lead": "122:34",
+   "outcomes": "122:35-36; 37",
+   "then": "MARKETING AND PUBLIC RELATIONS",
+   "programs": [
+    {
+     "record": "21831",
+     "title": "MARKETING AND PUBLIC RELATIONS",
+     "award": "Certificate of Achievement",
+     "control_number": "21831",
+     "named": "122:6-7; 11-12; 67-68"
+    }
+   ]
+  },
+  {
+   "heading": "125:27",
+   "lead": "125:28",
+   "outcomes": "125:29-30",
+   "then": "REAL ESTATE",
+   "programs": [
+    {
+     "record": "21832",
+     "title": "REAL ESTATE",
+     "award": "Certificate of Achievement",
+     "control_number": "21832",
+     "named": "125:6; 9; 60-61"
+    }
+   ]
+  },
+  {
+   "heading": "83:30",
+   "lead": "83:31",
+   "outcomes": "83:32-34; 35-36; 37-38",
+   "then": "MACHINE SHOP: CNC",
+   "programs": [
+    {
+     "record": "21860",
+     "title": "MACHINE SHOP: CNC",
+     "award": "Certificate of Achievement",
+     "control_number": "21860",
+     "named": "83:6; 9; 71-72"
+    }
+   ]
+  },
+  {
+   "heading": "182:73",
+   "lead": "182:74",
+   "outcomes": "182:75-76",
+   "then": "1. Assessment: Students will use word processing,",
+   "programs": [
+    {
+     "record": "21867",
+     "title": "FASHION MERCHANDISING",
+     "award": "Certificate of Achievement",
+     "control_number": "21867",
+     "named": "182:6; 10; 183:24-25"
+    }
+   ]
+  },
+  {
+   "heading": "167:30",
+   "lead": "167:31",
+   "outcomes": "167:32-33; 34-35; 36",
+   "then": "BAKING PROFESSIONAL",
+   "programs": [
+    {
+     "record": "21868",
+     "title": "BAKING PROFESSIONAL",
+     "award": "Certificate of Achievement",
+     "control_number": "21868",
+     "named": "167:6; 9; 64-65"
+    }
+   ]
+  },
+  {
+   "heading": "168:37",
+   "lead": "168:38",
+   "outcomes": "168:39-40; 41-42; 43",
+   "then": "CULINARY ARTS",
+   "programs": [
+    {
+     "record": "21869",
+     "title": "CULINARY ARTS",
+     "award": "Certificate of Achievement",
+     "control_number": "21869",
+     "named": "168:6; 9; 70-71"
+    }
+   ]
+  },
+  {
+   "heading": "205:18",
+   "lead": "205:19",
+   "outcomes": "205:20-21; 22-24; 25-26; 27-29",
+   "then": "CAL-GETC",
+   "programs": [
+    {
+     "record": "45285",
+     "title": "CAL-GETC",
+     "award": "Certificate of Achievement",
+     "control_number": "45285",
+     "named": "205:6-8; 11; 30-31"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "24048": "its catalog page prints no outcomes",
+  "24132": "its catalog page prints no outcomes",
+  "36231": "the catalog does not print this program",
+  "38947": "its catalog page prints no outcomes",
+  "39228": "its catalog page prints no outcomes"
+ }
+}

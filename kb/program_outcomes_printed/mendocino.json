@@ -1,0 +1,444 @@
+{
+ "_readme": "The learning outcomes Mendocino College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Mendocino College",
+ "slug": "mendocino",
+ "road": "catalog_pdf",
+ "source": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52672750487"
+ ],
+ "places": "kb/program_outcomes_places/mendocino.json",
+ "text_sha256": "ccf30f3a9a6a2007a53c6c87497e7570774f56a495945b5afad14ae0596a6692",
+ "counts": {
+  "programs": 14,
+  "with_outcomes": 14,
+  "with_control_number": 0,
+  "outcomes": 70
+ },
+ "programs": [
+  {
+   "key": "p.101 STUDIO ARTS FOR TRANSFER – ASSOCIATE IN ARTS",
+   "title": "STUDIO ARTS FOR TRANSFER",
+   "award": "ASSOCIATE IN ARTS",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=101",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Through the creation of works of art explore and express personal creativity.",
+    "2. Through group and individual critiques, verbally articulate elements and principles governing visual arts.",
+    "3. By completing portfolio requirements, create objects of art employing a variety of materials and techniques.",
+    "4. Through the creation of individual works of art that have personal importance and by viewing and critiquing",
+    "other students work, describe the relativity of the arts in individual lives and culture as a whole."
+   ],
+   "outcomes": [
+    "Through the creation of works of art explore and express personal creativity.",
+    "Through group and individual critiques, verbally articulate elements and principles governing visual arts.",
+    "By completing portfolio requirements, create objects of art employing a variety of materials and techniques.",
+    "Through the creation of individual works of art that have personal importance and by viewing and critiquing other students work, describe the relativity of the arts in individual lives and culture as a whole."
+   ],
+   "named": [
+    "ASSOCIATE IN ARTS IN STUDIO ARTS FOR TRANSFER"
+   ]
+  },
+  {
+   "key": "p.142 CULINARY ARTS MANAGEMENT – ASSOCIATE OF SCIENCE",
+   "title": "CULINARY ARTS MANAGEMENT",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=142",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Demonstrate a broad exposure of general education topics that complement the Culinary Arts Management",
+    "major requirements.",
+    "2. Define culinary terms and describe culinary techniques.",
+    "3. Identify suitable career options in food service for their skills and interests.",
+    "4. Demonstrate professionalism in appearance, time management, interpersonal skills, teamwork, decision",
+    "making, and initiative needed for foodservice.",
+    "5. Demonstrate station organization, purchasing, storage, menu writing, and sanitation principles as they",
+    "apply to food handling.",
+    "6. Identify problems in food preparation and presentation and solve these problems.",
+    "7. Demonstrate skills and apply industry standards in food handling, beverage service, baking, food",
+    "preparation, equipment selection, use, and maintenance."
+   ],
+   "outcomes": [
+    "Demonstrate a broad exposure of general education topics that complement the Culinary Arts Management major requirements.",
+    "Define culinary terms and describe culinary techniques.",
+    "Identify suitable career options in food service for their skills and interests.",
+    "Demonstrate professionalism in appearance, time management, interpersonal skills, teamwork, decision making, and initiative needed for foodservice.",
+    "Demonstrate station organization, purchasing, storage, menu writing, and sanitation principles as they apply to food handling.",
+    "Identify problems in food preparation and presentation and solve these problems.",
+    "Demonstrate skills and apply industry standards in food handling, beverage service, baking, food preparation, equipment selection, use, and maintenance."
+   ],
+   "named": [
+    "CULINARY ARTS MANAGEMENT ASSOCIATE OF SCIENCE"
+   ]
+  },
+  {
+   "key": "p.148 EARTH SCIENCE – ASSOCIATE OF SCIENCE",
+   "title": "EARTH SCIENCE",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=148",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Utilize mathematical techniques for analytical problem solving.",
+    "2. Apply statistical analyses to address practical problems.",
+    "3. Utilize natural science laboratory and field methods to study physical problems.",
+    "4. Work on practical problems in geology and related physical science fields that have applications",
+    "to the earth."
+   ],
+   "outcomes": [
+    "Utilize mathematical techniques for analytical problem solving.",
+    "Apply statistical analyses to address practical problems.",
+    "Utilize natural science laboratory and field methods to study physical problems.",
+    "Work on practical problems in geology and related physical science fields that have applications to the earth."
+   ],
+   "named": [
+    "EARTH SCIENCE ASSOCIATE OF SCIENCE"
+   ]
+  },
+  {
+   "key": "p.158 FIRE SCIENCE – ASSOCIATE OF SCIENCE",
+   "title": "FIRE SCIENCE",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=158",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Analyze the causes of fire, determine extinguishing agents and methods of extinguishment, differentiate the",
+    "stages of fire, and compare methods of heat transfer.",
+    "2. Identify and comprehend laws, regulations, codes and standards that influence fire department operations,",
+    "and identify regulatory and advisory organizations that create and mandate them, especially in the areas of",
+    "fire prevention, building codes and firefighter health and safety.",
+    "3. Describe fire behavior and how urban interface and climate changes impact fire seasons."
+   ],
+   "outcomes": [
+    "Analyze the causes of fire, determine extinguishing agents and methods of extinguishment, differentiate the stages of fire, and compare methods of heat transfer.",
+    "Identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and firefighter health and safety.",
+    "Describe fire behavior and how urban interface and climate changes impact fire seasons."
+   ],
+   "named": [
+    "FIRE SCIENCE ASSOCIATE OF SCIENCE"
+   ]
+  },
+  {
+   "key": "p.171 HUMAN SERVICE WORKER – CERTIFICATE OF ACHIEVEMENT",
+   "title": "HUMAN SERVICE WORKER",
+   "award": "CERTIFICATE OF ACHIEVEMENT",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=171",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Use verbal and writing skills to effectively and professionally communicate with co-workers, supervisors and",
+    "clients.",
+    "2. Accurately describe and analyze the historical and contemporary role of behavioral health-related occupations",
+    "in their communities and society at large.",
+    "3. Perform essential, entry-level behavioral health paraprofessional tasks in a competent and ethical manner, with",
+    "an understanding of and sensitivity to the diverse populations which they will serve.",
+    "4. Describe and analyze the principles and key concepts underlying behavioral health-related occupations."
+   ],
+   "outcomes": [
+    "Use verbal and writing skills to effectively and professionally communicate with co-workers, supervisors and clients.",
+    "Accurately describe and analyze the historical and contemporary role of behavioral health-related occupations in their communities and society at large.",
+    "Perform essential, entry-level behavioral health paraprofessional tasks in a competent and ethical manner, with an understanding of and sensitivity to the diverse populations which they will serve.",
+    "Describe and analyze the principles and key concepts underlying behavioral health-related occupations."
+   ],
+   "named": [
+    "HUMAN SERVICE WORKER CERTIFICATE OF ACHIEVEMENT"
+   ]
+  },
+  {
+   "key": "p.177 LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN EDUCATION – ASSOCIATE OF ARTS",
+   "title": "LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN EDUCATION",
+   "award": "ASSOCIATE OF ARTS",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=177",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Apply the basic principles and theories of communication.",
+    "2. Explain human development theories and approaches.",
+    "3. Recognize biological processes and concepts.",
+    "4. Describe the important events and their impacts in the early history of the United States."
+   ],
+   "outcomes": [
+    "Apply the basic principles and theories of communication.",
+    "Explain human development theories and approaches.",
+    "Recognize biological processes and concepts.",
+    "Describe the important events and their impacts in the early history of the United States."
+   ],
+   "named": [
+    "LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN EDUCATION",
+    "ASSOCIATE OF ARTS"
+   ]
+  },
+  {
+   "key": "p.181 LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN SOCIAL SCIENCE – ASSOCIATE OF ARTS",
+   "title": "LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN SOCIAL SCIENCE",
+   "award": "ASSOCIATE OF ARTS",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=181",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Distinguish different approaches to understanding and researching human behavior and social interactions,",
+    "including both qualitative and quantitative methodologies.",
+    "2. Demonstrate effective use of Internet resources, electronic databases and other digital and traditional sources of",
+    "social scientific information.",
+    "3. Describe and analyze the impact of major societal institutions that influence and are influenced by individual",
+    "and group behavior; these may include governmental, religious, educational and economic structures.",
+    "4. Evaluate competing interpretations of historic or contemporary political issues or social problems."
+   ],
+   "outcomes": [
+    "Distinguish different approaches to understanding and researching human behavior and social interactions, including both qualitative and quantitative methodologies.",
+    "Demonstrate effective use of Internet resources, electronic databases and other digital and traditional sources of social scientific information.",
+    "Describe and analyze the impact of major societal institutions that influence and are influenced by individual and group behavior; these may include governmental, religious, educational and economic structures.",
+    "Evaluate competing interpretations of historic or contemporary political issues or social problems."
+   ],
+   "named": [
+    "LIBERAL ARTS AND SCIENCES WITH AN EMPHASIS IN SOCIAL",
+    "SCIENCE ASSOCIATE OF ARTS"
+   ]
+  },
+  {
+   "key": "p.188 MUSIC – ASSOCIATE OF ARTS",
+   "title": "MUSIC",
+   "award": "ASSOCIATE OF ARTS",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=188",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Demonstrate an understanding of the fundamental melodic, harmonic, and rhythmic structure of music",
+    "through Music Theory.",
+    "2. Demonstrate fluency with the language of music in written and aural form through Musicianship.",
+    "3. Perform on their instrument (or voice) at college sophomore level.",
+    "4. Perform effectively in a musical ensemble through their major performing ensemble.",
+    "5. Utilize the piano keyboard to demonstrate and apply musical concepts through Piano Proficiency.",
+    "6. Demonstrate a broad-based understanding of the historical and aesthetic development of music through Music",
+    "History."
+   ],
+   "outcomes": [
+    "Demonstrate an understanding of the fundamental melodic, harmonic, and rhythmic structure of music through Music Theory.",
+    "Demonstrate fluency with the language of music in written and aural form through Musicianship.",
+    "Perform on their instrument (or voice) at college sophomore level.",
+    "Perform effectively in a musical ensemble through their major performing ensemble.",
+    "Utilize the piano keyboard to demonstrate and apply musical concepts through Piano Proficiency.",
+    "Demonstrate a broad-based understanding of the historical and aesthetic development of music through Music History."
+   ],
+   "named": [
+    "MUSIC ASSOCIATE OF ARTS",
+    "The Music major provides students with the opportunity to earn an Associate in Arts in Music. The degree in Music",
+    "with Vocal or Instrumental option meets the typical lower division major requirements for a bachelor’s degree in"
+   ]
+  },
+  {
+   "key": "p.190 RECORDING ARTS AND TECHNOLOGY – ASSOCIATE OF ARTS",
+   "title": "RECORDING ARTS AND TECHNOLOGY",
+   "award": "ASSOCIATE OF ARTS",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=190",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Compose and analyze music based in tonal harmony.",
+    "2. Apply knowledge of music notation and piano performance technique to create performances of musical",
+    "works.",
+    "3. Define and interpret the fundamentals of digital audio production.",
+    "4. Evaluate and apply various techniques utilizing recording equipment and hardware in order to create a",
+    "best-usage practice with the end result being a professional quality product."
+   ],
+   "outcomes": [
+    "Compose and analyze music based in tonal harmony.",
+    "Apply knowledge of music notation and piano performance technique to create performances of musical works.",
+    "Define and interpret the fundamentals of digital audio production.",
+    "Evaluate and apply various techniques utilizing recording equipment and hardware in order to create a best-usage practice with the end result being a professional quality product."
+   ],
+   "named": [
+    "RECORDING ARTS AND TECHNOLOGY ASSOCIATE OF ARTS"
+   ]
+  },
+  {
+   "key": "p.196 LVN-TO-RN CAREER LADDER – ASSOCIATE OF SCIENCE",
+   "title": "LVN-TO-RN CAREER LADDER",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=196",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Integrate evidence-based practice, clinical reasoning, and the nursing process to deliver safe, patient-centered",
+    "care across diverse healthcare settings.",
+    "2. Collaborate with patients, families, and interprofessional team members to achieve optimal health outcomes",
+    "through effective communication and teamwork.",
+    "3. Exhibit professional accountability by adhering to ethical, legal, and regulatory standards and the ANA Code of",
+    "Ethics in all areas of nursing practice.",
+    "4. Employ leadership and management principles to delegate, prioritize, and coordinate safe, high-quality care",
+    "within complex healthcare systems.",
+    "5. Utilize information and technology to communicate effectively, manage data, and support sound clinical",
+    "decision-making that enhances patient outcomes.",
+    "6. Promote health and wellness by providing culturally competent education, health promotion, and patient",
+    "advocacy across the lifespan.",
+    "7. Engage in lifelong learning and quality improvement to maintain clinical competence and advance professional",
+    "nursing practice."
+   ],
+   "outcomes": [
+    "Integrate evidence-based practice, clinical reasoning, and the nursing process to deliver safe, patient-centered care across diverse healthcare settings.",
+    "Collaborate with patients, families, and interprofessional team members to achieve optimal health outcomes through effective communication and teamwork.",
+    "Exhibit professional accountability by adhering to ethical, legal, and regulatory standards and the ANA Code of Ethics in all areas of nursing practice.",
+    "Employ leadership and management principles to delegate, prioritize, and coordinate safe, high-quality care within complex healthcare systems.",
+    "Utilize information and technology to communicate effectively, manage data, and support sound clinical decision-making that enhances patient outcomes.",
+    "Promote health and wellness by providing culturally competent education, health promotion, and patient advocacy across the lifespan.",
+    "Engage in lifelong learning and quality improvement to maintain clinical competence and advance professional nursing practice."
+   ],
+   "named": [
+    "LVN-TO-RN CAREER LADDER ASSOCIATE OF SCIENCE"
+   ]
+  },
+  {
+   "key": "p.204 PSYCHOLOGY FOR TRANSFER – ASSOCIATE IN ARTS",
+   "title": "PSYCHOLOGY FOR TRANSFER",
+   "award": "ASSOCIATE IN ARTS",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=204",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Analyze the strengths and weaknesses of the fundamental theories of theoretical human behavior (e.g.,",
+    "psychoanalytic, behavioral, cognitive, and humanistic).",
+    "2. Justify that Psychology is a science, apply scientific principles to evaluate and analyze human behavior.",
+    "3. Compare individual characteristics with theories of development and behavior, based on personal",
+    "experiences, cultural influences and gender identification.",
+    "4. Compare and contrast the environmental and biological factors that influence mental health and wellness.",
+    "5. Determine and implement psychological principles to enhance mental health and wellness, personal",
+    "growth, communication and social interactions."
+   ],
+   "outcomes": [
+    "Analyze the strengths and weaknesses of the fundamental theories of theoretical human behavior (e.g., psychoanalytic, behavioral, cognitive, and humanistic).",
+    "Justify that Psychology is a science, apply scientific principles to evaluate and analyze human behavior.",
+    "Compare individual characteristics with theories of development and behavior, based on personal experiences, cultural influences and gender identification.",
+    "Compare and contrast the environmental and biological factors that influence mental health and wellness.",
+    "Determine and implement psychological principles to enhance mental health and wellness, personal growth, communication and social interactions."
+   ],
+   "named": [
+    "ASSOCIATE IN ARTS IN PSYCHOLOGY FOR TRANSFER"
+   ]
+  },
+  {
+   "key": "p.207 REAL ESTATE – ASSOCIATE OF SCIENCE",
+   "title": "REAL ESTATE",
+   "award": "ASSOCIATE OF SCIENCE",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=207",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Use in-depth knowledge of California Real Estate principles and laws to successfully complete licensure",
+    "requirements for licensee and broker.",
+    "2. Satisfy Department of Real Estate's and Office of Real Estate Appraisers' educational requirements for state",
+    "licensing.",
+    "3. Identify and apply California real estate laws to a variety of real property transactions, including sales,",
+    "inspections, mortgage loan originations and mortgage processing.",
+    "4. Demonstrate the ability to communicate effectively and ethically with the principals involved in a real",
+    "property transaction.",
+    "5. Describe the necessary skills required for marketing and negotiating real estate transactions."
+   ],
+   "outcomes": [
+    "Use in-depth knowledge of California Real Estate principles and laws to successfully complete licensure requirements for licensee and broker.",
+    "Satisfy Department of Real Estate's and Office of Real Estate Appraisers' educational requirements for state licensing.",
+    "Identify and apply California real estate laws to a variety of real property transactions, including sales, inspections, mortgage loan originations and mortgage processing.",
+    "Demonstrate the ability to communicate effectively and ethically with the principals involved in a real property transaction.",
+    "Describe the necessary skills required for marketing and negotiating real estate transactions."
+   ],
+   "named": [
+    "REAL ESTATE ASSOCIATE OF SCIENCE"
+   ]
+  },
+  {
+   "key": "p.214 SPANISH FOR TRANSFER – ASSOCIATE IN ARTS",
+   "title": "SPANISH FOR TRANSFER",
+   "award": "ASSOCIATE IN ARTS",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=214",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Discuss appropriately on the cultural diversity of Spanish speakers in Latin America and Spain, and Latinos",
+    "in the US.",
+    "2. Identify and compare various aspects of the Spanish-speaking world, including cultural norms, linguistic",
+    "varieties, values, histories, customs, and events, across different Spanish-speaking regions.",
+    "3. Identify phrases, idiomatic expressions, and ideas, and interpret complex arguments in oral speech in a",
+    "variety of situations and contexts.",
+    "4. Express ideas orally in Spanish in a wide range of concrete and abstract topics in both spontaneous",
+    "conversation and formal presentations using accurate grammar, appropriate vocabulary, and",
+    "comprehensible pronunciation.",
+    "5. Interpret and discuss written texts and distinguish their basic elements in a variety of formats, including",
+    "personal and professional correspondence, news reports, non-fiction articles, and short literary works.",
+    "6. Organize, compose, and edit clear, detailed texts in a variety of formats and on a wide range of subjects",
+    "using accurate Spanish structures and appropriate vocabulary."
+   ],
+   "outcomes": [
+    "Discuss appropriately on the cultural diversity of Spanish speakers in Latin America and Spain, and Latinos in the US.",
+    "Identify and compare various aspects of the Spanish-speaking world, including cultural norms, linguistic varieties, values, histories, customs, and events, across different Spanish-speaking regions.",
+    "Identify phrases, idiomatic expressions, and ideas, and interpret complex arguments in oral speech in a variety of situations and contexts.",
+    "Express ideas orally in Spanish in a wide range of concrete and abstract topics in both spontaneous conversation and formal presentations using accurate grammar, appropriate vocabulary, and comprehensible pronunciation.",
+    "Interpret and discuss written texts and distinguish their basic elements in a variety of formats, including personal and professional correspondence, news reports, non-fiction articles, and short literary works.",
+    "Organize, compose, and edit clear, detailed texts in a variety of formats and on a wide range of subjects using accurate Spanish structures and appropriate vocabulary."
+   ],
+   "named": [
+    "ASSOCIATE IN ARTS IN SPANISH FOR TRANSFER"
+   ]
+  },
+  {
+   "key": "p.221 THEATRE ARTS FOR TRANSFER – ASSOCIATE IN ARTS",
+   "title": "THEATRE ARTS FOR TRANSFER",
+   "award": "ASSOCIATE IN ARTS",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.mendocino.edu/sites/default/files/2026-09/Mendocino%20College%202026-27%20Catalog.web_.pdf#page=221",
+   "heading": "Program Level Student Learning Outcomes:",
+   "lines": [
+    "Program Level Student Learning Outcomes:",
+    "1. Express ideas and feelings creatively through the creation of theatre performances.",
+    "2. Understand the history of theatre within the context of various cultural traditions.",
+    "3. Critically analyze works of theatre.",
+    "4. Demonstrate competence in fundamental acting performance skills.",
+    "5. Demonstrate a high level of self-discipline and personal responsibility.",
+    "6. Function cooperatively as members of a performance ensemble, whether as a performer, technician,",
+    "designer, or director.",
+    "7. Identify the roles and responsibilities of the various artists involved in creating performances."
+   ],
+   "outcomes": [
+    "Express ideas and feelings creatively through the creation of theatre performances.",
+    "Understand the history of theatre within the context of various cultural traditions.",
+    "Critically analyze works of theatre.",
+    "Demonstrate competence in fundamental acting performance skills.",
+    "Demonstrate a high level of self-discipline and personal responsibility.",
+    "Function cooperatively as members of a performance ensemble, whether as a performer, technician, designer, or director.",
+    "Identify the roles and responsibilities of the various artists involved in creating performances."
+   ],
+   "named": [
+    "ASSOCIATE IN ARTS IN THEATRE ARTS FOR TRANSFER"
+   ]
+  }
+ ]
+}

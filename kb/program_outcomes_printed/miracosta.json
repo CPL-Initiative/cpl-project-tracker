@@ -1,0 +1,147 @@
+{
+ "_readme": "The learning outcomes MiraCosta College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "MiraCosta College",
+ "slug": "miracosta",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52685684387",
+  "52688041637"
+ ],
+ "places": "kb/program_outcomes_places/miracosta.json",
+ "counts": {
+  "programs": 6,
+  "with_outcomes": 6,
+  "with_control_number": 0,
+  "outcomes": 6
+ },
+ "programs": [
+  {
+   "key": "Affordable Housing Management – Certificate of Completion",
+   "title": "Affordable Housing Management",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "Program Student Learning Outcome",
+   "lines": [
+    "Program Student Learning Outcome",
+    "Upon completion of this program, students will be prepared to enter the workforce as a property manager in affordable housing."
+   ],
+   "outcomes": [
+    "Upon completion of this program, students will be prepared to enter the workforce as a property manager in affordable housing."
+   ],
+   "named": [
+    "Certificate of Completion",
+    "Affordable Housing Management"
+   ],
+   "page_sha256": "b7addeab442ee0ee886d43d1d4b2a21ce611e6bb9da8c7613598b47034201187"
+  },
+  {
+   "key": "Computer Applications - Microsoft Excel – Certificate of Completion",
+   "title": "Computer Applications - Microsoft Excel",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "Program Student Learning Outcome",
+   "lines": [
+    "Program Student Learning Outcome",
+    "Upon completion of this program, students will demonstrate intermediate use of Microsoft Excel including Excel shortcuts, creating and formatting spreadsheets, using formulas and functions to calculate data, selecting appropriate chart types to convey data, and managing large and multifaceted workbooks utilizing filters, what-if scenarios and sorting."
+   ],
+   "outcomes": [
+    "Upon completion of this program, students will demonstrate intermediate use of Microsoft Excel including Excel shortcuts, creating and formatting spreadsheets, using formulas and functions to calculate data, selecting appropriate chart types to convey data, and managing large and multifaceted workbooks utilizing filters, what-if scenarios and sorting."
+   ],
+   "named": [
+    "Certificate of Completion",
+    "Computer Applications - Microsoft Excel"
+   ],
+   "page_sha256": "b7addeab442ee0ee886d43d1d4b2a21ce611e6bb9da8c7613598b47034201187"
+  },
+  {
+   "key": "Employment Success Skills – Certificate of Completion",
+   "title": "Employment Success Skills",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "Program Student Learning Outcome",
+   "lines": [
+    "Program Student Learning Outcome",
+    "Upon completion of this program, students will be able to demonstrate knowledge of effective workplace communication techniques."
+   ],
+   "outcomes": [
+    "Upon completion of this program, students will be able to demonstrate knowledge of effective workplace communication techniques."
+   ],
+   "named": [
+    "Certificate of Completion",
+    "Employment Success Skills"
+   ],
+   "page_sha256": "b7addeab442ee0ee886d43d1d4b2a21ce611e6bb9da8c7613598b47034201187"
+  },
+  {
+   "key": "Google Apps – Certificate of Completion",
+   "title": "Google Apps",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "Program Student Learning Outcome",
+   "lines": [
+    "Program Student Learning Outcome",
+    "Upon completion of this program, students will be able to demonstrate intermediate use of Google Apps for academic and workplace tasks."
+   ],
+   "outcomes": [
+    "Upon completion of this program, students will be able to demonstrate intermediate use of Google Apps for academic and workplace tasks."
+   ],
+   "named": [
+    "Certificate of Completion",
+    "Google Apps"
+   ],
+   "page_sha256": "b7addeab442ee0ee886d43d1d4b2a21ce611e6bb9da8c7613598b47034201187"
+  },
+  {
+   "key": "Liberal Arts: Business and Technology – Associate in Arts Degree",
+   "title": "Liberal Arts: Business and Technology",
+   "award": "Associate in Arts Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.miracosta.edu/disciplines/addendumbusinesstechnology/",
+   "heading": "Program Student Learning Outcome",
+   "lines": [
+    "Program Student Learning Outcome",
+    "Upon completion of this program, the student will be able to develop communication, critical thinking, and intellectual skills that effectively prepare them for lifelong learning and advanced study in a wide range of majors at the university level."
+   ],
+   "outcomes": [
+    "Upon completion of this program, the student will be able to develop communication, critical thinking, and intellectual skills that effectively prepare them for lifelong learning and advanced study in a wide range of majors at the university level."
+   ],
+   "named": [
+    "Associate in Arts Degree",
+    "Liberal Arts: Business and Technology"
+   ],
+   "page_sha256": "d66e112a589e0937a2db136e2f64e959b781952aa82d2c4f78aa2823175d5de8"
+  },
+  {
+   "key": "Office Clerk – Certificate of Completion",
+   "title": "Office Clerk",
+   "award": "Certificate of Completion",
+   "control_number": null,
+   "department": null,
+   "address": "https://catalog.miracosta.edu/continuingeducation/shorttermvoc/",
+   "heading": "Program Student Learning Outcome",
+   "lines": [
+    "Program Student Learning Outcome",
+    "Upon completion of this program, students will be able to demonstrate the skills needed to enter the workforce as entry-level office clerks."
+   ],
+   "outcomes": [
+    "Upon completion of this program, students will be able to demonstrate the skills needed to enter the workforce as entry-level office clerks."
+   ],
+   "named": [
+    "Certificate of Completion",
+    "Office Clerk"
+   ],
+   "page_sha256": "b7addeab442ee0ee886d43d1d4b2a21ce611e6bb9da8c7613598b47034201187"
+  }
+ ]
+}

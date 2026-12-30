@@ -1,0 +1,133 @@
+{
+ "_readme": "The learning outcomes Copper Mountain College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Copper Mountain College",
+ "slug": "copper_mountain",
+ "road": "catalog_pdf",
+ "source": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52672750487"
+ ],
+ "places": "kb/program_outcomes_places/copper_mountain.json",
+ "text_sha256": "91c696e9f73bbb9b6757995d99835456ba1afc4509205b695befaed8e069f191",
+ "counts": {
+  "programs": 3,
+  "with_outcomes": 3,
+  "with_control_number": 0,
+  "outcomes": 12
+ },
+ "programs": [
+  {
+   "key": "p.109 LIBERAL ARTS: Mathematics & Science – Associate in Arts",
+   "title": "LIBERAL ARTS: Mathematics & Science",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=109",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon successful completion of this program students will be able to:",
+    "1. Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple",
+    "areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with",
+    "vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and",
+    "Personal Development)",
+    "2. Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes",
+    "to diverse audiences. (ILOs: Communication and Information Competency)"
+   ],
+   "outcomes": [
+    "Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and Personal Development)",
+    "Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes to diverse audiences. (ILOs: Communication and Information Competency)"
+   ],
+   "named": [
+    "The Associate in Arts degree in Liberal Arts is designed for students who wish to have a broad knowledge of liberal arts and sciences.",
+    "Associate in Arts in",
+    "LIBERAL ARTS:",
+    "Mathematics & Science"
+   ]
+  },
+  {
+   "key": "p.109 LIBERAL ARTS: Social & Behavioral Sciences – Associate in Arts",
+   "title": "LIBERAL ARTS: Social & Behavioral Sciences",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=109",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon successful completion of this program students will be able to:",
+    "1. Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple",
+    "areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with",
+    "vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and",
+    "Personal Development)",
+    "2. Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes",
+    "to diverse audiences. (ILOs: Communication and Information Competency)"
+   ],
+   "outcomes": [
+    "Demonstrate a familiarity with and an understanding of the principles, theories, and paradigms of thought related to multiple areas of study including Math, Sciences, Arts, Humanities, Social and Behavioral Sciences through appropriate competency with vocabulary, methods of investigation, critical analysis, and decision making. (ILOs: Communication, Critical Thinking, Ethics and Personal Development)",
+    "Utilize effective skills and techniques to gather, process, and express diverse types of content and meaning for varied purposes to diverse audiences. (ILOs: Communication and Information Competency)"
+   ],
+   "named": [
+    "The Associate in Arts degree in Liberal Arts is designed for students who wish to have a broad knowledge of liberal arts and sciences.",
+    "Associate in Arts in",
+    "LIBERAL ARTS:",
+    "Social & Behavioral Sciences"
+   ]
+  },
+  {
+   "key": "p.99 FIRE TECHNOLOGY – Associate in Science",
+   "title": "FIRE TECHNOLOGY",
+   "award": "Associate in Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf#page=99",
+   "heading": "Program Learning Outcomes",
+   "lines": [
+    "Program Learning Outcomes",
+    "Upon successful completion of this program students will be able to:",
+    "1. Upon completion of the Fire Technology Program, the student will identify minimum qualifications and entry-level skills for fire",
+    "fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical",
+    "agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process. Students will",
+    "identify fire service history, culture and diversity. (ILOs: Personal Development)",
+    "2. Upon completion of the Fire Technology Program, the student will demonstrate the ability to analyze, appraise and evaluate",
+    "fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up,",
+    "report on conditions, Incident Command System; RECEO; 10 Standard Firefighting Orders; 18 Situations that Shout “Watch Out”;",
+    "and common factors associated with injuries and line of duty deaths. (ILOs: Communication, Critical Thinking, and Personal",
+    "Development)",
+    "3. Upon completion of the Fire Technology Program, the student will be able to identify and comprehend laws, regulations, codes",
+    "and standards that influence fire department operations, and identify regulatory and advisory organizations that create and",
+    "mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety. (ILOs:",
+    "Information Competency)",
+    "4. Upon completion of the Fire Technology Program the student will be able to analyze the causes of fire, determine extinguishing",
+    "agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer. (ILOs:",
+    "Critical Thinking)",
+    "5. Upon completion of the Fire Technology Program, the student will be able to calculate flow requirements for fire apparatus,",
+    "diagram a pump and plumbing schematic for fire apparatus, and apply mathematic formulae to hydraulics problems. (ILOs:",
+    "Critical Thinking)",
+    "6. Upon completion of the Fire Technology Program, the student will identify and describe the apparatus used in the fire service,",
+    "and the equipment and maintenance of fire apparatus and equipment. (ILOs: Personal Development)",
+    "7. Upon completion of the fire technology program, the student will identify and describe common types of building construction",
+    "and conditions associated with structural collapse and firefighter safety. (ILOs: Critical Thinking)",
+    "8. Upon completion of the Fire Technology Program the student will differentiate between fire detection and fire suppression",
+    "systems. Student will design and diagram a wet and dry fire protection system, and identify alarm system components and",
+    "their operations. (ILOs: Critical Thinking)"
+   ],
+   "outcomes": [
+    "Upon completion of the Fire Technology Program, the student will identify minimum qualifications and entry-level skills for fire fighter hiring. The student will be able to describe the following elements: application process; written exam process; physical agility exam, oral interview, chief’s interview; background investigation; and fire fighter probationary process. Students will identify fire service history, culture and diversity. (ILOs: Personal Development)",
+    "Upon completion of the Fire Technology Program, the student will demonstrate the ability to analyze, appraise and evaluate fire and emergency incidents and identify components of emergency management and fire fighter safety including: Size-up, report on conditions, Incident Command System; RECEO; 10 Standard Firefighting Orders; 18 Situations that Shout “Watch Out”; and common factors associated with injuries and line of duty deaths. (ILOs: Communication, Critical Thinking, and Personal Development)",
+    "Upon completion of the Fire Technology Program, the student will be able to identify and comprehend laws, regulations, codes and standards that influence fire department operations, and identify regulatory and advisory organizations that create and mandate them, especially in the areas of fire prevention, building codes and ordinances, and firefighter health and safety. (ILOs: Information Competency)",
+    "Upon completion of the Fire Technology Program the student will be able to analyze the causes of fire, determine extinguishing agents and methods, differentiate the stages of the fire and fire development, and compare methods of heat transfer. (ILOs: Critical Thinking)",
+    "Upon completion of the Fire Technology Program, the student will be able to calculate flow requirements for fire apparatus, diagram a pump and plumbing schematic for fire apparatus, and apply mathematic formulae to hydraulics problems. (ILOs: Critical Thinking)",
+    "Upon completion of the Fire Technology Program, the student will identify and describe the apparatus used in the fire service, and the equipment and maintenance of fire apparatus and equipment. (ILOs: Personal Development)",
+    "Upon completion of the fire technology program, the student will identify and describe common types of building construction and conditions associated with structural collapse and firefighter safety. (ILOs: Critical Thinking)",
+    "Upon completion of the Fire Technology Program the student will differentiate between fire detection and fire suppression systems. Student will design and diagram a wet and dry fire protection system, and identify alarm system components and their operations. (ILOs: Critical Thinking)"
+   ],
+   "named": [
+    "Associate in Science in",
+    "FIRE TECHNOLOGY",
+    "with emphasis on employment preparation"
+   ]
+  }
+ ]
+}

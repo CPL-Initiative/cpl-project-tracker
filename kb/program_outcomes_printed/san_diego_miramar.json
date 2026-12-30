@@ -1,0 +1,76 @@
+{
+ "_readme": "The learning outcomes San Diego Miramar College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "San Diego Miramar College",
+ "slug": "san_diego_miramar",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52696876345"
+ ],
+ "places": "kb/program_outcomes_places/san_diego_miramar.json",
+ "counts": {
+  "programs": 2,
+  "with_outcomes": 2,
+  "with_control_number": 0,
+  "outcomes": 10
+ },
+ "programs": [
+  {
+   "key": "Aviation General Studies – Associate of Science Degree",
+   "title": "Aviation General Studies",
+   "award": "Associate of Science Degree",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19988",
+   "heading": "Learning Outcome(s): Students who complete the Aviation General Studies Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the Aviation General Studies Program will be able to:",
+    "Possess the knowledge and skills necessary to research, inspect, repair, and maintain airframes in accordance with regulations, policies, and procedures set forth by the Federal Aviation Administration and the aeronautical manufacturers and maintenance organizations of the aviation industry."
+   ],
+   "outcomes": [
+    "Possess the knowledge and skills necessary to research, inspect, repair, and maintain airframes in accordance with regulations, policies, and procedures set forth by the Federal Aviation Administration and the aeronautical manufacturers and maintenance organizations of the aviation industry."
+   ],
+   "named": [
+    "Aviation General Studies - Associate of Science Degree: Miramar"
+   ],
+   "page_sha256": "b602922bb702519c400f3c214858143c88852c68992361dd346ad2f14e04fdc6"
+  },
+  {
+   "key": "Public Safety Management – Bachelor of Science",
+   "title": "Public Safety Management",
+   "award": "Bachelor of Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/21070",
+   "heading": "Learning Outcome(s): Students who complete the Public Safety Management Program will be able to:",
+   "lines": [
+    "Learning Outcome(s): Students who complete the Public Safety Management Program will be able to:",
+    "Identify the roles and recognize the interactions of various emergency management and public safety providers within the context of the communities they serve.",
+    "Analyze and categorize the historical, economic, psychological, ethical, legal, social, and political forces that influence human behavior and their effects on society.",
+    "Integrate emergency management principles, regulations, budgeting, and research into managing disasters throughout all phases of the emergency life cycle.",
+    "Create plans for all-risk emergency preparedness utilizing data analysis based on local, tribal, state, territorial and federal government initiatives that reflect effective risk assessment strategies and consider socio-cultural, economic, international relations and political influences.",
+    "Integrate equity into all facets of disaster policy, programs, and practice with the goal of increasing cultural competence and mitigating the harmful impacts of bias on underserved groups in local communities.",
+    "Assess opportunities to strengthen resilience in communities that have been impacted by emergencies through understanding of whole community approach to risk reduction.",
+    "Design effective leadership, management, and communication strategies to meet the needs of stakeholders throughout a variety of emergency management phases.",
+    "Assess the impact of critical thinking skills, written and oral communication skills, and technological competencies on the public safety realm in conjunction with the student’s career and personal philosophy.",
+    "Develop a personal and professional philosophy that reflects an ethical obligation to social justice and contributes to self-growth, respect for others, and professional commitment to disaster and emergency management, community crisis and public safety needs in the 21st century."
+   ],
+   "outcomes": [
+    "Identify the roles and recognize the interactions of various emergency management and public safety providers within the context of the communities they serve.",
+    "Analyze and categorize the historical, economic, psychological, ethical, legal, social, and political forces that influence human behavior and their effects on society.",
+    "Integrate emergency management principles, regulations, budgeting, and research into managing disasters throughout all phases of the emergency life cycle.",
+    "Create plans for all-risk emergency preparedness utilizing data analysis based on local, tribal, state, territorial and federal government initiatives that reflect effective risk assessment strategies and consider socio-cultural, economic, international relations and political influences.",
+    "Integrate equity into all facets of disaster policy, programs, and practice with the goal of increasing cultural competence and mitigating the harmful impacts of bias on underserved groups in local communities.",
+    "Assess opportunities to strengthen resilience in communities that have been impacted by emergencies through understanding of whole community approach to risk reduction.",
+    "Design effective leadership, management, and communication strategies to meet the needs of stakeholders throughout a variety of emergency management phases.",
+    "Assess the impact of critical thinking skills, written and oral communication skills, and technological competencies on the public safety realm in conjunction with the student’s career and personal philosophy.",
+    "Develop a personal and professional philosophy that reflects an ethical obligation to social justice and contributes to self-growth, respect for others, and professional commitment to disaster and emergency management, community crisis and public safety needs in the 21st century."
+   ],
+   "named": [
+    "Public Safety Management - Bachelor of Science: Miramar"
+   ],
+   "page_sha256": "4957e3e7e9f07d0696a035ac20c5ef05217f00e8e1c47bc2096609f666284315"
+  }
+ ]
+}

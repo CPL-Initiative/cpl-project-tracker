@@ -1,0 +1,692 @@
+{
+ "_readme": "The learning outcomes Los Angeles Pierce College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Los Angeles Pierce College",
+ "slug": "los_angeles_pierce",
+ "road": "catalog_pdf",
+ "source": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf",
+ "read_date": "2026-12-29",
+ "read_runs": [
+  "52608072813"
+ ],
+ "places": "kb/program_outcomes_places/los_angeles_pierce.json",
+ "text_sha256": "088f1b05b138913598012b4714bfb96641e971e70a5de2b8712bfd27bed245e5",
+ "counts": {
+  "programs": 18,
+  "with_outcomes": 18,
+  "with_control_number": 18,
+  "outcomes": 84
+ },
+ "programs": [
+  {
+   "key": "p.100 ADMINISTRATIVE PROFESSIONAL – Associate of Arts Degree",
+   "title": "ADMINISTRATIVE PROFESSIONAL",
+   "award": "Associate of Arts Degree",
+   "control_number": "02820",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=100",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Develop methods for retaining information about computer",
+    "software applications so that the information may be applied in",
+    "practical situations and in solving challenging problems.",
+    "• Apply a range of business concepts to the management of office",
+    "operations, including employee supervision, administrative sup-",
+    "port, financial statements, and customer service.",
+    "• Demonstrate competence in the use of state-of-the-art busi-",
+    "ness-related software to create documents, spreadsheets, presenta-",
+    "tions, databases, and financial records.",
+    "• Demonstrate efficiently the use of the Internet to complete the",
+    "following business-related activities: communication, research,",
+    "and e-commerce.",
+    "• Develop a proficiency level in the operation of the computer and",
+    "other office technologies that will ensure a smooth transition into",
+    "learning new applications and devices.",
+    "• Compose and create business documents—such as letters, memos,",
+    "e-mail messages, reports, graphs and charts—using correct gram-",
+    "mar, spelling, punctuation, language style, and formats."
+   ],
+   "outcomes": [
+    "Develop methods for retaining information about computer software applications so that the information may be applied in practical situations and in solving challenging problems.",
+    "Apply a range of business concepts to the management of office operations, including employee supervision, administrative support, financial statements, and customer service.",
+    "Demonstrate competence in the use of state-of-the-art business-related software to create documents, spreadsheets, presentations, databases, and financial records.",
+    "Demonstrate efficiently the use of the Internet to complete the following business-related activities: communication, research, and e-commerce.",
+    "Develop a proficiency level in the operation of the computer and other office technologies that will ensure a smooth transition into learning new applications and devices.",
+    "Compose and create business documents—such as letters, memos, e-mail messages, reports, graphs and charts—using correct grammar, spelling, punctuation, language style, and formats."
+   ],
+   "named": [
+    "ADMINISTRATIVE PROFESSIONAL",
+    "Associate of Arts Degree",
+    "(STATE CODE 02820)"
+   ]
+  },
+  {
+   "key": "p.101 BUSINESS INFORMATION WORKER – Certificate of Achievement",
+   "title": "BUSINESS INFORMATION WORKER",
+   "award": "Certificate of Achievement",
+   "control_number": "36137",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=101",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Basic oral and written communications.",
+    "• Basic computer application skills, including beginning Excel,",
+    "Word, and Outlook.",
+    "• The fundamentals of computer systems.",
+    "• Critical thinking and problem-solving skills.",
+    "• Workplace skills to succeed in the business environment."
+   ],
+   "outcomes": [
+    "Basic oral and written communications.",
+    "Basic computer application skills, including beginning Excel, Word, and Outlook.",
+    "The fundamentals of computer systems.",
+    "Critical thinking and problem-solving skills.",
+    "Workplace skills to succeed in the business environment."
+   ],
+   "named": [
+    "BUSINESS INFORMATION WORKER",
+    "Certificate of Achievement",
+    "(STATE CODE 36137)"
+   ]
+  },
+  {
+   "key": "p.104 DESKTOP PUBLISHING – Certificate of Achievement",
+   "title": "DESKTOP PUBLISHING",
+   "award": "Certificate of Achievement",
+   "control_number": "19006",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=104",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Demonstrate proficiency in the use of graphic design and desktop",
+    "publishing principles.",
+    "• Demonstrate competence in the use of state-of-the-art graphic",
+    "design software to create professional-looking business",
+    "documents.",
+    "• Develop methods for retaining information about computer",
+    "software applications so that the information may be applied in",
+    "practical situations and in solving challenging problems."
+   ],
+   "outcomes": [
+    "Demonstrate proficiency in the use of graphic design and desktop publishing principles.",
+    "Demonstrate competence in the use of state-of-the-art graphic design software to create professional-looking business documents.",
+    "Develop methods for retaining information about computer software applications so that the information may be applied in practical situations and in solving challenging problems."
+   ],
+   "named": [
+    "DESKTOP PUBLISHING",
+    "Certificate of Achievement",
+    "(STATE CODE 19006)"
+   ]
+  },
+  {
+   "key": "p.115 WEB DEVELOPMENT, PROGRAMMING AND SCRIPTING – Certificate of Achievement",
+   "title": "WEB DEVELOPMENT, PROGRAMMING AND SCRIPTING",
+   "award": "Certificate of Achievement",
+   "control_number": "15085",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=115",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Develop a static website containing images, text, tables, forms",
+    "and other related web page elements where all linked pages have a",
+    "common design and appearance.",
+    "• Create and manipulate web-optimized digital images and interac-",
+    "tive/animated content for inclusion in web environments.",
+    "• Use a variety of web development tools to create dynamic,",
+    "data-driven, interactive web pages that include server-side and",
+    "client-side behaviors.",
+    "• Integrate web and database systems to accept, store, analyze, and",
+    "retrieve data to populate dynamic web content."
+   ],
+   "outcomes": [
+    "Develop a static website containing images, text, tables, forms and other related web page elements where all linked pages have a common design and appearance.",
+    "Create and manipulate web-optimized digital images and interactive/animated content for inclusion in web environments.",
+    "Use a variety of web development tools to create dynamic, data-driven, interactive web pages that include server-side and client-side behaviors.",
+    "Integrate web and database systems to accept, store, analyze, and retrieve data to populate dynamic web content."
+   ],
+   "named": [
+    "WEB DEVELOPMENT, PROGRAMMING",
+    "AND SCRIPTING",
+    "Certificate of Achievement",
+    "(STATE CODE 15085)"
+   ]
+  },
+  {
+   "key": "p.127 BIOMANUFACTURING TECHNICIAN – Certificate of Achievement",
+   "title": "BIOMANUFACTURING TECHNICIAN",
+   "award": "Certificate of Achievement",
+   "control_number": "45552",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=127",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Apply cGMP, safety, and ethical practices to carry out biomanu-",
+    "facturing operations with accurate documentation and regulatory",
+    "compliance.",
+    "• Perform upstream and downstream bioprocess operations (cell",
+    "culture, bioreactors, purification, and QC assays) using indus-",
+    "try-standard instrumentation and techniques.",
+    "• Collaborate effectively in a regulated work environment, demon-",
+    "strating professionalism, problem-solving, and awareness of",
+    "industry expectations."
+   ],
+   "outcomes": [
+    "Apply cGMP, safety, and ethical practices to carry out biomanufacturing operations with accurate documentation and regulatory compliance.",
+    "Perform upstream and downstream bioprocess operations (cell culture, bioreactors, purification, and QC assays) using industry-standard instrumentation and techniques.",
+    "Collaborate effectively in a regulated work environment, demonstrating professionalism, problem-solving, and awareness of industry expectations."
+   ],
+   "named": [
+    "BIOMANUFACTURING TECHNICIAN",
+    "Certificate of Achievement",
+    "(STATE CODE 45552)"
+   ]
+  },
+  {
+   "key": "p.130 JOURNALISM – Associate of Arts Degree",
+   "title": "JOURNALISM",
+   "award": "Associate of Arts Degree",
+   "control_number": "02822",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=130",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Demonstrate the ability to conduct research, gather information,",
+    "write clearly and correctly, and present relevant news or persuasive",
+    "information at a professional level.",
+    "• Think critically, creatively, and independently; evaluate their own",
+    "work and the work of others for accuracy, fairness, clarity, style,",
+    "and correctness.",
+    "• Demonstrate an understanding of the history of mass communi-",
+    "cations (journalism, cinema, broadcasting), the diversity of groups",
+    "in a global society in relationship to communications, and the role",
+    "of mass communications in society.",
+    "• Demonstrate an understanding of the ethical concepts, legal",
+    "implications, considerations, and practices that guide the mass",
+    "media professions."
+   ],
+   "outcomes": [
+    "Demonstrate the ability to conduct research, gather information, write clearly and correctly, and present relevant news or persuasive information at a professional level.",
+    "Think critically, creatively, and independently; evaluate their own work and the work of others for accuracy, fairness, clarity, style, and correctness.",
+    "Demonstrate an understanding of the history of mass communications (journalism, cinema, broadcasting), the diversity of groups in a global society in relationship to communications, and the role of mass communications in society.",
+    "Demonstrate an understanding of the ethical concepts, legal implications, considerations, and practices that guide the mass media professions."
+   ],
+   "named": [
+    "JOURNALISM",
+    "Associate of Arts Degree",
+    "(STATE CODE 02822)"
+   ]
+  },
+  {
+   "key": "p.133 PUBLIC RELATIONS – Associate of Arts Degree",
+   "title": "PUBLIC RELATIONS",
+   "award": "Associate of Arts Degree",
+   "control_number": "32244",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=133",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Analyze the effectiveness of persuasive communication in terms",
+    "of various mass media.",
+    "• Apply public relations communication theory in order to create",
+    "essential public relations tools including news releases and strate-",
+    "gic public relations plan for a client.",
+    "• Formulate a publicity campaign using effective communication",
+    "strategies."
+   ],
+   "outcomes": [
+    "Analyze the effectiveness of persuasive communication in terms of various mass media.",
+    "Apply public relations communication theory in order to create essential public relations tools including news releases and strategic public relations plan for a client.",
+    "Formulate a publicity campaign using effective communication strategies."
+   ],
+   "named": [
+    "PUBLIC RELATIONS",
+    "Associate of Arts Degree",
+    "(STATE CODE 32244)"
+   ]
+  },
+  {
+   "key": "p.137 FRENCH – Associate of Arts Degree",
+   "title": "FRENCH",
+   "award": "Associate of Arts Degree",
+   "control_number": "02838",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=137",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Students will demonstrate oral proficiency in the French language",
+    "(at the appropriate level as measured by the ACTFL rubric).",
+    "• Students will demonstrate proficiency in the grammar (structure,",
+    "tense, mood and syntax) of the French language.",
+    "• Students will demonstrate Intermediate High to Advanced Low",
+    "proficiency in writing and reading comprehension in the French",
+    "language.",
+    "• Students will exhibit basic knowledge of the social, political, cultural",
+    "and economic conditions in the countries in which the French lan-",
+    "guage is spoken."
+   ],
+   "outcomes": [
+    "Students will demonstrate oral proficiency in the French language (at the appropriate level as measured by the ACTFL rubric).",
+    "Students will demonstrate proficiency in the grammar (structure, tense, mood and syntax) of the French language.",
+    "Students will demonstrate Intermediate High to Advanced Low proficiency in writing and reading comprehension in the French language.",
+    "Students will exhibit basic knowledge of the social, political, cultural and economic conditions in the countries in which the French language is spoken."
+   ],
+   "named": [
+    "FRENCH",
+    "Associate of Arts Degree",
+    "(STATE CODE 02838)"
+   ]
+  },
+  {
+   "key": "p.143 NURSING – Associate of Science Degree",
+   "title": "NURSING",
+   "award": "Associate of Science Degree",
+   "control_number": "02841",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=143",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Integrate the nursing process while utilizing Doenges’ and Moor-",
+    "house’s Diagnostic Divisions (DMDD) in patient assessment to",
+    "differentiate normal from abnormal health indicators.",
+    "• Formulate realistic and scientifically based patient care plans",
+    "using (NANDA*) nursing diagnoses.",
+    "• Provide timely, safe, and effective patient-centered care to a group",
+    "of patients while applying clinical judgment to determine correct",
+    "nursing actions.",
+    "• Perform continual evaluation of patient care interventions and",
+    "revise plans and care as required.",
+    "• Consistently demonstrate ethical and professional behavior while",
+    "performing patient care.",
+    "• Use Evidence-Based Practices (EBP) and clinical expertise to",
+    "deliver patient care.",
+    "• Communicate effectively and collaborate with patients, families,",
+    "and members of the healthcare team to support safe, patient-cen-",
+    "tered care.",
+    "• Use information and technology to communicate, manage knowl-",
+    "edge, mitigate error, and support decision making."
+   ],
+   "outcomes": [
+    "Integrate the nursing process while utilizing Doenges’ and Moorhouse’s Diagnostic Divisions (DMDD) in patient assessment to differentiate normal from abnormal health indicators.",
+    "Formulate realistic and scientifically based patient care plans using (NANDA*) nursing diagnoses.",
+    "Provide timely, safe, and effective patient-centered care to a group of patients while applying clinical judgment to determine correct nursing actions.",
+    "Perform continual evaluation of patient care interventions and revise plans and care as required.",
+    "Consistently demonstrate ethical and professional behavior while performing patient care.",
+    "Use Evidence-Based Practices (EBP) and clinical expertise to deliver patient care.",
+    "Communicate effectively and collaborate with patients, families, and members of the healthcare team to support safe, patient-centered care.",
+    "Use information and technology to communicate, manage knowledge, mitigate error, and support decision making."
+   ],
+   "named": [
+    "NURSING",
+    "Associate of Science Degree",
+    "(STATE CODE 02841)"
+   ]
+  },
+  {
+   "key": "p.150 ENGINEERING GRAPHICS AND DESIGN TECHNOLOGY – Associate of Science Degree",
+   "title": "ENGINEERING GRAPHICS AND DESIGN TECHNOLOGY",
+   "award": "Associate of Science Degree",
+   "control_number": "32318",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=150",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Create, modify, and analyze models, assemblies, and drawings",
+    "using 2D and 3D CAD software.",
+    "• Evaluate and apply knowledge of the engineering design process,",
+    "manufacturing processes, and materials to design and/or manu-",
+    "facturing projects.",
+    "• Apply and interpret dimensioning and tolerancing in accordance",
+    "with industry standards.",
+    "• Collaborate and communicate effectively as members of a project",
+    "team.",
+    "• Demonstrate proficiency in the use of computer software to",
+    "control machine tools.",
+    "• Apply skills and knowledge in one or more of the following",
+    "fields to engineering design: GIS, Architecture, Welding, and/or",
+    "Electronics."
+   ],
+   "outcomes": [
+    "Create, modify, and analyze models, assemblies, and drawings using 2D and 3D CAD software.",
+    "Evaluate and apply knowledge of the engineering design process, manufacturing processes, and materials to design and/or manufacturing projects.",
+    "Apply and interpret dimensioning and tolerancing in accordance with industry standards.",
+    "Collaborate and communicate effectively as members of a project team.",
+    "Demonstrate proficiency in the use of computer software to control machine tools.",
+    "Apply skills and knowledge in one or more of the following fields to engineering design: GIS, Architecture, Welding, and/or Electronics."
+   ],
+   "named": [
+    "ENGINEERING GRAPHICS AND DESIGN",
+    "TECHNOLOGY",
+    "Associate of Science Degree",
+    "(STATE CODE 32318)"
+   ]
+  },
+  {
+   "key": "p.163 ELECTRIC VEHICLE SERVICES FOR LIGHT-DUTY ZERO-EMISSION VEHICLES – Certificate of Completion",
+   "title": "ELECTRIC VEHICLE SERVICES FOR LIGHT-DUTY ZERO-EMISSION VEHICLES",
+   "award": "Certificate of Completion",
+   "control_number": "43779",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=163",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Demonstrate the ability to safely maintain and service a vehicle",
+    "that uses a high voltage battery as a fuel source for the main",
+    "propulsion.",
+    "• Assess the safety aspects of servicing a Zero Emission Vehicle",
+    "(ZEV).",
+    "• Assess battery proficiency, network connections, and safely locate",
+    "lift points of ZEVs.",
+    "• Distinguish the difference of ZEV ranges, battery connections,",
+    "and a vast variety of charging stations."
+   ],
+   "outcomes": [
+    "Demonstrate the ability to safely maintain and service a vehicle that uses a high voltage battery as a fuel source for the main propulsion.",
+    "Assess the safety aspects of servicing a Zero Emission Vehicle (ZEV).",
+    "Assess battery proficiency, network connections, and safely locate lift points of ZEVs.",
+    "Distinguish the difference of ZEV ranges, battery connections, and a vast variety of charging stations."
+   ],
+   "named": [
+    "ELECTRIC VEHICLE SERVICES FOR",
+    "LIGHT-DUTY ZERO-EMISSION VEHICLES",
+    "Certificate of Completion",
+    "(STATE CODE 43779)"
+   ]
+  },
+  {
+   "key": "p.40 BIOMANUFACTURING – Bachelor of Science (BS)",
+   "title": "BIOMANUFACTURING",
+   "award": "Bachelor of Science (BS)",
+   "control_number": "46459",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=40",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "Tech nolog y:",
+    "• Identify and critically analyze two viable options for a",
+    "biomanufacturing process. The critical analysis will include",
+    "the technical, financial, and environmental impact of the",
+    "two options as well as the identification of the benefits and",
+    "disadvantages of each.",
+    "• Produce a professional report and presentation representing",
+    "their opinion regarding the advantages of selecting a specific",
+    "biomanufacturing process.",
+    "Quality:",
+    "• Demonstrate the skills needed to conduct an investigation",
+    "and analysis of an Out of Specification (OOS) deviation that",
+    "occurred during a production step in the manufacturing of a",
+    "pharmaceutical protein. The student will be able to determine",
+    "the impact of the OOS deviation on the batch of protein.",
+    "• Produce a written Corrective Action Preventive Action",
+    "report in a format standard to the industry. The report will",
+    "include evidence to justify their conclusions and action plans.",
+    "• Demonstrate the ability to apply Quality by Design (QbD)",
+    "principles (understanding of the product, the process, and",
+    "the process control) as adopted by the U.S. Food and Drug",
+    "Administration (FDA) to design a robust, stable, and con-",
+    "trolled manufacturing process for a protein pharmaceutical",
+    "that can be carried out under current Good Manufacturing",
+    "Practices (cGMPs). This includes the ability to predetermine",
+    "values and potential ranges of the critical quality attributes",
+    "(CQAs) of the product and the critical material attributes",
+    "(CMAs) of the materials. Students will also be able to",
+    "determine which parameters would benefit from a Design of",
+    "Experiments (DoE) approach for their optimization and con-",
+    "struct a strategy for experimental planning and data analysis.",
+    "• Use a quality risk assessment approach to perform a critical",
+    "assessment to determine the Critical Process Parameters",
+    "(CPPs) that would need to be monitored and controlled."
+   ],
+   "outcomes": [
+    "Identify and critically analyze two viable options for a biomanufacturing process. The critical analysis will include the technical, financial, and environmental impact of the two options as well as the identification of the benefits and disadvantages of each.",
+    "Produce a professional report and presentation representing their opinion regarding the advantages of selecting a specific biomanufacturing process.",
+    "Demonstrate the skills needed to conduct an investigation and analysis of an Out of Specification (OOS) deviation that occurred during a production step in the manufacturing of a pharmaceutical protein. The student will be able to determine the impact of the OOS deviation on the batch of protein.",
+    "Produce a written Corrective Action Preventive Action report in a format standard to the industry. The report will include evidence to justify their conclusions and action plans.",
+    "Demonstrate the ability to apply Quality by Design (QbD) principles (understanding of the product, the process, and the process control) as adopted by the U.S. Food and Drug Administration (FDA) to design a robust, stable, and controlled manufacturing process for a protein pharmaceutical that can be carried out under current Good Manufacturing Practices (cGMPs). This includes the ability to predetermine values and potential ranges of the critical quality attributes (CQAs) of the product and the critical material attributes (CMAs) of the materials. Students will also be able to determine which parameters would benefit from a Design of Experiments (DoE) approach for their optimization and construct a strategy for experimental planning and data analysis.",
+    "Use a quality risk assessment approach to perform a critical assessment to determine the Critical Process Parameters (CPPs) that would need to be monitored and controlled."
+   ],
+   "named": [
+    "Bachelor of Science",
+    "BIOMANUFACTURING",
+    "Effective: Fall 2026",
+    "Bachelor of Science (BS)",
+    "(STATE CODE 46459)"
+   ]
+  },
+  {
+   "key": "p.44 ANTHROPOLOGY – Associate in Arts for Transfer Degree (AA-T)",
+   "title": "ANTHROPOLOGY",
+   "award": "Associate in Arts for Transfer Degree (AA-T)",
+   "control_number": "33110",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=44",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Identify and compare the core concepts and theoretical perspec-",
+    "tives in anthropology, including the physical, archaeological,",
+    "cultural, and linguistic subfields.",
+    "• Demonstrate the ability to apply methods used by contemporary",
+    "anthropologists to explore human biological and cultural change",
+    "through time.",
+    "• Analyze and interpret anthropological data as it is applied within",
+    "anthropology, including the physical archaeological, cultural, and",
+    "linguistic subfields."
+   ],
+   "outcomes": [
+    "Identify and compare the core concepts and theoretical perspectives in anthropology, including the physical, archaeological, cultural, and linguistic subfields.",
+    "Demonstrate the ability to apply methods used by contemporary anthropologists to explore human biological and cultural change through time.",
+    "Analyze and interpret anthropological data as it is applied within anthropology, including the physical archaeological, cultural, and linguistic subfields."
+   ],
+   "named": [
+    "ANTHROPOLOGY",
+    "Associate in Arts for Transfer Degree (AA-T)",
+    "(STATE CODE 33110)"
+   ]
+  },
+  {
+   "key": "p.76 EQUINE SCIENCE – Associate of Science Degree",
+   "title": "EQUINE SCIENCE",
+   "award": "Associate of Science Degree",
+   "control_number": "02809",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=76",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Provide horses with the care and feeding recommended by experts",
+    "and accepted by industry.",
+    "• Work with horses safely, effectively and efficiently both on the",
+    "ground and under saddle.",
+    "• Maintain equestrian facilities in a manner consistent with indus-",
+    "try standards.",
+    "• Plan and manage equestrian events.",
+    "• Use current best-practices in the operation of a horse-industry",
+    "business."
+   ],
+   "outcomes": [
+    "Provide horses with the care and feeding recommended by experts and accepted by industry.",
+    "Work with horses safely, effectively and efficiently both on the ground and under saddle.",
+    "Maintain equestrian facilities in a manner consistent with industry standards.",
+    "Plan and manage equestrian events.",
+    "Use current best-practices in the operation of a horse-industry business."
+   ],
+   "named": [
+    "EQUINE SCIENCE",
+    "Associate of Science Degree",
+    "(STATE CODE 02809)"
+   ]
+  },
+  {
+   "key": "p.78 GARDENING: ADVANCED – Certificate of Achievement",
+   "title": "GARDENING: ADVANCED",
+   "award": "Certificate of Achievement",
+   "control_number": "10726",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=78",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Identify and practice the safe use of tools, equipment, and supplies",
+    "used in horticulture careers, including the maintenance of trees",
+    "and shrubs from youth to specimen maturity, in such careers as",
+    "gardening or landscape technician.",
+    "• Propagate, grow, and maintain plants in horticulture production",
+    "systems utilizing fundamental principles of soils, botany, and",
+    "principles of horticulture.",
+    "• Identify and categorize regional and California plants by common",
+    "name, growth, morphological characteristics, genus, and species.",
+    "• Install and maintain irrigation systems meeting varying specifica-",
+    "tions as outlined by blueprint drawings.",
+    "• Develop solutions for a wide variety of plant health issues, includ-",
+    "ing common pests and microbial diseases."
+   ],
+   "outcomes": [
+    "Identify and practice the safe use of tools, equipment, and supplies used in horticulture careers, including the maintenance of trees and shrubs from youth to specimen maturity, in such careers as gardening or landscape technician.",
+    "Propagate, grow, and maintain plants in horticulture production systems utilizing fundamental principles of soils, botany, and principles of horticulture.",
+    "Identify and categorize regional and California plants by common name, growth, morphological characteristics, genus, and species.",
+    "Install and maintain irrigation systems meeting varying specifications as outlined by blueprint drawings.",
+    "Develop solutions for a wide variety of plant health issues, including common pests and microbial diseases."
+   ],
+   "named": [
+    "GARDENING: ADVANCED",
+    "Certificate of Achievement",
+    "(STATE CODE 10726)"
+   ]
+  },
+  {
+   "key": "p.83 ARCHITECTURAL TECHNOLOGY – Certificate of Achievement",
+   "title": "ARCHITECTURAL TECHNOLOGY",
+   "award": "Certificate of Achievement",
+   "control_number": "21801",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=83",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Recognize and critically analyze the elements and principles of",
+    "architectural design and construction.",
+    "• Display competency with graphic communication of ideas.",
+    "• Create architectural projects utilizing research, planning, analysis,",
+    "and concept.",
+    "• Develop critical understanding of the practice of architecture and",
+    "its components.",
+    "• Recognize and express structural, material and building system",
+    "components as well as the code, safety, and site factors that go into",
+    "construction and design.",
+    "• Recognize and execute cognitive, cultural, physical, social and",
+    "sustainable factors in planning construction and the execution of",
+    "architectural designs."
+   ],
+   "outcomes": [
+    "Recognize and critically analyze the elements and principles of architectural design and construction.",
+    "Display competency with graphic communication of ideas.",
+    "Create architectural projects utilizing research, planning, analysis, and concept.",
+    "Develop critical understanding of the practice of architecture and its components.",
+    "Recognize and express structural, material and building system components as well as the code, safety, and site factors that go into construction and design.",
+    "Recognize and execute cognitive, cultural, physical, social and sustainable factors in planning construction and the execution of architectural designs."
+   ],
+   "named": [
+    "ARCHITECTURAL TECHNOLOGY",
+    "Certificate of Achievement",
+    "(STATE CODE 21801)"
+   ]
+  },
+  {
+   "key": "p.84 CERAMIC DESIGN – Associate of Arts Degree",
+   "title": "CERAMIC DESIGN",
+   "award": "Associate of Arts Degree",
+   "control_number": "10736",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=84",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Articulate foundational knowledge of the history of art, inclusive",
+    "of methods, media and cultural context.",
+    "• Demonstrate functional level of drawing skills with varied media",
+    "and subjects. Demonstrate a working vocabulary articulating",
+    "concepts as they relate to studio applications.",
+    "• Demonstrate an understanding of three-dimensional design con-",
+    "cepts, vocabulary, materials and processes through the construc-",
+    "tion of two and/or three-dimensional objects.",
+    "• Demonstrate an understanding of design concepts appropriate",
+    "to ceramics, vocabulary, materials and processes through the",
+    "construction of three-dimensional objects."
+   ],
+   "outcomes": [
+    "Articulate foundational knowledge of the history of art, inclusive of methods, media and cultural context.",
+    "Demonstrate functional level of drawing skills with varied media and subjects. Demonstrate a working vocabulary articulating concepts as they relate to studio applications.",
+    "Demonstrate an understanding of three-dimensional design concepts, vocabulary, materials and processes through the construction of two and/or three-dimensional objects.",
+    "Demonstrate an understanding of design concepts appropriate to ceramics, vocabulary, materials and processes through the construction of three-dimensional objects."
+   ],
+   "named": [
+    "CERAMIC DESIGN",
+    "Associate of Arts Degree",
+    "(STATE CODE 10736)"
+   ]
+  },
+  {
+   "key": "p.85 GRAPHIC DESIGN – Associate of Arts Degree",
+   "title": "GRAPHIC DESIGN",
+   "award": "Associate of Arts Degree",
+   "control_number": "08328",
+   "department": null,
+   "address": "https://www.lapc.edu/sites/lapc.edu/files/2026-08/Los%20Angeles%20Pierce%20College%20General%20Catalog%202026-2027.pdf#page=85",
+   "heading": "PROGRAM LEARNING OUTCOMES",
+   "lines": [
+    "PROGRAM LEARNING OUTCOMES",
+    "Upon completion of this program, students will:",
+    "• Articulate foundational knowledge of the history of art, inclusive",
+    "of methods, media and cultural context.",
+    "• Demonstrate functional levels of drawing skills with varied media",
+    "and subjects.",
+    "• Demonstrate a working vocabulary articulating concepts as they",
+    "relate to studio applications.",
+    "• Demonstrate functional levels of painting.",
+    "• Demonstrate an understanding of two- and/or three-dimensional",
+    "design concepts, vocabulary, materials and processes through the",
+    "construction of two- and/or three-dimensional objects or images."
+   ],
+   "outcomes": [
+    "Articulate foundational knowledge of the history of art, inclusive of methods, media and cultural context.",
+    "Demonstrate functional levels of drawing skills with varied media and subjects.",
+    "Demonstrate a working vocabulary articulating concepts as they relate to studio applications.",
+    "Demonstrate functional levels of painting.",
+    "Demonstrate an understanding of two- and/or three-dimensional design concepts, vocabulary, materials and processes through the construction of two- and/or three-dimensional objects or images."
+   ],
+   "named": [
+    "GRAPHIC DESIGN",
+    "Associate of Arts Degree",
+    "(STATE CODE 08328)"
+   ]
+  }
+ ]
+}

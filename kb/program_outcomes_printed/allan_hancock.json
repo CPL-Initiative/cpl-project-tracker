@@ -1,0 +1,99 @@
+{
+ "_readme": "The learning outcomes Allan Hancock College prints for its programs, one row a printed program, filed by kb/_program_outcomes_printed.py. lines holds what the page prints; every outcome stands in it.",
+ "college": "Allan Hancock College",
+ "slug": "allan_hancock",
+ "road": "catalog_page",
+ "source": "each program's own page in the catalog",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52621629279",
+  "52723917539"
+ ],
+ "places": "kb/program_outcomes_places/allan_hancock.json",
+ "counts": {
+  "programs": 3,
+  "with_outcomes": 3,
+  "with_control_number": 0,
+  "outcomes": 12
+ },
+ "programs": [
+  {
+   "key": "Administration of Justice – Associate in Science for Transfer",
+   "title": "Administration of Justice",
+   "award": "Associate in Science for Transfer",
+   "control_number": null,
+   "department": null,
+   "address": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31154",
+   "heading": "The graduate of the Associate in Science for Transfer in Administration of Justice will:",
+   "lines": [
+    "The graduate of the Associate in Science for Transfer in Administration of Justice will:",
+    "Understand the interdisciplinary nature of criminal justice issues in law enforcement, courts, and corrections.",
+    "Effectively communicate key terms, concepts, and theories in criminal justice.",
+    "Reflect critically on criminal justice policy and its relationship in society."
+   ],
+   "outcomes": [
+    "Understand the interdisciplinary nature of criminal justice issues in law enforcement, courts, and corrections.",
+    "Effectively communicate key terms, concepts, and theories in criminal justice.",
+    "Reflect critically on criminal justice policy and its relationship in society."
+   ],
+   "named": [
+    "Administration of Justice - Associate in Science for Transfer"
+   ],
+   "page_sha256": "d22e81dc5e0efbbda93cd568328224aeda28386a7468438f9b827cfe25ff4e99"
+  },
+  {
+   "key": "Cosmetology – Associate in Science",
+   "title": "Cosmetology",
+   "award": "Associate in Science",
+   "control_number": null,
+   "department": null,
+   "address": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31731",
+   "heading": "The graduate of the Associate in Science in Cosmetology will:",
+   "lines": [
+    "The graduate of the Associate in Science in Cosmetology will:",
+    "Qualify for the California State Board of Cosmetology examination for licensure.",
+    "Contribute to the management and operational procedures of a beauty salon.",
+    "Use cosmetology products, tools, and equipment in a safe, healthy, and effective manner.",
+    "Render styles and applications that are fashionable, artistic, and technical in nature."
+   ],
+   "outcomes": [
+    "Qualify for the California State Board of Cosmetology examination for licensure.",
+    "Contribute to the management and operational procedures of a beauty salon.",
+    "Use cosmetology products, tools, and equipment in a safe, healthy, and effective manner.",
+    "Render styles and applications that are fashionable, artistic, and technical in nature."
+   ],
+   "named": [
+    "Cosmetology - Associate in Science"
+   ],
+   "page_sha256": "dd792a63cd2da044b962ee1ca81050d6199b12d5343bf0b538e1cf7c741c2603"
+  },
+  {
+   "key": "Liberal Arts: Arts and Humanities – Associate in Arts",
+   "title": "Liberal Arts: Arts and Humanities",
+   "award": "Associate in Arts",
+   "control_number": null,
+   "department": null,
+   "address": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30994",
+   "heading": "The graduate of the Associate in Arts in Liberal Arts: Arts and Humanities will:",
+   "lines": [
+    "The graduate of the Associate in Arts in Liberal Arts: Arts and Humanities will:",
+    "Develop an appreciation of the beauty and values that have shaped and enriched our culture.",
+    "Understand the ways in which people through the ages in different cultures have responded to themselves and the world around them in artistic and cultural creation.",
+    "Develop an appreciation for the importance of art in society, and to recognize the ways art can affect and/or reflect cultural, political and humanistic issues.",
+    "Understand the interrelationship between the creative arts, the humanities and the self.",
+    "Develop an ability to identify artwork from various periods and styles."
+   ],
+   "outcomes": [
+    "Develop an appreciation of the beauty and values that have shaped and enriched our culture.",
+    "Understand the ways in which people through the ages in different cultures have responded to themselves and the world around them in artistic and cultural creation.",
+    "Develop an appreciation for the importance of art in society, and to recognize the ways art can affect and/or reflect cultural, political and humanistic issues.",
+    "Understand the interrelationship between the creative arts, the humanities and the self.",
+    "Develop an ability to identify artwork from various periods and styles."
+   ],
+   "named": [
+    "Liberal Arts: Arts and Humanities - Associate in Arts"
+   ],
+   "page_sha256": "9dc380435923d0658ac6a3d4115efa141a92c1daa4254144a1c771b6da70b74b"
+  }
+ ]
+}

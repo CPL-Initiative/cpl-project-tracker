@@ -1,0 +1,59 @@
+{
+ "_readme": "Where Copper Mountain College prints the learning outcomes of its programs, read line by line on 2026-12-30 (S880, round 6 of kb/_program_outcomes_add.py). kb/_program_outcomes_printed.py builds kb/program_outcomes_printed/copper_mountain.json from it and says how the places are written. without: the records that take nothing, each with its reason.",
+ "college": "Copper Mountain College",
+ "slug": "copper_mountain",
+ "source": "https://www.cmccd.edu/wp-content/uploads/2026/11/Final-26-27-Catalog-11.18.26r1.pdf",
+ "read_date": "2026-12-30",
+ "read_runs": [
+  "52672750487"
+ ],
+ "lists": [
+  {
+   "heading": "99:9",
+   "lead": "99:10",
+   "outcomes": "99:11-14; 15-19; 20-23; 24-26; 27-29; 30-31; 32-33; 34-36",
+   "then": "FIRE FIRE TECHNOLOGYTECHNOLOGY",
+   "programs": [
+    {
+     "record": "14751",
+     "title": "FIRE TECHNOLOGY",
+     "award": "Associate in Science",
+     "control_number": null,
+     "named": "99:38-40",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set above the program's two awards, the degree and the certificate; this is the degree"
+    }
+   ]
+  },
+  {
+   "heading": "109:15",
+   "lead": "109:16",
+   "outcomes": "109:17-20; 21-22",
+   "then": "Areas of Emphasis",
+   "programs": [
+    {
+     "record": "18519",
+     "title": "LIBERAL ARTS: Social & Behavioral Sciences",
+     "award": "Associate in Arts",
+     "control_number": null,
+     "named": "109:8; 110:4-6",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the A.A. degree in Liberal Arts, above its areas of emphasis, and this is one of them"
+    },
+    {
+     "record": "18520",
+     "title": "LIBERAL ARTS: Mathematics & Science",
+     "award": "Associate in Arts",
+     "control_number": null,
+     "named": "109:8; 110:42-44",
+     "rule": "own_page_set_of_the_program",
+     "why": "the catalog prints one set for the A.A. degree in Liberal Arts, above its areas of emphasis, and this is one of them"
+    }
+   ]
+  }
+ ],
+ "without": {
+  "24229": "its catalog page prints no outcomes",
+  "43854": "the only list the catalog prints for History is another program's (the transfer degree, 44066)"
+ }
+}
