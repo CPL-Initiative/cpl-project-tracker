@@ -640,3 +640,9 @@ Sam (Dec 14): unblock wherever possible, on COBIx's write-up `handoffs/20261214/
 - **Every live row is searched for the fault before the plan is written.** The first count said 79 rows, a wider search 83.
 - **Two live checks find a record that shows another program's page.** The page heading a record holds shares no word with the program's title, once the generic words are out; or its courses share almost none with the state's own list. Of 18,826 records 118 failed the first and 34 the second, and 59 look wrong when read. The second alone would mislead: most of the 34 are renumbered or new courses.
 - **A missing course list is easier to see than a wrong one.** The earlier rounds looked for records with no course; Lemoore's *Information Technology Specialist* had seven, of *Networking Fundamentals*.
+
+## S880, December 29 (2026), before 5:17 PM PT: a refresh that stopped the database
+
+- **The display step rewrote every row to stamp a new build mark.** 20,433 rows of about 60 KB each, written by eight workers beside three loads, a recount and a site build, on Supabase's smallest size. The database answered nothing from 3:26 to 4:24 PM PT. Sam: *"no need to overwrite all with same data"*. The mend compares each row's facts, without its build mark, and writes the ones that differ ([note](kb-notes/methodology-a-refresh-writes-only-what-changed.md)).
+- **A canceled run can still leave its mark on `main`.** Its 40,890-line record was committed because the bucket refused it, and the receipt gate then turned every open pull request red.
+- **A record's own heading finds a neighbor's page.** A heading that is the exact title of another program on the state's list names 65 more records, 28 of them older transfer degrees whose page now prints the newer version.

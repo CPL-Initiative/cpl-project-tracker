@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-636 document(s).
+637 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -224,6 +224,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A receipt too large for the connector applies from the runner](../kb-notes/methodology-a-receipt-too-large-for-the-connector-applies-from-the-runner.md) | methodology | published | 2026-10-10 | 2026-11-13 |
 | [A red merge ref can be main's, and every open PR inherits it](../kb-notes/methodology-a-red-merge-ref-can-be-mains.md) | methodology | published | 2026-10-14 | 2026-10-14 |
 | [A reference seeded from its consumers cannot see what they never reached](../kb-notes/methodology-a-reference-seeded-from-its-consumers-cannot-see-what-they-never-reached.md) | methodology | published | 2026-11-23 | 2026-11-23 |
+| [A refresh writes only what changed](../kb-notes/methodology-a-refresh-writes-only-what-changed.md) | methodology | published | 2026-12-29 | 2026-12-29 |
 | [A regressed mode must reach the changed code](../kb-notes/methodology-a-regressed-mode-must-reach-the-changed-code.md) | methodology | published | 2026-10-18 | 2026-10-18 |
 | [A remembered toggle hides the default from its author](../kb-notes/methodology-a-remembered-toggle-hides-the-default-from-its-author.md) | methodology | published | 2026-09-02 | 2026-09-02 |
 | [A renamed family is not a correction](../kb-notes/methodology-a-renamed-family-is-not-a-correction.md) | methodology | published | 2026-11-04 | 2026-11-04 |

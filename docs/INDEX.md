@@ -77,12 +77,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 636 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 637 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 99 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 126 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 86 | [`catalog/reference.md`](catalog/reference.md) |
 | Session handoffs | 830 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1783** | |
+| **total** | **1784** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2026-12-29 (Sky 880, a seventeenth checkpoint, full, that saves):** one answer on a credential from the page and from Sierra; no page waits without end; a refresh that stopped the database, and the rule it leaves; rounds 12, 13 and 15 of the missing catalog records. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-29 (Sky 880, a sixteenth checkpoint, full, that saves):** College Collections and CPL Pathways in fewer words; letters a page broke made whole in 83 outcome lists; 59 records that look like another program's page found and in hand. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-29 (Sky 880, a fifteenth checkpoint, full, that saves):** a program page says what a credential earns; the Credential Catalog, the front page and the sign-in boxes in fewer words; 61 more catalog records; El Camino's 81 rows put right. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-29 (Sky 880, a fourteenth checkpoint, full, that saves):** the microcopy standard and its skill; CPL Pathways from a student's side; 3,352 outcome lists at 27 colleges without their own label; El Camino's outcomes; 41 more catalog records. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - **2026-12-29 (Sky 880, a twelfth checkpoint, full, that saves):** 31 more catalog records and 38 mended ones are live, so 18,668 of 20,282 active programs hold one; 1,555 outcome lists at Foothill, Lake Tahoe and Madera read clean; 400 courses' outcomes read in November and held back by a one-kind load are live, so 70,329 of 88,735 courses show outcomes; and where a college prints none, a sister college's stand ready to show, labeled, on Sam's yes ([note](kb-notes/methodology-measure-agreement-before-a-sister-record-stands-in.md)).
 - **2026-12-29 (Sky 880, an eleventh checkpoint, full, that saves):** 113 catalog records at eight colleges are live with their program pages, so 20,227 programs hold one; page words such as *Toggle* and *N/A* left the outcome lists of 859 course outlines at 14 colleges; program titles read in title case on every view of CPL Pathways, and the Credential Catalog's list reads whole at every width; and a branch that merges `main` no longer asks a college's site for pages already read ([handoff](session_881_handoff.md)).
 - **2026-12-29 (Sky 880, a tenth checkpoint, full, that saves):** printed headings left the outcome lists of 700 course outlines at 13 colleges and 41 courses have their own list back; San Diego College of Continuing Education's 13 catalog records are live and all 57 of the night's show on the program pages; 78 drafted descriptions follow the moved courses; and five small faults in CPL Pathways are mended ([handoff](session_881_handoff.md)).
-- **2026-12-29 (Sky 880, a ninth checkpoint, full, that saves):** 44 catalog records are live at Golden West and Los Angeles Southwest, and Glendale and San Diego College of Continuing Education are read; a certification that needs a graduate degree first is off *Request* in CPL Pathways and says so in the Credential Catalog; SkyView's map holds the 278 moved courses, and the 291 surest groups left are read by hand, 277 of them ready for Sam's yes; closing a course's details keeps the reader's place; and two checks run on every pull request where the short run had skipped them ([handoff](session_881_handoff.md)).
