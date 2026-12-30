@@ -138,6 +138,12 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 721 (Dec 30, 05:48Z)
+
+- **Correction to what Sam was told at 05:48Z:** I wrote that Sierra answered the LVN question *correctly* after reading only the top of the answer. Read whole and checked against `coci_college_programs` (05:49Z): her nine colleges are right, but MiraCosta's program reads *Approved*, not *Active*; and *roughly 65 colleges statewide* is too high: **37 colleges hold an active LVN program of their own, 48 with the LVN-to-RN programs counted.** Told to Sam. The fault is older than the faster search, which returns the same rows.
+- **A Sierra fix to make (task to add, batch it with her next change):** the count line of her program block (`buildProgramContext`-like code at `cpl-chat/index.ts` about 3389: *N college(s) below have a matching program*) counts bridge programs, *Approved* ones and matches by code alone. Compute the count in code: colleges with an *Active* program whose own name carries the ask and is no bridge (*LVN to RN*, *step-up*, *transition*), and say the others apart. A rule in words does not hold her.
+- #5837's tests are green (05:48Z); it waits on Sam.
+
 ## NEWEST STATE, 720 (Dec 30, 05:47Z)
 
 - **The cap is live and checked** (display run 52688779290: 11 of 11 written, errors 0; read at 05:47:13Z: 0 of 20,553 records above their total). The 11: El Camino 32165, 02538; Foothill 06103; Glendale 36714, 36727, 32394; Hartnell 45096; Los Angeles Trade-Technical 21842, 02904; Napa Valley 18048; Santa Ana 44846. Told to Sam.
