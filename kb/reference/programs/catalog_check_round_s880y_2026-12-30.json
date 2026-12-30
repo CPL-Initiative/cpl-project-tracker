@@ -2,7 +2,7 @@
  "round": "catalog-check-s880y-2026-12-30",
  "session": "S880",
  "ruling": "Sam, 2026-12-26: 'I would like to make another run at the missing pieces of our college collections next. Maybe there are untried options to get the remaining catalog data'",
- "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5) and Foothill College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
+ "what": "One verdict for each active COCI program of Coalinga College (5), De Anza College (5), Foothill College (5) and Madera College (5) that held no catalog record on 2026-12-30 (the database's list, read at 03:32 UTC), from each college's 2026-2027 catalog.",
  "answers": {
   "a": "Printed in the current catalog: its record is filed.",
   "b": "Printed under another control number that holds a record (printed_under names it). No program here.",
@@ -19,7 +19,7 @@
  "rule": "kb/_program_confidence_bar.py reads this file first, so its answer stands over an earlier round's for the same program: not_in_catalog_round() takes the letters, catalog_checks() the verdicts. A program printed under its own title carries no letter; its number is in set_aside_catalog_prints_s811.json where an earlier round had set it aside. Every COCI status stays as it is. Undo: revert the commit that added this file.",
  "confidence_rule": "95: two readings agree (the catalog's list names no such program and its words print together on no page read, or the program prints under its own title). 90: the list names none, and the words print as something else or under another number. 85: the title still prints as a program's name, and no page read prints its requirements. A close match takes its record's confidence.",
  "state_courses": "The courses the state's Program Course File lists for the program and how many of them are active (kb/reference/coci_program_course_file.csv.gz); null where it lists none.",
- "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them.",
+ "when_loaded": "Coalinga College's catalog prints all five of its programs under their own titles. The Cal-GETC certificate's page names its areas and units and no course; the catalog's page Transfer Information prints the courses, and its PDF each course's code and units. De Anza College's catalog prints all five of its programs under their own titles, each on a page of its own beside its sister awards. The Cal-GETC certificate's page prints its award, its 45 quarter units and its outcomes, and no course. Foothill College's catalog prints all five of its programs. Four stand under the state's own title. The fifth, General Studies: Humanities, prints as Humanities. The Cal-GETC certificate's page prints its courses without units, and the catalog's page of the pattern prints the same courses with them. Madera College's table of programs names all five, and its pages print three of them. Two certificates, Instrumental Performance and Agriculture Business, stand in the table alone. The Cal-GETC certificate has no page of its own: its courses are those of the catalog's page of the pattern, by subject and number, and the page prints no units beside them.",
  "colleges": {
   "Coalinga College": {
    "slug": "coalinga",
@@ -38,6 +38,12 @@
    "programs": 5,
    "catalog": "https://catalog.foothill.edu/",
    "index_read": "the 2026-2027 online catalog: its opening page, its list of degrees and certificates, the pages of the five programs and of the two General Studies degrees, its page of the Cal-GETC pattern, and the addendum published December 3, 2026"
+  },
+  "Madera College": {
+   "slug": "madera",
+   "programs": 5,
+   "catalog": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1314",
+   "index_read": "the college's 2026-2027 catalog (catalog 6, whose address keeps last year's name): its table of 102 programs, the program entries of its 33 departments and its 26 transfer degrees by name, the pages of the three programs printed, the Music and Agriculture pages, and its transfer requirements. No addendum is named there"
   }
  },
  "reads": [
@@ -427,22 +433,61 @@
    "sha256": "c4cb338fd377f019",
    "pages": 1,
    "how": "the Cal-GETC pattern, each course with its units."
+  },
+  {
+   "run": "52757046079",
+   "plan": "kb/college_reads/madera_missing_programs_s880.json",
+   "college": "Madera College",
+   "url": "https://madera.curriqunet.com/Catalog/_getCatalogs",
+   "sha256": "6ac5abeca1cce696",
+   "pages": 30,
+   "how": "30 pages: the list of catalogs, the 2026-2027 catalog's sections and, department by department, where its program entries stand."
+  },
+  {
+   "run": "52758757195",
+   "plan": "kb/college_reads/madera_missing_programs_s880_2.json",
+   "college": "Madera College",
+   "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1003",
+   "sha256": "008ae3ea6d49b597",
+   "pages": 38,
+   "how": "38 pages: the table of programs, the program entries of 28 departments by name, and the pages of five sections."
+  },
+  {
+   "run": "52762960283",
+   "plan": "kb/college_reads/madera_missing_programs_s880_3.json",
+   "college": "Madera College",
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1112/1315",
+   "sha256": "c2db49f288541659",
+   "pages": 12,
+   "how": "12 pages: the list of departments, the transfer degrees by name, the entry of the speech-language pathology assistant, and four departments that hold one entry each."
+  },
+  {
+   "run": "52764330264",
+   "plan": "kb/college_reads/madera_missing_programs_s880_4.json",
+   "college": "Madera College",
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Transfer-Information-and-Requirements/1059",
+   "sha256": "fc5dedfe4545b8a8",
+   "pages": 6,
+   "how": "6 pages: the entry of Addiction and Drug Studies, the Music and Agriculture pages, and the page of the Cal-GETC pattern."
   }
  ],
  "totals": {
-  "programs": 15,
+  "programs": 20,
   "answers": {
-   "a": 15
+   "a": 18,
+   "c": 2
   },
   "verdicts": {
    "CLOSE": 1,
-   "EXACT": 14
+   "EXACT": 17,
+   "NOT LISTED": 2
   },
   "letters": {
+   "D": 2,
    "R": 1,
-   "none": 14
+   "none": 17
   },
-  "records_filed": 15,
+  "records_filed": 18,
   "held_by_ruling": 0,
   "found_page_empty": 0,
   "colleges": {
@@ -490,6 +535,24 @@
      "none": 4
     },
     "records_filed": 5,
+    "held_by_ruling": 0,
+    "found_page_empty": 0
+   },
+   "Madera College": {
+    "programs": 5,
+    "answers": {
+     "a": 3,
+     "c": 2
+    },
+    "verdicts": {
+     "EXACT": 3,
+     "NOT LISTED": 2
+    },
+    "letters": {
+     "D": 2,
+     "none": 3
+    },
+    "records_filed": 3,
     "held_by_ruling": 0,
     "found_page_empty": 0
    }
@@ -1084,6 +1147,214 @@
     "batch": "hand_filed_20261230_missing_23",
     "file": "kb/program_requirements_college/foothill/records/45361.json",
     "confidence": 80
+   }
+  },
+  {
+   "college": "Madera College",
+   "slug": "madera",
+   "cn": "39787",
+   "title": "Speech-Language Pathology Assistant",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1003",
+     "status": 200,
+     "sha256": "008ae3ea6d49b597"
+    },
+    {
+     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1112/1315",
+     "status": 200,
+     "sha256": "c2db49f288541659"
+    }
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1112/1315",
+   "evidence": "The catalog's table 'Associate Degree and Certificate Programs' names 'Speech-Language Pathology Assistant', M.1220.AS. Its page is headed 'Speech Language Pathology Assistant - Major # M.1220.AS', 'Associate in Science Degree': twelve required courses of 37 units and one of two courses of 3, 40 units in all. It prints all 14 courses the state lists.",
+   "state_courses": {
+    "listed": 14,
+    "active": 14
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195, 52762960283",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/madera/records/39787.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Madera College",
+   "slug": "madera",
+   "cn": "45353",
+   "title": "California General Education Transfer Curriculum (Cal-GETC)",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1003",
+     "status": 200,
+     "sha256": "008ae3ea6d49b597"
+    },
+    {
+     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Transfer-Information-and-Requirements/1059",
+     "status": 200,
+     "sha256": "fc5dedfe4545b8a8"
+    },
+    {
+     "url": "https://madera.curriqunet.com/Catalog/_getNavigation?id=6&parentId=1087",
+     "status": 200,
+     "sha256": "f500a07178db8bc3"
+    }
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Transfer-Information-and-Requirements/1059",
+   "evidence": "The catalog's table 'Associate Degree and Certificate Programs' names 'California General Education Transfer Curriculum (CalGETC)', M.5901.CA, a certificate of achievement of the Counseling department. None of its 33 departments is Counseling, so the certificate has no page of its own. The page Transfer Information & Requirements prints the pattern, 'Madera Community College California General Education Transfer Curriculum 2026-2027', with 11 lists of courses. It prints all 148 courses the state lists, POLSC C1000 and C1000H under the catalog's own code for political science, POLS.",
+   "state_courses": {
+    "listed": 148,
+    "active": 147
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195, 52762960283, 52764330264",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/madera/records/45353.json",
+    "confidence": 80
+   }
+  },
+  {
+   "college": "Madera College",
+   "slug": "madera",
+   "cn": "45445",
+   "title": "Addiction and Drug Studies, AS",
+   "award": "A.S. Degree",
+   "answer": "a",
+   "verdict": "EXACT",
+   "recommendation": null,
+   "flag": null,
+   "confidence": 95,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1003",
+     "status": 200,
+     "sha256": "008ae3ea6d49b597"
+    },
+    {
+     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1314",
+     "status": 200,
+     "sha256": "4c0799bc4b1b930c"
+    }
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1314",
+   "evidence": "The catalog's table 'Associate Degree and Certificate Programs' names 'Addiction and Drug Studies', M.3100.AS. Its page is headed 'Addiction and Drug Studies - Major # M.3100.AS', 'Associate in Science': twelve core courses of 38 units and one of five courses of 3, 41 units in all, with five outcomes. It prints all 17 courses the state lists.",
+   "state_courses": {
+    "listed": 17,
+    "active": 17
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195, 52764330264",
+   "record": {
+    "batch": "hand_filed_20261230_missing_23",
+    "file": "kb/program_requirements_college/madera/records/45445.json",
+    "confidence": 90
+   }
+  },
+  {
+   "college": "Madera College",
+   "slug": "madera",
+   "cn": "45913",
+   "title": "Instrumental Performance",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1003",
+     "status": 200,
+     "sha256": "008ae3ea6d49b597"
+    },
+    {
+     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1106",
+     "status": 200,
+     "sha256": "d512da5826780d9b"
+    }
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1106",
+   "evidence": "The catalog's table 'Associate Degree and Certificate Programs' names 'Instrumental Performance', M.5814.CA, a certificate of the Fine Arts department. None of the program entries under its 33 departments is that certificate, so no page prints what it asks for. The Music page prints four programs: General Music, Music Theory and Vocal Performance, all certificates, and Music, an associate degree. The nearest is General Music (43673), which prints all 15 courses the state lists for this one and holds its own record.",
+   "state_courses": {
+    "listed": 15,
+    "active": 15
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195, 52764330264",
+   "nearest": {
+    "cn": "43673",
+    "title": "General Music",
+    "award": "Certificate of Achievement",
+    "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1106/1216",
+    "shared_courses": 15,
+    "listed_courses": 15
+   }
+  },
+  {
+   "college": "Madera College",
+   "slug": "madera",
+   "cn": "46525",
+   "title": "Agriculture Business",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "answer": "c",
+   "verdict": "NOT LISTED",
+   "recommendation": "D",
+   "flag": "coci_only_not_in_catalog",
+   "bar": 20,
+   "confidence": 85,
+   "catalog_year": "2026-2027",
+   "pages": [
+    {
+     "url": "https://madera.curriqunet.com/Catalog/_getPage?catalogId=6&id=1003",
+     "status": 200,
+     "sha256": "008ae3ea6d49b597"
+    },
+    {
+     "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1118",
+     "status": 200,
+     "sha256": "9fbd7c5eea1507c3"
+    }
+   ],
+   "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1118",
+   "evidence": "The catalog's table 'Associate Degree and Certificate Programs' names 'Agriculture Business', both as a transfer degree (M.1021.AS-T) and as a certificate (M.1021.CA). None of the program entries under its 33 departments is the certificate, so no page prints what it asks for. The Agriculture page prints two programs, both associate degrees: Agriculture Business, Option A, and Agriculture Education. The nearest is Agriculture Business, Option A (39715), which prints all 5 courses the state lists for this one and holds its own record. The transfer degree has a record too (39803).",
+   "state_courses": {
+    "listed": 5,
+    "active": 5
+   },
+   "read_on": "2026-12-30",
+   "reader": "missing-records worker (S880)",
+   "run": "52758757195, 52764330264",
+   "nearest": {
+    "cn": "39715",
+    "title": "Agriculture Business, Option A",
+    "award": "A.S. Degree",
+    "url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1118/1123",
+    "shared_courses": 5,
+    "listed_courses": 5
    }
   }
  ]

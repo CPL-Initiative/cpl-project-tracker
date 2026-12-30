@@ -9,11 +9,11 @@
   "by": "the missing-records worker (S880)",
   "filed_by": "the missing-records worker (S880)"
  },
- "records": 15,
- "public": 13,
+ "records": 18,
+ "public": 16,
  "not_public": 2,
  "refused": [],
- "with_outcomes": 14,
+ "with_outcomes": 15,
  "rollback": "per college, the load receipt's rollback (kb/receipts/program_requirement_records_college_<slug>_<run>.json); the batch as a whole: delete from public.program_requirement_records where checked = false and checks->'hand_filed'->>'batch' = 'hand_filed_20261230_missing_23';",
  "colleges": {
   "coalinga": {
@@ -224,8 +224,50 @@
     }
    ],
    "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Foothill College\" -f only=06104,11042,31970,34003,45361"
+  },
+  "madera": {
+   "college": "Madera College",
+   "records": [
+    {
+     "control_number": "39787",
+     "title": "Speech-Language Pathology Assistant",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1112/1315",
+     "outcomes": 0,
+     "sha256": "80a047f9656bb4a9ea650dd60e58a04889a3464ede7c2eba7651d32cb52c5bc8"
+    },
+    {
+     "control_number": "45353",
+     "title": "California General Education Transfer Curriculum (Cal-GETC)",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "confidence": 80,
+     "public": true,
+     "flags": [
+      "course_added",
+      "units_dont_add_up"
+     ],
+     "source_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Transfer-Information-and-Requirements/1059",
+     "outcomes": 0,
+     "sha256": "ddf3d43b4bdbdaf87bc62870033cb528168ca7b6b4467f94341ee41e8f67d79e"
+    },
+    {
+     "control_number": "45445",
+     "title": "Addiction and Drug Studies, AS",
+     "award": "A.S. Degree",
+     "confidence": 90,
+     "public": true,
+     "flags": [],
+     "source_url": "https://madera.curriqunet.com/catalog/iq/2025-2026-MCC-Catalog-Associate-Degree-and-Certificate-Programs/1314",
+     "outcomes": 5,
+     "sha256": "c3e935b5f4d76ac269a73e63edd3f0ab31dbd879b933c79b6afdb2c4ec96d64d"
+    }
+   ],
+   "load": "gh workflow run program-requirements-college.yml -f step=load -f college=\"Madera College\" -f only=39787,45353,45445"
   }
  },
- "at_or_over_public_line": 13,
+ "at_or_over_public_line": 16,
  "held_from_public_by_flag": 0
 }
