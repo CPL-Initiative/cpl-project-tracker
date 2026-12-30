@@ -116,7 +116,7 @@ if os.path.exists(I.OUT_A):
     B.apply_catalog_check(factors, flags, B.catalog_check_of(x["slug"], x["cn"]))
     check(not factors and not flags, "an EXACT record's own scores set its bar")
     # The blocked-120 round reads beneath the newer rounds: its first close match that none of them has read again.
-    again = {(e["slug"], str(e["cn"])) for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
+    again = {(e["slug"], str(e["cn"])) for f in B.CATALOG_READ_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
     left = next((e for e in json.load(open(B.CATALOG_CHECK_ROUND, encoding="utf-8"))["programs"]
                  if e["verdict"] == "CLOSE" and (e["slug"], str(e["cn"])) not in again), None)
     check(left is None or B.catalog_check_of(left["slug"], left["cn"])["verdict"] == "CLOSE",
@@ -137,8 +137,8 @@ if os.path.exists(I.OUT_B):
     mine = {(e["slug"], e["cn"]) for e in b["programs"]} - B.catalog_prints()
     # Less the inventory-only round (S819), read first: its own letter stands for a program both name.
     inv = {(e["slug"], e["cn"]) for e in json.load(open(B.INVENTORY_ONLY_ROUND, encoding="utf-8"))["programs"]}
-    # Less the missing-records rounds (S880), read first: their own verdict stands for a program both name.
-    s880 = {(e["slug"], e["cn"]) for path in B.MISSING_RECORDS_ROUNDS
+    # Less the rounds that read the catalogs (S880), read first: their own verdict stands for a program both name.
+    s880 = {(e["slug"], e["cn"]) for path in B.CATALOG_READ_ROUNDS
             for e in json.load(open(path, encoding="utf-8"))["programs"]}
     d, mine = d - inv - s880, mine - inv - s880
     check(d == mine - {k for k, v in nic.items() if v["recommendation"] != "D"},

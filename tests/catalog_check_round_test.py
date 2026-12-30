@@ -274,9 +274,9 @@ def rec(cn):
     return {"control_number": cn, "record": {"blocks": [], "program": {}}, "score": SCORE}
 
 
-# Two rows of this round that no newer round has read again (a missing-records round, S880, stands over this one for the
-# programs it read): the first close match on a page another program holds, and the first program not listed.
-NEWER = {(e["slug"], str(e["cn"])) for f in B.MISSING_RECORDS_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
+# Two rows of this round that no newer round has read again (a round that read the catalogs, S880, stands over this one for
+# the programs it read): the first close match on a page another program holds, and the first program not listed.
+NEWER = {(e["slug"], str(e["cn"])) for f in B.CATALOG_READ_ROUNDS for e in json.load(open(f, encoding="utf-8"))["programs"]}
 STANDS = [e for e in built["programs"] if (e["slug"], e["cn"]) not in NEWER]
 HELD = next(e for e in STANDS if e["verdict"] == "CLOSE" and e["action"] == "listed_twice")
 GONE = next(e for e in STANDS if e["verdict"] == "NOT LISTED")

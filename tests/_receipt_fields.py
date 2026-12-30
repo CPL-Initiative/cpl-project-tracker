@@ -17,7 +17,9 @@ PENDING_LOAD_FIELDS = ("confidence_bar", "flags")
 # none; no pile wrote either, and C.before_plo_handover() takes both off a row before a receipt is compared with it: only
 # what the round's own receipt says it added. A test that pins a record file reads it through the same reader, before_round()
 # in kb/_program_outcomes_add.py.
-HANDOVER_LOAD_FIELDS = ("plo_handover",)
+# A record a later read filed (S880, kb/_program_records_read_again.py) carries hand_filed: its batch and its reader's
+# confidence. No pile wrote it either. Glendale's 12502 is the first among the colleges the guard loads.
+HANDOVER_LOAD_FIELDS = ("plo_handover", "hand_filed")
 
 
 def receipt_view(checks):
