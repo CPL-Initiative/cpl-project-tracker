@@ -138,6 +138,11 @@ The go for #5630, after the six saves were named. The PR is marked ready. **COBI
 
 - *"when you get a chance, I've never been happy with the cobi masthead/header or side menu or even the large kpi cards. can you reimagine the whole front end and show me a mock of what you and cobix think would make for a world-class view to show off this amazing work?"* → **a mock first, as a private page; nothing in COBI changes until he has seen it.** COBIx asked for its view on #3358 at 16:46Z; read its answer before drawing. Live figures in the mock, every control and every view of today kept reachable, the College Collections header as the starting point, First Light's tokens, `docs/reference/design-principles.md`. Task 26.
 
+## NEWEST STATE, 741 (Dec 30, 08:12Z)
+
+- **Round 21 has started:** helper `aa125924dbdfed25d`, worktree `ladders`, branch `claude/missing-records-21-s880`, brief `$S/briefs/missing_records_21.md`, round mark `s880w`, batch ending `_missing_21`: 42 programs at Las Positas, Lemoore, Los Angeles Valley, Los Medanos, Merced and Porterville. Four helpers run (19, 20, 21, Sierra's count); no fifth.
+- After round 21: 245 of the 483 have no answer yet, 125 of them at the held colleges. Round 22: Los Angeles City, San Diego Mesa, West Valley (6 each), then the 5s (Chabot, Coalinga, Siskiyous, De Anza, Foothill, Madera, Moorpark, Moreno Valley, Taft, Ventura).
+
 ## NEWEST STATE, 740 (Dec 30, 08:12Z)
 
 - **Round 18 (#5848) is ready,** head `f5376df335a29d15d1a5baa8553a631fc4893ec8`; its helper has reported and is done. One background job posts the Ready line when `test` is green again (stop it once COBIx has answered), one (`$S/door/after18.sh`) waits for the merge, then runs the three loads (Sequoias 7, Feather River 6, MiraCosta 2), Foothill's reread (`force=52685684387`, 06103) and one display step. **Push nothing to that branch; merge nothing of mine that builds the page file before it.**
